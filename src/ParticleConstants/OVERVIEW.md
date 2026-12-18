@@ -127,7 +127,7 @@ its own. Protocol: the owner of a sphere saves its covering on a closing path (m
 | t | saturation | budget level `v/√2` | not read by colour (`TopReading.top_unread`: decays before one colour read) | `y² = 169/172`: the three unfired colour-read cells reflect (`TopReserve.top_reflects_three`) | `TopReserve.top`: 172.578 GeV against 172.57(29), +0.03 sigma; reading from Decay `TopWidth.top_width_bound` |
 | u | 0 | colour cone D at rest (one closing time step, `MassHop.rest_on_time_steps`) | colour record | none at tier 0 | `row_u`; ms/mu = 42.757 (`sOverU_value`; data about 42.9) |
 | d | 0 | the closure 2 pi chi (runs every boundary stream, `LightPair.down_runs_every_stream`) less u's cone D, booked by u (Rule 1) | colour record | none at tier 0 | `row_d`, `downRow`; ms/mud = 27.220 (`s_over_mud`; FLAG 27.23(10)), mu/md = 0.4669 (`u_over_d`), ms/md = 19.965 (`s_over_d`). Rests on `CoveringAtRest` (runner includes, owner saves) and `BoundaryHolonomyOwnsPath` |
-| nu | none | no ladder (read at the map-invisible right partner) | none (colour singlet) | none (`neutrino_link_unread`) | No selected provision. See [Neutrino rows](#neutrino-rows) |
+| nu | none | no ladder (read at the map-invisible right partner) | none (colour singlet) | none (`neutrino_link_unread`) | No selected provision. See [Neutral record](#neutral-record) |
 
 Comparison scales (`ReadoutScale`): charged leptons and t on shell (t because colour never reads it,
 `TopReading`); colour rows (u, d, s, c, b) only as ratios at one common scale, the part that persists.
@@ -160,88 +160,32 @@ tau area), chi(S^0) (tier-2 slice ends, a retired A-side candidate).
 
 ## Neutral record
 
-The three PM-3 rules separate the questions of allocation, retained information
-and transmission. The charged readers fail at the locked singlet
-(`MassHop.neutrino_unread_by_all`). The following tests use the active record.
+A neutral record has no charged reader: the static neutral endpoint is the locked
+singlet (`MassHop.neutrino_unread_by_all`, `NeutralRows.endpoint`, `occupied_zero`,
+`gauge_fixed`). The first-order link is zero (`LockedChannel.locked_channel_decouples`).
+The reference ν₁ is repaired exactly every refresh, so it is massless
+(`ClockSites.gauge_stream_repair`, `VevEvent.time_never_fires`). ν₂ and ν₃ are read on the
+active bank. Each is one system with three PM-3 subsystems.
 
-| Rule | Result for ν₂ and ν₃ | Status |
-| --- | --- | --- |
-| Aν Capacity Partitioning | One sector on each non-reference pair gives 28 services after reference booking. Each pair reaches 8 exclusive and 12 common services (`NeutralRows.residual_reach`). | The charged occupation of those addresses and the neutral claims are open. |
-| Bν Reversible Encoding | The active offset is −1 or −3 steps. With one turn per period and principal tolerance π, the optimal linear correction gains are 2/43 and 6/43 (`relative_steps`, `clock_character`, `SectorMargin.cheapest_record`). | Conditional on retaining that internal phase and using the rest tolerance. The reference has zero drift. |
-| Cν Impedance Matching | The projected endpoints cycle with readings −1, −2, +3. The literal product of locked transfers vanishes (`internal_cycle`, `locked_cycle`). | No positive depth law follows. |
+| Subsystem | What it supplies | Result | Status |
+| --- | --- | --- | --- |
+| Bν Reversible Encoding | Internal offset and linear correction gain | Offsets 0, −1, −3 steps (`internal_readings`, `relative_steps`). With one turn per period and tolerance π, gains 2/43 and 6/43 (`neutral_map`, `clock_character`, `SectorMargin.cheapest_record`) | Done |
+| Aν Capacity Partitioning | Claims per record | The read transport must be clock-silent. Shortest silent routes: 0, 1, 2 moves; ν₂ by U, ν₃ by U then the clock root cu (`silent_inventory`, `silent_minimum`, `silent_paths`). A non-silent single move exists (`direct_moving_path`) | Open: U crosses no node, K (class 2, promotion) crosses one (`offset_carriers`, `NodeBoundary.legs_values`) |
+| Cν Impedance Matching | Common transmitted fraction | The literal locked three-link cycle has zero amplitude (`internal_cycle`, `locked_cycle`). An active relay can cycle the active packets with the existing companion (`relay_pack`, `relay_needs_tag`, `relay_turn`) | Open: waits for the transmission subsystem (ParticleSubstrate TODO) |
 
-**Capacity.** `neutral_long_pattern` uses the same test as `MassHop.lepton_pattern`.
-Four ν₂ packets have three long branches and four have four. Every ν₃ packet
-has four. The charged muon has a closing option on every packet. That switch
-fails for ν₂. The ν₃ pattern resembles tau, but the charged carried hold and
-legs pay for an interface absent here. `third_visits` counts coordinated
-attempts. None of these counts assigns an address. Under exchange symmetry
-a full equal split of the twelve common services would give 14 each before
-charged use. `CapacityPartitioning.symmetric_share` requires interchangeable
-claims, and `Service.cycle_balance` requires a demand schedule. Neither selects
-the requests. PM-3 §6 subtracts boundary storage and gauge load for gravity.
-Its residual is specific to that workload.
+**Assembly.** `linear_assembly`: m_g = C·A_g·2|r_g|/43 at one unit of elapsed time
+(`RowTemplate.row` with no held tier, `unheld`). With common C, m₃/m₂ = 3·A₃/A₂. If A = 1, 2,
+the ratio is 6. No neutral mass is exported.
 
-**Transmission.** A repeated internal coordinate changes its channel label at
-each junction. Even free relabelling cannot pass amplitude through the locked
-link. The maintenance swap reflects the incoming record
-(`OpenReferenceFlow.exchange_reflects`). For an independent relay,
-`DepthEvents.required_handoffs` prices compulsory crossings once counted.
-A full unit-step clock loop requires at least 43. A reciprocal pair of
-integer-depth legs has even total (`reciprocal_depth`). Neither condition
-makes the projected cycle a route.
+**Address facts (Aν).** One sector per non-reference pair leaves 20 reachable services per
+pair and 12 common (`residual_reach`). Exact lepton-label matching claims none of the 12
+(`no_vector_claim`). U has one off-axis vector address per sector, K has none
+(`offset_service`). The transported index also has a charged address (`charged_address`).
 
-**Active route.** `NeutralRows.relay_pack` uses the existing companion
-to distinguish the two banks. It can cycle active packets while fixing
-every static endpoint. A bare root collides with a sterile input
-(`relay_needs_tag`). This is a reversible endpoint construction. Its
-intermediate timing and its execution during correction remain unspecified.
-The product of any three scalar edge weights is independent of the starting
-generation (`relay_turn`). Three shifts therefore supply neither a relative
-price nor evidence for three admittance crossings.
-
-**Clock tests.** An operator commuting with the active drift alone is
-diagonal (`drift_commutant`). Adding the companion on the doubled internal
-chart permits just two silent index changes along the directed cycle,
-both from ν₃ to ν₁ (4 → 1 and 6 → 0). The actual shift retains its index
-(`paired_matches`). When the active root includes its spacetime part,
-twice its clock reading plus the internal companion reading has disjoint
-support on ν₃ and ν₁ (`whole_edge_separated`). These are tests of specified
-additive clocks. A driven comparison can exchange phase with its environment.
-
-**Address test.** `no_vector_claim` excludes all twelve shared residual
-vector services for exact matching of a lepton label on either bank.
-The third active vector is already on the booked axis. A claim on an
-off-axis service needs a carrier other than the lepton label itself.
-
-**Clock difference.** The offset itself has a different address from the
-lepton label. In the reference → clock → third → reference direction,
-`offset_carriers` identifies U, K and −(U+K) as signed index 6 transported
-through classes 0, 2 and 1. K is the doubled internal part of cu. Its
-reading −2 cancels the spacetime contribution +2. Under direct coordinate
-matching U has one off-axis vector address in each sector. K has none
-(`offset_service`). Only the sector serving {0,2} serves its class under
-the split schedule. The vector chart supplies no choice of code for that
-class. The same transported coordinates occur on the static colour-2,
-sign-1 chart (`charged_address`). This identifies a possible collision,
-without establishing simultaneous occupation.
-
-**Shortest silent paths.** `silent_inventory` exhausts the 22 silent roots.
-Their internal projections are drawn from 0, ±U, ±K. From the all-in-phase
-reference packet there are four U steps into the clock chart. Each can
-continue by cu into the third chart (`silent_paths`). Every two-step
-silent realization of U+K uses cu and a U step (`silent_minimum`).
-A moving root can realize U+K directly (`direct_moving_path`).
-Counting silent root additions gives 1 and 2 only under the shortest
-silent path reading. These endpoint counts do not measure transmitted
-layers or simultaneous capacity claims. In particular there is no reason
-to multiply both the price and the attenuation by a path count.
-
-**Assembly.** `NeutralRows.linear_assembly` specializes `SectorMargin.refresh_cost_eq`
-and `RowTemplate.row` at one unit of elapsed time. With allocated capacity A
-in electron units and transmitted fraction C, the provision is C·A·2|r|/43.
-For common positive C the ratio is 3 A₃/A₂. This leaves two inputs in SCOPE,
-the active relay and the residual allocation. No neutral masses are exported.
+**Clock tests (Cν).** An operator that commutes with the active drift is diagonal
+(`drift_commutant`). Only two directed companion index pairs balance an internal shift, and
+neither keeps the signed index (`paired_matches`). With spacetime parts included, the ν₃–ν₁
+edge has no silent match (`whole_edge_separated`).
 
 ## Source and record rules
 
@@ -281,6 +225,9 @@ OVERVIEW or another library.
 | A-side tier-2 area from complete endpoint comparisons on cone slices (`TierTwoRegulation`, `SliceBoundary`, `NerveReading`) and its midpoint line price | A has no fresh tier-2 coordinate and the walk is generation-blind; the tier-2 area comes from carried mass-link round trips | `TierTwoGap.A_has_no_fresh_two`, `MassHop.refresh_pricing`; modules deleted, git history |
 | Top saturation from hop-leg reserve (short forward leg of the up third generation) | The left-right hop is the record's internal step, not Rule 3's bulk-to-boundary interface, so its legs carry no reserve meaning | `MassHop`; PM-3 System 5 |
 | Hop lag statistics alone as the tier | Index 1 is a point (rest packet), but indices 0 and 2 scale alike (about Delta by final separation, Delta^2/2 by swept region) under both Economy and uniform branches. Nested repair also fails: the return half-step of a hop reads the negative, so an out-of-phase hop is always undone by the return and failures never nest | `MassHop.rest_packet_iff`, `in_phase_per_packet` |
+| State-flag billing of neutral comparisons (per-tick flag (1−cos θ)/2 as cost, return-visit bills, clock-residue ties, packet subdivision) | The library prices correction linearly at tolerance π (`MinimumMargin.correctionCost`); the flag is a read, not a cost. Per-tick firing gives a scale about 10⁸ too large | Removed from `NeutralRows` 2026-12-18, git history |
+| Charged branch tests on the neutral sign (`lepton_pattern` test, reciprocal depth legs, one-wall ray, diagonal-flip Schur profile) | No charged interface reads the neutral record; the tests assign no address or price | Removed from `NeutralRows` 2026-12-18, git history |
+| Kinetic neutral models (Wilson walk, axial two-wall restriction) and lepton-transfer floor bookings as the neutral mass source | They supply no generation-dependent rest term; a transfer booking has no splitting information | `NeutralMotion`, `NeutralAxial`, ParticleTransfer `LeptonBooking.no_split` |
 
 
 ## Generation chain
@@ -290,177 +237,6 @@ OVERVIEW or another library.
 | Generation masses: the Tier Ladder (`RowTemplate`, `MassHop`); mass-operator structure for mixing (`GenerationDiagonal`) | GenerationKeys; ParticleSubstrate clock/typed walk; ParticleAction placement | `Values` exports to e8p; ParticleTransfer uses `GenerationDiagonal` for mixing | Check the switches (`lepton_switches`) and the pillar terms here. |
 
 **Light pair clock.** `LightPair.pair_clock` works for either direction naming and every colour. A fixed u singleton leaves its set on the first refresh. Tracking parity instead keeps u inside the d boundary. Under Common boundary clock (SCOPE), the runner uses π of the boundary's 2π per refresh, with 4π for the boundary over the two-refresh return. Containment alone does not establish shared physical service.
-
-## Neutrino rows
-
-**Neutral comparison at rest.** The reference ν₁ has zero rest price on the
-exact repair reading (`ClockSites.gauge_stream_repair`, `VevEvent.time_never_fires`).
-The sterile vacancy is locked at every step (PM-5, `ReferenceLink.sterile_singlet`,
-`LockedChannel.locked_channel_decouples`). Per-tick link opportunities therefore
-cannot be read as first-order transfer amplitudes. Being outside repair does
-not by itself make a comparison fire. With exactly the same lock, unitary
-diagonal transports realize every active flag from zero to one
-(`NeutralRows.locked_flag_range`). This tests the lock alone.
-
-**Return test.** `MassHop.bestReturnC` and `branchesC` on sign 0 give the
-following possible attempts after `ReturnCoordination.newEvents` merges
-coincident returns and removes the paid refresh. These are lattice paths.
-They do not authorize transport through the locked endpoint.
-
-| Neutral record | Placed key | Four packets | Other four packets |
-|---|---|---|---|
-| ν₃ | 2 | No extra visit | Tick 42 |
-| ν₂ | 0 | Tick 0 | Tick 42 |
-
-`NeutralRows.third_visits` and `clock_visits` count packets without choosing
-a distribution. At the maintained origin a clock-residue comparison has
-zero flag. Hence the two lists of bills agree up to permutation for **any**
-common price and flag by tick (`clock_only_tie`). This includes a common
-minimum or equal weighting. Even if tick zero fires, the exhaustive ν₂
-bill exceeds the ν₃ bill by exactly four tick-zero charges
-(`clock_only_excess`). A positive price there goes in the wrong direction
-for a heavier ν₃. This argument leaves comparisons of packet content or
-a separately derived unequal occupation law open.
-
-**Read versus correction.** `comparison_bill` prices a specified flag read
-at supplied depth and share. The linear correction price is in
-[Neutral record](#neutral-record). The return test above concerns possible
-visits only. It assigns no charge or saving to a closing branch.
-
-**The occupied Dirac channel has three zeros.** For a free link on the
-independent packet payload, charge conservation is the commutator in
-`WalkCharge.wall_charge_iff`. On the static bank only `MassHop.leptonR 0`
-has the active neutrino's charge (`NeutralRows.endpoint`). This is exactly
-the map-invisible colour singlet (`MassHop.neutrino_unread_by_all`).
-Consequently every generation block of any charge-preserving effective
-link from occupied static channels to the active neutrino vanishes
-(`occupied_zero`). The adjoint gives the reverse statement. This covers
-arbitrary intermediate routes if they return external charge and leave
-this same free Dirac interface. A charged final spectator, an enlarged
-neutral bank or a same-wall term changes the problem.
-
-This zero requires no tuned detuning. In the projected glued model,
-`VacancyProjection.neutral_zero_after_projection` lifts each active basis
-vector to a full zero mode for every invertible cycle and arbitrary
-label-wise flips. Their light projections are independent. Both gaps
-vanish, their ratio is undefined and no neutral eigenframe is distinguished.
-This does not establish that the projected wire exhausts the physical row.
-
-**Reader and persistence.** The active neutral has a weak partner
-(`CatalogueVertices.neutral_matter_observable`). The static vacancy has
-zero hypercharge flag at every phase (`ProtocolFlagCosts.hyperchargeFlag_static_neutral`).
-`ChargedInsertion.select_static` at none can isolate that slot by coherent
-comparison. Neither a selector nor the reference-dependent writer counts
-in `WireReferenceCost.neutral_slot_tolls` supply a propagating partner or
-a mass coefficient. `MassTermLaw.dirac_one` prices an allowed insertion
-conditional on pairing. The lepton-axis restrictions exclude the competing
-Majorana mechanisms under their maintenance contract.
-
-**Wall support in motion.** PM requires a coherent Protocol in the
-robust moving model. Its two components need not be opposite walls.
-`NeutralMotion.spin_action` restricts the full undetuned E8 line at
-kinetic vector (−x,0,−z) to `ChiralityConvention.physicalBackground`,
-the two spin components of the weak second wall. The first wall is
-empty. The generator has diagonal z, −z and off-diagonal x. For xz ≠ 0
-the positive mode occupies both spin components and E² = z²+x².
-Removing motion removes both terms. Its rest vector is in the exact
-kernel and the weak projector fixes it. This uses the reference spin
-subspace, without identifying a moving particle with the stationary
-reference itself.
-
-`NeutralMotion.persists` constructs an actual `ModeRecord` for every
-positive tick τ with Eτ ≤ π. Its trace comes from the full exponential
-on the occupied state. `AdmittedExecution.six_pillars` therefore gives
-Capacity (principal band), Margin (open site cell), Map (unit correction),
-Protocol (kinetic spin coupling), Toll (positive tick floor) and Governor
-(conserved norm). This strengthens `NeutralRows.one_wall` beyond a ray
-test. It is a family of examples, with no claim about all momentum
-directions in a fixed spin basis. The energy argument called m in
-`MovingRecord.lightMode` is x here, a momentum component.
-
-**Fixed walk.** The equal-detuning Wilson root walk is a different
-restriction. `NeutralMotion.detuned_support` proves that every nonzero
-Hamiltonian eigenvector at nonzero equal detuning occupies both walls.
-At fixedRates and fixedWilsonPoint, any nonzero kinetic vector forces
-this detuning (`fixed_support`). Equality of the scalar with its rest
-maximum would require all three cosines to be one, killing the vector.
-Wall support here includes gapped spin coordinates. It does not certify
-a second occupied light packet or a sterile right partner.
-
-**Two walls in motion are compatible with zero rest mass.** On axis 2
-at momentum t, `WilsonRoots.vector_axis` and `scalar_axis` give
-z = −velocity sin(t), d = curvature (cos(t)−1) at fixedWilsonPoint.
-Write g = `DetuningGap.lightGap d`, so g(g+1) = d². In the order
-(wall 1 spin 0, wall 1 spin 2, wall 2 spin 0, wall 2 spin 2),
-the two columns (d,0,g,0) and (0,g,0,d) restrict the full Hamiltonian
-to the generator with drives ±z and exchange g
-(`NeutralAxial.restriction`). They are orthogonal with equal norm
-and each spans both walls when d ≠ 0. These are effective components.
-
-`NeutralAxial.persists` gives a persisting execution on that full
-Hamiltonian for nonzero z,d in the principal band. Its energy satisfies
-E² = z² + g². The Protocol coupling g is positive in motion and the
-rest gap is exactly zero. The embedding itself vanishes at d = 0,
-where the independent rest kernel applies. `NeutralAxial.no_floor`
-gives, for every positive tick and f > 0, such an execution with
-0 < |J| < f on the continuous momentum cell. No finite-volume momentum
-grid or fixed nonzero drive is assumed. `null_mode_decoheres` excludes
-zero exchange at unequal drives with both components occupied. Inferring
-positive rest mass additionally requires a momentum-independent exchange
-identified with that mass. The site disturbance in ModeRecord constrains
-position. `MinimumMargin` would need a separately justified disturbance
-of the relative components and a gain law before it could price J.
-
-**Neutral consequence.** These spin results apply with a spectator
-neutral label. Identifying the physical packet transport with either
-free model remains a premise. In particular, the Wilson operator acts
-on spin and walls, whereas the occupied projection removes a static
-packet label. Do not identify these spaces from dimension alone.
-Neither kinetic coupling supplies a generation-dependent rest term.
-If the projected channel exhausts the row, all three rest masses vanish
-and no vacuum mass phase separates them. If the paired resonant channel
-is admitted instead, the lightest zero survives at rest and the other
-two need the carrier inputs below. A required two-light-wall record with
-constant coupling would need an additional mass interface as in the
-charged case. The neutral ladder supplies none.
-
-**What restoring the partner buys.** These are alternative interfaces.
-
-* At fixed invertible crossing y, static identity and active diagonal
-  entries m(g)y(g) give active Schur Gram diag(m²) for any real triple
-  (`paired_profile`). Thus even rank and ordering are free there.
-  This is an existence witness at zero energy, without admission of
-  arbitrary flip prices or identification with full nonzero energies.
-* `tools/neutral_spectrum_test.py` checks the unit-product family,
-  degeneracy, ratio limit, local lift and paired Gram symbolically.
-  The family tests the spectral constraints, without presuming every
-  carrier choice passes a separate physical capacity or price test.
-
-**Can a lepton transfer book the floor?** The dressing premise registers
-the loss only. There is no path-specific registration on a surviving 12,
-13 or 23 transfer. The stated common outlet Gram assigns each normalized
-incident column loss weight 1/516 per visit. At a common event price c,
-n visits would book expected cost nc/516 for any column. Neither c in
-rest units nor a compulsory visit count per resting neutral refresh is
-specified by conditional loss. With zero visits this booking is zero.
-Even a compulsory common charge would have no splitting information.
-
-Downstream, ParticleTransfer `LeptonBooking.no_split` tests unequal
-diagonal charged-output prices as well. Coherent return through the
-proposed matrix cannot turn those into distinct diagonal neutral prices.
-This comparison adds no import or assumption to the row calculation.
-A neutral-specific off-diagonal operator or a separately maintained
-neutral reader lies outside that test. No Tier Ladder subsystem or
-registered transfer examined here supplies a generation-resolved rest
-floor. The neutral mass source remains a named premise.
-
-**Row boundary.** `NeutralRows.unheld` reduces the existing
-`RowTemplate.row` to P with tier, carry and savings absent. A missing
-reader does not set P to zero. A physical provision needs an admitted
-local interface and conversion. PMNS still needs the relative eigenframe, and NearestGap
-needs actual energies.
-
-**Static endpoint test.** `NeutralRows.gauge_fixed` fixes the right neutral vector at any amplitude under weak, colour and hypercharge actions. `gauge_bill` therefore gives zero state-flag cost for every finite schedule of finite words, even if prices and visits vary by generation. This excludes a positive floor from that entire class of readers. It leaves active interactions and comparisons outside that class unconstrained. See Neutral rest comparison kernel in SCOPE.
 
 ## Operational reading of the rows
 

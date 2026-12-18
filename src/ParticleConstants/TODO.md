@@ -11,36 +11,22 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   identification (SCOPE "Physical calibration of the event to the observed electron", an outside
   comparison); check against `TypedModes.charged_lepton_currency_tension` before working it.
 
-- **Neutrino rows.** Two named inputs remain ([Neutral record](OVERVIEW.md#neutral-record), SCOPE).
-  - **Active relay.** Specify the compulsory local correction update under the sterile
-    lock, its clock exchange and which moves transmit across independent layers.
-    Shortest silent paths need U for ν₂ and U plus cu for ν₃. A moving root can
-    bypass that decomposition. Neither root count gives the transmission price.
-  - **Residual allocation.** Specify charged occupancy and the capacity in electron
-    units assigned to each neutral request on the same service chart. U matches one
-    residual vector per sector. K belongs to class 2 outside the common vector pool.
-    Both have charged coordinate aliases. Resolve ownership before using `linear_assembly`.
-
-  Aν worked (2026-12-18, substrate terms). The claims are the comparison route's root events.
-  (a) Why silent: Aν's route is the transport along which the reference reads a neutral record's
-  offset. A clock reading is additive, so moving a packet by root x changes its reading by
-  clockReading x. A transport with a nonzero reading would add its own phase to the offset being
-  read; only clock-silent transport leaves the reading unchanged (the substrate's clock symmetry,
-  `ClockSymmetry.moveBy_preserves_clockReading`; silent translations likewise). So the read route
-  must be silent. `direct_moving_path` is a single move only because it is not silent.
-  (b) How many: the shortest silent routes are 0, 1, 2 moves for ν₁, ν₂, ν₃ (`silent_minimum`,
-  `silent_paths`). The U moves are exactly the reference rest packet's in-phase hops (its silent
-  frame); ν₃'s second move is the clock root `cu`, the clock generation's silent line
-  (`SilentFrame`). So ν₃ is read through the clock record's silent line and ν₂ is not.
-  (c) Equal claim per move: each move is one transition, one counted event (PM-1 Toll,
-  `PersistenceMechanics.EventCount`), at the common unit toll, and Closure prices indistinguishable
-  events alike (`HandoffAdmittance.closure_one_price`).
-  (d) Aν, not Cν: the moves are endpoints in the active chart with no node crossing
-  (`silent_paths` docstring; NodeElimination legs count node crossings), so each is a unit-toll
-  event, not an α handoff. Counted as handoffs they would suppress ν₃ by an extra α.
-  Result: A = 0, 1, 2, so with Bν, m₂ ∝ 2/43 and m₃ ∝ 2·6/43, m₃/m₂ = 6 (hint ≈ 5.8, about 2σ on the
-  measured ratio). Readings to certify: (a) the read transport is the comparison route, (d) the
-  moves cross no node. Cν (the common scale) is next.
+- **Neutrino rows.** State in [Neutral record](OVERVIEW.md#neutral-record). Bν is done.
+  - **Aν (Capacity Partitioning).** Certified: the read transport must be clock-silent
+    (`ClockRing.clockReading_add`, `ClockSymmetry.moveBy_preserves_clockReading`), and the
+    shortest silent routes are 0, 1, 2 moves (`silent_minimum`, `silent_paths`). Failed: the
+    claim that the moves cross no node. U is class 0 (conduction, no crossing), but K is
+    class 2 (promotion, one crossing, outside the reference cycle: `offset_carriers`,
+    `NodeBoundary.legs_values`, `inCycle_iff`). Open: does a comparison transport incur the
+    node crossings of a generation transfer? This is the transmission subsystem question
+    (ParticleSubstrate TODO). It decides whether A = 0, 1, 2 and whether K's crossing is ν₃'s extra
+    capacity or an α handoff in Cν.
+  - **Cν (Impedance Matching).** The common scale. Waits for the transmission subsystem.
+  - **Move the lattice layer down.** MassHop's packet and hop geometry (`packets`, `hopRoots`,
+    `hopsFrom`, returns, branches, directions, time steps) are lattice facts in a constants
+    library. Move them to ParticleAction. Then move the structural part of NeutralRows
+    (endpoint, offsets, silent routes, relay) next to them. NeutralRows keeps the pricing
+    (`neutral_map`, `unheld`, `linear_assembly`).
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
   206.7682827(46), it is -2.3 sigma (1.05(46)e-5 low, 5e-8 relative). That value is not a direct

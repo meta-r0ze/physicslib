@@ -48,3 +48,15 @@ The node's laws hold for every admitted update; its implementation is not open w
 - Catalogue-mode/readout identification, companion updates and physical label-state admission
   for downstream charged-current transitions. Flavor consumes these maps; ParticleSubstrate must
   not import Flavor or later libraries to select them.
+
+- **Transmission subsystem.** Define transmission as a persistent system of its own, beside HandoffAdmittance,
+  OpenHandoff and TwoSiteHandoff, with
+  six pillars: Capacity (ports, carrier addresses), Map (which distinction goes to which
+  record), Protocol (exchange versus through-flow, `HandoffAdmittance.through_eq_conductance`,
+  E8Transfer NodeElimination), Governor (unitary, no duplication), Toll (the compulsory event sequence),
+  Margin (repeatable delivery, `OpenHandoff.acceptance_iff_supply`). Solve in pairs:
+  Map + Protocol, Capacity + Margin, Toll + Governor. First question: is a comparison
+  transport (a record read against the reference) the same execution as a generation
+  transfer? ParticleAction `NodeBoundary` classifies generation transfers only. Also test whether a
+  class-2 (promotion) incidence is a capacity expansion (`InformationTransfer.promotion_expands`)
+  and not a handoff. Consumer: ParticleConstants neutral records (Aν and Cν).
