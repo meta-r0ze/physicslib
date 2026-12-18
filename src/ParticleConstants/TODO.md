@@ -12,6 +12,10 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   comparison); check against `TypedModes.charged_lepton_currency_tension` before working it.
 
 - **Neutrino rows.** State in [Neutral record](OVERVIEW.md#neutral-record). Bν is done.
+  Banked 2026-12-18: with A = 0, 1, 2 and no cost on the K crossing, m₃/m₂ = 6, conditional on
+  the comparison-drive premise below. Four routes ended at a named input (per-tick firing, no
+  node crossing, crossing as a Toll leg, crossing internal through maintenance). Return after
+  the ParticleSubstrate transmission subsystem is defined; do not try a fifth local reading.
   - **Aν and Cν — neutral comparison drive.** Identify the read update and its
     registered claims (ParticleSubstrate TODO, “Transmission subsystem”). Establish
     whether U and cu each book a unit event and whether K additionally requires
