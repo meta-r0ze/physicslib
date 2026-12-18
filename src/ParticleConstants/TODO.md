@@ -21,6 +21,26 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
     residual vector per sector. K belongs to class 2 outside the common vector pool.
     Both have charged coordinate aliases. Resolve ownership before using `linear_assembly`.
 
+  Aν worked (2026-12-18, substrate terms). The claims are the comparison route's root events.
+  (a) Why silent: Aν's route is the transport along which the reference reads a neutral record's
+  offset. A clock reading is additive, so moving a packet by root x changes its reading by
+  clockReading x. A transport with a nonzero reading would add its own phase to the offset being
+  read; only clock-silent transport leaves the reading unchanged (the substrate's clock symmetry,
+  `ClockSymmetry.moveBy_preserves_clockReading`; silent translations likewise). So the read route
+  must be silent. `direct_moving_path` is a single move only because it is not silent.
+  (b) How many: the shortest silent routes are 0, 1, 2 moves for ν₁, ν₂, ν₃ (`silent_minimum`,
+  `silent_paths`). The U moves are exactly the reference rest packet's in-phase hops (its silent
+  frame); ν₃'s second move is the clock root `cu`, the clock generation's silent line
+  (`SilentFrame`). So ν₃ is read through the clock record's silent line and ν₂ is not.
+  (c) Equal claim per move: each move is one transition, one counted event (PM-1 Toll,
+  `PersistenceMechanics.EventCount`), at the common unit toll, and Closure prices indistinguishable
+  events alike (`HandoffAdmittance.closure_one_price`).
+  (d) Aν, not Cν: the moves are endpoints in the active chart with no node crossing
+  (`silent_paths` docstring; NodeElimination legs count node crossings), so each is a unit-toll
+  event, not an α handoff. Counted as handoffs they would suppress ν₃ by an extra α.
+  Result: A = 0, 1, 2, so with Bν, m₂ ∝ 2/43 and m₃ ∝ 2·6/43, m₃/m₂ = 6 (hint ≈ 5.8, about 2σ on the
+  measured ratio). Readings to certify: (a) the read transport is the comparison route, (d) the
+  moves cross no node. Cν (the common scale) is next.
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
   206.7682827(46), it is -2.3 sigma (1.05(46)e-5 low, 5e-8 relative). That value is not a direct
