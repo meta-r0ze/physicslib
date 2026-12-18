@@ -58,6 +58,19 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   distance to the site follows from the common cadence. A full clock loop would require
   at least 43 handoffs (`DepthEvents.closed_loop_handoffs`).
 
+  Capacity zoom-out (2026-12-18). The reference's capacity per refresh is the fixed refresh:
+  43 slots, 32 channel services, 11 idle slots that are not residual opportunities
+  (ParticleSubstrate `SubstrateSchedule.refresh_counts`, `remaining_card`). The reference books
+  the two lepton-axis signs in each sector (`VectorChart.least_hop_support`), leaving 2·(6+8)
+  services. Each sector services two of the three glue classes, which is exactly one generation's
+  class pair (`class_card`, `GenerationEncoding.occupiedClasses`), with the omitted class o(s) free
+  (`choice_count`: 9 choices). So competing correction claims have a structure: a generation's
+  correction can use the residual services in the classes it shares with the serviced pairs, and
+  those classes carry 6 or 8 residual services depending on the reference booking. That is a real
+  asymmetry between ν₂ and ν₃. But it depends on o, an open ParticleSubstrate freedom. Cheap test:
+  if both sectors serve the reference's pair, the shared residuals are 12 and 16, so c₃/c₂ is 3/4
+  or 4/3 (m₃/m₂ ≈ 6.65 or 11.8); neither the choice nor the class identification is derived.
+  Next: select o in ParticleSubstrate first (tower order), then re-evaluate c.
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
   206.7682827(46), it is -2.3 sigma (1.05(46)e-5 low, 5e-8 relative). That value is not a direct
