@@ -1,6 +1,7 @@
 import HadronAction.HadronForm
 import HadronSubstrate.Nucleon
 import E8Action.PairSubRecord
+import ParticleConstants.BoundaryCredits
 
 /-! # Composite prices in electron units
 
@@ -128,6 +129,21 @@ theorem pion_charged_returns :
     if_false, E8Action.PairSubRecord.quarkAntiquarkPairStates_eq, sigma_eq, D_eq]
   push_cast
   ring
+
+open ParticleConstants.BoundaryCredits in
+/-- **The nucleon Toll legs are configuration wires** (candidate reading, HadronConstants TODO §1).
+The data-selected legs (`CompositeMassPulls`: proton 5, neutron 3) are the substrate's split
+σ = 3 position wires + χ boundary wires (`BoundaryCredits.coordinate_split_counts`,
+`RowTemplate.boundary_wires_are_time`): the neutral nucleon's binding uses the position wires,
+the charged one also the boundary wires that hold its references. This states the match; it does
+not yet derive why charge adds the boundary wires, nor the Margin divisor. -/
+theorem nucleon_binding_legs :
+    (proposed Composite.proton).tollLegs = ((positionWires.card + boundaryWires.card : ℕ) : ℤ) ∧
+      (proposed Composite.neutron).tollLegs = ((positionWires.card : ℕ) : ℤ) := by
+  rw [show positionWires.card = 3 by decide +kernel, show boundaryWires.card = 2 by decide +kernel]
+  simp only [proposed, proton_closes, neutron_closes, charged_switches.1, charged_switches.2.1,
+    ↓reduceIte, sigma_eq, chi_eq]
+  norm_num
 
 theorem geometricIndex_pillars : E8Substrate.geometricIndex =
     E8Substrate.capacityTerm E8Substrate.baseline + E8Substrate.mapTerm E8Substrate.baseline +
