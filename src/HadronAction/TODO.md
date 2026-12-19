@@ -54,5 +54,6 @@ These are services on the refresh; see ParticleSubstrate TODO "Service schedule 
 
 ## 3. Mesons
 
-- After the nucleon execution closes, do π⁰: its parts and upkeep. Then the charged mesons (identify which local service registers the net flux and whether it reuses existing work):
-  occupied line modes and their total demand. Bounds by π do not force full lines.
+- π⁰: build its two-part execution and inventory (no interface line, see "Part occupancy").
+  Charged mesons: the net-flux service is the interface line carrying the charged returns; build
+  its local update. K: the moving s̄ line and its service word.
