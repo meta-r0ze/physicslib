@@ -21,6 +21,17 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 - **Footprint to record.** Connect the composite cell counts (`Occupancy`, `NucleonBase`) to a
   record's events (`ClockScale.mass_reading_iff`, E8Action `ModeRecord.tick_forced`). Relate the cone bill to the corrected row without duplicate charges.
 
+## Part occupancy and where the charged returns sit (2026-12-19)
+
+- Done: the charged returns are interface operations (`ElectricReader.total_charge_not_partwise`
+  with `joint_tick_local`, `single_part_reads_nothing` and `coarse_work_by_local_owner`).
+- Done for the pions, by the least line count (`MesonLines.pion0_lines`: 2, `pionPlus_lines`: 3)
+  and Economy (no unused reserved line): π⁰ has no interface line, so its whole row (264.14 m_e)
+  is part phase; π⁺ has the same parts plus one interface line carrying
+  `chargedReturns` − (σ−χ)α/χ = 8.989 (`CompositeTemplate.pion_charged_returns`).
+- Open for the nucleon: 14 lines force only S ≥ 43 − 11π per tick (`InterfaceBilling.line_range`).
+  The total row does not depend on S; S decides which operation's price carries the content.
+
 ## Occupation of the substrate counts (from HadronSubstrate, 2026-12-19)
 
 - **Direction register (`StrangeCarrier`).** The occupation of the strange carrier's direction
