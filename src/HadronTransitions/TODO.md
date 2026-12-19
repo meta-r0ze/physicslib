@@ -22,10 +22,16 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 ## Hadron decays
 
 - Rebuild the pi, K and neutron decays on the same factor registry as the leptons
-  (`ParticleTransitions.DecayPremises`). The HadronConstants ledger is now organised by the three
-  nested systems (`NucleonLedger`); read the composites from there.
+  (`ParticleTransitions.DecayPremises`). Read the composite masses from the canonical row
+  (HadronConstants `CompositeTemplate.row`).
 
 ## Weak widths and meson emission
+
+Review 2026-12-18 (e8p): f_π +0.09σ and π⁰ → γγ −0.5σ agree. Off: f_K −3.8σ (−0.7%), K/π
+muonic width ratio −8.4σ (−2.0%, mostly f_K² at −1.6%), π muonic lifetime +24.7σ (+0.47%), K
+muonic partial lifetime +10.7σ (+2.5%), g_A +6.8σ (+0.7%), neutron lifetime +6.3σ (+0.35%).
+Check for an error in the common normalization before adding any term: the π lifetime is off by
+more than f_π and |V_ud| explain.
 
 In order: the normalization decision comes first because every rate below uses it.
 
