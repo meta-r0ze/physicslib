@@ -47,7 +47,9 @@ premises of records that run on the automaton, not open pillars of the automaton
   The electric reading is colour-blind, so every held colour state is a valid return
   (E8Action `PairSubRecord.held_on_all_colours`: 1 singlet, 9 q q̄). Per-payload colour refresh
   reaches them all (HadronSubstrate `ColourReturns`). See HadronConstants TODO §1 for the
-  consequences; the neutral drive and the muon toll stay open.
+  consequences (π derived in Lean, `CompositeTemplate.pion_charged_returns`; baryon count 1,
+  `PairSubRecord.baryon_held_on_one`). The neutral drive and the muon toll stay open: a neutral
+  record holds no electric reading, so it has nothing to pay per return.
 
 ## Named premises (not worked unless a value needs them)
 

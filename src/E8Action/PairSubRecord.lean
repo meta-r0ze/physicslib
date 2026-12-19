@@ -16,7 +16,8 @@ invariant readout, and the pair's readout is invariant under the common colour r
 `StateIdentity` every candidate colour state is a valid return (`held_on_all_colours`): 3 for two
 quarks (`quark_pair_held_on_three`), 9 for a quark and an antiquark
 (`quark_antiquark_held_on_nine`). Colour-blindness (`hblind`) is the one hypothesis; it is KA's
-result read on the pair. Two colour singlets have one state (`singletPairStates`).
+result read on the pair. Two colour singlets have one state (`singletPairStates`). Three quarks
+have one antisymmetric colour state (`baryonColourStates`, `baryon_held_on_one`).
 
 **Reservation versus occupation.** Each of the N held states is a distinct record the whole reads
 alike, so an injective encoding needs at least N levels (`held_states_need_levels`). Reading a
@@ -93,6 +94,28 @@ theorem quark_antiquark_held_on_nine {H : Type*} [DecidableEq H]
     (validReturns held quarkAntiquarkColours r).card = 9 := by
   rw [held_on_all_colours held quarkAntiquarkColours r hr hblind, quarkAntiquarkColours_card,
     quarkAntiquarkPairStates_eq]
+
+/-- Three quarks: the antisymmetric colour states, `3.choose 3 = 1` (the three-colour singlet;
+HadronSubstrate `AxialCount` uses the same antisymmetry). -/
+def baryonColourStates : ℕ := exclusiveStates colours 3
+
+theorem baryonColourStates_eq : baryonColourStates = 1 := by decide
+
+/-- The antisymmetric colour states of three quarks, as ordered triples. -/
+def baryonColours : Finset (Fin 3 × Fin 3 × Fin 3) :=
+  Finset.univ.filter (fun p => p.1 < p.2.1 ∧ p.2.1 < p.2.2)
+
+theorem baryonColours_card : baryonColours.card = baryonColourStates := by decide +kernel
+
+/-- **A colour-blind reading of a baryon whole has one valid return.** With "held once per valid
+return" (ParticleConstants `MassHop.held_return_counts`) the charged baryon's electric reading
+is paid once; a q q̄ meson's nine times (`quark_antiquark_held_on_nine`). -/
+theorem baryon_held_on_one {H : Type*} [DecidableEq H]
+    (held : Fin 3 × Fin 3 × Fin 3 → H) (r : Fin 3 × Fin 3 × Fin 3) (hr : r ∈ baryonColours)
+    (hblind : ∀ c ∈ baryonColours, held c = held r) :
+    (validReturns held baryonColours r).card = 1 := by
+  rw [PersistenceMechanics.StateIdentity.constant_reading_all held baryonColours r hr hblind,
+    baryonColours_card, baryonColourStates_eq]
 
 /-- **The price per spin unit** `σᵢ·σⱼ` with full lines: a quarter of a flip (one flip is `4` units,
 `PairSpin.flip_units`). A spin-0 pair (`−3` units) is credited, an aligned one (`+1`) pays: the

@@ -26,6 +26,13 @@ def symmetricStates (k : ℕ) : ℕ := (k + 1).choose 2
 /-- Antisymmetric pair states of two identical parts. -/
 def antisymmetricStates (k : ℕ) : ℕ := k.choose 2
 
+/-- Antisymmetric states of `n` identical parts with `k` states each: no two parts share a
+state, so a state is a choice of `n` of the `k`. -/
+def exclusiveStates (k n : ℕ) : ℕ := k.choose n
+
+/-- For two parts this is the antisymmetric pair count. -/
+theorem exclusive_two (k : ℕ) : exclusiveStates k 2 = antisymmetricStates k := rfl
+
 /-- **The two exchange classes split the `k²` pair states.** -/
 theorem symmetric_add_antisymmetric (k : ℕ) :
     symmetricStates k + antisymmetricStates k = unlikeStates k := by

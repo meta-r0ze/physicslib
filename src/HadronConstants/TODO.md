@@ -40,6 +40,12 @@ Baryon: the colour candidates of the whole (1 for the antisymmetric singlet); `P
 has no three-part candidate space yet. Consequence: K⁺ and p carry the term (+9, and +1 if the
 baryon count is 1), so their content terms change by the same amount and the six values stay.
 Per extra d the content is then 0 (π), 3.531 (N), 16.69 (K): it depends on the hold type.
+Done in Lean: `CompositeTemplate.pion_charged_returns` (the π splitting is the 9 valid returns
+less the load) and `PairSubRecord.baryon_held_on_one` (the baryon count is 1, from the
+antisymmetric colour state, `PairStates.exclusiveStates`). Open: carry the charged term in the
+row for K⁺ and p (values unchanged; their content fields absorb −9 and −1), then derive the
+content term per light d by hold type. Note: the signed `downContent` is tied to charge
+(`ElectricReader.quark_balance`); a mass content term should count d and d̄ alike.
 
 - **Nucleons.** Proton −(D+1/D)α, σ Toll legs, −1/χ Margin; neutron (σ−χ) Toll legs, σ/2.
   Separate content and electric response by physical work.

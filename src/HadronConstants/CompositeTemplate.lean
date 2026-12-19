@@ -1,5 +1,6 @@
 import HadronAction.HadronForm
 import HadronSubstrate.Nucleon
+import E8Action.PairSubRecord
 
 /-! # Composite prices in electron units
 
@@ -110,6 +111,23 @@ theorem open_cells {x : Composite} (h : ¬ Closes x) (p : ProposedCoefficients) 
 
 theorem closed_row {x : Composite} (h : Closes x) (p : ProposedCoefficients) :
     row x p = template x + rest x p := by simp [row, h]
+
+/-- **The pion splitting is the charged reading's valid returns.** π⁺ and π⁰ differ only in
+the charge switch here, and the difference of their boundary terms is the nine valid colour
+returns of a colour-blind electric reading (`PairSubRecord.quark_antiquark_held_on_nine`), one
+electron unit each by "held once per valid return" (ParticleConstants
+`MassHop.held_return_counts`), less the charged-loop load. So the proposed `σ + D` is this count.
+The kaon and proton do not yet carry the same term (HadronConstants TODO §1). -/
+theorem pion_charged_returns :
+    boundary Composite.pionPlus (proposed Composite.pionPlus) -
+        boundary Composite.pion0 (proposed Composite.pion0) =
+      (E8Action.PairSubRecord.quarkAntiquarkPairStates : ℝ) -
+        ((sigma : ℝ) - chi) / chi * E8Constants.Values.alpha := by
+  simp only [boundary, proposed, pionPlus_open, pion0_open, lineParts_pionPlus, lineParts_pion0,
+    charged_switches.2.2.1, charged_switches.2.2.2.1, ↓reduceIte, eq_self_iff_true, if_true,
+    if_false, E8Action.PairSubRecord.quarkAntiquarkPairStates_eq, sigma_eq, D_eq]
+  push_cast
+  ring
 
 theorem geometricIndex_pillars : E8Substrate.geometricIndex =
     E8Substrate.capacityTerm E8Substrate.baseline + E8Substrate.mapTerm E8Substrate.baseline +
