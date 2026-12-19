@@ -230,29 +230,38 @@ theorem nucleon_persists {Q : Type*} [ProtocolReading Q] (q : Fin 3 → LightPar
   change _ ≤ cap + _
   linarith
 
-open E8Action.Execution.MovingRecord PersistenceMechanics.UnitaryPillars in
-/-- **The binding of a closed composite is derived.** A closed composite's binding is its cover
-binding (`HadronForm.coverBinding`), which is coherent (`HadronForm.coverBinding_coherent`). So
-the Protocol slot of `nucleon_persists` is no longer an input. -/
-theorem closed_nucleon_persists (x : HadronSubstrate.Composite) (hx : HadronForm.Closes x)
-    (q : Fin 3 → LightParams) (τ : ℝ) (hτ : 0 < τ) (cap reserve : ℝ)
-    (w : AdmittedExecution ℝ UnitaryProtocol) (hw : w.Persists)
-    (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi) (hcap : (Delta : ℝ) ≤ cap + 3 * Real.pi)
-    (hr : 0 ≤ reserve) :
-    (nucleon q τ hτ (HadronForm.coverBinding x) cap reserve w).Persists :=
-  nucleon_persists q τ hτ _ cap reserve w hw (HadronForm.coverBinding_coherent hx) hq hcap hr
+open E8Action.Execution.MovingRecord PersistenceMechanics.UnitaryPillars
 
-open E8Action.Execution.MovingRecord PersistenceMechanics.UnitaryPillars in
-/-- The proton and neutron close (`HadronForm.proton_closes`, `neutron_closes`), so both use
-their derived cover binding. -/
-theorem proton_neutron_bindings
-    (q : Fin 3 → LightParams) (τ : ℝ) (hτ : 0 < τ) (cap reserve : ℝ)
+/-- Closure reads exactly the three catalogue objects used by the slots,
+including their colour indices. -/
+theorem slot_catalogue (n : Nucleon) :
+    List.ofFn (fun i => (n.content i).object i) = n.toComposite := by
+  cases n <;> rfl
+
+/-- The slot chooses the species and hence its mass and motion. The
+binding sees the same slots by `slot_catalogue`. The general constructor
+remains available for the pre-handoff allocation in NeutronTransition. -/
+def slotNucleon (n : Nucleon) (q : Quark → LightParams) (τ : ℝ) (hτ : 0 < τ)
+    (cap reserve : ℝ) (w : AdmittedExecution ℝ UnitaryProtocol) :=
+  nucleon (fun i => q (n.content i)) τ hτ (HadronForm.coverBinding n.toComposite) cap reserve w
+
+theorem closed_nucleon_persists (n : Nucleon) (hc : HadronForm.Closes n.toComposite)
+    (q : Quark → LightParams) (τ : ℝ) (hτ : 0 < τ) (cap reserve : ℝ)
     (w : AdmittedExecution ℝ UnitaryProtocol) (hw : w.Persists)
-    (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi) (hcap : (Delta : ℝ) ≤ cap + 3 * Real.pi)
+    (hq : ∀ k, lightEnergy (q k).ε (q k).m * τ ≤ Real.pi) (hcap : (Delta : ℝ) ≤ cap + 3 * Real.pi)
+    (hr : 0 ≤ reserve) : (slotNucleon n q τ hτ cap reserve w).Persists :=
+  nucleon_persists (fun i => q (n.content i)) τ hτ _ cap reserve w hw
+    (HadronForm.coverBinding_coherent hc) (fun i => hq (n.content i)) hcap hr
+
+/-- One up record and one down record parametrize both compositions. -/
+theorem proton_neutron_bindings
+    (q : Quark → LightParams) (τ : ℝ) (hτ : 0 < τ) (cap reserve : ℝ)
+    (w : AdmittedExecution ℝ UnitaryProtocol) (hw : w.Persists)
+    (hq : ∀ k, lightEnergy (q k).ε (q k).m * τ ≤ Real.pi) (hcap : (Delta : ℝ) ≤ cap + 3 * Real.pi)
     (hr : 0 ≤ reserve) :
-    (nucleon q τ hτ (HadronForm.coverBinding HadronSubstrate.Composite.proton) cap reserve w).Persists ∧
-      (nucleon q τ hτ (HadronForm.coverBinding HadronSubstrate.Composite.neutron) cap reserve w).Persists :=
-  ⟨closed_nucleon_persists _ HadronForm.proton_closes q τ hτ cap reserve w hw hq hcap hr,
-    closed_nucleon_persists _ HadronForm.neutron_closes q τ hτ cap reserve w hw hq hcap hr⟩
+    (slotNucleon .proton q τ hτ cap reserve w).Persists ∧
+      (slotNucleon .neutron q τ hτ cap reserve w).Persists :=
+  ⟨closed_nucleon_persists .proton HadronForm.proton_closes q τ hτ cap reserve w hw hq hcap hr,
+    closed_nucleon_persists .neutron HadronForm.neutron_closes q τ hτ cap reserve w hw hq hcap hr⟩
 
 end HadronAction.NucleonInterface

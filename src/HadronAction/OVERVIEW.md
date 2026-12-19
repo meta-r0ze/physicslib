@@ -8,7 +8,7 @@ Open work is in [TODO](TODO.md).
 |---|---|---|
 | `HadronForm` | catalogue switches (`Closes`, `Charged`, `lineParts`, signed `downContent`), cover returns and the pair-run identity, support dimension of closed/open holds | physical closure, half-step service and ledger allocation |
 | `ClosedHold` | `admitted_covers`, bounded `regulates_forced`, cone cardinality | physical displacement law and owned surface; zero flux alone is insufficient |
-| `NucleonInterface` | conditional cone allocation, phase partition and capacity bound; label identities; zero-incident transfer | actual parts, whole, binding, capacity and readout |
+| `NucleonInterface` | conditional cone allocation, phase partition and capacity bound; label identities; zero-incident transfer | light parameters, whole, capacity and readout |
 | `EventPassages` | owner/constituent passage counts and conditional event probabilities | physical crossing admission and independent weights |
 
 The execution exposes switches and cover returns. The prices for the hold,
@@ -35,6 +35,10 @@ The support tier in ParticleConstants, "line", is distinct from one principal-ph
 identification theta = ParticleConstants row / Delta, the strange, charm and bottom rows exceed one line.
 ParticleConstants `ReadoutScale` preserves common-scale colour ratios; colour isolation does not prove that
 constituent work vanishes or that an external probe must read M/3.
+
+`NucleonInterface.slot_catalogue` identifies the ordered colour slots with
+the composite used for closure. `slotNucleon` uses one mass and motion per
+quark type. The general allocation still serves `NeutronTransition`.
 
 ## What the parts derive for the whole (review 2026-12-18)
 
