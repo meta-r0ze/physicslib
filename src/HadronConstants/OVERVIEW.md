@@ -39,26 +39,36 @@ forces Sigma*−Sigma = Xi*−Xi. A joint service law or an additional spin-depe
 needed to avoid that constraint. The proposed common nine-level baryon reservation and its
 occupation are not established by independent-pair encoding bounds.
 
-## Ledger placement audit
+## Review (2026-12-18)
 
-The nested rules constrain interactions between systems; they are not additional physical
-records just because they have names. A subsystem needs six pillars of its own only when an
-actual persisting record is specified. The following are proposed placements, not six-pillar
-certificates.
+**One mass, four write-ups.** The nucleon mass is written as a formula (`CompositeMasses`), as
+template plus rest (`HadronRest`, `HadronTemplate`), as system rows (`NucleonLedger`) and as a base
+on the cone (`NucleonBase`). The meson masses are written in `CompositeMasses`, `HadronRest`,
+`MesonMasses` and `MesonLines`. The nucleon Toll and Margin terms appear three times. The planned
+`CompositeTemplate` is the one canonical row; the other write-ups become theorems about it or go.
 
-| Row | System and role | What is established / what is missing |
-|---|---|---|
-| Nucleon `hold = Delta^2` | whole occupied region; Capacity account shared by parts and additional interface work | cone cardinality and conditional total phase; physical work distribution missing |
-| `reference = -1/D` | shared colour reference; Capacity allocation subject to reversible readout | symmetric share under supplied total/symmetry; funded credit and row identification remain readings |
-| `covering = -pi D` | binding Protocol saving in an owned boundary | scalar covering identity and split booking; physical execution, baseline and removed work still required |
-| `boundary` | proposed content/electric response, to be constrained by Impedance Matching | the interface Admissible inequality does not derive these coefficients or locate content work |
-| `binding` | proposed Toll/Margin residual work | signed cell terms are not duration/feedback laws and do not supply the cone's phase |
-| `HadronForm.lineCost` | proposed extra constituent/interface allocation | direction-register cardinality and two returns do not force the factor 1/2 |
-| kaon additional `strangeStep` | additional proposed account outside `template` and `Rest` | identity restores the full coefficient chi+sigma; not a proved spin credit |
-| `HadronRest` fields | residual coefficients, ownership not yet selected | field names and algebra do not assign whole/part/interface pillars |
-| cell `line + upkeep` | algebraic substrate budget decomposition | maximum allowed line phase does not prove occupied saturation |
-| `TollGovernor` emission/cycle names | finite event weights and symmetric credits | not the whole's Toll floor or Governor recurrence |
-| whole record | collective update with all six pillars if it persists | supplied `w`; no hadron-specific spin/demand/Map/Governor instance |
+**Subsystems and pillars** (as in ParticleConstants `RowTemplate`):
+
+| Subsystem | Nucleon term | Pillar | State |
+| --- | --- | --- | --- |
+| A. Capacity Partitioning | hold Δ² (closed) or χ + σℓ/2 cells (open) | Capacity | Derived from the parts (HadronAction `Closes`, `ClosedHold`) |
+| B. Reversible Encoding | colour and spin record | Map | No mass term; `SpinFlip` prices the spin pattern relative to N and π |
+| C. Impedance Matching | reference −1/D | Rule-1 credit | Symmetric share derived; funding open |
+| C. Impedance Matching | covering −πD | Protocol | Derived: the ud pair's run (`residual_is_pair_run`) |
+| C. Impedance Matching | binding: n · tollTerm − marginTerm / j | Toll, Margin | **Selected by data** (`CompositeMassPulls`: proton 5, 2; neutron 3, 1) |
+| C. Impedance Matching | boundary: −α(D + 1/D) (p), σ/2 (n) | charge load, content | Named |
+
+Before this review `NucleonLedger` listed the reference and covering under Encoding and the
+binding under Capacity; the particle rows book all of them in C.
+
+**What carries real structure.** The closure switch, the hold, the covering and the reference
+share come from the parts. `SpinFlip` prices eight baryons and five mesons from N and π with one
+pair rule (Λ −0.15%, Σ −0.41%, Σ* +0.21%, Ξ +1.11%, Δ +1.42%). `ColemanGlashow` shows that any
+one-body plus pairwise rule passes the Coleman–Glashow test, so that test cannot choose among them.
+
+**What is per-hadron.** The meson rests (−χσ, the chiral leak, σ, D, Dσ, Dπ, −1/√2, the charge
+loads) and the nucleon binding and boundary terms. Each must come from the template or be marked
+not derived (TODO §0).
 
 ## Template identities and preserved values
 
