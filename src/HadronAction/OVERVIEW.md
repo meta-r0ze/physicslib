@@ -10,6 +10,7 @@ Open work is in [TODO](TODO.md).
 | `LightContent` | unsigned light d and conjugate count across the catalogue | content price |
 | `HadronForm` | catalogue switches (`Closes`, `Charged`, `lineParts`, signed `downContent`), cover returns and the pair-run identity, support dimension of closed/open holds | physical closure, half-step service and ledger allocation |
 | `ClosedHold` | `admitted_covers`, bounded `regulates_forced`, cone cardinality | physical displacement law and owned surface; zero flux alone is insufficient |
+| `PionExecution` | open-cover obstruction (`open_cover_not_coherent`, `pion0_cover_not_coherent`), two-part common clock, induced π⁰ whole (`pion0_linked`, `pion0_pillars`) and conditional persistence (`pion0_persists`) | the meson binding Protocol |
 | `NucleonInterface` | conditional cone allocation, phase partition and capacity bound; label identities; zero-incident transfer | light parameters, capacity and rest calibration |
 | `InterfaceBilling` | bounded-debt phase bill, sharp line capacity and clock-preserving interface visits | independent lines and local service realization |
 | `NucleonInventory` | mode and cover steps, ranked local attribution and partition | stream synchronization, extra service word and prices |

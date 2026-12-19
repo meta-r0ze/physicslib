@@ -54,6 +54,7 @@ These are services on the refresh; see ParticleSubstrate TODO "Service schedule 
 
 ## 3. Mesons
 
-- π⁰: build its two-part execution and inventory (no interface line, see "Part occupancy").
-  Charged mesons: the net-flux service is the interface line carrying the charged returns; build
+- π⁰ execution built (PionExecution: induced whole, pion0_linked, pion0_pillars). Open: the meson
+  binding Protocol (the cover binding is excluded, open_cover_not_coherent), then π⁺'s interface
+  line. Charged mesons: the net-flux service is the interface line carrying the charged returns; build
   its local update. K: the moving s̄ line and its service word.
