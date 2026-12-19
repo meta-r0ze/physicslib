@@ -29,6 +29,17 @@ relative to neutral upkeep, its frequency, payer and reuse of held services.
 Derive its event currency and distinguish any line-dependent content from
 the shared loop load. Signed down content cannot separate charge at fixed
 baryon number (`ElectricReader.quark_balance`, `meson_read_tie`).
+Reduced (2026-12-19) with readings the library already cites: the charged term is the count of
+valid colour returns of the whole's electric reading, one electron unit each. State identity
+(`StateIdentity.validReturns`) with "a held reading is paid once per valid return"
+(ParticleConstants `MassHop.held_return_counts`, the rule behind tau's χ, b's σ, c's 1); the
+electric reading is colour-blind, so every held colour state is a valid return
+(`PairSubRecord.held_on_all_colours`); per-payload refresh reaches them all (HadronSubstrate
+`ColourReturns`). Charged lepton 1 (the unit), q q̄ meson 9 (π⁺ − π⁰ = 9 − (σ−χ)α/χ, 4.5934 MeV).
+Baryon: the colour candidates of the whole (1 for the antisymmetric singlet); `PairSubRecord`
+has no three-part candidate space yet. Consequence: K⁺ and p carry the term (+9, and +1 if the
+baryon count is 1), so their content terms change by the same amount and the six values stay.
+Per extra d the content is then 0 (π), 3.531 (N), 16.69 (K): it depends on the hold type.
 
 - **Nucleons.** Proton −(D+1/D)α, σ Toll legs, −1/χ Margin; neutron (σ−χ) Toll legs, σ/2.
   Separate content and electric response by physical work.

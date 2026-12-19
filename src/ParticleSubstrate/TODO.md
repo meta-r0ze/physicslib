@@ -41,20 +41,13 @@ premises of records that run on the automaton, not open pillars of the automaton
   (`TickRegistration`), and so does the owner of each operation (`OperationalBilling`).
   Blocked on it: the neutral comparison drive (ParticleConstants, neutrino rows), the composite
   charge-reader cost (HadronConstants §1, `ElectricReader`), and the muon's unbooked registration
-  toll (ParticleConstants, muon). Lead to test, not adopted: a charged record re-establishes its
-  electric reading on every valid return (`StateIdentity`); under a colour-blind readout the
-  returns are the held colour states (E8Action `PairSubRecord`: 1 singlet, 3 q q, 9 q q̄), each a
-  distinct landing, so `TickRegistration` counts one event per return per refresh, and one event
-  per refresh is one electron unit (`RefreshCost`, `RowRecord.serial_unit_iff`). Checks: electron
-  1 (the unit), neutrino 0 (no reader), π⁺ − π⁰ = 9 − (σ−χ)α/χ (4.5934 MeV, data 4.5936). It
-  predicts +9 for K⁺ and +3 for p, so their content terms change (`ElectricReader.meson_read_tie`
-  then needs the line-part switch). Orbit check (HadronSubstrate `ColourReturns`): colour refresh
-  is per payload (E8Constants `GaugeLedgers`), and per-payload exchanges reach all 9 q q̄ states in
-  one step; a common exchange would split them 3 + 6. Missing step: a PM rule that a held reading
-  registers once per reachable landing (the tau row uses the same quantifier: a held region covers
-  every admitted history, `MassHop.third_lifetime_is_refresh`). Open for baryons: per-payload
-  exchanges reach all 27 colour triples, while `PairSubRecord` counts antisymmetric pair states
-  (3); which count a charged baryon's reading lands on decides the proton's term (27 or 3).
+  toll (ParticleConstants, muon). For charged records the count is already a cited reading:
+  state identity (`StateIdentity.validReturns`) with "a held reading is paid once per valid
+  return" (ParticleConstants `MassHop.held_return_counts`, the rule behind tau's χ, b's σ, c's 1).
+  The electric reading is colour-blind, so every held colour state is a valid return
+  (E8Action `PairSubRecord.held_on_all_colours`: 1 singlet, 9 q q̄). Per-payload colour refresh
+  reaches them all (HadronSubstrate `ColourReturns`). See HadronConstants TODO §1 for the
+  consequences; the neutral drive and the muon toll stay open.
 
 ## Named premises (not worked unless a value needs them)
 
