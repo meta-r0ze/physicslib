@@ -20,4 +20,16 @@ theorem kaon_content :
     Nat.cast_one, Nat.cast_zero, ↓reduceIte, Nat.one_ne_zero]
   ring
 
+/-- PM-5's pion MAP reading removes one event per wire-boundary
+incidence. Given its one flip per cycle and label symmetry, the leak
+is forced by ChannelShares.unitShare_symmetric for either light loop. -/
+theorem pion_content (f : Fin ChannelShares.quarkChannels → ℝ)
+    (hs : ∀ σ : Equiv.Perm (Fin ChannelShares.quarkChannels), ∀ i, f (σ i) = f i)
+    (ht : ∑ i, f i = 1) (i : Fin ChannelShares.quarkChannels) :
+    (proposed pion0).content = -(Fintype.card (Fin chi × Fin sigma) : ℝ) + f i ∧
+    (proposed pionPlus).content = (proposed pion0).content := by
+  rw [ChannelShares.unitShare_symmetric f hs ht i,
+    show Fintype.card (Fin chi × Fin sigma) = chi * sigma by decide +kernel]
+  simp [proposed, pion0_open, pionPlus_open, lineParts_pion0, lineParts_pionPlus]
+
 end HadronConstants.CompositeTemplate

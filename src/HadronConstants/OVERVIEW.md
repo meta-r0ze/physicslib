@@ -82,6 +82,8 @@ Margin repair. For a neutral comparison, `NeutralCarriers.repaired_live_cannot_r
 and `NodeLaws.reference_drive_free` leave the drive open even at fixed
 transmission. The ratio six still assumes common transmission and the banked allocation.
 
+`pion_content` uses PM-5’s MAP intersection (one credit per boundary–wire incidence) and one symmetric flip per cycle. `ChannelShares.unitShare_symmetric` determines the individual share. The cardinality alone supplies neither event.
+
 **Subsystems and pillars** (as in ParticleConstants `RowTemplate`):
 
 | Subsystem | Nucleon term | Pillar | State |

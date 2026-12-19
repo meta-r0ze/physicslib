@@ -8,7 +8,7 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 - **Kaon branch ownership.** Identify which services the moving line
   shares with the light partner, including the directional half-step and
   whether the crossed loop price includes all nine electric returns.
-- **Pion.** Identify the intersection credit and flip workload.
+- **Pion.** Derive the PM-5 intersection credit and one flip workload locally.
 - **Nucleons.** Identify the content service and Margin repair domain.
 - **Λ.** Establish the closed line-bearing interface.
 
