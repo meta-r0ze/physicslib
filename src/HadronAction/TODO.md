@@ -12,9 +12,10 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   wire flux, colour refresh, repairs and any pair-spin operations. Link
   those operations to content, repair domains and the Toll currency.
   π⁰ and π⁺ now have refresh inventories and the π⁺ interface line's symbolic
-  colour-return word (`MesonInventory`). Open: which ticks the nine returns occupy
-  and whether the refresh landing is paid as the ninth return; extend the inventory
-  to K and Λ with their own part executions.
+  colour-return word (`MesonInventory`); K⁺ and K⁰ now have seven-line executions
+  and inventory (`KaonExecution`). Open: which ticks the nine returns occupy and
+  whether the refresh landing is paid as the ninth return; the owner of K's
+  `D(σ−π)+1/√2` content residual and the s̄ direction-register service word; Λ.
 - **Common schedule.** Derive the refresh schedule on the calibrated root tick before reading
   f = 1/Δ. Count primitive events from one time-tagged inventory. Encoding levels, cone points
   and line equivalents are different counts.
@@ -58,8 +59,10 @@ These are services on the refresh; see ParticleSubstrate TODO "Service schedule 
 - **Binding.** The light open q q̄ binding is derived (`PionExecution.openPairBinding`): its
   coupling is the q↔q̄ symmetric flip share `ChannelShares.unitShare` (the same object as the
   pion content flip, `pion_content_flip_coupling`), and it is coherent
-  (`openPairBinding_coherent`). Open: the nucleon binding overhead and strange-meson binding
-  Protocols (K's s̄ exchange/service word).
+  (`openPairBinding_coherent`). The kaon binding is derived too (`KaonExecution.strangeExchangeBinding`):
+  its coupling is `ChannelShares.halfTurnShare = π/14 = CKM.s12` (`halfTurnShare_eq_s12`), the
+  same object as K⁰'s `−χ·halfTurnShare` content term (`kaon0_content_binding_coupling`). Open:
+  the nucleon binding overhead and Λ's binding/service word.
 
 ## 3. Mesons
 

@@ -131,7 +131,7 @@ theorem pairStage_clock (q : Fin 2 → E8Action.Execution.MovingRecord.LightPara
     split <;> exact pair_slot_time q τ hτ _ i
   by_cases hk : k < 2
   · simp only [hk, ↓reduceIte]
-    unfold pairClock
+    rw [pairClock_eq_min]
     rw [hs, hs]
     have hlt0 : (rank 0).val < 2 := (rank 0).isLt
     have hlt1 : (rank 1).val < 2 := (rank 1).isLt
@@ -143,7 +143,7 @@ theorem pairStage_clock (q : Fin 2 → E8Action.Execution.MovingRecord.LightPara
     have he (i : Fin 2) : (rank i).val < k := by
       have := (rank i).isLt
       omega
-    unfold pairClock
+    rw [pairClock_eq_min]
     rw [hs, hs]
     simp [he]
 
@@ -221,7 +221,7 @@ theorem pionPlus_persists (q : Fin 2 → E8Action.Execution.MovingRecord.LightPa
     (hfit : ov ≤ Real.pi + (2 * Real.pi - ∑ i, lightEnergy (q i).ε (q i).m * τ)) :
     (pionPlusExecution q τ hτ ov hov d hd θ hθ).Persists :=
   pairExecution_persists q τ hτ (pionPlusInterface ov hov) d hd θ hθ hπ hq
-    (by simpa [pionPlusInterface, pairInterfaceWithCapacity] using hfit) rfl rfl rfl rfl
+    (by simpa [pionPlusInterface, pairInterfaceWithCapacity, lineInterfaceWithCapacity] using hfit) rfl rfl rfl rfl
 
 /-! ## One interface line and its clock preservation -/
 

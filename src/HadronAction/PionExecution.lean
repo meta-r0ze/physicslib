@@ -91,99 +91,205 @@ theorem openPairBinding_coherent : openPairBinding.Coherent :=
     (lightMode_both 1 HadronSubstrate.ChannelShares.unitShare unitShare_ne_zero)
     unitShare_ne_zero
 
-/-! ## Two-part slots and the common clock -/
+/-! ## Slots and the common clock for any number of parts -/
+
+/-- The mode records of `n` line parts. -/
+def lineParts {n : ℕ} (q : Fin n → E8Action.Execution.MovingRecord.LightParams) (τ : ℝ)
+    (hτ : 0 < τ) (i : Fin n) := (q i).record τ hτ
+
+theorem lineParts_demand {n : ℕ} (q : Fin n → E8Action.Execution.MovingRecord.LightParams)
+    (τ : ℝ) (hτ : 0 < τ) (i : Fin n) :
+    (lineParts q τ hτ i).model.demand = lightEnergy (q i).ε (q i).m * τ := rfl
+
+abbrev LineSlots (n : ℕ) := Fin n → ℕ × (Fin 2 → ℂ)
+
+/-- The last tick completed by every slot: the minimum over the `n` slot clocks. On the orbit all
+projections agree. -/
+noncomputable def lineClock {n : ℕ} [NeZero n] (x : LineSlots n) : ℕ :=
+  letI : Nonempty (Fin n) := ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne n)⟩⟩
+  Finset.univ.inf' Finset.univ_nonempty (fun i => (x i).1)
+
+theorem lineClock_le {n : ℕ} [NeZero n] (x : LineSlots n) (i : Fin n) :
+    lineClock x ≤ (x i).1 := by
+  unfold lineClock
+  exact Finset.inf'_le (fun j => (x j).1) (Finset.mem_univ i)
+
+theorem lineClock_eq_const {n : ℕ} [NeZero n] (x : LineSlots n) (t : ℕ)
+    (h : ∀ i, (x i).1 = t) : lineClock x = t := by
+  unfold lineClock
+  let _ : Nonempty (Fin n) := ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne n)⟩⟩
+  apply le_antisymm
+  · exact Finset.inf'_le (fun j => (x j).1) (Finset.mem_univ 0) |>.trans (le_of_eq (h 0))
+  · exact Finset.le_inf' Finset.univ_nonempty (fun j => (x j).1)
+      (fun j _ => by rw [h j])
+
+theorem lineClock_onto {n : ℕ} [NeZero n] : Function.Surjective (lineClock (n := n)) := by
+  intro t
+  refine ⟨fun _ => (t, 0), ?_⟩
+  exact lineClock_eq_const _ t (fun _ => rfl)
+
+section
+variable {n : ℕ} [NeZero n] (q : Fin n → LightParams) (τ : ℝ) (hτ : 0 < τ)
+
+theorem lineClock_step (x : LineSlots n) :
+    lineClock (jointTick (lineParts q τ hτ) x) = lineClock x + 1 := by
+  let _ : Nonempty (Fin n) := ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne n)⟩⟩
+  obtain ⟨i, hi, hmin⟩ := Finset.exists_mem_eq_inf' (s := Finset.univ)
+    (f := fun j => (x j).1) Finset.univ_nonempty
+  have hcoord (j : Fin n) :
+      ((jointTick (lineParts q τ hτ) x) j).1 = (x j).1 + 1 := rfl
+  unfold lineClock
+  rw [show (fun j => ((jointTick (lineParts q τ hτ) x) j).1) =
+      (fun j => (x j).1 + 1) by funext j; exact hcoord j]
+  apply le_antisymm
+  · have hle := Finset.inf'_le (fun j => (x j).1 + 1) (Finset.mem_univ i)
+    rw [hmin]
+    exact hle
+  · rw [hmin]
+    exact Finset.le_inf' Finset.univ_nonempty (fun j => (x j).1 + 1) (fun j _ => by
+      have hj := Finset.inf'_le (fun j => (x j).1) (Finset.mem_univ j)
+      rw [hmin] at hj
+      exact Nat.succ_le_succ hj)
+
+theorem lineClock_lumpable : Lumpable (jointTick (lineParts q τ hτ)) lineClock := by
+  intro x y he
+  exact (lineClock_step q τ hτ x).trans
+    ((congrArg Nat.succ he).trans (lineClock_step q τ hτ y).symm)
+
+def lineAtTick (t : ℕ) : LineSlots n :=
+  (jointTick (lineParts q τ hτ))^[t] (jointStart (lineParts q τ hτ))
+
+omit [NeZero n] in
+theorem line_slot_time (t : ℕ) (i : Fin n) : (lineAtTick q τ hτ t i).1 = t := by
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    unfold lineAtTick
+    rw [Function.iterate_succ_apply']
+    exact congrArg Nat.succ ih
+
+theorem line_clock_time (t : ℕ) : lineClock (lineAtTick q τ hτ t) = t :=
+  lineClock_eq_const _ t (fun i => line_slot_time q τ hτ t i)
+
+end
+
+/-! ## The two-part specialization -/
 
 /-- The two actual mode records, in slot order. -/
 def pairParts (q : Fin 2 → E8Action.Execution.MovingRecord.LightParams) (τ : ℝ) (hτ : 0 < τ)
-    (i : Fin 2) := (q i).record τ hτ
+    (i : Fin 2) := lineParts q τ hτ i
 
-abbrev PairSlots := Fin 2 → ℕ × (Fin 2 → ℂ)
+abbrev PairSlots := LineSlots 2
 
-/-- The last tick completed by both slots. Minimum is the symmetric extension to skew tuples used
-here. On the orbit both projections agree. -/
-def pairClock (x : PairSlots) : ℕ := min (x 0).1 (x 1).1
+/-- The last tick completed by both slots (the `n = 2` case of `lineClock`). -/
+def pairClock (x : PairSlots) : ℕ := lineClock x
+
+theorem pairClock_eq_min (x : PairSlots) : pairClock x = min (x 0).1 (x 1).1 := by
+  let _ : Nonempty (Fin 2) := ⟨⟨0, by decide⟩⟩
+  unfold pairClock lineClock
+  apply le_antisymm
+  · exact le_min (Finset.inf'_le (fun j => (x j).1) (Finset.mem_univ 0))
+      (Finset.inf'_le (fun j => (x j).1) (Finset.mem_univ 1))
+  · exact Finset.le_inf' Finset.univ_nonempty (fun i => (x i).1) (fun i _ => by
+      fin_cases i
+      · exact min_le_left _ _
+      · exact min_le_right _ _)
 
 theorem pairParts_demand (q : Fin 2 → E8Action.Execution.MovingRecord.LightParams)
     (τ : ℝ) (hτ : 0 < τ) (i : Fin 2) :
     (pairParts q τ hτ i).model.demand = lightEnergy (q i).ε (q i).m * τ := rfl
 
-theorem pair_clock_onto : Function.Surjective pairClock := by
-  intro t
-  exact ⟨fun _ => (t, 0), by simp [pairClock]⟩
+theorem pair_clock_onto : Function.Surjective pairClock := lineClock_onto
 
 section
 variable (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
 
 theorem pair_clock_step (x : PairSlots) :
-    pairClock (jointTick (pairParts q τ hτ) x) = pairClock x + 1 := by
-  change min ((x 0).1 + 1) ((x 1).1 + 1) = pairClock x + 1
-  unfold pairClock
-  omega
+    pairClock (jointTick (pairParts q τ hτ) x) = pairClock x + 1 :=
+  lineClock_step q τ hτ x
 
-theorem pair_clock_lumpable : Lumpable (jointTick (pairParts q τ hτ)) pairClock := by
-  intro x y he
-  exact (pair_clock_step q τ hτ x).trans
-    ((congrArg Nat.succ he).trans (pair_clock_step q τ hτ y).symm)
+theorem pair_clock_lumpable : Lumpable (jointTick (pairParts q τ hτ)) pairClock :=
+  lineClock_lumpable q τ hτ
 
-def pairAtTick (t : ℕ) : PairSlots :=
-  (jointTick (pairParts q τ hτ))^[t] (jointStart (pairParts q τ hτ))
+def pairAtTick (t : ℕ) : PairSlots := lineAtTick q τ hτ t
 
-theorem pair_slot_time (t : ℕ) (i : Fin 2) : (pairAtTick q τ hτ t i).1 = t := by
-  induction t with
-  | zero => rfl
-  | succ t ih =>
-    unfold pairAtTick
-    rw [Function.iterate_succ_apply']
-    exact congrArg Nat.succ ih
+theorem pair_slot_time (t : ℕ) (i : Fin 2) : (pairAtTick q τ hτ t i).1 = t :=
+  line_slot_time q τ hτ t i
 
-theorem pair_clock_time (t : ℕ) : pairClock (pairAtTick q τ hτ t) = t := by
-  simp [pairClock, pair_slot_time]
+theorem pair_clock_time (t : ℕ) : pairClock (pairAtTick q τ hτ t) = t :=
+  line_clock_time q τ hτ t
 
 end
 
-/-! ## The interface and the pair execution -/
+/-! ## The interface and the n-part execution -/
 
-/-- The pair interface: overhead `ov`, own capacity `cap`, no incident flux. -/
-def pairInterfaceWithCapacity (ov : ℝ) (hov : 0 ≤ ov) (cap : ℝ) :
-    PersistenceMechanics.Execution.Interface 2 (Fin 2) :=
+/-- An `n`-part interface: overhead `ov`, own capacity `cap`, no incident flux. -/
+def lineInterfaceWithCapacity {n : ℕ} [NeZero n] (ov : ℝ) (hov : 0 ≤ ov) (cap : ℝ) :
+    PersistenceMechanics.Execution.Interface n (Fin n) :=
   { overhead := ov, overhead_nonneg := hov, capacity := cap, label := id, ref := 0,
     incident := 0, reserve := 0, source := 1, load := 1 }
+
+/-- The pair interface: the `n = 2` case of `lineInterfaceWithCapacity`. -/
+def pairInterfaceWithCapacity (ov : ℝ) (hov : 0 ≤ ov) (cap : ℝ) :
+    PersistenceMechanics.Execution.Interface 2 (Fin 2) :=
+  lineInterfaceWithCapacity ov hov cap
 
 /-- π⁰ has no interface line: capacity `0`. -/
 def pairInterface (ov : ℝ) (hov : 0 ≤ ov) :
     PersistenceMechanics.Execution.Interface 2 (Fin 2) :=
   pairInterfaceWithCapacity ov hov 0
 
-/-- A two-part light-pair execution on the common clock: the derived open-pair binding
-`openPairBinding`, the supplied interface and the rest whole. π⁰ and π⁺ share this construction. -/
+/-- An `n`-part light-line execution on the common clock: `n` parts, the supplied binding, the
+supplied interface and the rest whole. π (n = 2) and K (n = 7) share this construction. -/
+def lineExecution {n : ℕ} [NeZero n] (q : Fin n → LightParams) (τ : ℝ) (hτ : 0 < τ)
+    (binding : UnitaryProtocol) (iface : PersistenceMechanics.Execution.Interface n (Fin n))
+    (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) :=
+  ofCoarse (lineParts q τ hτ) binding iface lineClock lineClock_onto
+    (lineClock_lumpable q τ hτ) (RestExecution.trace θ)
+    (RestExecution.model (RestProtocol.actualRestProtocol d hd) θ hθ)
+    (fun t => congrArg (RestExecution.trace θ) (line_clock_time q τ hτ t).symm)
+
+/-- A two-part light-pair execution: the `n = 2` case with the derived open-pair binding. -/
 def pairExecution (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
     (iface : PersistenceMechanics.Execution.Interface 2 (Fin 2))
     (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) :=
-  ofCoarse (pairParts q τ hτ) openPairBinding iface pairClock pair_clock_onto
-    (pair_clock_lumpable q τ hτ) (RestExecution.trace θ)
-    (RestExecution.model (RestProtocol.actualRestProtocol d hd) θ hθ)
-    (fun t => congrArg (RestExecution.trace θ) (pair_clock_time q τ hτ t).symm)
+  lineExecution q τ hτ openPairBinding iface d hd θ hθ
 
 /-- The π⁰ execution with an induced whole on the pair's common clock and no interface line. -/
 def pion0Execution (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
     (ov : ℝ) (hov : 0 ≤ ov) (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) :=
   pairExecution q τ hτ (pairInterface ov hov) d hd θ hθ
 
+theorem lineExecution_linked {n : ℕ} [NeZero n] (q : Fin n → LightParams) (τ : ℝ)
+    (hτ : 0 < τ) (binding : UnitaryProtocol)
+    (iface : PersistenceMechanics.Execution.Interface n (Fin n))
+    (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) :
+    (lineExecution q τ hτ binding iface d hd θ hθ).WholeLinked :=
+  ofCoarse_linked (lineParts q τ hτ) binding iface lineClock lineClock_onto
+    (lineClock_lumpable q τ hτ) (RestExecution.trace θ)
+    (RestExecution.model (RestProtocol.actualRestProtocol d hd) θ hθ)
+    (fun t => congrArg (RestExecution.trace θ) (line_clock_time q τ hτ t).symm)
+
 theorem pairExecution_linked (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
     (iface : PersistenceMechanics.Execution.Interface 2 (Fin 2))
     (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) :
     (pairExecution q τ hτ iface d hd θ hθ).WholeLinked :=
-  ofCoarse_linked (pairParts q τ hτ) openPairBinding iface pairClock
-    pair_clock_onto (pair_clock_lumpable q τ hτ) (RestExecution.trace θ)
-    (RestExecution.model (RestProtocol.actualRestProtocol d hd) θ hθ)
-    (fun t => congrArg (RestExecution.trace θ) (pair_clock_time q τ hτ t).symm)
+  lineExecution_linked q τ hτ openPairBinding iface d hd θ hθ
+
+theorem lineExecution_pillars {n : ℕ} [NeZero n] (q : Fin n → LightParams) (τ : ℝ)
+    (hτ : 0 < τ) (binding : UnitaryProtocol)
+    (iface : PersistenceMechanics.Execution.Interface n (Fin n))
+    (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi) :
+    let m := (lineExecution q τ hτ binding iface d hd θ hθ).whole.model
+    Capacity m ∧ Margin m ∧ Map m ∧ Protocol m ∧ Toll m ∧ Governor m :=
+  RestExecution.restExecution_six_pillars _ (RestProtocol.actualRestProtocol_coherent d hd) θ hθ hπ
 
 theorem pairExecution_pillars (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
     (iface : PersistenceMechanics.Execution.Interface 2 (Fin 2))
     (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi) :
     let m := (pairExecution q τ hτ iface d hd θ hθ).whole.model
     Capacity m ∧ Margin m ∧ Map m ∧ Protocol m ∧ Toll m ∧ Governor m :=
-  RestExecution.restExecution_six_pillars _ (RestProtocol.actualRestProtocol_coherent d hd) θ hθ hπ
+  lineExecution_pillars q τ hτ openPairBinding iface d hd θ hθ hπ
 
 theorem pion0_linked (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
     (ov : ℝ) (hov : 0 ≤ ov) (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) :
@@ -199,8 +305,39 @@ theorem pion0_pillars (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
 
 /-! ## Persistence -/
 
-/-- **A light-pair execution persists** with the derived open binding, given part phase bounds
-and the fit of the interface overhead in capacity plus the two parts' slack. -/
+/-- **An `n`-part line execution persists** with a coherent binding, given part phase bounds and
+the fit of the interface overhead in capacity plus the `n` parts' slack. -/
+theorem lineExecution_persists {n : ℕ} [NeZero n]
+    (q : Fin n → LightParams) (τ : ℝ) (hτ : 0 < τ) (binding : UnitaryProtocol)
+    (iface : PersistenceMechanics.Execution.Interface n (Fin n))
+    (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ)
+    (hb : binding.Coherent) (hπ : θ ≤ Real.pi)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi)
+    (hfit : iface.overhead ≤ iface.capacity +
+      ((n : ℝ) * Real.pi - ∑ i, lightEnergy (q i).ε (q i).m * τ))
+    (hinc : iface.incident = 0) (hres : iface.reserve = 0)
+    (hsrc : iface.source = 1) (hload : iface.load = 1) :
+    (lineExecution q τ hτ binding iface d hd θ hθ).Persists := by
+  have hpart : ∀ i, ((lineExecution q τ hτ binding iface d hd θ hθ).part i).Persists := fun i =>
+    RestExecution.restExecution_persists _
+      (movingProtocol_coherent (q i).ε (q i).m _ (q i).hε _ _ (q i).hm) _ _ (hq i)
+  have hslack : (lineExecution q τ hτ binding iface d hd θ hθ).slack =
+      (n : ℝ) * Real.pi - ∑ i, lightEnergy (q i).ε (q i).m * τ := by
+    unfold CompositeExecution.slack
+    rw [Finset.sum_sub_distrib]
+    change (∑ _i : Fin n, (Real.pi : ℝ)) -
+        (∑ i : Fin n, lightEnergy (q i).ε (q i).m * τ) =
+      (n : ℝ) * Real.pi - ∑ i : Fin n, lightEnergy (q i).ε (q i).m * τ
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  refine ⟨hpart, hb, ?_, ?_,
+    RestProtocol.rest_record_persists d hd θ hθ hπ⟩
+  · rw [hslack]
+    exact hfit
+  · change ImpedanceMatching.Admissible iface.incident iface.reserve iface.source iface.load
+    rw [hinc, hres, hsrc, hload]
+    exact HadronAction.NucleonInterface.no_flux_admissible 0 1 1 le_rfl
+
+/-- **A light-pair execution persists** with the derived open binding. -/
 theorem pairExecution_persists
     (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
     (iface : PersistenceMechanics.Execution.Interface 2 (Fin 2))
@@ -212,23 +349,11 @@ theorem pairExecution_persists
     (hinc : iface.incident = 0) (hres : iface.reserve = 0)
     (hsrc : iface.source = 1) (hload : iface.load = 1) :
     (pairExecution q τ hτ iface d hd θ hθ).Persists := by
-  have hpart : ∀ i, ((pairExecution q τ hτ iface d hd θ hθ).part i).Persists := fun i =>
-    RestExecution.restExecution_persists _
-      (movingProtocol_coherent (q i).ε (q i).m _ (q i).hε _ _ (q i).hm) _ _ (hq i)
-  have hslack : (pairExecution q τ hτ iface d hd θ hθ).slack =
-      2 * Real.pi - ∑ i, lightEnergy (q i).ε (q i).m * τ := by
-    unfold CompositeExecution.slack
-    rw [Finset.sum_sub_distrib]
-    congr 1
-    change (∑ _i : Fin 2, (Real.pi : ℝ)) = 2 * Real.pi
-    simp
-  refine ⟨hpart, openPairBinding_coherent, ?_, ?_,
-    RestProtocol.rest_record_persists d hd θ hθ hπ⟩
-  · rw [hslack]
-    exact hfit
-  · change ImpedanceMatching.Admissible iface.incident iface.reserve iface.source iface.load
-    rw [hinc, hres, hsrc, hload]
-    exact HadronAction.NucleonInterface.no_flux_admissible 0 1 1 le_rfl
+  have hfit2 : iface.overhead ≤ iface.capacity +
+      (((2 : ℕ) : ℝ) * Real.pi - ∑ i, lightEnergy (q i).ε (q i).m * τ) := by
+    simpa using hfit
+  exact lineExecution_persists q τ hτ openPairBinding iface d hd θ hθ
+    openPairBinding_coherent hπ hq hfit2 hinc hres hsrc hload
 
 /-- **The π⁰ execution persists** with its derived binding, given part phase bounds and the fit of
 the binding overhead in the two parts' slack. No binding input remains. -/
@@ -240,6 +365,7 @@ theorem pion0_persists
     (hfit : ov ≤ 2 * Real.pi - ∑ i, lightEnergy (q i).ε (q i).m * τ) :
     (pion0Execution q τ hτ ov hov d hd θ hθ).Persists :=
   pairExecution_persists q τ hτ (pairInterface ov hov) d hd θ hθ hπ hq
-    (by simpa [pairInterface, pairInterfaceWithCapacity] using hfit) rfl rfl rfl rfl
+    (by simpa [pairInterface, pairInterfaceWithCapacity, lineInterfaceWithCapacity] using hfit)
+    rfl rfl rfl rfl
 
 end HadronAction.PionExecution

@@ -5,9 +5,13 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 
 ## 1. Rests to derive
 
-- **Kaon branch ownership.** Identify which services the moving line
-  shares with the light partner, including the directional half-step and
-  whether the crossed loop price includes all nine electric returns.
+- **Kaon branch ownership.** The binding coupling is derived (`HadronAction.KaonExecution.strangeExchangeBinding`,
+  `halfTurnShare = π/14 = CKM.s12`; `kaon0_content_binding_coupling`); K⁺'s charged line bills
+  the nine returns less the loop load (`kaonPlus_interface_per_refresh_eq`), but a charged-only
+  line is insufficient for `kaonPlusOverhead` (`kaonPlus_charged_line_only_insufficient`).
+  `kaon_content` decomposes into `kaonContentResidual = D(σ−π)+1/√2` (unowned), charged returns
+  (interface), and `−χ·J.re` (binding). Open: the owner/price of `kaonContentResidual`, the split
+  of the seven line indices into χ base vs σ register, and the s̄ direction-register service word.
 - **Pion.** Derive the PM-5 intersection credit and one flip workload locally. The flip share is
   already the coupling of the light open q q̄ binding (`HadronAction.PionExecution.openPairBinding`,
   `pion_content_flip_coupling`). The π⁰ refresh inventory matches the row

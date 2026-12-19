@@ -1,6 +1,7 @@
 import E8Substrate.ProtocolToll
 import HadronAction.LightContent
 import HadronAction.PionExecution
+import HadronAction.KaonExecution
 import HadronConstants.CompositeTemplate
 
 namespace HadronConstants.CompositeTemplate
@@ -76,5 +77,45 @@ theorem pion_content_flip_coupling (f : Fin ChannelShares.quarkChannels → ℝ)
   · rw [hc, hflip, hJ]
     simp
   · rw [hJ, hflip]
+
+/-- **The K⁰ content half-turn term is the kaon binding coupling.** The `−χ · halfTurnShare` term
+of K⁰'s content uses the same object as `HadronAction.KaonExecution.strangeExchangeBinding.J`. -/
+theorem kaon0_content_binding_coupling :
+    (proposed kaon0).content =
+      -(E8Substrate.E8Values.sigma : ℝ) +
+        (E8Substrate.E8Values.D : ℝ) * (E8Substrate.E8Values.sigma : ℝ) -
+        (E8Substrate.E8Values.chi : ℝ) *
+          (HadronAction.KaonExecution.strangeExchangeBinding).J.re := by
+  have hJ : (HadronAction.KaonExecution.strangeExchangeBinding).J =
+      (HadronSubstrate.ChannelShares.halfTurnShare : ℂ) :=
+    HadronAction.KaonExecution.strangeExchangeBinding_coupling
+  rw [hJ]
+  simp only [Complex.ofReal_re]
+  norm_num [proposed, kaon0_open, lineParts_kaon0,
+    HadronAction.HadronForm.charged_switches.2.2.2.2.2]
+  ring
+
+/-- The part of the kaon content difference not owned by the current binding/interface inventory. -/
+noncomputable def kaonContentResidual : ℝ :=
+  (E8Substrate.E8Values.D : ℝ) *
+    ((E8Substrate.E8Values.sigma : ℝ) - Real.pi) + 1 / Real.sqrt 2
+
+/-- **Owners of the kaon content difference.** `kaon_content` splits into the unowned residual
+`D(σ−π)+1/√2`, the charged-return term on the interface line, and `−χ·J.re` on the binding
+coupling. -/
+theorem kaon_content_owner_decomp :
+    (proposed kaon0).content - (proposed kaonPlus).content =
+      kaonContentResidual + chargedReturns kaonPlus -
+        (E8Substrate.E8Values.chi : ℝ) *
+          (HadronAction.KaonExecution.strangeExchangeBinding).J.re := by
+  obtain ⟨_, _, hk, hp, _⟩ := lightDown_catalogue
+  have hdiff : ((lightDown kaon0 : ℝ) - lightDown kaonPlus) = 1 := by
+    simp [hk, hp]
+  have hJ : (HadronAction.KaonExecution.strangeExchangeBinding).J =
+      (HadronSubstrate.ChannelShares.halfTurnShare : ℂ) :=
+    HadronAction.KaonExecution.strangeExchangeBinding_coupling
+  rw [kaon_content, hdiff, hJ]
+  simp only [one_mul, Complex.ofReal_re, kaonContentResidual]
+  ring
 
 end HadronConstants.CompositeTemplate
