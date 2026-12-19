@@ -535,7 +535,7 @@ HadronTransitions
     value   = [0.177100000000000000, 0.179600000000000000] dimensionless
     theorem = HadronTransitions.TauHadronic.be_undressed_bounds
     decay   = electronic branching fraction; tau -> e nu nubar / all; massless pair dressing h, strange dimension-two correction, non-perturbative remainder; undressed or uniformly dressed first-row CKM reading; B_mu/B_e from TauLeptonic
-    note    = undressed first-row CKM reading (|Vud|=c12 c13, |Vus|=s12 c13); includes m_s(m_tau) in [0.087,0.109] GeV, the dimension-two series 1+5.33a+46a^2 with c3 in [0,92], and delta_NP in [-0.010,0]; neither reading is canonical
+    note    = supplied StrongDressing QCD coefficients and alpha_s(m_tau); undressed first-row CKM reading (|Vud|=c12 c13, |Vus|=s12 c13); includes m_s(m_tau) in [0.087,0.109] GeV, the dimension-two series 1+5.33a+46a^2 with c3 in [0,92], and delta_NP in [-0.010,0]; neither reading is canonical
     comparison = PDG 2024 tau electronic branching fraction 17.82(4)%; the same reference is used for both CKM readings
     exp  = 0.178200000000 ± 0.000400000000  (pdg_2024)
     diff = 0.000150000000
@@ -544,7 +544,7 @@ HadronTransitions
     value   = [0.177100000000000000, 0.179800000000000000] dimensionless
     theorem = HadronTransitions.TauHadronic.be_dressed_bounds
     decay   = electronic branching fraction; tau -> e nu nubar / all; massless pair dressing h, strange dimension-two correction, non-perturbative remainder; undressed or uniformly dressed first-row CKM reading; B_mu/B_e from TauLeptonic
-    note    = dressed first-row CKM reading (q|Vud|, q|Vus|, q^2=515/516); same strange and non-perturbative inputs as the undressed row; neither reading is canonical
+    note    = supplied StrongDressing QCD coefficients and alpha_s(m_tau); dressed first-row CKM reading (q|Vud|, q|Vus|, q^2=515/516); same strange and non-perturbative inputs as the undressed row; neither reading is canonical
     comparison = PDG 2024 tau electronic branching fraction 17.82(4)%; the same reference is used for both CKM readings
     exp  = 0.178200000000 ± 0.000400000000  (pdg_2024)
     diff = 0.000250000000
@@ -553,7 +553,7 @@ HadronTransitions
     value   = [3.599000000000000000, 3.671000000000000000] dimensionless
     theorem = HadronTransitions.TauHadronic.RtauUndressed_bounds
     decay   = inclusive hadronic width ratio; tau -> hadrons / tau -> e nu nubar; massless pair dressing h, strange dimension-two correction through the last known order, next term bounded, delta_NP interval; undressed or uniformly dressed first-row CKM reading
-    note    = undressed first-row CKM reading; R_tau = 3h(|Vud|^2+|Vus|^2) + 3h|Vus|^2 delta_ms + delta_NP; h in [1.207,1.226]
+    note    = supplied StrongDressing QCD coefficients and alpha_s(m_tau); undressed first-row CKM reading; R_tau = 3h(|Vud|^2+|Vus|^2) + 3h|Vus|^2 delta_ms + delta_NP; h in [1.207,1.226]
     comparison = PDG 2024 inclusive R_tau = 3.64(12); the same reference is used for both CKM readings
     exp  = 3.640000000000 ± 0.012000000000  (pdg_2024)
     diff = -0.005000000000
@@ -562,7 +562,7 @@ HadronTransitions
     value   = [3.592000000000000000, 3.664200000000000000] dimensionless
     theorem = HadronTransitions.TauHadronic.RtauDressed_bounds
     decay   = inclusive hadronic width ratio; tau -> hadrons / tau -> e nu nubar; massless pair dressing h, strange dimension-two correction through the last known order, next term bounded, delta_NP interval; undressed or uniformly dressed first-row CKM reading
-    note    = dressed first-row CKM reading; same h, delta_ms and delta_NP as the undressed row; q^2=515/516
+    note    = supplied StrongDressing QCD coefficients and alpha_s(m_tau); dressed first-row CKM reading; same h, delta_ms and delta_NP as the undressed row; q^2=515/516
     comparison = PDG 2024 inclusive R_tau = 3.64(12); the same reference is used for both CKM readings
     exp  = 3.640000000000 ± 0.012000000000  (pdg_2024)
     diff = -0.011900000000
@@ -571,7 +571,7 @@ HadronTransitions
     value   = [0.000000000000289000, 0.000000000000293200] s
     theorem = HadronTransitions.TauHadronic.tauLifetime_bounds
     decay   = total lifetime; tau -> all; B_e from the inclusive hadronic width; E8 muon lifetime and tau/muon electronic-width ratio; undressed or uniformly dressed first-row CKM reading
-    note    = undressed first-row CKM reading; tau_tau = B_e tau_mu / (Gamma(tau->e)/Gamma(mu->e)); comparison uses the tau lifetime, not the hadronic partial width
+    note    = supplied StrongDressing QCD coefficients and alpha_s(m_tau); undressed first-row CKM reading; tau_tau = B_e tau_mu / (Gamma(tau->e)/Gamma(mu->e)); comparison uses the tau lifetime, not the hadronic partial width
     comparison = PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings
     exp[1]  = 2.903000e-13 ± 5.000000e-16  (pdg_2024)
     diff[1] = 8.000000e-16
@@ -583,7 +583,7 @@ HadronTransitions
     value   = [0.000000000000289000, 0.000000000000293600] s
     theorem = HadronTransitions.TauHadronic.tauLifetime_bounds
     decay   = total lifetime; tau -> all; B_e from the inclusive hadronic width; E8 muon lifetime and tau/muon electronic-width ratio; undressed or uniformly dressed first-row CKM reading
-    note    = dressed first-row CKM reading; same E8 muon lifetime and universality ratio as the undressed row
+    note    = supplied StrongDressing QCD coefficients and alpha_s(m_tau); dressed first-row CKM reading; same E8 muon lifetime and universality ratio as the undressed row
     comparison = PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings
     exp[1]  = 2.903000e-13 ± 5.000000e-16  (pdg_2024)
     diff[1] = 1.000000e-15
@@ -982,42 +982,42 @@ HadronTransitions
   ✓ tau_be_undressed: model [0.177100000000000000, 0.179600000000000000] dimensionless
       exp 0.178200000000 ± 0.000400000000 (pdg_2024); diff 0.000150000000; σ +0.37
       decay: electronic branching fraction; tau -> e nu nubar / all; massless pair dressing h, strange dimension-two correction, non-perturbative remainder; undressed or uniformly dressed first-row CKM reading; B_mu/B_e from TauLeptonic
-      note: undressed first-row CKM reading (|Vud|=c12 c13, |Vus|=s12 c13); includes m_s(m_tau) in [0.087,0.109] GeV, the dimension-two series 1+5.33a+46a^2 with c3 in [0,92], and delta_NP in [-0.010,0]; neither reading is canonical
+      note: supplied StrongDressing QCD coefficients and alpha_s(m_tau); undressed first-row CKM reading (|Vud|=c12 c13, |Vus|=s12 c13); includes m_s(m_tau) in [0.087,0.109] GeV, the dimension-two series 1+5.33a+46a^2 with c3 in [0,92], and delta_NP in [-0.010,0]; neither reading is canonical
       comparison: PDG 2024 tau electronic branching fraction 17.82(4)%; the same reference is used for both CKM readings
   ✓ tau_be_dressed: model [0.177100000000000000, 0.179800000000000000] dimensionless
       exp 0.178200000000 ± 0.000400000000 (pdg_2024); diff 0.000250000000; σ +0.62
       decay: electronic branching fraction; tau -> e nu nubar / all; massless pair dressing h, strange dimension-two correction, non-perturbative remainder; undressed or uniformly dressed first-row CKM reading; B_mu/B_e from TauLeptonic
-      note: dressed first-row CKM reading (q|Vud|, q|Vus|, q^2=515/516); same strange and non-perturbative inputs as the undressed row; neither reading is canonical
+      note: supplied StrongDressing QCD coefficients and alpha_s(m_tau); dressed first-row CKM reading (q|Vud|, q|Vus|, q^2=515/516); same strange and non-perturbative inputs as the undressed row; neither reading is canonical
       comparison: PDG 2024 tau electronic branching fraction 17.82(4)%; the same reference is used for both CKM readings
   ✓ r_tau_undressed: model [3.599000000000000000, 3.671000000000000000] dimensionless
       exp 3.640000000000 ± 0.012000000000 (pdg_2024); diff -0.005000000000; σ -0.42
       decay: inclusive hadronic width ratio; tau -> hadrons / tau -> e nu nubar; massless pair dressing h, strange dimension-two correction through the last known order, next term bounded, delta_NP interval; undressed or uniformly dressed first-row CKM reading
-      note: undressed first-row CKM reading; R_tau = 3h(|Vud|^2+|Vus|^2) + 3h|Vus|^2 delta_ms + delta_NP; h in [1.207,1.226]
+      note: supplied StrongDressing QCD coefficients and alpha_s(m_tau); undressed first-row CKM reading; R_tau = 3h(|Vud|^2+|Vus|^2) + 3h|Vus|^2 delta_ms + delta_NP; h in [1.207,1.226]
       comparison: PDG 2024 inclusive R_tau = 3.64(12); the same reference is used for both CKM readings
   ✓ r_tau_dressed: model [3.592000000000000000, 3.664200000000000000] dimensionless
       exp 3.640000000000 ± 0.012000000000 (pdg_2024); diff -0.011900000000; σ -1.00
       decay: inclusive hadronic width ratio; tau -> hadrons / tau -> e nu nubar; massless pair dressing h, strange dimension-two correction through the last known order, next term bounded, delta_NP interval; undressed or uniformly dressed first-row CKM reading
-      note: dressed first-row CKM reading; same h, delta_ms and delta_NP as the undressed row; q^2=515/516
+      note: supplied StrongDressing QCD coefficients and alpha_s(m_tau); dressed first-row CKM reading; same h, delta_ms and delta_NP as the undressed row; q^2=515/516
       comparison: PDG 2024 inclusive R_tau = 3.64(12); the same reference is used for both CKM readings
   ~ tau_lifetime_s_undressed: model [0.000000000000289000, 0.000000000000293200] s
       exp 2.903000e-13 ± 5.000000e-16 (pdg_2024); diff 8.000000e-16; σ +1.60
       decay: total lifetime; tau -> all; B_e from the inclusive hadronic width; E8 muon lifetime and tau/muon electronic-width ratio; undressed or uniformly dressed first-row CKM reading
-      note: undressed first-row CKM reading; tau_tau = B_e tau_mu / (Gamma(tau->e)/Gamma(mu->e)); comparison uses the tau lifetime, not the hadronic partial width
+      note: supplied StrongDressing QCD coefficients and alpha_s(m_tau); undressed first-row CKM reading; tau_tau = B_e tau_mu / (Gamma(tau->e)/Gamma(mu->e)); comparison uses the tau lifetime, not the hadronic partial width
       comparison: PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings
   ~ tau_lifetime_s_undressed: model [0.000000000000289000, 0.000000000000293200] s
       exp 2.903000e-13 ± 5.000000e-16 (hflav_2024); diff 8.000000e-16; σ +1.60
       decay: total lifetime; tau -> all; B_e from the inclusive hadronic width; E8 muon lifetime and tau/muon electronic-width ratio; undressed or uniformly dressed first-row CKM reading
-      note: undressed first-row CKM reading; tau_tau = B_e tau_mu / (Gamma(tau->e)/Gamma(mu->e)); comparison uses the tau lifetime, not the hadronic partial width
+      note: supplied StrongDressing QCD coefficients and alpha_s(m_tau); undressed first-row CKM reading; tau_tau = B_e tau_mu / (Gamma(tau->e)/Gamma(mu->e)); comparison uses the tau lifetime, not the hadronic partial width
       comparison: PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings
   ~ tau_lifetime_s_dressed: model [0.000000000000289000, 0.000000000000293600] s
       exp 2.903000e-13 ± 5.000000e-16 (pdg_2024); diff 1.000000e-15; σ +2.00
       decay: total lifetime; tau -> all; B_e from the inclusive hadronic width; E8 muon lifetime and tau/muon electronic-width ratio; undressed or uniformly dressed first-row CKM reading
-      note: dressed first-row CKM reading; same E8 muon lifetime and universality ratio as the undressed row
+      note: supplied StrongDressing QCD coefficients and alpha_s(m_tau); dressed first-row CKM reading; same E8 muon lifetime and universality ratio as the undressed row
       comparison: PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings
   ~ tau_lifetime_s_dressed: model [0.000000000000289000, 0.000000000000293600] s
       exp 2.903000e-13 ± 5.000000e-16 (hflav_2024); diff 1.000000e-15; σ +2.00
       decay: total lifetime; tau -> all; B_e from the inclusive hadronic width; E8 muon lifetime and tau/muon electronic-width ratio; undressed or uniformly dressed first-row CKM reading
-      note: dressed first-row CKM reading; same E8 muon lifetime and universality ratio as the undressed row
+      note: supplied StrongDressing QCD coefficients and alpha_s(m_tau); dressed first-row CKM reading; same E8 muon lifetime and universality ratio as the undressed row
       comparison: PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings
   ! g_a_nucleon: model [1.284200000000000000, 1.284400000000000000] dimensionless
       exp 1.275400000000 ± 0.001300000000 (pdg_2024); diff 0.008900000000; σ +6.84
