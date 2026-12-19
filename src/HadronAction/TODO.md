@@ -81,5 +81,12 @@ These are services on the refresh; see ParticleSubstrate TODO "Service schedule 
   existing rule counts the reference return itself: charm's count is 1, the reference alone
   (ParticleConstants `MassHop.held_return_counts`; `validReturns` contains `r`). So 9, while
   `TickRegistration` gives 8 transitions; the two count different things. (ii) The ticks used do
-  not enter any price (`Cycle.retiming_total`), so they are not a premise of the row. K: the
-  moving s̄ line and its service word; the strange exchange is not the light `unitShare` flip.
+  not enter any price (`Cycle.retiming_total`), so they are not a premise of the row.
+- Kaon review (2026-12-19): `KaonExecution.kaon_held_valid_returns` derives that the moving s̄'s
+  held orientation and direction register do not separate colour states, so K⁺ keeps 9 charged
+  returns; the binding is `strangeExchangeBinding` (half-turn share, not the light `unitShare`
+  flip). Consistent re-booking of the shared binding coupling and charge load into both kaon rows
+  is proved in HadronConstants (`kaon_content_eq_shared_add`, `kaon_rebooked_boundary*`), but it
+  changes the K⁰/K⁺ rest values, so it is recorded and not committed. Open: commit or reject that
+  value change, the owner/price of the residual `D(σ−π)+1/√2` content term, and the s̄
+  direction-register service word. Λ remains open.

@@ -12,17 +12,20 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   `kaon_content` decomposes into `kaonContentResidual = D(σ−π)+1/√2` (unowned), charged returns
   (interface), and `−χ·J.re` (binding). Open: the owner/price of `kaonContentResidual`, the split
   of the seven line indices into χ base vs σ register, and the s̄ direction-register service word.
-- **Kaon review (2026-12-19).** Both kaons run the same `strangeExchangeBinding`
-  (`kaonPlusExecution`, `kaon0Execution`), but the proposed contents book its coupling −χ·J only
-  in K⁰ (`kaon0_content_binding_coupling`); K⁺ carries Dπ − 1/√2 instead. A binding shared by both
-  must appear in both rows, so the split in `kaon_content_owner_decomp` assigns a shared operation
-  to one hadron, and `kaonContentResidual` (≈ 8.14) is partly that artifact. With every shared
-  term equal in both kaons (hold, strange step, binding) and the charged term on K⁺, the only
-  kaon-specific term is the content per extra light d, 16.69 m_e, against 3.5 (N) and 0 (π).
-  These per-d values have no common pattern, so the proposed kaon contents look like per-hadron
-  allocations (paper readings), not structure. Review them as an error/constraint check before
-  deriving an owner. Hint only: lattice puts the kaon's electromagnetic splitting near half the
-  pion's, so check whether a moving line part changes the kaon's valid colour returns.
+- **Kaon review (2026-12-19).** Checked. The moving s̄'s held readings (`HadronForm.heldReading`
+  orientation, the `σ=5` direction register) do not depend on the colour state
+  (`KaonExecution.kaon_held_valid_returns`), so K⁺'s valid colour-return count remains **9** and
+  the charged term is unchanged (`chargedReturns_kaonPlus`). The shared binding coupling
+  `−χ·halfTurnShare` and shared open charge load `−α(σ−χ)/χ` must both appear in both kaon rows;
+  the old contrast `kaon_content_owner_decomp` books the binding only in K⁰. Re-booking both rows
+  consistently forces a value change (not committed):
+  K⁰ rest 14.5512 → 16.6810 (+2.1298), K⁺ rest 6.8483 → 8.5403 (+1.6919);
+  row masses change by the same amounts. The consistent content per extra light d is
+  `kaonContentPerLightD = D(σ−π)+1/√2+chargedReturns` ≈ 17.141 (old content slope 16.692).
+  Per-extra-light-d values remain 0 (π), 3.5 (N), 17.141 (K): no single rule exists from the
+  switches. Unconstrained proposed kaon coefficients: `Dπ`, `−1/√2`, `Dσ`, `−σ` (all four are
+  free entries of `CompositeTemplate.proposed`). Decision on committing the re-booked values is
+  open because it changes K⁰/K⁺ masses; no data tuning was applied.
 - **Pion.** Derive the PM-5 intersection credit and one flip workload locally. The flip share is
   already the coupling of the light open q q̄ binding (`HadronAction.PionExecution.openPairBinding`,
   `pion_content_flip_coupling`). The π⁰ refresh inventory matches the row

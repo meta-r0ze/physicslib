@@ -118,4 +118,193 @@ theorem kaon_content_owner_decomp :
   simp only [one_mul, Complex.ofReal_re, kaonContentResidual]
   ring
 
+/-- The shared kaon binding coupling per refresh: `−χ·halfTurnShare`. -/
+noncomputable def kaonSharedBinding : ℝ :=
+  -(E8Substrate.E8Values.chi : ℝ) * HadronSubstrate.ChannelShares.halfTurnShare
+
+/-- The shared open-meson charge load per refresh: `−(σ−χ)α/χ`. -/
+noncomputable def kaonSharedChargeLoad : ℝ :=
+  -(((E8Substrate.E8Values.sigma : ℝ) - E8Substrate.E8Values.chi) /
+      E8Substrate.E8Values.chi) * E8Constants.Values.alpha
+
+/-- The kaon content per extra light d after the shared binding and charge load are separated. -/
+noncomputable def kaonContentPerLightD : ℝ :=
+  kaonContentResidual + chargedReturns Composite.kaonPlus
+
+theorem kaon_boundary0_eq :
+    HadronConstants.CompositeTemplate.boundary Composite.kaon0
+      (HadronConstants.CompositeTemplate.proposed Composite.kaon0) =
+        (HadronConstants.CompositeTemplate.proposed Composite.kaon0).content := by
+  simp [HadronConstants.CompositeTemplate.boundary,
+    HadronAction.HadronForm.charged_switches.2.2.2.2.2]
+
+theorem kaon0_content_eq_shared :
+    (proposed kaon0).content =
+      -(E8Substrate.E8Values.sigma : ℝ) +
+        (E8Substrate.E8Values.D : ℝ) * (E8Substrate.E8Values.sigma : ℝ) +
+        kaonSharedBinding := by
+  rw [kaon0_content_binding_coupling]
+  unfold kaonSharedBinding
+  rw [HadronAction.KaonExecution.strangeExchangeBinding_coupling]
+  simp only [Complex.ofReal_re]
+  ring
+
+theorem kaonPlus_boundary_eq :
+    HadronConstants.CompositeTemplate.boundary Composite.kaonPlus
+      (HadronConstants.CompositeTemplate.proposed Composite.kaonPlus) =
+        -(E8Substrate.E8Values.sigma : ℝ) +
+          (E8Substrate.E8Values.D : ℝ) * Real.pi - 1 / Real.sqrt 2 +
+          kaonSharedChargeLoad := by
+  unfold kaonSharedChargeLoad
+  simp only [HadronConstants.CompositeTemplate.boundary,
+    HadronConstants.CompositeTemplate.chargedReturns_kaonPlus,
+    HadronConstants.CompositeTemplate.proposed,
+    HadronAction.HadronForm.kaonPlus_open,
+    HadronAction.HadronForm.lineParts_kaonPlus,
+    HadronAction.HadronForm.charged_switches.2.2.2.2.1,
+    ↓reduceIte, Nat.one_ne_zero]
+  ring
+
+/-- Old content difference = shared binding + content per light d. -/
+theorem kaon_content_eq_shared_add :
+    (proposed kaon0).content - (proposed kaonPlus).content =
+      kaonSharedBinding + kaonContentPerLightD := by
+  have h := kaon_content_owner_decomp
+  have hB : kaonSharedBinding =
+      -(E8Substrate.E8Values.chi : ℝ) *
+        (HadronAction.KaonExecution.strangeExchangeBinding).J.re := by
+    unfold kaonSharedBinding
+    rw [HadronAction.KaonExecution.strangeExchangeBinding_coupling]
+    simp
+  unfold kaonContentPerLightD
+  rw [h, hB]
+  ring
+
+/-- Consistent re-booked rest (boundary) for K⁰: shared hold/strange terms are in `open_cells`,
+shared binding and charge load are here, then the content per extra light d. -/
+noncomputable def kaonRebookedBoundary0 : ℝ :=
+  kaonSharedBinding + kaonSharedChargeLoad + kaonContentPerLightD
+
+/-- Consistent re-booked rest (boundary) for K⁺: same shared operations, charged term. -/
+noncomputable def kaonRebookedBoundaryPlus : ℝ :=
+  kaonSharedBinding + kaonSharedChargeLoad + chargedReturns Composite.kaonPlus
+
+theorem kaon_rebooked_boundary_diff :
+    kaonRebookedBoundary0 - kaonRebookedBoundaryPlus = kaonContentResidual := by
+  unfold kaonRebookedBoundary0 kaonRebookedBoundaryPlus kaonContentPerLightD
+  ring
+
+theorem kaon_rebooked_boundary0_change :
+    kaonRebookedBoundary0 -
+        HadronConstants.CompositeTemplate.boundary Composite.kaon0
+          (HadronConstants.CompositeTemplate.proposed Composite.kaon0) =
+      kaonSharedChargeLoad + chargedReturns Composite.kaonPlus +
+        (E8Substrate.E8Values.sigma : ℝ) -
+          (E8Substrate.E8Values.D : ℝ) * Real.pi + 1 / Real.sqrt 2 := by
+  rw [kaon_boundary0_eq, kaon0_content_eq_shared]
+  unfold kaonRebookedBoundary0 kaonContentPerLightD kaonContentResidual
+  ring
+
+theorem kaon_rebooked_boundaryPlus_change :
+    kaonRebookedBoundaryPlus -
+        HadronConstants.CompositeTemplate.boundary Composite.kaonPlus
+          (HadronConstants.CompositeTemplate.proposed Composite.kaonPlus) =
+      kaonSharedBinding + chargedReturns Composite.kaonPlus +
+        (E8Substrate.E8Values.sigma : ℝ) -
+          (E8Substrate.E8Values.D : ℝ) * Real.pi + 1 / Real.sqrt 2 := by
+  rw [kaonPlus_boundary_eq]
+  unfold kaonRebookedBoundaryPlus
+  ring
+
+theorem kaon_content_perLightD_eq :
+    kaonContentPerLightD =
+      (E8Substrate.E8Values.D : ℝ) *
+        ((E8Substrate.E8Values.sigma : ℝ) - Real.pi) + 1 / Real.sqrt 2 +
+        chargedReturns Composite.kaonPlus := by
+  unfold kaonContentPerLightD kaonContentResidual
+  ring
+
+/-- The pion content difference per extra light d is zero. -/
+theorem pion_content_perLightD :
+    (proposed pion0).content - (proposed pionPlus).content = 0 := by
+  simp [proposed, pion0_open, pionPlus_open, lineParts_pion0, lineParts_pionPlus]
+
+/-- The nucleon content difference per extra light d is `(σ + χ)/2`. -/
+theorem nucleon_content_perLightD :
+    (proposed neutron).content - (proposed proton).content =
+      ((E8Substrate.E8Values.sigma : ℝ) + E8Substrate.E8Values.chi) / 2 := by
+  obtain ⟨_, _, _, _, hp, hn, _⟩ := lightDown_catalogue
+  have h := nucleon_content.1
+  have hd : (lightDown neutron : ℝ) - lightDown proton = 1 := by
+    rw [hp, hn]; norm_num
+  rw [hd] at h
+  simpa [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq] using h
+
+/-- The common hold + strange-step term of both kaon rows (`(χ + σ)` cells). -/
+noncomputable def kaonSharedHold : ℝ :=
+  ((E8Substrate.E8Values.chi : ℝ) +
+      (E8Substrate.E8Values.sigma : ℝ) *
+        (HadronAction.HadronForm.lineParts Composite.kaonPlus : ℝ)) *
+    E8Substrate.geometricIndex
+
+theorem kaon0_row_eq_shared_add_boundary :
+    CompositeTemplate.row Composite.kaon0 (CompositeTemplate.proposed Composite.kaon0) =
+      kaonSharedHold +
+        CompositeTemplate.boundary Composite.kaon0
+          (CompositeTemplate.proposed Composite.kaon0) := by
+  rw [CompositeTemplate.open_cells (HadronAction.HadronForm.kaon0_open)
+    (CompositeTemplate.proposed Composite.kaon0)]
+  simp [kaonSharedHold, CompositeTemplate.rest, CompositeTemplate.reference,
+    CompositeTemplate.binding, CompositeTemplate.margin, CompositeTemplate.proposed,
+    HadronAction.HadronForm.kaon0_open, HadronAction.HadronForm.lineParts_kaon0,
+    HadronAction.HadronForm.lineParts_kaonPlus]
+
+theorem kaonPlus_row_eq_shared_add_boundary :
+    CompositeTemplate.row Composite.kaonPlus (CompositeTemplate.proposed Composite.kaonPlus) =
+      kaonSharedHold +
+        CompositeTemplate.boundary Composite.kaonPlus
+          (CompositeTemplate.proposed Composite.kaonPlus) := by
+  rw [CompositeTemplate.open_cells (HadronAction.HadronForm.kaonPlus_open)
+    (CompositeTemplate.proposed Composite.kaonPlus)]
+  simp [kaonSharedHold, CompositeTemplate.rest, CompositeTemplate.reference,
+    CompositeTemplate.binding, CompositeTemplate.margin, CompositeTemplate.proposed,
+    HadronAction.HadronForm.kaonPlus_open, HadronAction.HadronForm.lineParts_kaonPlus]
+
+theorem kaon_rebooked_boundaryPlus_change_pos :
+    0 < kaonRebookedBoundaryPlus -
+      CompositeTemplate.boundary Composite.kaonPlus
+        (CompositeTemplate.proposed Composite.kaonPlus) := by
+  rw [kaon_rebooked_boundaryPlus_change]
+  unfold kaonSharedBinding
+  unfold HadronSubstrate.ChannelShares.halfTurnShare
+    HadronSubstrate.ChannelShares.quarkChannels
+  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq]
+  have hpi := Real.pi_lt_d2
+  have hsqrt : (0 : ℝ) < (Real.sqrt 2)⁻¹ := by positivity
+  have hC : CompositeTemplate.chargedReturns Composite.kaonPlus = 9 :=
+    CompositeTemplate.chargedReturns_kaonPlus
+  rw [hC]
+  norm_num
+  have hlin : 2 * (Real.pi / 14) + 4 * Real.pi < 14 := by nlinarith [hpi]
+  linarith [hsqrt, hlin]
+
+theorem kaon_rebooked_boundary0_change_pos :
+    0 < kaonRebookedBoundary0 -
+      CompositeTemplate.boundary Composite.kaon0
+        (CompositeTemplate.proposed Composite.kaon0) := by
+  rw [kaon_rebooked_boundary0_change]
+  unfold kaonSharedChargeLoad
+  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq]
+  have hpi := Real.pi_lt_d2
+  have hsqrt : (0 : ℝ) < (Real.sqrt 2)⁻¹ := by positivity
+  have ha := E8Constants.Values.alpha_bounds
+  have hC : CompositeTemplate.chargedReturns Composite.kaonPlus = 9 :=
+    CompositeTemplate.chargedReturns_kaonPlus
+  rw [hC]
+  norm_num
+  have hlin : (3 / 2) * E8Constants.Values.alpha +
+      2 * (Real.pi / 14) + 4 * Real.pi < 14 := by
+    nlinarith [hpi, ha.1, ha.2]
+  linarith [hsqrt, hlin]
+
 end HadronConstants.CompositeTemplate

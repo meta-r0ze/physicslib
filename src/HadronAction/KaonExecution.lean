@@ -3,6 +3,7 @@ import HadronAction.MesonInventory
 import HadronAction.InterfaceBilling
 import HadronSubstrate.ChannelShares
 import HadronSubstrate.StrangeCarrier
+import PersistenceMechanics.StateIdentity
 import E8Action.Execution.MovingRecord
 import Mathlib.Analysis.Real.Pi.Bounds
 
@@ -254,5 +255,75 @@ theorem kaonInterfaceOps_preserves_clock (q : Fin 7 → LightParams) (τ : ℝ) 
     (classifiedCycle (kaonInterfaceOps p hp) lineClock
       (fun _ => lineAtTick q τ hτ 0) (fun _ => lineAtTick q τ hτ 0)).owner op = false := by
   simp [classifiedCycle]
+
+
+/-! ## Valid returns with all the kaon's held readings -/
+
+open E8Constants.CarrierDirectionRegister in
+/-- A candidate state of a line-bearing meson: colour pair, line orientation, direction. -/
+abbrev KaonConfig :=
+  HadronAction.MesonInventory.ColourState × Bool × E8Constants.CarrierDirectionRegister.Direction
+
+theorem heldReading_kaonPlus :
+    HadronAction.HadronForm.heldReading HadronSubstrate.Composite.kaonPlus = id := by
+  unfold HadronAction.HadronForm.heldReading
+  simp [HadronAction.HadronForm.kaonPlus_open]
+
+theorem heldReading_kaon0 :
+    HadronAction.HadronForm.heldReading HadronSubstrate.Composite.kaon0 = id := by
+  unfold HadronAction.HadronForm.heldReading
+  simp [HadronAction.HadronForm.kaon0_open]
+
+/-- The readings K⁺ actually holds: colour-blind electric, the open orientation
+(`heldReading kaonPlus = id`) and the s̄ direction register. -/
+def kaonHeldReading :
+    KaonConfig → Unit × Bool × E8Constants.CarrierDirectionRegister.Direction :=
+  fun x => ((), HadronAction.HadronForm.heldReading HadronSubstrate.Composite.kaonPlus x.2.1,
+    x.2.2)
+
+/-- **The valid colour returns of K⁺ are still nine.** The orientation and direction readings
+do not depend on the colour state, so over each held non-colour state all nine q q̄ colour states
+remain valid: the held readings of a line-bearing open meson do not separate colour states. -/
+theorem kaon_held_valid_returns
+    (r : HadronAction.MesonInventory.ColourState)
+    (d : E8Constants.CarrierDirectionRegister.Direction) :
+    let S := PersistenceMechanics.StateIdentity.validReturns kaonHeldReading
+      (Finset.univ : Finset KaonConfig)
+      ((r, true, d) : KaonConfig)
+    S.card = 9 ∧ (S.image Prod.fst).card = 9 := by
+  intro S
+  have hS : S = Finset.univ.filter (fun x : KaonConfig =>
+      x.2.1 = true ∧ x.2.2 = d) := by
+    ext x
+    rcases x with ⟨c, o, dd⟩
+    simp [S, PersistenceMechanics.StateIdentity.validReturns, kaonHeldReading,
+      heldReading_kaonPlus]
+  have hprod : S = (Finset.univ : Finset HadronAction.MesonInventory.ColourState) ×ˢ
+      ({true} : Finset Bool) ×ˢ ({d} : Finset E8Constants.CarrierDirectionRegister.Direction) := by
+    ext x
+    rcases x with ⟨c, o, dd⟩
+    constructor
+    · intro h
+      have h' : o = true ∧ dd = d := by
+        simpa [hS] using h
+      simp [h'.1, h'.2.symm]
+    · intro h
+      have h' : o = true ∧ d = dd := by
+        simpa using h
+      simpa [hS] using And.intro h'.1 h'.2.symm 
+  constructor
+  · rw [hprod]
+    simp [HadronAction.MesonInventory.ColourState]
+  · have himg : S.image Prod.fst =
+        (Finset.univ : Finset HadronAction.MesonInventory.ColourState) := by
+      ext c
+      constructor
+      · intro _; exact Finset.mem_univ c
+      · intro _
+        have hx : ((c, true, d) : KaonConfig) ∈ S := by
+          simp [hS]
+        exact Finset.mem_image.mpr ⟨((c, true, d) : KaonConfig), hx, rfl⟩
+    rw [himg]
+    simp [HadronAction.MesonInventory.ColourState]
 
 end HadronAction.KaonExecution
