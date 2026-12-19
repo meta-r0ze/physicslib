@@ -84,6 +84,8 @@ transmission. The ratio six still assumes common transmission and the banked all
 
 `pion_content` uses PM-5’s MAP intersection (one credit per boundary–wire incidence) and one symmetric flip per cycle. `ChannelShares.unitShare_symmetric` determines the individual share. The cardinality alone supplies neither event.
 
+`nucleon_content` recovers (σ+χ)/2 per extra d in the zero-line pair. PM-5 assigns σ/2 to n and no extra net content to p. Removing the booked proton return fixes −1. Extending that slope to closed line-bearing records is unproved.
+
 **Subsystems and pillars** (as in ParticleConstants `RowTemplate`):
 
 | Subsystem | Nucleon term | Pillar | State |

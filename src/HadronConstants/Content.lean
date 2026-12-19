@@ -32,4 +32,15 @@ theorem pion_content (f : Fin ChannelShares.quarkChannels → ℝ)
     show Fintype.card (Fin chi × Fin sigma) = chi * sigma by decide +kernel]
   simp [proposed, pion0_open, pionPlus_open, lineParts_pion0, lineParts_pionPlus]
 
+/-- The closed zero-line slope is conditional on PM-5's bare totals.
+The proton has no residual in that total after binding. Charging its
+single return separately therefore subtracts one from content. -/
+theorem nucleon_content :
+    (proposed neutron).content - (proposed proton).content =
+      ((lightDown neutron : ℝ) - lightDown proton) * ((sigma : ℝ) + chi) / 2 ∧
+    (proposed proton).content + chargedReturns proton = 0 := by
+  obtain ⟨_, _, _, _, hp, hn, _⟩ := lightDown_catalogue
+  norm_num [proposed, neutron_closes, proton_closes, charged_switches.1,
+    charged_switches.2.1, hp, hn, chargedReturns_proton, sigma, chi]
+
 end HadronConstants.CompositeTemplate
