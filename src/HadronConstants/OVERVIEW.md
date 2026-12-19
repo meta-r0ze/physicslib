@@ -85,8 +85,8 @@ transmission. The ratio six still assumes common transmission and the banked all
 | B. Reversible Encoding | colour and spin record | Map | No mass term; `SpinFlip` prices the spin pattern relative to N and π |
 | C. Impedance Matching | reference −1/D | Rule-1 credit | Symmetric share derived; funding open |
 | C. Impedance Matching | covering −πD | Protocol | Derived: the ud pair's run (`residual_is_pair_run`) |
-| C. Impedance Matching | binding: n · tollTerm − marginTerm / j | Toll, Margin | **Selected by data** (`CompositeMassPulls`: proton 5, 2; neutron 3, 1) |
-| C. Impedance Matching | charged term: one electron unit per valid colour return of the electric reading | Rule-1 hold (state identity) | Derived for π (`pion_charged_returns`: 9); counts known for p (1, `PairSubRecord.baryon_held_on_one`) and K (9), not yet carried in their rows |
+| C. Impedance Matching | binding: n · tollTerm − marginTerm / j | Toll, Margin | Legs reduced to cited readings (`nucleon_binding_legs`: position wires 3, plus boundary wires 2 when charged); Margin divisor open (data-selected 2, 1) |
+| C. Impedance Matching | charged term: one electron unit per valid colour return of the electric reading | Rule-1 hold (state identity) | In the row for every charged composite (`chargedReturns`: p 1, π⁺ 9, K⁺ 9; `pion_charged_returns`) |
 | C. Impedance Matching | charge load −α(σ−χ)/χ (open), −α(D + 1/D) (p) | charge load | Cited PM-5 readings |
 | C. Impedance Matching | content: σ/2 (n), meson terms | content | Named; per extra light d after the charged term: π 0, N 3.531, K 16.69, so it depends on the hold type |
 

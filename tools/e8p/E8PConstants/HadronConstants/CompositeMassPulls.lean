@@ -79,7 +79,7 @@ theorem proton_counts (k j : ℕ) (hj : 0 < j) :
         E8Substrate.Values.marginTerm E8Substrate.baseline / j -
         (5 * E8Substrate.Values.tollTerm E8Substrate.baseline -
           E8Substrate.Values.marginTerm E8Substrate.baseline / 2)) := by
-    simp only [protonWith, proton, row, rest, binding, margin, boundary, proposed,
+    simp only [protonWith, proton, row, rest, binding, margin, boundary, proposed, chargedReturns_proton,
       proton_closes, charged_switches.1, ↓reduceIte, Int.cast_natCast,
       E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq, Nat.cast_ofNat]
     ring

@@ -70,16 +70,15 @@ The nucleon Toll and Margin coefficients were selected by matching data
 def proposed (x : Composite) : ProposedCoefficients :=
   if Closes x then
     if Charged x then
-      { tollLegs := sigma, marginDivisor := chi, chargeLoad := -((D : ℝ) + 1 / D) }
+      { tollLegs := sigma, marginDivisor := chi, content := -1, chargeLoad := -((D : ℝ) + 1 / D) }
     else
       { tollLegs := (sigma : ℤ) - chi, marginDivisor := 1, content := (sigma : ℝ) / 2 }
   else
     let load := -(((sigma : ℝ) - chi) / chi)
     if lineParts x = 0 then
-      { content := -((chi : ℝ) * sigma) + ChannelShares.unitShare +
-          (if Charged x then (sigma : ℝ) + D else 0), chargeLoad := load }
+      { content := -((chi : ℝ) * sigma) + ChannelShares.unitShare, chargeLoad := load }
     else
-      { content := -(sigma : ℝ) + (if Charged x then (D : ℝ) * Real.pi - 1 / Real.sqrt 2
+      { content := -(sigma : ℝ) + (if Charged x then (D : ℝ) * Real.pi - 1 / Real.sqrt 2 - 9
           else (D : ℝ) * sigma - (chi : ℝ) * ChannelShares.halfTurnShare), chargeLoad := load }
 
 def reference (x : Composite) : ℝ := if Closes x then Units.inverseD else 0
@@ -90,8 +89,27 @@ def margin (p : ProposedCoefficients) : ℝ :=
 def binding (p : ProposedCoefficients) : ℝ :=
   p.tollLegs * E8Substrate.tollTerm E8Substrate.baseline + margin p
 
+/-- **The charged term**: one electron unit per valid colour return of a charged whole's
+electric reading. The reading is colour-blind, so every held colour state is a valid return
+(`PairSubRecord.held_on_all_colours`), and a held reading is paid once per valid return
+(ParticleConstants `MassHop.held_return_counts`, from `StateIdentity`). Closed (three quarks):
+`PairSubRecord.baryonColourStates = 1`; open (q q̄): `quarkAntiquarkPairStates = 9`. -/
+def chargedReturns (x : Composite) : ℝ :=
+  if Closes x then (E8Action.PairSubRecord.baryonColourStates : ℝ)
+  else (E8Action.PairSubRecord.quarkAntiquarkPairStates : ℝ)
+
+theorem chargedReturns_proton : chargedReturns Composite.proton = 1 := by
+  simp [chargedReturns, proton_closes, E8Action.PairSubRecord.baryonColourStates_eq]
+
+theorem chargedReturns_pionPlus : chargedReturns Composite.pionPlus = 9 := by
+  simp [chargedReturns, pionPlus_open, E8Action.PairSubRecord.quarkAntiquarkPairStates_eq]
+
+theorem chargedReturns_kaonPlus : chargedReturns Composite.kaonPlus = 9 := by
+  simp [chargedReturns, kaonPlus_open, E8Action.PairSubRecord.quarkAntiquarkPairStates_eq]
+
+/-- Content, then for a charged whole its valid returns and the charge load. -/
 def boundary (x : Composite) (p : ProposedCoefficients) : ℝ :=
-  p.content + if Charged x then p.chargeLoad * E8Constants.Values.alpha else 0
+  p.content + if Charged x then chargedReturns x + p.chargeLoad * E8Constants.Values.alpha else 0
 
 /-- C after the Protocol credit already in the template. -/
 def rest (x : Composite) (p : ProposedCoefficients) : ℝ :=
@@ -113,21 +131,16 @@ theorem open_cells {x : Composite} (h : ¬ Closes x) (p : ProposedCoefficients) 
 theorem closed_row {x : Composite} (h : Closes x) (p : ProposedCoefficients) :
     row x p = template x + rest x p := by simp [row, h]
 
-/-- **The pion splitting is the charged reading's valid returns.** π⁺ and π⁰ differ only in
-the charge switch here, and the difference of their boundary terms is the nine valid colour
-returns of a colour-blind electric reading (`PairSubRecord.quark_antiquark_held_on_nine`), one
-electron unit each by "held once per valid return" (ParticleConstants
-`MassHop.held_return_counts`), less the charged-loop load. So the proposed `σ + D` is this count.
-The kaon and proton do not yet carry the same term (HadronConstants TODO §1). -/
+/-- **The pion splitting is the charged reading's valid returns.** π⁺ and π⁰ have the same
+content field, so their boundary difference is the nine valid returns (`chargedReturns`) less
+the charged-loop load. The old proposed `σ + D` was this count. -/
 theorem pion_charged_returns :
     boundary Composite.pionPlus (proposed Composite.pionPlus) -
         boundary Composite.pion0 (proposed Composite.pion0) =
-      (E8Action.PairSubRecord.quarkAntiquarkPairStates : ℝ) -
-        ((sigma : ℝ) - chi) / chi * E8Constants.Values.alpha := by
+      9 - ((sigma : ℝ) - chi) / chi * E8Constants.Values.alpha := by
   simp only [boundary, proposed, pionPlus_open, pion0_open, lineParts_pionPlus, lineParts_pion0,
     charged_switches.2.2.1, charged_switches.2.2.2.1, ↓reduceIte, eq_self_iff_true, if_true,
-    if_false, E8Action.PairSubRecord.quarkAntiquarkPairStates_eq, sigma_eq, D_eq]
-  push_cast
+    chargedReturns_pionPlus]
   ring
 
 open ParticleConstants.BoundaryCredits in
@@ -135,8 +148,11 @@ open ParticleConstants.BoundaryCredits in
 The data-selected legs (`CompositeMassPulls`: proton 5, neutron 3) are the substrate's split
 σ = 3 position wires + χ boundary wires (`BoundaryCredits.coordinate_split_counts`,
 `RowTemplate.boundary_wires_are_time`): the neutral nucleon's binding uses the position wires,
-the charged one also the boundary wires that hold its references. This states the match; it does
-not yet derive why charge adds the boundary wires, nor the Margin divisor. -/
+the charged one also the boundary wires. Why charge adds them, from cited readings: a charged
+whole carries net compensating boundary flux (HadronAction `ElectricReader.shell_reading`), and
+a boundary-coupled protocol routes all its flux through the χ = 2 boundary
+(`BoundaryHolonomyOwnsPath`, PM-5); a neutral whole has no such flux. The Margin divisor
+(1 neutral, χ charged) is not derived here (HadronConstants TODO §1). -/
 theorem nucleon_binding_legs :
     (proposed Composite.proton).tollLegs = ((positionWires.card + boundaryWires.card : ℕ) : ℤ) ∧
       (proposed Composite.neutron).tollLegs = ((positionWires.card : ℕ) : ℤ) := by

@@ -41,14 +41,12 @@ The dynamical parts `dPair` and `dWhole` are nonnegative inputs. They are not
 fixed here. These entries do not change the nucleon mass ledger.
 
 This ledger has no separately labelled whole term. That bookkeeping does not prove the whole
-has zero demand: `CompositeExecution.whole` is an independent supplied admitted execution.
+has zero demand. The whole at rest is HadronAction `NucleonInterface.wholeAtRest`.
 `HandoffUpdate.closed` is a split-weight identity, not the missing six-pillar instance.
 
-The boundary row read as content and electromagnetism (a reading under test, HadronConstants TODO §3):
-the neutron's `σ/2` is `D − (σ − χ)/χ` at the E8 values (`neutron_boundary_split`), one more `d`
-(`dContent`, `2.044` MeV) less the proton's leading self-energy (`protonSelfEnergyCount`, `0.766`
-MeV). The charged pion's self-energy count is `σ + D = 9` (`pionSelfEnergyCount_eq`, `4.599` MeV;
-lattice `4.60(20)`).
+The boundary row's charged part is `CompositeTemplate.chargedReturns` (one electron unit per
+valid colour return: proton 1) plus the charge load. An earlier reading (n − p as one more `d`
+of `D` less a proton self-energy `(σ − χ)/χ`) was replaced by it and deleted (git history).
 -/
 
 noncomputable section
@@ -149,42 +147,6 @@ theorem neutron_minus_proton_systems :
   rw [ledger_neutron, ledger_proton, HadronTemplate.neutron_minus_proton]
   simp only [rest, reference, neutron_closes, proton_closes, ↓reduceIte]
   ring
-
-/-! ## The boundary row as content and electromagnetism (reading under test)
-
-HadronConstants TODO §3, "Lead: the boundary row is electromagnetism plus content". Compared with lattice
-QCD+QED, not derived: n − p is one more `d` (content) less the proton's electromagnetic
-self-energy; π⁺ − π⁰ is almost all electromagnetic. -/
-
-/-- Content: one more `d` carrier, `D` electron masses (`2.044` MeV). -/
-def dContent : ℝ := (D : ℝ)
-
-/-- The proton's leading electromagnetic self-energy count, `(σ − χ)/χ` electron masses
-(`0.766` MeV). -/
-def protonSelfEnergyCount : ℝ := ((sigma : ℝ) - (chi : ℝ)) / (chi : ℝ)
-
-/-- The charged pion's electromagnetic self-energy count, `σ + D` electron masses (`4.599` MeV). -/
-def pionSelfEnergyCount : ℝ := (sigma : ℝ) + (D : ℝ)
-
-theorem neutron_boundary_split :
-    boundary neutron (proposed neutron) = dContent - protonSelfEnergyCount := by
-  simp [boundary, proposed, neutron_closes,
-    charged_switches.2.1, dContent, protonSelfEnergyCount, sigma_eq, D_eq, chi_eq]
-  norm_num
-
-theorem boundary_split :
-    boundary neutron (proposed neutron) - boundary proton (proposed proton) =
-      dContent - (protonSelfEnergyCount -
-        E8Constants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ))) := by
-  simp [boundary, proposed, proton_closes, neutron_closes, charged_switches.1,
-    charged_switches.2.1, dContent, protonSelfEnergyCount, sigma_eq, D_eq, chi_eq]
-  ring
-
-theorem pionSelfEnergyCount_eq : pionSelfEnergyCount = 9 := by
-  simp only [pionSelfEnergyCount]
-  rw [sigma_eq, D_eq]
-  norm_num
-
 
 /-! ## The proposed Δ spin increment
 

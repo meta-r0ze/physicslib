@@ -53,17 +53,23 @@ content term per light d by hold type. Note: the signed `downContent` is tied to
   extra `strangeStep` (`CompositeTemplate.lineCost`, `HadronConstants.strangeStep`).
 - **Λ.** Reference, boundary and binding. Keep the public template until a Λ execution exists.
 
-**Binding (Toll legs, Margin) — candidate reading, 2026-12-19.** The data-selected nucleon
-coefficients match the substrate's configuration split σ = 3 position wires + χ boundary (time)
-wires (`BoundaryCredits.configuration_split`, `RowTemplate.boundary_wires_are_time`,
-`MassHop.direction`). Neutron (neutral): σ − χ = 3 legs, the position wires. Proton (charged): σ =
-5 legs, position plus boundary wires, as a charged record's owned boundary keeps its references
-on the boundary wires (tau's rule, `BoundaryCredits.shared_requirements`). Mesons own no boundary
-and pay no binding (consistent with `proposed`). Margin divisor: 1 neutral, χ charged; a reading
-"the correction is shared over the χ boundary wires that hold references" fits but is not yet
-tied to a theorem. To do before adopting: (i) state the leg rule as a function of `Closes` and
-`Charged` in `CompositeTemplate` and prove it reproduces (5, 2) and (3, 1); (ii) find the Margin
-rule in an existing reading or name it. The binding is 5.8e-5 m_e, so it is the last term to settle.
+**Binding (Toll legs, Margin).** Toll legs reduced to cited readings
+(`CompositeTemplate.nucleon_binding_legs`): the substrate's split σ = 3 position wires + χ
+boundary (time) wires; neutral nucleon 3 legs (position), charged 5 (position plus boundary),
+because a charged whole carries net boundary flux (`ElectricReader.shell_reading`) and a
+boundary-coupled protocol routes its flux through the χ boundary (`BoundaryHolonomyOwnsPath`).
+Mesons own no boundary and pay no binding. Open: the Margin divisor (1 neutral, χ charged). A lead
+is parallel routes (admittances add, `HandoffAdmittance`): χ parallel boundary wires divide the
+correction cost by χ; but the same rule would give 3 for the neutral position wires unless
+those act in series. The binding is 5.8e-5 m_e, so it is the last term to settle.
+
+**State of subsystem C after 2026-12-19.** The row carries the charged term for every charged
+composite (`CompositeTemplate.chargedReturns`: p 1, π⁺ 9, K⁺ 9; `pion_charged_returns`); the six
+values are unchanged (the p and K⁺ content fields absorbed −1 and −9). Remaining content per extra
+light d: π 0, N 3.5 = (σ+χ)/2 plus the binding difference, K 16.69. The closed value is a clean
+substrate number and the open one is not, so the kaon content (`Dπ − 1/√2 − 9` against
+`Dσ − χπ/14`) is the first to re-derive. Data hint only: the shared 9 is the Dashen limit for the
+kaon; lattice puts the kaon's electromagnetic splitting near half of it.
 
 ## 2. Spin
 

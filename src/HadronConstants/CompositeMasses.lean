@@ -25,7 +25,8 @@ def neutronWith (k j : ℕ) : ℝ :=
   row Composite.neutron { proposed Composite.neutron with tollLegs := k, marginDivisor := j }
 
 local macro "reduce_mass" : tactic => `(tactic| simp only [proton, neutron, pion0, pionPlus, kaon0, kaonPlus, row, template, hold,
-    covering, lineCost, strangeStep, rest, reference, binding, margin, Int.cast_sub, Int.cast_natCast, Int.cast_zero, boundary, proposed, inverseD,
+    covering, lineCost, strangeStep, rest, reference, binding, margin, chargedReturns_proton,
+    chargedReturns_pionPlus, chargedReturns_kaonPlus, Int.cast_sub, Int.cast_natCast, Int.cast_zero, boundary, proposed, inverseD,
     proton_closes, neutron_closes, pion0_open, pionPlus_open, kaon0_open, kaonPlus_open,
     charged_switches.1, charged_switches.2.1, charged_switches.2.2.1, charged_switches.2.2.2.1,
     charged_switches.2.2.2.2.1, charged_switches.2.2.2.2.2, lineParts_proton, lineParts_neutron,
