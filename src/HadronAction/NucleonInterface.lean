@@ -12,6 +12,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import HadronSubstrate.ChannelShares
 import HadronSubstrate.Units
 import HadronAction.HadronForm
+import E8Action.Execution.RestProtocol
 
 /-!
 # The nucleon as a composite: its binding holds its own lines
@@ -263,5 +264,35 @@ theorem proton_neutron_bindings
       (slotNucleon .neutron q τ hτ cap reserve w).Persists :=
   ⟨closed_nucleon_persists .proton HadronForm.proton_closes q τ hτ cap reserve w hw hq hcap hr,
     closed_nucleon_persists .neutron HadronForm.neutron_closes q τ hτ cap reserve w hw hq hcap hr⟩
+
+/-! ## The whole at rest
+
+Reading (cited): a composite at rest has a collective record that sits on its site, a pure time
+step with no motion. That is the rest execution every record at rest has (E8Action
+`RestExecution`, `RestProtocol.rest_record_six_pillars`): Toll one tick, Governor gain one (the
+update is unitary), Map tolerance π, Margin the site cell, Protocol the rest hop, Capacity π per
+tick. Its eigenphase θ is not booked in the nucleon ledger: the parts and the interface book the
+cone's Δ per tick (`nucleon_phase_partition`). So the whole is no longer an opaque input; its
+remaining inputs are the rest detuning `d` and its own phase θ. -/
+
+/-- The nucleon's whole at rest, as an admitted execution. -/
+def wholeAtRest (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) : AdmittedExecution ℝ UnitaryProtocol :=
+  RestExecution.restExecution (RestProtocol.actualRestProtocol d hd) θ hθ
+
+/-- The whole at rest persists, so it has all six pillars (`AdmittedExecution.six_pillars`). -/
+theorem wholeAtRest_persists (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi) :
+    (wholeAtRest d hd θ hθ).Persists :=
+  RestProtocol.rest_record_persists d hd θ hθ hπ
+
+/-- **Both nucleons persist with a derived whole.** Parts from the slots, binding from closure,
+whole at rest: no supplied execution remains. -/
+theorem proton_neutron_persist_at_rest
+    (q : Quark → LightParams) (τ : ℝ) (hτ : 0 < τ) (cap reserve : ℝ)
+    (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi)
+    (hq : ∀ k, lightEnergy (q k).ε (q k).m * τ ≤ Real.pi) (hcap : (Delta : ℝ) ≤ cap + 3 * Real.pi)
+    (hr : 0 ≤ reserve) :
+    (slotNucleon .proton q τ hτ cap reserve (wholeAtRest d hd θ hθ)).Persists ∧
+      (slotNucleon .neutron q τ hτ cap reserve (wholeAtRest d hd θ hθ)).Persists :=
+  proton_neutron_bindings q τ hτ cap reserve _ (wholeAtRest_persists d hd θ hθ hπ) hq hcap hr
 
 end HadronAction.NucleonInterface

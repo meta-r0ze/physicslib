@@ -38,7 +38,7 @@ The substrate gives each cell the node's six-term impedance α⁻¹ = πΔ + χ 
 | Protocol | −πD covering on a closed hold | −πχ holonomy | Consistent |
 | Toll | n · tollTerm, the node's Toll term (about 1.2e-5) | legs · α/(1−α) per interface leg | Two currencies; may be different events (emission at the composite boundary versus reflection at an interface) |
 | Margin | marginTerm / j, a node term | margin P, the correction cost | Two currencies |
-| Governor | Uniform χ/Δ per-slot credit only | Carried suppression −χσΔ | No feedback instance |
+| Governor | Uniform χ/Δ per-slot credit; the whole at rest has unitary gain one (HadronAction `wholeAtRest`) | Carried suppression −χσΔ | Whole's feedback derived at rest; no mass term |
 
 The nucleon Toll and Margin coefficients (n, j) were selected by data
 (`tools/e8p/.../CompositeMassPulls`: `protonWith`, `neutronWith`). They are not derived.

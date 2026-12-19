@@ -48,9 +48,14 @@ quark type. The general allocation still serves `NeutronTransition`.
 | Capacity | `Closes` from the quarks' closing orientations; closed holds an area (Δ² cone), open holds lines (`ClosedHold`, `closed_hold_card`); Δ phase per tick (`nucleon_phase`); interface capacity above 10π (`nucleon_binding_capacity`) | Capacity value, part masses |
 | Map | Triality readable for three parts, not one (`three_parts_total_readable`); a closed composite holds no orientation (`heldReading_forced`); cover returns 2 closed, 1 open | Drift and tolerance of the whole |
 | Protocol | A closed composite's binding is its coherent cover binding (`coverBinding_coherent`; used by `closed_nucleon_persists`, `proton_neutron_bindings`); −πD is the ud pair's run (`residual_is_pair_run`) | None for closed composites |
-| Margin / interface | Zero incident colour flux admissible (`no_flux_admissible`); a charged proton's flux shells have no cost floor (`proton_flux_no_floor`) | Boundary response |
-| Toll | An event on a coloured part moves two records: G² (`EventPassages`) | The whole's duration floor |
-| Governor | None | Feedback recurrence |
+| Margin / interface | Zero incident colour flux admissible (`no_flux_admissible`); a charged proton's flux shells have no cost floor (`proton_flux_no_floor`); the whole at rest is viable in its site cell (`wholeAtRest`) | Boundary response |
+| Toll | An event on a coloured part moves two records: G² (`EventPassages`); the whole at rest has a one-tick floor (`wholeAtRest`) | The whole's registered step word (ParticleSubstrate TODO, registration step word) |
+| Governor | The whole at rest has a unitary update, gain exactly one (`wholeAtRest`, `UnitaryPillars.feedback_governor`) | None at rest |
+
+`proton_neutron_persist_at_rest`: parts from the slots, binding from closure, whole at rest
+(cited reading: a composite at rest has a collective record on its site, the rest execution of
+E8Action `RestExecution`). No supplied execution remains; the inputs are the light records,
+the capacity, the rest detuning and the whole's own phase θ, which the ledger does not book.
 
 `nucleon_phase_partition` holds by construction: the interface overhead is defined as
 `max 0 (Δ − Σ part demand)`. It records the booking; it carries no physics.

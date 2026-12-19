@@ -6,10 +6,10 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 
 ## 1. The whole (main item)
 
-- **Whole model.** Build the nucleon whole as a `PillarNecessity.Model`: collective state, tick,
-  readout, update, drift and tolerance, duration floor and feedback. Tie it to the part and
-  binding update. Then derive its six pillars. Today `w` is supplied
-  (`NucleonInterface.nucleon`).
+- **Whole model.** Reduced at rest: `wholeAtRest` gives the whole all six pillars from the rest
+  execution, under the reading that a composite at rest has a collective record on its site
+  (`proton_neutron_persist_at_rest`). Open: a moving whole, and why the whole's own phase θ is
+  not booked (the ledger books parts and interface only).
 - **Common schedule.** Derive the refresh schedule on the calibrated root tick before reading
   f = 1/Δ. Count primitive events from one time-tagged inventory. Encoding levels, cone points
   and line equivalents are different counts.
