@@ -8,7 +8,9 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 - **Kaon branch ownership.** Identify which services the moving line
   shares with the light partner, including the directional half-step and
   whether the crossed loop price includes all nine electric returns.
-- **Pion.** Derive the PM-5 intersection credit and one flip workload locally.
+- **Pion.** Derive the PM-5 intersection credit and one flip workload locally. The flip share is
+  already the coupling of the light open q q̄ binding (`HadronAction.PionExecution.openPairBinding`,
+  `pion_content_flip_coupling`); the local derivation of the workload and credit remains open.
 - **Nucleons.** Identify the content service and Margin repair domain.
 - **Toll and Margin currency (from HadronSubstrate).** Show whether the cell Toll and Margin
   terms (`tollTerm`, `marginTerm`) and the ParticleConstants reflection series and provision

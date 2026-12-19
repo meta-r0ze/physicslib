@@ -1,4 +1,5 @@
 import HadronAction.InterfaceBilling
+import HadronAction.PionExecution
 import HadronConstants.CompositeMasses
 import ParticleConstants.RowRecord
 import E8Action.Execution.DefectPrice
@@ -223,6 +224,22 @@ theorem pion0_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.Pr
       PersistenceMechanics.ImpedanceMatching.Admissible c.interface.incident c.interface.reserve
         c.interface.source c.interface.load :=
   lines_binding_holds q b w _ pion0Overhead_nonneg 0 pion0Beta pion0Beta_le hb hq pion0_fit
+
+open E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord in
+/-- **`π⁰` as a composite with its derived binding:** the light open q q̄ binding
+(`PionExecution.openPairBinding`, coupling `ChannelShares.unitShare`) is coherent, so the row no
+longer takes a supplied binding. -/
+theorem pion0_binding_holds_derived (q : Fin 2 → LightParams)
+    (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ pion0Beta * (E8Substrate.E8Values.Delta : ℝ)) :
+    let c := linesComposite (n := 1) q HadronAction.PionExecution.openPairBinding w
+      pion0Overhead pion0Overhead_nonneg 0
+    (∀ i, (c.part i).Persists) ∧
+      PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent c.binding ∧
+      c.interface.overhead ≤ c.interface.capacity + c.slack ∧
+      PersistenceMechanics.ImpedanceMatching.Admissible c.interface.incident c.interface.reserve
+        c.interface.source c.interface.load :=
+  pion0_binding_holds q _ w HadronAction.PionExecution.openPairBinding_coherent hq
 
 /-- **The nucleon's line count two ways.** Its parts plus interface carry the total cone phase;
 three one-line intake budgets support at most `3 pi` per tick, so the binding needs at least `ceil((Delta - 3 pi)/pi) = 11`

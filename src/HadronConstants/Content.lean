@@ -1,5 +1,6 @@
 import E8Substrate.ProtocolToll
 import HadronAction.LightContent
+import HadronAction.PionExecution
 import HadronConstants.CompositeTemplate
 
 namespace HadronConstants.CompositeTemplate
@@ -57,5 +58,23 @@ theorem margin_domains :
   rw [identical_channels, coordinate_split_counts.1, coordinate_split_counts.2.1]
   norm_num [proposed, proton_closes, neutron_closes, charged_switches.1,
     charged_switches.2.1, chi_eq, D_eq]
+
+/-- **The pion content flip term and the open-pair binding coupling are one object.** Under PM-5's
+one symmetric flip per cycle and label symmetry (`pion_content`), the flip share is
+`ChannelShares.unitShare`, and the light q q̄ binding Protocol's coupling
+(`HadronAction.PionExecution.openPairBinding.J`) is that same share. -/
+theorem pion_content_flip_coupling (f : Fin ChannelShares.quarkChannels → ℝ)
+    (hs : ∀ σ : Equiv.Perm (Fin ChannelShares.quarkChannels), ∀ i, f (σ i) = f i)
+    (ht : ∑ i, f i = 1) (i : Fin ChannelShares.quarkChannels) :
+    (proposed pion0).content = -(Fintype.card (Fin chi × Fin sigma) : ℝ) +
+        (HadronAction.PionExecution.openPairBinding).J.re ∧
+      (HadronAction.PionExecution.openPairBinding).J = ((f i : ℝ) : ℂ) := by
+  have hc := (pion_content f hs ht i).1
+  have hflip := ChannelShares.unitShare_symmetric f hs ht i
+  have hJ := HadronAction.PionExecution.openPairBinding_coupling
+  refine ⟨?_, ?_⟩
+  · rw [hc, hflip, hJ]
+    simp
+  · rw [hJ, hflip]
 
 end HadronConstants.CompositeTemplate

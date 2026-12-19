@@ -87,7 +87,7 @@ Margin repair. For a neutral comparison, `NeutralCarriers.repaired_live_cannot_r
 and `NodeLaws.reference_drive_free` leave the drive open even at fixed
 transmission. The ratio six still assumes common transmission and the banked allocation.
 
-`pion_content` uses PM-5’s MAP intersection (one credit per boundary–wire incidence) and one symmetric flip per cycle. `ChannelShares.unitShare_symmetric` determines the individual share. The cardinality alone supplies neither event.
+`pion_content` uses PM-5’s MAP intersection (one credit per boundary–wire incidence) and one symmetric flip per cycle. `ChannelShares.unitShare_symmetric` determines the individual share. The cardinality alone supplies neither event. The same flip share is the coupling of the derived light q q̄ binding (`HadronAction.PionExecution.openPairBinding`); `pion_content_flip_coupling` proves the content flip term and the binding coupling are one object, and `pion0_binding_holds_derived` removes the supplied binding from the π⁰ row.
 
 `nucleon_content` recovers (σ+χ)/2 per extra d in the zero-line pair. PM-5 assigns σ/2 to n and no extra net content to p. Removing the booked proton return fixes −1. Extending that slope to closed line-bearing records is unproved.
 

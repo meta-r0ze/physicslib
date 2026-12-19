@@ -50,11 +50,16 @@ These are services on the refresh; see ParticleSubstrate TODO "Service schedule 
 - **Reference credit.** Derive the total, the symmetry and the funding of the −1/D credit.
   `SingletReference` gives the symmetric share only.
 - **Covering.** Realize the −πD covering saving as removed work on a common clock and baseline.
-- **Binding.** Derive the meson and nucleon binding Protocols and their overheads.
+- **Binding.** The light open q q̄ binding is derived (`PionExecution.openPairBinding`): its
+  coupling is the q↔q̄ symmetric flip share `ChannelShares.unitShare` (the same object as the
+  pion content flip, `pion_content_flip_coupling`), and it is coherent
+  (`openPairBinding_coherent`). Open: the nucleon binding overhead and strange-meson binding
+  Protocols (K's s̄ exchange/service word).
 
 ## 3. Mesons
 
-- π⁰ execution built (PionExecution: induced whole, pion0_linked, pion0_pillars). Open: the meson
-  binding Protocol (the cover binding is excluded, open_cover_not_coherent), then π⁺'s interface
-  line. Charged mesons: the net-flux service is the interface line carrying the charged returns; build
-  its local update. K: the moving s̄ line and its service word.
+- π⁰ execution built with its derived binding (PionExecution: induced whole, `openPairBinding`,
+  `pion0_linked`, `pion0_pillars`). The cover binding is excluded (`open_cover_not_coherent`).
+  Open: π⁺'s interface line (π⁺ shares the light pair binding), then charged mesons' net-flux
+  local update. K: the moving s̄ line and its service word; the strange exchange is not the light
+  `unitShare` flip.

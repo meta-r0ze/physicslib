@@ -1,4 +1,5 @@
 import HadronSubstrate.Composite
+import HadronSubstrate.ChannelShares
 import ParticleSubstrate.WallRestPhase
 import PersistenceMechanics.Execution.InducedWhole
 import PersistenceMechanics.PillarNecessity
@@ -11,9 +12,16 @@ import HadronAction.NucleonInterface
 /-!
 π⁰ is the first open composite execution: two slot parts, an induced whole on their common clock
 (`WholeLinked`), no interface line (its row fits the part slack, `MesonLines.pion0_lines`), and a
-binding Protocol supplied as a coherent input.
+binding Protocol derived from the pair's own exchange: `openPairBinding`.
+The open pair's two cover orientations have opposite signs, so the drives are `+1`, `-1`; the
+exchange that locks them is the single symmetric q↔q̄ flip over the 14 type-preserving quark
+channels, whose share is `ChannelShares.unitShare = 1/14`. The coupling is that flip share, so it
+is nonzero and the binding is coherent (`openPairBinding_coherent`). The same `unitShare` is the
+pion content flip term (`CompositeTemplate.pion_content`): the content flip and the binding
+coupling are one object; the binding overhead price remains the separate row term.
 The cover binding is excluded by `open_cover_not_coherent`.
-Named premise: the meson binding Protocol.
+Named reading: PM-5's one symmetric flip per cycle (`pion_content`); if that reading is not used,
+the narrower premise is that the q↔q̄ exchange is nonzero.
 -/
 
 noncomputable section
@@ -23,6 +31,7 @@ open PersistenceMechanics Execution
 open PersistenceMechanics.Execution.CompositeExecution
 open PersistenceMechanics.ReversibleEncoding
 open PersistenceMechanics.PillarNecessity
+open PersistenceMechanics.UnitaryPillars
 open E8Action.Execution
 open E8Action.Execution.MovingRecord
 open HadronAction.HadronForm
@@ -38,12 +47,49 @@ theorem open_cover_not_coherent {x : HadronSubstrate.Composite}
   exact ParticleSubstrate.WallRestPhase.stream_binding_necessary _ hc
     (HadronAction.HadronForm.coverBinding_open h)
 
-/-- An open meson's binding Protocol cannot be its cover stream binding. It is a named premise
-(the meson binding Protocol), as in HadronConstants `MesonLines.pion0_binding_holds`, which takes
-a coherent binding `b` as input. -/
+/-- An open meson's binding Protocol cannot be its cover stream binding; the cover binding has no
+marker. The derived open-pair binding is `openPairBinding`, not the cover binding. -/
 theorem pion0_cover_not_coherent :
     ¬ (HadronForm.coverBinding HadronSubstrate.Composite.pion0).Coherent :=
   open_cover_not_coherent HadronForm.pion0_open
+
+/-! ## The open-pair binding Protocol -/
+
+/-- The single symmetric q↔q̄ flip share over the 14 type-preserving quark channels is nonzero. -/
+theorem unitShare_ne_zero : HadronSubstrate.ChannelShares.unitShare ≠ 0 := by
+  unfold HadronSubstrate.ChannelShares.unitShare HadronSubstrate.ChannelShares.quarkChannels
+  norm_num
+
+/-- **The light open q q̄ binding.** The pair's two components are its opposite cover orientations
+(`HadronForm.cover_u`: `u` covers one orientation with `+1`, `ubar` the reverse with `-1`), so the
+drives are `+1` and `-1`. Their exchange is the single symmetric q↔q̄ flip over the 14
+type-preserving quark channels, whose share is `ChannelShares.unitShare` (`unitShare_symmetric`,
+the same flip as in HadronConstants `CompositeTemplate.pion_content`). The coupling is that flip
+share; it is nonzero, so with the exchange the pair is a locked eigenmode and without it the
+opposite drives wind apart (`unitary_protocol_necessary`, `movingProtocol_coherent`). -/
+def openPairBinding : UnitaryProtocol :=
+  movingProtocol 1 HadronSubstrate.ChannelShares.unitShare
+    (lightEnergy 1 HadronSubstrate.ChannelShares.unitShare)
+    (by norm_num)
+    (lightMode 1 HadronSubstrate.ChannelShares.unitShare)
+    (lightMode_both 1 HadronSubstrate.ChannelShares.unitShare unitShare_ne_zero)
+
+/-- The binding's coupling is the symmetric flip share: the q↔q̄ flip is the coupling. -/
+theorem openPairBinding_coupling :
+    openPairBinding.J = (HadronSubstrate.ChannelShares.unitShare : ℂ) := rfl
+
+theorem openPairBinding_ne_zero : openPairBinding.J ≠ 0 := by
+  rw [openPairBinding_coupling]
+  exact Complex.ofReal_ne_zero.mpr unitShare_ne_zero
+
+/-- **The open light q q̄ binding is coherent.** -/
+theorem openPairBinding_coherent : openPairBinding.Coherent :=
+  movingProtocol_coherent 1 HadronSubstrate.ChannelShares.unitShare
+    (lightEnergy 1 HadronSubstrate.ChannelShares.unitShare)
+    (by norm_num)
+    (lightMode 1 HadronSubstrate.ChannelShares.unitShare)
+    (lightMode_both 1 HadronSubstrate.ChannelShares.unitShare unitShare_ne_zero)
+    unitShare_ne_zero
 
 /-! ## Two-part slots and the common clock -/
 
@@ -100,52 +146,53 @@ def pairInterface (ov : ℝ) (hov : 0 ≤ ov) :
   { overhead := ov, overhead_nonneg := hov, capacity := 0, label := id, ref := 0,
     incident := 0, reserve := 0, source := 1, load := 1 }
 
-/-- The π⁰ execution with an induced whole on the pair's common clock and a binding Protocol
-supplied as a coherent input. -/
-def pion0Execution {Q : Type*} (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ) (b : Q)
+/-- The π⁰ execution with an induced whole on the pair's common clock and the derived open-pair
+binding Protocol `openPairBinding` (no supplied binding). -/
+def pion0Execution (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
     (ov : ℝ) (hov : 0 ≤ ov) (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) :=
-  ofCoarse (pairParts q τ hτ) b (pairInterface ov hov) pairClock pair_clock_onto
+  ofCoarse (pairParts q τ hτ) openPairBinding (pairInterface ov hov) pairClock pair_clock_onto
     (pair_clock_lumpable q τ hτ) (RestExecution.trace θ)
     (RestExecution.model (RestProtocol.actualRestProtocol d hd) θ hθ)
     (fun t => congrArg (RestExecution.trace θ) (pair_clock_time q τ hτ t).symm)
 
-theorem pion0_linked {Q : Type*} (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ) (b : Q)
+theorem pion0_linked (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
     (ov : ℝ) (hov : 0 ≤ ov) (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) :
-    (pion0Execution q τ hτ b ov hov d hd θ hθ).WholeLinked :=
-  ofCoarse_linked (pairParts q τ hτ) b (pairInterface ov hov) pairClock pair_clock_onto
-    (pair_clock_lumpable q τ hτ) (RestExecution.trace θ)
+    (pion0Execution q τ hτ ov hov d hd θ hθ).WholeLinked :=
+  ofCoarse_linked (pairParts q τ hτ) openPairBinding (pairInterface ov hov) pairClock
+    pair_clock_onto (pair_clock_lumpable q τ hτ) (RestExecution.trace θ)
     (RestExecution.model (RestProtocol.actualRestProtocol d hd) θ hθ)
     (fun t => congrArg (RestExecution.trace θ) (pair_clock_time q τ hτ t).symm)
 
-theorem pion0_pillars {Q : Type*} (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ) (b : Q)
+theorem pion0_pillars (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
     (ov : ℝ) (hov : 0 ≤ ov) (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ)
     (hπ : θ ≤ Real.pi) :
-    let m := (pion0Execution q τ hτ b ov hov d hd θ hθ).whole.model
+    let m := (pion0Execution q τ hτ ov hov d hd θ hθ).whole.model
     Capacity m ∧ Margin m ∧ Map m ∧ Protocol m ∧ Toll m ∧ Governor m :=
   RestExecution.restExecution_six_pillars _ (RestProtocol.actualRestProtocol_coherent d hd) θ hθ hπ
 
 /-! ## Persistence -/
 
-/-- **The π⁰ execution persists** given a coherent meson binding Protocol, part phase bounds and
-the fit of the binding overhead in the two parts' slack. -/
-theorem pion0_persists {Q : Type*} [ProtocolReading Q]
-    (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ) (b : Q)
+/-- **The π⁰ execution persists** with its derived binding, given part phase bounds and the fit of
+the binding overhead in the two parts' slack. No binding input remains. -/
+theorem pion0_persists
+    (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
     (ov : ℝ) (hov : 0 ≤ ov) (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ)
-    (hb : ProtocolReading.Coherent b) (hπ : θ ≤ Real.pi)
+    (hπ : θ ≤ Real.pi)
     (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi)
     (hfit : ov ≤ 2 * Real.pi - ∑ i, lightEnergy (q i).ε (q i).m * τ) :
-    (pion0Execution q τ hτ b ov hov d hd θ hθ).Persists := by
-  have hpart : ∀ i, ((pion0Execution q τ hτ b ov hov d hd θ hθ).part i).Persists := fun i =>
+    (pion0Execution q τ hτ ov hov d hd θ hθ).Persists := by
+  have hpart : ∀ i, ((pion0Execution q τ hτ ov hov d hd θ hθ).part i).Persists := fun i =>
     RestExecution.restExecution_persists _
       (movingProtocol_coherent (q i).ε (q i).m _ (q i).hε _ _ (q i).hm) _ _ (hq i)
-  have hslack : (pion0Execution q τ hτ b ov hov d hd θ hθ).slack =
+  have hslack : (pion0Execution q τ hτ ov hov d hd θ hθ).slack =
       2 * Real.pi - ∑ i, lightEnergy (q i).ε (q i).m * τ := by
     unfold CompositeExecution.slack
     rw [Finset.sum_sub_distrib]
     congr 1
     change (∑ _i : Fin 2, (Real.pi : ℝ)) = 2 * Real.pi
     simp
-  refine ⟨hpart, hb, ?_, HadronAction.NucleonInterface.no_flux_admissible 0 1 1 le_rfl,
+  refine ⟨hpart, openPairBinding_coherent, ?_,
+    HadronAction.NucleonInterface.no_flux_admissible 0 1 1 le_rfl,
     RestProtocol.rest_record_persists d hd θ hθ hπ⟩
   rw [hslack]
   change ov ≤ 0 + (2 * Real.pi - ∑ i, lightEnergy (q i).ε (q i).m * τ)
