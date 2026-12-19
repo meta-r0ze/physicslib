@@ -48,6 +48,7 @@ def kaonMuLifetimeSeconds : ℝ :=
 
 def kaonPionRatioRadiative : ℝ := KaonPionRatio.kaonPionWidthRatio * ((1 + deltaK) / (1 + deltaPi))
 
+set_option maxHeartbeats 500000 in
 /-- **The tree E8 pion lifetime is between `2.52303515` and `2.52307394 × 10⁻⁸` s.** -/
 theorem pionBase_bounds : (2.52303515e-8 : ℝ) < pionBaseSeconds ∧ pionBaseSeconds < 2.52307394e-8 := by
   have hS : pionBaseSeconds =
