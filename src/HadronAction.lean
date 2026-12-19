@@ -1,3 +1,4 @@
+import HadronAction.LightContent
 import HadronAction.ElectricReader
 import HadronAction.ClosedHold
 import HadronAction.EventPassages

@@ -1,3 +1,4 @@
+import HadronConstants.Content
 import HadronConstants.ColemanGlashow
 import HadronConstants.CompositeMasses
 import HadronConstants.CompositeTemplate

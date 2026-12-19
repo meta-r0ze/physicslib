@@ -7,6 +7,7 @@ Open work is in [TODO](TODO.md).
 | Module | Checked content | Additional physical obligation |
 |---|---|---|
 | `ElectricReader` | `quark_balance`, `meson_read_tie`, `shell_reading`, `shell_discount` | local electric registration and its payer |
+| `LightContent` | unsigned light d and conjugate count across the catalogue | content price |
 | `HadronForm` | catalogue switches (`Closes`, `Charged`, `lineParts`, signed `downContent`), cover returns and the pair-run identity, support dimension of closed/open holds | physical closure, half-step service and ledger allocation |
 | `ClosedHold` | `admitted_covers`, bounded `regulates_forced`, cone cardinality | physical displacement law and owned surface; zero flux alone is insufficient |
 | `NucleonInterface` | conditional cone allocation, phase partition and capacity bound; label identities; zero-incident transfer | light parameters, whole, capacity and readout |

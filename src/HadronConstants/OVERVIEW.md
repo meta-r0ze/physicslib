@@ -58,7 +58,7 @@ a − b three times. Even an arbitrary open-row function of these two
 labels ties π and K (`meson_read_tie`) if the line hold is additive.
 The proposed shifts have signs +, −, −. The line-dependent content in
 `proposed` matters. PM-5 §7 assigns the common loop load −α(σ−χ)/χ
-and the closed proton load −α(D+1/D). The pion's extra σ+D is separate.
+and the closed proton load −α(D+1/D). The nine charged returns are common to the two mesons.
 
 For π⁺ during its lifetime and p on a balanced shell, `shell_reading`
 requires flux −1. The neutral partners require net zero, allowing
@@ -68,7 +68,12 @@ shells and bounded aggregate demand. Neither determines a finite
 anchor price. PM-3's interface needs an incident drive and a population
 of required registrations (`WireReferenceCost`). `PairSubRecord.meson_needs_nine`
 counts distinguishable states for either charge, without a visit schedule.
-A common nine-unit surcharge alone gives +9 in all three differences.
+`ColourReturns` supplies refresh coverage. The valid return reading gives
+nine for either meson and one for a baryon. `lightDown_catalogue` counts
+d and its conjugate alike. `kaon_content` isolates the residual slope
+under PM-5’s aligned and crossed totals. The −9 is the bookkeeping
+consequence of treating the crossed total as inclusive. Neither the line
+register nor closing orientations establish that ownership.
 
 `TollGovernor.emissionBoundary_weight` prices the uniform boundary event
 (334 favourable addresses), while `CorrectionsII.toll_formula` prices a probe.
@@ -88,7 +93,7 @@ transmission. The ratio six still assumes common transmission and the banked all
 | C. Impedance Matching | binding: n · tollTerm − marginTerm / j | Toll, Margin | Legs reduced to cited readings (`nucleon_binding_legs`: position wires 3, plus boundary wires 2 when charged); Margin divisor open (data-selected 2, 1) |
 | C. Impedance Matching | charged term: one electron unit per valid colour return of the electric reading | Rule-1 hold (state identity) | In the row for every charged composite (`chargedReturns`: p 1, π⁺ 9, K⁺ 9; `pion_charged_returns`) |
 | C. Impedance Matching | charge load −α(σ−χ)/χ (open), −α(D + 1/D) (p) | charge load | Cited PM-5 readings |
-| C. Impedance Matching | content: σ/2 (n), meson terms | content | Named; per extra light d after the charged term: π 0, N 3.531, K 16.69, so it depends on the hold type |
+| C. Impedance Matching | content: σ/2 (n), meson terms | content | Named; per extra light d after the charged term: π 0, N 3.5, K 16.69, so it depends on the hold type |
 
 Before this review `NucleonLedger` listed the reference and covering under Encoding and the
 binding under Capacity; the particle rows book all of them in C.

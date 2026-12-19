@@ -1,6 +1,7 @@
 # HadronConstants — hadron masses and spectrum
 
 [`CompositeTemplate.row`](CompositeTemplate.lean) prices the six catalogue composites.
+`Content` audits the assigned interface terms against unsigned light d counts.
 `CompositeMasses` exports those rows and their bounds. `HadronTemplate` gives the closed
 identities and partial Λ template. `NucleonBase` translates the row into event footprints,
 and `NucleonLedger` proves cancellation and split pricing. The library also covers
