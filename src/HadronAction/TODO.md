@@ -73,6 +73,10 @@ These are services on the refresh; see ParticleSubstrate TODO "Service schedule 
   (`pionPlus_interface_preserves_clock`). Its local update is the per-payload colour exchange on
   the nine valid returns (`colourRefreshWord`, `colourRefresh_registered_card`: eight non-refresh
   registrations; `colourReturnCycle` fits three events at ticks 0, 1, 2 and needs at least three
-  ticks). Open: which ticks are used, and whether the refresh landing is the paid ninth return or
-  the refresh event. K: the moving s̄ line and its service word; the strange exchange is not the
-  light `unitShare` flip.
+  ticks). Settled 2026-12-19: (i) the ninth return is paid. The charged term is a held count
+  (Capacity, "held once per valid return"), not a registered transition count (Toll), and the
+  existing rule counts the reference return itself: charm's count is 1, the reference alone
+  (ParticleConstants `MassHop.held_return_counts`; `validReturns` contains `r`). So 9, while
+  `TickRegistration` gives 8 transitions; the two count different things. (ii) The ticks used do
+  not enter any price (`Cycle.retiming_total`), so they are not a premise of the row. K: the
+  moving s̄ line and its service word; the strange exchange is not the light `unitShare` flip.
