@@ -1,36 +1,93 @@
-"""One charged-current normalization for the hadron rates.
+"""Charged-current normalization audit. Run from physicslib with Python 3.
 
-Convention, each factor once:
-  Gamma(P -> mu nu (gamma)) = G_F^2 |V_eff|^2 f_P^2 m_P m_mu^2 (1 - m_mu^2/m_P^2)^2 / (8 pi) * (1 + delta_P)
-with G_F from muon decay, |V_eff| = q |V| (ParticleTransfer's dressing q^2 = 515/516 of colour-carrier
-transitions, which muon decay does not carry: ParticleTransfer.DressingInheritance), and delta_P the full
-radiative correction (short- plus long-distance, hadronic structure): delta_pi = 0.0176(21),
-delta_K = 0.0107(21) (PDG review, Rosner-Stone-Van de Water, arXiv:1509.02220). The same review
-extracts |V_ud| f_pi = 127.13(13) MeV and |V_us| f_K = 35.09(6) MeV from the measured widths in
-exactly this convention, so the E8 products can be compared directly.
-
-The library's pion factor 32/33 stands in for |V_ud|^2 (1 + delta_pi); it agrees with |V_ud|^2 R
-(R the derived short-distance running, ShortDistanceRunning) to 6e-5, but that omits the dressing
-and the long-distance part. The derived R is the short-distance piece of delta: (2 alpha/pi) ln(M_Z/mu)
-with mu = m_p and the E8 M_Z, against the standard (2 alpha/pi) ln(M_Z/m_rho) - QCD (0.0219).
+Independent unit and factor checks against the Lean enclosures. Frozen
+comparisons come from e8p Experimental, never from a fit to either rate.
+The muon loop and W factors use midpoints of MuonDecay's certified bounds.
 """
-import math
-a = 1/137.035999212
-q = math.sqrt(515/516)
-vud, vus = 0.9744945, 0.22435        # E8 (ParticleTransfer.Values.vud_bounds, KaonWidth.vusE8_bounds)
-fpi, fK = 130.275, 154.565           # E8 (pionDecayConstantMeV_bounds, kaonDecayConstantMeV_bounds)
-meas = {"pi": (127.13, 0.13), "K": (35.09, 0.06)}   # |V| f from the measured widths, 1509.02220
-dpi, dK = 0.0176, 0.0107
-print("E8 |V| f against the measured |V| f (convention above):")
-for name, V, f in (("pi", vud, fpi), ("K", vus, fK)):
-    m, e = meas[name]
-    for lab, Veff in (("dressed q|V|", q*V), ("undressed |V|", V)):
-        x = Veff*f
-        print(f"  {name}: {lab:14s} {x:8.3f} MeV  vs {m} +/- {e}:  {100*(x/m-1):+.2f}%  {(x-m)/e:+.1f} sigma")
-print("what the library's 32/33 amounts to for the pion: |V|_eff f =",
-      round(fpi*math.sqrt((32/33)/(1+dpi)), 3), "MeV (fitted by construction)")
-R = 1.021179
-sd = 2*a/math.pi*math.log(91187.6/775.26) - 0.00033
-print(f"short distance: derived R - 1 = {R-1:.5f} (mu = m_p, E8 M_Z); standard {sd:.5f} (mu = m_rho, QCD-corrected)")
-print("f_pi the measurement implies (dressed): ", round(127.13/(q*vud), 2), "+/-", round(0.13/(q*vud), 2), "MeV; E8", fpi)
-print("f_K  the measurement implies (dressed): ", round(35.09/(q*vus), 2), "+/-", round(0.06/(q*vus), 2), "MeV; E8", fK)
+from math import isclose, log, pi, sqrt
+
+# E8Substrate.geometricIndex_exact and ElectroweakE8.vevRatio.
+margin = 1 / (31 * 6 * 43**2)
+Z = 43*pi + 2 - 1/167 - 2/43 + 334/(32**3 * 5 * 172) + margin
+alpha = 1/Z
+v = (2*43**2 - 16 - 4*43)*Z*(1 + alpha/(4 + 2/(4*pi)))*(1 - margin/3)
+gf = 1/(sqrt(2)*v**2)
+me = 0.51099895069
+hbar = 197.3269804593024659/2.99792458e23
+electron_time = hbar/me
+
+# RowTemplate.row_mu and CompositeTemplate's two charged rows.
+mu = 5*43 - 2 - 2*pi + 7*alpha/(1-alpha) + 43*margin/216
+mp = 2*Z - 10 + 1/14 + 5 + 4 - 1.5*alpha
+mk = 7*Z - 5 + 4*pi - 1/sqrt(2) - 1.5*alpha
+s12 = pi/14
+c13 = sqrt(1 - (2*Z + pi)**-2)
+ud, us = sqrt(1-s12**2)*c13, s12*c13
+q2 = 515/516
+fp, fk = v/1890, v/1593
+# Supplied full inclusive corrections (Rosner et al., Eq. 4).
+dp, dk = 0.0176, 0.0107
+
+
+def phase(m, parent):
+    return (1 - (m/parent)**2)**2
+
+
+def partial(parent, f, mixing, delta):
+    width = gf**2*f**2*parent*mu**2*phase(mu, parent)/(8*pi)
+    seconds = electron_time/width/(q2*mixing**2*(1+delta))
+    # Independent GeV calculation using the dressed amplitude.
+    u = me/1000
+    gev_width = ((gf/u**2 * sqrt(q2)*mixing * (f*u) * (mu*u))**2
+                 * (parent*u) * phase(mu, parent) * (1+delta)/(8*pi))
+    assert isclose(seconds, hbar/1000/gev_width, rel_tol=1e-13)
+    return seconds
+
+
+tp, tk = partial(mp, fp, ud, dp), partial(mk, fk, us, dk)
+ratio = (us/ud * fk/fp)**2 * mk/mp * phase(mu, mk)/phase(mu, mp) * (1+dk)/(1+dp)
+assert isclose(tp/tk, ratio, rel_tol=1e-13)
+assert 2.61592e-8 < tp < 2.61602e-8 and 1.99692e-8 < tk < 1.99700e-8
+assert 1.309978 < ratio < 1.309980
+
+
+def electron_phase(m):
+    r = 1/m**2
+    return 1 - 8*r + 8*r**3 - r**4 - 12*r**2*log(r)
+
+
+rad, w = 0.99580181, 1.0000010745
+tm = electron_time*192*pi**3/(gf**2*mu**5*electron_phase(mu)*rad*w)
+assert 2.1969728e-6 < tm < 2.1969821e-6
+print("G_F (electron, GeV), electron time, hbar", gf, gf/(me/1000)**2, electron_time, hbar)
+print("m_mu, m_pi, m_K (electron)", mu, mp, mk)
+print("m_mu, m_pi, f_pi, f_K (MeV)", mu*me, mp*me, fp*me, fk*me)
+print("bare ud, dressed ud, bare us", ud, sqrt(q2)*ud, us)
+assert 130.27 < fp*me < 130.28 and 154.56 < fk*me < 154.57
+assert 206.7682722 < mu < 206.7682723
+assert 139.570411 < mp*me < 139.570412 and 493.676245 < mk*me < 493.676246
+print("phases pi, mu", phase(mu,mp), electron_phase(mu))
+print("tree times pi, mu", tp*q2*ud**2*(1+dp), tm*rad*w)
+for key, factor in [('ud squared', ud**2), ('q²', q2), ('dressed ud squared', q2*ud**2),
+                    ('pi phase',phase(mu,mp)), ('pi radiation',1+dp),
+                    ('mu phase',electron_phase(mu)), ('mu radiation',rad), ('W',w)]:
+    print(key, factor, "lifetime % vs unity", 100*(1/factor-1))
+
+# One-factor substitutions. Mass powers exclude the separate phase effect.
+refp, refk = 26.033e-9/0.9998770, 12.380e-9/0.6356
+mr, pr = 206.7682827, 139.57039/me
+g = (1.1663788e-5/(gf/(me/1000)**2))**2
+baseline = 1
+for key, change in [('GF',g), ('fpi',(130.2/(fp*me))**2), ('dressed ud',(.97367/ud)**2/q2),
+                    ('mu squared',(mr/mu)**2), ('parent',pr/mp),
+                    ('phase',phase(mr,pr)/phase(mu,mp))]:
+    print(key,"lifetime % vs e8p input",100*(change-1))
+    baseline *= change
+print("mu fifth and phase % vs e8p", 100*((mr/mu)**5-1),100*(electron_phase(mr)/electron_phase(mu)-1))
+print("reference-input residual %",100*(tp/baseline/refp-1))
+for key, val, ref in [('pi',tp,refp),('K',tk,refk),('ratio',ratio,refp/refk),('mu',tm,2.1969811e-6)]:
+    print(key,val,ref,100*(val/ref-1))
+print("pi dressed product MeV, implied at fixed delta",sqrt(q2)*ud*fp*me,sqrt(q2)*ud*fp*me*sqrt(tp/refp))
+print("implied f_pi, f_K separately",fp*me*sqrt(tp/refp),fk*me*sqrt(tk/refk))
+print("delta-only sensitivity %, residual in supplied delta errors",100*.0021/(1+dp),(tp/refp-1)*(1+dp)/.0021)
+print("pi gap % without dressing, twice dressed",100*(tp*q2/refp-1),100*(tp/q2/refp-1))

@@ -27,14 +27,14 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 ## Weak widths and meson emission
 
-Review 2026-12-18 (e8p): f_π +0.09σ and π⁰ → γγ −0.5σ agree. Off: f_K −3.8σ (−0.7%), K/π
-muonic width ratio −8.4σ (−2.0%, mostly f_K² at −1.6%), π muonic lifetime +24.7σ (+0.47%), K
-muonic partial lifetime +10.7σ (+2.5%), g_A +6.8σ (+0.7%), neutron lifetime +6.3σ (+0.35%).
-Check for an error in the common normalization before adding any term: the π lifetime is off by
-more than f_π and |V_ud| explain.
-
-In order: the normalization decision comes first because every rate below uses it.
-
+- **Inclusive pion matching.** Establish independently how the substrate
+  emission overlap maps to the photon-inclusive muonic rate after the common
+  E8 contact and dressed current are factored out. Separate the finite
+  structure-dependent radiative contribution from the convention for f_π,
+  or derive their product directly. The normalization audit in OVERVIEW
+  leaves a +0.475% lifetime residual. A width alone cannot separate the two.
+  This blocks attribution of the residual before the kaon count and
+  neutron audit. Keep δ_π, δ_K and StrongDressing inputs labelled as supplied.
 - **Radiative corrections and decay constants.** Every rate is on one normalization
   (`ChargedCurrentRate`: `q²|V|²(1 + δ_X)`, the neutron with `Δ_R^V`). Open: derive `δ_π`, `δ_K` and
   `Δ_R^V` beyond their short-distance part (`ShortDistanceRunning`), and the emission counts for

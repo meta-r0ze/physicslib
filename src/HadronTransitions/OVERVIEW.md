@@ -42,6 +42,28 @@ comparison.
 | `KaonSemileptonic` | leading-order `K_ℓ3` width `G_F²|V_us|² m_K⁵·½·(phase(z)/4)/(192π³)`, `z=(m_π⁰/m_K⁺)²` from the E8 mass ledgers, `f₊(0)=1`, `m_ℓ→0`; positivity (`kaonL3Width_pos`), with `l3Z_lt_charged_ratio` verifying the kinematic change | form factor `f₊(t)`, lepton masses, EW/isospin corrections |
 | `MesonFiniteChannels` | minimal-cube finite channels for π⁺, K⁺, π⁰; `pion/kaon/neutralPion_openModes`, `*SpectralFraction_eq_one`, `*FiniteWidth`, `*FiniteLifetime`, `*FiniteLifetimeSeconds`, certified bounds | all modes open; finite equals continuum |
 
+### Charged-current normalization audit
+
+`PionWidth.pionWidth` is the bare two-body rate. `ChargedCurrentRate`
+uses `ParticleTransfer.Values.vud = c₁₂ c₁₃`, then applies q² once.
+`KaonWidth.kaonWidthCKM` already includes the bare us entry squared.
+The common dressing cancels in K/π, as do G_F², the explicit muon mass
+squared and the time conversion. The phase spaces still depend on the muon.
+Each supplied inclusive correction includes the short-distance contribution.
+
+`MuonDecay` uses the same E8 contact, muon row and electron time with
+`m_μ⁵ (f(r) + Δq) W / (192π³)` multiplying G_F². It has no coloured leg.
+The e8p LaTeX now includes the tree phase in this sum. This display change
+leaves the evaluated rate unchanged.
+
+`python3 tools/charged_current_normalization.py` checks the GeV conversion,
+the two partial lifetimes and their ratio. The pion residual is +0.475%
+at the evaluated inputs. Changing the mass and contact factors to the
+frozen comparison values has a combined effect below 0.0002%. The inclusive
+width constrains `(q |V_ud| f_π)² (1 + δ_π)`. The e8p pull uses experimental
+errors alone. The supplied δ_π uncertainty separately corresponds to about
+0.206% in lifetime. The residual cannot be uniquely attributed to f_π.
+
 ### Weak decays: the neutron
 
 | Module | Checked result | Model inputs (E8 choices not yet derived) |
@@ -98,8 +120,8 @@ Values as e8p reports them (`tools/e8p/e8p_output.txt`); a `σ` is a comparison,
 | decay | E8 model | comparison | status |
 |---|---:|---:|---|
 | n → p e ν̄ | 881.41–881.68 s (`NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds`: continuum route, E8 `G_F`, `q²|V_ud|²(1+Δ_R^V)` with `Δ_R^V` supplied, `g_A = 1.2843` from `PionCloud`, `α`, `m_n − m_p`, leading Coulomb) | 878.4 ± 0.5 s (PDG 2024; +0.2%) | the electron's outer radiative correction (`tools/neutron_rc_certificate.py`, about −1.5%) is not in the row; with it about 867 s (−1.3%), within the first-order cloud's accuracy |
-| π⁺ → μ⁺ν | 2.61592–2.61602×10⁻⁸ s (`ChargedCurrentRate.pionMuLifetimeSeconds_bounds`: dressed `|V_ud|`, supplied `δ_π`) | 2.60362×10⁻⁸ s, the inclusive muonic partial (τ/BR); +0.47% | the residual is `f_π`: the measurement implies `130.58(13)` MeV against E8 `v/1890 = 130.275` (−0.24%) |
-| K⁺ → μ⁺ν(γ) | 1.99692–1.99700×10⁻⁸ s (`ChargedCurrentRate.kaonMuLifetimeSeconds_bounds`, e8p `kaon_muonic_partial_lifetime_s`) | 1.9478×10⁻⁸ s from τ/BR (+2.5%) | the residual is `f_K`: implied `156.6` MeV against E8 `v/1593 = 154.56` (−1.3%). e8p shows the lifetime for context alongside the scored K/π ratio, which shares its comparison inputs |
+| π⁺ → μ⁺ν | 2.61592–2.61602×10⁻⁸ s (`ChargedCurrentRate.pionMuLifetimeSeconds_bounds`: dressed `|V_ud|`, supplied `δ_π`) | 2.60362×10⁻⁸ s, the inclusive muonic partial (τ/BR); +0.47% | holding the dressed current and supplied correction fixed implies `130.58(13)` MeV against E8 `v/1890 = 130.275` (−0.24%) |
+| K⁺ → μ⁺ν(γ) | 1.99692–1.99700×10⁻⁸ s (`ChargedCurrentRate.kaonMuLifetimeSeconds_bounds`, e8p `kaon_muonic_partial_lifetime_s`) | 1.9478×10⁻⁸ s from τ/BR (+2.5%) | at fixed dressed current and supplied correction, implied `156.50` MeV against E8 `v/1593 = 154.56` (−1.3%). e8p shows the lifetime for context alongside the scored K/π ratio, which shares its comparison inputs |
 | `Γ_K/Γ_π` | 1.309978–1.309980 (`kaonPionRatioRadiative_bounds`, with `(1+δ_K)/(1+δ_π)`) | 1.3367 ± 0.0032 (−2.0%) | `fK/fπ = 70/59` against FLAG `1.1934` |
 | π⁰ → γγ | 8.44–8.48×10⁻¹⁷ s (two-photon partial) | 8.530×10⁻¹⁷ s (τ/BR(γγ); −0.5σ) | E8 `fπ`; anomaly `A = 1` derived; triangle normalization supplied |
 | K⁺ → π⁰ ℓ⁺ν | leading order (`kaonL3Width`) with E8 `m_π⁰` | — | numerical check: the neutral-pion assignment raises the massless phase factor by about 3.7% relative to the previous charged-pion assignment |

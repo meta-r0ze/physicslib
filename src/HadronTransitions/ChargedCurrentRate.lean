@@ -9,7 +9,7 @@ Counting each factor once, the inclusive muonic width of a charged meson is
 
   `Γ(P → μν(γ)) = G_F² |q V|² f_P² m_P m_μ² (1 − m_μ²/m_P²)² / (8π) · (1 + δ_P)`,
 
-* `G_F` from muon decay (E8, `(E8Constants.Values.fermi 1)`);
+* `G_F` from the E8 reference, shared with muon decay (`(E8Constants.Values.fermi 1)`);
 * `q² = 515/516`, ParticleTransfer's dressing of colour-carrier transitions, which muon decay does not carry
   (`ParticleTransfer.DressingInheritance`, `ParticleTransfer.Values.q2`);
 * `|V|` the E8 CKM entry (`ParticleTransfer.Values.vud`; `KaonWidth.vusE8`, already inside `kaonWidthE8`);
@@ -18,15 +18,12 @@ Counting each factor once, the inclusive muonic width of a charged meson is
   arXiv:1509.02220). Its short-distance part is the derived running
   (`ShortDistanceRunning.runningFactor_bounds`, `R − 1 = 0.0212` at `μ = m_p`).
 
-It replaced the earlier pion-channel factor `32/33` and the shared `R` fixed by it, which stood in
-for `|V_ud|²(1 + δ_π)` and fitted the pion by construction (both retired). In this
-convention the residuals are the emission counts behind `f_π` (`1890`) and `f_K` (`1593`):
-`tools/charged_current_normalization.py`.
-
-* `pionMuLifetimeSeconds_bounds`: `2.61592–2.61602 × 10⁻⁸ s` (measured `τ_π/BR(μν(γ)) = 2.60362`).
-* `kaonMuLifetimeSeconds_bounds`: `1.99692–1.99700 × 10⁻⁸ s` (measured `1.94777`).
-* `kaonPionRatioRadiative_bounds`: `Γ_K/Γ_π` with `(1 + δ_K)/(1 + δ_π)`: `1.309978–1.309980`
-  (measured `1.33672`); the dressing cancels in the ratio.
+The bare first-row amplitude is dressed exactly once. The inclusive rate
+tests the product `(q |V| f_P)² (1 + δ_P)` after division by the contact and
+kinematic factors. The width alone cannot separate the emission overlap
+from the supplied radiative matching. The muon uses the same contact,
+mass row and time unit, with its own phase, loops and W propagator.
+See `tools/charged_current_normalization.py` for the independent unit check.
 -/
 
 noncomputable section

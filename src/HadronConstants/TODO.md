@@ -35,6 +35,11 @@ d over u. A structural candidate exists: `HadronForm.cover` already tells u (one
 from d (both). With a shared charged term, the d-over-u content would be 16.69 (K) and 11.52 (N):
 different, so the content term also depends on the hold (open or closed). Start with π⁺ − π⁰:
 no content change, only the charge reader.
+Lead tested (2026-12-18): σ + D as the leg-probe counts (`LocalizationProvision.leg_probes`: σ
+lepton configurations, D colour coordinates). It fails on currency: the rows price a probe leg at
+α/(1−α) (Toll, 9 legs = 0.066), while π⁺ − π⁰ needs 9 whole units (a Capacity amount), and no
+provision rule makes a charged composite hold σ + D unit events. Named premise: **the cost of
+the charge reader on a composite** (open and closed). It is the shared `Charged` term.
 
 - **Nucleons.** Proton −(D+1/D)α, σ Toll legs, −1/χ Margin; neutron (σ−χ) Toll legs, σ/2.
   Separate content and electric response by physical work.
