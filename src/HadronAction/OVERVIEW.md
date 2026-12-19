@@ -54,9 +54,13 @@ quark type. The general allocation still serves `NeutronTransition`.
 | Governor | The whole at rest has a unitary update, gain exactly one (`wholeAtRest`, `UnitaryPillars.feedback_governor`) | None at rest |
 
 `proton_neutron_persist_at_rest`: parts from the slots, binding from closure, whole at rest
-(cited reading: a composite at rest has a collective record on its site, the rest execution of
-E8Action `RestExecution`). No supplied execution remains; the inputs are the light records,
-the capacity, the rest detuning and the whole's own phase θ, which the ledger does not book.
+(the rest execution of E8Action `RestExecution`). Correction (2026-12-19): `wholeAtRest` is an
+independent whole field, not the canonical induced whole. PersistenceMechanics
+`Execution.InducedWhole` derives the whole from a lumpable readout of the parts (`ofCoarse`,
+`WholeLinked`; precedent ParticleAction `Transfer.FirstTransfer.linked`) and proves the whole's
+coarse-changing work is a reading of the parts' own bills, never an added bill
+(`coarse_work_by_local_owner`). That theorem, not a reading, is why the whole's phase is not
+booked. Replace `wholeAtRest` by an induced whole (HadronAction TODO).
 
 `nucleon_phase_partition` holds by construction: the interface overhead is defined as
 `max 0 (Δ − Σ part demand)`. It records the booking; it carries no physics.

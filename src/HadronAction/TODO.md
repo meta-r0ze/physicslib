@@ -6,10 +6,18 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 
 ## 1. The whole (main item)
 
-- **Whole model.** Reduced at rest: `wholeAtRest` gives the whole all six pillars from the rest
-  execution, under the reading that a composite at rest has a collective record on its site
-  (`proton_neutron_persist_at_rest`). Open: a moving whole, and why the whole's own phase θ is
-  not booked (the ledger books parts and interface only).
+- **Whole model.** Replace the independent `wholeAtRest` by the canonical induced whole:
+  `CompositeExecution.ofCoarse` with a lumpable coarse readout of the three slot parts (at rest,
+  the common clock of the parts, whose `ModeRecord` state is `ℕ × amplitude`), giving
+  `WholeLinked` (precedent: ParticleAction `Transfer.FirstTransfer.linked`). Then a moving whole.
+- **Operation inventory (the missing Action object).** Build the nucleon's
+  `OperationalBilling.Cycle` over one refresh, with owners {each part, binding, interface}:
+  the parts' rest steps, the cover binding's stream markers, the electric reading's
+  re-establishment on its valid return, the boundary flux through the wires, the repair events.
+  Classify it with `InducedWhole.classifiedCycle` (coarse-changing or not); the whole's work is
+  `coarse_work_by_local_owner`. This gives the Constants premises a definite meaning: content
+  service, Margin repair domains, kaon branch ownership, spin-record ownership. Then π (open),
+  then K (line-bearing), then Λ.
 - **Common schedule.** Derive the refresh schedule on the calibrated root tick before reading
   f = 1/Δ. Count primitive events from one time-tagged inventory. Encoding levels, cone points
   and line equivalents are different counts.
