@@ -36,6 +36,15 @@ premises of records that run on the automaton, not open pillars of the automaton
   inputs. Test against set 1 (25 registrations per ordered tick) and the Tier Ladder prices before
   treating them as free.
 
+- **Service schedule ownership (2026-12-19).** The common missing object behind the registration
+  step word and HadronAction's "local service realization" (`NucleonInventory`: the composite has
+  only mode updates and cover traversals; electric re-establishment, boundary wire service,
+  colour refresh and repair have no execution). The refresh already has 43 slots, 32 services
+  and 11 idle (`SubstrateSchedule`), and the reference's booking is forced (two lepton-axis signs
+  per sector, `VectorChart.least_hop_support`, leaving 2·(6+8)). Open: which record owns each
+  remaining service slot, how often it is read, and in what currency. Work order: the reference
+  (done), one charged lepton (its one event per refresh is the unit, `RowRecord.serial_unit_iff`),
+  then the composites' services on the residual slots.
 - **Registration step word (zoom-out 2026-12-19).** Three blocked items reduce to one question:
   which typed steps a record's maintenance runs per refresh. The rule that counts them exists
   (`TickRegistration`), and so does the owner of each operation (`OperationalBilling`).
