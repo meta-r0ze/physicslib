@@ -11,6 +11,7 @@ Open work is in [TODO](TODO.md).
 | `HadronForm` | catalogue switches (`Closes`, `Charged`, `lineParts`, signed `downContent`), cover returns and the pair-run identity, support dimension of closed/open holds | physical closure, half-step service and ledger allocation |
 | `ClosedHold` | `admitted_covers`, bounded `regulates_forced`, cone cardinality | physical displacement law and owned surface; zero flux alone is insufficient |
 | `NucleonInterface` | conditional cone allocation, phase partition and capacity bound; label identities; zero-incident transfer | light parameters, capacity and rest calibration |
+| `NucleonInventory` | mode and cover steps, ranked local attribution and partition | stream synchronization, extra service word and prices |
 | `EventPassages` | owner/constituent passage counts and conditional event probabilities | physical crossing admission and independent weights |
 
 The execution exposes switches and cover returns. The prices for the hold,
@@ -48,7 +49,7 @@ quark type. The general allocation still serves `NeutronTransition`.
 | Protocol | A closed composite's binding is its coherent cover binding (`coverBinding_coherent`; used by `closed_nucleon_persists`, `proton_neutron_persist_at_rest`); −πD is the ud pair's run (`residual_is_pair_run`) | None for closed composites |
 | Margin / interface | Zero incident colour flux admissible (`no_flux_admissible`); a charged proton's flux shells have no cost floor (`proton_flux_no_floor`); the whole at rest is viable in its site cell (`slot_pillars`) | Boundary response |
 | Toll | An event on a coloured part moves two records: G² (`EventPassages`); the whole at rest has a one-tick floor (`slot_pillars`) | The whole's registered step word (ParticleSubstrate TODO, registration step word) |
-| Governor | The whole at rest has a unitary update, gain exactly one (`slot_pillars`, `UnitaryPillars.feedback_governor`) | None at rest |
+| Governor | The rest reading has gain one under the unitary Protocol (`slot_pillars`, `UnitaryPillars.feedback_governor`) | None at rest |
 
 `slot_time` proves synchronization on the orbit. `clock_step` advances
 the minimum by one even off the orbit. `clock_lumpable`, `clock_onto` and
@@ -79,6 +80,32 @@ The detailed table, ownership audit and reproducible candidate tests are in
 | Capacity partitioning | `nucleon_phase_partition`, `total_demand_le_capacity`: part plus additional interface demand | Cone phase vs final ledger, whole work and complete primitive ownership |
 | Reversible encoding | Relative labels, `reads_up_to_shift`, invariant three-part triality | Joint colour/spin metadata and its paid restoration operations |
 | Impedance matching | `no_flux_admissible` at incident zero | Boundary response/price and the named proton/neutron coefficients |
+
+## Operations in one rest refresh
+
+`NucleonInventory.core` books three mode visits per tick for both
+catalogues. `visits` sums their unit-toll flags. A flag is distinct from
+phase demand. `TickRegistration.return_free` adds no registration for a
+word returning only the refresh label. The marker-origin stream reading
+adds 43 steps with symbolic nonnegative prices. `cover_word` proves one
+reversal at tick zero on that traversal. A change of origin moves the turn.
+
+`stage_local` serializes the independent slots in any rank order.
+`classification` marks only the last slot per tick as advancing the
+minimum clock. Which slot is last is a reporting choice. Stream operations
+and separately evidenced tuple-preserving services leave that clock alone.
+`inventory` partitions the bill and attributes the advancing slice to
+local accounts. A passive readout gets no additional bill.
+
+**Local service realization.** The execution provides a scalar overhead
+and a static label vector. `Cycle.retiming_total` preserves a scalar bill
+under arbitrary retiming. Neither the electric returns nor wire counts
+specify a charged service word. `ColourReturns.per_payload_reaches_all`
+is reachability. `ClockSites.scheduled_repairs` concerns the reference.
+A complete word needs the local state change, trigger, owner, reuse and
+currency for each additional event. A service acting on mode amplitudes
+must first be included in the transition. Thus the content slope, repair
+domains, Toll currency and independent pair-spin ownership remain open.
 
 ## Numbers to keep in view
 

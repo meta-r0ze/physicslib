@@ -96,8 +96,10 @@ found that discharges them for a node or a hadron.
 
 All six slots exist in an arbitrary admitted `w.model`. `NucleonInterface.nucleon` accepts
 `w`; `nucleon_persists` assumes `w.Persists`. `CompositeExecution.whole_pillars` consequently
-proves six necessities of the supplied whole. There is no **nucleon-specific** whole model,
-collective readout, or update commuting with the parts' tick. The following separates the
+proves six necessities of the supplied whole. The generic constructor remains available for transitions.
+The later catalogue instance `slotNucleon` supplies the missing rest-clock link
+(`slot_linked`, `slot_pillars`). See HadronAction OVERVIEW for the operation
+inventory and the remaining service assumptions. The following separates the
 in-Lean conditional structure from cited physical readings and open realizations.
 
 | Whole pillar | Lean object / conditional result | Cited reading and missing nucleon realization | Status |

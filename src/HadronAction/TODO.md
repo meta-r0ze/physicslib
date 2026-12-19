@@ -7,14 +7,11 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 ## 1. The whole (main item)
 
 - **Moving whole.** Derive the collective displacement and its read model.
-- **Operation inventory (the missing Action object).** Build the nucleon's
-  `OperationalBilling.Cycle` over one refresh, with owners {each part, binding, interface}:
-  the parts' rest steps, the cover binding's stream markers, the electric reading's
-  re-establishment on its valid return, the boundary flux through the wires, the repair events.
-  Classify it with `InducedWhole.classifiedCycle` (coarse-changing or not); the whole's work is
-  `coarse_work_by_local_owner`. This gives the Constants premises a definite meaning: content
-  service, Margin repair domains, kaon branch ownership, spin-record ownership. Then π (open),
-  then K (line-bearing), then Λ.
+- **Local service realization.** Derive a disjoint time-tagged service word
+  beyond the mode and cover traversals. Identify electric return reuse,
+  wire flux, colour refresh, repairs and any pair-spin operations. Link
+  those operations to content, repair domains and the Toll currency.
+  Extend the inventory to π, K and Λ with their own part executions.
 - **Common schedule.** Derive the refresh schedule on the calibrated root tick before reading
   f = 1/Δ. Count primitive events from one time-tagged inventory. Encoding levels, cone points
   and line equivalents are different counts.
@@ -22,8 +19,7 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   `ReserveSelection`, or derive a finite no-spill reserve bound. The 14 reserved lines leave
   headroom; nothing yet bounds the debt.
 - **Footprint to record.** Connect the composite cell counts (`Occupancy`, `NucleonBase`) to a
-  record's events (`ClockScale.mass_reading_iff`, E8Action `ModeRecord.tick_forced`). Charge part,
-  binding and whole work once.
+  record's events (`ClockScale.mass_reading_iff`, E8Action `ModeRecord.tick_forced`). Charge each local operation once.
 
 ## 2. Closure, reference and binding
 

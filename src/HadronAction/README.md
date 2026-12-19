@@ -6,6 +6,7 @@ closure, charge, signed down-type content, unsigned light d slots (`LightContent
 the closed hold's tier-indexed regulation. `NucleonInterface` writes the nucleon as a
 `PersistenceMechanics.Execution.CompositeExecution`: parts, binding, interface and whole.
 `slotNucleon` uses one set of light parameters per quark type for both nucleons.
+`NucleonInventory` classifies a refresh of mode and cover steps with a symbolic extension for local services.
 `EventPassages` counts the records an event on a coloured constituent moves.
 
 `slotNucleon` induces its whole from the three clocks. `slot_linked` proves the link and
