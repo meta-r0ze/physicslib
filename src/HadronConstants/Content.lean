@@ -1,3 +1,4 @@
+import E8Substrate.ProtocolToll
 import HadronAction.LightContent
 import HadronConstants.CompositeTemplate
 
@@ -42,5 +43,19 @@ theorem nucleon_content :
   obtain ⟨_, _, _, _, hp, hn, _⟩ := lightDown_catalogue
   norm_num [proposed, neutron_closes, proton_closes, charged_switches.1,
     charged_switches.2.1, hp, hn, chargedReturns_proton, sigma, chi]
+
+open ParticleConstants.BoundaryCredits E8Substrate.ProtocolToll in
+/-- PM-5's boundary-distributed lift gives one domain per boundary
+wire for p and one undivided domain for n. Treating all neutral position
+wires as parallel repair channels instead would give a different credit.
+The protocol law alone does not choose the Margin domains. -/
+theorem margin_domains :
+    (proposed proton).marginDivisor = (boundaryWires.card : ℝ) ∧
+    (proposed neutron).marginDivisor = 1 ∧
+    protocolCredit (fun _ : Fin positionWires.card => 1) ≠
+      -(1 / (proposed neutron).marginDivisor) := by
+  rw [identical_channels, coordinate_split_counts.1, coordinate_split_counts.2.1]
+  norm_num [proposed, proton_closes, neutron_closes, charged_switches.1,
+    charged_switches.2.1, chi_eq, D_eq]
 
 end HadronConstants.CompositeTemplate

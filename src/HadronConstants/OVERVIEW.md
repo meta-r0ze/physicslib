@@ -86,6 +86,8 @@ transmission. The ratio six still assumes common transmission and the banked all
 
 `nucleon_content` recovers (σ+χ)/2 per extra d in the zero-line pair. PM-5 assigns σ/2 to n and no extra net content to p. Removing the booked proton return fixes −1. Extending that slope to closed line-bearing records is unproved.
 
+`margin_domains` checks PM-5’s one neutral domain and χ charged boundary domains. `ProtocolToll.identical_channels` gives −1/3 for three equal position channels. No circuit theorem identifies those wires with independent Margin repairs. Keep the historical coefficient scan.
+
 **Subsystems and pillars** (as in ParticleConstants `RowTemplate`):
 
 | Subsystem | Nucleon term | Pillar | State |
