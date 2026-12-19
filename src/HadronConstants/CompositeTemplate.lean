@@ -115,12 +115,40 @@ def boundary (x : Composite) (p : ProposedCoefficients) : ℝ :=
 def rest (x : Composite) (p : ProposedCoefficients) : ℝ :=
   reference x + binding p + boundary x p
 
+/-- B prices signed spin totals relative to the light anchor. PairSpin
+gives −3 for both N and π. A joint occupation is not an assignment of
+simultaneous classical values to overlapping pairs. PairSubRecord's
+unit price and the mass ratio remain supplied readings. -/
+def spin (states : ℕ) (r : ℝ) (a b c : ℚ) : ℝ :=
+  E8Action.PairSubRecord.unitPrice states Units.line 1 1 *
+    ((a : ℝ) + 3 + (b : ℝ) * r + (c : ℝ) * r ^ 2)
+
+/-- Pair weights are supplied by a spin sector, independently of A and C. -/
+structure SpinSector where
+  ratio : ℝ
+  ll : ℚ
+  ls : ℚ
+  ss : ℚ
+
+/-- Apply B once, also usable on an isospin mean of anchored rows. -/
+def withSpin (base : ℝ) (closed : Bool) (s : SpinSector) : ℝ :=
+  base + spin (if closed then E8Action.PairSubRecord.quarkPairStates
+              else E8Action.PairSubRecord.quarkAntiquarkPairStates) s.ratio s.ll s.ls s.ss
+
+theorem spin_anchor (base r : ℝ) (closed : Bool) :
+    withSpin base closed ⟨r, -3, 0, 0⟩ = base := by
+  simp [withSpin, spin]
+
 /-- A holds the cone or cells, with the other proposed half-step for open
-lines. B carries colour and spin without a separate mass term. C books
+lines. B adds only a supplied spin increment. C books
 the covering in the template and the remaining interface in `rest`.
 The default binding coefficients are data-selected (see `proposed`). -/
-def row (x : Composite) (p : ProposedCoefficients := proposed x) : ℝ :=
-  template x + (if Closes x then 0 else lineCost x) + rest x p
+def row (x : Composite) (p : ProposedCoefficients := proposed x)
+    (sector : Option SpinSector := none) : ℝ :=
+  let base := template x + (if Closes x then 0 else lineCost x) + rest x p
+  match sector with
+  | none => base
+  | some s => withSpin base (decide (Closes x)) s
 
 theorem open_cells {x : Composite} (h : ¬ Closes x) (p : ProposedCoefficients) :
     row x p = ((chi : ℝ) + sigma * (lineParts x : ℝ)) * E8Substrate.geometricIndex +

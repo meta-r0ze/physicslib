@@ -26,6 +26,11 @@ cardinality lower bound. Reading levels as lines reserves capacity; it does not 
 establish independent registers for overlapping pairs. The same `StateIdentity` result can
 apply to a joint whole-held reading; a joint candidate space, update and demand must be supplied.
 
+`CompositeTemplate.row` accepts an optional spin sector. `SpinFlip` uses
+the same `withSpin` operation on isospin means. `delta_row_spin` links
+the occupation and signed accounts. `additive_gap_tie` holds independently
+of the price assigned to each pair type.
+
 `PairSpin.alignedPairs` is the canonical triplet-projector sum in a specified total-spin sector.
 For three parts its spin-half value is 3/2. Overlapping pair projectors need not commute, so that
 sharp sum is not a count of simultaneous classical persisting pair records. The duplicate
@@ -93,7 +98,7 @@ transmission. The ratio six still assumes common transmission and the banked all
 | Subsystem | Nucleon term | Pillar | State |
 | --- | --- | --- | --- |
 | A. Capacity Partitioning | hold Δ² (closed) or χ + σℓ/2 cells (open) | Capacity | Derived from the parts (HadronAction `Closes`, `ClosedHold`) |
-| B. Reversible Encoding | colour and spin record | Map | No mass term; `SpinFlip` prices the spin pattern relative to N and π |
+| B. Reversible Encoding | colour and spin record | Map | `withSpin` applies the pair reading once relative to N or π. `spin_anchor` leaves their rows unchanged |
 | C. Impedance Matching | reference −1/D | Rule-1 credit | Symmetric share derived; funding open |
 | C. Impedance Matching | covering −πD | Protocol | Derived: the ud pair's run (`residual_is_pair_run`) |
 | C. Impedance Matching | binding: n · tollTerm − marginTerm / j | Toll, Margin | Legs reduced to cited readings (`nucleon_binding_legs`: position wires 3, plus boundary wires 2 when charged); Margin divisor open (data-selected 2, 1) |
@@ -111,8 +116,7 @@ one-body plus pairwise rule passes the Coleman–Glashow test, so that test cann
 
 **What is per-hadron.** The meson content terms (−χσ, the chiral leak, −σ, Dσ, Dπ, −1/√2, the
 kaon's −9 offset), the proton content −1, the neutron content σ/2 and the nucleon Margin divisor.
-The charged term and the binding legs are now shared rules (TODO §1). Each remaining term must
-come from the template or be marked not derived (TODO §0).
+The charged term and binding legs use shared readings. The remaining workload assumptions are listed in TODO §1.
 
 ## Template identities and preserved values
 

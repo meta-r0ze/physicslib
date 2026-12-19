@@ -60,15 +60,6 @@ def strangeRatio : ℝ := lightPart / MagneticShare.strangeShare
 
 theorem strangeShare_eq : MagneticShare.strangeShare = lightPart + strangeStep := rfl
 
-/-- **A baryon's spin price**: `σᵢ·σⱼ` totals by pair type, `3/4` line per light unit. -/
-def baryonSpin (a b c : ℚ) : ℝ :=
-  unitPrice quarkPairStates line 1 1 * ((a : ℝ) + (b : ℝ) * strangeRatio + (c : ℝ) * strangeRatio ^ 2)
-
-/-- **A meson's spin price**: `9/4` line per light unit. -/
-def mesonSpin (a b c : ℚ) : ℝ :=
-  unitPrice quarkAntiquarkPairStates line 1 1 *
-    ((a : ℝ) + (b : ℝ) * strangeRatio + (c : ℝ) * strangeRatio ^ 2)
-
 theorem baryon_unit : unitPrice quarkPairStates line 1 1 = 3 / 4 * line := by
   unfold unitPrice; rw [quarkPairStates_eq]; push_cast; ring
 
@@ -79,18 +70,20 @@ theorem meson_unit : unitPrice quarkAntiquarkPairStates line 1 1 = 9 / 4 * line 
 def nucleon : ℝ := (CompositeMasses.proton + CompositeMasses.neutron) / 2
 
 /-- **A baryon from the nucleon**: `ns` strange parts and spin totals `(a, b, c)`. -/
-def baryon (a b c : ℚ) (ns : ℕ) : ℝ := nucleon + ns * strangeStep + baryonSpin a b c - baryonSpin (-3) 0 0
+def baryon (a b c : ℚ) (ns : ℕ) : ℝ :=
+  withSpin (nucleon + ns * strangeStep) true ⟨strangeRatio, a, b, c⟩
 
 /-- The pion, isospin mean. -/
 def pion : ℝ := (2 * CompositeMasses.pionPlus + CompositeMasses.pion0) / 3
 
 /-- **A meson from the pion.** -/
-def meson (a b c : ℚ) (ns : ℕ) : ℝ := pion + ns * strangeStep + mesonSpin a b c - mesonSpin (-3) 0 0
+def meson (a b c : ℚ) (ns : ℕ) : ℝ :=
+  withSpin (pion + ns * strangeStep) false ⟨strangeRatio, a, b, c⟩
 
 /-! ## The baryons -/
 
 theorem lambda_eq : baryon (-3) 0 0 1 = nucleon + strangeStep := by
-  simp only [baryon]; push_cast; ring
+  rw [baryon, spin_anchor]; simp
 
 /-! ## Lambda: cancellation does not select the absolute rest
 `lambda_eq` cancels the common spin price in Lambda minus N. It does not
@@ -150,66 +143,86 @@ theorem lambda_inherited_rest_mev :
   constructor <;> nlinarith [h.1,h.2,ht.1,ht.2]
 
 theorem sigma_eq : baryon 1 (-4) 0 1 = nucleon + strangeStep + 3 * line * (1 - strangeRatio) := by
-  simp only [baryon, baryonSpin, baryon_unit]; push_cast; ring
+  simp only [baryon, withSpin, spin, ↓reduceIte, baryon_unit]; push_cast; ring
 
 theorem xi_eq : baryon 0 (-4) 1 2 =
     nucleon + 2 * strangeStep + 3 / 4 * line * (3 - 4 * strangeRatio + strangeRatio ^ 2) := by
-  simp only [baryon, baryonSpin, baryon_unit]; push_cast; ring
+  simp only [baryon, withSpin, spin, ↓reduceIte, baryon_unit]; push_cast; ring
 
 theorem delta_eq : baryon 3 0 0 0 = nucleon + 9 / 2 * line := by
-  simp only [baryon, baryonSpin, baryon_unit]; push_cast; ring
+  simp only [baryon, withSpin, spin, ↓reduceIte, baryon_unit]; push_cast; ring
 
 theorem sigmaStar_eq : baryon 1 2 0 1 =
     nucleon + strangeStep + 3 / 4 * line * (4 + 2 * strangeRatio) := by
-  simp only [baryon, baryonSpin, baryon_unit]; push_cast; ring
+  simp only [baryon, withSpin, spin, ↓reduceIte, baryon_unit]; push_cast; ring
 
 theorem xiStar_eq : baryon 0 2 1 2 =
     nucleon + 2 * strangeStep + 3 / 4 * line * (3 + 2 * strangeRatio + strangeRatio ^ 2) := by
-  simp only [baryon, baryonSpin, baryon_unit]; push_cast; ring
+  simp only [baryon, withSpin, spin, ↓reduceIte, baryon_unit]; push_cast; ring
 
 theorem omega_eq : baryon 0 0 3 3 =
     nucleon + 3 * strangeStep + 3 / 4 * line * (3 + 3 * strangeRatio ^ 2) := by
-  simp only [baryon, baryonSpin, baryon_unit]; push_cast; ring
+  simp only [baryon, withSpin, spin, ↓reduceIte, baryon_unit]; push_cast; ring
 
 /-! ## Spin steps within one content -/
 
 /-- One light flip in a baryon, isolated by `Σ_Q − Λ_Q`: `3` lines. -/
-theorem sigmaQ_minus_lambdaQ : baryonSpin 1 0 0 - baryonSpin (-3) 0 0 = 3 * line := by
-  simp only [baryonSpin, baryon_unit]; push_cast; ring
+theorem sigmaQ_minus_lambdaQ : baryon 1 0 0 0 - baryon (-3) 0 0 0 = 3 * line := by
+  simp only [baryon, withSpin, spin, ↓reduceIte, baryon_unit]; push_cast; ring
 
 theorem delta_minus_nucleon : baryon 3 0 0 0 - baryon (-3) 0 0 0 = 9 / 2 * line := by
-  simp only [baryon, baryonSpin, baryon_unit]; push_cast; ring
+  simp only [baryon, withSpin, spin, ↓reduceIte, baryon_unit]; push_cast; ring
 
 theorem sigma_minus_lambda :
     baryon 1 (-4) 0 1 - baryon (-3) 0 0 1 = 3 * line * (1 - strangeRatio) := by
-  simp only [baryon, baryonSpin, baryon_unit]; push_cast; ring
+  simp only [baryon, withSpin, spin, ↓reduceIte, baryon_unit]; push_cast; ring
 
 theorem sigmaStar_minus_sigma :
     baryon 1 2 0 1 - baryon 1 (-4) 0 1 = 9 / 2 * line * strangeRatio := by
-  simp only [baryon, baryonSpin, baryon_unit]; push_cast; ring
+  simp only [baryon, withSpin, spin, ↓reduceIte, baryon_unit]; push_cast; ring
 
 theorem xiStar_minus_xi :
     baryon 0 2 1 2 - baryon 0 (-4) 1 2 = 9 / 2 * line * strangeRatio := by
-  simp only [baryon, baryonSpin, baryon_unit]; push_cast; ring
+  simp only [baryon, withSpin, spin, ↓reduceIte, baryon_unit]; push_cast; ring
 
 /-! ## The mesons -/
 
 theorem rho_eq : meson 1 0 0 0 = pion + 9 * line := by
-  simp only [meson, mesonSpin, meson_unit]; push_cast; ring
+  simp only [meson, withSpin, spin, Bool.false_eq_true, ↓reduceIte, meson_unit]; push_cast; ring
 
 theorem kaon_eq : meson 0 (-3) 0 1 = pion + strangeStep + 27 / 4 * line * (1 - strangeRatio) := by
-  simp only [meson, mesonSpin, meson_unit]; push_cast; ring
+  simp only [meson, withSpin, spin, Bool.false_eq_true, ↓reduceIte, meson_unit]; push_cast; ring
 
 theorem kstar_eq : meson 0 1 0 1 = pion + strangeStep + 9 / 4 * line * (3 + strangeRatio) := by
-  simp only [meson, mesonSpin, meson_unit]; push_cast; ring
+  simp only [meson, withSpin, spin, Bool.false_eq_true, ↓reduceIte, meson_unit]; push_cast; ring
 
 theorem phi_eq : meson 0 0 1 2 = pion + 2 * strangeStep + 9 / 4 * line * (3 + strangeRatio ^ 2) := by
-  simp only [meson, mesonSpin, meson_unit]; push_cast; ring
+  simp only [meson, withSpin, spin, Bool.false_eq_true, ↓reduceIte, meson_unit]; push_cast; ring
 
 theorem kstar_minus_kaon : meson 0 1 0 1 - meson 0 (-3) 0 1 = 9 * line * strangeRatio := by
-  simp only [meson, mesonSpin, meson_unit]; push_cast; ring
+  simp only [meson, withSpin, spin, Bool.false_eq_true, ↓reduceIte, meson_unit]; push_cast; ring
 
 theorem rho_minus_pion : meson 1 0 0 0 - meson (-3) 0 0 0 = 9 * line := by
-  simp only [meson, mesonSpin, meson_unit]; push_cast; ring
+  simp only [meson, withSpin, spin, Bool.false_eq_true, ↓reduceIte, meson_unit]; push_cast; ring
+
+/-- The Δ projector occupation difference is exactly the row increment.
+Adding both would book the same flip twice. -/
+theorem delta_row_spin (n : Nucleon) (r : ℝ) :
+    row n.toComposite (sector := some ⟨r, 3, 0, 0⟩) = deltaLedger n := by
+  rw [deltaLedger_eq]
+  have hc : Closes n.toComposite := by
+    cases n
+    · exact proton_closes
+    · exact neutron_closes
+  simp only [row, hc, decide_true, withSpin, spin, ↓reduceIte, baryon_unit]
+  unfold line
+  push_cast
+  ring
+
+/-- For any common additive pair prices, the light-light and strange-strange
+terms cancel separately. Both splittings change only the light-strange
+weight, from −4 to +2. -/
+theorem additive_gap_tie (ll ls ss : ℝ) :
+    (ll + 2 * ls) - (ll - 4 * ls) = (2 * ls + ss) - (-4 * ls + ss) := by ring
 
 end HadronConstants.SpinFlip

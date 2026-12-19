@@ -18,7 +18,7 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   space, update and demand (`E8Action.PairSubRecord`: 3/9 held states, levels reserve capacity).
   Constraints: a universal additive pair-only price forces Σ*−Σ = Ξ*−Ξ; cheap demand-ratio tests
   fail (`tools/spin_level_occupancy.py`). `flipPrice`'s product is a borrowed reading.
-- **Δ.** Place the spin occupation in the ledger once; derive the charge-dependent Δ boundary terms.
+- **Δ.** Derive the charge-dependent Δ boundary terms.
 - **Vector versus pseudoscalar.** Derive the difference in non-spin work.
 
 ## 3. Constituents across tiers

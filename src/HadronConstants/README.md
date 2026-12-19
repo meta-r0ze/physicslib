@@ -5,7 +5,7 @@
 `CompositeMasses` exports those rows and their bounds. `HadronTemplate` gives the closed
 identities and partial Λ template. `NucleonBase` translates the row into event footprints,
 and `NucleonLedger` proves cancellation and split pricing. The library also covers
-lines, the pair spin price (`SpinFlip`), magnetic shares, spin-flavour masses, the Coleman–Glashow relation and the
+lines, the relative spin price (`CompositeTemplate.withSpin`, applied in `SpinFlip`), magnetic shares, spin-flavour masses, the Coleman–Glashow relation and the
 strong-dressing interval. Public values are in `Values`.
 
 The electric shell reading leaves the incremental price open (HadronAction `ElectricReader`).
