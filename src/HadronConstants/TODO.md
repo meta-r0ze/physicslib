@@ -53,6 +53,18 @@ content term per light d by hold type. Note: the signed `downContent` is tied to
   extra `strangeStep` (`CompositeTemplate.lineCost`, `HadronConstants.strangeStep`).
 - **Λ.** Reference, boundary and binding. Keep the public template until a Λ execution exists.
 
+**Binding (Toll legs, Margin) — candidate reading, 2026-12-19.** The data-selected nucleon
+coefficients match the substrate's configuration split σ = 3 position wires + χ boundary (time)
+wires (`BoundaryCredits.configuration_split`, `RowTemplate.boundary_wires_are_time`,
+`MassHop.direction`). Neutron (neutral): σ − χ = 3 legs, the position wires. Proton (charged): σ =
+5 legs, position plus boundary wires, as a charged record's owned boundary keeps its references
+on the boundary wires (tau's rule, `BoundaryCredits.shared_requirements`). Mesons own no boundary
+and pay no binding (consistent with `proposed`). Margin divisor: 1 neutral, χ charged; a reading
+"the correction is shared over the χ boundary wires that hold references" fits but is not yet
+tied to a theorem. To do before adopting: (i) state the leg rule as a function of `Closes` and
+`Charged` in `CompositeTemplate` and prove it reproduces (5, 2) and (3, 1); (ii) find the Margin
+rule in an existing reading or name it. The binding is 5.8e-5 m_e, so it is the last term to settle.
+
 ## 2. Spin
 
 - **Joint spin record.** Decide whether it is whole-held or a pair subsystem; derive its candidate
