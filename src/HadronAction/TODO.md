@@ -21,6 +21,17 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 - **Footprint to record.** Connect the composite cell counts (`Occupancy`, `NucleonBase`) to a
   record's events (`ClockScale.mass_reading_iff`, E8Action `ModeRecord.tick_forced`). Charge each local operation once.
 
+## Occupation of the substrate counts (from HadronSubstrate, 2026-12-19)
+
+- **Direction register (`StrangeCarrier`).** The occupation of the strange carrier's direction
+  register: state, update, tick and owner. HadronConstants uses it for `strangeStep` and its
+  factor 1/2. A register count is not an occupation.
+- **Cell budget (`Units`).** Which record the cell budget `line + upkeep` describes, and that the
+  record occupies it. The largest allowed line phase does not prove saturation.
+- **Occupancy.** The persistence predicate and the cell-placement map behind the minimum room.
+
+These are services on the refresh; see ParticleSubstrate TODO "Service schedule ownership".
+
 ## 2. Closure, reference and binding
 
 - **ClosedHold.** Derive the displacement law and the owned surface behind `Closes`.

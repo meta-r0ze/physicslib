@@ -1,31 +1,17 @@
 # HadronSubstrate — open work
 
-Results are in [OVERVIEW](OVERVIEW.md). This library holds counts. Their execution is in the
-[HadronAction TODO](../HadronAction/TODO.md); the mass rows are in the
-[HadronConstants TODO](../HadronConstants/TODO.md) (plan of 2026-12-18).
+Results are in [OVERVIEW](OVERVIEW.md). This library holds counts; its counts are in place.
+The open questions about them are execution or price questions and are owned elsewhere
+(moved 2026-12-19):
 
-## Counts that need an occupation law
+| Question | Owner |
+| --- | --- |
+| Occupation of the direction register, the cell budget and the minimum-room placement | HadronAction TODO, "Occupation of the substrate counts" |
+| Cell Toll and Margin against the particle reflection series (one currency) | HadronConstants TODO §1, binding |
+| Emission weight as a duration floor; the uniform χ/Δ credit as Governor | HadronConstants TODO §1, binding (the whole's Toll and Governor at rest are derived: HadronAction `slot_pillars`) |
+| The current behind `AxialCount` and `SpinFlavor` | HadronTransitions TODO, neutron low-energy matching (g_A) |
+| Cone reach and held region | Settled: one row; the hold is Capacity and the cone sets its shape (`CausalCone`, `NucleonBase`) |
 
-- **Direction register (`StrangeCarrier`).** Derive the occupation of the strange carrier's
-  direction register: state, update, tick and owner. HadronConstants uses it for
-  `strangeStep` and its factor 1/2. A register count is not an occupation.
-- **Cell budget (`Units`).** Show which record the cell budget `line + upkeep` describes, and
-  that the record occupies it. The largest allowed line phase does not prove saturation.
-- **Occupancy.** State the persistence predicate and the cell-placement map.
+## Open here
 
-## Toll, Margin and Governor
-
-- **One owner for cell Toll and Margin.** Show whether the cell Toll and Margin terms and the
-  ParticleConstants reflection series and provision Margin price the same work. Equal pillar
-  names are not a conversion.
-- **Cone.** Show whether the cone's causal reach and its held region are one constraint on the
-  same work (Margin and Capacity) or two rows.
-- **Toll floor and Governor (`TollGovernor`).** Connect the boundary event to an admitted
-  transition and its clock. Supply the feedback observable for Governor. The emission weight is
-  an event fraction, not a duration floor; a uniform cycle credit is not feedback.
-
-## Currents and slots
-
-- **Axial and spin-flavour coefficients.** Derive the current behind `AxialCount` and
-  `SpinFlavor` and its coupling to the whole spin record.
 - **Slots.** Merge `Nucleon`'s slot types into `Composite` when a second execution needs them.
