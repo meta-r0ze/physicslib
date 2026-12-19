@@ -4,7 +4,7 @@ import ParticleConstants.LightPair
 import ParticleAction.SharedUnits
 import E8Constants.Values
 import E8Substrate.PillarValues
-import PersistenceMechanics.Execution.CompositeExecution
+import PersistenceMechanics.Execution.InducedWhole
 import E8Action.Execution.MovingRecord
 import HadronSubstrate.Nucleon
 import PersistenceMechanics.FluxShells
@@ -172,6 +172,18 @@ private theorem three_light_phase_le (q : Fin 3 → LightParams) (τ : ℝ)
     ∑ i, lightEnergy (q i).ε (q i).m * τ ≤ 3 * Real.pi := by
   simpa using Finset.sum_le_sum (fun i (_ : i ∈ (Finset.univ : Finset (Fin 3))) => hq i)
 
+open E8Action.Execution.MovingRecord in
+def coneInterface (q : Fin 3 → LightParams) (τ cap reserve : ℝ) : Interface 3 (ZMod 3) :=
+    { overhead := max 0 ((Delta : ℝ) - ∑ i, lightEnergy (q i).ε (q i).m * τ)
+      overhead_nonneg := le_max_left _ _
+      capacity := cap
+      label := ![0, 1, 2]
+      ref := 0
+      incident := 0
+      reserve := reserve
+      source := 1
+      load := 1 }
+
 open E8Action.Execution.MovingRecord PersistenceMechanics.UnitaryPillars in
 /-- A conditional nucleon cone allocation. The interface pays only the unmet part of the
 cone phase; under the one-line part bounds this is exactly `Delta - sum demand`.
@@ -182,16 +194,7 @@ def nucleon {Q : Type*} (q : Fin 3 → LightParams) (τ : ℝ) (hτ : 0 < τ) (b
   part i := (q i).record τ hτ
   binding := b
   whole := w
-  interface :=
-    { overhead := max 0 ((Delta : ℝ) - ∑ i, lightEnergy (q i).ε (q i).m * τ)
-      overhead_nonneg := le_max_left _ _
-      capacity := cap
-      label := ![0, 1, 2]
-      ref := 0
-      incident := 0
-      reserve := reserve
-      source := 1
-      load := 1 }
+  interface := coneInterface q τ cap reserve
 
 open E8Action.Execution.MovingRecord PersistenceMechanics.UnitaryPillars in
 /-- The parts and additional interface demand book the cone's total phase once. -/
@@ -239,60 +242,91 @@ theorem slot_catalogue (n : Nucleon) :
     List.ofFn (fun i => (n.content i).object i) = n.toComposite := by
   cases n <;> rfl
 
-/-- The slot chooses the species and hence its mass and motion. The
-binding sees the same slots by `slot_catalogue`. The general constructor
-remains available for the pre-handoff allocation in NeutronTransition. -/
-def slotNucleon (n : Nucleon) (q : Quark → LightParams) (τ : ℝ) (hτ : 0 < τ)
-    (cap reserve : ℝ) (w : AdmittedExecution ℝ UnitaryProtocol) :=
-  nucleon (fun i => q (n.content i)) τ hτ (HadronForm.coverBinding n.toComposite) cap reserve w
+open CompositeExecution
+open PersistenceMechanics.ReversibleEncoding
 
-theorem closed_nucleon_persists (n : Nucleon) (hc : HadronForm.Closes n.toComposite)
-    (q : Quark → LightParams) (τ : ℝ) (hτ : 0 < τ) (cap reserve : ℝ)
-    (w : AdmittedExecution ℝ UnitaryProtocol) (hw : w.Persists)
+/-- The three actual mode records, in catalogue order. -/
+def slotParts (n : Nucleon) (q : Quark → LightParams) (τ : ℝ) (hτ : 0 < τ)
+    (i : Fin 3) := (q (n.content i)).record τ hτ
+
+abbrev Slots := Fin 3 → ℕ × (Fin 2 → ℂ)
+
+/-- The last tick completed by every slot. Minimum is the symmetric
+extension to skew tuples used here. On the orbit all projections agree.
+Charge and triality are fixed labels of this execution, not mode variables. -/
+def commonClock (x : Slots) : ℕ := min (x 0).1 (min (x 1).1 (x 2).1)
+
+theorem clock_onto : Function.Surjective commonClock := by
+  intro t
+  exact ⟨fun _ => (t, 0), by simp [commonClock]⟩
+
+section
+variable (n : Nucleon) (q : Quark → LightParams) (τ : ℝ) (hτ : 0 < τ)
+
+theorem clock_step (x : Slots) :
+    commonClock (jointTick (slotParts n q τ hτ) x) = commonClock x + 1 := by
+  change min ((x 0).1 + 1) (min ((x 1).1 + 1) ((x 2).1 + 1)) = commonClock x + 1
+  unfold commonClock
+  omega
+
+theorem clock_lumpable : Lumpable (jointTick (slotParts n q τ hτ)) commonClock := by
+  intro x y he
+  exact (clock_step n q τ hτ x).trans ((congrArg Nat.succ he).trans (clock_step n q τ hτ y).symm)
+
+def atTick (t : ℕ) : Slots :=
+  (jointTick (slotParts n q τ hτ))^[t] (jointStart (slotParts n q τ hτ))
+
+theorem slot_time (t : ℕ) (i : Fin 3) : (atTick n q τ hτ t i).1 = t := by
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    unfold atTick
+    rw [Function.iterate_succ_apply']
+    exact congrArg Nat.succ ih
+
+theorem clock_time (t : ℕ) : commonClock (atTick n q τ hτ t) = t := by
+  simp [commonClock, slot_time]
+
+variable (cap reserve d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ)
+
+/-- The collective rest-site reading uses the common clock. The detuning
+and positive phase calibrate the read model only. Neither enters a slot
+update or adds a second phase bill. -/
+def slotNucleon :=
+  ofCoarse (slotParts n q τ hτ) (HadronForm.coverBinding n.toComposite)
+    (coneInterface (fun i => q (n.content i)) τ cap reserve)
+    commonClock clock_onto (clock_lumpable n q τ hτ)
+    (RestExecution.trace θ) (RestExecution.model (RestProtocol.actualRestProtocol d hd) θ hθ)
+    (fun t => congrArg (RestExecution.trace θ) (clock_time n q τ hτ t).symm)
+
+theorem slot_linked : (slotNucleon n q τ hτ cap reserve d hd θ hθ).WholeLinked :=
+  ofCoarse_linked (slotParts n q τ hτ) (HadronForm.coverBinding n.toComposite)
+    (coneInterface (fun i => q (n.content i)) τ cap reserve)
+    commonClock clock_onto (clock_lumpable n q τ hτ)
+    (RestExecution.trace θ) (RestExecution.model (RestProtocol.actualRestProtocol d hd) θ hθ)
+    (fun t => congrArg (RestExecution.trace θ) (clock_time n q τ hτ t).symm)
+
+theorem slot_pillars (hπ : θ ≤ Real.pi) :
+    let m := (slotNucleon n q τ hτ cap reserve d hd θ hθ).whole.model
+    Capacity m ∧ Margin m ∧ Map m ∧ Protocol m ∧ Toll m ∧ Governor m :=
+  RestExecution.restExecution_six_pillars _ (RestProtocol.actualRestProtocol_coherent d hd) θ hθ hπ
+
+theorem closed_nucleon_persists (hc : HadronForm.Closes n.toComposite) (hπ : θ ≤ Real.pi)
     (hq : ∀ k, lightEnergy (q k).ε (q k).m * τ ≤ Real.pi) (hcap : (Delta : ℝ) ≤ cap + 3 * Real.pi)
-    (hr : 0 ≤ reserve) : (slotNucleon n q τ hτ cap reserve w).Persists :=
-  nucleon_persists (fun i => q (n.content i)) τ hτ _ cap reserve w hw
+    (hr : 0 ≤ reserve) : (slotNucleon n q τ hτ cap reserve d hd θ hθ).Persists :=
+  nucleon_persists (fun i => q (n.content i)) τ hτ _ cap reserve
+    (slotNucleon n q τ hτ cap reserve d hd θ hθ).whole
+    (RestProtocol.rest_record_persists d hd θ hθ hπ)
     (HadronForm.coverBinding_coherent hc) (fun i => hq (n.content i)) hcap hr
 
-/-- One up record and one down record parametrize both compositions. -/
-theorem proton_neutron_bindings
-    (q : Quark → LightParams) (τ : ℝ) (hτ : 0 < τ) (cap reserve : ℝ)
-    (w : AdmittedExecution ℝ UnitaryProtocol) (hw : w.Persists)
+/-- One light parameter set per species. Both wholes are induced. -/
+theorem proton_neutron_persist_at_rest (hπ : θ ≤ Real.pi)
     (hq : ∀ k, lightEnergy (q k).ε (q k).m * τ ≤ Real.pi) (hcap : (Delta : ℝ) ≤ cap + 3 * Real.pi)
     (hr : 0 ≤ reserve) :
-    (slotNucleon .proton q τ hτ cap reserve w).Persists ∧
-      (slotNucleon .neutron q τ hτ cap reserve w).Persists :=
-  ⟨closed_nucleon_persists .proton HadronForm.proton_closes q τ hτ cap reserve w hw hq hcap hr,
-    closed_nucleon_persists .neutron HadronForm.neutron_closes q τ hτ cap reserve w hw hq hcap hr⟩
+    (slotNucleon .proton q τ hτ cap reserve d hd θ hθ).Persists ∧
+    (slotNucleon .neutron q τ hτ cap reserve d hd θ hθ).Persists :=
+  ⟨closed_nucleon_persists .proton q τ hτ cap reserve d hd θ hθ HadronForm.proton_closes hπ hq hcap hr,
+   closed_nucleon_persists .neutron q τ hτ cap reserve d hd θ hθ HadronForm.neutron_closes hπ hq hcap hr⟩
 
-/-! ## The whole at rest
-
-Reading (cited): a composite at rest has a collective record that sits on its site, a pure time
-step with no motion. That is the rest execution every record at rest has (E8Action
-`RestExecution`, `RestProtocol.rest_record_six_pillars`): Toll one tick, Governor gain one (the
-update is unitary), Map tolerance π, Margin the site cell, Protocol the rest hop, Capacity π per
-tick. Its eigenphase θ is not booked in the nucleon ledger: the parts and the interface book the
-cone's Δ per tick (`nucleon_phase_partition`). So the whole is no longer an opaque input; its
-remaining inputs are the rest detuning `d` and its own phase θ. -/
-
-/-- The nucleon's whole at rest, as an admitted execution. -/
-def wholeAtRest (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) : AdmittedExecution ℝ UnitaryProtocol :=
-  RestExecution.restExecution (RestProtocol.actualRestProtocol d hd) θ hθ
-
-/-- The whole at rest persists, so it has all six pillars (`AdmittedExecution.six_pillars`). -/
-theorem wholeAtRest_persists (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi) :
-    (wholeAtRest d hd θ hθ).Persists :=
-  RestProtocol.rest_record_persists d hd θ hθ hπ
-
-/-- **Both nucleons persist with a derived whole.** Parts from the slots, binding from closure,
-whole at rest: no supplied execution remains. -/
-theorem proton_neutron_persist_at_rest
-    (q : Quark → LightParams) (τ : ℝ) (hτ : 0 < τ) (cap reserve : ℝ)
-    (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi)
-    (hq : ∀ k, lightEnergy (q k).ε (q k).m * τ ≤ Real.pi) (hcap : (Delta : ℝ) ≤ cap + 3 * Real.pi)
-    (hr : 0 ≤ reserve) :
-    (slotNucleon .proton q τ hτ cap reserve (wholeAtRest d hd θ hθ)).Persists ∧
-      (slotNucleon .neutron q τ hτ cap reserve (wholeAtRest d hd θ hθ)).Persists :=
-  proton_neutron_bindings q τ hτ cap reserve _ (wholeAtRest_persists d hd θ hθ hπ) hq hcap hr
-
+end
 end HadronAction.NucleonInterface

@@ -10,7 +10,7 @@ Open work is in [TODO](TODO.md).
 | `LightContent` | unsigned light d and conjugate count across the catalogue | content price |
 | `HadronForm` | catalogue switches (`Closes`, `Charged`, `lineParts`, signed `downContent`), cover returns and the pair-run identity, support dimension of closed/open holds | physical closure, half-step service and ledger allocation |
 | `ClosedHold` | `admitted_covers`, bounded `regulates_forced`, cone cardinality | physical displacement law and owned surface; zero flux alone is insufficient |
-| `NucleonInterface` | conditional cone allocation, phase partition and capacity bound; label identities; zero-incident transfer | light parameters, whole, capacity and readout |
+| `NucleonInterface` | conditional cone allocation, phase partition and capacity bound; label identities; zero-incident transfer | light parameters, capacity and rest calibration |
 | `EventPassages` | owner/constituent passage counts and conditional event probabilities | physical crossing admission and independent weights |
 
 The execution exposes switches and cover returns. The prices for the hold,
@@ -25,13 +25,10 @@ does not bound each intake by pi. `slack_le` and `own_capacity_needed` are one-l
 `total_demand_le_capacity` states the exact account: part demands plus additional interface
 work fit total part intake plus interface capacity.
 
-The whole's `PillarNecessity.Model` is a field, not a theorem derived from its parts. In
-`NucleonInterface.nucleon`, `w` is supplied and `nucleon_persists` requires `w.Persists`.
-`HandoffUpdate.closed` is a split-weight identity; it is not the missing six-pillar hadron
-instance. Neither the type nor `whole_pillars` forces zero whole demand, a mass ledger, or a spin
-readout. The physical ownership and common currency of those demands have to be specified. There is
-also no field deriving the whole's update/readout from the part tuple and binding or identifying
-their physical clocks. A scalar phase partition does not fill that missing dynamical link.
+The generic `nucleon` retains the arbitrary whole used for transition allocations.
+The catalogue construction `slotNucleon` uses `CompositeExecution.ofCoarse`.
+Its state, start and update come from the three slot clocks. The rest
+Protocol detuning and phase remain parameters of the read model.
 
 The support tier in ParticleConstants, "line", is distinct from one principal-phase line. Under the additional
 identification theta = ParticleConstants row / Delta, the strange, charm and bottom rows exceed one line.
@@ -48,19 +45,17 @@ quark type. The general allocation still serves `NeutronTransition`.
 |---|---|---|
 | Capacity | `Closes` from the quarks' closing orientations; closed holds an area (Δ² cone), open holds lines (`ClosedHold`, `closed_hold_card`); Δ phase per tick (`nucleon_phase`); interface capacity above 10π (`nucleon_binding_capacity`) | Capacity value, part masses |
 | Map | Triality readable for three parts, not one (`three_parts_total_readable`); a closed composite holds no orientation (`heldReading_forced`); cover returns 2 closed, 1 open | Drift and tolerance of the whole |
-| Protocol | A closed composite's binding is its coherent cover binding (`coverBinding_coherent`; used by `closed_nucleon_persists`, `proton_neutron_bindings`); −πD is the ud pair's run (`residual_is_pair_run`) | None for closed composites |
-| Margin / interface | Zero incident colour flux admissible (`no_flux_admissible`); a charged proton's flux shells have no cost floor (`proton_flux_no_floor`); the whole at rest is viable in its site cell (`wholeAtRest`) | Boundary response |
-| Toll | An event on a coloured part moves two records: G² (`EventPassages`); the whole at rest has a one-tick floor (`wholeAtRest`) | The whole's registered step word (ParticleSubstrate TODO, registration step word) |
-| Governor | The whole at rest has a unitary update, gain exactly one (`wholeAtRest`, `UnitaryPillars.feedback_governor`) | None at rest |
+| Protocol | A closed composite's binding is its coherent cover binding (`coverBinding_coherent`; used by `closed_nucleon_persists`, `proton_neutron_persist_at_rest`); −πD is the ud pair's run (`residual_is_pair_run`) | None for closed composites |
+| Margin / interface | Zero incident colour flux admissible (`no_flux_admissible`); a charged proton's flux shells have no cost floor (`proton_flux_no_floor`); the whole at rest is viable in its site cell (`slot_pillars`) | Boundary response |
+| Toll | An event on a coloured part moves two records: G² (`EventPassages`); the whole at rest has a one-tick floor (`slot_pillars`) | The whole's registered step word (ParticleSubstrate TODO, registration step word) |
+| Governor | The whole at rest has a unitary update, gain exactly one (`slot_pillars`, `UnitaryPillars.feedback_governor`) | None at rest |
 
-`proton_neutron_persist_at_rest`: parts from the slots, binding from closure, whole at rest
-(the rest execution of E8Action `RestExecution`). Correction (2026-12-19): `wholeAtRest` is an
-independent whole field, not the canonical induced whole. PersistenceMechanics
-`Execution.InducedWhole` derives the whole from a lumpable readout of the parts (`ofCoarse`,
-`WholeLinked`; precedent ParticleAction `Transfer.FirstTransfer.linked`) and proves the whole's
-coarse-changing work is a reading of the parts' own bills, never an added bill
-(`coarse_work_by_local_owner`). That theorem, not a reading, is why the whole's phase is not
-booked. Replace `wholeAtRest` by an induced whole (HadronAction TODO).
+`slot_time` proves synchronization on the orbit. `clock_step` advances
+the minimum by one even off the orbit. `clock_lumpable`, `clock_onto` and
+`clock_time` supply the update and trace for `slot_linked`. The latter
+certifies `WholeLinked`. The static electric and triality labels do not
+vary along the clock orbit. `proton_neutron_persist_at_rest` needs the
+one-line bounds, capacity, reserve and rest-model calibration.
 
 `nucleon_phase_partition` holds by construction: the interface overhead is defined as
 `max 0 (Δ − Σ part demand)`. It records the booking; it carries no physics.
@@ -68,15 +63,14 @@ booked. Replace `wholeAtRest` by an induced whole (HadronAction TODO).
 ## Nucleon whole: pillar and operational-action map
 
 The detailed table, ownership audit and reproducible candidate tests are in
-`tools/hadron_action_report.md` / `tools/hadron_action_tests.py`. Here “in Lean” is conditional
-on the supplied `w` and `w.Persists`; no nucleon-specific whole execution is constructed.
+`tools/hadron_action_report.md` / `tools/hadron_action_tests.py`. Here `w` denotes the induced rest whole. The open column concerns extension beyond this reading.
 
 | Whole pillar | In-Lean slot / necessity | Cited reading; open physical object |
 | --- | --- | --- |
 | Capacity | `w.model.intake`, `demand`, `reserve_step`; `whole_pillars` | Cone/ledger phase; actual whole intake, reserve and work-debt readout open |
 | Margin | `viable`, `radius`, `trace.position`; `whole_pillars` | ClosedHold displacement support; robust collective viable neighbourhood open |
 | Map | `reference`, `recordBound`, `mapGain`, `drift`, `record_step` | Joint held orientation; actual restoration update, drift and tolerance open |
-| Protocol | `w.model.protocol`, coherence in `w.Persists` | Separate binding coherence exists as an input; physical whole coupling open |
+| Protocol | `w.model.protocol`, coherence in `w.Persists` | Closure gives binding coherence; physical whole coupling open |
 | Toll | `tollFloor`, `AllowedDurations`; `whole_pillars` | Root record tick is calibrated; whole transition and primitive phase price open |
 | Governor | `gain`, `capped`, `feedbackBound`, `feedback_step` | Uniform cycle credit is not feedback; nucleon observable and recurrence open |
 

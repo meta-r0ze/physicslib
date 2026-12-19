@@ -41,7 +41,7 @@ The dynamical parts `dPair` and `dWhole` are nonnegative inputs. They are not
 fixed here. These entries do not change the nucleon mass ledger.
 
 This ledger has no separately labelled whole term. That bookkeeping does not prove the whole
-has zero demand. The whole at rest is HadronAction `NucleonInterface.wholeAtRest`.
+has zero demand. HadronAction `NucleonInterface.slot_linked` induces the rest clock from the three slots.
 `HandoffUpdate.closed` is a split-weight identity, not the missing six-pillar instance.
 
 The boundary row's charged part is `CompositeTemplate.chargedReturns` (one electron unit per

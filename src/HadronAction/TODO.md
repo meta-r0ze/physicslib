@@ -6,10 +6,7 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 
 ## 1. The whole (main item)
 
-- **Whole model.** Replace the independent `wholeAtRest` by the canonical induced whole:
-  `CompositeExecution.ofCoarse` with a lumpable coarse readout of the three slot parts (at rest,
-  the common clock of the parts, whose `ModeRecord` state is `ℕ × amplitude`), giving
-  `WholeLinked` (precedent: ParticleAction `Transfer.FirstTransfer.linked`). Then a moving whole.
+- **Moving whole.** Derive the collective displacement and its read model.
 - **Operation inventory (the missing Action object).** Build the nucleon's
   `OperationalBilling.Cycle` over one refresh, with owners {each part, binding, interface}:
   the parts' rest steps, the cover binding's stream markers, the electric reading's

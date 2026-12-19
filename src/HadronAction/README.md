@@ -8,8 +8,8 @@ the closed hold's tier-indexed regulation. `NucleonInterface` writes the nucleon
 `slotNucleon` uses one set of light parameters per quark type for both nucleons.
 `EventPassages` counts the records an event on a coloured constituent moves.
 
-The whole's six pillars are an input here (`w`), not a derived instance; that is the main open
-item. Masses that read this execution are in [HadronConstants](../HadronConstants/README.md).
+`slotNucleon` induces its whole from the three clocks. `slot_linked` proves the link and
+`slot_pillars` gives the six necessities with the calibrated rest reading. Masses that read this execution are in [HadronConstants](../HadronConstants/README.md).
 
 [OVERVIEW](OVERVIEW.md) maps the declarations and their scope. [TODO](TODO.md) lists open work.
 
