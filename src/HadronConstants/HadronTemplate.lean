@@ -67,4 +67,19 @@ theorem lambda0_template_mev :
   rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.D_eq, E8Substrate.E8Values.Delta_eq]
   constructor <;> nlinarith [hg.1, hg.2, hp.1, hp.2]
 
+/-- Falsification test only. The default closed neutral coefficients
+ignore line content, so applying them to uds copies every neutron
+interface term. No execution theorem requires this extrapolation.
+The light singlet anchor has zero relative spin increment. -/
+theorem lambda_default_test :
+    row lambda0 = CompositeMasses.neutron + strangeStep := by
+  have hq : ¬ Charged lambda0 := by decide +kernel
+  have hp : proposed lambda0 = proposed neutron := by
+    simp only [proposed, lambda0_closes, neutron_closes, hq, charged_switches.2.1, ↓reduceIte]
+  rw [closed_row lambda0_closes, neutron_template, hp]
+  simp only [template, hold, covering, rest, reference, boundary,
+    lambda0_closes, neutron_closes, hq, charged_switches.2.1, ↓reduceIte,
+    lineCost, lineParts_lambda0, lineParts_neutron, Nat.cast_one, Nat.cast_zero]
+  ring
+
 end HadronConstants.HadronTemplate

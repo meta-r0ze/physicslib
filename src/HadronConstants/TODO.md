@@ -10,7 +10,7 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   whether the crossed loop price includes all nine electric returns.
 - **Pion.** Derive the PM-5 intersection credit and one flip workload locally.
 - **Nucleons.** Identify the content service and Margin repair domain.
-- **Λ.** Establish the closed line-bearing interface.
+- **Λ.** Derive which content and binding services survive replacement of a light d by s. The closed neutral default inherits all neutron services.
 
 ## 2. Spin
 

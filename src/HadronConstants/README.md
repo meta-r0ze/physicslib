@@ -3,7 +3,7 @@
 [`CompositeTemplate.row`](CompositeTemplate.lean) prices the six catalogue composites.
 `Content` audits the assigned interface terms against unsigned light d counts.
 `CompositeMasses` exports those rows and their bounds. `HadronTemplate` gives the closed
-identities and partial Λ template. `NucleonBase` translates the row into event footprints,
+identities, the public Λ template and the conditional neutron-interface test. `NucleonBase` translates the row into event footprints,
 and `NucleonLedger` proves cancellation and split pricing. The library also covers
 lines, the relative spin price (`CompositeTemplate.withSpin`, applied in `SpinFlip`), magnetic shares, spin-flavour masses, the Coleman–Glashow relation and the
 strong-dressing interval. Public values are in `Values`.

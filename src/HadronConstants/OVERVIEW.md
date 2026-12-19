@@ -125,7 +125,12 @@ additional `strangeStep`: `template + strangeStep + rest`. The half-step templat
 `StrangeCarrier.mesonOccupancy` are alternative proposed account views; finite direction
 cardinalities do not select either physical occupation. The Lambda export remains a template
 without a derived Lambda rest. `SpinFlip.lambda_rest_systems` identifies the inherited nucleon
-rest but does not prove that Lambda inherits it.
+rest but does not prove that Lambda inherits it. `lambda_default_test`
+shows that extending the default closed neutral branch gives exactly
+neutron + strangeStep. Its interface ignores the change from two light d
+slots to one. The comparison gives 1114.629 MeV against 1115.683 MeV.
+The spin mean gives 1113.982 MeV and the template 1113.479 MeV. None
+establishes which interface the line-bearing singlet maintains.
 
 The consolidation changes no exported mass, strange-step coefficient, magnetic
 core value or Delta increment. It corrects demand allocations, removes a duplicate spin count
