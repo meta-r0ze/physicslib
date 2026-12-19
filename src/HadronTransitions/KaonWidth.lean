@@ -103,7 +103,7 @@ theorem kaonPhaseSpaceFactor_bounds :
       sq_nonneg (1 - (muon / kaonPlus) ^ 2 - 0.9541),
       sq_nonneg (0.9543 - (1 - (muon / kaonPlus) ^ 2))]
 
-set_option maxHeartbeats 400000 in
+set_option maxHeartbeats 800000 in
 set_option linter.unusedTactic false in
 set_option linter.unreachableTactic false in
 /-- Broad enclosure of the E8 kaon width in `m_e` units. -/
