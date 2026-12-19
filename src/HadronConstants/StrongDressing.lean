@@ -5,7 +5,8 @@ import E8Action.LoopSeries
 /-!
 # Strong dressing of the tau hadronic width
 
-The inclusive massless quark-pair rate at the tau mass is
+Comparison only. Lean bounds a polynomial with supplied QCD coefficients and
+a supplied running interval for α_s(m_τ). The inclusive massless quark-pair rate at the tau mass is
 
 `h = S_EW (1 + δ_QCD)`, `δ_QCD = Σ c_n a^n`, `a = α_s^(3)(m_τ)/π`.
 
@@ -16,12 +17,12 @@ The inclusive massless quark-pair rate at the tau mass is
 * `sEW α L = 1 + (2α/π)L + 5α/(12π)`, `L = ln(M_Z/m_τ)`. The additional model
   allowance `[0, 0.001]` covers the resummed remainder (Erler hep-ph/0211345 quotes `1.0201`).
 * `asMtau_lo` and `asMtau_hi` enclose the four-loop RGE flow from the E8 `α_s(M_Z)`.
-  The value is mathematics: the output of the defined flow in
+  The interval comes from the comparison flow in
   `tools/strong_running_check.py`. The E8 rows give the quark thresholds at one common
   scale `μ*`; `μ*` itself is the open model item.
 
 `h_bounds` is the interval used by the decay registry.  The chain is E8 for `α_s(M_Z)`,
-the tree `M_Z`, `α`, and the colour rows; mathematics for the series coefficients, the
+the tree `M_Z`, `α`, and the colour rows; supplied inputs for the series coefficients, the
 RGE-flow interval and `L`; model for `μ*`, the fifth-order bound and the `S_EW` remainder.
 -/
 

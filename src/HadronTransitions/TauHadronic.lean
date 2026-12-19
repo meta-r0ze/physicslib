@@ -34,9 +34,9 @@ The chain is classified as follows.
 * **E8:** `α_s(M_Z)`, the E8 tree `M_Z`, `α`, the colour rows and the tau row
   (through `StrongDressing.h`), `|V_ud|`, `|V_us|` and the dressing `q² =
   515/516`.
-* **mathematics:** the four-loop RGE flow and the quark-mass running (the
+* **Supplied for comparison:** the QCD coefficients, α_s(m_τ) from the four-loop RGE flow and the quark-mass running (the
   output of `tools/strong_running_check.py`), the coefficients `1, 5.33, 46.0`
-  and the arithmetic in `δ_us^(2)`.
+  with their polynomial evaluation checked in Lean.
 * **model:** the common colour read scale `μ*`, the fifth QCD coefficient
   `c₅` in `[0, 566]`, the `S_EW` remainder, the strange-mass interval
   `m_s(M_τ) ∈ [0.087, 0.109] GeV`, the next dimension-two coefficient

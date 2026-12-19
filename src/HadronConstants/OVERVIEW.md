@@ -15,7 +15,7 @@ Open work is in [TODO](TODO.md); decays are in [HadronTransitions](../HadronTran
 | `MagneticShare` | magnetic operator counts; equal shares under explicit permutation symmetry; proposed core moments | probe-response operator, symmetry and effective inertia |
 | `SpinFlavorMasses` | positive mass differences against selected finals | a dynamical margin model |
 | `ColemanGlashow` | identities for supplied one-body plus pairwise accounts | these identities do not validate a universal pair mechanism |
-| `StrongDressing` | interval bound for a supplied perturbative polynomial and explicit coefficient/input intervals | derivation of QCD coefficients from PM, certified physical running/threshold solution, common colour scale or model uncertainty bounds |
+| `StrongDressing` | comparison-only interval bound for a supplied perturbative polynomial and explicit coefficient/input intervals | derivation of QCD coefficients from PM, certified physical running/threshold solution, common colour scale or model uncertainty bounds |
 | `Values` | public mass, radius, template and response exports | inherits the statuses of its owners |
 
 ## Spin: an unresolved joint record

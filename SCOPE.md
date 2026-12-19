@@ -144,6 +144,7 @@ These conventions translate a result for comparison. None selects an E8 update.
 
 | Readout | Boundary |
 |---|---|
+| Hadron comparison inputs | `HadronConstants.StrongDressing` evaluates supplied QCD coefficients and α_s(m_τ) for the two `TauHadronic` readings of Rτ, B_e and ττ. `ChargedCurrentRate` uses supplied inclusive δ_π and δ_K in the two partial lifetimes and their ratio. These inputs condition the comparisons only. They select no PM rule, E8 event or composite price. |
 | External species | `NativeExternal` and `ExternalStates` give states. Attaching decay or detector labels is downstream. |
 | Unsuppressed link | `VevDownstream.vev_downstream` and `ScaleConsistency.closure_exact` allow units of v/√2. Naming y=1 as the unit does not construct a mode with that coupling. |
 | Electron and SI units | `SIUnits` supplies the dimensional anchor. `TypedModes.charged_lepton_currency_tension` excludes assigning a nonzero phase to the first-order zero. No conversion supplies a missing correction. |

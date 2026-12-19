@@ -8,7 +8,7 @@ lines, the pair spin price (`SpinFlip`), magnetic shares, spin-flavour masses, t
 strong-dressing interval. Public values are in `Values`.
 
 The ledgers are proposed (`M`): a proved identity between them does not derive their physical
-allocation. `StrongDressing` evaluates supplied perturbative QCD coefficients; it is not an E8
+allocation. For comparison only, `StrongDressing` evaluates supplied perturbative QCD coefficients; it is not an E8
 derivation of them.
 
 [OVERVIEW](OVERVIEW.md) maps the declarations and their scope. [TODO](TODO.md) lists open work.

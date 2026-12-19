@@ -28,9 +28,9 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   or derive their product directly. The normalization audit in OVERVIEW
   leaves a +0.475% lifetime residual. A width alone cannot separate the two.
   This blocks attribution of the residual before the kaon count and
-  neutron audit. Keep δ_π, δ_K and StrongDressing inputs labelled as supplied.
+  neutron audit.
 - **Radiative corrections and decay constants.** Every rate is on one normalization
-  (`ChargedCurrentRate`: `q²|V|²(1 + δ_X)`, the neutron with `Δ_R^V`). Open: derive `δ_π`, `δ_K` and
+  (`ChargedCurrentRate`: `q²|V|²(1 + δ_X)`, the neutron with `Δ_R^V`). Open: derive substrate counterparts of the supplied `δ_π`, `δ_K` and
   `Δ_R^V` beyond their short-distance part (`ShortDistanceRunning`), and the emission counts for
   `f_π` and `f_K` (`1890` and `1593` targets).
 - **Partial, inclusive and total rates.** Complete the physical channel sums

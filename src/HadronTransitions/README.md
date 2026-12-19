@@ -6,7 +6,8 @@ neutron, pion and kaon widths and lifetimes, their channel inventory, emission o
 matrix elements. `PionTransition.pion_muon_chain` joins the charged pion and muon handoffs. Sits above `HadronConstants` (masses) and below [`PMAtoms`](../PMAtoms/README.md);
 the lepton decays are in [`ParticleTransitions`](../ParticleTransitions/README.md).
 
-The Standard-Model names are comparison labels; measured values live only in `tools/e8p`.
+The six inclusive τ rows and the π/K muonic comparisons use supplied inputs listed in
+[SCOPE](../../SCOPE.md#outside-comparisons). The Standard-Model names are comparison labels; measured values live only in `tools/e8p`.
 
 - **[OVERVIEW.md](OVERVIEW.md)**: what is proved, module by module, and the E8 decay checks.
 - **[TODO.md](TODO.md)**: open work, connecting to the rest of the tower first.

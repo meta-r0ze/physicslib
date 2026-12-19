@@ -61,8 +61,6 @@ the charge reader on a composite** (open and closed). It is the shared `Charged`
 - Admit s, c and b records on the common hadron clock. Decide whether a multi-line constituent is
   a lower composite. A ParticleConstants support tier ("line") is not one principal-phase line.
 
-## 4. Probes and dressing
+## 4. Probes
 
 - **MagneticShare.** Derive the probe operator, inertia and allocation (the μ_Λ core is 7 standard deviations off).
-- **StrongDressing is a Standard Model input.** It evaluates supplied QCD coefficients and
-  `α_s(m_τ)`; only `HadronTransitions.TauHadronic` reads it. Retire both or name it in SCOPE.

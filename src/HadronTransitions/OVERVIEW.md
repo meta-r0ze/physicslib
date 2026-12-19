@@ -42,6 +42,13 @@ comparison.
 | `KaonSemileptonic` | leading-order `K_ℓ3` width `G_F²|V_us|² m_K⁵·½·(phase(z)/4)/(192π³)`, `z=(m_π⁰/m_K⁺)²` from the E8 mass ledgers, `f₊(0)=1`, `m_ℓ→0`; positivity (`kaonL3Width_pos`), with `l3Z_lt_charged_ratio` verifying the kinematic change | form factor `f₊(t)`, lepton masses, EW/isospin corrections |
 | `MesonFiniteChannels` | minimal-cube finite channels for π⁺, K⁺, π⁰; `pion/kaon/neutralPion_openModes`, `*SpectralFraction_eq_one`, `*FiniteWidth`, `*FiniteLifetime`, `*FiniteLifetimeSeconds`, certified bounds | all modes open; finite equals continuum |
 
+### Comparison-only inputs
+
+The six τ rows (two current readings for each of Rτ, B_e and lifetime)
+inherit supplied QCD coefficients and α_s(m_τ) through `StrongDressing`.
+The two inclusive meson lifetimes and their ratio use supplied δ_π or δ_K.
+See [SCOPE](../../SCOPE.md#outside-comparisons). The raw tree rows do not include these factors.
+
 ### Charged-current normalization audit
 
 `PionWidth.pionWidth` is the bare two-body rate. `ChargedCurrentRate`
