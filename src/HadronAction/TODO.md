@@ -31,5 +31,5 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 
 ## 3. Mesons
 
-- After the nucleon execution closes, do π⁰: its parts and upkeep. Then the charged mesons (separate signed `downContent` from charge):
+- After the nucleon execution closes, do π⁰: its parts and upkeep. Then the charged mesons (identify which local service registers the net flux and whether it reuses existing work):
   occupied line modes and their total demand. Bounds by π do not force full lines.

@@ -1,7 +1,7 @@
 # HadronAction — the composite's own execution
 
 The second hadron library: what a composite does, read from its parts. `HadronForm` reads the
-closure, charge, signed down-type content, line parts and cover returns. HadronConstants prices those switches in
+closure, charge, signed down-type content, line parts and cover returns. `ElectricReader` relates charge to signed content and separates shell flux from demand. HadronConstants prices the structural switches in
 `CompositeTemplate.row`. `ClosedHold` gives
 the closed hold's tier-indexed regulation. `NucleonInterface` writes the nucleon as a
 `PersistenceMechanics.Execution.CompositeExecution`: parts, binding, interface and whole.

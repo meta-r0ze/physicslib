@@ -51,6 +51,32 @@ the template plus the interface rest. `NucleonBase.row_eq_cost` converts the
 same coefficients into integer footprint fields and a fractional residual.
 `NucleonLedger.neutron_minus_proton_systems` cancels the common terms.
 
+**Electric reader.** For a quark list, Q + signed down content = 2B
+(`ElectricReader.quark_balance`). In charged-minus-neutral order, π, K and N
+all change (Q, content) by (+1, −1). A linear price aQ + b·content gives
+a − b three times. Even an arbitrary open-row function of these two
+labels ties π and K (`meson_read_tie`) if the line hold is additive.
+The proposed shifts have signs +, −, −. The line-dependent content in
+`proposed` matters. PM-5 §7 assigns the common loop load −α(σ−χ)/χ
+and the closed proton load −α(D+1/D). The pion's extra σ+D is separate.
+
+For π⁺ during its lifetime and p on a balanced shell, `shell_reading`
+requires flux −1. The neutral partners require net zero, allowing
+cancelling contributions. `shell_discount` preserves the demand bound
+at unchanged flux. `proton_flux_no_floor` additionally needs disjoint
+shells and bounded aggregate demand. Neither determines a finite
+anchor price. PM-3's interface needs an incident drive and a population
+of required registrations (`WireReferenceCost`). `PairSubRecord.meson_needs_nine`
+counts distinguishable states for either charge, without a visit schedule.
+A common nine-unit surcharge alone gives +9 in all three differences.
+
+`TollGovernor.emissionBoundary_weight` prices the uniform boundary event
+(334 favourable addresses), while `CorrectionsII.toll_formula` prices a probe.
+Binding has no event identification selecting either or the corresponding
+Margin repair. For a neutral comparison, `NeutralCarriers.repaired_live_cannot_read`
+and `NodeLaws.reference_drive_free` leave the drive open even at fixed
+transmission. The ratio six still assumes common transmission and the banked allocation.
+
 **Subsystems and pillars** (as in ParticleConstants `RowTemplate`):
 
 | Subsystem | Nucleon term | Pillar | State |

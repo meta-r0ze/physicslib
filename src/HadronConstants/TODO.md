@@ -24,22 +24,11 @@ meson charge load 1). The nucleon binding term is 5.8e-5 m_e against a proton un
 fixed. Work order: n − p first (it isolates C: σ/2 + (D+1/D)α − χ·tollTerm − marginTerm/2),
 then π⁺ − π⁰ (σ + D − (σ−χ)α/χ), then the absolute rows.
 
-Composite-record view (2026-12-18). A colour count has no scale-free value (ParticleConstants
-`ReadoutScale.colour_count_read_at_own_mass`), so content terms such as n − p's σ/2 are not
-"d − u in electron units". They are terms of the composite's own row, keyed by its switches.
-Switch test on the isospin splittings (row values, m_e): π⁺ − π⁰ = σ + D − (σ−χ)α/χ = 8.989,
-K⁺ − K⁰ = −7.703, p − n = −2.531. Within each pair only `Charged` changes, but the charged
-meson term is σ + D for π and absent for K, so `proposed` is not one function of the switches.
-One row needs (i) one `Charged` term shared by π and K, and (ii) a content switch for the extra
-d over u. A structural candidate exists: `HadronForm.cover` already tells u (one orientation)
-from d (both). With a shared charged term, the d-over-u content would be 16.69 (K) and 11.52 (N):
-different, so the content term also depends on the hold (open or closed). Start with π⁺ − π⁰:
-no content change, only the charge reader.
-Lead tested (2026-12-18): σ + D as the leg-probe counts (`LocalizationProvision.leg_probes`: σ
-lepton configurations, D colour coordinates). It fails on currency: the rows price a probe leg at
-α/(1−α) (Toll, 9 legs = 0.066), while π⁺ − π⁰ needs 9 whole units (a Capacity amount), and no
-provision rule makes a charged composite hold σ + D unit events. Named premise: **the cost of
-the charge reader on a composite** (open and closed). It is the shared `Charged` term.
+**Composite charge-reader cost.** Identify the compulsory local registration
+relative to neutral upkeep, its frequency, payer and reuse of held services.
+Derive its event currency and distinguish any line-dependent content from
+the shared loop load. Signed down content cannot separate charge at fixed
+baryon number (`ElectricReader.quark_balance`, `meson_read_tie`).
 
 - **Nucleons.** Proton −(D+1/D)α, σ Toll legs, −1/χ Margin; neutron (σ−χ) Toll legs, σ/2.
   Separate content and electric response by physical work.
