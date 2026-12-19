@@ -11,6 +11,7 @@ Open work is in [TODO](TODO.md).
 | `HadronForm` | catalogue switches (`Closes`, `Charged`, `lineParts`, signed `downContent`), cover returns and the pair-run identity, support dimension of closed/open holds | physical closure, half-step service and ledger allocation |
 | `ClosedHold` | `admitted_covers`, bounded `regulates_forced`, cone cardinality | physical displacement law and owned surface; zero flux alone is insufficient |
 | `NucleonInterface` | conditional cone allocation, phase partition and capacity bound; label identities; zero-incident transfer | light parameters, capacity and rest calibration |
+| `InterfaceBilling` | bounded-debt phase bill, sharp line capacity and clock-preserving interface visits | independent lines and local service realization |
 | `NucleonInventory` | mode and cover steps, ranked local attribution and partition | stream synchronization, extra service word and prices |
 | `EventPassages` | owner/constituent passage counts and conditional event probabilities | physical crossing admission and independent weights |
 
@@ -83,10 +84,9 @@ The detailed table, ownership audit and reproducible candidate tests are in
 
 ## Operations in one rest refresh
 
-`NucleonInventory.core` books three mode visits per tick for both
-catalogues. `visits` sums their unit-toll flags. A flag is distinct from
-phase demand. `TickRegistration.return_free` adds no registration for a
-word returning only the refresh label. The marker-origin stream reading
+`NucleonInventory.core` prices each of the three mode visits per tick
+at its occupied phase, as for the electron. `ModeRecord.recordBooking_eq`
+remains the comparison-flag reading and is never added to phase work. The marker-origin stream reading
 adds 43 steps with symbolic nonnegative prices. `cover_word` proves one
 reversal at tick zero on that traversal. A change of origin moves the turn.
 
@@ -96,6 +96,20 @@ minimum clock. Which slot is last is a reporting choice. Stream operations
 and separately evidenced tuple-preserving services leave that clock alone.
 `inventory` partitions the bill and attributes the advancing slice to
 local accounts. A passive readout gets no additional bill.
+
+**Interface phase.** `interfaceLines` supplies one interface-owned
+visit per line per tick. `interface_preserves` classifies each as preserving
+the slot clock. Under linked bounded interface debt, `interface_service`
+fixes their average work and, for stationary prices, every tick.
+`owned_cone` gives 43 plus any separately paid stream price. A fixed
+cone therefore requires stream service to be shared or free of additional
+phase cost. It does not identify the final corrected mass with the cone.
+
+For occupied part sum S, the least feasible number is ⌈(43−S)/π⌉
+(`line_fit`, `line_range`). It lies between 11 and 14. Eleven suffice
+exactly when S ≥ 43−11π. Equal splitting witnesses capacity only.
+This counts independent line operations under the stated reading, not
+an observed number of separately implemented carriers.
 
 **Local service realization.** The execution provides a scalar overhead
 and a static label vector. `Cycle.retiming_total` preserves a scalar bill

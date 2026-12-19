@@ -35,33 +35,19 @@ theorem cover_word (n : Nucleon) (hc : HadronForm.Closes n.toComposite) :
   simp only [HadronForm.coverBinding, hc, ↓reduceIte]
   exact ⟨by decide +kernel, refresh_reverses⟩
 
-/-- The unit-visit booking of ModeRecord. Its state flag need not
-equal the phase demand, and no second registration is added. -/
-def visit (p : LightParams) (τ : ℝ) : ℝ :=
-  CommonResponse.stateFlag (modeUpdate (recordGenerator p.ε p.m) τ) (lightMode p.ε p.m)
-
-theorem visits (p : LightParams) (τ : ℝ) :
-    recordBooking (recordGenerator p.ε p.m) (lightMode p.ε p.m)
-      (lightEnergy p.ε p.m) τ 43 1 = ∑ _ : Fin 43, visit p τ := by
-  simp [recordBooking_eq, visit]
-
 variable (n : Nucleon) (q : Quark → LightParams) (τ : ℝ)
 
 /-- A symbolic nonnegative stream cost per step allows shared or free
-service. The part bookings are fixed in the unit-visit convention. -/
-def core (streamPrice : Fin 43 → ℝ) (hn : ∀ t, 0 ≤ streamPrice t) :
+service. Book each mode at unwrapped phase as in PhaseBilling.
+ModeRecord.recordBooking_eq is a comparison flag, not an extra price. -/
+def core (hτ : 0 < τ) (streamPrice : Fin 43 → ℝ) (hn : ∀ t, 0 ≤ streamPrice t) :
     OperationalBilling.Cycle Core Owner 43 where
   slot := Sum.elim Prod.fst id
   owner := Sum.elim (fun z => .inl z.2) (fun _ => .inr false)
-  price := Sum.elim (fun z => visit (q (n.content z.2)) τ) streamPrice
+  price := Sum.elim (fun z => (slotParts n q τ hτ z.2).model.demand) streamPrice
   price_nonneg := by
     rintro (⟨t,i⟩ | t)
-    · let p := q (n.content i)
-      change 0 ≤ visit p τ
-      unfold visit
-      rw [mode_flag_value _ _ _ _ (light_mode p.ε p.m)]
-      exact div_nonneg (mul_nonneg (Complex.normSq_nonneg _) (lightMode_nsq_pos _ _ p.hm).le)
-        (by norm_num)
+    · exact (slotParts n q τ hτ i).model.demand_nonneg
     · exact hn t
 
 variable (hτ : 0 < τ) (rank : Equiv.Perm (Fin 3))
@@ -123,7 +109,7 @@ def snapshot (after : Bool) : Core ⊕ X → Slots
   | .inr x => atTick n q τ hτ (tail.slot x).val
 
 theorem classification (op : Core ⊕ X) :
-    (classifiedCycle ((core n q τ price hn).append tail) commonClock
+    (classifiedCycle ((core n q τ hτ price hn).append tail) commonClock
       (snapshot n q τ hτ rank tail false) (snapshot n q τ hτ rank tail true)).owner op =
       match op with
       | .inl (.inl (_,i)) => decide (rank i = 2)
@@ -138,7 +124,7 @@ theorem classification (op : Core ⊕ X) :
 /-- The three local owners' slices and the two service accounts exhaust
 the inventory. No extra charge for the readout. -/
 theorem inventory [Fintype X] :
-    let B := (core n q τ price hn).append tail
+    let B := (core n q τ hτ price hn).append tail
     let pre := snapshot n q τ hτ rank tail false
     let post := snapshot n q τ hτ rank tail true
     let W := classifiedCycle B commonClock pre post
@@ -146,7 +132,7 @@ theorem inventory [Fintype X] :
     (∑ b : Bool, W.accountWork b) = ∑ op, B.price op ∧
     W.accountWork true = ∑ a : Owner, ∑ op ∈ B.accountOps a,
       @ite ℝ (commonClock (post op) = commonClock (pre op)) (Classical.propDecidable _) 0 (B.price op) := by
-  let B := (core n q τ price hn).append tail
+  let B := (core n q τ hτ price hn).append tail
   let pre := snapshot n q τ hτ rank tail false
   let post := snapshot n q τ hτ rank tail true
   have h := classified_partition B commonClock pre post

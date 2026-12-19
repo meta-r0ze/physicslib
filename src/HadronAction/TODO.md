@@ -7,8 +7,8 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 ## 1. The whole (main item)
 
 - **Moving whole.** Derive the collective displacement and its read model.
-- **Local service realization.** Derive a disjoint time-tagged service word
-  beyond the mode and cover traversals. Identify electric return reuse,
+- **Local service realization.** Realize the interface line visits with actual local
+  updates and bounded work debt. Establish which services reuse these visits. Identify electric return reuse,
   wire flux, colour refresh, repairs and any pair-spin operations. Link
   those operations to content, repair domains and the Toll currency.
   Extend the inventory to π, K and Λ with their own part executions.
@@ -19,7 +19,7 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   `ReserveSelection`, or derive a finite no-spill reserve bound. The 14 reserved lines leave
   headroom; nothing yet bounds the debt.
 - **Footprint to record.** Connect the composite cell counts (`Occupancy`, `NucleonBase`) to a
-  record's events (`ClockScale.mass_reading_iff`, E8Action `ModeRecord.tick_forced`). Charge each local operation once.
+  record's events (`ClockScale.mass_reading_iff`, E8Action `ModeRecord.tick_forced`). Relate the cone bill to the corrected row without duplicate charges.
 
 ## Occupation of the substrate counts (from HadronSubstrate, 2026-12-19)
 

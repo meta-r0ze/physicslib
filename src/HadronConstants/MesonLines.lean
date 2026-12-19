@@ -1,3 +1,4 @@
+import HadronAction.InterfaceBilling
 import HadronConstants.CompositeMasses
 import ParticleConstants.RowRecord
 import E8Action.Execution.DefectPrice
@@ -224,7 +225,7 @@ theorem pion0_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.Pr
   lines_binding_holds q b w _ pion0Overhead_nonneg 0 pion0Beta pion0Beta_le hb hq pion0_fit
 
 /-- **The nucleon's line count two ways.** Its parts plus interface carry the total cone phase;
-three one-line intake budgets support at most `3 pi` per tick, so the binding needs `ceil((Delta - 3 pi)/pi) = 11`
+three one-line intake budgets support at most `3 pi` per tick, so the binding needs at least `ceil((Delta - 3 pi)/pi) = 11`
 lines of its own capacity (`NucleonInterface.nucleon_binding_capacity`, under the total-phase
 contract): `3 + 11 = 14`, the line count of its mass (`proton_lines`). The mass ceiling does
 not partition independently reserved registers. Adding part, pair-spin and binding reservations
@@ -232,22 +233,8 @@ requires disjoint ownership, which encoding alone does not establish. -/
 theorem nucleon_binding_lines :
     ⌈((E8Substrate.E8Values.Delta : ℝ) - 3 * Real.pi) / Real.pi⌉₊ = 11 ∧
       3 + 11 = lines CompositeMasses.proton := by
-  refine ⟨?_, by rw [proton_lines]⟩
   rw [delta_real]
-  have hp1 := Real.pi_gt_d2
-  have hp2 := Real.pi_lt_d2
-  have hp : 0 < Real.pi := Real.pi_pos
-  apply le_antisymm
-  · apply Nat.ceil_le.mpr
-    rw [div_le_iff₀ hp]
-    push_cast
-    linarith
-  · have h : ((10 : ℕ) : ℝ) < (43 - 3 * Real.pi) / Real.pi := by
-      rw [lt_div_iff₀ hp]
-      push_cast
-      linarith
-    have := Nat.lt_ceil.mpr h
-    omega
+  exact ⟨HadronAction.NucleonInventory.full_part_floor, by rw [proton_lines]⟩
 
 /-! ## Occupied phase versus reservation
 
