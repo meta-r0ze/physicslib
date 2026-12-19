@@ -10,6 +10,11 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   whether the crossed loop price includes all nine electric returns.
 - **Pion.** Derive the PM-5 intersection credit and one flip workload locally.
 - **Nucleons.** Identify the content service and Margin repair domain.
+- **Toll and Margin currency (from HadronSubstrate).** Show whether the cell Toll and Margin
+  terms (`tollTerm`, `marginTerm`) and the ParticleConstants reflection series and provision
+  Margin price the same work; equal pillar names are not a conversion.
+  `TollGovernor.emissionWeight` is an event fraction, not a duration floor, and its uniform χ/Δ
+  credit is not feedback (PMAtoms reads `governorPerSlot`).
 - **Λ.** Derive which content and binding services survive replacement of a light d by s. The closed neutral default inherits all neutron services.
 
 ## 2. Spin
