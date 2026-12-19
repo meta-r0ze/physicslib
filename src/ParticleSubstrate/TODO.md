@@ -36,6 +36,21 @@ premises of records that run on the automaton, not open pillars of the automaton
   inputs. Test against set 1 (25 registrations per ordered tick) and the Tier Ladder prices before
   treating them as free.
 
+- **Registration step word (zoom-out 2026-12-19).** Three blocked items reduce to one question:
+  which typed steps a record's maintenance runs per refresh. The rule that counts them exists
+  (`TickRegistration`), and so does the owner of each operation (`OperationalBilling`).
+  Blocked on it: the neutral comparison drive (ParticleConstants, neutrino rows), the composite
+  charge-reader cost (HadronConstants §1, `ElectricReader`), and the muon's unbooked registration
+  toll (ParticleConstants, muon). Lead to test, not adopted: a charged record re-establishes its
+  electric reading on every valid return (`StateIdentity`); under a colour-blind readout the
+  returns are the held colour states (E8Action `PairSubRecord`: 1 singlet, 3 q q, 9 q q̄), each a
+  distinct landing, so `TickRegistration` counts one event per return per refresh, and one event
+  per refresh is one electron unit (`RefreshCost`, `RowRecord.serial_unit_iff`). Checks: electron
+  1 (the unit), neutrino 0 (no reader), π⁺ − π⁰ = 9 − (σ−χ)α/χ (4.5934 MeV, data 4.5936). It
+  predicts +9 for K⁺ and +3 for p, so their content terms change (`ElectricReader.meson_read_tie`
+  then needs the line-part switch). Missing step: a PM rule that the electric reading lands on
+  each colour state separately rather than once on the colour-blind sum.
+
 ## Named premises (not worked unless a value needs them)
 
 The node's laws hold for every admitted update; its implementation is not open work
