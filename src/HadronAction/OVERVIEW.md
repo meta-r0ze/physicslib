@@ -6,10 +6,13 @@ Open work is in [TODO](TODO.md).
 
 | Module | Checked content | Additional physical obligation |
 |---|---|---|
-| `HadronForm` | catalogue switches (`Closes`, `Charged`, `lineParts`), hold, covering and its pair-run identity, support dimension of closed/open holds | physical closure, half-step service and ledger allocation |
+| `HadronForm` | catalogue switches (`Closes`, `Charged`, `lineParts`), cover returns and the pair-run identity, support dimension of closed/open holds | physical closure, half-step service and ledger allocation |
 | `ClosedHold` | `admitted_covers`, bounded `regulates_forced`, cone cardinality | physical displacement law and owned surface; zero flux alone is insufficient |
 | `NucleonInterface` | conditional cone allocation, phase partition and capacity bound; label identities; zero-incident transfer | actual parts, whole, binding, capacity and readout |
 | `EventPassages` | owner/constituent passage counts and conditional event probabilities | physical crossing admission and independent weights |
+
+The execution exposes switches and cover returns. The prices for the hold,
+line parts and covering live in [CompositeTemplate](../HadronConstants/CompositeTemplate.lean).
 
 ## What the composite frame actually supplies
 

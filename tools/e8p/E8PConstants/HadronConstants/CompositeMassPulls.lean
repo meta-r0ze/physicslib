@@ -13,6 +13,7 @@ The E8 composite-mass formulas and their certified `*_value` enclosures stay in
 noncomputable section
 namespace E8PConstants.CompositeMassPulls
 open E8Substrate ParticleAction HadronConstants.CompositeMasses
+open HadronConstants.CompositeTemplate HadronAction.HadronForm
 
 theorem proton_ratio : |(proton - 1836.152673426) / 0.000000032| < 1 := by
   have h := proton_value
@@ -27,37 +28,25 @@ theorem neutron_ratio : |(neutron - 1838.68366200) / 0.00000074| < 0.2 := by
   · rw [div_lt_iff₀ (by norm_num)]; linarith
 
 theorem pion_mass : |(pion0 * me - 134.9768) / 0.0005| < 0.9 := by
-  have hg := g_b
-  unfold pion0 me E8Substrate.Values.electronMassMeV
-  rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.nu_eq]
-  rw [abs_lt]; constructor
-  · rw [lt_div_iff₀ (by norm_num)]; nlinarith [hg.1]
-  · rw [div_lt_iff₀ (by norm_num)]; nlinarith [hg.2]
+  have h := pion0_mev_value
+  rw [abs_lt]
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; linarith
+  · rw [div_lt_iff₀ (by norm_num)]; linarith
 
 theorem kaon0_mass : |(kaon0 * me - 497.611) / 0.013| < 0.2 := by
-  have hg := g_b; have hp := pi_b
-  unfold kaon0 me E8Substrate.Values.electronMassMeV
-  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.D_eq,
-    E8Substrate.E8Values.nu_eq]
-  rw [abs_lt]; constructor
-  · rw [lt_div_iff₀ (by norm_num)]; nlinarith [hg.1, hp.2]
-  · rw [div_lt_iff₀ (by norm_num)]; nlinarith [hg.2, hp.1]
-
-/-- Direct two-sided enclosure of the charged kaon in `m_e` units. -/
+  have h := kaon0_mev_value
+  rw [abs_lt]
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; linarith
+  · rw [div_lt_iff₀ (by norm_num)]; linarith
 
 theorem kaonPlus_mass : |(kaonPlus * me - 493.677) / 0.016| < 0.1 := by
-  have hg := g_b; have hp := pi_b; have ha := a_b
-  have hs : (0.7071067811 : ℝ) < 1 / Real.sqrt 2 ∧ 1 / Real.sqrt 2 < 0.7071067812 := by
-    have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
-    have hpos := Real.sqrt_pos.mpr (show (0 : ℝ) < 2 by norm_num)
-    constructor
-    · rw [lt_div_iff₀ hpos]; nlinarith
-    · rw [div_lt_iff₀ hpos]; nlinarith
-  unfold kaonPlus me E8Substrate.Values.electronMassMeV
-  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.D_eq]
-  rw [abs_lt]; constructor
-  · rw [lt_div_iff₀ (by norm_num)]; nlinarith [hg.1, hp.1, hs.2, ha.2]
-  · rw [div_lt_iff₀ (by norm_num)]; nlinarith [hg.2, hp.2, hs.1, ha.1]
+  have h := kaonPlus_mev_value
+  rw [abs_lt]
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; linarith
+  · rw [div_lt_iff₀ (by norm_num)]; linarith
 
 theorem proton_radius : |(4 * hbarc / (proton * me) - 0.84075) / 0.00064| < 0.8 := by
   have h := proton_value
@@ -90,8 +79,9 @@ theorem proton_counts (k j : ℕ) (hj : 0 < j) :
         E8Substrate.Values.marginTerm E8Substrate.baseline / j -
         (5 * E8Substrate.Values.tollTerm E8Substrate.baseline -
           E8Substrate.Values.marginTerm E8Substrate.baseline / 2)) := by
-    unfold protonWith proton
-    rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq]
+    simp only [protonWith, proton, row, rest, binding, margin, boundary, proposed,
+      proton_closes, charged_switches.1, ↓reduceIte, Int.cast_natCast,
+      E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq, Nat.cast_ofNat]
     ring
   constructor
   · intro h
@@ -139,8 +129,9 @@ theorem neutron_counts (k j : ℕ) (hj : 0 < j) :
         E8Substrate.Values.marginTerm E8Substrate.baseline / j -
         (3 * E8Substrate.Values.tollTerm E8Substrate.baseline -
           E8Substrate.Values.marginTerm E8Substrate.baseline)) := by
-    unfold neutronWith neutron
-    rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq]
+    simp only [neutronWith, neutron, row, rest, binding, margin, boundary, proposed,
+      neutron_closes, charged_switches.2.1, ↓reduceIte, Int.cast_natCast, Int.cast_sub,
+      E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq, Nat.cast_ofNat]
     ring
   constructor
   · intro h

@@ -1,5 +1,4 @@
 import ParticleConstants.Values
-import HadronConstants.MesonMasses
 import HadronConstants.CompositeMasses
 import HadronSubstrate.Composite
 import Mathlib.Tactic
@@ -326,11 +325,9 @@ theorem one_le_mass_of_neutrino_ne {s : Species} (h : s ≠ .neutrino) (h' : s �
       | linarith [HadronConstants.CompositeMasses.pion0_value.1]
       | linarith [HadronConstants.CompositeMasses.pionPlus_value.1]
       | linarith [HadronConstants.CompositeMasses.kaonPlus_value.1]
-      | (unfold HadronConstants.CompositeMasses.kaon0
-         rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq,
-           E8Substrate.E8Values.D_eq, E8Substrate.E8Values.nu_eq]
-         linarith [HadronConstants.CompositeMasses.g_b.1,
-                   HadronConstants.CompositeMasses.pi_b.2])
+      | (have h := HadronConstants.CompositeMasses.kaon0_mev_value.1
+         unfold HadronConstants.CompositeMasses.me E8Substrate.SIUnits.electronMassMeV at h
+         linarith)
 
 /-- **The floor mass is below every species' mass** for `mν ∈ [0,1]` — the neutrino is the lightest. -/
 theorem massWith_ge (mν : ℝ) (h1 : mν ≤ 1) (s : Species) :

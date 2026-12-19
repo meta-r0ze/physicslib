@@ -1,6 +1,6 @@
 import HadronAction.EventPassages
 import ParticleTransitions.MuonDecay
-import HadronConstants.MesonMasses
+import HadronConstants.CompositeMasses
 
 /-!
 # The Map slot of a charged-current channel is `G ^ n`

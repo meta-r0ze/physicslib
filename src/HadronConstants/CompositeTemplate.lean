@@ -1,0 +1,120 @@
+import HadronAction.HadronForm
+import HadronSubstrate.Nucleon
+
+/-! # Composite prices in electron units
+
+The catalogue supplies switches. The proposed coefficients below are scoped
+to the six exported masses. Other composites can use the partial template
+without inheriting an extrapolated rest.
+-/
+
+noncomputable section
+namespace HadronConstants
+open HadronSubstrate HadronAction.HadronForm E8Substrate.E8Values
+
+/-- One proposed half-step per line part, also used in the spin spectrum. -/
+def strangeStep : ℝ := (sigma : ℝ) / 2 * E8Substrate.geometricIndex
+
+namespace CompositeTemplate
+
+/-- **Proposed line-part cost.** The direction register has `sigma` addresses, but neither
+that cardinality nor the two valid cover returns fixes occupation or a price divided by two.
+`lineCost` retains the proposed half-step allocation; `HadronConstants.strangeStep` and the kaon
+identities preserve the old total ledger. Deriving this coefficient requires an actual
+service/currency and ownership law, not selection by a spectrum comparison. -/
+def lineCost (x : Composite) : ℝ := lineParts x * strangeStep
+
+theorem lineCost_of_zero {x : Composite} (h : lineParts x = 0) : lineCost x = 0 := by
+  simp [lineCost, h]
+
+open E8Substrate.E8Values in
+/-- **The hold.** A closed composite holds the one-cycle causal cone, `Δ²` events
+(`CausalCone.causalCone_eq_sq`), plus its line parts' cost; an open one holds `χ` cells, each a
+minimal defect (`E8Substrate.geometricIndex`), plus its line parts' cost. -/
+def hold (x : Composite) : ℝ :=
+  if Closes x then (CausalCone.causalCone : ℝ) + lineCost x
+  else (chi : ℝ) * E8Substrate.geometricIndex + lineCost x
+
+/-- **The open hold**: `χ` cells plus the line cost. -/
+theorem open_hold_eq {x : Composite} (h : ¬ Closes x) :
+    hold x = (E8Substrate.E8Values.chi : ℝ) * E8Substrate.geometricIndex + lineCost x := by
+  simp [hold, h]
+
+/-- **The closed hold with line parts**: cone plus `σℓ/2` cells. -/
+theorem closed_hold_eq {x : Composite} (h : Closes x) :
+    hold x = (CausalCone.causalCone : ℝ) +
+      (E8Substrate.E8Values.sigma : ℝ) * (lineParts x : ℝ) / 2 * E8Substrate.geometricIndex := by
+  simp only [hold, lineCost, h, ↓reduceIte, strangeStep]
+  ring
+
+open E8Substrate.E8Values in
+/-- **The covering term.** A closed composite saves its sphere's covering, `-πD` (FC `LightPair`). -/
+def covering (x : Composite) : ℝ := if Closes x then -(Real.pi * (D : ℝ)) else 0
+
+/-- Partial price used for Λ while its interface is open. -/
+def template (x : Composite) : ℝ := hold x + covering x
+
+/-- Unproved allocations. A zero Margin divisor means no Margin term
+(division by zero in ℝ). The two binding inputs are varied in e8p. -/
+structure ProposedCoefficients where
+  tollLegs : ℤ := 0
+  marginDivisor : ℝ := 0
+  content : ℝ := 0
+  chargeLoad : ℝ := 0
+
+/-- Proposed coefficients for the nucleon, pion and kaon switch patterns.
+The nucleon Toll and Margin coefficients were selected by matching data
+(`CompositeMassPulls`). Closure alone does not derive these assignments. -/
+def proposed (x : Composite) : ProposedCoefficients :=
+  if Closes x then
+    if Charged x then
+      { tollLegs := sigma, marginDivisor := chi, chargeLoad := -((D : ℝ) + 1 / D) }
+    else
+      { tollLegs := (sigma : ℤ) - chi, marginDivisor := 1, content := (sigma : ℝ) / 2 }
+  else
+    let load := -(((sigma : ℝ) - chi) / chi)
+    if lineParts x = 0 then
+      { content := -((chi : ℝ) * sigma) + ChannelShares.unitShare +
+          (if Charged x then (sigma : ℝ) + D else 0), chargeLoad := load }
+    else
+      { content := -(sigma : ℝ) + (if Charged x then (D : ℝ) * Real.pi - 1 / Real.sqrt 2
+          else (D : ℝ) * sigma - (chi : ℝ) * ChannelShares.halfTurnShare), chargeLoad := load }
+
+def reference (x : Composite) : ℝ := if Closes x then Units.inverseD else 0
+
+def margin (p : ProposedCoefficients) : ℝ :=
+  -(E8Substrate.marginTerm E8Substrate.baseline / p.marginDivisor)
+
+def binding (p : ProposedCoefficients) : ℝ :=
+  p.tollLegs * E8Substrate.tollTerm E8Substrate.baseline + margin p
+
+def boundary (x : Composite) (p : ProposedCoefficients) : ℝ :=
+  p.content + if Charged x then p.chargeLoad * E8Constants.Values.alpha else 0
+
+/-- C after the Protocol credit already in the template. -/
+def rest (x : Composite) (p : ProposedCoefficients) : ℝ :=
+  reference x + binding p + boundary x p
+
+/-- A holds the cone or cells, with the other proposed half-step for open
+lines. B carries colour and spin without a separate mass term. C books
+the covering in the template and the remaining interface in `rest`.
+The default binding coefficients are data-selected (see `proposed`). -/
+def row (x : Composite) (p : ProposedCoefficients := proposed x) : ℝ :=
+  template x + (if Closes x then 0 else lineCost x) + rest x p
+
+theorem open_cells {x : Composite} (h : ¬ Closes x) (p : ProposedCoefficients) :
+    row x p = ((chi : ℝ) + sigma * (lineParts x : ℝ)) * E8Substrate.geometricIndex +
+      rest x p := by
+  simp only [row, template, covering, open_hold_eq h, h, ↓reduceIte, lineCost, strangeStep]
+  ring
+
+theorem closed_row {x : Composite} (h : Closes x) (p : ProposedCoefficients) :
+    row x p = template x + rest x p := by simp [row, h]
+
+theorem geometricIndex_pillars : E8Substrate.geometricIndex =
+    E8Substrate.capacityTerm E8Substrate.baseline + E8Substrate.mapTerm E8Substrate.baseline +
+    E8Substrate.protocolTerm E8Substrate.baseline + E8Substrate.governorTerm E8Substrate.baseline +
+    E8Substrate.tollTerm E8Substrate.baseline + E8Substrate.marginTerm E8Substrate.baseline := rfl
+
+end CompositeTemplate
+end HadronConstants

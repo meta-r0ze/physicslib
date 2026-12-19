@@ -1,5 +1,5 @@
 import ParticleConstants.Values
-import HadronConstants.MesonMasses
+import HadronConstants.CompositeMasses
 import HadronTransitions.CompositePhaseSpace
 import HadronSubstrate.Composite
 import ParticleAction.TierLedger

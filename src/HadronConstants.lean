@@ -1,10 +1,9 @@
 import HadronConstants.ColemanGlashow
 import HadronConstants.CompositeMasses
-import HadronConstants.HadronRest
+import HadronConstants.CompositeTemplate
 import HadronConstants.HadronTemplate
 import HadronConstants.MagneticShare
 import HadronConstants.MesonLines
-import HadronConstants.MesonMasses
 import HadronConstants.NucleonBase
 import HadronConstants.NucleonLedger
 import HadronConstants.SpinFlavorMasses
@@ -14,8 +13,8 @@ import HadronConstants.Values
 
 /-! # HadronConstants
 
-Hadron masses and spectrum: the proposed composite ledgers (`CompositeMasses`, `MesonMasses`),
-their rests and template identities (`HadronRest`, `HadronTemplate`), the nucleon base and
+Hadron masses and spectrum: the common row (`CompositeTemplate`), its exports and
+identities (`CompositeMasses`, `HadronTemplate`), the nucleon footprint and
 ledger by system rows (`NucleonBase`, `NucleonLedger`), lines, magnetic shares, the pair spin
 price (`SpinFlip`), spin-flavour masses, the Coleman–Glashow relation and the strong-dressing
 interval. Public values are in `Values`. -/

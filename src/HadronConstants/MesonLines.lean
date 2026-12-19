@@ -1,5 +1,4 @@
 import HadronConstants.CompositeMasses
-import HadronConstants.MesonMasses
 import ParticleConstants.RowRecord
 import E8Action.Execution.DefectPrice
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -191,9 +190,14 @@ theorem pion0Beta_le : pion0Beta ≤ Real.pi := by
 
 private theorem pion0_eq : CompositeMasses.pion0 = 2 * (Real.pi * 43 + upkeep) - 10 + 1 / 14 := by
   unfold CompositeMasses.pion0
-  rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.nu_eq,
+  rw [CompositeTemplate.open_cells HadronAction.HadronForm.pion0_open]
+  norm_num [CompositeTemplate.rest, CompositeTemplate.reference, CompositeTemplate.binding,
+    CompositeTemplate.margin, CompositeTemplate.boundary, CompositeTemplate.proposed,
+    HadronAction.HadronForm.pion0_open, HadronAction.HadronForm.lineParts_pion0,
+    HadronAction.HadronForm.charged_switches.2.2.2.1, ChannelShares.unitShare,
+    ChannelShares.quarkChannels, E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
     cellBudget_split, delta_real]
-  norm_num
+  ring
 
 /-- **`π⁰`'s binding fits its lines' slack**: the two cells' upkeep is at most `2(pi - beta)`. -/
 theorem pion0_fit : pion0Overhead ≤ 0 + (((1 : ℕ) : ℝ) + 1) * (Real.pi - pion0Beta) := by

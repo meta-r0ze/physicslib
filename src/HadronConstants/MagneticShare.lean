@@ -83,7 +83,7 @@ theorem coreMoment_neutron :
   ring
 
 /-- The strange part's share of the Λ: a light part's share of the nucleon, `(m_p + m_n)/6`,
-plus the closed line-part cost `(σ/2)α⁻¹` (`HadronForm.lineCost`). In `m_e`. -/
+plus the closed line-part cost `(σ/2)α⁻¹` (`CompositeTemplate.lineCost`). In `m_e`. -/
 def strangeShare : ℝ :=
   (CompositeMasses.proton + CompositeMasses.neutron) / 6 +
     HadronConstants.strangeStep

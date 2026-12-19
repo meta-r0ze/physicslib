@@ -6,6 +6,7 @@ import ParticleConstants.LightPair
 import E8Action.PairSubRecord
 import HadronSubstrate.Units
 import HadronConstants.NucleonBase
+import HadronConstants.HadronTemplate
 
 /-!
 # The nucleon ledger by the three nested systems
@@ -56,85 +57,44 @@ namespace HadronConstants.NucleonLedger
 open E8Substrate.E8Values
 open HadronSubstrate.Units
 
-/-- Subsystem A, Capacity: the closed hold, `Δ²` events. -/
-def hold : ℝ := (CausalCone.causalCone : ℝ)
-
-/-- Subsystem C, Rule-1 credit: the singlet reference share. -/
-def reference : ℝ := inverseD
-
-/-- Subsystem C, Protocol saving: the `ud` pair's covering, read relative to the pair. -/
-def covering : ℝ := -(Real.pi * (D : ℝ))
-
-/-- Subsystem C, interface: the boundary terms (named; the coefficient is open). -/
-def boundary : Nucleon → ℝ
-  | .proton => -(E8Constants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ)))
-  | .neutron => (sigma : ℝ) / 2
-
-/-- Subsystem C, Toll and Margin: the binding's overhead (named), as the
-muon's binding overhead is its row's Toll and Margin (FC `RowRecord.muonBinding_eq`). -/
-def binding : Nucleon → ℝ
-  | .proton => (sigma : ℝ) * E8Substrate.tollTerm E8Substrate.baseline -
-      E8Substrate.marginTerm E8Substrate.baseline / (chi : ℝ)
-  | .neutron => ((sigma : ℝ) - (chi : ℝ)) * E8Substrate.tollTerm E8Substrate.baseline -
-      E8Substrate.marginTerm E8Substrate.baseline
+open CompositeTemplate HadronForm Composite
 
 /-- The binding row's overhead per tick. Like the muon's overhead
 (`ParticleConstants.RowRecord.muonBinding_eq`), it consists of Toll and Margin terms.
 It is positive and below `1/100` per tick (`nucleonBinding_pos`, `nucleonBinding_lt`).
 It is far below one line per tick. These terms do not supply the binding's eleven
 lines (`MesonLines.nucleon_binding_lines`); those lines carry the cone's phase. -/
-def nucleonBinding (n : Nucleon) : ℝ := binding n / (Delta : ℝ)
+def nucleonBinding (n : Nucleon) : ℝ := binding (proposed n.toComposite) / (Delta : ℝ)
 
-/-- The proton and neutron overheads per tick, expanded from their binding rows. -/
-theorem nucleonBinding_eq (n : Nucleon) :
-    nucleonBinding n = (match n with
-      | .proton => (sigma : ℝ) * E8Substrate.tollTerm E8Substrate.baseline -
-          E8Substrate.marginTerm E8Substrate.baseline / (chi : ℝ)
-      | .neutron => ((sigma : ℝ) - (chi : ℝ)) * E8Substrate.tollTerm E8Substrate.baseline -
-          E8Substrate.marginTerm E8Substrate.baseline) / (Delta : ℝ) := by
-  cases n <;> rfl
-
-/-- Both binding overheads are strictly positive at the exact substrate pillar values. -/
 theorem nucleonBinding_pos (n : Nucleon) : 0 < nucleonBinding n := by
-  cases n <;> norm_num [nucleonBinding, binding, E8Substrate.tollTerm_val,
+  cases n <;> norm_num [nucleonBinding, binding, margin, proposed, Nucleon.toComposite, proton_closes,
+    neutron_closes, charged_switches.1, charged_switches.2.1, E8Substrate.tollTerm_val,
     E8Substrate.marginTerm_val, sigma_eq, chi_eq, Delta_eq]
 
 /-- The overhead is below one hundredth per tick for either nucleon. -/
 theorem nucleonBinding_lt (n : Nucleon) : nucleonBinding n < 1 / 100 := by
-  cases n <;> norm_num [nucleonBinding, binding, E8Substrate.tollTerm_val,
+  cases n <;> norm_num [nucleonBinding, binding, margin, proposed, Nucleon.toComposite, proton_closes,
+    neutron_closes, charged_switches.1, charged_switches.2.1, E8Substrate.tollTerm_val,
     E8Substrate.marginTerm_val, sigma_eq, chi_eq, Delta_eq]
 
-/-- The nucleon ledger: one term per system row. -/
-def ledger (n : Nucleon) : ℝ := hold + reference + covering + boundary n + binding n
+theorem hold_eq_held {x : Composite} (hc : Closes x) (hl : lineParts x = 0)
+    (shape : E8Substrate.PersistenceCounts.CausalCones.Shape) :
+    hold x = ((ParticleConstants.Localization.held shape 2).card : ℝ) := by
+  simp only [hold, hc, ↓reduceIte, lineCost_of_zero hl, add_zero]
+  rw [ClosedHold.closed_hold_card shape]
 
-/-- The hold is the tier-2 held region of one cycle. -/
-theorem hold_eq_held (shape : E8Substrate.PersistenceCounts.CausalCones.Shape) :
-    hold = ((ParticleConstants.Localization.held shape 2).card : ℝ) := by
-  rw [hold, ClosedHold.closed_hold_card]
-
-/-- The hold is `Δ²`. -/
-theorem hold_eq_sq : hold = (Delta : ℝ) ^ 2 := by
-  rw [hold, CausalCone.causalCone_eq_sq, Nat.cast_pow]
-
-/-- The reference is the singlet's share of one colour reference cell. -/
-theorem reference_eq_share (r : E8Constants.General.ReferenceCapacity.Grid) (f : Fin D → ℝ)
+theorem reference_eq_share {x : Composite} (hc : Closes x) (r : E8Constants.General.ReferenceCapacity.Grid) (f : Fin D → ℝ)
     (hsym : ∀ σ : Equiv.Perm (Fin D), ∀ i, f (σ i) = f i)
     (htot : ∑ i, f i = (ParticleConstants.Localization.unitEventCost).value
       ((Finset.univ : Finset (Fin D)).biUnion fun _ => {r}))
-    (i : Fin D) : reference = -f i :=
-  ((HadronSubstrate.SingletReference.singlet_reference_share r f hsym htot i).2).symm
+    (i : Fin D) : reference x = -f i := by
+  simp only [reference, hc, ↓reduceIte]
+  exact ((HadronSubstrate.SingletReference.singlet_reference_share r f hsym htot i).2).symm
 
-/-- The nucleon base with its `−1/D` read as the singlet reference share. -/
-theorem base_eq_share :
-    CompositeMasses.base = (Delta : ℝ) ^ 2 - Real.pi * (D : ℝ) + inverseD := by
-  unfold CompositeMasses.base inverseD
-  ring
-
-/-- The covering is the light pair's covering `2πχ`, saved. -/
-theorem covering_eq_pair : covering = -ParticleConstants.LightPair.pairCovering := by
-  rw [covering, HadronForm.base_residual_pair_covering]
-
-/-! ## The covering is booked in the pair and saved in the whole -/
+/-- A closed row saves exactly the pair covering. -/
+theorem covering_eq_pair {x : Composite} (hc : Closes x) :
+    covering x = -ParticleConstants.LightPair.pairCovering := by
+  simp only [covering, hc, ↓reduceIte, HadronForm.base_residual_pair_covering]
 
 /-- The `ud` pair's entry includes the structural covering and has no saving. -/
 def pairEntry (dPair : ℝ) (hdPair : 0 ≤ dPair) : PersistenceMechanics.LedgerSigns.Entry where
@@ -161,9 +121,9 @@ theorem nucleon_split (dPair dWhole : ℝ) (hdPair : 0 ≤ dPair) (hdWhole : 0 �
   ⟨rfl, rfl, rfl, rfl⟩
 
 /-- The negative covering term in the nucleon ledger is the whole's saving. -/
-theorem covering_is_whole_saving (dWhole : ℝ) (hdWhole : 0 ≤ dWhole) :
-    covering = -(wholeEntry dWhole hdWhole).saving :=
-  covering_eq_pair
+theorem covering_is_whole_saving {x : Composite} (hc : Closes x) (dWhole : ℝ) (hdWhole : 0 ≤ dWhole) :
+    covering x = -(wholeEntry dWhole hdWhole).saving :=
+  covering_eq_pair hc
 
 /-- The pair carries the covering and the whole saves it. Their merged entry
 includes it once and saves it once. Only the two dynamical parts remain net. -/
@@ -178,21 +138,17 @@ theorem nucleon_split_booking (dPair dWhole : ℝ) (hdPair : 0 ≤ dPair) (hdWho
     (ParticleConstants.CorrectionsII.split_nets h).2,
     ParticleConstants.CorrectionsII.split_merges h⟩
 
-theorem ledger_proton : ledger .proton = CompositeMasses.proton := by
-  simp only [ledger, hold_eq_sq, reference, covering, boundary, binding, inverseD,
-    CompositeMasses.proton, CompositeMasses.base]
-  ring
+theorem ledger_proton : row proton = CompositeMasses.proton := rfl
+theorem ledger_neutron : row neutron = CompositeMasses.neutron := rfl
 
-theorem ledger_neutron : ledger .neutron = CompositeMasses.neutron := by
-  simp only [ledger, hold_eq_sq, reference, covering, boundary, binding, inverseD,
-    CompositeMasses.neutron, CompositeMasses.base]
-  ring
-
-/-- **n − p lives in the boundary row and the binding row only.** -/
+/-- The hold, covering and reference cancel. -/
 theorem neutron_minus_proton_systems :
-    ledger .neutron - ledger .proton =
-      (boundary .neutron - boundary .proton) + (binding .neutron - binding .proton) := by
-  simp only [ledger]; ring
+    row neutron - row proton =
+      (boundary neutron (proposed neutron) - boundary proton (proposed proton)) +
+      (binding (proposed neutron) - binding (proposed proton)) := by
+  rw [ledger_neutron, ledger_proton, HadronTemplate.neutron_minus_proton]
+  simp only [rest, reference, neutron_closes, proton_closes, ↓reduceIte]
+  ring
 
 /-! ## The boundary row as content and electromagnetism (reading under test)
 
@@ -211,17 +167,17 @@ def protonSelfEnergyCount : ℝ := ((sigma : ℝ) - (chi : ℝ)) / (chi : ℝ)
 def pionSelfEnergyCount : ℝ := (sigma : ℝ) + (D : ℝ)
 
 theorem neutron_boundary_split :
-    boundary .neutron = dContent - protonSelfEnergyCount := by
-  simp only [boundary, dContent, protonSelfEnergyCount]
-  rw [sigma_eq, D_eq, chi_eq]
+    boundary neutron (proposed neutron) = dContent - protonSelfEnergyCount := by
+  simp [boundary, proposed, neutron_closes,
+    charged_switches.2.1, dContent, protonSelfEnergyCount, sigma_eq, D_eq, chi_eq]
   norm_num
 
 theorem boundary_split :
-    boundary .neutron - boundary .proton =
+    boundary neutron (proposed neutron) - boundary proton (proposed proton) =
       dContent - (protonSelfEnergyCount -
         E8Constants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ))) := by
-  simp only [boundary, dContent, protonSelfEnergyCount]
-  rw [sigma_eq, D_eq, chi_eq]
+  simp [boundary, proposed, proton_closes, neutron_closes, charged_switches.1,
+    charged_switches.2.1, dContent, protonSelfEnergyCount, sigma_eq, D_eq, chi_eq]
   ring
 
 theorem pionSelfEnergyCount_eq : pionSelfEnergyCount = 9 := by
@@ -259,10 +215,10 @@ theorem delta_spin_occupation :
   norm_num
 
 /-- The Δ ledger: the nucleon ledger with the spin occupation raised from `9/2` to `9` lines. -/
-def deltaLedger (n : Nucleon) : ℝ := ledger n + (spinOccupation 3 - spinOccupation 1)
+def deltaLedger (n : Nucleon) : ℝ := row n.toComposite + (spinOccupation 3 - spinOccupation 1)
 
 theorem deltaLedger_eq (n : Nucleon) :
-    deltaLedger n = ledger n + (9 / 2 : ℝ) * (Real.pi * (Delta : ℝ)) := by
+    deltaLedger n = row n.toComposite + (9 / 2 : ℝ) * (Real.pi * (Delta : ℝ)) := by
   unfold deltaLedger
   rw [delta_spin_occupation, nucleon_spin_occupation]
   ring
@@ -270,7 +226,7 @@ theorem deltaLedger_eq (n : Nucleon) :
 /-- Δ⁺ uses the proton's boundary row. -/
 theorem deltaLedger_proton :
     deltaLedger .proton = CompositeMasses.proton + (9 / 2 : ℝ) * (Real.pi * (Delta : ℝ)) := by
-  rw [deltaLedger_eq, ledger_proton]
+  rw [deltaLedger_eq, Nucleon.toComposite, ledger_proton]
 
 /-- **Δ⁺ in electron masses**, to four significant figures: about `2444`. -/
 theorem deltaLedger_bounds :

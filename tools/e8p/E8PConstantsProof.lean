@@ -7,14 +7,12 @@ import PMCosmology.Scaling
 import PMCosmology.SubstrateLoad
 import PMCosmology.Tensions
 import PMCosmology.Primordial
-import E8PConstants.HadronConstants.CompositeMassPulls
 import E8PConstants.ParticleAction.LeptonMassPulls
 import E8PConstants.E8Constants.WeakMassPulls
 import E8PConstants.E8Constants.ReadoutPulls
 import E8PConstants.E8Constants.FermionLawPulls
 import E8PConstants.E8Constants.StrongLedgerPulls
 import E8PConstants.E8Constants.VevFormPulls
-import HadronConstants.MesonMasses
 import HadronTransitions.PionWidth
 import HadronTransitions.KaonWidth
 import HadronTransitions.KaonPionRatio
@@ -131,7 +129,7 @@ def value : Key → ℝ
   | .baryonPmJ => PMCosmology.Primordial.baryonRatio ParticleTransfer.Values.jarlskog
   | .baryonPm3J => PMCosmology.Primordial.baryonRatio ParticleTransfer.Values.jarlskogGeo
   | .pionPlusMeV => HadronConstants.Values.pionPlus * HadronConstants.CompositeMasses.me
-  | .lambda0MeV => HadronAction.HadronForm.template HadronSubstrate.Composite.lambda0 * HadronConstants.CompositeMasses.me
+  | .lambda0MeV => HadronConstants.CompositeTemplate.template HadronSubstrate.Composite.lambda0 * HadronConstants.CompositeMasses.me
   | .gANucleon => HadronTransitions.Values.gA
   | .lambdaMomentCore => HadronConstants.Values.lambdaCore
   | .omegaMomentCore => HadronConstants.Values.omegaCore

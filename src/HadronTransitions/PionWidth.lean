@@ -1,5 +1,4 @@
 import ParticleConstants.Values
-import HadronConstants.MesonMasses
 import HadronConstants.CompositeMasses
 import ParticleTransitions.Widths
 import ParticleAction.SharedUnits
@@ -89,6 +88,7 @@ theorem pionPhaseSpaceFactor_bounds :
 
 set_option linter.unusedTactic false in
 set_option linter.unreachableTactic false in
+set_option maxHeartbeats 400000 in
 /-- Broad enclosure of the charged-pion width in `m_e` units. -/
 theorem pionWidthE8_bounds :
     (4.9e-14 : ℝ) < pionWidthE8 ∧ pionWidthE8 < (5.16e-14 : ℝ) := by

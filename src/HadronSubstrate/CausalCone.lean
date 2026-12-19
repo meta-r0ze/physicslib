@@ -7,7 +7,7 @@ import Mathlib.Tactic
 
 The number of integer events `(t, x)` with `t < Δ` and `|x| ≤ t` is `Δ²`
 (`E8Substrate.PersistenceCounts.causal_cone_card`). This is a substrate count. A closed composite
-holds it (`HadronAction.HadronForm.hold`); the proposed nucleon base reads its leading term from it
+holds it (`HadronConstants.CompositeTemplate.hold`); the proposed nucleon base reads its leading term from it
 (`HadronConstants.NucleonBase`). The count itself does not price any service.
 -/
 

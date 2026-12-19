@@ -5,12 +5,8 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 
 ## 0. Plan (2026-12-18)
 
-The six exports match data at the ppm level, but each hadron has its own rest (`HadronRest`).
-Six recipes for six masses do not show that the substrate forces them.
-
-1. Write one composite row (`CompositeTemplate`, the role `RowTemplate` has for particles). Each
-   hadron is one six-pillar system with three subsystems, one per PM-3 rule: Capacity (the hold,
-   the cone Δ²), Encoding (colour, spin, flavour) and Interface (boundary and binding).
+1. **Done.** `CompositeTemplate.row` owns the six masses. Deriving the coefficients in
+   `ProposedCoefficients` remains open.
 2. Derive the rows one hadron at a time: proton, neutron (n − p is a sharp test), π⁰, π⁺, K.
    Each term of today's rest is derived from the template or marked not derived.
 3. Test: the template gives the Λ rest with no new input (today: template only, −2.2 MeV).
@@ -22,7 +18,7 @@ If a rest cannot come from a common template, record that; do not fit per hadron
 - **Nucleons.** Proton −(D+1/D)α, σ Toll legs, −1/χ Margin; neutron (σ−χ) Toll legs, σ/2.
   Separate content and electric response by physical work.
 - **Mesons.** Pion −χσ and the chiral leak; kaon −σ, Dσ, Dπ, −1/√2, the half-turn shares and the
-  extra `strangeStep` (`HadronForm.lineCost`, `HadronConstants.strangeStep`).
+  extra `strangeStep` (`CompositeTemplate.lineCost`, `HadronConstants.strangeStep`).
 - **Λ.** Reference, boundary and binding. Keep the public template until a Λ execution exists.
 
 ## 2. Spin

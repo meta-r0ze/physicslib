@@ -1,40 +1,43 @@
 import PMAtoms.Invariants
-import HadronConstants.NucleonLedger
+import HadronConstants.NucleonBase
 import Mathlib.Tactic
 
 /-!
 # Link weights from the nucleon ledger
 
-The nuclear link weights reuse the nucleon's covering (Encoding row, the binding
-Protocol's saving) and its boundary term (Impedance row). See HadronConstants `NucleonLedger`. The common weight reads the covering
+The nuclear link weights reuse the nucleon's covering (Interface row, the binding
+Protocol's saving) and its boundary term (Impedance row). See HadronConstants `CompositeTemplate`. The common weight reads the covering
 with its sign reversed: `coveringWeight_eq_covering`. The splitting is the neutron's
 boundary term: `boundaryWeight_eq_boundary`.
 
 `pp = coveringWeight`, `pn = coveringWeight - boundaryWeight`,
 `nn = coveringWeight + boundaryWeight`. The common weight is the covering: in the
 nucleus it sits in N2 (the isospin record, Reversible Encoding), as the nucleon's
-covering sits in its Encoding row (HadronAction `HadronForm.base_residual_pair_covering`).
+covering sits in its Interface row (HadronAction `HadronForm.base_residual_pair_covering`).
 The old "Map" label is retired. These equalities identify existing terms. They do
 not derive a new link price or change a value.
 -/
 
 noncomputable section
 namespace PMAtoms
-open HadronConstants.CompositeMasses
+open HadronConstants.CompositeMasses HadronConstants.CompositeTemplate HadronAction.HadronForm
 
-/-- The covering weight `πD` (the nucleon's binding covering, Encoding row). -/
+/-- The covering weight `πD` (the nucleon's binding covering, Interface row). -/
 def coveringWeight : ℝ := Real.pi * (D : ℝ)
 
 /-- The boundary term `σ/2`, the hetero/homo splitting. -/
 def boundaryWeight : ℝ := (σ : ℝ) / 2
 
 /-- The common weight is the nucleon's covering saving with the sign reversed. -/
-theorem coveringWeight_eq_covering : coveringWeight = -HadronConstants.NucleonLedger.covering := by
-  simp [coveringWeight, HadronConstants.NucleonLedger.covering]
+theorem coveringWeight_eq_covering : coveringWeight = -covering HadronSubstrate.Composite.proton := by
+  simp only [coveringWeight, D, covering, proton_closes, ↓reduceIte, neg_neg]
 
 /-- The splitting weight is the neutron's boundary term. -/
 theorem boundaryWeight_eq_boundary :
-    boundaryWeight = HadronConstants.NucleonLedger.boundary .neutron := rfl
+    boundaryWeight = boundary HadronSubstrate.Composite.neutron
+      (proposed HadronSubstrate.Composite.neutron) := by
+  simp only [boundaryWeight, σ, boundary, proposed, neutron_closes, charged_switches.2.1,
+    ↓reduceIte, add_zero]
 
 def ppWeight : ℝ := coveringWeight
 def pnWeight : ℝ := coveringWeight - boundaryWeight
@@ -50,19 +53,21 @@ theorem nnWeight_eq : nnWeight = Real.pi * 4 + 5 / 2 := by
   simp [nnWeight, coveringWeight, boundaryWeight, D, σ]
 
 /-- The proton base is exactly `Δ² − coveringWeight − 1/D`. -/
-theorem base_eq : base = (Δ : ℝ) ^ 2 - coveringWeight - 1 / (D : ℝ) := by
-  unfold base coveringWeight
-  rw [show (E8Substrate.E8Values.Delta : ℝ) = (Δ : ℝ) from rfl,
-    show (E8Substrate.E8Values.D : ℝ) = (D : ℝ) from rfl]
+theorem base_eq :
+    template HadronSubstrate.Composite.proton + reference HadronSubstrate.Composite.proton =
+      (Δ : ℝ) ^ 2 - coveringWeight - 1 / (D : ℝ) := by
+  rw [HadronConstants.NucleonBase.base_eq_causalCone proton_closes lineParts_proton,
+    HadronSubstrate.CausalCone.causalCone_eq_sq, Nat.cast_pow, coveringWeight_eq_covering]
+  unfold HadronSubstrate.Units.inverseD D Δ
+  ring
 
-/-- The neutron mass adds the boundary weight `σ/2` on top of its base. -/
+/-- The neutron adds the boundary weight and the row's binding. -/
 theorem neutron_boundary :
-    neutron = base + boundaryWeight + 3 * E8Substrate.tollTerm E8Substrate.baseline -
-      E8Substrate.marginTerm E8Substrate.baseline := by
-  unfold neutron boundaryWeight
-  rw [show (E8Substrate.E8Values.sigma : ℝ) = (σ : ℝ) from rfl,
-    show (E8Substrate.E8Values.chi : ℝ) = (χ : ℝ) from rfl]
-  norm_num [σ, χ, E8Substrate.baseline]
+    neutron = template HadronSubstrate.Composite.neutron + reference HadronSubstrate.Composite.neutron +
+      boundaryWeight + binding (proposed HadronSubstrate.Composite.neutron) := by
+  rw [neutron, closed_row neutron_closes, boundaryWeight_eq_boundary]
+  unfold rest
+  ring
 
 /-- The hetero link is the map weight minus the boundary weight. -/
 theorem pnWeight_map : pnWeight = ppWeight - boundaryWeight := rfl

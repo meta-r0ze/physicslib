@@ -47,7 +47,7 @@ def LevelBudget.contribution (b : LevelBudget) : ℝ :=
 def electronEntry : Footprint := { events := 1 }
 
 def freeFootprint (z n : ℕ) : Footprint :=
-  tower [NucleonBase.protonFootprint.scale z, NucleonBase.neutronFootprint.scale n,
+  tower [(NucleonBase.footprint .proton).scale z, (NucleonBase.footprint .neutron).scale n,
     electronEntry.scale z]
 
 /-- Free-constituent lattice sum. -/

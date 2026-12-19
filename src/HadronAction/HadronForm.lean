@@ -44,12 +44,7 @@ physical work allocation.
   `-1`). So exactly the baryons close, and exactly the baryons hold the cone and carry `-pi D`
   in the proposed ledgers; the mesons hold cells. One proposed term is left over: `K+`'s `+D pi`.
 
-* `template`: hold (closed: the `Δ²` cone plus `σℓ/2` cells; open: `χ + σℓ/2` cells) plus the
-  covering term (closed: `-πD`). One line-part rule covers both kinds: `lineCost` is `σℓ/2` cells
-  (`open_hold_eq`, `closed_hold_eq`). An open composite's other `σℓ/2` cells in the proposed meson
-  ledgers are the strange step (`strangeStep`, shared with `SpinFlip`), booked once. The identities mass = template + rest
-  (`proton_template`, …, `lambda0_template_mev`) read the ledgers and are in
-  `HadronConstants.HadronTemplate`.
+Prices for these switches belong to `HadronConstants.CompositeTemplate`.
 -/
 
 noncomputable section
@@ -278,7 +273,7 @@ theorem kaon0_open : ¬ Closes kaon0 := by
     cover_d, cover_sbar]
   norm_num
 
-/-! ## The template: hold plus switched terms -/
+/-! ## Cover returns and support -/
 
 instance (x : Composite) : Decidable (Closes x) :=
   inferInstanceAs (Decidable ((0 < netCover x true ∧ 0 < netCover x false) ∨
@@ -383,41 +378,6 @@ not through the choice of held reading. -/
 theorem closed_cover_returns {x : Composite} (h : Closes x) : (coverReturns x).card = 2 :=
   stream_cover_returns (coverBinding x) (coverBinding_coherent h) (heldReading x) (heldReading_held x)
 
-/-- **Proposed line-part cost.** The direction register has `sigma` addresses, but neither
-that cardinality nor the two valid cover returns fixes occupation or a price divided by two.
-`lineCost` retains the proposed half-step allocation; `HadronConstants.strangeStep` and the kaon
-identities preserve the old total ledger. Deriving this coefficient requires an actual
-service/currency and ownership law, not selection by a spectrum comparison. -/
-def lineCost (x : Composite) : ℝ :=
-  (E8Constants.CarrierDirectionRegister.directions : ℝ) * (lineParts x : ℝ) / 2 *
-    E8Substrate.geometricIndex
-
-theorem lineCost_of_zero {x : Composite} (h : lineParts x = 0) : lineCost x = 0 := by
-  simp [lineCost, h]
-
-open E8Substrate.E8Values in
-/-- **The hold.** A closed composite holds the one-cycle causal cone, `Δ²` events
-(`CausalCone.causalCone_eq_sq`), plus its line parts' cost; an open one holds `χ` cells, each a
-minimal defect (`E8Substrate.geometricIndex`), plus its line parts' cost. -/
-def hold (x : Composite) : ℝ :=
-  if Closes x then (CausalCone.causalCone : ℝ) + lineCost x
-  else (chi : ℝ) * E8Substrate.geometricIndex + lineCost x
-
-/-- **The open hold**: `χ` cells plus the line cost. -/
-theorem open_hold_eq {x : Composite} (h : ¬ Closes x) :
-    hold x = (E8Substrate.E8Values.chi : ℝ) * E8Substrate.geometricIndex + lineCost x := by
-  simp [hold, h]
-
-/-- **The closed hold with line parts**: cone plus `σℓ/2` cells. -/
-theorem closed_hold_eq {x : Composite} (h : Closes x) :
-    hold x = (CausalCone.causalCone : ℝ) +
-      (E8Substrate.E8Values.sigma : ℝ) * (lineParts x : ℝ) / 2 * E8Substrate.geometricIndex := by
-  simp only [hold, lineCost, h, ↓reduceIte, E8Constants.CarrierDirectionRegister.directions]
-
-open E8Substrate.E8Values in
-/-- **The covering term.** A closed composite saves its sphere's covering, `-πD` (FC `LightPair`). -/
-def covering (x : Composite) : ℝ := if Closes x then -(Real.pi * (D : ℝ)) else 0
-
 /-! ### The covering term: `-πD`
 
 The `-πD` residual (`base_residual_pair_covering`): `πD = 2πχ` (`D = 2χ`), the full curvature of
@@ -448,10 +408,6 @@ theorem residual_is_pair_run (e : Bool ≃ ParticleConstants.BoundaryInterface.S
         ParticleConstants.LightPair.runStreams e (.inl (c,1)) (.inr (.inl (c,1))),
         2 * ParticleConstants.BoundaryInterface.streamPrice s = Real.pi * (D : ℝ) :=
   (ParticleConstants.LightPair.pair_runs_closure e c).2.trans base_residual_pair_covering.symm
-
-/-- The template: hold plus the covering term. The charge load and the other residual terms are not
-in it yet. -/
-def template (x : Composite) : ℝ := hold x + covering x
 
 theorem lineParts_proton : lineParts proton = 0 := by decide +kernel
 theorem lineParts_neutron : lineParts neutron = 0 := by decide +kernel

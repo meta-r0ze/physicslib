@@ -6,11 +6,10 @@ Open work is in [TODO](TODO.md); decays are in [HadronTransitions](../HadronTran
 | Module | Checked content | Additional physical obligation |
 |---|---|---|
 | `CompositeMasses` | six proposed masses, bounds and radius formula | derivation of the supplied ledgers and radius reading |
-| `HadronRest` | six residual coefficient records and value identities | work owner, primitive events, price and dynamics for each coefficient |
-| `HadronTemplate` | mass = template + rest for the six proposed ledgers; n − p; the Λ template | the ledgers themselves and each rest coefficient |
+| `CompositeTemplate` | common row, switch coefficients, closed and open identities | work owner, primitive events, price and dynamics for each coefficient |
+| `HadronTemplate` | closed nucleon identities; n − p; the Λ template | the ledgers themselves and each rest coefficient |
 | `NucleonBase` | proposed nucleon base on the cone; proton/neutron footprints | occupied cone and funded covering saving |
 | `NucleonLedger` | proposed rows sum to the nucleon ledgers; split-pricing identities; proposed Delta spin increment | primitive ownership, joint spin service and boundary/binding dynamics |
-| `MesonMasses` | cell-form identities for the supplied mass formulas | occupation and each residual's mechanism |
 | `MesonLines` | ceilings of mass phases, conditional binding fits, pi0 phase partition | actual line modes, mass equalities and reservation ownership |
 | `SpinFlip` | algebra of the proposed signed pair-price spectrum | joint spin dynamics and environment dependence; absolute rests |
 | `MagneticShare` | magnetic operator counts; equal shares under explicit permutation symmetry; proposed core moments | probe-response operator, symmetry and effective inertia |
@@ -41,11 +40,16 @@ occupation are not established by independent-pair encoding bounds.
 
 ## Review (2026-12-18)
 
-**One mass, four write-ups.** The nucleon mass is written as a formula (`CompositeMasses`), as
-template plus rest (`HadronRest`, `HadronTemplate`), as system rows (`NucleonLedger`) and as a base
-on the cone (`NucleonBase`). The meson masses are written in `CompositeMasses`, `HadronRest`,
-`MesonMasses` and `MesonLines`. The nucleon Toll and Margin terms appear three times. The planned
-`CompositeTemplate` is the one canonical row; the other write-ups become theorems about it or go.
+**One composite row.** `CompositeTemplate.row` reads `Closes`, `Charged` and
+`lineParts` from HadronAction. Its default `proposed` record supplies the unproved
+coefficients for the six catalogue entries. `protonWith` and `neutronWith` vary
+only the Toll count and Margin divisor. The e8p matching proofs document why
+these coefficients are data-selected. The row does not predict additional rests.
+
+`open_cells` collects the two half-steps into χ + σℓ cells. `closed_row` gives
+the template plus the interface rest. `NucleonBase.row_eq_cost` converts the
+same coefficients into integer footprint fields and a fractional residual.
+`NucleonLedger.neutron_minus_proton_systems` cancels the common terms.
 
 **Subsystems and pillars** (as in ParticleConstants `RowTemplate`):
 
@@ -72,14 +76,14 @@ not derived (TODO §0).
 
 ## Template identities and preserved values
 
-Pion and nucleon formulas are `template + rest`. The kaon identities explicitly include an
+Pion and nucleon formulas are `template + rest`. The kaon rows include an
 additional `strangeStep`: `template + strangeStep + rest`. The half-step template and full
 `StrangeCarrier.mesonOccupancy` are alternative proposed account views; finite direction
 cardinalities do not select either physical occupation. The Lambda export remains a template
 without a derived Lambda rest. `SpinFlip.lambda_rest_systems` identifies the inherited nucleon
 rest but does not prove that Lambda inherits it.
 
-The review changes no `CompositeMasses`, `HadronRest` value, strange-step coefficient, magnetic
+The consolidation changes no exported mass, strange-step coefficient, magnetic
 core value or Delta increment. It corrects demand allocations, removes a duplicate spin count
 and marks unproved identifications. All experimental comparisons and structural counterexamples
 belong in `tools/` or `e8p`, not in new source constants.

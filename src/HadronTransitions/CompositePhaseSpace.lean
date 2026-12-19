@@ -1,5 +1,4 @@
 import ParticleConstants.Values
-import HadronConstants.MesonMasses
 import HadronConstants.CompositeMasses
 
 /-! **Composite two-body phase space.**

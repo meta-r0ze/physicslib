@@ -1,6 +1,6 @@
 import PMAtoms.NuclearShells
 import PMAtoms.SingleParticle
-import HadronConstants.MesonMasses
+import HadronConstants.CompositeMasses
 import HadronTransitions.Emission
 import Mathlib.Tactic
 

@@ -1,7 +1,7 @@
 import ParticleConstants.Values
 import HadronTransitions.PionWidth
 import HadronTransitions.KaonWidth
-import HadronConstants.MesonMasses
+import HadronConstants.CompositeMasses
 import ParticleTransfer.Values
 import Mathlib.Tactic
 

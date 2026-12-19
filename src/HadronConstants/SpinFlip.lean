@@ -49,7 +49,7 @@ open HadronSubstrate HadronAction
 namespace HadronConstants.SpinFlip
 open E8Action.PairSubRecord
 open HadronConstants.NucleonLedger
-open HadronForm
+open HadronForm CompositeTemplate
 open HadronSubstrate.Units
 
 /-- The light part, `(m_p + m_n)/6`. -/
@@ -108,24 +108,24 @@ uds reference/boundary/binding execution remains open (HadronConstants TODO).
 
 /-- The spin-cancelled account retains the mean nucleon rest, not zero rest. -/
 theorem lambda_template_rest :
-    baryon (-3) 0 0 1 = HadronForm.template Composite.lambda0 +
-      (HadronRest.restProton.value + HadronRest.restNeutron.value) / 2 := by
-  rw [lambda_eq, HadronTemplate.lambda0_template, HadronRest.restProton_value,
-    HadronRest.restNeutron_value]
-  unfold nucleon strangeStep CompositeMasses.proton CompositeMasses.neutron
-    CompositeMasses.base inverseD HadronRest.protonChargeLoad HadronRest.neutronSymmetry
+    baryon (-3) 0 0 1 = CompositeTemplate.template Composite.lambda0 +
+      (rest Composite.proton (proposed Composite.proton) + rest Composite.neutron (proposed Composite.neutron)) / 2 := by
+  rw [lambda_eq, HadronTemplate.lambda0_template]
+  unfold nucleon strangeStep
+  rw [HadronTemplate.proton_template, HadronTemplate.neutron_template]
+  simp only [template, hold, covering, proton_closes, neutron_closes, ↓reduceIte,
+    lineCost_of_zero lineParts_proton, lineCost_of_zero lineParts_neutron,
+    CausalCone.causalCone_eq_sq, Nat.cast_pow]
   ring
 
 /-- The inherited correction splits into reference, boundary and binding rows. -/
 theorem lambda_rest_systems :
-    baryon (-3) 0 0 1 - HadronForm.template Composite.lambda0 =
-      NucleonLedger.reference +
-      (NucleonLedger.boundary .proton + NucleonLedger.boundary .neutron) / 2 +
-      (NucleonLedger.binding .proton + NucleonLedger.binding .neutron) / 2 := by
-  rw [lambda_eq, HadronTemplate.lambda0_template]
-  unfold nucleon strangeStep
-  rw [← NucleonLedger.ledger_proton, ← NucleonLedger.ledger_neutron]
-  simp only [NucleonLedger.ledger, NucleonLedger.hold_eq_sq, NucleonLedger.covering]
+    baryon (-3) 0 0 1 - CompositeTemplate.template Composite.lambda0 =
+      reference Composite.proton +
+      (boundary Composite.proton (proposed Composite.proton) + boundary Composite.neutron (proposed Composite.neutron)) / 2 +
+      (binding (proposed Composite.proton) + binding (proposed Composite.neutron)) / 2 := by
+  rw [lambda_template_rest]
+  simp only [rest, reference, proton_closes, neutron_closes, ↓reduceIte]
   ring
 
 /-- Certified MeV bounds for the existing nucleon-referenced spin-step account. -/
@@ -143,8 +143,8 @@ theorem lambda_from_nucleon_mev :
 /-- The inherited rest gives a positive shift but does not remove the open mechanism. -/
 theorem lambda_inherited_rest_mev :
     (0.50309 : ℝ) <
-      (baryon (-3) 0 0 1 - HadronForm.template Composite.lambda0) * CompositeMasses.me ∧
-    (baryon (-3) 0 0 1 - HadronForm.template Composite.lambda0) * CompositeMasses.me < 0.50312 := by
+      (baryon (-3) 0 0 1 - CompositeTemplate.template Composite.lambda0) * CompositeMasses.me ∧
+    (baryon (-3) 0 0 1 - CompositeTemplate.template Composite.lambda0) * CompositeMasses.me < 0.50312 := by
   have h := lambda_from_nucleon_mev
   have ht := HadronTemplate.lambda0_template_mev
   constructor <;> nlinarith [h.1,h.2,ht.1,ht.2]

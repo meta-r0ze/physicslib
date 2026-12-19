@@ -29,7 +29,7 @@ def enclosure(path, name):
 
 
 def main():
-    template, source_template = enclosure('src/HadronAction/HadronForm.lean', 'lambda0_template_mev')
+    template, source_template = enclosure('src/HadronConstants/HadronTemplate.lean', 'lambda0_template_mev')
     anchored, source_anchored = enclosure('src/HadronConstants/SpinFlip.lean', 'lambda_from_nucleon_mev')
     shift, source_shift = enclosure('src/HadronConstants/SpinFlip.lean', 'lambda_inherited_rest_mev')
     reference_path = 'tools/e8p/E8PConstants/Experimental.lean'

@@ -1,5 +1,5 @@
 import HadronTransitions.KaonWidth
-import HadronConstants.MesonMasses
+import HadronConstants.CompositeMasses
 import ParticleTransitions.MassiveWidth
 import Mathlib.Tactic
 

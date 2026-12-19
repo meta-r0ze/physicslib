@@ -42,14 +42,11 @@ theorem tau_tension : -0.03 < (ParticleConstants.Values.tau * me - 1776.93) / 0.
   · rw [div_lt_iff₀ (by norm_num)]; norm_num at hhi ⊢; linarith
 
 theorem pionPlus_mass : |(pionPlus * me - 139.57039) / 0.00018| < 0.2 := by
-  have hg := g_b; have ha := a_b
-  unfold pionPlus
-  rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
-    E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.D_eq]
-  unfold me E8Substrate.Values.electronMassMeV
-  rw [abs_lt]; constructor
-  · rw [lt_div_iff₀ (by norm_num)]; nlinarith [hg.1, ha.2]
-  · rw [div_lt_iff₀ (by norm_num)]; nlinarith [hg.2, ha.1]
+  have h := HadronConstants.CompositeMasses.pionPlus_mev_value
+  rw [abs_lt]
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; linarith
+  · rw [div_lt_iff₀ (by norm_num)]; linarith
 
 /-! ## Mass splittings (measured comparisons)
 
@@ -58,23 +55,13 @@ theorem pionPlus_mass : |(pionPlus * me - 139.57039) / 0.00018| < 0.2 := by
 -/
 
 theorem kaon_inversion : 3.93 < (kaon0 - kaonPlus) * me ∧ (kaon0 - kaonPlus) * me < 3.94 := by
-  have hp := pi_b; have ha := a_b
-  have hs : (0.7071067811 : ℝ) < 1 / Real.sqrt 2 ∧ 1 / Real.sqrt 2 < 0.7071067812 := by
-    have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
-    have hpos := Real.sqrt_pos.mpr (show (0 : ℝ) < 2 by norm_num)
-    constructor
-    · rw [lt_div_iff₀ hpos]; nlinarith
-    · rw [div_lt_iff₀ hpos]; nlinarith
-  unfold kaon0 kaonPlus me E8Substrate.Values.electronMassMeV
-  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq,
-    E8Substrate.E8Values.D_eq, E8Substrate.E8Values.nu_eq]
-  constructor <;> nlinarith [hp.1, hp.2, hs.1, hs.2, ha.1, ha.2]
+  rw [sub_mul]
+  constructor <;> linarith [HadronConstants.CompositeMasses.kaon0_mev_value,
+    HadronConstants.CompositeMasses.kaonPlus_mev_value]
 
 theorem pion_splitting : 4.5933 < (pionPlus - pion0) * me ∧ (pionPlus - pion0) * me < 4.5935 := by
-  have ha := a_b
-  unfold pionPlus pion0 me E8Substrate.Values.electronMassMeV
-  rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
-    E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.D_eq]
-  constructor <;> nlinarith [ha.1, ha.2]
+  rw [sub_mul]
+  constructor <;> linarith [HadronConstants.CompositeMasses.pionPlus_mev_value,
+    HadronConstants.CompositeMasses.pion0_mev_value]
 
 end E8PConstants.LeptonMassPulls

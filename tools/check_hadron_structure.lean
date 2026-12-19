@@ -37,4 +37,7 @@ run_cmd do
 #print axioms HadronAction.NucleonInterface.nucleon_phase_partition
 #print axioms HadronAction.NucleonInterface.nucleon_persists
 #print axioms HadronConstants.MesonLines.pion0_phase_partition
+#print axioms HadronConstants.CompositeTemplate.open_cells
+#print axioms HadronConstants.NucleonBase.row_eq_cost
+#print axioms HadronConstants.NucleonLedger.neutron_minus_proton_systems
 #print axioms HadronConstants.NucleonLedger.deltaLedger_eq

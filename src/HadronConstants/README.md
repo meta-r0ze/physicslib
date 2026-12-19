@@ -1,9 +1,10 @@
 # HadronConstants — hadron masses and spectrum
 
-The third hadron library: the proposed composite mass ledgers (`CompositeMasses`,
-`MesonMasses`), their rests and template identities (`HadronRest`, `HadronTemplate`), the
-nucleon base and ledger by system rows (`NucleonBase`, `NucleonLedger`), lines, the pair spin
-price (`SpinFlip`), magnetic shares, spin-flavour masses, the Coleman–Glashow relation and the
+[`CompositeTemplate.row`](CompositeTemplate.lean) prices the six catalogue composites.
+`CompositeMasses` exports those rows and their bounds. `HadronTemplate` gives the closed
+identities and partial Λ template. `NucleonBase` translates the row into event footprints,
+and `NucleonLedger` proves cancellation and split pricing. The library also covers
+lines, the pair spin price (`SpinFlip`), magnetic shares, spin-flavour masses, the Coleman–Glashow relation and the
 strong-dressing interval. Public values are in `Values`.
 
 The ledgers are proposed (`M`): a proved identity between them does not derive their physical

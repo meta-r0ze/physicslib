@@ -1,5 +1,5 @@
 import ParticleConstants.Values
-import HadronConstants.MesonMasses
+import HadronConstants.CompositeMasses
 import ParticleTransitions.BetaLattice
 import HadronTransitions.PionWidth
 import HadronTransitions.KaonWidth
