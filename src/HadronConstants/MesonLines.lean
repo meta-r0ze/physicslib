@@ -1,5 +1,6 @@
 import HadronAction.InterfaceBilling
 import HadronAction.PionExecution
+import HadronAction.MesonInventory
 import HadronConstants.CompositeMasses
 import ParticleConstants.RowRecord
 import E8Action.Execution.DefectPrice
@@ -280,5 +281,206 @@ theorem held_state_new_line (m δ : ℝ) (n : ℕ)
   apply le_antisymm
   · exact Nat.ceil_le.mpr (by rw [div_le_iff₀ line_pos]; push_cast; exact hle)
   · exact Nat.lt_ceil.mpr (by rw [lt_div_iff₀ line_pos]; exact hover)
+
+/-! ## The π⁰ refresh inventory and the π⁺ interface line -/
+
+open E8Action.Execution.MovingRecord
+
+/-- **The π⁰ refresh inventory matches the row.** With each part at the row budget `pion0Beta` per
+tick and the binding overhead `pion0Overhead`, the total priced refresh work is
+`CompositeMasses.pion0`; the interface account is empty and the parts' slack carries the binding
+overhead. -/
+theorem pion0_inventory_row (q : Fin 2 → LightParams)
+    (hrow : ∀ i, lightEnergy (q i).ε (q i).m *
+      E8Substrate.ClockScale.recordTick.electronUnits = pion0Beta) :
+    let hτ := E8Substrate.ClockScale.recordTick.positive
+    let B := HadronAction.MesonInventory.pion0Cycle q
+      E8Substrate.ClockScale.recordTick.electronUnits hτ pion0Overhead pion0Overhead_nonneg
+    B.accountOps (Sum.inr true) = ∅ ∧
+      (∑ op, B.price op) = CompositeMasses.pion0 ∧
+      pion0Overhead ≤ 2 * Real.pi - ∑ i, lightEnergy (q i).ε (q i).m *
+        E8Substrate.ClockScale.recordTick.electronUnits := by
+  intro hτ B
+  have hsum : (∑ i : Fin 2, lightEnergy (q i).ε (q i).m *
+      E8Substrate.ClockScale.recordTick.electronUnits) = 2 * pion0Beta := by
+    simp_rw [hrow]
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    norm_num
+  refine ⟨HadronAction.MesonInventory.pion0Cycle_no_interface q _ hτ _ _, ?_, ?_⟩
+  · rw [HadronAction.MesonInventory.pion0Cycle_total]
+    simp_rw [HadronAction.PionExecution.pairParts_demand q _ hτ]
+    rw [hsum, pion0_phase_partition]
+    have hD : (E8Substrate.E8Values.Delta : ℝ) ≠ 0 := by
+      rw [E8Substrate.E8Values.Delta_eq]; norm_num
+    field_simp [hD]
+  · rw [hsum]
+    have hfit := pion0_fit
+    have hcast : ((1 : ℕ) : ℝ) + 1 = 2 := by norm_num
+    rw [hcast] at hfit
+    norm_num at hfit ⊢
+    linarith
+
+/-- The π⁺ charged-return difference: the boundary difference between π⁺ and π⁰, i.e.
+`9 - (σ - χ) α / χ` per refresh (`CompositeTemplate.pion_charged_returns`). -/
+def pionPlusChargedTotal : ℝ :=
+  HadronConstants.CompositeTemplate.boundary Composite.pionPlus
+      (HadronConstants.CompositeTemplate.proposed Composite.pionPlus) -
+    HadronConstants.CompositeTemplate.boundary Composite.pion0
+      (HadronConstants.CompositeTemplate.proposed Composite.pion0)
+
+theorem pionPlusChargedTotal_eq :
+    pionPlusChargedTotal =
+      9 - ((E8Substrate.E8Values.sigma : ℝ) - E8Substrate.E8Values.chi) /
+        E8Substrate.E8Values.chi * E8Constants.Values.alpha :=
+  HadronConstants.CompositeTemplate.pion_charged_returns
+
+theorem pionPlusChargedTotal_gt_two_pi :
+    2 * Real.pi < pionPlusChargedTotal := by
+  rw [pionPlusChargedTotal_eq]
+  have ha := E8Constants.Values.alpha_bounds
+  have hα0 : 0 < E8Constants.Values.alpha := lt_trans (by norm_num) ha.1
+  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq]
+  have hterm : ((5 : ℝ) - 2) / 2 * E8Constants.Values.alpha < 1 := by
+    nlinarith [ha.1, ha.2]
+  have hpi : 2 * Real.pi < 7 := by linarith [Real.pi_lt_d20]
+  linarith
+
+theorem pionPlusChargedTotal_lt_three_pi :
+    pionPlusChargedTotal < 3 * Real.pi := by
+  rw [pionPlusChargedTotal_eq]
+  have ha := E8Constants.Values.alpha_bounds
+  have hα0 : 0 < E8Constants.Values.alpha := lt_trans (by norm_num) ha.1
+  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq]
+  have hnum : 9 - ((5 : ℝ) - 2) / 2 * E8Constants.Values.alpha ≤ 9 := by
+    nlinarith [hα0, ha.2]
+  have hpi : (9 : ℝ) < 3 * Real.pi := by linarith [Real.pi_gt_three]
+  linarith
+
+theorem pionPlusChargedTotal_nonneg : 0 ≤ pionPlusChargedTotal := by
+  have h := pionPlusChargedTotal_gt_two_pi
+  have hp := Real.pi_pos
+  linarith
+
+/-- The π⁺ interface line's per-tick price: the charged-return total over the refresh. -/
+def pionPlusLinePrice : ℝ :=
+  pionPlusChargedTotal / (E8Substrate.E8Values.Delta : ℝ)
+
+theorem pionPlusLinePrice_total :
+    (E8Substrate.E8Values.Delta : ℝ) * pionPlusLinePrice = pionPlusChargedTotal := by
+  unfold pionPlusLinePrice
+  have hD : (E8Substrate.E8Values.Delta : ℝ) ≠ 0 := by
+    rw [E8Substrate.E8Values.Delta_eq]; norm_num
+  field_simp [hD]
+
+theorem pionPlusLinePrice_nonneg : 0 ≤ pionPlusLinePrice := by
+  unfold pionPlusLinePrice
+  exact div_nonneg pionPlusChargedTotal_nonneg (by
+    rw [E8Substrate.E8Values.Delta_eq]; norm_num)
+
+theorem pionPlusLinePrice_le_pi : pionPlusLinePrice ≤ Real.pi := by
+  unfold pionPlusLinePrice
+  rw [E8Substrate.E8Values.Delta_eq]
+  have hle : pionPlusChargedTotal ≤ 3 * Real.pi := le_of_lt pionPlusChargedTotal_lt_three_pi
+  have hdiv : pionPlusChargedTotal / 43 ≤ (3 * Real.pi) / 43 :=
+    div_le_div_of_nonneg_right hle (by norm_num)
+  have hpi : (3 * Real.pi) / 43 < Real.pi := by
+    have h := Real.pi_pos
+    nlinarith
+  linarith
+
+/-- **π⁺ with its interface line persists** when the line carries the charged-return line price
+`pionPlusLinePrice` and the binding overhead is `pion0Overhead`. It has the same parts and binding
+as π⁰ plus one interface line (`pionPlusInterface`, capacity `π`). -/
+theorem pionPlus_persists_row (q : Fin 2 → LightParams)
+    (hrow : ∀ i, lightEnergy (q i).ε (q i).m *
+      E8Substrate.ClockScale.recordTick.electronUnits = pion0Beta)
+    (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) (hπθ : θ ≤ Real.pi) :
+    (HadronAction.MesonInventory.pionPlusExecution q
+      E8Substrate.ClockScale.recordTick.electronUnits
+      E8Substrate.ClockScale.recordTick.positive
+      (pion0Overhead + pionPlusLinePrice)
+      (add_nonneg pion0Overhead_nonneg pionPlusLinePrice_nonneg)
+      d hd θ hθ).Persists := by
+  apply HadronAction.MesonInventory.pionPlus_persists q _ _
+    (pion0Overhead + pionPlusLinePrice)
+    (add_nonneg pion0Overhead_nonneg pionPlusLinePrice_nonneg) d hd θ hθ hπθ
+  · intro i
+    rw [hrow i]
+    exact pion0Beta_le
+  · have hsum : (∑ i, lightEnergy (q i).ε (q i).m *
+        E8Substrate.ClockScale.recordTick.electronUnits) = 2 * pion0Beta := by
+      simp_rw [hrow]
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      norm_num
+    rw [hsum]
+    have hfit := pion0_fit
+    have hcast : ((1 : ℕ) : ℝ) + 1 = 2 := by norm_num
+    rw [hcast] at hfit
+    norm_num at hfit ⊢
+    have hline := pionPlusLinePrice_le_pi
+    linarith
+
+/-- The π⁺ interface line's billed work per refresh is the charged-return difference
+`9 - (σ - χ) α / χ`. -/
+theorem pionPlus_interface_per_refresh :
+    (∑ op, (HadronAction.MesonInventory.lineCycle pionPlusLinePrice
+      pionPlusLinePrice_nonneg).price op) = pionPlusChargedTotal := by
+  rw [HadronAction.MesonInventory.lineCycle_total]
+  exact pionPlusLinePrice_total
+
+theorem pionPlus_interface_per_refresh_eq :
+    (∑ op, (HadronAction.MesonInventory.lineCycle pionPlusLinePrice
+      pionPlusLinePrice_nonneg).price op) =
+      9 - ((E8Substrate.E8Values.sigma : ℝ) - E8Substrate.E8Values.chi) /
+        E8Substrate.E8Values.chi * E8Constants.Values.alpha := by
+  rw [pionPlus_interface_per_refresh, pionPlusChargedTotal_eq]
+
+theorem pionPlus_interface_workAt (t : Fin 43) :
+    (HadronAction.MesonInventory.lineCycle pionPlusLinePrice
+      pionPlusLinePrice_nonneg).workAt t = pionPlusLinePrice :=
+  HadronAction.MesonInventory.lineCycle_workAt _ _ t
+
+theorem pionPlus_interface_fits (t : Fin 43) :
+    (HadronAction.MesonInventory.lineCycle pionPlusLinePrice
+      pionPlusLinePrice_nonneg).workAt t ≤ Real.pi :=
+  HadronAction.MesonInventory.lineCycle_fits _ _ pionPlusLinePrice_le_pi t
+
+/-- The interface line's work preserves the pair's common clock. -/
+theorem pionPlus_interface_preserves_clock
+    (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ) (op : Fin 43 × Fin 1) :
+    (PersistenceMechanics.Execution.CompositeExecution.classifiedCycle
+      (HadronAction.MesonInventory.lineCycle pionPlusLinePrice pionPlusLinePrice_nonneg)
+      HadronAction.PionExecution.pairClock
+      (fun _ => HadronAction.PionExecution.pairAtTick q τ hτ 0)
+      (fun _ => HadronAction.PionExecution.pairAtTick q τ hτ 0)).owner op = false :=
+  HadronAction.MesonInventory.lineCycle_preserves_clock q τ hτ _ _ op
+
+/-! ### The local update: nine colour returns on the interface line -/
+
+/-- The nine colour-return events on one line, three per tick at ticks 0, 1, 2, fit the line's
+`π`-per-tick bound. -/
+theorem pionPlus_colour_return_fits (t : Fin 43) :
+    (HadronAction.MesonInventory.colourReturnCycle pionPlusChargedTotal
+      pionPlusChargedTotal_nonneg).workAt t ≤ Real.pi :=
+  HadronAction.MesonInventory.colourReturnCycle_fits _ _
+    (le_of_lt pionPlusChargedTotal_lt_three_pi) t
+
+theorem pionPlus_colour_return_registered_card
+    (r : HadronAction.MesonInventory.ColourState) :
+    (PersistenceMechanics.TickRegistration.registered r
+      (HadronAction.MesonInventory.colourRefreshWord r)).card = 8 :=
+  HadronAction.MesonInventory.colourRefresh_registered_card r
+
+theorem pionPlus_colour_return_word_card
+    (r : HadronAction.MesonInventory.ColourState) :
+    (HadronAction.MesonInventory.colourRefreshWord r).toFinset.card = 9 :=
+  HadronAction.MesonInventory.colourRefreshWord_card r
+
+theorem pionPlus_colour_return_three_ticks :
+    3 ≤ (Finset.univ.image
+      (HadronAction.MesonInventory.colourReturnCycle pionPlusChargedTotal
+        pionPlusChargedTotal_nonneg).slot).card :=
+  HadronAction.MesonInventory.colourReturnCycle_slots_at_least_three _ _
+    pionPlusChargedTotal_gt_two_pi pionPlus_colour_return_fits
 
 end HadronConstants.MesonLines

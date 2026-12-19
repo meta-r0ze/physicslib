@@ -5,6 +5,7 @@ import HadronAction.EventPassages
 import HadronAction.HadronForm
 import HadronAction.InterfaceBilling
 import HadronAction.PionExecution
+import HadronAction.MesonInventory
 
 /-! # HadronAction
 

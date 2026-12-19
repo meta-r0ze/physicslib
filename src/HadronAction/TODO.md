@@ -11,7 +11,10 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   updates and bounded work debt. Establish which services reuse these visits. Identify electric return reuse,
   wire flux, colour refresh, repairs and any pair-spin operations. Link
   those operations to content, repair domains and the Toll currency.
-  Extend the inventory to π, K and Λ with their own part executions.
+  π⁰ and π⁺ now have refresh inventories and the π⁺ interface line's symbolic
+  colour-return word (`MesonInventory`). Open: which ticks the nine returns occupy
+  and whether the refresh landing is paid as the ninth return; extend the inventory
+  to K and Λ with their own part executions.
 - **Common schedule.** Derive the refresh schedule on the calibrated root tick before reading
   f = 1/Δ. Count primitive events from one time-tagged inventory. Encoding levels, cone points
   and line equivalents are different counts.
@@ -27,8 +30,10 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   with `joint_tick_local`, `single_part_reads_nothing` and `coarse_work_by_local_owner`).
 - Done for the pions, by the least line count (`MesonLines.pion0_lines`: 2, `pionPlus_lines`: 3)
   and Economy (no unused reserved line): π⁰ has no interface line, so its whole row (264.14 m_e)
-  is part phase; π⁺ has the same parts plus one interface line carrying
-  `chargedReturns` − (σ−χ)α/χ = 8.989 (`CompositeTemplate.pion_charged_returns`).
+  is part phase (`MesonLines.pion0_inventory_row`); π⁺ has the same parts plus one interface line
+  carrying `chargedReturns` − (σ−χ)α/χ = 8.989 per refresh
+  (`MesonLines.pionPlus_interface_per_refresh_eq`, price link to
+  `CompositeTemplate.pion_charged_returns`; local update `MesonInventory.colourReturnCycle`).
 - Open for the nucleon: 14 lines force only S ≥ 43 − 11π per tick (`InterfaceBilling.line_range`).
   The total row does not depend on S; S decides which operation's price carries the content.
 
@@ -59,7 +64,15 @@ These are services on the refresh; see ParticleSubstrate TODO "Service schedule 
 ## 3. Mesons
 
 - π⁰ execution built with its derived binding (PionExecution: induced whole, `openPairBinding`,
-  `pion0_linked`, `pion0_pillars`). The cover binding is excluded (`open_cover_not_coherent`).
-  Open: π⁺'s interface line (π⁺ shares the light pair binding), then charged mesons' net-flux
-  local update. K: the moving s̄ line and its service word; the strange exchange is not the light
-  `unitShare` flip.
+  `pion0_linked`, `pion0_pillars`), refresh inventory (`MesonInventory.pion0_inventory`,
+  `MesonLines.pion0_inventory_row`) and empty interface account. The cover binding is excluded
+  (`open_cover_not_coherent`).
+- π⁺ built: same parts and binding plus one interface line (`MesonInventory.pionPlusExecution`,
+  `pionPlus_persists`; row version `MesonLines.pionPlus_persists_row`), line priced at
+  `MesonLines.pionPlus_interface_per_refresh_eq` and clock-preserving
+  (`pionPlus_interface_preserves_clock`). Its local update is the per-payload colour exchange on
+  the nine valid returns (`colourRefreshWord`, `colourRefresh_registered_card`: eight non-refresh
+  registrations; `colourReturnCycle` fits three events at ticks 0, 1, 2 and needs at least three
+  ticks). Open: which ticks are used, and whether the refresh landing is the paid ninth return or
+  the refresh event. K: the moving s̄ line and its service word; the strange exchange is not the
+  light `unitShare` flip.

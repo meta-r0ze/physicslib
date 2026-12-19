@@ -10,7 +10,8 @@ Open work is in [TODO](TODO.md).
 | `LightContent` | unsigned light d and conjugate count across the catalogue | content price |
 | `HadronForm` | catalogue switches (`Closes`, `Charged`, `lineParts`, signed `downContent`), cover returns and the pair-run identity, support dimension of closed/open holds | physical closure, half-step service and ledger allocation |
 | `ClosedHold` | `admitted_covers`, bounded `regulates_forced`, cone cardinality | physical displacement law and owned surface; zero flux alone is insufficient |
-| `PionExecution` | open-cover obstruction (`open_cover_not_coherent`, `pion0_cover_not_coherent`), derived light open q q̄ binding (`openPairBinding`, coherent; coupling `ChannelShares.unitShare`), two-part common clock, induced π⁰ whole (`pion0_linked`, `pion0_pillars`) and persistence (`pion0_persists`) | PM-5 one symmetric flip per cycle; π⁺ interface line and K strange service word |
+| `PionExecution` | open-cover obstruction (`open_cover_not_coherent`, `pion0_cover_not_coherent`), derived light open q q̄ binding (`openPairBinding`, coherent; coupling `ChannelShares.unitShare`), two-part common clock, induced π⁰ whole (`pion0_linked`, `pion0_pillars`) and persistence (`pion0_persists`) | PM-5 one symmetric flip per cycle; K strange service word |
+| `MesonInventory` | π⁰ refresh inventory (`pion0Cycle`, `pion0_inventory`: 2 mode visits per tick, binding account, empty interface account); π⁺ execution on the same parts/binding plus one interface line (`pionPlusExecution`, `pionPlus_linked`, `pionPlus_pillars`, `pionPlus_persists`); line billing and clock preservation (`lineCycle_*`); nine-colour-return local update (`colourRefreshWord`, `colourRefresh_registered_card`, `colourReturnCycle_fits`, `colourReturnCycle_slots_at_least_three`) | timing slots of the nine returns and whether the refresh landing is the ninth paid return or the refresh event |
 | `NucleonInterface` | conditional cone allocation, phase partition and capacity bound; label identities; zero-incident transfer | light parameters, capacity and rest calibration |
 | `InterfaceBilling` | bounded-debt phase bill, sharp line capacity and clock-preserving interface visits | independent lines and local service realization |
 | `NucleonInventory` | mode and cover steps, ranked local attribution and partition | stream synchronization, extra service word and prices |
@@ -114,12 +115,17 @@ an observed number of separately implemented carriers.
 
 **Local service realization.** The execution provides a scalar overhead
 and a static label vector. `Cycle.retiming_total` preserves a scalar bill
-under arbitrary retiming. Neither the electric returns nor wire counts
-specify a charged service word. `ColourReturns.per_payload_reaches_all`
-is reachability. `ClockSites.scheduled_repairs` concerns the reference.
-A complete word needs the local state change, trigger, owner, reuse and
-currency for each additional event. A service acting on mode amplitudes
-must first be included in the transition. Thus the content slope, repair
+under arbitrary retiming. For the pions, `MesonInventory` supplies the π⁰
+refresh cycle and the π⁺ one-line cycle: the line's local update is the
+per-payload colour exchange (`ColourReturns.perPayload`), which reaches all
+nine valid returns (`per_payload_reaches_all`, `PairSubRecord.quark_antiquark_held_on_nine`).
+`colourRefreshWord` has nine distinct landings; `TickRegistration.registered`
+counts the eight non-refresh landings (the landing on the refresh state is the
+refresh event). The nine events fit one line's `π`-per-tick bound on three
+ticks, three per tick (`colourReturnCycle_fits`); total work above `2π` forbids
+one or two ticks (`colourReturnCycle_slots_at_least_three`). Which three ticks,
+and whether the refresh landing is the ninth paid return or the refresh event,
+are the remaining premises. K's colour word and the content slope, repair
 domains, Toll currency and independent pair-spin ownership remain open.
 
 ## Numbers to keep in view

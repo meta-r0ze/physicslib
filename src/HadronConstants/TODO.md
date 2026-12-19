@@ -10,7 +10,12 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   whether the crossed loop price includes all nine electric returns.
 - **Pion.** Derive the PM-5 intersection credit and one flip workload locally. The flip share is
   already the coupling of the light open q q̄ binding (`HadronAction.PionExecution.openPairBinding`,
-  `pion_content_flip_coupling`); the local derivation of the workload and credit remains open.
+  `pion_content_flip_coupling`). The π⁰ refresh inventory matches the row
+  (`MesonLines.pion0_inventory_row`), the π⁺ line is billed at `pionPlus_interface_per_refresh_eq`
+  and its nine colour returns fit one line on three ticks (`pionPlus_colour_return_fits`,
+  `pionPlus_colour_return_three_ticks`). Open: the local derivation of the workload and credit,
+  which three ticks carry the returns, and whether the refresh landing is the paid ninth return or
+  the refresh event (`pionPlus_colour_return_registered_card` counts eight non-refresh events).
 - **Nucleons.** Identify the content service and Margin repair domain.
 - **Toll and Margin currency (from HadronSubstrate).** Show whether the cell Toll and Margin
   terms (`tollTerm`, `marginTerm`) and the ParticleConstants reflection series and provision

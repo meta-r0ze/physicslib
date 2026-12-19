@@ -10,7 +10,7 @@ Open work is in [TODO](TODO.md); decays are in [HadronTransitions](../HadronTran
 | `HadronTemplate` | closed nucleon identities; n − p; the Λ template | the ledgers themselves and each rest coefficient |
 | `NucleonBase` | proposed nucleon base on the cone; proton/neutron footprints | occupied cone and funded covering saving |
 | `NucleonLedger` | proposed rows sum to the nucleon ledgers; split-pricing identities; proposed Delta spin increment | primitive ownership, joint spin service and boundary/binding dynamics |
-| `MesonLines` | ceilings of mass phases, conditional binding fits, pi0 phase partition | actual line modes, mass equalities and reservation ownership |
+| `MesonLines` | ceilings of mass phases, conditional binding fits, pi0 phase partition, π⁰ refresh row identity, π⁺ interface line price and colour-return billing | actual line modes, mass equalities and reservation ownership; timing of the nine returns and refresh-landing convention |
 | `SpinFlip` | algebra of the proposed signed pair-price spectrum | joint spin dynamics and environment dependence; absolute rests |
 | `MagneticShare` | magnetic operator counts; equal shares under explicit permutation symmetry; proposed core moments | probe-response operator, symmetry and effective inertia |
 | `SpinFlavorMasses` | positive mass differences against selected finals | a dynamical margin model |
@@ -87,7 +87,7 @@ Margin repair. For a neutral comparison, `NeutralCarriers.repaired_live_cannot_r
 and `NodeLaws.reference_drive_free` leave the drive open even at fixed
 transmission. The ratio six still assumes common transmission and the banked allocation.
 
-`pion_content` uses PM-5’s MAP intersection (one credit per boundary–wire incidence) and one symmetric flip per cycle. `ChannelShares.unitShare_symmetric` determines the individual share. The cardinality alone supplies neither event. The same flip share is the coupling of the derived light q q̄ binding (`HadronAction.PionExecution.openPairBinding`); `pion_content_flip_coupling` proves the content flip term and the binding coupling are one object, and `pion0_binding_holds_derived` removes the supplied binding from the π⁰ row.
+`pion_content` uses PM-5’s MAP intersection (one credit per boundary–wire incidence) and one symmetric flip per cycle. `ChannelShares.unitShare_symmetric` determines the individual share. The cardinality alone supplies neither event. The same flip share is the coupling of the derived light q q̄ binding (`HadronAction.PionExecution.openPairBinding`); `pion_content_flip_coupling` proves the content flip term and the binding coupling are one object, and `pion0_binding_holds_derived` removes the supplied binding from the π⁰ row. `pion0_inventory_row` matches the π⁰ refresh inventory to the row, and `pionPlus_interface_per_refresh_eq` bills the π⁺ line at `pion_charged_returns` (the nine colour returns less the loop load) with the local per-payload colour exchange in HadronAction `MesonInventory`. The remaining premise is the temporal placement of those nine returns and whether the refresh landing is the paid ninth return or the refresh event (`colourRefresh_registered_card` gives eight non-refresh registrations).
 
 `nucleon_content` recovers (σ+χ)/2 per extra d in the zero-line pair. PM-5 assigns σ/2 to n and no extra net content to p. Removing the booked proton return fixes −1. Extending that slope to closed line-bearing records is unproved.
 

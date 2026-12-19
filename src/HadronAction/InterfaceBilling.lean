@@ -16,38 +16,56 @@ open HadronSubstrate HadronAction.NucleonInterface E8Action.Execution.MovingReco
 
 variable {k : ℕ} (f : Fin k → ℝ) (hf : ∀ i, 0 ≤ f i)
 
-/-- Interface account, one visit per line per tick. -/
-def interfaceLines : Cycle (Fin 43 × Fin k) Owner 43 where
+/-- Interface account with an arbitrary owner, one visit per line per tick. -/
+def interfaceLinesFor {Account : Type*} (owner : Account) (f : Fin k → ℝ)
+    (hf : ∀ i, 0 ≤ f i) : Cycle (Fin 43 × Fin k) Account 43 where
   slot := Prod.fst
-  owner := fun _ => .inr true
+  owner := fun _ => owner
   price := fun op => f op.2
   price_nonneg := fun op => hf op.2
 
-theorem line_work (t : Fin 43) :
-    (interfaceLines f hf).workAt t = ∑ i, f i := by
+/-- Interface account, one visit per line per tick, for the nucleon owner type. -/
+def interfaceLines : Cycle (Fin 43 × Fin k) Owner 43 :=
+  interfaceLinesFor (Sum.inr true : Owner) f hf
+
+theorem line_workFor {Account : Type*} (owner : Account) (t : Fin 43) :
+    (interfaceLinesFor owner f hf).workAt t = ∑ i, f i := by
   unfold Cycle.workAt
   rw [Fintype.sum_prod_type, Finset.sum_eq_single t]
-  · simp [interfaceLines]
+  · simp [interfaceLinesFor]
   · intro s _ h
-    simp [interfaceLines, h]
+    simp [interfaceLinesFor, h]
   · simp
+
+theorem line_work (t : Fin 43) :
+    (interfaceLines f hf).workAt t = ∑ i, f i :=
+  line_workFor f hf (Sum.inr true : Owner) t
 
 /-- Given bounded linked interface debt, conservation fixes the sum of
 the per-line prices. Stationarity upgrades the average to every tick. -/
+theorem interface_serviceFor {Account : Type*} (owner : Account) {H C : ℝ}
+    (debt : ℕ → Fin 44 → ℝ)
+    (hs : ∀ n (t : Fin 43), debt n t.succ =
+      debt n t.castSucc + H - (interfaceLinesFor owner f hf).workAt t)
+    (hl : ∀ n, debt (n+1) 0 = debt n (Fin.last 43))
+    (hb : ∀ n, 0 ≤ debt n 0 ∧ debt n 0 ≤ C) :
+    (∑ i, f i) = H ∧ ∀ t, (interfaceLinesFor owner f hf).workAt t = H := by
+  have h := (interfaceLinesFor owner f hf).priced_phase (by decide) debt hs hl hb
+  rw [← Cycle.workAt_total] at h
+  simp only [line_workFor, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+    nsmul_eq_mul] at h
+  have he : (∑ i, f i) = H := by
+    norm_num at h
+    linarith
+  exact ⟨he, fun t => (line_workFor f hf owner t).trans he⟩
+
 theorem interface_service {H C : ℝ} (debt : ℕ → Fin 44 → ℝ)
     (hs : ∀ n (t : Fin 43), debt n t.succ =
       debt n t.castSucc + H - (interfaceLines f hf).workAt t)
     (hl : ∀ n, debt (n+1) 0 = debt n (Fin.last 43))
     (hb : ∀ n, 0 ≤ debt n 0 ∧ debt n 0 ≤ C) :
-    (∑ i, f i) = H ∧ ∀ t, (interfaceLines f hf).workAt t = H := by
-  have h := (interfaceLines f hf).priced_phase (by decide) debt hs hl hb
-  rw [← Cycle.workAt_total] at h
-  simp only [line_work, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-    nsmul_eq_mul] at h
-  have he : (∑ i, f i) = H := by
-    norm_num at h
-    linarith
-  exact ⟨he, fun t => (line_work f hf t).trans he⟩
+    (∑ i, f i) = H ∧ ∀ t, (interfaceLines f hf).workAt t = H :=
+  interface_serviceFor f hf (Sum.inr true : Owner) debt hs hl hb
 
 /-- Sharp capacity test. Equal division witnesses feasibility only.
 It is not selected as the operational split. -/

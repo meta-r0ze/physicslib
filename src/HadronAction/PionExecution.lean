@@ -103,6 +103,10 @@ abbrev PairSlots := Fin 2 → ℕ × (Fin 2 → ℂ)
 here. On the orbit both projections agree. -/
 def pairClock (x : PairSlots) : ℕ := min (x 0).1 (x 1).1
 
+theorem pairParts_demand (q : Fin 2 → E8Action.Execution.MovingRecord.LightParams)
+    (τ : ℝ) (hτ : 0 < τ) (i : Fin 2) :
+    (pairParts q τ hτ i).model.demand = lightEnergy (q i).ε (q i).m * τ := rfl
+
 theorem pair_clock_onto : Function.Surjective pairClock := by
   intro t
   exact ⟨fun _ => (t, 0), by simp [pairClock]⟩
@@ -137,40 +141,94 @@ theorem pair_clock_time (t : ℕ) : pairClock (pairAtTick q τ hτ t) = t := by
 
 end
 
-/-! ## The interface and the π⁰ execution -/
+/-! ## The interface and the pair execution -/
 
-/-- π⁰ has no interface line: no own capacity, no incident flux. Same interface as
-`ParticleConstants.RowRecord.linesComposite` with capacity `0`. -/
-def pairInterface (ov : ℝ) (hov : 0 ≤ ov) :
+/-- The pair interface: overhead `ov`, own capacity `cap`, no incident flux. -/
+def pairInterfaceWithCapacity (ov : ℝ) (hov : 0 ≤ ov) (cap : ℝ) :
     PersistenceMechanics.Execution.Interface 2 (Fin 2) :=
-  { overhead := ov, overhead_nonneg := hov, capacity := 0, label := id, ref := 0,
+  { overhead := ov, overhead_nonneg := hov, capacity := cap, label := id, ref := 0,
     incident := 0, reserve := 0, source := 1, load := 1 }
 
-/-- The π⁰ execution with an induced whole on the pair's common clock and the derived open-pair
-binding Protocol `openPairBinding` (no supplied binding). -/
-def pion0Execution (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
-    (ov : ℝ) (hov : 0 ≤ ov) (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) :=
-  ofCoarse (pairParts q τ hτ) openPairBinding (pairInterface ov hov) pairClock pair_clock_onto
+/-- π⁰ has no interface line: capacity `0`. -/
+def pairInterface (ov : ℝ) (hov : 0 ≤ ov) :
+    PersistenceMechanics.Execution.Interface 2 (Fin 2) :=
+  pairInterfaceWithCapacity ov hov 0
+
+/-- A two-part light-pair execution on the common clock: the derived open-pair binding
+`openPairBinding`, the supplied interface and the rest whole. π⁰ and π⁺ share this construction. -/
+def pairExecution (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
+    (iface : PersistenceMechanics.Execution.Interface 2 (Fin 2))
+    (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) :=
+  ofCoarse (pairParts q τ hτ) openPairBinding iface pairClock pair_clock_onto
     (pair_clock_lumpable q τ hτ) (RestExecution.trace θ)
     (RestExecution.model (RestProtocol.actualRestProtocol d hd) θ hθ)
     (fun t => congrArg (RestExecution.trace θ) (pair_clock_time q τ hτ t).symm)
 
-theorem pion0_linked (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
-    (ov : ℝ) (hov : 0 ≤ ov) (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) :
-    (pion0Execution q τ hτ ov hov d hd θ hθ).WholeLinked :=
-  ofCoarse_linked (pairParts q τ hτ) openPairBinding (pairInterface ov hov) pairClock
+/-- The π⁰ execution with an induced whole on the pair's common clock and no interface line. -/
+def pion0Execution (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
+    (ov : ℝ) (hov : 0 ≤ ov) (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) :=
+  pairExecution q τ hτ (pairInterface ov hov) d hd θ hθ
+
+theorem pairExecution_linked (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
+    (iface : PersistenceMechanics.Execution.Interface 2 (Fin 2))
+    (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) :
+    (pairExecution q τ hτ iface d hd θ hθ).WholeLinked :=
+  ofCoarse_linked (pairParts q τ hτ) openPairBinding iface pairClock
     pair_clock_onto (pair_clock_lumpable q τ hτ) (RestExecution.trace θ)
     (RestExecution.model (RestProtocol.actualRestProtocol d hd) θ hθ)
     (fun t => congrArg (RestExecution.trace θ) (pair_clock_time q τ hτ t).symm)
+
+theorem pairExecution_pillars (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
+    (iface : PersistenceMechanics.Execution.Interface 2 (Fin 2))
+    (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi) :
+    let m := (pairExecution q τ hτ iface d hd θ hθ).whole.model
+    Capacity m ∧ Margin m ∧ Map m ∧ Protocol m ∧ Toll m ∧ Governor m :=
+  RestExecution.restExecution_six_pillars _ (RestProtocol.actualRestProtocol_coherent d hd) θ hθ hπ
+
+theorem pion0_linked (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
+    (ov : ℝ) (hov : 0 ≤ ov) (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) :
+    (pion0Execution q τ hτ ov hov d hd θ hθ).WholeLinked :=
+  pairExecution_linked q τ hτ (pairInterface ov hov) d hd θ hθ
 
 theorem pion0_pillars (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
     (ov : ℝ) (hov : 0 ≤ ov) (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ)
     (hπ : θ ≤ Real.pi) :
     let m := (pion0Execution q τ hτ ov hov d hd θ hθ).whole.model
     Capacity m ∧ Margin m ∧ Map m ∧ Protocol m ∧ Toll m ∧ Governor m :=
-  RestExecution.restExecution_six_pillars _ (RestProtocol.actualRestProtocol_coherent d hd) θ hθ hπ
+  pairExecution_pillars q τ hτ (pairInterface ov hov) d hd θ hθ hπ
 
 /-! ## Persistence -/
+
+/-- **A light-pair execution persists** with the derived open binding, given part phase bounds
+and the fit of the interface overhead in capacity plus the two parts' slack. -/
+theorem pairExecution_persists
+    (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
+    (iface : PersistenceMechanics.Execution.Interface 2 (Fin 2))
+    (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ)
+    (hπ : θ ≤ Real.pi)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi)
+    (hfit : iface.overhead ≤ iface.capacity +
+      (2 * Real.pi - ∑ i, lightEnergy (q i).ε (q i).m * τ))
+    (hinc : iface.incident = 0) (hres : iface.reserve = 0)
+    (hsrc : iface.source = 1) (hload : iface.load = 1) :
+    (pairExecution q τ hτ iface d hd θ hθ).Persists := by
+  have hpart : ∀ i, ((pairExecution q τ hτ iface d hd θ hθ).part i).Persists := fun i =>
+    RestExecution.restExecution_persists _
+      (movingProtocol_coherent (q i).ε (q i).m _ (q i).hε _ _ (q i).hm) _ _ (hq i)
+  have hslack : (pairExecution q τ hτ iface d hd θ hθ).slack =
+      2 * Real.pi - ∑ i, lightEnergy (q i).ε (q i).m * τ := by
+    unfold CompositeExecution.slack
+    rw [Finset.sum_sub_distrib]
+    congr 1
+    change (∑ _i : Fin 2, (Real.pi : ℝ)) = 2 * Real.pi
+    simp
+  refine ⟨hpart, openPairBinding_coherent, ?_, ?_,
+    RestProtocol.rest_record_persists d hd θ hθ hπ⟩
+  · rw [hslack]
+    exact hfit
+  · change ImpedanceMatching.Admissible iface.incident iface.reserve iface.source iface.load
+    rw [hinc, hres, hsrc, hload]
+    exact HadronAction.NucleonInterface.no_flux_admissible 0 1 1 le_rfl
 
 /-- **The π⁰ execution persists** with its derived binding, given part phase bounds and the fit of
 the binding overhead in the two parts' slack. No binding input remains. -/
@@ -180,22 +238,8 @@ theorem pion0_persists
     (hπ : θ ≤ Real.pi)
     (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi)
     (hfit : ov ≤ 2 * Real.pi - ∑ i, lightEnergy (q i).ε (q i).m * τ) :
-    (pion0Execution q τ hτ ov hov d hd θ hθ).Persists := by
-  have hpart : ∀ i, ((pion0Execution q τ hτ ov hov d hd θ hθ).part i).Persists := fun i =>
-    RestExecution.restExecution_persists _
-      (movingProtocol_coherent (q i).ε (q i).m _ (q i).hε _ _ (q i).hm) _ _ (hq i)
-  have hslack : (pion0Execution q τ hτ ov hov d hd θ hθ).slack =
-      2 * Real.pi - ∑ i, lightEnergy (q i).ε (q i).m * τ := by
-    unfold CompositeExecution.slack
-    rw [Finset.sum_sub_distrib]
-    congr 1
-    change (∑ _i : Fin 2, (Real.pi : ℝ)) = 2 * Real.pi
-    simp
-  refine ⟨hpart, openPairBinding_coherent, ?_,
-    HadronAction.NucleonInterface.no_flux_admissible 0 1 1 le_rfl,
-    RestProtocol.rest_record_persists d hd θ hθ hπ⟩
-  rw [hslack]
-  change ov ≤ 0 + (2 * Real.pi - ∑ i, lightEnergy (q i).ε (q i).m * τ)
-  linarith
+    (pion0Execution q τ hτ ov hov d hd θ hθ).Persists :=
+  pairExecution_persists q τ hτ (pairInterface ov hov) d hd θ hθ hπ hq
+    (by simpa [pairInterface, pairInterfaceWithCapacity] using hfit) rfl rfl rfl rfl
 
 end HadronAction.PionExecution
