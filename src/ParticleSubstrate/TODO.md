@@ -29,7 +29,7 @@ premises of records that run on the automaton, not open pillars of the automaton
 
 ## Lines and interface
 
-- **Independent lines** (SCOPE 45). `LineCount.sector_needs_lines` assumes additive unwrapped phases;
+- **Independent lines** (SCOPE 45). `LineCount.sector_needs_lines` assumes additive unwrapped phases. Extend the single-record billing to justified multi-line owners;
   a product phase fixes a sum only modulo a turn. Needed only for multi-line records (ParticleConstants
   rows above one line).
 - **Machine parameters** (SCOPE 66). `Interface` takes a workload, detector and tariff as client

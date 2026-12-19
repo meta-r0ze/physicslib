@@ -1,9 +1,16 @@
 # ParticleConstants
 
+`RowRecord.serial_priced_unit` identifies one refresh of owned visits with the electron row at phase 1/Δ.
+
 ParticleConstants holds the fermion sector's partition coefficients. It
 mirrors E8Constants, which owns the vacuum partition. The Tier Ladder splits
 the fermion sector into A (held cones), B (colour record) and C (mass interface).
 ParticleAction supplies the catalogue, labels, stability results and older ledgers; ParticleTransitions supplies the decays.
+
+The proof uses `RefreshCost.serial_record` at every tick and
+`serial_unit_iff` at the end of the refresh. The price per visit is
+specified as eigenphase. Selecting a serial eigenray at the required
+phase remains open.
 
 The Lean source is the ground truth. This map changes no theorem or value.
 Status letters: D = proved for the stated objects; P = named premise or

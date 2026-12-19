@@ -1,5 +1,7 @@
 # ParticleSubstrate — checked results
 
+`PhaseBilling` prices the mode visits of one record and derives the outstanding debt from its reserve trace.
+
 ## What ParticleSubstrate is
 
 ParticleSubstrate defines the aligned E8 root walk, its clock symmetry and packet transport.
@@ -344,6 +346,12 @@ tier uses the same `RowTemplate.row` switches and `Coefficients` entries.
 | Protocol | `SectorPillarsCPG.free_misses` tests the Wilson pair without exchange. `NetCost.vacuum_ledger_value` counts offers removed relative to that baseline. | 0. No tier-zero holonomy or carried return saving. |
 | Toll | `serial_record` gives Δ sin²(θ/2) registrations per unit squared norm. `SectorToll.calibrated_roots` prices conditional transport at 24α. | 0 interface legs billed. The tier switch disables the candidate leg count in `eSwitches`. |
 | Governor | `AutomatonRequirements.corner_offers` counts seven nonorigin corners. `FixedWalk.fixed_doublers_gapped` supplies the spectral filter. | 0 at minimal provision by `Coefficients.governor_price_reference`. No carried suppression. |
+
+**Phase billing.** With one visit per tick at price θ, the work debt
+is tπ minus trace reserve minus tθ already paid. `priced_visits` shows
+that it vanishes and applies `Cycle.priced_phase`. Raw reserve grows
+when θ < π (`raw_reserve_fails`). Comparison flags measure a different
+quantity and are never added to this bill.
 
 **Agreement with the unit.** `ParticleConstants.RowRecord.serial_unit_iff`
 compares the actual reserve after Δ serial ticks at zero momentum with

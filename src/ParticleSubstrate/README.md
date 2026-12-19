@@ -1,5 +1,7 @@
 # ParticleSubstrate
 
+`PhaseBilling` prices the mode visits of one record and derives the outstanding debt from its reserve trace.
+
 ParticleSubstrate defines the aligned E8 root walk, its clock symmetry, packet
 transport and the substrate-side node records. It supplies the spin lift, the
 covariant root-link family, the unitary walk, the domain-wall fermion on aligned

@@ -1,5 +1,7 @@
 # ParticleConstants
 
+`RowRecord.serial_priced_unit` identifies one refresh of owned visits with the electron row at phase 1/Δ.
+
 Partition coefficients of the fermion sector, mirroring E8Constants for the
 vacuum. The Tier Ladder has three subsystems: A (held cones), B (colour record),
 C (mass interface). It consumes ParticleAction catalogue and label results. Decays on these rows are in

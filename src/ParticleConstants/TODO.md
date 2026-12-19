@@ -5,7 +5,7 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 ## Rows
 
-- **e row on the automaton.** `RowRecord.serial_unit_iff`: the exact serial tick consumes row_e's
+- **e row on the automaton.** `RowRecord.serial_priced_unit`: the exact serial tick consumes row_e's
   price iff its occupied rest eigenphase is 1/Δ. Determine whether the substrate-selected serial coin
   at zero momentum has such an eigenray with a coherent two-component Protocol. This is the electron
   identification (SCOPE "Physical calibration of the event to the observed electron", an outside
