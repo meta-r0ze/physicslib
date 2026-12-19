@@ -34,5 +34,5 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 
 ## 3. Mesons
 
-- After the nucleon execution closes, do π⁰: its parts and upkeep. Then the charged mesons:
+- After the nucleon execution closes, do π⁰: its parts and upkeep. Then the charged mesons (separate signed `downContent` from charge):
   occupied line modes and their total demand. Bounds by π do not force full lines.

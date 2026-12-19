@@ -63,6 +63,22 @@ def isLinePart : Object → Bool
 /-- The number of line-tier parts. -/
 def lineParts (x : Composite) : ℕ := x.countP isLinePart
 
+/-- Signed down-type content. Read weak sign 1 across generations, so d and s
+contribute +1, their conjugates −1 as in `LightPair.conjugate_covers_cancel`.
+Moving up-type parts also cover both orientations, hence the catalogue
+label is needed. This counts parts before slot excess and assigns no price. -/
+def downContent (x : Composite) : ℤ :=
+  (x.map fun o => match o with
+    | .inl (anti, _, .inl (_, s)) => if s = 1 then (if anti then (-1 : ℤ) else 1) else 0
+    | _ => 0).sum
+
+theorem downContent_catalogue :
+    downContent proton = 1 ∧ downContent neutron = 2 ∧
+    downContent pion0 = 0 ∧ downContent pionPlus = -1 ∧
+    downContent kaon0 = 0 ∧ downContent kaonPlus = -1 ∧
+    downContent lambda0 = 2 ∧ downContent deltaPlusPlus = 0 ∧
+    downContent deltaMinus = 3 := by decide +kernel
+
 /-- The charge-load switch: a nonzero electric label. -/
 def Charged (x : Composite) : Prop := x.electric ≠ 0
 
