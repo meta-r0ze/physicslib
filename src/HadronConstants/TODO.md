@@ -15,6 +15,15 @@ If a rest cannot come from a common template, record that; do not fit per hadron
 
 ## 1. Rests to derive
 
+Inventory (2026-12-18). Derived for every row: the hold (A), the covering −πD and the reference
+share −1/D (C). Not derived: about 15 choices in `CompositeTemplate.proposed` for 6 masses
+(nucleon Toll legs 2, Margin divisors 2, content 1, charge load 1; meson content terms about 8,
+meson charge load 1). The nucleon binding term is 5.8e-5 m_e against a proton uncertainty of
+3.2e-8, so data fixes (5, 2) uniquely; that is selection, not derivation. The particle currency
+(σ·α/(1−α) Toll legs) would move the proton by 0.037 m_e and is excluded with the other terms
+fixed. Work order: n − p first (it isolates C: σ/2 + (D+1/D)α − χ·tollTerm − marginTerm/2),
+then π⁺ − π⁰ (σ + D − (σ−χ)α/χ), then the absolute rows.
+
 - **Nucleons.** Proton −(D+1/D)α, σ Toll legs, −1/χ Margin; neutron (σ−χ) Toll legs, σ/2.
   Separate content and electric response by physical work.
 - **Mesons.** Pion −χσ and the chiral leak; kaon −σ, Dσ, Dπ, −1/√2, the half-turn shares and the
