@@ -3,7 +3,7 @@
 Lean 4 proofs for the decays of the hadron composites (masses in [`HadronConstants`](../HadronConstants/README.md)): the
 species decay ledger (`Particle`), channel classes (`ChannelClass`), the
 neutron, pion and kaon widths and lifetimes, their channel inventory, emission overlaps and
-matrix elements. Sits above `HadronConstants` (masses) and below [`PMAtoms`](../PMAtoms/README.md);
+matrix elements. `PionTransition.pion_muon_chain` joins the charged pion and muon handoffs. Sits above `HadronConstants` (masses) and below [`PMAtoms`](../PMAtoms/README.md);
 the lepton decays are in [`ParticleTransitions`](../ParticleTransitions/README.md).
 
 The Standard-Model names are comparison labels; measured values live only in `tools/e8p`.
