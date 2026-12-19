@@ -31,7 +31,7 @@ theorem pion_content (f : Fin ChannelShares.quarkChannels → ℝ)
     (proposed pionPlus).content = (proposed pion0).content := by
   rw [ChannelShares.unitShare_symmetric f hs ht i,
     show Fintype.card (Fin chi × Fin sigma) = chi * sigma by decide +kernel]
-  simp [proposed, pion0_open, pionPlus_open, lineParts_pion0, lineParts_pionPlus]
+  norm_num [proposed, pion0_open, pionPlus_open, lineParts_pion0, lineParts_pionPlus]
 
 /-- The closed zero-line slope is conditional on PM-5's bare totals.
 The proton has no residual in that total after binding. Charging its
