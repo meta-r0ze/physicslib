@@ -48,8 +48,13 @@ premises of records that run on the automaton, not open pillars of the automaton
   per refresh is one electron unit (`RefreshCost`, `RowRecord.serial_unit_iff`). Checks: electron
   1 (the unit), neutrino 0 (no reader), π⁺ − π⁰ = 9 − (σ−χ)α/χ (4.5934 MeV, data 4.5936). It
   predicts +9 for K⁺ and +3 for p, so their content terms change (`ElectricReader.meson_read_tie`
-  then needs the line-part switch). Missing step: a PM rule that the electric reading lands on
-  each colour state separately rather than once on the colour-blind sum.
+  then needs the line-part switch). Orbit check (HadronSubstrate `ColourReturns`): colour refresh
+  is per payload (E8Constants `GaugeLedgers`), and per-payload exchanges reach all 9 q q̄ states in
+  one step; a common exchange would split them 3 + 6. Missing step: a PM rule that a held reading
+  registers once per reachable landing (the tau row uses the same quantifier: a held region covers
+  every admitted history, `MassHop.third_lifetime_is_refresh`). Open for baryons: per-payload
+  exchanges reach all 27 colour triples, while `PairSubRecord` counts antisymmetric pair states
+  (3); which count a charged baryon's reading lands on decides the proton's term (27 or 3).
 
 ## Named premises (not worked unless a value needs them)
 

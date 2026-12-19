@@ -9,6 +9,7 @@ import HadronSubstrate.SpinFlavor
 import HadronSubstrate.StrangeCarrier
 import HadronSubstrate.TollGovernor
 import HadronSubstrate.Units
+import HadronSubstrate.ColourReturns
 
 /-! # HadronSubstrate
 

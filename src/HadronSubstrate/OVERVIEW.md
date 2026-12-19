@@ -24,6 +24,7 @@ A count is not a price. A register cardinality is not an occupation law.
 | `ChannelShares` | 14 type-preserving quark channels; unit and half-turn shares; the half-turn share equals the CKM s12 expression | The occupation and signed multiplicity in meson rests |
 | `SingletReference` | Equal 1/D reference share under a stated symmetry and total | Funding and execution (HadronAction TODO) |
 | `AxialCount`, `SpinFlavor` | Vector and axial spin-flavour counts and ratios; spin-flavour states and coefficients | The current and the joint spin record |
+| `ColourReturns` | With one axis exchange per payload, a q q̄ pair reaches all 9 colour states in one step; a common exchange keeps c = c′ and splits them 3 + 6 | Whether a held reading registers once per reachable landing |
 | `TollGovernor` | Emission boundary of χ·167 = 334 addresses with weight tollTerm; self-aliasing fraction σ/R_M; uniform χ/Δ per-slot credit | A duration floor and a feedback recurrence |
 
 ## Pillar map (review 2026-12-18)
