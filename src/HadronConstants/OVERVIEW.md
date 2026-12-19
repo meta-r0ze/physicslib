@@ -98,9 +98,10 @@ share come from the parts. `SpinFlip` prices eight baryons and five mesons from 
 pair rule (Λ −0.15%, Σ −0.41%, Σ* +0.21%, Ξ +1.11%, Δ +1.42%). `ColemanGlashow` shows that any
 one-body plus pairwise rule passes the Coleman–Glashow test, so that test cannot choose among them.
 
-**What is per-hadron.** The meson rests (−χσ, the chiral leak, σ, D, Dσ, Dπ, −1/√2, the charge
-loads) and the nucleon binding and boundary terms. Each must come from the template or be marked
-not derived (TODO §0).
+**What is per-hadron.** The meson content terms (−χσ, the chiral leak, −σ, Dσ, Dπ, −1/√2, the
+kaon's −9 offset), the proton content −1, the neutron content σ/2 and the nucleon Margin divisor.
+The charged term and the binding legs are now shared rules (TODO §1). Each remaining term must
+come from the template or be marked not derived (TODO §0).
 
 ## Template identities and preserved values
 
