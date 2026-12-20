@@ -93,7 +93,10 @@ def binding (p : ProposedCoefficients) : ℝ :=
 electric reading. The reading is colour-blind, so every held colour state is a valid return
 (`PairSubRecord.held_on_all_colours`), and a held reading is paid once per valid return
 (ParticleConstants `MassHop.held_return_counts`, from `StateIdentity`). Closed (three quarks):
-`PairSubRecord.baryonColourStates = 1`; open (q q̄): `quarkAntiquarkPairStates = 9`. -/
+`PairSubRecord.baryonColourStates = 1`; open (q q̄): `quarkAntiquarkPairStates = 9`.
+The closed cover's own valid returns are two orientations (`HadronForm.closed_cover_returns`),
+not this single colour return; its template prices (`covering = -πD`, `reference = -1/D`) do not
+contain the `-1` content offset (`proton_cover_not_charged_return`). -/
 def chargedReturns (x : Composite) : ℝ :=
   if Closes x then (E8Action.PairSubRecord.baryonColourStates : ℝ)
   else (E8Action.PairSubRecord.quarkAntiquarkPairStates : ℝ)

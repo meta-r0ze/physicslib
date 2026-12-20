@@ -11,11 +11,22 @@ that is not derived (D) or a cited reading (C).
 
 ### Proton and neutron
 
-- **Proton content −1 (O).** Added in 779c5f0f. By `held_return_counts` the proton pays its one
-  valid return, and the row matches data only with the net charged term 0. Prove whether the
-  closed cover owns that return (it is the reference state the cover re-establishes every
-  refresh); if so, the −1 is the cover's, not an offset. If not, the rule is incomplete for
-  closed composites.
+- **Proton content −1 (O), cover check (2026-12-20).** Added in 779c5f0f. Checked: the closed
+  cover does **not** own the proton's single charged return. `closed_cover_returns` gives the
+  cover two valid orientation returns, while the colour-blind electric reading has one valid
+  colour return (`baryonColours_card`, `chargedReturns_proton`); `heldReading`/`coverReturns` is
+  orientation, `cover_word`/`coverBinding` acts on port streams, not a colour singlet. The named
+  cover/reference prices `covering = −πD` and `reference = −1/D` are not `−1`
+  (`proton_cover_not_charged_return`), and charged returns are interface operations
+  (`ElectricReader.total_charge_not_partwise`). The `−1` offset therefore remains unowned; the
+  row is unchanged (`net charged term 0`). Narrowest premise to close: a PM price for the
+  reference-only colour-singlet return — either zero-priced/not billed as a charged return, or a
+  named owned cover/interface operation carrying `−1`. Without it, deleting the offset raises
+  the proton row by `+1 m_e` (not committed).
+  Inheritance: the neutron and Δ⁰ and Λ are closed neutral and book no charged return either
+  way; Δ⁺ inherits the proton's charged-return rule/premise; Δ⁺⁺/Δ⁻ (not yet rowed) would inherit
+  the same closed-charged rule; if the cover-owned reading were adopted instead, all closed
+  singlet returns would share the cover's status, charged Δ⁺ included.
 - **Neutron content σ/2 (P).** PM-5. The owned u→d change is one extra boundary stream, π on the
   `streamPrice` reading (HadronAction `NucleonContent`); hint: n − p then needs ≈ 0.36 m_e more.
   The rest-slot gain is the same orientation over two spin states (`HadronForm.restSlots`), so

@@ -71,6 +71,32 @@ theorem nucleon_content_perLightD_ne_stream_price :
     ((E8Substrate.E8Values.sigma : ℝ) + E8Substrate.E8Values.chi) / 2 ≠ Real.pi :=
   (HadronAction.NucleonContent.stream_price_ne_half_support).symm
 
+/-- **The closed cover does not own the proton's single charged colour return.** The cover's
+valid returns are the two orientation reads (`closed_cover_returns`), whereas the proton's
+colour-blind electric reading has one valid colour return (`chargedReturns_proton`). The named
+closed-cover terms are `covering = -πD` and `reference = -1/D`; neither is the `-1` content
+offset. The cover word/held reading acts on port orientation, not on a colour state, and the
+charged return is an interface operation (`ElectricReader.total_charge_not_partwise`). -/
+theorem proton_cover_not_charged_return :
+    (HadronAction.HadronForm.coverReturns HadronSubstrate.Composite.proton).card = 2 ∧
+      chargedReturns HadronSubstrate.Composite.proton = 1 ∧
+      covering HadronSubstrate.Composite.proton ≠ -1 ∧
+      reference HadronSubstrate.Composite.proton ≠ -1 := by
+  refine ⟨?_, chargedReturns_proton, ?_, ?_⟩
+  · exact HadronAction.HadronForm.closed_cover_returns HadronAction.HadronForm.proton_closes
+  · intro h
+    have hc : covering HadronSubstrate.Composite.proton = -(Real.pi * (4 : ℝ)) := by
+      simp [covering, HadronAction.HadronForm.proton_closes,
+        E8Substrate.E8Values.D_eq]
+    rw [hc] at h
+    nlinarith [Real.pi_gt_d20]
+  · intro h
+    have hr : reference HadronSubstrate.Composite.proton = -(1 / (4 : ℝ)) := by
+      simp [reference, HadronAction.HadronForm.proton_closes, Units.inverseD,
+        E8Substrate.E8Values.D_eq]
+    rw [hr] at h
+    norm_num at h
+
 open ParticleConstants.BoundaryCredits E8Substrate.ProtocolToll in
 /-- PM-5's boundary-distributed lift gives one domain per boundary
 wire for p and one undivided domain for n. Treating all neutral position

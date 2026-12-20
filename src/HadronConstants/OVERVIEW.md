@@ -46,7 +46,7 @@ Status key: **D** derived in Lean; **C** cited PM reading; **P** paper draft (pr
 
 | Composite | Content | Status |
 |---|---|---|
-| p | −1 | O: added in 779c5f0f to keep the row when the charged return was booked |
+| p | −1 | O: unowned offset added in 779c5f0f; the closed cover does **not** own this return — cover returns 2 orientations (`closed_cover_returns`), charged return is 1 (`chargedReturns_proton`), and the cover/reference prices `−πD`, `−1/D` are not `−1` (`proton_cover_not_charged_return`). Premise open |
 | n | σ/2 = 2.5 | P (PM-5) |
 | π⁰, π⁺ | −χσ + 1/14 | −χσ: C (PM-5 MAP intersection). 1/14: D (flip share = binding coupling, `pion_content_flip_coupling`) |
 | K⁰ | −σ + Dσ − χ·π/14 | −σ, Dσ: P. χ·π/14: D as a coupling (`strangeExchangeBinding`); K⁰-only booking not derived |
@@ -57,7 +57,7 @@ Status key: **D** derived in Lean; **C** cited PM reading; **P** paper draft (pr
 
 | Composite | Row | Data | Pull | Terms not D or C |
 |---|---|---|---|---|
-| p | 1836.152673444 | 1836.152673426(32) | +0.6σ | reference, Toll legs, Margin divisor, content offset |
+| p | 1836.152673444 | 1836.152673426(32) | +0.6σ | reference, Toll legs, Margin divisor, unowned content offset (cover does not own the charged return) |
 | n | 1838.683662050 | 1838.683662000(740) | +0.1σ | reference, Toll legs, Margin divisor, content σ/2 |
 | π⁰ | 134.97701 MeV | 134.97680(50) | +0.4σ | none beyond the PM-5 readings |
 | π⁺ | 139.570411 MeV | 139.570390(180) | +0.1σ | none beyond the PM-5 readings |
@@ -68,6 +68,19 @@ Status key: **D** derived in Lean; **C** cited PM reading; **P** paper draft (pr
 The pions use only derived terms and cited readings. The nucleons depend on three terms of size
 ≤ 0.25 (reference, Toll, Margin) and one content term each. The kaons carry five or six draft
 terms, so their agreement with data is not yet a test.
+
+**Proton charged-return cover check (2026-12-20).** `HadronForm.closed_cover_returns` gives the
+closed cover two valid returns (the two time orientations); the proton's colour-blind electric
+reading has one valid colour return (`PairSubRecord.baryonColours_card`,
+`chargedReturns_proton`). `coverReturns`/`heldReading` is the orientation reading and
+`cover_word`/`coverBinding` acts on the port streams, not on the colour singlet. The template's
+cover terms are `covering = −πD` and `reference = −1/D`, neither `−1`
+(`proton_cover_not_charged_return`), and `ElectricReader.total_charge_not_partwise` places the
+charged return on the interface. So the closed cover does not own the proton's one return; the
+`−1` content offset remains unowned. The narrowest missing premise is a PM price for the
+reference-only colour-singlet return: either it is zero-priced/not billed as a charged return,
+or a named owned operation carries a `−1` credit. Removing the offset under the existing
+`+1` interface rule would raise the proton row by `+1 m_e`; no value changed.
 
 ## Spin: an unresolved joint record
 
