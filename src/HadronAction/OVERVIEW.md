@@ -125,9 +125,9 @@ nine valid returns (`per_payload_reaches_all`, `PairSubRecord.quark_antiquark_he
 counts the eight non-refresh landings (the landing on the refresh state is the
 refresh event). The nine events fit one line's `π`-per-tick bound on three
 ticks, three per tick (`colourReturnCycle_fits`); total work above `2π` forbids
-one or two ticks (`colourReturnCycle_slots_at_least_three`). Which three ticks,
-and whether the refresh landing is the ninth paid return or the refresh event,
-are the remaining premises. K uses the seven-line `lineExecution` and the
+one or two ticks (`colourReturnCycle_slots_at_least_three`). The ninth return is
+paid: the charged term is a held count, and `MassHop.held_return_counts` counts the
+reference return; the tick placement enters no price (`Cycle.retiming_total`). K uses the seven-line `lineExecution` and the
 strange-exchange binding `strangeExchangeBinding` (half-turn share `π/14`);
 its inventory has seven line owners, a binding owner and one interface line.
 The K⁺ charged line alone cannot carry `kaonPlusOverhead`; K's content
