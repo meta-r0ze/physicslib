@@ -31,6 +31,14 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   were draft guesses and may be replaced: book the shared terms in both rows, and replace the
   free coefficients with derived ones. The kaon content per extra light d is open work in the
   same item as Λ's content question.
+  Tried and reverted (cec9b091, reverted 3bd7b2bc): a switch `contentPerExtraLightD` giving
+  (σ+χ)/2 to any closed or line-bearing composite. The nucleon's support of σ+χ = 7 is a proved
+  cardinality (`BoundaryInterface.interface_leg_count`), but the half-support price was assumed,
+  and the extension to K was a pattern import. It gave K⁰ 491.73 MeV (−5.88) and K⁰ − K⁺ = −2.81
+  MeV (wrong sign). With K⁺'s 9 charged returns, the kaon needs about 16.70 m_e per extra light d,
+  so its owner is not the nucleon's. Open premise: the owner and price of the kaon's u→d content,
+  from the 7-line inventory (`kaonCycle`), without borrowing N's rule. Lead for N only: half of the
+  7-element interface support.
 - **Pion.** Derive the PM-5 intersection credit and one flip workload locally. The flip share is
   already the coupling of the light open q q̄ binding (`HadronAction.PionExecution.openPairBinding`,
   `pion_content_flip_coupling`). The π⁰ refresh inventory matches the row
