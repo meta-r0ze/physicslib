@@ -17,6 +17,7 @@ Open work is in [TODO](TODO.md).
 | `InterfaceBilling` | bounded-debt phase bill, sharp line capacity and clock-preserving interface visits | independent lines and local service realization |
 | `NucleonInventory` | mode and cover steps, ranked local attribution and partition | stream synchronization, extra service word and prices |
 | `EventPassages` | owner/constituent passage counts and conditional event probabilities | physical crossing admission and independent weights |
+| `NucleonContent` | u→d closing orientation and boundary-stream increment (`runStreams_cards`, `u_to_d_stream_increment_card`, `u_to_d_stream_cost` = `π`); rest-slot gain 2→4; `π ≠ (σ+χ)/2` (`stream_price_ne_half_support`) | identifying the nucleon's symbolic stream bill with the boundary price `π`; a PM-5 half-support allocation if the stored `(σ+χ)/2` content is retained |
 
 The execution exposes switches and cover returns. The prices for the hold,
 line parts and covering live in [CompositeTemplate](../HadronConstants/CompositeTemplate.lean).

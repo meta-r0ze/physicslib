@@ -7,6 +7,11 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 ## 1. The whole (main item)
 
 - **Moving whole.** Derive the collective displacement and its read model.
+- **Nucleon content price.** `NucleonContent` records the owned u→d difference: one extra
+  closing orientation/boundary stream, priced `π` by the boundary walk (`u_to_d_stream_cost`);
+  the rest-slot gain 2→4 has no priced operation. This is not `(σ+χ)/2 = 3.5`; the nucleon
+  inventory's stream prices are free symbols and no half-support price exists. Narrow premise
+  for `3.5`: PM-5 half-support allocation; see HadronConstants TODO.
 - **Local service realization.** Realize the interface line visits with actual local
   updates and bounded work debt. Establish which services reuse these visits. Identify electric return reuse,
   wire flux, colour refresh, repairs and any pair-spin operations. Link

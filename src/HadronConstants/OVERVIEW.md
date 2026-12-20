@@ -93,7 +93,16 @@ For the kaons, `kaon0_content_binding_coupling` identifies the `−χ·halfTurnS
 
 **Kaon review result.** `KaonExecution.kaon_held_valid_returns` derives that K⁺'s held orientation and s̄ direction-register readings do not separate colour states, so the valid colour returns remain 9 and the charged term is unchanged. `kaon_content_eq_shared_add`, `kaon_rebooked_boundary_diff` and the change theorems re-book both rows with the shared binding and charge load and prove the consistent rows would shift K⁰/K⁺ rest by `kaon_rebooked_boundary0_change > 0` and `kaon_rebooked_boundaryPlus_change > 0` (old K⁰ 14.5512 → new 16.6810, old K⁺ 6.8483 → new 8.5403; masses unchanged in the committed definitions because the value change is not committed). `kaon_content_perLightD_eq`, `pion_content_perLightD` and `nucleon_content_perLightD` give per-extra-light-d values 0, 3.5 and ≈17.141; no single rule is forced. The unconstrained proposed coefficients are `Dπ`, `−1/√2`, `Dσ`, `−σ`.
 
-`nucleon_content` recovers (σ+χ)/2 per extra d in the zero-line pair. PM-5 assigns σ/2 to n and no extra net content to p. Removing the booked proton return fixes −1. Extending that slope to closed line-bearing records is unproved.
+`nucleon_content` reads `(σ+χ)/2` per extra d from the stored coefficients in the zero-line
+pair; PM-5 assigns σ/2 to n and no extra net content to p, and removing the booked proton return
+fixes −1. The owned-operation check is in HadronAction `NucleonContent`: u→d adds one closing
+time orientation / boundary stream (`u_to_d_stream_increment_card`), priced `π` per refresh by
+the boundary walk (`u_to_d_stream_cost`), not half of the seven-element support; rest slots 2→4
+have no per-slot priced operation, and the charge return/load are separately booked
+(`nucleon_boundary_diff_decomp`). Since `π ≠ (σ+χ)/2` (`stream_price_ne_half_support`) and
+`unitEventCost` gives no `1/2` per-support price, the stored slope remains conditional. The
+narrow premise is a PM-5 allocation of half of the seven support executions to the extra closing
+orientation. Extending that slope to closed line-bearing records is unproved.
 
 `margin_domains` checks PM-5’s one neutral domain and χ charged boundary domains. `ProtocolToll.identical_channels` gives −1/3 for three equal position channels. No circuit theorem identifies those wires with independent Margin repairs. Keep the historical coefficient scan.
 

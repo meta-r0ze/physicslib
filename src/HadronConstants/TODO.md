@@ -39,6 +39,27 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   so its owner is not the nucleon's. Open premise: the owner and price of the kaon's u→d content,
   from the 7-line inventory (`kaonCycle`), without borrowing N's rule. Lead for N only: half of the
   7-element interface support.
+- **Nucleon u→d content price (2026-12-20).** Checked the owned operations that change when one
+  light `u` becomes a light `d`: the part closes on one more time orientation (`closing_orientations`,
+  1→2), hence runs one more boundary stream (`runStreams` difference singleton,
+  `HadronAction.NucleonContent.u_to_d_stream_increment_card`). Priced by the boundary walk that
+  extra stream costs `streamPrice = π` per refresh (`u_to_d_stream_cost`); rest slots change 2→4
+  (`rest_slot_gain`) but have no per-slot priced operation in the nucleon refresh inventory, and
+  the charge return `1` / proton charge load `−(D + 1/D)α` are separately booked in `boundary`
+  (`nucleon_boundary_diff_decomp`). The interface support has proved cardinality `σ + χ = 7`
+  (`BoundaryInterface.interface_leg_count`), but `unitEventCost` prices one coordinate execution
+  at one event, there is no `1/2`-per-support operation, and an odd 7-set has no two-orientation
+  equal split. Therefore `(σ+χ)/2 = 3.5` is not derived from owned operations; the stored
+  `nucleon_content` slope is supplied/conditional. If the extra closing stream is the carrier,
+  its library price is `π ≠ 3.5` (`stream_price_ne_half_support`,
+  `nucleon_content_perLightD_ne_stream_price`); the nucleon inventory's own stream bill is symbolic
+  (`NucleonInventory.core`), so even identifying that stream with `π` is an added reading. No mass
+  or content value was changed. Narrowest premise to keep `3.5`: a PM-5 closed-record allocation
+  assigning the second closing orientation half of the 7 owned interface support executions
+  (equivalently `1/2` event per support coordinate, or PM-5's bare-total `σ/2` neutron content plus
+  the proton charged-return offset `−1`). The operation to look for next in the kaon's 7-line
+  inventory is that one extra closing-time/boundary-stream slot, not a half-share of all seven
+  lines.
 - **Pion.** Derive the PM-5 intersection credit and one flip workload locally. The flip share is
   already the coupling of the light open q q̄ binding (`HadronAction.PionExecution.openPairBinding`,
   `pion_content_flip_coupling`). The π⁰ refresh inventory matches the row
@@ -47,7 +68,9 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   `pionPlus_colour_return_three_ticks`). Open: the local derivation of the workload and credit,
   which three ticks carry the returns, and whether the refresh landing is the paid ninth return or
   the refresh event (`pionPlus_colour_return_registered_card` counts eight non-refresh events).
-- **Nucleons.** Identify the content service and Margin repair domain.
+- **Nucleons.** The content service is not operation-derived: only the extra closing
+  stream has a library price (`π`), while the stored `(σ+χ)/2` is conditional (see the nucleon
+  u→d content-price item above). The Margin repair domain remains open.
 - **Toll and Margin currency (from HadronSubstrate).** Show whether the cell Toll and Margin
   terms (`tollTerm`, `marginTerm`) and the ParticleConstants reflection series and provision
   Margin price the same work; equal pillar names are not a conversion.

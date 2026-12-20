@@ -2,6 +2,7 @@ import E8Substrate.ProtocolToll
 import HadronAction.LightContent
 import HadronAction.PionExecution
 import HadronAction.KaonExecution
+import HadronAction.NucleonContent
 import HadronConstants.CompositeTemplate
 
 namespace HadronConstants.CompositeTemplate
@@ -37,7 +38,13 @@ theorem pion_content (f : Fin ChannelShares.quarkChannels → ℝ)
 
 /-- The closed zero-line slope is conditional on PM-5's bare totals.
 The proton has no residual in that total after binding. Charging its
-single return separately therefore subtracts one from content. -/
+single return separately therefore subtracts one from content.
+
+This is not derived from the owned u→d operation: the only operation identified and priced by
+the library that changes when one light `u` becomes a light `d` is the extra closing time
+orientation/owned boundary stream, priced `π` per refresh (`HadronAction.NucleonContent.u_to_d_stream_cost`),
+not half of the seven-element support (`stream_price_ne_half_support`). The charge return is
+booked separately below in `boundary`; no owned operation has price `1/2` per support element. -/
 theorem nucleon_content :
     (proposed neutron).content - (proposed proton).content =
       ((lightDown neutron : ℝ) - lightDown proton) * ((sigma : ℝ) + chi) / 2 ∧
@@ -45,6 +52,24 @@ theorem nucleon_content :
   obtain ⟨_, _, _, _, hp, hn, _⟩ := lightDown_catalogue
   norm_num [proposed, neutron_closes, proton_closes, charged_switches.1,
     charged_switches.2.1, hp, hn, chargedReturns_proton, sigma, chi]
+
+/-- The proton/neutron boundary difference separates the stored content difference from the
+charged-return term and the removed proton charge load; those are not extra-light-d content. -/
+theorem nucleon_boundary_diff_decomp :
+    boundary Composite.neutron (proposed Composite.neutron) -
+        boundary Composite.proton (proposed Composite.proton) =
+      ((proposed Composite.neutron).content - (proposed Composite.proton).content) -
+        chargedReturns Composite.proton +
+        ((E8Substrate.E8Values.D : ℝ) + 1 / E8Substrate.E8Values.D) *
+          E8Constants.Values.alpha := by
+  simp [boundary, proposed, neutron_closes, proton_closes, charged_switches.1,
+    charged_switches.2.1, chargedReturns_proton]
+  ring
+
+/-- The stored half-support content `(σ+χ)/2` differs from the owned extra-stream price `π`. -/
+theorem nucleon_content_perLightD_ne_stream_price :
+    ((E8Substrate.E8Values.sigma : ℝ) + E8Substrate.E8Values.chi) / 2 ≠ Real.pi :=
+  (HadronAction.NucleonContent.stream_price_ne_half_support).symm
 
 open ParticleConstants.BoundaryCredits E8Substrate.ProtocolToll in
 /-- PM-5's boundary-distributed lift gives one domain per boundary
@@ -229,7 +254,8 @@ theorem pion_content_perLightD :
     (proposed pion0).content - (proposed pionPlus).content = 0 := by
   simp [proposed, pion0_open, pionPlus_open, lineParts_pion0, lineParts_pionPlus]
 
-/-- The nucleon content difference per extra light d is `(σ + χ)/2`. -/
+/-- The nucleon content difference per extra light d is `(σ + χ)/2`; this reads the supplied
+content coefficients, while the owned u→d operation prices the extra closing stream at `π`. -/
 theorem nucleon_content_perLightD :
     (proposed neutron).content - (proposed proton).content =
       ((E8Substrate.E8Values.sigma : ℝ) + E8Substrate.E8Values.chi) / 2 := by
