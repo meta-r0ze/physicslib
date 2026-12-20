@@ -20,8 +20,17 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   Hint only (data): with the local π and the binding on K⁰ only, K⁰ − K⁺ needs
   (K⁰'s other u→d work) − (K⁺'s net charged term) ≈ σ (to 0.005 m_e). That is σ with the returns
   cancelled, or 14 = `quarkChannels` with them paid; the kaon alone cannot separate the two.
-  Open: (a) when are a composite's charged returns paid net (π⁺) and when are they offset
-  (proton, draft K⁺)? This is one question for three composites, and no offset has an owner;
+  (a) Charged-return offset, zoom-out 2026-12-20: the offsets are bookkeeping, not physics.
+  Commit 779c5f0f added `chargedReturns` with values unchanged: the pion's draft content already
+  held `σ + D = 9`, which the nine returns replaced, but the proton and K⁺ drafts had no charged
+  term, so `−1` and `−9` were added to their contents. `held_return_counts` pays a held reading
+  once per valid return, with no exception, so p pays 1 and K⁺ pays 9. Consequences: the
+  nucleon's "(σ+χ)/2 per extra d" is PM-5's σ/2 plus that offset (χ/2 = 1), so the half-support
+  reading had no object behind it; the old kaon slope 16.69 also contains the +9. Deleting the
+  offsets moves the proton row +1 m_e and K⁺ +9 m_e. Hint only: with the local π per extra d and
+  the returns paid, n − p needs ≈ 0.36 m_e more than π, and K⁰ − K⁺ needs ≈ 13.5 m_e of K⁰ work
+  beyond its light line and binding. Open: delete the offsets (value change), then find the
+  missing kaon work;
   (b) K⁺'s binding; (c) the rest of K⁰'s u→d work beyond the light line. Owner of (b), (c):
   HadronAction §2.
 - **Nucleon content (u→d).** The stored (σ+χ)/2 = 3.5 is conditional on a PM-5 half-support
