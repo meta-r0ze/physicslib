@@ -26,18 +26,19 @@ def kaonPlusProducts (leptons : Fin 2 → LightParams) :
     E8Substrate.ClockScale.recordTick.positive
 
 /-- **K⁺ → e⁺ν**: the K⁺ composite (seven lines and one binding line) hands off at tick `n`. -/
-def kaonPlusTransition {Q : Type*} (q : Fin 7 → LightParams) (b : Q)
+def kaonPlusTransition {Q : Type*} (q : HadronAction.KaonExecution.KaonIndex → LightParams) (b : Q)
     (w : PersistenceMechanics.Execution.AdmittedExecution ℝ UnitaryProtocol)
     (leptons : Fin 2 → LightParams) (n : ℕ) :
     PersistenceMechanics.Execution.CompositeTransition ℝ UnitaryProtocol Q 7 (Fin 7) 2 where
-  before := ParticleConstants.RowRecord.linesComposite (n := 6) q b w
+  before := ParticleConstants.RowRecord.linesComposite (n := 6)
+    (HadronAction.KaonExecution.kaonQRow q) b w
     HadronConstants.MesonLines.kaonPlusOverhead HadronConstants.MesonLines.kaonPlusOverhead_nonneg Real.pi
   products := kaonPlusProducts leptons
   handoff := n
   carry := fun _ j => (kaonPlusProducts leptons j).start
   carry_start := fun _ => rfl
 
-theorem kaonPlusTransition_holds {Q : Type*} [ProtocolReading Q] (q : Fin 7 → LightParams) (b : Q)
+theorem kaonPlusTransition_holds {Q : Type*} [ProtocolReading Q] (q : HadronAction.KaonExecution.KaonIndex → LightParams) (b : Q)
     (w : PersistenceMechanics.Execution.AdmittedExecution ℝ UnitaryProtocol)
     (leptons : Fin 2 → LightParams) (n : ℕ)
     (hb : ProtocolReading.Coherent b)

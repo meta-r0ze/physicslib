@@ -15,9 +15,17 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 
 ## 2. Operations still to derive
 
-- **Kaon u→d owner.** Which owned operations of `KaonExecution.kaonCycle` change when K⁺ (u s̄)
-  becomes K⁰ (d s̄). The library does not yet split the seven line owners into the χ constituent
-  lines and the σ s̄ direction-register lines. Price and row: HadronConstants "Kaon content".
+- **Kaon u→d owner (2026-12-20).** The seven line owners are now split canonically by
+  `KaonIndex = Fin χ ⊕ Fin σ`: `Fin χ` is the two colour-singlet constituent lines
+  (`lightLine`, `strangeLine`) and `Fin σ` is the s̄ direction-register lines
+  (`constituentLines_card`, `registerLines_card`, `kaon_lines_partition`,
+  `kaonIndex_card_occupancy = mesonOccupancy 1`). Under u→d only the light constituent line
+  changes: the extra closing orientation is one boundary stream at `streamPrice = π` per refresh
+  (`kaon_u_to_d_light_only`, `kaon_u_to_d_only_light_line`). The moving s̄ already covers both
+  time orientations (`cover_sbar`, `sbar_already_covers_d_extra`), so d's second orientation
+  reaches no s̄ register line; the register count is `σ` independently of the light flavor. The
+  local price is `π` per extra light d, not the stored ~16.70 m_e slope; no value was changed.
+  Open: the shared binding/charge-load/hold/charged-return recheck listed in HadronConstants TODO.
 - **s̄ direction-register service word.** State, update, tick and owner of the register on the
   kaon's σ lines (`StrangeCarrier`; see §4).
 - **Nucleon u→d.** `NucleonContent` gives one extra closing orientation / boundary stream
@@ -33,9 +41,9 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 
 Zoom-out (2026-12-19): these are record-level operations on the composite's own 43-tick clock
 (`OperationalBilling.Cycle`), not D4 channel services, so they do not wait on ParticleSubstrate
-"Channel-service ownership". Three items share one object, the occupation of the s̄ direction
-register: the kaon u→d owner (it needs the split of the seven lines into χ and σ), the register
-service word, and `StrangeCarrier`'s occupation in §4.
+"Channel-service ownership". The seven-line χ/σ split is now in place (`KaonIndex`); the
+remaining shared object is the occupation/service word of the s̄ direction register (also
+`StrangeCarrier` §4).
 
 ## 3. The whole
 

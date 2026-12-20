@@ -10,7 +10,7 @@ Open work is in [TODO](TODO.md); decays are in [HadronTransitions](../HadronTran
 | `HadronTemplate` | closed nucleon identities; n − p; the Λ template | the ledgers themselves and each rest coefficient |
 | `NucleonBase` | proposed nucleon base on the cone; proton/neutron footprints | occupied cone and funded covering saving |
 | `NucleonLedger` | proposed rows sum to the nucleon ledgers; split-pricing identities; proposed Delta spin increment | primitive ownership, joint spin service and boundary/binding dynamics |
-| `MesonLines` | ceilings of mass phases, conditional binding fits, pi0 phase partition, π⁰ refresh row identity, π⁺/K⁺ interface line prices, kaon seven-line binding fits, K⁺ row-vs-charged-line bound | actual line modes, mass equalities and reservation ownership; timing of the nine returns and refresh-landing convention; owner of the kaon residual content term |
+| `MesonLines` | ceilings of mass phases, conditional binding fits, pi0 phase partition, π⁰ refresh row identity, π⁺/K⁺ interface line prices, kaon seven-line binding fits, K⁺ row-vs-charged-line bound | actual line modes, mass equalities and reservation ownership; timing of the nine returns and refresh-landing convention; shared-term recheck for the kaon content gap |
 | `SpinFlip` | algebra of the proposed signed pair-price spectrum | joint spin dynamics and environment dependence; absolute rests |
 | `MagneticShare` | magnetic operator counts; equal shares under explicit permutation symmetry; proposed core moments | probe-response operator, symmetry and effective inertia |
 | `SpinFlavorMasses` | positive mass differences against selected finals | a dynamical margin model |
@@ -104,6 +104,18 @@ have no per-slot priced operation, and the charge return/load are separately boo
 narrow premise is a PM-5 allocation of half of the seven support executions to the extra closing
 orientation. Extending that slope to closed line-bearing records is unproved.
 
+**Kaon u→d split result (2026-12-20).** `HadronAction.KaonExecution.KaonIndex = Fin χ ⊕ Fin σ`
+splits the seven line parts into χ = 2 constituent lines and σ = 5 s̄ register lines
+(`kaon_lines_partition`, `kaonIndex_card_occupancy = mesonOccupancy 1`). Only the light
+constituent line changes under u→d: one extra closing orientation = one boundary stream at
+`streamPrice = π` (`kaon_u_to_d_light_only`, `kaon_u_to_d_only_light_line`); the s̄ already
+covers both orientations (`sbar_already_covers_d_extra`), so no register line changes. The
+derived local content is `π`, not the stored ≈16.69/16.70 slope; no value was changed. The gap
+to recheck is in the shared terms/counts (binding `−χ·halfTurnShare`, charge load, hold, nine
+charged returns) and the old free coefficients/residual. Old rows remain K⁰ ≈ 973.8032 m_e /
+497.6124 MeV and K⁺ ≈ 966.1003 m_e / 493.6762 MeV; hypothetical shared-booking+`π` rows are
+K⁰ ≈ 961.9338 m_e / 491.5472 MeV and K⁺ ≈ 967.79225 m_e / 494.54082 MeV (not committed).
+
 `margin_domains` checks PM-5’s one neutral domain and χ charged boundary domains. `ProtocolToll.identical_channels` gives −1/3 for three equal position channels. No circuit theorem identifies those wires with independent Margin repairs. Keep the historical coefficient scan.
 
 **Subsystems and pillars** (as in ParticleConstants `RowTemplate`):
@@ -117,7 +129,7 @@ orientation. Extending that slope to closed line-bearing records is unproved.
 | C. Impedance Matching | binding: n · tollTerm − marginTerm / j | Toll, Margin | Legs reduced to cited readings (`nucleon_binding_legs`: position wires 3, plus boundary wires 2 when charged); Margin divisor open (data-selected 2, 1) |
 | C. Impedance Matching | charged term: one electron unit per valid colour return of the electric reading | Rule-1 hold (state identity) | In the row for every charged composite (`chargedReturns`: p 1, π⁺ 9, K⁺ 9; `pion_charged_returns`) |
 | C. Impedance Matching | charge load −α(σ−χ)/χ (open), −α(D + 1/D) (p) | charge load | Cited PM-5 readings |
-| C. Impedance Matching | content: σ/2 (n), meson terms | content | Named; per extra light d after the charged term: π 0, N 3.5, K 16.69, so it depends on the hold type |
+| C. Impedance Matching | content: σ/2 (n), meson terms | content | Named; stored per extra light d: π 0, N 3.5, K 16.69; local kaon light-line operation is π (not the stored 16.69) |
 
 Before this review `NucleonLedger` listed the reference and covering under Encoding and the
 binding under Capacity; the particle rows book all of them in C.

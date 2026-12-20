@@ -149,17 +149,24 @@ theorem pionPlus_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity
 open E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord in
 /-- **`K⁺` as a composite:** seven full lines and one binding line of its own. -/
 theorem kaonPlus_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
-    (q : Fin 7 → LightParams) (b : Q)
+    (q : HadronAction.KaonExecution.KaonIndex → LightParams) (b : Q)
     (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
     (hb : PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent b)
     (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ Real.pi * (E8Substrate.E8Values.Delta : ℝ)) :
-    let c := linesComposite (n := 6) q b w kaonPlusOverhead kaonPlusOverhead_nonneg Real.pi
+    let c := linesComposite (n := 6) (HadronAction.KaonExecution.kaonQRow q) b w
+      kaonPlusOverhead kaonPlusOverhead_nonneg Real.pi
     (∀ i, (c.part i).Persists) ∧
       PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent c.binding ∧
       c.interface.overhead ≤ c.interface.capacity + c.slack ∧
       PersistenceMechanics.ImpedanceMatching.Admissible c.interface.incident c.interface.reserve
-        c.interface.source c.interface.load :=
-  lines_binding_holds q b w _ kaonPlusOverhead_nonneg Real.pi Real.pi le_rfl hb hq
+        c.interface.source c.interface.load := by
+  have hq' : ∀ i : Fin 7,
+      lightEnergy ((HadronAction.KaonExecution.kaonQRow q) i).ε
+        ((HadronAction.KaonExecution.kaonQRow q) i).m ≤
+          Real.pi * (E8Substrate.E8Values.Delta : ℝ) :=
+    fun i => hq _
+  exact lines_binding_holds (n := 6) (q := HadronAction.KaonExecution.kaonQRow q) b w _
+    kaonPlusOverhead_nonneg Real.pi Real.pi le_rfl hb hq'
     (by rw [sub_self, mul_zero, add_zero]; exact kaonPlusOverhead_le)
 
 /-- `π⁰`'s overhead per tick: the two cells' upkeep (the binding's work, `cell_is_minimal_defect`)
@@ -557,12 +564,15 @@ theorem kaonPlus_interface_fits (t : Fin 43) :
   rw [kaonPlus_interface_workAt]; exact kaonPlusLinePrice_le_pi
 
 theorem kaonPlus_interface_preserves_clock
-    (q : Fin 7 → LightParams) (τ : ℝ) (hτ : 0 < τ) (op : Fin 43 × Fin 1) :
+    (q : HadronAction.KaonExecution.KaonIndex → LightParams) (τ : ℝ) (hτ : 0 < τ)
+    (op : Fin 43 × Fin 1) :
     (PersistenceMechanics.Execution.CompositeExecution.classifiedCycle
       (HadronAction.KaonExecution.kaonInterfaceOps kaonPlusLinePrice kaonPlusLinePrice_nonneg)
       HadronAction.PionExecution.lineClock
-      (fun _ => HadronAction.PionExecution.lineAtTick q τ hτ 0)
-      (fun _ => HadronAction.PionExecution.lineAtTick q τ hτ 0)).owner op = false :=
+      (fun _ => HadronAction.PionExecution.lineAtTick
+        (HadronAction.KaonExecution.kaonQ q) τ hτ 0)
+      (fun _ => HadronAction.PionExecution.lineAtTick
+        (HadronAction.KaonExecution.kaonQ q) τ hτ 0)).owner op = false :=
   HadronAction.KaonExecution.kaonInterfaceOps_preserves_clock q τ hτ _ _ op
 
 /-- `K⁺`'s overhead over seven full part lines, per refresh. -/
@@ -595,14 +605,21 @@ theorem kaonPlusChargedTotal_lt_kaonPlusOverhead_refresh :
 /-- **A charged-only K⁺ line cannot carry the row.** If each of the seven part demands is at most
 `π` and the interface carried only `kaonPlusChargedTotal/Δ`, the booked phase would be below the
 row. -/
-theorem kaonPlus_charged_line_only_insufficient (q : Fin 7 → LightParams) (τ : ℝ) (_hτ : 0 < τ)
+theorem kaonPlus_charged_line_only_insufficient
+    (q : HadronAction.KaonExecution.KaonIndex → LightParams) (τ : ℝ) (_hτ : 0 < τ)
     (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi)
     (hrow : (E8Substrate.E8Values.Delta : ℝ) *
-      ((∑ i, lightEnergy (q i).ε (q i).m * τ) + kaonPlusChargedTotal /
+      ((∑ i : HadronAction.KaonExecution.KaonIndex,
+        lightEnergy (q i).ε (q i).m * τ) + kaonPlusChargedTotal /
         (E8Substrate.E8Values.Delta : ℝ)) = CompositeMasses.kaonPlus) : False := by
-  have hsum : (∑ i, lightEnergy (q i).ε (q i).m * τ) ≤ 7 * Real.pi := by
+  have hsum : (∑ i : HadronAction.KaonExecution.KaonIndex,
+      lightEnergy (q i).ε (q i).m * τ) ≤ 7 * Real.pi := by
     have h := Finset.sum_le_sum (s := Finset.univ) (fun i _ => hq i)
-    simpa [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] using h
+    calc (∑ i : HadronAction.KaonExecution.KaonIndex,
+          lightEnergy (q i).ε (q i).m * τ)
+        ≤ ∑ _i : HadronAction.KaonExecution.KaonIndex, Real.pi := h
+      _ = (Fintype.card HadronAction.KaonExecution.KaonIndex : ℝ) * Real.pi := by simp
+      _ = 7 * Real.pi := by rw [HadronAction.KaonExecution.kaonIndex_card_seven]; norm_num
   have hD : (E8Substrate.E8Values.Delta : ℝ) ≠ 0 := by
     rw [E8Substrate.E8Values.Delta_eq]; norm_num
   have hrow' : (E8Substrate.E8Values.Delta : ℝ) *
@@ -658,7 +675,7 @@ theorem kaon0Overhead_le_pi : kaon0Overhead ≤ Real.pi := by
 
 /-- **K⁺ with its derived binding persists** at the row overhead, seven line parts within `π`
 and one interface line of capacity `π`. -/
-theorem kaonPlus_persists_row (q : Fin 7 → LightParams)
+theorem kaonPlus_persists_row (q : HadronAction.KaonExecution.KaonIndex → LightParams)
     (hq : ∀ i, lightEnergy (q i).ε (q i).m *
       E8Substrate.ClockScale.recordTick.electronUnits ≤ Real.pi)
     (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) (hπθ : θ ≤ Real.pi) :
@@ -667,15 +684,21 @@ theorem kaonPlus_persists_row (q : Fin 7 → LightParams)
       E8Substrate.ClockScale.recordTick.positive
       kaonPlusOverhead kaonPlusOverhead_nonneg d hd θ hθ).Persists := by
   apply HadronAction.KaonExecution.kaonPlus_persists q _ _ _ _ d hd θ hθ hπθ hq
-  have hsum : (∑ i, lightEnergy (q i).ε (q i).m *
+  have hsum : (∑ i : HadronAction.KaonExecution.KaonIndex,
+      lightEnergy (q i).ε (q i).m *
       E8Substrate.ClockScale.recordTick.electronUnits) ≤ 7 * Real.pi := by
     have h := Finset.sum_le_sum (s := Finset.univ) (fun i _ => hq i)
-    simpa [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] using h
+    calc (∑ i : HadronAction.KaonExecution.KaonIndex,
+          lightEnergy (q i).ε (q i).m *
+            E8Substrate.ClockScale.recordTick.electronUnits)
+        ≤ ∑ _i : HadronAction.KaonExecution.KaonIndex, Real.pi := h
+      _ = (Fintype.card HadronAction.KaonExecution.KaonIndex : ℝ) * Real.pi := by simp
+      _ = 7 * Real.pi := by rw [HadronAction.KaonExecution.kaonIndex_card_seven]; norm_num
   linarith [kaonPlusOverhead_le]
 
 /-- **K⁰ with its derived binding persists** at the neutral row overhead, seven line parts
 within `π` and one neutral line of capacity `π`. -/
-theorem kaon0_persists_row (q : Fin 7 → LightParams)
+theorem kaon0_persists_row (q : HadronAction.KaonExecution.KaonIndex → LightParams)
     (hq : ∀ i, lightEnergy (q i).ε (q i).m *
       E8Substrate.ClockScale.recordTick.electronUnits ≤ Real.pi)
     (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) (hπθ : θ ≤ Real.pi) :
@@ -684,10 +707,16 @@ theorem kaon0_persists_row (q : Fin 7 → LightParams)
       E8Substrate.ClockScale.recordTick.positive
       kaon0Overhead kaon0Overhead_nonneg d hd θ hθ).Persists := by
   apply HadronAction.KaonExecution.kaon0_persists q _ _ _ _ d hd θ hθ hπθ hq
-  have hsum : (∑ i, lightEnergy (q i).ε (q i).m *
+  have hsum : (∑ i : HadronAction.KaonExecution.KaonIndex,
+      lightEnergy (q i).ε (q i).m *
       E8Substrate.ClockScale.recordTick.electronUnits) ≤ 7 * Real.pi := by
     have h := Finset.sum_le_sum (s := Finset.univ) (fun i _ => hq i)
-    simpa [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] using h
+    calc (∑ i : HadronAction.KaonExecution.KaonIndex,
+          lightEnergy (q i).ε (q i).m *
+            E8Substrate.ClockScale.recordTick.electronUnits)
+        ≤ ∑ _i : HadronAction.KaonExecution.KaonIndex, Real.pi := h
+      _ = (Fintype.card HadronAction.KaonExecution.KaonIndex : ℝ) * Real.pi := by simp
+      _ = 7 * Real.pi := by rw [HadronAction.KaonExecution.kaonIndex_card_seven]; norm_num
   linarith [kaon0Overhead_le_pi]
 
 /-- **The K⁺ row inventory** has seven line parts, the binding and one interface line; its
@@ -695,20 +724,24 @@ per-tick work is part demand plus binding overhead plus line price. The row itse
 the full seven lines with `kaonPlusOverhead` and the charged line at `kaonPlusLinePrice` only if
 the rest of the content/strange residual is booked somewhere — the charged line alone is
 insufficient (`kaonPlus_charged_line_only_insufficient`). -/
-theorem kaonPlus_inventory_workAt (q : Fin 7 → LightParams) (τ : ℝ) (_hτ : 0 < τ)
+theorem kaonPlus_inventory_workAt
+    (q : HadronAction.KaonExecution.KaonIndex → LightParams) (τ : ℝ) (_hτ : 0 < τ)
     (ov : ℝ) (hov : 0 ≤ ov) (linePrice : ℝ) (hline : 0 ≤ linePrice) (t : Fin 43) :
     (HadronAction.KaonExecution.kaonCycle q τ _hτ ov hov linePrice hline).workAt t =
-      (∑ i, (HadronAction.PionExecution.lineParts q τ _hτ i).model.demand) + ov + linePrice :=
+      (∑ i : HadronAction.KaonExecution.KaonIndex,
+        (HadronAction.KaonExecution.kaonLine q τ _hτ i).model.demand) + ov + linePrice :=
   HadronAction.KaonExecution.kaonCycle_workAt q τ _hτ ov hov linePrice hline t
 
 
 open E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord in
 /-- **`K⁺` as a seven-line composite with its derived binding:** the strange-exchange binding
 `strangeExchangeBinding` is coherent, so the row no longer takes a supplied binding. -/
-theorem kaonPlus_binding_holds_derived (q : Fin 7 → LightParams)
+theorem kaonPlus_binding_holds_derived
+    (q : HadronAction.KaonExecution.KaonIndex → LightParams)
     (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
     (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ Real.pi * (E8Substrate.E8Values.Delta : ℝ)) :
-    let c := linesComposite (n := 6) q HadronAction.KaonExecution.strangeExchangeBinding w
+    let c := linesComposite (n := 6) (HadronAction.KaonExecution.kaonQRow q)
+      HadronAction.KaonExecution.strangeExchangeBinding w
       kaonPlusOverhead kaonPlusOverhead_nonneg Real.pi
     (∀ i, (c.part i).Persists) ∧
       PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent c.binding ∧
@@ -720,18 +753,26 @@ theorem kaonPlus_binding_holds_derived (q : Fin 7 → LightParams)
 open E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord in
 /-- **`K⁰` as a seven-line composite with its derived binding**, one neutral line of capacity
 `π`. -/
-theorem kaon0_binding_holds_derived (q : Fin 7 → LightParams)
+theorem kaon0_binding_holds_derived
+    (q : HadronAction.KaonExecution.KaonIndex → LightParams)
     (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
     (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ Real.pi * (E8Substrate.E8Values.Delta : ℝ)) :
-    let c := linesComposite (n := 6) q HadronAction.KaonExecution.strangeExchangeBinding w
+    let c := linesComposite (n := 6) (HadronAction.KaonExecution.kaonQRow q)
+      HadronAction.KaonExecution.strangeExchangeBinding w
       kaon0Overhead kaon0Overhead_nonneg Real.pi
     (∀ i, (c.part i).Persists) ∧
       PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent c.binding ∧
       c.interface.overhead ≤ c.interface.capacity + c.slack ∧
       PersistenceMechanics.ImpedanceMatching.Admissible c.interface.incident c.interface.reserve
-        c.interface.source c.interface.load :=
-  lines_binding_holds q _ w _ kaon0Overhead_nonneg Real.pi Real.pi le_rfl
-    HadronAction.KaonExecution.strangeExchangeBinding_coherent hq
+        c.interface.source c.interface.load := by
+  have hq' : ∀ i : Fin 7,
+      lightEnergy ((HadronAction.KaonExecution.kaonQRow q) i).ε
+        ((HadronAction.KaonExecution.kaonQRow q) i).m ≤
+          Real.pi * (E8Substrate.E8Values.Delta : ℝ) :=
+    fun i => hq _
+  exact lines_binding_holds (n := 6) (q := HadronAction.KaonExecution.kaonQRow q) _
+    w _ kaon0Overhead_nonneg Real.pi Real.pi le_rfl
+    HadronAction.KaonExecution.strangeExchangeBinding_coherent hq'
     (by rw [sub_self, mul_zero, add_zero]; exact kaon0Overhead_le_pi)
 
 end HadronConstants.MesonLines

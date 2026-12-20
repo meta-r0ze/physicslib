@@ -5,15 +5,25 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 
 ## 1. Rests to derive
 
-- **Kaon content (u→d).** Both kaons run one binding (`strangeExchangeBinding`), so the shared
-  binding coupling, charge load and hold go in both rows; that re-booking is proved
-  (`kaon_rebooked_boundary*`, `kaon_content_eq_shared_add`) but not committed. The draft
-  coefficients `Dπ`, `−1/√2`, `Dσ`, `−σ` are free entries of `proposed` and may be replaced: the
-  old rows match data (to 0.003 m_e) only through them. K⁺ keeps 9 charged returns
-  (`kaon_held_valid_returns`). Hint: with 9 returns the kaon needs about 16.70 m_e per extra
-  light d. Tried and reverted (cec9b091 → 3bd7b2bc): giving K the nucleon's (σ+χ)/2 by a switch;
-  K⁰ came out 5.88 MeV low with K⁰ − K⁺ of the wrong sign. Owner: HadronAction §2, "Kaon u→d
-  owner".
+- **Kaon content (u→d), split result (2026-12-20).** `KaonExecution.KaonIndex = Fin χ ⊕ Fin σ`
+  splits the seven line parts into the χ = 2 constituent lines and the s̄'s σ = 5
+  direction-register lines (`kaonIndex_card_occupancy = mesonOccupancy 1`,
+  `kaon_lines_partition`). Under u→d only the light constituent line changes
+  (`kaon_u_to_d_light_only`, `kaon_u_to_d_only_light_line`): one extra closing orientation =
+  one boundary stream, priced `π` per refresh on the existing `streamPrice` reading. The moving
+  s̄ already covers both orientations (`sbar_already_covers_d_extra`), so no s̄ register line
+  changes. Thus locality gives content `π ≈ 3.14159` m_e per extra light d, not the stored
+  content slope `D(σ−π)−χ·halfTurnShare+1/√2+9 ≈ 16.69194` (or the shared-rebooked row-required
+  slope ≈ 16.7029). No value was changed; the stored rows remain old K⁰ ≈ 973.8032 m_e /
+  497.6124 MeV and K⁺ ≈ 966.1003 m_e / 493.6762 MeV. If one instead takes the derived local
+  content `π` and books the shared binding, charge load and hold in both rows, the hypothetical
+  rows are K⁰ ≈ 961.9338 m_e / 491.5472 MeV and K⁺ ≈ 967.79225 m_e / 494.54082 MeV (K⁰−K⁺ flips
+  to ≈ −5.8584 m_e / −2.9936 MeV); not committed. The remaining ≈ 13.55 m_e gap must be
+  rechecked in the shared terms/counts, not in the light line: shared strange-exchange binding
+  `−χ·halfTurnShare`, shared open charge load `−α(σ−χ)/χ`, shared hold/strange-step
+  `(χ+σ)`/`lineCost`/`strangeStep`, K⁺'s charged returns 9 (`kaon_held_valid_returns`), and the
+  old free coefficients/residual `Dπ`, `−1/√2`, `Dσ`, `−σ`, `D(σ−π)+1/√2`. K⁺ still keeps 9
+  colour returns. Owner: HadronAction §2.
 - **Nucleon content (u→d).** The stored (σ+χ)/2 = 3.5 is conditional on a PM-5 half-support
   allocation; no owned operation is priced at half of the 7-element interface support
   (`interface_leg_count`). The one priced change is one extra boundary stream at π
