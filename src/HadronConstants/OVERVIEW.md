@@ -18,6 +18,57 @@ Open work is in [TODO](TODO.md); decays are in [HadronTransitions](../HadronTran
 | `StrongDressing` | comparison-only interval bound for a supplied perturbative polynomial and explicit coefficient/input intervals | derivation of QCD coefficients from PM, certified physical running/threshold solution, common colour scale or model uncertainty bounds |
 | `Values` | public mass, radius, template and response exports | inherits the statuses of its owners |
 
+## Row ledger (2026-12-20)
+
+One canonical row (`CompositeTemplate.row`) gives every composite. Its units are shared. Its
+coefficients come from `proposed`, which selects a set by three switches: `Closes`, `Charged` and
+`lineParts`. So each composite has its own coefficient set, and a switch is not a rule. This
+ledger gives the status of every term. Values are in m_e.
+
+Status key: **D** derived in Lean; **C** cited PM reading; **P** paper draft (proposed);
+**S** selected by matching data; **O** bookkeeping offset (no owner).
+
+### Shared terms
+
+| Term | Composites | Value | Status | Owner / note |
+|---|---|---|---|---|
+| Cone hold Δ² | closed | 1849 | C | `CausalCone.causalCone_eq_sq`; the hold is Capacity |
+| Cell hold χ·G (G = `geometricIndex`) | open | 274.072 | C | one cell = one minimal defect |
+| Line cost σ/2·G per line part (`strangeStep`) | K, Λ | 342.590 | P | half-step; no occupation or currency (`lineCost`) |
+| Covering −πD | closed | −12.566 | C | FC `LightPair` |
+| Reference −1/D | closed | −0.25 | P | symmetric share only (`SingletReference`); total and funding open |
+| Toll legs × `tollTerm` | p: σ, n: σ−χ | 5.9e-5, 3.6e-5 | S | candidate reading: configuration wires |
+| Margin `marginTerm`/divisor | p: χ, n: 1 | −1.5e-6, −2.9e-6 | S | divisor not derived |
+| Charged returns | p 1, π⁺ 9, K⁺ 9 | | D | `held_return_counts` (C) on `validReturns` |
+| Charge load | p: −(D+1/D)α; open: −(σ−χ)α/χ | −0.031, −0.011 | C | |
+
+### Content (`proposed.content`)
+
+| Composite | Content | Status |
+|---|---|---|
+| p | −1 | O: added in 779c5f0f to keep the row when the charged return was booked |
+| n | σ/2 = 2.5 | P (PM-5) |
+| π⁰, π⁺ | −χσ + 1/14 | −χσ: C (PM-5 MAP intersection). 1/14: D (flip share = binding coupling, `pion_content_flip_coupling`) |
+| K⁰ | −σ + Dσ − χ·π/14 | −σ, Dσ: P. χ·π/14: D as a coupling (`strangeExchangeBinding`); K⁰-only booking not derived |
+| K⁺ | −σ + Dπ − 1/√2 − 9 | −σ, Dπ, −1/√2: P. −9: O (779c5f0f) |
+| Λ | neutron content | default copy (`lambda_default_test`) |
+
+### Rows against data
+
+| Composite | Row | Data | Pull | Terms not D or C |
+|---|---|---|---|---|
+| p | 1836.152673444 | 1836.152673426(32) | +0.6σ | reference, Toll legs, Margin divisor, content offset |
+| n | 1838.683662050 | 1838.683662000(740) | +0.1σ | reference, Toll legs, Margin divisor, content σ/2 |
+| π⁰ | 134.97701 MeV | 134.97680(50) | +0.4σ | none beyond the PM-5 readings |
+| π⁺ | 139.570411 MeV | 139.570390(180) | +0.1σ | none beyond the PM-5 readings |
+| K⁰ | 497.61241 MeV | 497.61100(1300) | +0.1σ | line cost; content −σ, Dσ; binding booking |
+| K⁺ | 493.67624 MeV | 493.67700(1600) | −0.05σ | line cost; content −σ, Dπ, −1/√2; offset −9; binding |
+| Λ | 1114.6285 MeV | 1115.683(6) | far | line cost; all neutron services copied |
+
+The pions use only derived terms and cited readings. The nucleons depend on three terms of size
+≤ 0.25 (reference, Toll, Margin) and one content term each. The kaons carry five or six draft
+terms, so their agreement with data is not yet a test.
+
 ## Spin: an unresolved joint record
 
 `PairSubRecord.held_on_all_colours` accepts every candidate under a supplied colour-blind
