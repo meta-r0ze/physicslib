@@ -21,13 +21,21 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 - **s̄ direction-register service word.** State, update, tick and owner of the register on the
   kaon's σ lines (`StrangeCarrier`; see §4).
 - **Nucleon u→d.** `NucleonContent` gives one extra closing orientation / boundary stream
-  (`u_to_d_stream_increment_card`). The rest-slot gain 2→4 (`rest_slot_gain`) has no operation in
-  the refresh inventory: decide whether it is one.
+  (`u_to_d_stream_increment_card`). The rest-slot gain 2→4 is the same change, not a second
+  operation: `HadronForm.restSlots` is 2 spin states × `closingOrientations`. Open: whether the
+  extra orientation is billed once (one stream, π) or once per held spin state, which waits on
+  the joint spin record (HadronConstants §2).
 - **Nucleon interface lines.** Realize the interface line visits as local updates with bounded
   work debt. 14 lines force only S ≥ 43 − 11π per tick (`InterfaceBilling.line_range`); S decides
   which operation's price carries the content. Identify electric return reuse, wire flux, colour
   refresh, repairs and pair-spin operations, and link them to content, repair domains and the
   Toll currency.
+
+Zoom-out (2026-12-19): the items in this section except the kaon register split, and §3–§4,
+wait on one lower object, ParticleSubstrate TODO "Service schedule ownership": which record owns
+each refresh slot (43 = 32 services + 11 idle; the reference books 28, leaving 4 services and
+the 11 idle slots). Lead, not proved: the nucleon needs 11 interface lines exactly when
+S ≥ 43 − 11π (`line_range`), the same 11 as the idle slots.
 
 ## 3. The whole
 

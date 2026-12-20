@@ -19,8 +19,9 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   (`interface_leg_count`). The one priced change is one extra boundary stream at π
   (`HadronAction.NucleonContent.u_to_d_stream_cost`, `stream_price_ne_half_support`), and even
   that stream price is a reading, since `NucleonInventory.core` keeps stream prices symbolic.
-  Hint: π in place of 3.5 lowers n − p by 3.5 − π ≈ 0.36 m_e. The rest-slot gain 2→4 is unpriced
-  (HadronAction §2). The Margin repair domain is open.
+  Hint: π in place of 3.5 lowers n − p by 3.5 − π ≈ 0.36 m_e. The rest-slot gain 2→4 is the same extra
+  orientation counted over two spin states (`HadronForm.restSlots`), so the price depends on the
+  joint spin record (§2). The Margin repair domain is open.
 - **Pion.** Derive the PM-5 intersection credit and one flip workload locally. The flip share is
   the coupling of the derived binding (`pion_content_flip_coupling`); the π⁰ inventory matches the
   row and the π⁺ line is billed (`pionPlus_interface_per_refresh_eq`).
