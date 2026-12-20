@@ -23,6 +23,13 @@ that is not derived (D) or a cited reading (C).
   reference-only colour-singlet return — either zero-priced/not billed as a charged return, or a
   named owned cover/interface operation carrying `−1`. Without it, deleting the offset raises
   the proton row by `+1 m_e` (not committed).
+  Lead (2026-12-20): the fermion rows already drop one unit from every record above the
+  reference (`ParticleConstants.RowTemplate.row`: "held provision less the unit, unit kept only
+  at tier 0"; `UnitSubsumption.ConfigurationImpliesExistence`). The composite row has no such
+  term. If composites drop the unit too, the proton needs no offset, but every composite row
+  falls by 1 unless its content carries +1: the neutron would need σ/2 + 1 = (σ+χ)/2, and the pion
+  content −χσ + 1/14 + 1. So one unit question fixes the proton offset, the neutron content and
+  the pion content together. Settle it once for all composites.
   Inheritance: the neutron and Δ⁰ and Λ are closed neutral and book no charged return either
   way; Δ⁺ inherits the proton's charged-return rule/premise; Δ⁺⁺/Δ⁻ (not yet rowed) would inherit
   the same closed-charged rule; if the cover-owned reading were adopted instead, all closed
