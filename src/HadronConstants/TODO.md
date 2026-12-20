@@ -24,13 +24,19 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   Commit 779c5f0f added `chargedReturns` with values unchanged: the pion's draft content already
   held `σ + D = 9`, which the nine returns replaced, but the proton and K⁺ drafts had no charged
   term, so `−1` and `−9` were added to their contents. `held_return_counts` pays a held reading
-  once per valid return, with no exception, so p pays 1 and K⁺ pays 9. Consequences: the
+  once per valid return, so by that rule alone p pays 1 and K⁺ pays 9. Check against data before
+  deleting: the proton row (net charged term 0) matches the measured ratio to about 1e-10, and
+  its Toll and Margin selection (`CompositeMassPulls`) moves the row only by multiples of
+  `tollTerm` ≈ 1e-5, so the coarse row already matched without a paid return. A paid +1 would
+  miss by 5e-4. So either the proton's single valid return (the reference) is owned by its cover
+  and paid there, or the rule is incomplete for closed composites. K⁺ has no such constraint (its
+  draft coefficients are free). Consequences: the
   nucleon's "(σ+χ)/2 per extra d" is PM-5's σ/2 plus that offset (χ/2 = 1), so the half-support
   reading had no object behind it; the old kaon slope 16.69 also contains the +9. Deleting the
   offsets moves the proton row +1 m_e and K⁺ +9 m_e. Hint only: with the local π per extra d and
   the returns paid, n − p needs ≈ 0.36 m_e more than π, and K⁰ − K⁺ needs ≈ 13.5 m_e of K⁰ work
-  beyond its light line and binding. Open: delete the offsets (value change), then find the
-  missing kaon work;
+  beyond its light line and binding. Open: whether a closed cover owns the proton's
+  single return; then delete the K⁺ offset (value change) and find the missing kaon work;
   (b) K⁺'s binding; (c) the rest of K⁰'s u→d work beyond the light line. Owner of (b), (c):
   HadronAction §2.
 - **Nucleon content (u→d).** The stored (σ+χ)/2 = 3.5 is conditional on a PM-5 half-support
