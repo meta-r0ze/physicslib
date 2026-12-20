@@ -5,33 +5,32 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 
 ## 1. Rests to derive
 
-- **Kaon branch ownership (resolved 2026-12-19).** The binding coupling is derived
-  (`HadronAction.KaonExecution.strangeExchangeBinding`, `halfTurnShare = π/14 = CKM.s12`), shared
-  into both kaon rows as `ProposedCoefficients.bindingCoupling` (`kaon_binding_coupling`); the
-  open charge load `−α(σ−χ)/χ` is also shared (`kaon_charge_load`). K⁺'s charged line bills the
-  nine returns less the loop load (`kaonPlus_interface_per_refresh_eq`); a charged-only line is
-  insufficient for `kaonPlusOverhead` (`kaonPlus_charged_line_only_insufficient`). The moving s̄'s
-  held readings do not separate colour states (`KaonExecution.kaon_held_valid_returns`), so the
-  valid colour-return count remains **9** (`chargedReturns_kaonPlus`).
-- **Content per extra light d (derived rule).** The owned held support is `σ + χ = 7`: interface
-  legs on a closed composite (`closed_content_support`, `neutron_content_support`), and the
-  `χ + σ` line occupancy on a line-bearing kaon (`kaon_content_support`,
-  `StrangeCarrier.kaon_occupancy`). One extra closing orientation carries half of that support:
-  `contentPerExtraLightD = (σ+χ)/2` on closed or line-bearing composites and `0` on an open
-  line-free composite (`contentPerExtraLightD_active`, `contentPerExtraLightD_inactive`). This
-  gives one rule across π, N and K: π 0 (`pion_content_perLightD`), N 3.5
-  (`nucleon_content_perLightD`), K 3.5 (`kaon_content_perLightD`; K⁰ 3.5, K⁺ 0 in
-  `kaon_content`). All four old free kaon coefficients (`Dπ`, `−1/√2`, `Dσ`, `−σ`) are deleted.
-  Narrow premise: the library proves the support cardinality 7 but does not price a held wire or
-  the one extra closing orientation at 1/2; that half-support owner rule is the premise.
-- **Kaon re-booking consequence (committed).** Both rows now share the hold/strange-step, binding
-  coupling and charge load. Old rows were K⁰ ≈ 973.8032 m_e / 497.6124 MeV and K⁺ ≈ 966.1003 m_e
-  / 493.6762 MeV; the derived rows are K⁰ ≈ 962.2923 m_e / 491.7303 MeV and K⁺ ≈ 967.7923 m_e
-  / 494.5408 MeV. The derived rule reverses the observed K⁰−K⁺ ordering (+3.936 MeV measured,
-  −2.811 MeV derived) and moves K⁰/K⁺ off their measured values by −5.88 MeV / +0.864 MeV; the
-  old agreement was carried by the four free coefficients. No fitting was done. Open: the split
-  of the seven line indices into χ base vs σ register, the s̄ direction-register local service
-  word, and Λ's own content/binding services.
+- **Kaon branch ownership.** The binding coupling is derived (`HadronAction.KaonExecution.strangeExchangeBinding`,
+  `halfTurnShare = π/14 = CKM.s12`; `kaon0_content_binding_coupling`); K⁺'s charged line bills
+  the nine returns less the loop load (`kaonPlus_interface_per_refresh_eq`), but a charged-only
+  line is insufficient for `kaonPlusOverhead` (`kaonPlus_charged_line_only_insufficient`).
+  `kaon_content` decomposes into `kaonContentResidual = D(σ−π)+1/√2` (unowned), charged returns
+  (interface), and `−χ·J.re` (binding). Open: the owner/price of `kaonContentResidual`, the split
+  of the seven line indices into χ base vs σ register, and the s̄ direction-register service word.
+- **Kaon review (2026-12-19).** Checked. The moving s̄'s held readings (`HadronForm.heldReading`
+  orientation, the `σ=5` direction register) do not depend on the colour state
+  (`KaonExecution.kaon_held_valid_returns`), so K⁺'s valid colour-return count remains **9** and
+  the charged term is unchanged (`chargedReturns_kaonPlus`). The shared binding coupling
+  `−χ·halfTurnShare` and shared open charge load `−α(σ−χ)/χ` must both appear in both kaon rows;
+  the old contrast `kaon_content_owner_decomp` books the binding only in K⁰. Re-booking both rows
+  consistently forces a value change (not committed):
+  K⁰ rest 14.5512 → 16.6810 (+2.1298), K⁺ rest 6.8483 → 8.5403 (+1.6919);
+  row masses change by the same amounts. The consistent content per extra light d is
+  `kaonContentPerLightD = D(σ−π)+1/√2+chargedReturns` ≈ 17.141 (old content slope 16.692).
+  Per-extra-light-d values remain 0 (π), 3.5 (N), 17.141 (K): no single rule exists from the
+  switches. Unconstrained proposed kaon coefficients: `Dπ`, `−1/√2`, `Dσ`, `−σ` (all four are
+  free entries of `CompositeTemplate.proposed`). The old rows match the measured K⁺ and K⁰ to
+  about 0.003 m_e (966.100 vs 966.102; 973.803 vs 973.800), and the re-booking moves them off by
+  +1.69 and +2.13 m_e. So the old agreement is carried by the four free coefficients: the kaon
+  rows are not a test of the template until the kaon content is derived. The old coefficients
+  were draft guesses and may be replaced: book the shared terms in both rows, and replace the
+  free coefficients with derived ones. The kaon content per extra light d is open work in the
+  same item as Λ's content question.
 - **Pion.** Derive the PM-5 intersection credit and one flip workload locally. The flip share is
   already the coupling of the light open q q̄ binding (`HadronAction.PionExecution.openPairBinding`,
   `pion_content_flip_coupling`). The π⁰ refresh inventory matches the row
@@ -40,19 +39,13 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   `pionPlus_colour_return_three_ticks`). Open: the local derivation of the workload and credit,
   which three ticks carry the returns, and whether the refresh landing is the paid ninth return or
   the refresh event (`pionPlus_colour_return_registered_card` counts eight non-refresh events).
-- **Nucleons.** The content per extra light d is half the owned interface support
-  (`closed_content_support`, `neutron_content_support`); the absolute σ/2 content of n, the −1
-  proton return and the Margin repair domain remain supplied/conditional.
+- **Nucleons.** Identify the content service and Margin repair domain.
 - **Toll and Margin currency (from HadronSubstrate).** Show whether the cell Toll and Margin
   terms (`tollTerm`, `marginTerm`) and the ParticleConstants reflection series and provision
   Margin price the same work; equal pillar names are not a conversion.
   `TollGovernor.emissionWeight` is an event fraction, not a duration floor, and its uniform χ/Δ
   credit is not feedback (PMAtoms reads `governorPerSlot`).
-- **Λ.** Reusable pieces: `contentPerExtraLightD_active` (closed support half = 3.5),
-  `ProposedCoefficients.bindingCoupling`, the shared hold/lineCost (`lineParts_lambda0 = 1`) and
-  the open charge-load slot. The closed neutral default (`lambda_default_test`) still copies the
-  neutron interface and adds `strangeStep`; Λ's own content, binding and strange-exchange service
-  are not derived.
+- **Λ.** Derive which content and binding services survive replacement of a light d by s. The closed neutral default inherits all neutron services.
 
 ## 2. Spin
 

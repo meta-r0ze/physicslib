@@ -37,8 +37,7 @@ theorem boundaryWeight_eq_boundary :
     boundaryWeight = boundary HadronSubstrate.Composite.neutron
       (proposed HadronSubstrate.Composite.neutron) := by
   simp only [boundaryWeight, σ, boundary, proposed, neutron_closes, charged_switches.2.1,
-    lineParts_neutron, Nat.not_lt_zero, ↓reduceIte]
-  ring
+    ↓reduceIte, add_zero]
 
 def ppWeight : ℝ := coveringWeight
 def pnWeight : ℝ := coveringWeight - boundaryWeight

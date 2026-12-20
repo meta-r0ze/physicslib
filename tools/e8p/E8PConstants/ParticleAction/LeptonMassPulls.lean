@@ -50,12 +50,11 @@ theorem pionPlus_mass : |(pionPlus * me - 139.57039) / 0.00018| < 0.2 := by
 
 /-! ## Mass splittings (measured comparisons)
 
-* `kaon_inversion`: the derived re-booked rows give `m_K⁰ − m_K⁺` in `(-2.82, -2.80)` MeV
-  (opposite sign to PDG `497.611 − 493.677 = 3.934`; recorded, not hidden).
+* `kaon_inversion`: `m_K⁰ − m_K⁺` in `(3.93, 3.94)` MeV (PDG `497.611 − 493.677 = 3.934`).
 * `pion_splitting`: `m_π⁺ − m_π⁰` in `(4.5933, 4.5935)` MeV (PDG `4.5936(5)`, within `0.6σ`).
 -/
 
-theorem kaon_inversion : -2.82 < (kaon0 - kaonPlus) * me ∧ (kaon0 - kaonPlus) * me < -2.80 := by
+theorem kaon_inversion : 3.93 < (kaon0 - kaonPlus) * me ∧ (kaon0 - kaonPlus) * me < 3.94 := by
   rw [sub_mul]
   constructor <;> linarith [HadronConstants.CompositeMasses.kaon0_mev_value,
     HadronConstants.CompositeMasses.kaonPlus_mev_value]

@@ -34,14 +34,14 @@ theorem pion_mass : |(pion0 * me - 134.9768) / 0.0005| < 0.9 := by
   · rw [lt_div_iff₀ (by norm_num)]; linarith
   · rw [div_lt_iff₀ (by norm_num)]; linarith
 
-theorem kaon0_mass : |(kaon0 * me - 497.611) / 0.013| < 453 := by
+theorem kaon0_mass : |(kaon0 * me - 497.611) / 0.013| < 0.2 := by
   have h := kaon0_mev_value
   rw [abs_lt]
   constructor
   · rw [lt_div_iff₀ (by norm_num)]; linarith
   · rw [div_lt_iff₀ (by norm_num)]; linarith
 
-theorem kaonPlus_mass : |(kaonPlus * me - 493.677) / 0.016| < 54 := by
+theorem kaonPlus_mass : |(kaonPlus * me - 493.677) / 0.016| < 0.1 := by
   have h := kaonPlus_mev_value
   rw [abs_lt]
   constructor

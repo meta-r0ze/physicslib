@@ -231,8 +231,8 @@ def bounds : Key → Rat × Rat
   | .tauLifetimeDressed => (2.890e-13, 2.936e-13)
   | .protonRadius => (0.8412356, 0.8412357)
   | .pion0MeV => (134.977014, 134.977015)
-  | .kaon0MeV => (491.73030, 491.73036)
-  | .kaonPlusMeV => (494.54081, 494.54085)
+  | .kaon0MeV => (497.612411, 497.612412)
+  | .kaonPlusMeV => (493.676245, 493.676246)
   | .baryonPmJ => (5.90e-10, 5.91e-10)
   | .baryonPm3J => (6.07e-10, 6.08e-10)
   | .pionPlusMeV => (139.570411, 139.570412)
@@ -267,8 +267,8 @@ def bounds : Key → Rat × Rat
   | .muonLifetimeSeconds => (2.1969728e-6, 2.1969821e-6)
   | .neutronLifetimePredicted => (881.41, 881.68)
   | .pionLifetimePredicted => (2.61592e-8, 2.61602e-8)
-  | .kaonMuLifetimeSeconds => (1.99275e-8, 1.99284e-8)
-  | .kaonPionRatio => (1.312713, 1.312716)
+  | .kaonMuLifetimeSeconds => (1.99692e-8, 1.99700e-8)
+  | .kaonPionRatio => (1.309978, 1.309980)
   | .pionFiniteWidth => (4.9e-14, 5.16e-14)
   | .pionFiniteLifetime => (1.9e13, 2.05e13)
   | .kaonFiniteWidth => (6.1e-14, 6.47e-14)
@@ -519,8 +519,8 @@ def Key.formula : Key → String
   | .bOverC => "\\frac{\\sigma\\Delta^2-1-D+L+M}{\\Delta^2+D\\Delta-1-(D-1)+L+M}"
   | .protonRadius => "4\\hbar/(m_p c)"
   | .pion0MeV => "2\\alpha^{-1}-\\sigma\\chi+1/(\\nu-\\chi)"
-  | .kaon0MeV => "(\\sigma+\\chi)\\alpha^{-1}+(\\sigma+\\chi)/2-\\chi\\pi/(\\nu-\\chi)-\\alpha(\\sigma-\\chi)/\\chi"
-  | .kaonPlusMeV => "(\\sigma+\\chi)\\alpha^{-1}+9-\\chi\\pi/(\\nu-\\chi)-\\alpha(\\sigma-\\chi)/\\chi"
+  | .kaon0MeV => "(\\sigma+\\chi)\\alpha^{-1}-\\sigma+D\\sigma-2\\pi/(\\nu-\\chi)"
+  | .kaonPlusMeV => "(\\sigma+\\chi)\\alpha^{-1}-\\sigma+D\\pi-1/\\sqrt2-\\alpha(\\sigma-\\chi)/\\chi"
   | .baryonPmJ => "B(\\mathrm{pm}J)"
   | .baryonPm3J => "B(\\mathrm{pm3}J)"
   | .pionPlusMeV => "2\\alpha^{-1}-\\sigma\\chi+1/(\\nu-\\chi)+\\sigma+D-\\alpha(\\sigma-\\chi)/\\chi"

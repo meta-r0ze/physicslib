@@ -75,14 +75,11 @@ theorem lambda_default_test :
     row lambda0 = CompositeMasses.neutron + strangeStep := by
   have hq : ¬ Charged lambda0 := by decide +kernel
   have hp : proposed lambda0 = proposed neutron := by
-    simp [proposed, lambda0_closes, neutron_closes, hq, charged_switches.2.1]
+    simp only [proposed, lambda0_closes, neutron_closes, hq, charged_switches.2.1, ↓reduceIte]
   rw [closed_row lambda0_closes, neutron_template, hp]
-  have hcl : (proposed neutron).chargeLoad = 0 := by
-    simp [proposed, neutron_closes, charged_switches.2.1]
   simp only [template, hold, covering, rest, reference, boundary,
     lambda0_closes, neutron_closes, hq, charged_switches.2.1, ↓reduceIte,
-    lineCost, lineParts_lambda0, lineParts_neutron, Nat.cast_one, Nat.cast_zero,
-    hcl, Nat.zero_lt_one, Nat.not_lt_zero, zero_mul, add_zero]
+    lineCost, lineParts_lambda0, lineParts_neutron, Nat.cast_one, Nat.cast_zero]
   ring
 
 end HadronConstants.HadronTemplate

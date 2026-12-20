@@ -2,7 +2,6 @@ import HadronAction.HadronForm
 import HadronSubstrate.Nucleon
 import E8Action.PairSubRecord
 import ParticleConstants.BoundaryCredits
-import ParticleConstants.BoundaryInterface
 
 /-! # Composite prices in electron units
 
@@ -57,28 +56,17 @@ def covering (x : Composite) : ℝ := if Closes x then -(Real.pi * (D : ℝ)) el
 /-- Partial price used for Λ while its interface is open. -/
 def template (x : Composite) : ℝ := hold x + covering x
 
-/-- Proposed coefficients. A zero Margin divisor means no Margin term (division by zero in ℝ).
-`bindingCoupling` is the shared binding Protocol coupling (negative for a saving). -/
+/-- Unproved allocations. A zero Margin divisor means no Margin term
+(division by zero in ℝ). The two binding inputs are varied in e8p. -/
 structure ProposedCoefficients where
   tollLegs : ℤ := 0
   marginDivisor : ℝ := 0
   content : ℝ := 0
   chargeLoad : ℝ := 0
-  bindingCoupling : ℝ := 0
 
-/-- **Content per extra light d.** The owned held-coordinate support is `σ + χ` legs: interface
-support on a closed composite (`ParticleConstants.BoundaryInterface.interface_leg_count`) and
-occupancy `χ + σ` on a line-bearing composite (`HadronSubstrate.StrangeCarrier.kaon_occupancy`).
-One extra closing orientation carries half of that support. An open composite with no line part
-owns neither support and holds zero. The support cardinalities are library theorems; pricing the
-one extra closing orientation at half the support is the narrow owner rule recorded here. -/
-noncomputable def contentPerExtraLightD (x : Composite) : ℝ :=
-  if Closes x ∨ 0 < lineParts x then ((sigma : ℝ) + chi) / 2 else 0
-
-/-- Proposed coefficients for the nucleon, pion and kaon switch patterns. The nucleon Toll and
-Margin coefficients were selected by matching data (`CompositeMassPulls`); the content per extra
-light d is `contentPerExtraLightD` on the line-bearing uncharged branch, and the open line-bearing
-binding coupling is shared by both kaon rows. -/
+/-- Proposed coefficients for the nucleon, pion and kaon switch patterns.
+The nucleon Toll and Margin coefficients were selected by matching data
+(`CompositeMassPulls`). Closure alone does not derive these assignments. -/
 def proposed (x : Composite) : ProposedCoefficients :=
   if Closes x then
     if Charged x then
@@ -90,8 +78,8 @@ def proposed (x : Composite) : ProposedCoefficients :=
     if lineParts x = 0 then
       { content := -((chi : ℝ) * sigma) + ChannelShares.unitShare, chargeLoad := load }
     else
-      { content := if Charged x then 0 else contentPerExtraLightD x,
-          bindingCoupling := -((chi : ℝ) * ChannelShares.halfTurnShare), chargeLoad := load }
+      { content := -(sigma : ℝ) + (if Charged x then (D : ℝ) * Real.pi - 1 / Real.sqrt 2 - 9
+          else (D : ℝ) * sigma - (chi : ℝ) * ChannelShares.halfTurnShare), chargeLoad := load }
 
 def reference (x : Composite) : ℝ := if Closes x then Units.inverseD else 0
 
@@ -99,7 +87,7 @@ def margin (p : ProposedCoefficients) : ℝ :=
   -(E8Substrate.marginTerm E8Substrate.baseline / p.marginDivisor)
 
 def binding (p : ProposedCoefficients) : ℝ :=
-  p.tollLegs * E8Substrate.tollTerm E8Substrate.baseline + margin p + p.bindingCoupling
+  p.tollLegs * E8Substrate.tollTerm E8Substrate.baseline + margin p
 
 /-- **The charged term**: one electron unit per valid colour return of a charged whole's
 electric reading. The reading is colour-blind, so every held colour state is a valid return
@@ -119,11 +107,9 @@ theorem chargedReturns_pionPlus : chargedReturns Composite.pionPlus = 9 := by
 theorem chargedReturns_kaonPlus : chargedReturns Composite.kaonPlus = 9 := by
   simp [chargedReturns, kaonPlus_open, E8Action.PairSubRecord.quarkAntiquarkPairStates_eq]
 
-/-- Content, then for a charged whole its valid returns; the charge load is shared by every
-charged composite and by every line-bearing uncharged composite (both kaon rows). -/
+/-- Content, then for a charged whole its valid returns and the charge load. -/
 def boundary (x : Composite) (p : ProposedCoefficients) : ℝ :=
-  p.content + if Charged x then chargedReturns x + p.chargeLoad * E8Constants.Values.alpha
-  else if 0 < lineParts x then p.chargeLoad * E8Constants.Values.alpha else 0
+  p.content + if Charged x then chargedReturns x + p.chargeLoad * E8Constants.Values.alpha else 0
 
 /-- C after the Protocol credit already in the template. -/
 def rest (x : Composite) (p : ProposedCoefficients) : ℝ :=
@@ -180,8 +166,9 @@ theorem pion_charged_returns :
     boundary Composite.pionPlus (proposed Composite.pionPlus) -
         boundary Composite.pion0 (proposed Composite.pion0) =
       9 - ((sigma : ℝ) - chi) / chi * E8Constants.Values.alpha := by
-  simp [boundary, proposed, pionPlus_open, pion0_open, lineParts_pionPlus, lineParts_pion0,
-    charged_switches.2.2.1, charged_switches.2.2.2.1, chargedReturns_pionPlus]
+  simp only [boundary, proposed, pionPlus_open, pion0_open, lineParts_pionPlus, lineParts_pion0,
+    charged_switches.2.2.1, charged_switches.2.2.2.1, ↓reduceIte, eq_self_iff_true, if_true,
+    chargedReturns_pionPlus]
   ring
 
 open ParticleConstants.BoundaryCredits in

@@ -13,11 +13,9 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   those operations to content, repair domains and the Toll currency.
   π⁰ and π⁺ now have refresh inventories and the π⁺ interface line's symbolic
   colour-return word (`MesonInventory`); K⁺ and K⁰ now have seven-line executions
-  and inventory (`KaonExecution`). The per-extra-light-d content is derived as half the owned
-  `σ+χ` support (`HadronConstants` `contentPerExtraLightD`, `kaon_content_support`). Open:
-  which ticks the nine returns occupy and whether the refresh landing is paid as the ninth
-  return; the split of the seven line indices into χ base vs σ register, the s̄
-  direction-register local service word, and Λ.
+  and inventory (`KaonExecution`). Open: which ticks the nine returns occupy and
+  whether the refresh landing is paid as the ninth return; the owner of K's
+  `D(σ−π)+1/√2` content residual and the s̄ direction-register service word; Λ.
 - **Common schedule.** Derive the refresh schedule on the calibrated root tick before reading
   f = 1/Δ. Count primitive events from one time-tagged inventory. Encoding levels, cone points
   and line equivalents are different counts.
@@ -63,9 +61,8 @@ These are services on the refresh; see ParticleSubstrate TODO "Service schedule 
   pion content flip, `pion_content_flip_coupling`), and it is coherent
   (`openPairBinding_coherent`). The kaon binding is derived too (`KaonExecution.strangeExchangeBinding`):
   its coupling is `ChannelShares.halfTurnShare = π/14 = CKM.s12` (`halfTurnShare_eq_s12`), the
-  same object as the shared kaon binding coupling `−χ·halfTurnShare`
-  (`HadronConstants` `kaon_binding_coupling`). Open: the nucleon binding overhead and Λ's
-  binding/service word.
+  same object as K⁰'s `−χ·halfTurnShare` content term (`kaon0_content_binding_coupling`). Open:
+  the nucleon binding overhead and Λ's binding/service word.
 
 ## 3. Mesons
 
@@ -85,12 +82,11 @@ These are services on the refresh; see ParticleSubstrate TODO "Service schedule 
   (ParticleConstants `MassHop.held_return_counts`; `validReturns` contains `r`). So 9, while
   `TickRegistration` gives 8 transitions; the two count different things. (ii) The ticks used do
   not enter any price (`Cycle.retiming_total`), so they are not a premise of the row.
-- Kaon result (2026-12-19): `KaonExecution.kaon_held_valid_returns` derives that the moving s̄'s
+- Kaon review (2026-12-19): `KaonExecution.kaon_held_valid_returns` derives that the moving s̄'s
   held orientation and direction register do not separate colour states, so K⁺ keeps 9 charged
   returns; the binding is `strangeExchangeBinding` (half-turn share, not the light `unitShare`
-  flip). Both kaon rows now share the hold/strange-step, binding coupling and charge load, and
-  the per-extra-light-d content is half the owned `σ+χ` support (K⁰ 3.5, K⁺ 0; N 3.5, π 0). The
-  four old free coefficients (`Dπ`, `−1/√2`, `Dσ`, `−σ`) are deleted and the re-booking is
-  committed in the rows; the old measured agreement is lost (K⁰/K⁺ shifts −5.88 / +0.864 MeV,
-  ordering reversed). Open: the seven-line χ/σ index split, the s̄ direction-register service
-  word, and Λ's content/binding services.
+  flip). Consistent re-booking of the shared binding coupling and charge load into both kaon rows
+  is proved in HadronConstants (`kaon_content_eq_shared_add`, `kaon_rebooked_boundary*`), but it
+  changes the K⁰/K⁺ rest values, so it is recorded and not committed. Open: commit or reject that
+  value change, the owner/price of the residual `D(σ−π)+1/√2` content term, and the s̄
+  direction-register service word. Λ remains open.

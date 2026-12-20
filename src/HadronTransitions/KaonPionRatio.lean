@@ -18,7 +18,7 @@ two channels cancel, so no margin enters:
 
 On E8, `|V_us|/|V_ud| = s₁₂/c₁₂` (`c₁₃` cancels) with `s₁₂ = π/14`, and
 `f_K/f_π = 1890/1593 = 70/59` exactly (both are `v` over a count). The ratio is
-`1.321676…`; without `|V_ud|²` on the pion it would be `6%` lower again.
+`1.318922…`; without `|V_ud|²` on the pion it would be `6%` lower again.
 -/
 
 noncomputable section
@@ -47,41 +47,20 @@ lemma phase_bounds {m M r1 r2 lo hi : ℝ} (hM : 0 < M) (hm1 : r1 * M < m) (hm2 
   exact ⟨by linarith, by linarith⟩
 
 lemma meson_masses :
-    (967.79222 : ℝ) < CompositeMasses.kaonPlus ∧ CompositeMasses.kaonPlus < 967.79231 ∧
+    (966.10031 : ℝ) < CompositeMasses.kaonPlus ∧ CompositeMasses.kaonPlus < 966.10032 ∧
     (273.13248 : ℝ) < CompositeMasses.pionPlus ∧ CompositeMasses.pionPlus < 273.132483 := by
   have hK := CompositeMasses.kaonPlus_mev_value
   have hP := CompositeMasses.pionPlus_mev_value
-  have hme : E8Substrate.SIUnits.electronMassMeV = (0.51099895069 : ℝ) := by
-    norm_num [E8Substrate.SIUnits.electronMassMeV]
-  simp only [ParticleAction.SharedUnits.me, hme] at hK hP
-  have hc : (0 : ℝ) < 0.51099895069 := by norm_num
-  constructor
-  · have hlo : (494.54081 : ℝ) / 0.51099895069 < CompositeMasses.kaonPlus :=
-      (div_lt_iff₀ hc).2 hK.1
-    have hn : (967.79222 : ℝ) < (494.54081 : ℝ) / 0.51099895069 := by norm_num
-    linarith
-  · constructor
-    · have hhi : CompositeMasses.kaonPlus < (494.54085 : ℝ) / 0.51099895069 :=
-        (lt_div_iff₀ hc).2 hK.2
-      have hn : (494.54085 : ℝ) / 0.51099895069 < 967.79231 := by norm_num
-      linarith
-    · constructor
-      · have hlo : (139.570411 : ℝ) / 0.51099895069 < CompositeMasses.pionPlus :=
-          (div_lt_iff₀ hc).2 hP.1
-        have hn : (273.13248 : ℝ) < (139.570411 : ℝ) / 0.51099895069 := by norm_num
-        linarith
-      · have hhi : CompositeMasses.pionPlus < (139.570412 : ℝ) / 0.51099895069 :=
-          (lt_div_iff₀ hc).2 hP.2
-        have hn : (139.570412 : ℝ) / 0.51099895069 < 273.132483 := by norm_num
-        linarith
+  simp only [ParticleAction.SharedUnits.me, E8Substrate.SIUnits.electronMassMeV] at hK hP
+  exact ⟨by linarith [hK.1], by linarith [hK.2], by linarith [hP.1], by linarith [hP.2]⟩
 
 lemma kaon_phase :
-    (0.910791390 : ℝ) <
+    (0.910485988 : ℝ) <
       (1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 ∧
-    (1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 < 0.910791415 := by
+    (1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 < 0.910485997 := by
   obtain ⟨k1, k2, -, -⟩ := meson_masses
   have hm := ParticleConstants.Values.muon_value
-  exact phase_bounds (r1 := 0.21364942) (r2 := 0.21364945) (by linarith) (by linarith)
+  exact phase_bounds (r1 := 0.21402360) (r2 := 0.21402361) (by linarith) (by linarith)
     (by linarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 lemma pion_phase :
@@ -139,9 +118,9 @@ theorem kaonPionWidthRatio_eq :
   generalize (1 - (ParticleConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 = B at hFP ⊢
   field_simp
 
-/-- **E8 `Γ(K→μν)/Γ(π→μν)` is between `1.321675` and `1.321677`.** -/
+/-- **E8 `Γ(K→μν)/Γ(π→μν)` is between `1.318922` and `1.318923`.** -/
 theorem kaonPionWidthRatio_bounds :
-    (1.321675 : ℝ) < kaonPionWidthRatio ∧ kaonPionWidthRatio < 1.321677 := by
+    (1.318922 : ℝ) < kaonPionWidthRatio ∧ kaonPionWidthRatio < 1.318923 := by
   rw [kaonPionWidthRatio_eq]
   -- `(s₁₂/c₁₂)² = s₁₂²/(1 − s₁₂²)`, `s₁₂² = π²/196`
   have hp1 : (3.14159265358979 : ℝ) < Real.pi := by linarith [Real.pi_gt_d20]
@@ -163,39 +142,39 @@ theorem kaonPionWidthRatio_bounds :
   -- mass ratio
   obtain ⟨k1, k2, p1, p2⟩ := meson_masses
   have hPpos : (0 : ℝ) < CompositeMasses.pionPlus := by linarith
-  have hM1 : (967.79222 / 273.132483 : ℝ) < CompositeMasses.kaonPlus / CompositeMasses.pionPlus := by
+  have hM1 : (966.10031 / 273.132483 : ℝ) < CompositeMasses.kaonPlus / CompositeMasses.pionPlus := by
     rw [div_lt_div_iff₀ (by norm_num) hPpos]; nlinarith
-  have hM2 : CompositeMasses.kaonPlus / CompositeMasses.pionPlus < (967.79231 / 273.13248 : ℝ) := by
+  have hM2 : CompositeMasses.kaonPlus / CompositeMasses.pionPlus < (966.10032 / 273.13248 : ℝ) := by
     rw [div_lt_div_iff₀ hPpos (by norm_num)]; nlinarith
   -- phase-space ratio
   obtain ⟨fk1, fk2⟩ := kaon_phase
   obtain ⟨fp1, fp2⟩ := pion_phase
   have hFPpos : (0 : ℝ) < (1 - (ParticleConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 := by linarith
-  have hQ1 : (0.910791390 / 0.182254114 : ℝ) <
+  have hQ1 : (0.910485988 / 0.182254114 : ℝ) <
       (1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 /
         (1 - (ParticleConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 := by
     rw [div_lt_div_iff₀ (by norm_num) hFPpos]; nlinarith
   have hQ2 : (1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 /
         (1 - (ParticleConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 <
-      (0.910791415 / 0.182254087 : ℝ) := by
+      (0.910485997 / 0.182254087 : ℝ) := by
     rw [div_lt_div_iff₀ hFPpos (by norm_num)]; nlinarith
   -- assemble
   have hTpos : (0 : ℝ) < (ParticleTransfer.CKM.s12 / ParticleTransfer.CKM.c12) ^ 2 := by linarith
   have hMpos : (0 : ℝ) < CompositeMasses.kaonPlus / CompositeMasses.pionPlus := by
-    linarith [show (0 : ℝ) < 967.79222 / 273.132483 by norm_num]
+    linarith [show (0 : ℝ) < 966.10031 / 273.132483 by norm_num]
   have hQpos : (0 : ℝ) < (1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 /
       (1 - (ParticleConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 := by
-    linarith [show (0 : ℝ) < 0.910791390 / 0.182254114 by norm_num]
+    linarith [show (0 : ℝ) < 0.910485988 / 0.182254114 by norm_num]
   have l1 := mul_lt_mul'' hT1 hM1 (by norm_num) (by norm_num)
   have l2 := mul_lt_mul'' l1 hQ1 (by norm_num) (by norm_num)
   have u1 := mul_lt_mul'' hT2 hM2 hTpos.le hMpos.le
   have u2 := mul_lt_mul'' u1 hQ2 (mul_pos hTpos hMpos).le hQpos.le
-  have nlo : (1.321675 : ℝ) < (1890 / 1593) ^ 2 *
-      ((0.05302521584038 : ℝ) * (967.79222 / 273.132483) * (0.910791390 / 0.182254114)) := by
+  have nlo : (1.318922 : ℝ) < (1890 / 1593) ^ 2 *
+      ((0.05302521584038 : ℝ) * (966.10031 / 273.132483) * (0.910485988 / 0.182254114)) := by
     norm_num
   have nhi : (1890 / 1593 : ℝ) ^ 2 *
-      ((0.05302521584040 : ℝ) * (967.79231 / 273.13248) * (0.910791415 / 0.182254087)) <
-        1.321677 := by
+      ((0.05302521584040 : ℝ) * (966.10032 / 273.13248) * (0.910485997 / 0.182254087)) <
+        1.318923 := by
     norm_num
   constructor <;> nlinarith [l2, u2, nlo, nhi]
 

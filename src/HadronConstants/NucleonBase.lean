@@ -20,7 +20,7 @@ def footprint (n : Nucleon) : Footprint :=
     toll := p.tollLegs
     margin := if p.marginDivisor = 1 then -1 else 0
     residual := covering x + reference x + boundary x p +
-      (if p.marginDivisor = 1 then 0 else margin p) + p.bindingCoupling }
+      (if p.marginDivisor = 1 then 0 else margin p) }
 
 theorem row_eq_cost (n : Nucleon) : row n.toComposite = cost (footprint n) := by
   have hc : Closes n.toComposite := by cases n; exact proton_closes; exact neutron_closes

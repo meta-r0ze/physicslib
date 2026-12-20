@@ -625,13 +625,13 @@ def kaon0Overhead : ℝ :=
   (CompositeMasses.kaon0 - 7 * (Real.pi * (E8Substrate.E8Values.Delta : ℝ))) /
     (E8Substrate.E8Values.Delta : ℝ)
 
-private theorem kaon0_coarse : (962 : ℝ) < CompositeMasses.kaon0 ∧
-    CompositeMasses.kaon0 < 963 := by
+private theorem kaon0_coarse : (973 : ℝ) < CompositeMasses.kaon0 ∧
+    CompositeMasses.kaon0 < 974 := by
   have hm : HadronConstants.CompositeMasses.me = (0.51099895069 : ℝ) := rfl
   have hk := CompositeMasses.kaon0_mev_value
-  have h1 : (491.73030 : ℝ) < CompositeMasses.kaon0 * (0.51099895069 : ℝ) := by
+  have h1 : (497.612411 : ℝ) < CompositeMasses.kaon0 * (0.51099895069 : ℝ) := by
     simpa [hm] using hk.1
-  have h2 : CompositeMasses.kaon0 * (0.51099895069 : ℝ) < 491.73036 := by
+  have h2 : CompositeMasses.kaon0 * (0.51099895069 : ℝ) < 497.612412 := by
     simpa [hm] using hk.2
   constructor <;> nlinarith
 

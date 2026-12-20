@@ -12,10 +12,10 @@ Open work is in [TODO](TODO.md).
 | `ClosedHold` | `admitted_covers`, bounded `regulates_forced`, cone cardinality | physical displacement law and owned surface; zero flux alone is insufficient |
 | `PionExecution` | open-cover obstruction (`open_cover_not_coherent`, `pion0_cover_not_coherent`), derived light open q q̄ binding (`openPairBinding`, coherent; coupling `ChannelShares.unitShare`), two-part common clock, induced π⁰ whole (`pion0_linked`, `pion0_pillars`) and persistence (`pion0_persists`) | PM-5 one symmetric flip per cycle; K strange service word |
 | `MesonInventory` | π⁰ refresh inventory (`pion0Cycle`, `pion0_inventory`: 2 mode visits per tick, binding account, empty interface account); π⁺ execution on the same parts/binding plus one interface line (`pionPlusExecution`, `pionPlus_linked`, `pionPlus_pillars`, `pionPlus_persists`); line billing and clock preservation (`lineCycle_*`); nine-colour-return local update (`colourRefreshWord`, `colourRefresh_registered_card`, `colourReturnCycle_fits`, `colourReturnCycle_slots_at_least_three`) | timing slots of the nine returns and whether the refresh landing is the ninth paid return or the refresh event |
-| `KaonExecution` | seven-line K⁺ and K⁰ executions (`kaonPlusExecution`, `kaon0Execution`: `lineExecution` on `lineClock`, induced whole, pillars, persistence); derived strange-exchange binding (`strangeExchangeBinding`, coupling `ChannelShares.halfTurnShare = CKM.s12`, coherent); kaon refresh inventory and interface-line account (`kaonCycle`, `kaonPartVisits`, `kaonBindingOps`, `kaonInterfaceOps`); held-reading valid-return derivation (`kaon_held_valid_returns`: orientation and s̄ direction register do not separate colour; still 9 colour returns) | split of the seven line indices into χ base vs σ register; s̄ direction-register local service word; Λ content/binding services |
+| `KaonExecution` | seven-line K⁺ and K⁰ executions (`kaonPlusExecution`, `kaon0Execution`: `lineExecution` on `lineClock`, induced whole, pillars, persistence); derived strange-exchange binding (`strangeExchangeBinding`, coupling `ChannelShares.halfTurnShare = CKM.s12`, coherent); kaon refresh inventory and interface-line account (`kaonCycle`, `kaonPartVisits`, `kaonBindingOps`, `kaonInterfaceOps`); held-reading valid-return derivation (`kaon_held_valid_returns`: orientation and s̄ direction register do not separate colour; still 9 colour returns) | owner/price of the re-booked kaon content residual; value change of consistent kaon re-booking not committed; s̄ direction-register local service word; Λ |
 | `NucleonInterface` | conditional cone allocation, phase partition and capacity bound; label identities; zero-incident transfer | light parameters, capacity and rest calibration |
 | `InterfaceBilling` | bounded-debt phase bill, sharp line capacity and clock-preserving interface visits | independent lines and local service realization |
-| `NucleonInventory` | mode and cover steps, ranked local attribution and partition | stream synchronization, extra service word and prices; content per extra light d is half the owned σ+χ support |
+| `NucleonInventory` | mode and cover steps, ranked local attribution and partition | stream synchronization, extra service word and prices |
 | `EventPassages` | owner/constituent passage counts and conditional event probabilities | physical crossing admission and independent weights |
 
 The execution exposes switches and cover returns. The prices for the hold,
@@ -129,13 +129,15 @@ and whether the refresh landing is the ninth paid return or the refresh event,
 are the remaining premises. K uses the seven-line `lineExecution` and the
 strange-exchange binding `strangeExchangeBinding` (half-turn share `π/14`);
 its inventory has seven line owners, a binding owner and one interface line.
-The K⁺ charged line alone cannot carry `kaonPlusOverhead`. Both kaon rows share the binding
-coupling `−χ·halfTurnShare = −χ·J.re` and the open charge load; the per-extra-light-d content is
-half the owned `σ+χ` support (`contentPerExtraLightD`: K⁰ 3.5, K⁺ 0; N 3.5, π 0), with the old
-four free coefficients deleted. The line-index split, s̄ direction-register service word, repair
-domains, Toll currency and independent pair-spin ownership remain open. For the line-bearing
-kaon, `kaon_held_valid_returns` checks the held orientation and the s̄ direction register:
-neither separates colour states, so the charged term remains nine.
+The K⁺ charged line alone cannot carry `kaonPlusOverhead`; K's content
+difference splits into `−χ·J.re` (binding coupling), `chargedReturns` (the
+interface line), and the unowned `D(σ−π)+1/√2` term (`kaonContentResidual`,
+HadronConstants `kaon_content_owner_decomp`). The content slope, residual
+owner, repair domains, Toll currency and independent pair-spin ownership remain open.
+For the line-bearing kaon, `kaon_held_valid_returns` checks the held orientation and the s̄
+direction register: neither separates colour states, so the charged term remains nine; the
+consistent re-booking of the two kaon rows (shared binding and charge load in both) is proved in
+HadronConstants and would change the K⁰/K⁺ rest values, so it is recorded but not committed.
 
 ## Numbers to keep in view
 

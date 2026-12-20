@@ -18,14 +18,12 @@ electromagnetic (`α²`) or weak (`G_F²`). This module reads the class from lab
 `pion0_ee_em`, `pion0_gammagamma_em`, `pionPlus_enu_weak`, `kaonPlus_enu_weak`,
 `pionPlus_munu_weak`, `neutron_beta_weak`, `kaonPlus_pipi_weak`: the classes of allowed channels
 (each also proved allowed, `ParticleDecay`). `ChannelClass.rank` and `FastestClass` order them;
-`pion0_fastest` proves π⁰'s fastest class is electromagnetic. `pionPlus_fastest`: π⁺ is the
-lightest species carrying light flavor (`pionPlus_le_light`), so a flavor-keeping final needs a
-product at least as heavy as the parent (`flavored_product`) and every allowed channel is weak.
-`kaonPlus_fastest`: a strange final is K⁺ itself (too heavy) or the lighter K⁰
-(`kaon_strange_cases`), and the K⁰ branch is ruled out by charge, lepton number and the residual
-mass budget. `kaon0_fastest`, `neutron_fastest`: the kept strange count (K⁰) or the baryon
-number (n) needs the parent itself (too heavy) or K⁺ / the proton, whose up quarks no species
-cancels (`up_nonneg`). The Δ (strong) is not a `Species`.
+`pion0_fastest` proves π⁰'s fastest class is electromagnetic. `pionPlus_fastest`, `kaonPlus_fastest`:
+π⁺ and K⁺ are the lightest species carrying light and strange flavor (`pionPlus_le_light`,
+`kaonPlus_le_strange`), so a flavor-keeping final needs a product at least as heavy as the parent
+(`flavored_product`) and every allowed channel is weak. `kaon0_fastest`, `neutron_fastest`: the
+kept strange count (K⁰) or the baryon number (n) needs the parent itself (too heavy) or K⁺ / the
+proton, whose up quarks no species cancels (`up_nonneg`). The Δ (strong) is not a `Species`.
 -/
 
 open HadronSubstrate HadronConstants
@@ -264,91 +262,15 @@ theorem pionPlus_le_light (s : Species) (h : lightFlavored s = true) :
          unfold HadronConstants.CompositeMasses.me E8Substrate.SIUnits.electronMassMeV at hk
          nlinarith [hk.1, HadronConstants.CompositeMasses.pionPlus_value.2])
 
-/-- The strange-flavored species are exactly K⁺ and K⁰. With the derived kaon rows K⁰
-is lighter than K⁺, so no "K⁺ is lightest strange" order lemma is available. -/
-theorem kaon_strange_cases (s : Species) (h : strangeFlavored s = true) :
-    s = .kaonPlus ∨ s = .kaon0 := by
-  cases s <;> simp [strangeFlavored] at h ⊢
-
-/-- Two distinct members contribute both masses to a product list's total mass. -/
-private theorem two_mass_le_pMass {a b : Species} (hab : a ≠ b) :
-    ∀ ls : List Species, a ∈ ls → b ∈ ls →
-      Species.mass a + Species.mass b ≤ pMass ls := by
-  intro ls
-  induction ls with
-  | nil => simp
-  | cons x xs ih =>
-      intro ha hb
-      rw [pMass]
-      simp only [List.map_cons, List.sum_cons]
-      rcases List.mem_cons.mp ha with rfl | ha'
-      · have hbx : b ∈ xs := by
-          rcases List.mem_cons.mp hb with hEq | hb'
-          · exact (hab hEq.symm).elim
-          · exact hb'
-        have hble : Species.mass b ≤ pMass xs := le_pMass_of_mem b xs hbx
-        have hble' : Species.mass b ≤ (xs.map Species.mass).sum := by
-          simpa [pMass] using hble
-        linarith
-      · rcases List.mem_cons.mp hb with rfl | hb'
-        · have hale : Species.mass a ≤ pMass xs := le_pMass_of_mem a xs ha'
-          have hale' : Species.mass a ≤ (xs.map Species.mass).sum := by
-            simpa [pMass] using hale
-          linarith
-        · have ihle := ih ha' hb'
-          have ihle' : Species.mass a + Species.mass b ≤ (xs.map Species.mass).sum := by
-            simpa [pMass] using ihle
-          have hnon : 0 ≤ Species.mass x := mass_nonneg x
-          linarith
-
-/-- Species whose mass is below six electron masses are photons, electrons, positrons or
-massless neutrinos. -/
-private theorem small_final_species (s : Species) (hs : Species.mass s < 6) :
-    s = .photon ∨ s = .electron ∨ s = .positron ∨ s = .neutrino ∨ s = .antineutrino := by
-  have hk0 : (6 : ℝ) < HadronConstants.CompositeMasses.kaon0 := by
-    have hk := HadronConstants.CompositeMasses.kaon0_mev_value
-    unfold HadronConstants.CompositeMasses.me E8Substrate.SIUnits.electronMassMeV at hk
-    nlinarith [hk.1]
-  cases s <;> simp [Species.mass] at hs ⊢
-  · exfalso; linarith [HadronConstants.CompositeMasses.proton_value.1]
-  · exfalso; linarith [HadronConstants.CompositeMasses.neutron_value.1]
-  · exfalso; linarith [ParticleConstants.Values.muon_value.1]
-  · exfalso; linarith [ParticleConstants.Values.muon_value.1]
-  · exfalso; linarith [ParticleConstants.Values.tau_value.1]
-  · exfalso; linarith [HadronConstants.CompositeMasses.pion0_value.1]
-  · exfalso; linarith [HadronConstants.CompositeMasses.pionPlus_value.1]
-  · exfalso; linarith [hk0]
-  · exfalso; linarith [HadronConstants.CompositeMasses.kaonPlus_value.1]
-
-/-- On a final list of photons, electrons, positrons and neutral kaons, charge is the
-negative of lepton number. -/
-private theorem charge_eq_neg_lepton_of_small (ds : List Species)
-    (h : ∀ s ∈ ds, s = .photon ∨ s = .electron ∨ s = .positron ∨ s = .kaon0) :
-    pCharge ds = -pLepton ds := by
-  induction ds with
-  | nil => simp [pCharge, pLepton]
-  | cons a as ih =>
-      have ha := h a (by simp)
-      have has : ∀ s ∈ as, s = .photon ∨ s = .electron ∨ s = .positron ∨ s = .kaon0 :=
-        fun s hs => h s (by simp [hs])
-      have hih := ih has
-      have hih' : (as.map Species.charge).sum = -(as.map Species.lepton).sum := by
-        simpa [pCharge, pLepton] using hih
-      rcases ha with rfl | rfl | rfl | rfl
-      · have hc : Species.charge .photon = 0 := by decide +kernel
-        have hl : Species.lepton .photon = 0 := by decide +kernel
-        simp [pCharge, pLepton, List.map_cons, List.sum_cons, hc, hl, hih']
-      · have hc : Species.charge .electron = -1 := by decide +kernel
-        have hl : Species.lepton .electron = 1 := by decide +kernel
-        simp [pCharge, pLepton, List.map_cons, List.sum_cons, hc, hl, hih']
-        ring
-      · have hc : Species.charge .positron = 1 := by decide +kernel
-        have hl : Species.lepton .positron = -1 := by decide +kernel
-        simp [pCharge, pLepton, List.map_cons, List.sum_cons, hc, hl, hih']
-        ring
-      · have hc : Species.charge .kaon0 = 0 := by decide +kernel
-        have hl : Species.lepton .kaon0 = 0 := by decide +kernel
-        simp [pCharge, pLepton, List.map_cons, List.sum_cons, hc, hl, hih']
+/-- **K⁺ is the lightest strange-flavored species.** -/
+theorem kaonPlus_le_strange (s : Species) (h : strangeFlavored s = true) :
+    Species.mass .kaonPlus ≤ Species.mass s := by
+  cases s <;> simp [strangeFlavored, Species.mass] at h ⊢
+  all_goals
+    first
+      | (have hk := HadronConstants.CompositeMasses.kaon0_mev_value
+         unfold HadronConstants.CompositeMasses.me E8Substrate.SIUnits.electronMassMeV at hk
+         nlinarith [hk.1, HadronConstants.CompositeMasses.kaonPlus_value.2])
 
 /-- **A kept flavor needs a product that carries it.** -/
 theorem flavored_product {p : Species} {ds : List Species} {g : E8Substrate.Generation}
@@ -408,59 +330,9 @@ theorem kaonPlus_fastest : FastestClass .kaonPlus .weak := by
     have hf : strangeFlavored d = true := by
       by_contra hne
       exact hd0 (strange_zero d (by simpa using hne) w)
-    rcases kaon_strange_cases d hf with rfl | rfl
-    · have h2 := le_pMass_of_mem .kaonPlus ds hd
-      linarith [decay_lighter hdec]
-    · -- K⁰ is lighter than K⁺, so rule this branch out by charge, lepton number and
-      -- the residual mass budget.
-      have hln : ¬ hasNeutrino ds = true := fun hn => hweak (Or.inl hn)
-      have hneuFalse : hasNeutrino ds = false := by
-        cases h : hasNeutrino ds with
-        | false => rfl
-        | true => exact (hln h).elim
-      have hnoNeu : Species.neutrino ∉ ds := by
-        intro hmem
-        have hc : ds.contains .neutrino = true := List.contains_iff_mem.mpr hmem
-        have : hasNeutrino ds = true := by
-          simp [hasNeutrino]
-          exact Or.inl hmem
-        exact hln this
-      have hnoAnti : Species.antineutrino ∉ ds := by
-        intro hmem
-        have hc : ds.contains .antineutrino = true := List.contains_iff_mem.mpr hmem
-        have : hasNeutrino ds = true := by
-          simp [hasNeutrino]
-          exact Or.inr hmem
-        exact hln this
-      have hgap : Species.mass .kaonPlus - Species.mass .kaon0 < 6 := by
-        have hk := HadronConstants.CompositeMasses.kaon0_mev_value
-        unfold HadronConstants.CompositeMasses.me E8Substrate.SIUnits.electronMassMeV at hk
-        have hp := HadronConstants.CompositeMasses.kaonPlus_value
-        simp [Species.mass]
-        nlinarith [hk.2, hp.1]
-      have hsmall : ∀ x ∈ ds, x = .photon ∨ x = .electron ∨ x = .positron ∨ x = .kaon0 := by
-        intro x hx
-        by_cases hx0 : x = .kaon0
-        · exact Or.inr (Or.inr (Or.inr hx0))
-        · have hsum := two_mass_le_pMass (a := .kaon0) (b := x)
-            (fun hEq => hx0 hEq.symm) ds hd hx
-          have hlt := decay_lighter hdec
-          have hxmass : Species.mass x < 6 := by
-            simp [Species.mass] at hsum hlt hgap ⊢
-            linarith
-          rcases small_final_species x hxmass with rfl | rfl | rfl | rfl | rfl
-          · exact Or.inl rfl
-          · exact Or.inr (Or.inl rfl)
-          · exact Or.inr (Or.inr (Or.inl rfl))
-          · exact (hnoNeu hx).elim
-          · exact (hnoAnti hx).elim
-      have hch := charge_eq_neg_lepton_of_small ds hsmall
-      have hc := decay_charge hdec
-      have hl := decay_lepton hdec
-      have hchp : Species.charge .kaonPlus = 1 := by decide +kernel
-      have hlep : Species.lepton .kaonPlus = 0 := by decide +kernel
-      rw [hc, hl, hchp, hlep] at hch
-      norm_num at hch
+    have h1 := kaonPlus_le_strange d hf
+    have h2 := le_pMass_of_mem d ds hd
+    linarith [decay_lighter hdec]
 
 /-! ## K⁰ and the neutron: a second flavor closes the case -/
 

@@ -88,20 +88,20 @@ theorem kaonPhaseSpaceFactor_bounds :
   have hp := kaonPlus_value
   have hm := muon_value
   have hpos : (0 : ℝ) < kaonPlus := lt_trans (by norm_num) hp.1
-  have hr1 : (0.2136 : ℝ) < muon / kaonPlus := by
+  have hr1 : (0.2138 : ℝ) < muon / kaonPlus := by
     rw [lt_div_iff₀ hpos]; nlinarith [hm.1, hp.2]
-  have hr2 : muon / kaonPlus < (0.2137 : ℝ) := by
+  have hr2 : muon / kaonPlus < (0.2141 : ℝ) := by
     rw [div_lt_iff₀ hpos]; nlinarith [hm.2, hp.1]
   constructor
-  · nlinarith [sq_nonneg (muon / kaonPlus - 0.2136),
-      sq_nonneg (0.2137 - muon / kaonPlus)]
-  · have hsqlo : (0.0456 : ℝ) < (muon / kaonPlus) ^ 2 := by
-      nlinarith [sq_nonneg (muon / kaonPlus - 0.2136), hr1]
-    have hsqhi : (muon / kaonPlus) ^ 2 < (0.0457 : ℝ) := by
-      nlinarith [sq_nonneg (0.2137 - muon / kaonPlus), hr2]
+  · nlinarith [sq_nonneg (muon / kaonPlus - 0.2138),
+      sq_nonneg (0.2141 - muon / kaonPlus)]
+  · have hsqlo : (0.0457 : ℝ) < (muon / kaonPlus) ^ 2 := by
+      nlinarith [sq_nonneg (muon / kaonPlus - 0.2138), hr1]
+    have hsqhi : (muon / kaonPlus) ^ 2 < (0.04584 : ℝ) := by
+      nlinarith [sq_nonneg (0.2141 - muon / kaonPlus), hr2]
     nlinarith [hsqlo, hsqhi,
-      sq_nonneg (1 - (muon / kaonPlus) ^ 2 - 0.9543),
-      sq_nonneg (0.9544 - (1 - (muon / kaonPlus) ^ 2))]
+      sq_nonneg (1 - (muon / kaonPlus) ^ 2 - 0.9541),
+      sq_nonneg (0.9543 - (1 - (muon / kaonPlus) ^ 2))]
 
 set_option maxHeartbeats 800000 in
 set_option linter.unusedTactic false in
@@ -133,7 +133,7 @@ theorem kaonWidthE8_bounds :
   have hV2lo : (0.2242 : ℝ) ^ 2 < vusE8 ^ 2 := by nlinarith [hV.1, hV.2]
   have hV2hi : vusE8 ^ 2 < (0.2245 : ℝ) ^ 2 := by nlinarith [hV.1, hV.2]
   have hprodlo :
-      (3.04e-12 : ℝ)^2 * (302.47:ℝ)^2 * 967.7921 * (206.7682722:ℝ)^2 * 0.910 *
+      (3.04e-12 : ℝ)^2 * (302.47:ℝ)^2 * 966 * (206.7682722:ℝ)^2 * 0.910 *
           (0.2242:ℝ)^2 <
         (E8Constants.Values.fermi 1)^2 * kaonDecayConstantE8^2 * kaonPlus * muon^2 *
           (1 - (muon / kaonPlus)^2)^2 * vusE8^2 := by
@@ -143,7 +143,7 @@ theorem kaonWidthE8_bounds :
   have hprodhi :
       (E8Constants.Values.fermi 1)^2 * kaonDecayConstantE8^2 * kaonPlus * muon^2 *
           (1 - (muon / kaonPlus)^2)^2 * vusE8^2 <
-        (3.05e-12 : ℝ)^2 * (302.48:ℝ)^2 * 967.7924 * (206.7682723:ℝ)^2 * 0.911 *
+        (3.05e-12 : ℝ)^2 * (302.48:ℝ)^2 * 967 * (206.7682723:ℝ)^2 * 0.911 *
           (0.2245:ℝ)^2 := by
     gcongr <;> first
       | exact hF2hi | exact hf2hi | exact hp.2 | exact hm2hi | exact hfac.2 | exact hV2hi

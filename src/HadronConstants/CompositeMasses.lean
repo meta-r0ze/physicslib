@@ -24,31 +24,35 @@ def protonWith (k j : ℕ) : ℝ :=
 def neutronWith (k j : ℕ) : ℝ :=
   row Composite.neutron { proposed Composite.neutron with tollLegs := k, marginDivisor := j }
 
-local macro "reduce_mass" : tactic => `(tactic| simp [proton, neutron, pion0, pionPlus, kaon0, kaonPlus, row, template, hold,
+local macro "reduce_mass" : tactic => `(tactic| simp only [proton, neutron, pion0, pionPlus, kaon0, kaonPlus, row, template, hold,
     covering, lineCost, strangeStep, rest, reference, binding, margin, chargedReturns_proton,
     chargedReturns_pionPlus, chargedReturns_kaonPlus, Int.cast_sub, Int.cast_natCast, Int.cast_zero, boundary, proposed, inverseD,
-    E8Substrate.tollTerm_val, E8Substrate.marginTerm_val,
     proton_closes, neutron_closes, pion0_open, pionPlus_open, kaon0_open, kaonPlus_open,
     charged_switches.1, charged_switches.2.1, charged_switches.2.2.1, charged_switches.2.2.2.1,
     charged_switches.2.2.2.2.1, charged_switches.2.2.2.2.2, lineParts_proton, lineParts_neutron,
-    lineParts_pion0, lineParts_pionPlus, lineParts_kaon0, lineParts_kaonPlus,
-    contentPerExtraLightD,
+    lineParts_pion0, lineParts_pionPlus, lineParts_kaon0, lineParts_kaonPlus, one_ne_zero,
     ChannelShares.unitShare, ChannelShares.halfTurnShare, ChannelShares.quarkChannels_eq,
-    CausalCone.causalCone_eq_sq, Nat.cast_pow, Nat.cast_zero, Nat.cast_one,
+    CausalCone.causalCone_eq_sq, Nat.cast_pow, ↓reduceIte, Nat.cast_zero, Nat.cast_one,
     zero_mul, one_mul, div_zero, div_one, sub_zero, add_zero, zero_add])
 
 theorem pion0_pos : 0 < pion0 := by
   reduce_mass
+  simp only [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.nu_eq]
   have hg := g_b
   linarith
 
 theorem kaon0_pos : 0 < kaon0 := by
   reduce_mass
-  have hg := g_b; have hp := pi_b; have ha := a_b
-  nlinarith [hg.1, hp.1.le, ha.1.le]
+  simp only [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.D_eq]
+  have hg := g_b; have hp := pi_b
+  linarith
 
 theorem kaonPlus_pos : 0 < kaonPlus := by
   reduce_mass
+  simp only [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.D_eq]
   have hg := g_b; have hp := pi_b; have ha := a_b
   have hs : (0.7071067811 : ℝ) < 1 / Real.sqrt 2 ∧ 1 / Real.sqrt 2 < 0.7071067812 := by
     have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
@@ -61,14 +65,18 @@ theorem kaonPlus_pos : 0 < kaonPlus := by
 theorem proton_value : 1836.152673444 < proton ∧ proton < 1836.152673445 := by
   have hp := pi_b; have ha := a_b
   reduce_mass
+  simp only [E8Substrate.tollTerm_val, E8Substrate.marginTerm_val, E8Substrate.E8Values.Delta_eq, E8Substrate.E8Values.D_eq,
+    E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq]
   constructor <;> nlinarith [hp.1, hp.2, ha.1, ha.2]
 
 theorem neutron_value : 1838.6836620 < neutron ∧ neutron < 1838.6836621 := by
   have hp := pi_b
   reduce_mass
+  simp only [E8Substrate.tollTerm_val, E8Substrate.marginTerm_val, E8Substrate.E8Values.Delta_eq, E8Substrate.E8Values.D_eq,
+    E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq]
   constructor <;> nlinarith [hp.1, hp.2]
 
-theorem kaonPlus_value : (967.7921 : ℝ) < kaonPlus ∧ kaonPlus < 967.7924 := by
+theorem kaonPlus_value : (966 : ℝ) < kaonPlus ∧ kaonPlus < (967 : ℝ) := by
   have hg := g_b; have hp := pi_b; have ha := a_b
   have hs : (0.7071067811 : ℝ) < 1 / Real.sqrt 2 ∧ 1 / Real.sqrt 2 < 0.7071067812 := by
     have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
@@ -77,12 +85,16 @@ theorem kaonPlus_value : (967.7921 : ℝ) < kaonPlus ∧ kaonPlus < 967.7924 := 
     · rw [lt_div_iff₀ hpos]; nlinarith
     · rw [div_lt_iff₀ hpos]; nlinarith
   reduce_mass
+  simp only [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.D_eq]
   constructor <;> nlinarith [hg.1, hg.2, hp.1, hp.2, hs.1, hs.2, ha.1, ha.2]
 
 /-- Direct two-sided enclosure of the neutral pion in `m_e` units. -/
 theorem pion0_value : (264.1 : ℝ) < pion0 ∧ pion0 < (264.2 : ℝ) := by
   have hg := g_b; have ha := a_b
   reduce_mass
+  simp only [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.nu_eq]
   constructor <;> nlinarith [hg.1, hg.2, ha.1, ha.2]
 
 /-! ## Masses in MeV and the proton radius (`m_e`, `ħc` as unit inputs)
@@ -95,12 +107,16 @@ theorem pion0_mev_value : (134.977014 : ℝ) < pion0 * me ∧ pion0 * me < 134.9
   have hg := g_b
   unfold me E8Substrate.SIUnits.electronMassMeV
   reduce_mass
+  simp only [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.nu_eq]
   constructor <;> nlinarith [hg.1, hg.2]
 
 /-- The charged pion in `m_e` units. -/
 theorem pionPlus_value : (273.1 : ℝ) < pionPlus ∧ pionPlus < 273.2 := by
   have hg := g_b; have ha := a_b
   reduce_mass
+  simp only [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.D_eq]
   constructor <;> nlinarith [hg.1, hg.2, ha.1, ha.2]
 
 /-- E8 charged pion in MeV: `139.5704112…`. -/
@@ -108,18 +124,22 @@ theorem pionPlus_mev_value : (139.570411 : ℝ) < pionPlus * me ∧ pionPlus * m
   have hg := g_b; have ha := a_b
   unfold me E8Substrate.SIUnits.electronMassMeV
   reduce_mass
+  simp only [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.D_eq]
   constructor <;> nlinarith [hg.1, hg.2, ha.1, ha.2]
 
-/-- E8 neutral kaon in MeV: `491.73033…` (derived after shared kaon re-booking). -/
-theorem kaon0_mev_value : (491.73030 : ℝ) < kaon0 * me ∧ kaon0 * me < 491.73036 := by
-  have hg := g_b; have hp := pi_b; have ha := a_b
+/-- E8 neutral kaon in MeV: `497.61241…`. -/
+theorem kaon0_mev_value : (497.612411 : ℝ) < kaon0 * me ∧ kaon0 * me < 497.612412 := by
+  have hg := g_b; have hp := pi_b
   unfold me E8Substrate.SIUnits.electronMassMeV
   reduce_mass
-  constructor <;> nlinarith [hg.1, hg.2, hp.1, hp.2, ha.1, ha.2]
+  simp only [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.D_eq,
+    E8Substrate.E8Values.nu_eq]
+  constructor <;> nlinarith [hg.1, hg.2, hp.1, hp.2]
 
-/-- E8 charged kaon in MeV: `494.54083…` (derived after shared kaon re-booking). -/
+/-- E8 charged kaon in MeV: `493.67624…`. -/
 theorem kaonPlus_mev_value :
-    (494.54081 : ℝ) < kaonPlus * me ∧ kaonPlus * me < 494.54085 := by
+    (493.676245 : ℝ) < kaonPlus * me ∧ kaonPlus * me < 493.676246 := by
   have hg := g_b; have hp := pi_b; have ha := a_b
   have hs : (0.7071067811 : ℝ) < 1 / Real.sqrt 2 ∧ 1 / Real.sqrt 2 < 0.7071067812 := by
     have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
@@ -129,6 +149,7 @@ theorem kaonPlus_mev_value :
     · rw [div_lt_iff₀ hpos]; nlinarith
   unfold me E8Substrate.SIUnits.electronMassMeV
   reduce_mass
+  simp only [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.D_eq]
   constructor <;> nlinarith [hg.1, hg.2, hp.1, hp.2, hs.1, hs.2, ha.1, ha.2]
 
 /-- E8 proton charge radius `4ħ/(m_p c)` in fm: `0.84123564…`. [Reading: this is the charge
