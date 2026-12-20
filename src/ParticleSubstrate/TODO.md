@@ -36,15 +36,17 @@ premises of records that run on the automaton, not open pillars of the automaton
   inputs. Test against set 1 (25 registrations per ordered tick) and the Tier Ladder prices before
   treating them as free.
 
-- **Service schedule ownership (2026-12-19).** The common missing object behind the registration
-  step word and HadronAction's "local service realization" (`NucleonInventory`: the composite has
-  only mode updates and cover traversals; electric re-establishment, boundary wire service,
-  colour refresh and repair have no execution). The refresh already has 43 slots, 32 services
-  and 11 idle (`SubstrateSchedule`), and the reference's booking is forced (two lepton-axis signs
-  per sector, `VectorChart.least_hop_support`, leaving 2·(6+8)). Open: which record owns each
-  remaining service slot, how often it is read, and in what currency. Work order: the reference
-  (done), one charged lepton (its one event per refresh is the unit, `RowRecord.serial_unit_iff`),
-  then the composites' services on the residual slots.
+- **Channel-service ownership (restated 2026-12-19).** Two layers must not be mixed.
+  (i) The D4 channel layer: the refresh has 43 slots, 32 channel services and 11 idle slots
+  (`SubstrateSchedule.refresh_counts`); the reference books the two lepton-axis signs per sector
+  (4 services, `VectorChart.least_hop_support`), leaving 28 = 2·(6+8) (`VectorChart.residual`);
+  the idle slots host no service. (ii) The record layer: a record's operations run on its own
+  43-tick clock as an `OperationalBilling.Cycle` (the electron's 43 visits, `serial_priced_unit`;
+  composite lines, `InterfaceBilling.interfaceLinesFor`), and tick placement enters no price
+  (`Cycle.retiming_total`). No hadron or lepton row reads layer (i). Open, as a feasibility
+  question only: which record owns each of the 28 residual channel services, and whether every
+  record's operations fit in them. HadronAction's open services are layer-(ii) operations and do
+  not wait on this.
 - **Registration step word (zoom-out 2026-12-19).** Three blocked items reduce to one question:
   which typed steps a record's maintenance runs per refresh. The rule that counts them exists
   (`TickRegistration`), and so does the owner of each operation (`OperationalBilling`).

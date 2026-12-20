@@ -31,11 +31,11 @@ bindings for π and K, refresh inventories). See OVERVIEW.
   refresh, repairs and pair-spin operations, and link them to content, repair domains and the
   Toll currency.
 
-Zoom-out (2026-12-19): the items in this section except the kaon register split, and §3–§4,
-wait on one lower object, ParticleSubstrate TODO "Service schedule ownership": which record owns
-each refresh slot (43 = 32 services + 11 idle; the reference books 28, leaving 4 services and
-the 11 idle slots). Lead, not proved: the nucleon needs 11 interface lines exactly when
-S ≥ 43 − 11π (`line_range`), the same 11 as the idle slots.
+Zoom-out (2026-12-19): these are record-level operations on the composite's own 43-tick clock
+(`OperationalBilling.Cycle`), not D4 channel services, so they do not wait on ParticleSubstrate
+"Channel-service ownership". Three items share one object, the occupation of the s̄ direction
+register: the kaon u→d owner (it needs the split of the seven lines into χ and σ), the register
+service word, and `StrangeCarrier`'s occupation in §4.
 
 ## 3. The whole
 
