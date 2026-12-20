@@ -19,10 +19,10 @@ K is not a two-slot execution; it is the `n = 7` line execution on the common mi
 **The binding.** The cover binding is excluded by `open_cover_not_coherent` and the light
 `unitShare = 1/14` flip does not apply. The strange-line exchange with the light partner is the
 half-turn share `ChannelShares.halfTurnShare = π/14 = CKM.s12`
-(`halfTurnShare_eq_s12`); it appears in K⁰'s content as `−χ · halfTurnShare`. The derived
+(`halfTurnShare_eq_s12`); it appears as the shared binding coupling `−χ · halfTurnShare` of both
+kaon rows (the price link is proved in HadronConstants `kaon_binding_coupling`). The derived
 `strangeExchangeBinding` has that share as its coupling `J`; it is nonzero and coherent
-(`strangeExchangeBinding_coherent`). This is the same object as the K⁰ content term (the price
-link is proved in HadronConstants).
+(`strangeExchangeBinding_coherent`).
 
 **K⁺'s charged line.** The K⁺ interface has capacity `π` (one line). Its charged-return work is
 the same `9 − (σ − χ)α/χ` per refresh as for π⁺ (`chargedReturns_kaonPlus = 9`). However
@@ -32,14 +32,14 @@ strange residual sits on the same line (`kaonPlusOverhead_eq_row`, HadronConstan
 `pionPlusChargedTotal_lt_kaonPlusOverhead_refresh`). K⁰ likewise has one neutral line (its row
 exceeds seven full lines).
 
-**The content difference and its owner.** `Content.kaon_content` is
-`LightContent.lightDown` difference times
-`D(σ−π) − χ·halfTurnShare + 1/√2 + chargedReturns kaonPlus`. The inventory below has owners:
-the seven line parts, the binding, and the interface. The binding owner accounts for the
-`−χ·halfTurnShare = −χ·J.re` term; the interface owner accounts for the charged-returns term;
-the remaining `D(σ−π)+1/√2` is not a price of any operation in the current inventory and has no
-line-owner split (the library does not split the seven line indices into χ base and σ register),
-so assigning it is the named premise.
+**The content difference and its owner.** The extra-light-d content is owned by the held
+coordinate support: `χ + σ = 7` line cells of `StrangeCarrier.kaon_occupancy` on the line-bearing
+kaon, with one extra closing orientation carrying half (`contentPerExtraLightD`, HadronConstants
+`kaon_content_support`). Thus K⁰'s remainder is `(σ+χ)/2 = 3.5` per extra light d and K⁺'s is 0;
+all four old free kaon content coefficients (`Dπ`, `−1/√2`, `Dσ`, `−σ`) are deleted. Both kaon
+rows share the hold/strange-step, the binding coupling `−χ·halfTurnShare` and the charge load;
+K⁺ carries the charged term 9 (`chargedReturns_kaonPlus`). The inventory below has owners: the
+seven line parts, the binding, and the interface.
 -/
 
 noncomputable section

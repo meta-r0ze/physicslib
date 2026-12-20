@@ -202,7 +202,7 @@ lemma kaonLifetime_eq : KaonWidth.kaonLifetimeE8 * PhysicalUnits.electronTime =
   field_simp
 
 theorem kaonMuLifetimeSeconds_bounds :
-    (1.99692e-8 : ℝ) < kaonMuLifetimeSeconds ∧ kaonMuLifetimeSeconds < 1.99700e-8 := by
+    (1.99275e-8 : ℝ) < kaonMuLifetimeSeconds ∧ kaonMuLifetimeSeconds < 1.99284e-8 := by
   obtain ⟨b1, b2⟩ := pionBase_bounds
   obtain ⟨v1, v2⟩ := vud_sq_bounds
   obtain ⟨r1, r2⟩ := KaonPionRatio.kaonPionWidthRatio_bounds
@@ -211,15 +211,15 @@ theorem kaonMuLifetimeSeconds_bounds :
   rw [kaonLifetime_eq, hq, div_div]
   set V := ParticleTransfer.Values.vud ^ 2
   set Rr := KaonPionRatio.kaonPionWidthRatio
-  have hVR1 : (0.974490 : ℝ) ^ 2 * 1.318922 < V * Rr := mul_lt_mul'' v1 r1 (by norm_num) (by norm_num)
-  have hVR2 : V * Rr < (0.974499 : ℝ) ^ 2 * 1.318923 := mul_lt_mul'' v2 r2 (by nlinarith) (by linarith)
+  have hVR1 : (0.974490 : ℝ) ^ 2 * 1.321675 < V * Rr := mul_lt_mul'' v1 r1 (by norm_num) (by norm_num)
+  have hVR2 : V * Rr < (0.974499 : ℝ) ^ 2 * 1.321677 := mul_lt_mul'' v2 r2 (by nlinarith) (by linarith)
   have hD : 0 < V * Rr * (515 / 516 * (1 + 0.0107 : ℝ)) := by nlinarith
   constructor
   · rw [lt_div_iff₀ hD]; nlinarith
   · rw [div_lt_iff₀ hD]; nlinarith
 
 theorem kaonPionRatioRadiative_bounds :
-    (1.309978 : ℝ) < kaonPionRatioRadiative ∧ kaonPionRatioRadiative < 1.309980 := by
+    (1.312713 : ℝ) < kaonPionRatioRadiative ∧ kaonPionRatioRadiative < 1.312716 := by
   obtain ⟨r1, r2⟩ := KaonPionRatio.kaonPionWidthRatio_bounds
   unfold kaonPionRatioRadiative deltaK deltaPi
   constructor <;> nlinarith
