@@ -24,8 +24,12 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
   `kaonContentPerLightD = D(σ−π)+1/√2+chargedReturns` ≈ 17.141 (old content slope 16.692).
   Per-extra-light-d values remain 0 (π), 3.5 (N), 17.141 (K): no single rule exists from the
   switches. Unconstrained proposed kaon coefficients: `Dπ`, `−1/√2`, `Dσ`, `−σ` (all four are
-  free entries of `CompositeTemplate.proposed`). Decision on committing the re-booked values is
-  open because it changes K⁰/K⁺ masses; no data tuning was applied.
+  free entries of `CompositeTemplate.proposed`). The old rows match the measured K⁺ and K⁰ to
+  about 0.003 m_e (966.100 vs 966.102; 973.803 vs 973.800), and the re-booking moves them off by
+  +1.69 and +2.13 m_e. So the old agreement is carried by the four free coefficients: the kaon
+  rows are not a test of the template until the kaon content is derived. Keep the old values in
+  src as named unforced premises (no value change), and treat the kaon content per extra light d
+  as open work in the same item as Λ's content question.
 - **Pion.** Derive the PM-5 intersection credit and one flip workload locally. The flip share is
   already the coupling of the light open q q̄ binding (`HadronAction.PionExecution.openPairBinding`,
   `pion_content_flip_coupling`). The π⁰ refresh inventory matches the row
