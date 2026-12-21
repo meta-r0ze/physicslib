@@ -17,8 +17,8 @@ assumptions about a substrate**. The flow is
 So the E8 lattice is a *conclusion* (`E8Substrate.Main.persistence_selects`), not a premise.
 Each postulate reading is certified against the actual substrate theorem in
 `E8Substrate.RequirementMap` (`Consequence` / `consequence_holds`), which also proves the reading
-`Geometric → PMRequirements` (`geometric_reading`) and names the one open implication
-(`S1_residual`). Here we name the requirements, the pillars, and the readings.
+`Geometric → PMRequirements` (`geometric_reading`) and refutes the bare finite-generation implication
+(`not_S1_residual`). Here we name the requirements, the pillars, and the readings.
 
 The three requirements are also stated abstractly (`PMRequirements`), with the framework
 consequence that Conservation + Causality is reversibility.
@@ -166,8 +166,8 @@ theorem requirements_realized : ∀ r : Requirement, ∃ p : Postulate, Postulat
 /-- **PM's three requirements do not force an additive lattice.** Any finite set with a permutation
 update (and any cost) satisfies `PMRequirements` — there is no additive/address structure in
 Finiteness, Conservation or Causality. So the lattice `Λ ≅ ℤⁿ` of Paper I's Postulate L is an
-*additional reading*, not a consequence of the three requirements: this is the content of
-`E8Substrate.RequirementMap.S1_residual`. -/
+*additional reading*, not a consequence of the three requirements: even the weaker finite-generation implication fails
+for the weighted example in `E8Substrate.RequirementMap.not_S1_residual`. -/
 theorem requirements_not_lattice {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     Nonempty (PMRequirements (Fin n)) :=
   ⟨{ step := σ, cost := fun _ => 0, finiteness := fun _ => Set.toFinite _,

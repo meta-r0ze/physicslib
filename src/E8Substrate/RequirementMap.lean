@@ -1,3 +1,4 @@
+import E8Substrate.Address
 import PersistenceMechanics.Requirements
 import Mathlib.Logic.Relation
 import E8Substrate.Vacuum
@@ -17,8 +18,8 @@ upstream). This module closes the loop with real references:
 * `geometric_reading` proves the **reading itself**: a `Geometric` substrate with a bijective
   update satisfies PM's three requirements (`PMRequirements`).
 * `finite_generated_of_local_moves` proves finite generation from bounded elementary moves,
-  connectivity, finite cost sublevels and additive composition; `S1_residual_of_local_moves`
-  records the exact open pre-lattice package. `Address` supplies the weighted `ℤ^(∞)` witness
+  connectivity, finite cost sublevels and additive composition. The universal
+  move package would contradict `not_S1_residual`. `Address` supplies the weighted `ℤ^(∞)` witness
   (finite sublevels, not finitely generated, fails bit-addressing and the common bound).
 
 So the direction is explicit end to end: **PM requirements → readings → postulates → the substrate
@@ -163,59 +164,35 @@ theorem finite_generated_of_PM_local_moves
     Module.Finite ℤ M :=
   finite_generated_of_local_moves move step r.cost r.finiteness hbound hconn hcompose
 
-/-- **S1, explored.** The three requirements alone do not force an additive lattice
-(`PersistenceMechanics.Requirements.requirements_not_lattice`); Paper I's Postulate L — addresses
-form `Λ ≅ ℤⁿ` with an integral symmetric cost — is the additional *reading*. Two sub-facts pin the
-residual: bounded-cost finiteness gives positivity but **not** finite generation (a weighted form such as
-`Σ (i+1) xᵢ²` on `ℤ^{(∞)}` has finite cost sublevels and infinite rank; the unweighted `Σ xᵢ²` does
-not have finite sublevels, see `Address.finsupp_not_finite_generated`).
-
-**Open again (review 2026-12-21).** The earlier negative resolution used `D_∞ = {x ∈ ℤ^(∞) : Σ xᵢ
-even}` (`Address.DInf`). It satisfies bit-addressing (`Address.two_smul_mem_DInf`) and has infinite
-rank (`Address.DInf_not_finite`), but it does **not** have finite cost sublevels: every `e₀ + eᵢ`
-costs 2. So no witness in Lean refutes `S1_residual`. A witness needs bit-addressing with minimum
-norms that grow, for example an orthogonal sum of even unimodular lattices whose minima tend to
-infinity (such lattices exist by the Minkowski–Hlawka bound; not in Mathlib), so `S1_residual` is
-probably false but unproved either way.
-
-**Conditional finite-generation route (added).** `finite_generated_of_local_moves` proves that a
-common finite cost bound on elementary move increments, connectivity from the origin under those
-moves, finite cost sublevels (Finiteness), and additive composition of moves force
-`Module.Finite ℤ M`. Only finite cost sublevels is supplied by PM
-(`PMRequirements.finiteness`, used by `finite_generated_of_PM_local_moves`); the common bound,
-connectivity and additive composition are **open pre-lattice premises**: PM's
-`Requirements` has no additive structure (`requirements_not_lattice`), `causality` is
-surjectivity of an arbitrary update rather than orbit connectivity, and `Toll`
-(`Pillars.toll_excludes_zeno`) is a lower bound on transition duration, not an upper bound on move
-cost; locality/reachability in `E8Action.Admission`, `NativePacketUpdate.native_local` and
-`DiscreteCausal.ReachN` are post-lattice. The reverse witness is the weighted form `Σ (i+1)xᵢ²`
-on `ℤ^(∞)`: `Address.weightedQ_finite_levels` and `weightedQ_finite_cost_levels` give finite cost
-sublevels, `Address.finsupp_not_finite_generated` gives non-finite-generation, and
-`Address.weighted_not_bit_addressed` shows bit-addressing fails (`3·v₂ = 2` is impossible);
-`Address.weighted_no_common_move_bound` shows the common-bound premise also fails. So
-`S1_residual` below remains open, and is now conditional on the four-premise package. -/
+/-- The bare finite generation question. There is no bit-addressing
+hypothesis in this proposition. Paper I L supplies more structure. -/
 def S1_residual : Prop :=
   ∀ (M : Type*) [AddCommGroup M] (r : PMRequirements M)
     (B : LinearMap.BilinForm ℤ M) (_hcost : ∀ x, r.cost x = (B x x : ℝ)),
     Module.Finite ℤ M
 
-universe u
+/-- Bundle the existing weighted form linearly in both arguments. -/
+private noncomputable def weightedB : LinearMap.BilinForm ℤ (ℕ →₀ ℤ) :=
+  Finsupp.lsum ℤ (fun i : ℕ => LinearMap.toSpanSingleton ℤ _
+    (((i : ℤ) + 1) • (Finsupp.lapply i : (ℕ →₀ ℤ) →ₗ[ℤ] ℤ)))
 
-/-- **S1 residual under the pre-lattice move package.** If PM supplies the three open move
-premises (common cost bound, connectedness, additive composition) together with its own
-Finiteness (`PMRequirements.finiteness`), then `S1_residual` follows by
-`finite_generated_of_PM_local_moves`. The hypothesis displayed here is the exact open package;
-it is not proved from `PersistenceMechanics.Requirements` alone. -/
-theorem S1_residual_of_local_moves
-    (h : ∀ {M : Type u} [AddCommGroup M] (r : PMRequirements M),
-      ∃ (S : Type u) (move : S → M) (step : M → M → Prop),
-        (∃ B : ℝ, ∀ s : S, r.cost (move s) ≤ B) ∧
-        (∀ x : M, Relation.ReflTransGen step 0 x) ∧
-        (∀ x y : M, step x y ↔ ∃ s : S, y = x + move s)) :
-    S1_residual.{u} := by
-  intro M _ r _ _
-  obtain ⟨S, move, step, hbound, hconn, hcompose⟩ := h r
-  exact finite_generated_of_PM_local_moves r move step hbound hconn hcompose
-
+/-- Identity is a reversible update. The weighted finite-support
+example therefore refutes the universal residual, and hence the old
+move package quantified over every PMRequirements. The live local
+result is finite_generated_of_PM_local_moves. The example fails
+bit-addressing, so does not settle that stronger version. -/
+theorem not_S1_residual : ¬ S1_residual.{0} := by
+  intro h
+  let r : PMRequirements (ℕ →₀ ℤ) :=
+    ⟨id,fun x => Address.weightedQ x,Address.weightedQ_finite_cost_levels,
+      Function.injective_id,Function.surjective_id⟩
+  apply Address.finsupp_not_finite_generated
+  apply h _ r weightedB
+  intro x
+  have hx : weightedB x x = Address.weightedForm x x := by
+    simp [weightedB,Finsupp.lsum_apply,Finsupp.sum,Address.weightedForm,
+      LinearMap.toSpanSingleton_apply,Finset.sum_apply,mul_left_comm,mul_assoc]
+  rw [hx,Address.weightedForm_self]
+  simp [r]
 
 end E8Substrate.RequirementMap
