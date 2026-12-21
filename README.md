@@ -130,4 +130,4 @@ How a lattice gives continuum results, and when it does not, is explained in
 
 # AI usage disclaimer
 
-I used AI to convert my papers applying PM to the vacuum and their original code to Lean and to fill in the gaps. While Claude inserted itself in some of the commit messages I explicitly have used many different models. The vast majority of the Lean was done via "previous generation" and flash models.
+I used AI to convert my papers applying PM to the vacuum, their logic and original code to Lean and to fill in the gaps presented. The E8 substrate was done to near completion before this conversion. While AI inserted itself in some of the commit messages I explicitly have used many different models. The vast majority of the Lean was done via "previous generation" and flash models.
