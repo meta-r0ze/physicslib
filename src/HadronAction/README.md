@@ -7,6 +7,7 @@ the closed hold's tier-indexed regulation. `NucleonInterface` writes the nucleon
 `PersistenceMechanics.Execution.CompositeExecution`: parts, binding, interface and whole.
 `slotNucleon` uses one set of light parameters per quark type for both nucleons.
 `NucleonInventory` classifies a refresh of mode and cover steps with local owners. `InterfaceBilling` prices the interface lines under bounded debt and derives their minimum count.
+`NucleonOperations` tests unit and covering credits against local work, realizes stationary line phases and distinguishes clock, site and port registration.
 `EventPassages` counts the records an event on a coloured constituent moves.
 
 `slotNucleon` induces its whole from the three clocks. `slot_linked` proves the link and

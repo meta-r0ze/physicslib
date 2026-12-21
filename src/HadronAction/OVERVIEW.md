@@ -17,6 +17,7 @@ Open work is in [TODO](TODO.md).
 | `InterfaceBilling` | bounded-debt phase bill, sharp line capacity and clock-preserving interface visits | independent lines and local service realization |
 | `NucleonInventory` | mode and cover steps, ranked local attribution and partition | stream synchronization, extra service word and prices |
 | `EventPassages` | owner/constituent passage counts and conditional event probabilities | physical crossing admission and independent weights |
+| `NucleonOperations` | conditional reference and cover funding, binding headroom, line updates and debt, support coverage, registration and relative orientation | actual service word, baseline reuse, displacement and error model |
 | `NucleonContent` | u→d closing orientation and boundary-stream increment (`runStreams_cards`, `u_to_d_stream_increment_card`, `u_to_d_stream_cost` = `π`); rest-slot gain 2→4; `π ≠ (σ+χ)/2` (`stream_price_ne_half_support`) | identifying the nucleon's symbolic stream bill with the boundary price `π`; a PM-5 half-support allocation if the stored `(σ+χ)/2` content is retained |
 
 The execution exposes switches and cover returns. The prices for the hold,
@@ -50,10 +51,10 @@ quark type. The general allocation still serves `NeutronTransition`.
 | Pillar | Derived from the parts | Still an input |
 |---|---|---|
 | Capacity | `Closes` from the quarks' closing orientations; closed holds an area (Δ² cone), open holds lines (`ClosedHold`, `closed_hold_card`); Δ phase per tick (`nucleon_phase`); interface capacity above 10π (`nucleon_binding_capacity`) | Capacity value, part masses |
-| Map | Triality readable for three parts, not one (`three_parts_total_readable`); a closed composite holds no orientation (`heldReading_forced`); cover returns 2 closed, 1 open | Drift and tolerance of the whole |
+| Map | Triality readable for three parts, not one (`three_parts_total_readable`); a single closed port holds no absolute orientation (`heldReading_forced`); cover returns 2 closed, 1 open | Drift and tolerance of the whole |
 | Protocol | Closed: coherent cover binding (`coverBinding_coherent`; used by `closed_nucleon_persists`, `proton_neutron_persist_at_rest`). Open light q q̄: derived coupled binding `openPairBinding` (`openPairBinding_coherent`), coupling the symmetric flip share `ChannelShares.unitShare`; the same object as the content flip (`pion_content_flip_coupling`); −πD is the ud pair's run (`residual_is_pair_run`) | PM-5 one symmetric flip per cycle; nucleon overhead and strange-meson binding service |
 | Margin / interface | Zero incident colour flux admissible (`no_flux_admissible`); a charged proton's flux shells have no cost floor (`proton_flux_no_floor`); the whole at rest is viable in its site cell (`slot_pillars`) | Boundary response |
-| Toll | An event on a coloured part moves two records: G² (`EventPassages`); the whole at rest has a one-tick floor (`slot_pillars`) | The whole's registered step word (ParticleSubstrate TODO, registration step word) |
+| Toll | An event on a coloured part moves two records: G² (`EventPassages`); the whole at rest has a one-tick floor (`slot_pillars`) | Which registered wire landings carry Toll |
 | Governor | The rest reading has gain one under the unitary Protocol (`slot_pillars`, `UnitaryPillars.feedback_governor`) | None at rest |
 
 `slot_time` proves synchronization on the orbit. `clock_step` advances
@@ -73,17 +74,17 @@ The detailed table, ownership audit and reproducible candidate tests are in
 
 | Whole pillar | In-Lean slot / necessity | Cited reading; open physical object |
 | --- | --- | --- |
-| Capacity | `w.model.intake`, `demand`, `reserve_step`; `whole_pillars` | Cone/ledger phase; actual whole intake, reserve and work-debt readout open |
-| Margin | `viable`, `radius`, `trace.position`; `whole_pillars` | ClosedHold displacement support; robust collective viable neighbourhood open |
-| Map | `reference`, `recordBound`, `mapGain`, `drift`, `record_step` | Joint held orientation; actual restoration update, drift and tolerance open |
-| Protocol | `w.model.protocol`, coherence in `w.Persists` | Closure gives binding coherence; physical whole coupling open |
-| Toll | `tollFloor`, `AllowedDurations`; `whole_pillars` | Root record tick is calibrated; whole transition and primitive phase price open |
-| Governor | `gain`, `capped`, `feedbackBound`, `feedback_step` | Uniform cycle credit is not feedback; nucleon observable and recurrence open |
+| Capacity | `w.model.intake`, `demand`, `reserve_step`; `whole_pillars` | Three occupied mode advances plus H = 43−S. Stationary line debt vanishes under this partition. Corrected-row intake and reserve policy open |
+| Margin | `viable`, `radius`, `trace.position`; `whole_pillars` | `closed_coverage` checks the specified displacements. Collective neighbourhood and surface ownership open |
+| Map | `reference`, `recordBound`, `mapGain`, `drift`, `record_step` | Common reversal preserves XOR. `restore_right` fixes the rewrite given a trusted left port and target. Error signal, ports and tolerance open |
+| Protocol | `w.model.protocol`, coherence in `w.Persists` | One-marker reversal at the turn. Coupling of this stream to the occupied modes open |
+| Toll | `tollFloor`, `AllowedDurations`; `whole_pillars` | `clock_registrations` gives 43 clock advances. `cover_registrations` gives 43 directed or 42 site landings. Wire prices open |
+| Governor | `gain`, `capped`, `feedbackBound`, `feedback_step` | Unitary rest update preserves amplitude norm, gain one. A moving feedback observable remains open |
 
 | Interface rule | In-Lean conditional instance | Open physical identification |
 | --- | --- | --- |
 | Capacity partitioning | `nucleon_phase_partition`, `total_demand_le_capacity`: part plus additional interface demand | Cone phase vs final ledger, whole work and complete primitive ownership |
-| Reversible encoding | Relative labels, `reads_up_to_shift`, invariant three-part triality | Joint colour/spin metadata and its paid restoration operations |
+| Reversible encoding | Relative labels, `reads_up_to_shift`, invariant three-part triality | Joint colour/spin record and its paid restoration operations |
 | Impedance matching | `no_flux_admissible` at incident zero | Boundary response/price and the named proton/neutron coefficients |
 
 ## Operations in one rest refresh
@@ -101,6 +102,20 @@ and separately evidenced tuple-preserving services leave that clock alone.
 `inventory` partitions the bill and attributes the advancing slice to
 local accounts. A passive readout gets no additional bill.
 
+**Gross and net work.** `no_whole_offset` fixes the signed residual against the
+same inventory to zero. Even applying configuration subsumption to the two cover
+returns gives zero extra existence cost for both nucleons (`cover_existence`).
+The singlet's sole valid colour return is a refresh landing (`singlet_landings`).
+Its electric hold can still require work. Neither result identifies a previously paid
+electric operation to cancel, so the p offset and n half-support price stay open.
+
+`reference_funding` tests a one-event interface baseline on the 43-tick clock.
+Four interchangeable claims exhaust that event exactly at 1/D each. Three
+constituents alone would distribute only 3/4 at that price. `covering_removed`
+compares the same inventory with and without two independently paid traversals
+of both streams at π each. The difference is −πD for every placement. Both
+baselines require evidence that the gross work exists and is reused.
+
 **Interface phase.** `interfaceLines` supplies one interface-owned
 visit per line per tick. `interface_preserves` classifies each as preserving
 the slot clock. Under linked bounded interface debt, `interface_service`
@@ -112,10 +127,20 @@ phase cost. It does not identify the final corrected mass with the cone.
 For occupied part sum S, the least feasible number is ⌈(43−S)/π⌉
 (`line_fit`, `line_range`). It lies between 11 and 14. Eleven suffice
 exactly when S ≥ 43−11π. Equal splitting witnesses capacity only.
-This counts independent line operations under the stated reading, not
-an observed number of separately implemented carriers.
+With common u,d phases each is at least (43−12π)/2 and their difference
+is at most (14π−43)/2 in magnitude (`shared_part_floor`). `local_line` realizes
+each feasible f by a scalar mode rotation exp(−if) with reserve increment π−f.
+`line_debt` computes zero debt from those reserves when the split sums to H.
+This witnesses feasibility for any such split. `binding_headroom` leaves zero
+extra marker price at fixed cone intake. No service-to-line assignment follows.
 
-**Local service realization.** The execution provides a scalar overhead
+**What the clock remembers.** A held two-direction observation factors through
+XOR (`joint_held_iff`). A unilateral error survives synchronous reversal
+(`relative_error`). Two ports and an error source must be identified before
+using that bit as the whole Map. `rest_and_motion` separates the fixed site
+from an arbitrary time-indexed trajectory, which can always be read from the clock.
+
+**Local service realization.** The nucleon execution provides a scalar overhead
 and a static label vector. `Cycle.retiming_total` preserves a scalar bill
 under arbitrary retiming. For the pions, `MesonInventory` supplies the π⁰
 refresh cycle and the π⁺ one-line cycle: the line's local update is the

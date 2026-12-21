@@ -33,11 +33,12 @@ bindings for π and K, refresh inventories). See OVERVIEW.
   operation: `HadronForm.restSlots` is 2 spin states × `closingOrientations`. Open: whether the
   extra orientation is billed once (one stream, π) or once per held spin state, which waits on
   the joint spin record (HadronConstants §2).
-- **Nucleon interface lines.** Realize the interface line visits as local updates with bounded
-  work debt. 14 lines force only S ≥ 43 − 11π per tick (`InterfaceBilling.line_range`); S decides
-  which operation's price carries the content. Identify electric return reuse, wire flux, colour
-  refresh, repairs and pair-spin operations, and link them to content, repair domains and the
-  Toll currency.
+- **Nucleon service assignment.** Determine the u,d phases and which of the 11 lines
+  implements electric refresh, outlet load, wire flux, colour, repairs and pair spin.
+  Identify the gross paid event reused by the proton electric hold, if any.
+  Distinguish the neutron half-support allocation from a boundary stream.
+- **Held pair.** Identify the two ports, trusted target, disturbance, repair carrier and
+  tolerance. A single coherent port cannot hold an absolute orientation.
 
 Zoom-out (2026-12-19): these are record-level operations on the composite's own 43-tick clock
 (`OperationalBilling.Cycle`), not D4 channel services, so they do not wait on ParticleSubstrate
@@ -53,7 +54,7 @@ remaining shared object is the occupation/service word of the s̄ direction regi
   and line equivalents are different counts.
 - **Reserve.** Derive the selected intake price and the cheaper alternatives before applying
   `ReserveSelection`, or derive a finite no-spill reserve bound. The 14 reserved lines leave
-  headroom; nothing yet bounds the debt.
+  headroom; bound nonstationary service debt and unused reserve separately.
 - **Footprint to record.** Connect the composite cell counts (`Occupancy`, `NucleonBase`) to a
   record's events (`ClockScale.mass_reading_iff`, E8Action `ModeRecord.tick_forced`). Relate the
   cone bill to the corrected row without duplicate charges.
@@ -72,8 +73,9 @@ These are services on the refresh; see ParticleSubstrate TODO "Service schedule 
 
 - **ClosedHold.** Derive the displacement law and the owned surface behind `Closes`.
   Zero incident flux does not identify `Closes` with a sphere.
-- **Reference credit.** Derive the total, the symmetry and the funding of the −1/D credit.
-  `SingletReference` gives the symmetric share only.
-- **Covering.** Realize the −πD covering saving as removed work on a common clock and baseline.
-- **Nucleon binding overhead.** The closed binding is coherent (`coverBinding_coherent`); its
-  overhead is not derived.
+- **Reference funding.** Identify the shared interface visit, its four equivalent claimants
+  and the gross payment displaced by their use of the maintained reference.
+- **Cover reuse.** Identify the four independent stream traversals in the gross cone
+  and show the common marker performs their work, including the mode coupling.
+- **Binding overhead.** Derive whether the marker reuses occupied phase or requires
+  intake beyond the cone. Identify which wire restorations are separate registered events.
