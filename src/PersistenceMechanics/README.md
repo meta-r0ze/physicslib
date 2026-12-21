@@ -49,6 +49,10 @@ follows from the six pillars or from minimizing spent action under a budget. See
 [operational budget map](OVERVIEW.md#operational-budgets-and-clocks).
 
 
+Use `Execution.Link` for a shared reversible gate on two ports of a
+`CompositeExecution`. `Execution.LinkExample` demonstrates parent-funded
+persistence, a passive parity mode and its owned work per tick.
+
 `Execution.InducedWhole` extends the canonical CompositeExecution with `ofCoarse` and
 `WholeLinked`: a passive whole update is uniquely induced by local part updates exactly when
 the onto coarse readout is lumpable. No local rule reads the coarse coordinate. Future

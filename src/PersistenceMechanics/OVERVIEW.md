@@ -86,6 +86,8 @@ hydrogen (PMAtoms `HydrogenInterface`).
 | `AdmittedExecution` | record | State, tick, start, reading; the model's trace is the reading of the iterated tick. Persisting gives six pillars (`six_pillars`, `trace_viable`). |
 | `CompositeExecution` | interface | Parts, a binding Protocol, a record of the whole (`whole`: collective coordinates; a decay fails there with every part intact, `not_persists_of_whole`, `whole_pillars`) and an `Interface`: overhead paid from the interface's own capacity and the parts' slack (`slack_le`: at most `n pi` with one line per part; `slack_nonneg` for persisting parts; `own_capacity_needed`; `slack_le_budgets` and `own_capacity_needed_budgets` use arbitrary part intake budgets, and `total_demand_le_capacity` counts part plus additional interface demand once; nucleon instance: Hadrons `NucleonInterface`), labels read relative to a reference part (`reads_up_to_shift`, `single_part_reads_nothing`; an absolute reference label fixes the shift, `reads_absolute`), boundary transfer within reserve (`transfer_admissible`); `pillars`, `unbound_not_persists`, `unbounded_overhead_not_persists`. |
 | `InducedWhole` | passive whole | `factor_iff`, `lumpable_iff_unique_update`, `readout_iterate`; `ofCoarse`, `ofCoarse_linked`, `linked_trace`; local-only `joint_tick_local`; `future_lumpable`/`future_minimal` characterize the smallest autonomous refinement retaining observations. `classified_partition` and `coarse_work_by_local_owner` read the coarse-changing slices of existing local work once. Physical read-model realizability, local inventories/prices and pillar identifications remain admissions. |
+| `Link` | shared interface | `coupledTick` applies the binding gate after intrinsic ticks. `ports`, `spectator`, `coupled_injective`, `Observation.induced`, `link_pillars` and `link_transfer` separate local conservation, collective readout and maintenance. |
+| `LinkExample` | two ports | `fails_alone`, `delivered`, `certificate`, `eigen`, `price_forced`, `realized`. Parity flips each tick. Two endpoint operations and one gate share π under uniform billing and bounded phase debt. |
 | `TransitionExecution` | transition | A `before` record viable until a handoff tick, carried into products that persist (`history_viable`); a record missing a pillar does not persist (`not_persists_of_missing`). `CompositeTransition`: the same with a composite `before` (heavy objects are composites of lines, `single_line_iff`): every part viable until the handoff (`CompositeExecution.ViableUntil`, `history_viable`, `holds_of_persists`); a failing part sinks the composite (`not_persists_of_part`). First instance: Decay `MuonTransition` (the muon composite to three light records). |
 
 **The binding Protocol: two readings in the tree, both event savings.** A composite's binding is
@@ -273,7 +275,16 @@ clock calibration and metadata contracts remain application obligations.
 
 ## Passive induced-whole scope
 
-The whole is a readout, not a controller. CompositeExecution.jointTick advances each part from
+Paper III §2 (draft) allows a service budget to span subsystems. In `Supported`,
+the same local demands, radii and viability tests must hold on the actual coupled
+trace. Extra intake debits the interface once (`supported_budget`). The link
+register has its own trace and maintenance demand within overhead. The application
+supplies the gate, the link model, and any identification of transmitted flux
+with delivered service. The `Coupled` certificate also requires an onto passive
+observation. The passive gate recovers independent endpoint traces and the
+original persistence test (`passive_trace`, `standalone_iff`).
+
+The independent case remains available. CompositeExecution.jointTick advances each part from
 its own state only; joint_tick_local proves this invariant. ofCoarse constructs the existing
 composite type's whole substrate/tick/start from that update and an onto lumpable readout.
 Its read model must have exactly the resulting trace. WholeLinked distinguishes this path

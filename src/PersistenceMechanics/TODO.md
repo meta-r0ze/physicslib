@@ -24,14 +24,6 @@ of these premises remains open for ParticleAction and hadrons; see `tools/hadron
 
 ## Review items (2026-12-21)
 
-- **Coupled composite execution.** `CompositeExecution.jointTick` advances each part by its own
-  state; the binding is proved coherent but does not act on the parts. Add a shared link record
-  `b_ij` with a local update `(x_i, b_ij, x_j) ↦ (x_i', b_ij', x_j')`, with the current `jointTick`
-  as the case where the link touches neither endpoint. Check against PM-3 (nested rules) first.
-  The hadron and nucleon binding prices wait on this.
-- **Parent-supported persistence.** `CompositeExecution.Persists` requires every part to persist
-  alone. A part may persist only because its parent supplies a service (the neutral records,
-  confinement). Check PM-3 and state the weaker condition.
 - **Representation theorem.** The pillar necessity theorems hold inside the model class with a
   reserve, radius, drift, protocol, timing floor and feedback (`PillarNecessity`). Prove which of
   these can be constructed from a locally interacting, operationally distinguishable persistent
