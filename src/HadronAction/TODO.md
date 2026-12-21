@@ -46,9 +46,10 @@ remaining shared object is the occupation/service word of the s̄ direction regi
 ## 3. The whole
 
 - **Moving whole.** Derive the collective displacement and its read model.
-- **Common schedule.** Derive the refresh schedule on the calibrated root tick before reading
-  f = 1/Δ. Count primitive events from one time-tagged inventory. Encoding levels, cone points
-  and line equivalents are different counts.
+- **Nucleon line decomposition.** Identify the carrier updates inside a priced
+  interface visit. Prove their composition gives the recorded rotation and
+  their timed prices reproduce the visit. Identify any storage mechanism if
+  cone points are serviced on their native slices.
 - **Reserve.** Derive the selected intake price and the cheaper alternatives before applying
   `ReserveSelection`, or derive a finite no-spill reserve bound. The 14 reserved lines leave
   headroom; bound nonstationary service debt and unused reserve separately.

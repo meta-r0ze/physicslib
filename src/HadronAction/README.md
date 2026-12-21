@@ -9,6 +9,7 @@ the closed hold's tier-indexed regulation. `NucleonInterface` writes the nucleon
 `NucleonInventory` classifies a refresh of mode and cover steps with local owners. `InterfaceBilling` prices the interface lines under bounded debt and derives their minimum count.
 `NucleonOperations` tests unit and covering credits against local work, realizes stationary line phases and distinguishes clock, site and port registration.
 `NucleonAllocation` checks electric and boundary work against the occupied cone on the same clock.
+`NucleonGross` assembles the calibrated stationary refresh, with one update per occurrence and a separate test of cone timing.
 `EventPassages` counts the records an event on a coloured constituent moves.
 
 `slotNucleon` induces its whole from the three clocks. `slot_linked` proves the link and

@@ -17,6 +17,7 @@ Open work is in [TODO](TODO.md).
 | `InterfaceBilling` | bounded-debt phase bill, sharp line capacity and clock-preserving interface visits | independent lines and local service realization |
 | `NucleonInventory` | mode and cover steps, ranked local attribution and partition | stream synchronization, extra service word and prices |
 | `EventPassages` | owner/constituent passage counts and conditional event probabilities | physical crossing admission and independent weights |
+| `NucleonGross` | assembled stationary book, owner-local updates, cone timing and integral-price obstruction | service decomposition of a line visit |
 | `NucleonAllocation` | lower bound on every occupied line, electric split, refresh-scale u→d feasibility and cancellation | incremental service prices |
 | `NucleonOperations` | conditional reference and cover funding, binding headroom, line updates and debt, support coverage, registration and relative orientation | actual service word, baseline reuse, displacement and error model |
 | `NucleonContent` | u→d closing orientation and boundary-stream increment (`runStreams_cards`, `u_to_d_stream_increment_card`, `u_to_d_stream_cost` = `π`); rest-slot gain 2→4; `π ≠ (σ+χ)/2` (`stream_price_ne_half_support`) | identifying the nucleon's symbolic stream bill with the boundary price `π`; a PM-5 half-support allocation if the stored `(σ+χ)/2` content is retained |
@@ -89,6 +90,51 @@ The detailed table, ownership audit and reproducible candidate tests are in
 | Impedance matching | `no_flux_admissible` at incident zero | Boundary response/price and the named proton/neutron coefficients |
 
 ## Operations in one rest refresh
+
+`NucleonInventory.Gross.book` specializes the existing inventory at τ = 1/43.
+The clock starts at the incoming marker. Tick t runs the following work
+for both catalogues. The charge and flavour labels come from `Nucleon.content`.
+
+| Owner | Local update on t = 0,…,42 | Visits per refresh | Price per visit |
+|---|---|---:|---|
+| Part i | `slotParts` tick on its clock and light mode | 43 each, 129 total | light energy / 43 |
+| Binding | one directed port step, marker turn at t = 0 | 43 | 0 incremental under fixed intake |
+| Interface | line j rotates its occupied amplitude by exp(−i fⱼ), leaving the other ten fixed | 473 | fⱼ, at most π |
+| Induced whole | read the minimum completed clock | 0 paid | 0 |
+
+`Gross.update` acts on the state selected by the book's owner. `part_step`,
+`marker_step` and `line_step` check the updates. `exists_for` uses `line_fit`
+for the admitted part range. `joint_witness` checks consistency for both
+catalogues with one set of parameters. Neither the parameters nor the split
+are selected. The coupled marker traversal is synchronized by the existing
+cover reading. Scalar interface modes witness feasibility and have no
+specified electric, reference or spin payload.
+
+`per_tick` and `refresh` price 645 updates at 43 units per tick and 1849
+per cycle. `fractional_visit` rules out decomposing every visit into a
+whole number of unit charges. Eleven integer prices at most π would leave
+at least ten units for three parts of total capacity 3π. `owner_obstruction`
+rules out a whole unit visit on the interface and a paid traversal on the
+binding. No tag permutation supplies either. The gross price can still
+contain shared work at finer resolution.
+
+**Timing check.** `Localization.areaCone` embeds the one-dimensional cone.
+`PersistenceCounts.slice_card` gives 2t+1 points at time t. `Gross.slice_test`
+shows agreement with the stationary price only at t = 21. The last slice
+has 85 points, while `SubstrateSchedule.refresh_counts` gives 32 active
+services across the entire 43-slot refresh. `SpacetimeProgram.box_one`
+counts the envelope. None of these counts supplies a carrier update per
+point. If credits can be banked, `Gross.prepaid` gives the balance after k
+ticks as 43k−k², peaking at 462 for k = 21,22 and closing at 43. This
+conditional buffer is separate from the scalar modes' unused reserve.
+
+**Next bridge.** `OperationalBilling.Cycle.workAt_realized` requires a
+bijection preserving each slot and price. It cannot split a visit. First
+give each visit an owner-local word whose updates compose to that visit
+and whose prices sum to its phase. Then apply the bijection test at the
+finer resolution. In
+particular, shared updates must be checked on their full state, since the
+common clock and the singlet projection erase that distinction.
 
 `NucleonInventory.core` prices each of the three mode visits per tick
 at its occupied phase, as for the electron. `ModeRecord.recordBooking_eq`
