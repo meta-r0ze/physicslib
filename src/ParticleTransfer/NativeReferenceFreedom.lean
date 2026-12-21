@@ -16,10 +16,10 @@ namespace ParticleTransfer.NativeReferenceFreedom
 open Matrix E8Action ReferenceSelection
 
 theorem wall_reference_fixed (U : M) (c s : ℝ) (v : WallDispersion.Ix → ℂ) :
-    E8Action.FlavorWallReduction.basis (basis U c s) *ᵥ E8Action.FlavorWallReduction.inject 1 v =
-      E8Action.FlavorWallReduction.basis U *ᵥ E8Action.FlavorWallReduction.inject 1 v := by
-  have ht : E8Action.FlavorWallReduction.basis (turn c s) *ᵥ E8Action.FlavorWallReduction.inject 1 v =
-      E8Action.FlavorWallReduction.inject 1 v := by
+    E8Action.FlavorWallReduction.basis (basis U c s) *ᵥ E8Action.FlavorWallReduction.inject 0 v =
+      E8Action.FlavorWallReduction.basis U *ᵥ E8Action.FlavorWallReduction.inject 0 v := by
+  have ht : E8Action.FlavorWallReduction.basis (turn c s) *ᵥ E8Action.FlavorWallReduction.inject 0 v =
+      E8Action.FlavorWallReduction.inject 0 v := by
     ext (⟨a,i⟩ | ⟨a,i⟩) <;> fin_cases i <;>
       simp [E8Action.FlavorWallReduction.basis, E8Action.FlavorWallReduction.inject, Matrix.mulVec,
         dotProduct, Fintype.sum_sum_type, Fintype.sum_prod_type, turn,
@@ -29,8 +29,8 @@ theorem wall_reference_fixed (U : M) (c s : ℝ) (v : WallDispersion.Ix → ℂ)
 theorem wall_reference_eigenstate (U : M) (hu : U * Uᴴ=1) (c s : ℝ)
     (h : c^2+s^2=1) (m : Fin 3 → ℝ) (k : Fin 3 → ℝ) (δ : ℝ)
     (v : WallDispersion.Ix → ℂ) (hv : v ≠ 0) (E : ℂ)
-    (he : WallDispersion.Hy k δ (m 1) *ᵥ v = E • v) :
-    let ψ := E8Action.FlavorWallReduction.basis U *ᵥ E8Action.FlavorWallReduction.inject 1 v
+    (he : WallDispersion.Hy k δ (m 0) *ᵥ v = E • v) :
+    let ψ := E8Action.FlavorWallReduction.basis U *ᵥ E8Action.FlavorWallReduction.inject 0 v
     ψ ≠ 0 ∧ WallExchange.H k δ (E8Action.FlavorEvolution.hamiltonian (basis U c s) m) *ᵥ ψ = E • ψ := by
   have hb := basis_unitary U hu c s h
   have hd : (basis U c s)ᴴ * E8Action.FlavorEvolution.hamiltonian (basis U c s) m * basis U c s =
@@ -38,7 +38,7 @@ theorem wall_reference_eigenstate (U : M) (hu : U * Uᴴ=1) (c s : ℝ)
     simp [E8Action.FlavorEvolution.hamiltonian, Matrix.mul_assoc,
       ← Matrix.mul_assoc (basis U c s)ᴴ (basis U c s), mul_eq_one_comm.mp hb]
   have hh := E8Action.FlavorWallReduction.lift_eigenstate k δ _ (basis U c s)
-    (mul_eq_one_comm.mp hb) hb m hd 1 v hv E he
+    (mul_eq_one_comm.mp hb) hb m hd 0 v hv E he
   simpa only [wall_reference_fixed] using hh
 
 
