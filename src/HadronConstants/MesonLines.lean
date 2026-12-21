@@ -1,5 +1,6 @@
 import HadronAction.InterfaceBilling
 import HadronAction.PionExecution
+import HadronAction.PionMaintenance
 import HadronAction.MesonInventory
 import HadronAction.KaonExecution
 import HadronConstants.CompositeMasses
@@ -796,5 +797,18 @@ theorem pion0_link_shortfall :
   have hu : E < 1.003 := by nlinarith
   refine ⟨hl,hu,?_,?_⟩ <;> unfold Δ <;>
     simp only [pion0Overhead,pion0Beta,delta_real] <;> linarith [upkeep_bounds.1]
+
+/-- The inventory hypothesis forces equal energy on the common tick.
+Even allowing different light parameters, the occupied port vectors
+therefore cannot already encode the binding mode wall by wall. -/
+theorem pion0_inventory_embedding_excluded (q : Fin 2 → LightParams)
+    (hrow : ∀ i, lightEnergy (q i).ε (q i).m *
+      E8Substrate.ClockScale.recordTick.electronUnits = pion0Beta) :
+    ¬ ∀ j : Fin 2, ∃ z : ℂ,
+      ![lightMode (q 0).ε (q 0).m j, lightMode (q 1).ε (q 1).m j] =
+        z • HadronAction.PionExecution.openPairBinding.v :=
+  HadronAction.PionExecution.occupied_obstruction _ _
+    (mul_right_cancel₀ E8Substrate.ClockScale.recordTick.positive.ne'
+      ((hrow 0).trans (hrow 1).symm))
 
 end HadronConstants.MesonLines

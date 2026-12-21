@@ -25,10 +25,9 @@ operation word (SCOPE). Covering and reference are cited readings (Row ledger). 
 
 ### Pions
 
-- **π⁰ upkeep realization.** Derive the owned phase debt for the two cell maintenance
-  operations and the constituent budgets independently of the row. The direct
-  binding supplies √(1 + 1/14²) per refresh, below 2·upkeep. Coherence alone
-  gives no work identity for this difference.
+- **Occupied pion maintenance realization** (HadronAction TODO). Show that the
+  owned word discharges 2·upkeep over the refresh without supplying the price
+  as overhead. Derive the constituent budgets independently of the row.
 - **Content −χσ (C, PM-5 MAP intersection) and one flip per cycle.** Derive the intersection
   credit and the flip workload locally. The flip share is the derived binding coupling.
 

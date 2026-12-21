@@ -9,10 +9,11 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 
 ## π⁰ occupied link
 
-- **Orientation embedding.** Derive how the two cover orientations are encoded in the
-  occupied wall amplitudes. The direct lift in `PionLink` admits a product mode, but
-  equal initial ports do not prepare its relative eigenvector. Identify the local
-  operation that pays the two cells' upkeep before extending this test to nucleons.
+- **Occupied pion maintenance realization.** Identify the local preparation of the two
+  cover orientations from the equal-energy starts and the maintained state whose
+  restoration and registration word carries the two cells' upkeep. The singleton
+  register cannot distinguish those landings. Direct wall-by-wall preparation is
+  excluded. The price must follow from the owned word independently of the row.
 
 ## 1. Executions still to build
 
