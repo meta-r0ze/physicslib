@@ -46,6 +46,17 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 - **Axial and spin-flavour currents (from HadronSubstrate).** Derive the current behind the
   finite `AxialCount` and `SpinFlavor` coefficients and its coupling to the whole's spin record
   before reading them as g_A inputs.
+- **Neutron: one miss, not two (zoom-out 2026-12-21).** The scored lifetime 881.5 s (+6.3σ)
+  has only the leading Coulomb term. With the full Fermi factor and the electron's outer
+  radiative correction (≈ −1.5%, `tools/neutron_rc_certificate.py`) the route gives ≈ 867 s,
+  about 1.3% short. `1 + 3g_A²` with g_A 0.7% high is 1.2% high, so the completed lifetime miss is
+  the g_A miss. The 881.5 agreement is partly a cancellation of the two. Formalize the outer
+  correction first (the item below), then treat g_A as the one test. `PionCloud` is a
+  first-order cloud (cloud probability 0.21) with supplied integrals and a borrowed
+  spin-flavor/N–Δ structure: its truncation error is far above the 0.1% experimental error, so
+  the +6.8σ pull is not a PM test. The PM part is the bare count (5/3)⟨Σ_z⟩ = 1.377; the dressing
+  needs the whole's joint spin record (HadronConstants §2, ParticleSubstrate "Joint spin
+  readout").
 - **Neutron low-energy matching.** Derive the axial radiative shift, including the nucleon
   low-energy constants and counterterm. `g_A = 1.2843` is the carrier dressed by its pion cloud at
   first order (`PionCloud`); the axial radiative shift and electromagnetic effects are separate
