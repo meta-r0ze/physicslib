@@ -11,32 +11,16 @@ that is not derived (D) or a cited reading (C).
 
 ### Proton and neutron
 
-- **Proton content −1 (O), cover check (2026-12-20).** Added in 779c5f0f. Checked: the closed
-  cover does **not** own the proton's single charged return. `closed_cover_returns` gives the
-  cover two valid orientation returns, while the colour-blind electric reading has one valid
-  colour return (`baryonColours_card`, `chargedReturns_proton`); `heldReading`/`coverReturns` is
-  orientation, `cover_word`/`coverBinding` acts on port streams, not a colour singlet. The named
-  cover/reference prices `covering = −πD` and `reference = −1/D` are not `−1`
-  (`proton_cover_not_charged_return`), and charged returns are interface operations
-  (`ElectricReader.total_charge_not_partwise`). The `−1` offset therefore remains unowned; the
-  row is unchanged (`net charged term 0`). Narrowest premise to close: a PM price for the
-  reference-only colour-singlet return — either zero-priced/not billed as a charged return, or a
-  named owned cover/interface operation carrying `−1`. Without it, deleting the offset raises
-  the proton row by `+1 m_e` (not committed).
-  Identify a gross paid electric update shared with refresh to justify the −1.
-  Supply the independent half-support allocation behind the neutron content.
-  Inheritance: the neutron and Δ⁰ and Λ are closed neutral and book no charged return either
-  way; Δ⁺ inherits the proton's charged-return rule/premise; Δ⁺⁺/Δ⁻ (not yet rowed) would inherit
-  the same closed-charged rule; if the cover-owned reading were adopted instead, all closed
-  singlet returns would share the cover's status, charged Δ⁺ included.
-- **Neutron content σ/2 (P).** PM-5. The owned u→d change is one extra boundary stream, π on the
-  `streamPrice` reading (HadronAction `NucleonContent`); hint: n − p then needs ≈ 0.36 m_e more.
-  The rest-slot gain is the same orientation over two spin states (`HadronForm.restSlots`), so
-  the price may depend on the joint spin record (§2).
-- **Reference −1/D (P).** Derive the total, the symmetry and the funding (HadronAction §5).
-- **Toll legs σ / σ−χ (S).** Candidate reading: configuration wires. Derive it, and show whether
-  the cell Toll and Margin and the ParticleConstants reflection series price the same work.
-- **Margin divisor χ / 1 (S).** Derive the divisor and the Margin repair domain.
+- **Electric refresh reuse.** Identify the previously paid interface update that
+  also performs the proton electric hold, or derive its incremental price.
+- **Neutron content.** Derive the net σ/2 through a change of gross work or credit
+  beyond the fixed cone. Identify whether spin shares the extra orientation.
+- **Reference funding.** Identify the shared unit event and its four equivalent claims.
+- **Cover reuse.** Locate the independent traversals displaced in the gross hold.
+- **Toll currency.** Identify the sampled cell events on the three position wires
+  and the two additional proton boundary wires, including their incident loads.
+- **Margin domains.** Derive the repair carriers, divisor and credit sign.
+- **Outlet response.** Identify the operation behind the cited proton load.
 
 ### Pions
 

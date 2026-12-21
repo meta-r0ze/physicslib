@@ -9,6 +9,7 @@ Open work is in [TODO](TODO.md); decays are in [HadronTransitions](../HadronTran
 | `CompositeTemplate` | common row, switch coefficients, closed and open identities | work owner, primitive events, price and dynamics for each coefficient |
 | `HadronTemplate` | closed nucleon identities; n − p; the Λ template | the ledgers themselves and each rest coefficient |
 | `NucleonBase` | proposed nucleon base on the cone; proton/neutron footprints | occupied cone and funded covering saving |
+| `NucleonBooking` | conditional gross-to-net booking, boundary requirements and comparison of Toll and Margin prices | identify the paid occurrences and disturbance domains |
 | `NucleonLedger` | proposed rows sum to the nucleon ledgers; split-pricing identities; proposed Delta spin increment | primitive ownership, joint spin service and boundary/binding dynamics |
 | `MesonLines` | ceilings of mass phases, conditional binding fits, pi0 phase partition, π⁰ refresh row identity, π⁺/K⁺ interface line prices, kaon seven-line binding fits, K⁺ row-vs-charged-line bound | actual line modes, mass equalities and reservation ownership; timing of the nine returns and refresh-landing convention; shared-term recheck for the kaon content gap |
 | `SpinFlip` | algebra of the proposed signed pair-price spectrum | joint spin dynamics and environment dependence; absolute rests |
@@ -48,12 +49,27 @@ Status key: **D** derived in Lean; **C** cited PM reading; **P** paper draft (pr
 |---|---|
 | Cone occupation | Identify each part and interface advance in the gross 43-per-tick provision, including where the binding reversal is performed. |
 | Electric refresh reuse | Identify the proton's one held electric return with the very same paid update in the gross baseline to fund −1. The colour projection alone loses the information needed to check this. |
-| Neutron content allocation | Exhibit the paid operation or sharing across spins giving the u→d difference of 7/2. One extra retained boundary stream gives π, two independent copies give 2π. |
+| Neutron content allocation | Exhibit net work σ/2 outside the fixed-cone redistribution. The stored content difference 7/2 includes the proton offset. |
 | Reference funding | Exhibit the already paid interface visit and a transitive action on its four claimants. |
 | Cover reuse | Show that the two independent double-stream payments occur in the gross inventory and are replaced by existing steps. |
-| Wire registration and repair domains | Identify separately priced wire landings and their Toll currency, then identify independently disturbed boundary records for the Margin divisors. |
+| Wire registration and repair domains | Identify which wire landings incur the sampled cell Toll. Independently identify the repaired records sharing the Margin credit. |
 | Outlet response | Identify the proton's loaded interface operation and the displaced work giving the cited charge credit. Zero incident transfer fixes no such price. |
 | Spin service | Identify the coupled pair updates and their occupation. The relative spin correction vanishes at the nucleon anchor. |
+
+**Operational booking.** `row_from_operations` reads the existing row on one
+43-tick baseline if the gross hold contains both the reference visit and the
+independent double traversals. It removes those traversals, credits one share of
+the visit, and leaves the stored binding and boundary visible. The event tags
+are a conditional decomposition. No part of the proof establishes that the gross
+inventory contains those events.
+
+`boundary_requirements` isolates the remaining net boundary before the outlet
+load as 0 for p and σ/2 for n. The one held singlet return remains in the
+gross electric reading. `occupied_line_floor` and `electric_split` show why
+reserving only necessary lines cannot price it. Every interface line is already
+occupied, and a unit can be split out of any visit without changing its bill.
+`stream_split_fits` admits even 2π per refresh in the part difference, while
+`cone_reallocation` cancels every such change against the interface.
 
 ### Content (`proposed.content`)
 
@@ -159,8 +175,13 @@ register nor closing orientations establish that ownership.
 
 `TollGovernor.emissionBoundary_weight` prices the uniform boundary event
 (334 favourable addresses), while `CorrectionsII.toll_formula` prices a probe.
-Binding has no event identification selecting either or the corresponding
-Margin repair. For a neutral comparison, `NeutralCarriers.repaired_live_cannot_read`
+For every positive leg count, `reflection_exceeds_cell` proves the unit-load
+reflection series is strictly dearer than the cell Toll. The two prices cannot
+be interchanged on identical unit loads. `margin_currency_iff` gives equality
+of magnitudes only at provision P = Δj, hence 86 for p or 43 for n with the
+stored divisors. At the full cone P = Δ² neither matches. The particle entry
+adds provision and the composite entry subtracts a credit. The wire counts
+alone select neither the currency nor the repair domains. For a neutral comparison, `NeutralCarriers.repaired_live_cannot_read`
 and `NodeLaws.reference_drive_free` leave the drive open even at fixed
 transmission. The ratio six still assumes common transmission and the banked allocation.
 

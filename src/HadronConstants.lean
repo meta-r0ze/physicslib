@@ -6,6 +6,7 @@ import HadronConstants.HadronTemplate
 import HadronConstants.MagneticShare
 import HadronConstants.MesonLines
 import HadronConstants.NucleonBase
+import HadronConstants.NucleonBooking
 import HadronConstants.NucleonLedger
 import HadronConstants.SpinFlavorMasses
 import HadronConstants.SpinFlip
