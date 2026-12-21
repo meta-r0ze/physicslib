@@ -11,7 +11,7 @@ A count is not a price. A register cardinality is not an occupation law.
 | Module | Proved content | Still needed |
 |---|---|---|
 | `Composite` | Catalogue lists, additive labels, colour neutrality | Occupied state and colour readout |
-| `Nucleon` | Three colour-axis slots, charge and baryon labels | Carrier modes and a common execution |
+| `Composite` (`Nucleon.content`) | Three colour-axis slots, charge and baryon labels | Carrier modes and a common execution |
 | `Occupancy` | Minimum room of a persistent placement; a colour-neutral composite of coloured carriers has at least χ = 2 cells; tied placements | The persistence predicate and the placement map |
 
 ## Counts

@@ -2,7 +2,7 @@ import Mathlib.Data.List.Basic
 import Mathlib.Tactic
 import PersistenceMechanics.Selection
 import PMAtoms.Shells
-import HadronSubstrate.Nucleon
+import HadronSubstrate.Composite
 
 /-!
 # Nuclear ledger: which `(Z, N)` combinations the substrate rules allow

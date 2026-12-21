@@ -1,5 +1,5 @@
 import HadronTransitions.PionWidth
-import HadronSubstrate.Nucleon
+import HadronSubstrate.Composite
 import HadronConstants.CompositeMasses
 import E8Constants.Values
 import Mathlib.Tactic

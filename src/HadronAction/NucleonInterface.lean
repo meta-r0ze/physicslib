@@ -6,7 +6,7 @@ import E8Constants.Values
 import E8Substrate.PillarValues
 import PersistenceMechanics.Execution.InducedWhole
 import E8Action.Execution.MovingRecord
-import HadronSubstrate.Nucleon
+import HadronSubstrate.Composite
 import PersistenceMechanics.FluxShells
 import Mathlib.Analysis.Real.Pi.Bounds
 import HadronSubstrate.ChannelShares

@@ -1,5 +1,5 @@
 import HadronConstants.NucleonBase
-import HadronSubstrate.Nucleon
+import HadronSubstrate.Composite
 import Mathlib.Tactic
 
 /-!

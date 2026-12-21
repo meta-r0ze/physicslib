@@ -230,7 +230,7 @@ theorem proton_closes : Closes proton := by
   left
   constructor <;>
   (rw [netCover_of_no_excess proton_no_excess]
-   simp only [coverSum, proton, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0, h1,
+   simp only [coverSum, proton_slots, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0, h1,
       cover_d]
    split_ifs <;> norm_num)
 
@@ -240,7 +240,7 @@ theorem neutron_closes : Closes neutron := by
   left
   constructor <;>
   (rw [netCover_of_no_excess neutron_no_excess]
-   simp only [coverSum, neutron, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0,
+   simp only [coverSum, neutron_slots, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0,
       cover_d]
    split_ifs <;> norm_num)
 

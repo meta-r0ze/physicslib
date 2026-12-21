@@ -1,6 +1,6 @@
 import HadronAction.HadronForm
 import PersistenceMechanics.FluxShells
-import HadronSubstrate.Nucleon
+import HadronSubstrate.Composite
 
 /-! # Electric comparisons at a composite boundary
 

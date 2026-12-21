@@ -1,5 +1,5 @@
 import HadronAction.HadronForm
-import HadronSubstrate.Nucleon
+import HadronSubstrate.Composite
 import E8Action.PairSubRecord
 import ParticleConstants.BoundaryCredits
 
