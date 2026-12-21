@@ -20,6 +20,21 @@ Route for all six: specify the microscopic vacuum state, update, probe and physi
 without mentioning E8, 43, the six-term expression or the target decimal; then require each
 selection theorem to rule out alternatives within that explicitly stated class.
 
+## Review items (2026-12-21)
+
+- **Finite generation (reopened).** The `ℤ^{(∞)}` and `D_∞` witnesses do not have finite cost
+  sublevels (every `eᵢ`, every `e₀ + eᵢ`, costs 1 or 2), so `RequirementMap.S1_residual` is
+  unrefuted. Try the PM route: a common cost bound on elementary moves, connectivity under them,
+  finitely many move increments (Finiteness) and additive composition give a finite generating
+  set. Check whether locality, Toll and reachability supply these before the lattice exists.
+- **Unique clock.** Show that inequivalent clock realizations carry an operational cost (an extra
+  chart label to communicate, which needs capacity; Reversible Encoding), so Economy selects the
+  unique one. Mathematical non-uniqueness alone could be unused freedom.
+- **Economy and Closure audit.** `Vacuum.economy_from_hazard` needs the candidates' hazard
+  composition and comparable exposure. Every uniform allocation
+  (`ClosureSymmetry.invariant_measure_uniform`, `CapacityPartitioning.symmetric_share`) needs the
+  substrate's symmetry group to act transitively on the sample it is applied to.
+
 ## Open premises from the E8 audit
 
 Each row is an unforced choice to eliminate (OVERVIEW, "Premise audit"; SCOPE lines at `97c61b17`).

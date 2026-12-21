@@ -84,16 +84,20 @@ def geometric_reading {s : Substrate} (h : Geometric s)
 /-- **S1, explored.** The three requirements alone do not force an additive lattice
 (`PersistenceMechanics.Requirements.requirements_not_lattice`); Paper I's Postulate L — addresses
 form `Λ ≅ ℤⁿ` with an integral symmetric cost — is the additional *reading*. Two sub-facts pin the
-residual: bounded-cost finiteness gives positivity but **not** finite generation (the finite-support
-group `ℤ^{(∞)}` has finite cost sublevels yet is not finitely generated), while bit-addressing
-(`2Λ* ⊆ Λ`, Postulate A) is what `ℤ^{(∞)}` fails.
+residual: bounded-cost finiteness gives positivity but **not** finite generation (a weighted form such as
+`Σ (i+1) xᵢ²` on `ℤ^{(∞)}` has finite cost sublevels and infinite rank; the unweighted `Σ xᵢ²` does
+not have finite sublevels, see `Address.finsupp_not_finite_generated`).
 
-**Resolved (negatively).** Bit-addressing does **not** force finite generation: the infinite-rank even
-lattice `D_∞ = {x ∈ ℤ^(∞) : Σ xᵢ even}` (`E8Substrate.Address.DInf`) satisfies bit-addressing
-(`Address.two_smul_mem_DInf`, since `ℤ^(∞)` is its own dual in `ℓ²`) and finite cost sublevels, yet is
-not finitely generated (`Address.DInf_not_finite`). So the finite generation of Postulate L is a
-**genuine additional premise**, not a consequence of the substrate readings. `S1_residual` below names
-the (false) sharpening, kept as the record of what was tested. -/
+**Open again (review 2026-12-21).** The earlier negative resolution used `D_∞ = {x ∈ ℤ^(∞) : Σ xᵢ
+even}` (`Address.DInf`). It satisfies bit-addressing (`Address.two_smul_mem_DInf`) and has infinite
+rank (`Address.DInf_not_finite`), but it does **not** have finite cost sublevels: every `e₀ + eᵢ`
+costs 2. So no witness in Lean refutes `S1_residual`. A witness needs bit-addressing with minimum
+norms that grow, for example an orthogonal sum of even unimodular lattices whose minima tend to
+infinity (such lattices exist by the Minkowski–Hlawka bound; not in Mathlib), so `S1_residual` is
+probably false but unproved either way. A PM route to finite generation may avoid it: bounded
+local moves with a common cost bound, a connected substrate under them, finitely many move
+increments by Finiteness, and additive composition give a finite generating set (E8Substrate
+TODO). `S1_residual` below states the sharpening. -/
 def S1_residual : Prop :=
   ∀ (M : Type*) [AddCommGroup M] (r : PMRequirements M)
     (B : LinearMap.BilinForm ℤ M) (_hcost : ∀ x, r.cost x = (B x x : ℝ)),

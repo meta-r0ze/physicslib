@@ -72,12 +72,13 @@ theorem finite_budget_gram (M : Type*) [AddCommGroup M]
   rw [he]
   simpa using hz
 
-/-- **Finiteness does not force finite generation.** The finite-support group `ℤ^{(∞)}` (`ℕ →₀ ℤ`)
-has a positive-definite integral form (`Σ xᵢ²`) with **finite cost sublevels**, yet is **not finitely
-generated**. So the address lattice `ℤⁿ` (Paper I's Postulate L) is not a consequence of Finiteness:
-a finite description admits infinite-rank addresses. The load-bearing extra premise is
-bit-addressing (`2Λ* ⊆ Λ`, Postulate A), which `ℤ^{(∞)}` fails — the content of
-`E8Substrate.RequirementMap.S1_residual`. -/
+/-- **`ℤ^{(∞)}` is not finitely generated.** Correction (review 2026-12-21): the form `Σ xᵢ²` on the
+finite-support group `ℤ^{(∞)}` (`ℕ →₀ ℤ`) does **not** have finite cost sublevels: every basis vector
+`eᵢ` costs 1. So this group is not a witness that Finiteness fails to force finite generation. A
+weighted form `Σ (i+1) xᵢ²` does have finite sublevels and is still not finitely generated, so the
+statement "Finiteness alone does not force finite generation" survives with that form; but the
+weighted form fails bit-addressing (`2Λ* ⊆ Λ`). This theorem proves only non-finite-generation.
+See `E8Substrate.RequirementMap.S1_residual`. -/
 theorem finsupp_not_finite_generated : ¬ Module.Finite ℤ (ℕ →₀ ℤ) := by
   intro h
   obtain ⟨s, hs⟩ := h.fg_top

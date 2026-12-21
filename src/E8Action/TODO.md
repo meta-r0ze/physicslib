@@ -4,6 +4,18 @@ Done results are in [OVERVIEW](OVERVIEW.md) ("Execution", "Necessity and price")
 and inputs (Lorentzian signature, complex amplitudes) are in
 [SCOPE](../../SCOPE.md#named-premises).
 
+## Review items (2026-12-21)
+
+- **Closed Coulomb kernel is uninhabitable.** `CoulombKernel.Kernel` asks `lap G(·,y) = δ_y`, but
+  `ResponseLaw.lap_sum_zero` gives `Σₓ lap f x = 0`, so summing over x gives 0 = 1 on any nonempty
+  finite substrate. Every theorem taking a `Kernel` is vacuous. Replace it with a neutral-source
+  kernel (`lap G(·,y) = δ_y − 1/|X|`) or a Dirichlet kernel, prove `IsEmpty (Kernel e)` for the old
+  form, and derive charge balance on the closed substrate (Gauss: an isolated charge needs a
+  compensating record or boundary flux). Lead for the proton's −1 (HadronConstants TODO §1).
+- **α by an experiment inside the substrate.** Two normalized charged records, separated; solve
+  for the field their maintained distinction needs; compute its incremental action; read the
+  long-distance coefficient; prove it equals the admittance `1/geometricIndex`.
+
 ## Open in the continuum, finite on the substrate
 
 - **Area law at `β = 1/2`.** Not a premise of any result (retired as a named input). It would
