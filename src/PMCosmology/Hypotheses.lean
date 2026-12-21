@@ -46,7 +46,8 @@ structure CosmoModel where
   L_ne : L a ≠ 0
   a_pos : 0 < a
 
-/-- A concrete `CosmoModel` witness (matter equation of state, `a = 1`). -/
+/-- The `CosmoModel` premises are consistent. The numbers are arbitrary and describe no cosmology:
+`L(a) = a` forces `w = −4/3` through the continuity field, and the early inputs are zero. -/
 noncomputable def witness : CosmoModel where
   load := 1
   load_ne := by norm_num

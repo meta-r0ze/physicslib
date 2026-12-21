@@ -32,7 +32,8 @@ structure Admitted (R : X → X → Prop) (A : Matrix (X × Sites) (X × Sites) 
   isUnitary : A ∈ unitary (Matrix (X × Sites) (X × Sites) ℂ)
   isLocal : SplitUpdate.Supported R A
 
-/-- The identity matrix is admitted for the diagonal relation. -/
+/-- The identity matrix is admitted for the diagonal relation. This shows only that `Admitted` is
+consistent; the updates the library uses are admitted by their own theorems. -/
 theorem admitted_identity :
     Admitted (fun x y : X => x = y) (1 : Matrix (X × Sites) (X × Sites) ℂ) := by
   refine ⟨(unitary _).one_mem, ?_⟩

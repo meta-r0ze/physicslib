@@ -109,7 +109,7 @@ The W mass is `E8Constants.GaugeSpectrum.wMassSquared` (tree; `WZOnShell` for De
 | --- | --- | --- | --- |
 | Matter Map | `Catalogue.map_observable_iff`; E8Constants `ProgramClasses.invisible_iff` | 45 matter components (90 with conjugates) | Removes the sterile class only |
 | Isolated colour | `ColourConfinement.isolated_colour_records` (`Catalogue.IsolatedColour` for the catalogue's persistence `RecordPersists`) | 18 matter components + 4 electroweak directions + the scalar (`isolated_counts`, `isolated_total` 23) | Derived: Gauss on the D4 shells, the vacuum's colour restoration as the floor |
-| Both | `Catalogue.persistent_subset`, `ColourConfinement.persistent_subset_records` | Necessary membership | Not a recurrence or stability proof |
+| Both | `Catalogue.persistent_subset`, `ColourConfinement.persistent_subset_records` | Necessary membership | Not a recurrence or stability proof: `RecordPersists` tests colour only (`recordPersists_iff`) |
 
 **Confinement is not a record statement.** The Map and Margin routes (ParticleSubstrate `ColourMap`:
 `vacuum_reference_not_persistent`, `held_colour_not_persists`, `symmetric_move_free`;
@@ -117,7 +117,8 @@ The W mass is `E8Constants.GaugeSpectrum.wMassSquared` (tree; `WZOnShell` for De
 `pair_readout_invariant`) show that an isolated non-singlet's colour is unreadable and cannot be part
 of a persisting record. They do not exclude the object: a record that reads "this object, any
 colour" is untouched. The Capacity route (`PersistenceMechanics.FluxShells.isolated_source_not_persists`:
-an isolated source pays for every shell around it) can, and does (`ColourConfinement`). Gauss: a
+an isolated source pays for every shell around it) can, and does (`ColourConfinement`). The field
+exists (`sourceField_exists`); no record's demand covers it (`coloured_field_unpayable`). Gauss: a
 bare non-singlet source (fundamental, conjugate or adjoint) is fixed by no nonzero vector of `SU(3)`,
 so every shell around it carries flux. Floor: colour has no frame-stored reference, so the vacuum
 restores every coloured channel once per refresh (`RequirementComplement.colour_requirement`); a

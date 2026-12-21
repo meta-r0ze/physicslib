@@ -428,7 +428,8 @@ structure Premises (ticks : ℕ) where
   otherTicks : Event → ℕ
   admits : Schedule ticks → Bool
 
-/-- A trivial zero-tick `Premises` witness (the Boolean admission always accepts). -/
+/-- `Premises` has an instance: zero ticks, and an admission test that accepts everything. This shows
+only that the fields are consistent, not that a physical schedule is admitted. -/
 def Premises.witness : Premises 0 where
   address := 0
   shortFlip := false

@@ -9,4 +9,4 @@ See [OVERVIEW](OVERVIEW.md) for the counts; audit follow-up below.
   transitivity on the four colour rows or the fourteen type-preserving quark channels is proved.
   Direct `unitShare`/`halfTurnShare` uses in `CompositeTemplate`, `PionExecution`, `KaonExecution`,
   `PionLink` and `PionMaintenance` have no transitivity premise at all. See
-  `tools/inhabitability_audit.md` §2.
+  `tools/premise_audit.md` §2.

@@ -74,4 +74,4 @@ operation word (SCOPE). Covering and reference are cited readings (Row ledger). 
   `NucleonBooking.row_from_operations` only pass the full-permutation `hsym` premise forward.
   `MagneticShare.part_share` is conditional on `Equiv.Perm (Fin 3)`, while the moment formulas
   hard-code `M/3` and `/6` without a symmetry proof. These are the missing physical transitivity
-  premises; no values were changed. See `tools/inhabitability_audit.md` §2.
+  premises; no values were changed. See `tools/premise_audit.md` §2.

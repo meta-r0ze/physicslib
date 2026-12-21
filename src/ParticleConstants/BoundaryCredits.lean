@@ -45,10 +45,14 @@ structure BoundaryReferenceShared (owned : Bool) (attach : Reference → Coordin
 def attachment (i : Reference) : Coordinate :=
  .inr (.inr (.inl ⟨3+i.val,by have hi := i.isLt; omega⟩))
 
-/-- The unowned chart admits the `BoundaryReferenceShared false` contract with no required
-reference. -/
-theorem boundaryReferenceShared_false :
-    BoundaryReferenceShared false attachment (fun _ => ∅) Finset.univ where
+/-- **The reference-sharing contract can be met**, with or without an owned boundary: attach the two
+references by `attachment`, let the parent hold both, and require each one exactly when its
+coordinate is restored. The credit theorems below take the owned case, `colour_requires_nothing` the
+unowned one. -/
+theorem boundaryReferenceShared_attachment (owned : Bool) :
+    BoundaryReferenceShared owned attachment
+      (fun n => if owned = true then univ.filter (fun i => attachment i ∈ restored n) else ∅)
+      univ where
   distinct := by
     intro i j h
     fin_cases i <;> fin_cases j <;> simp_all [attachment]
@@ -56,9 +60,7 @@ theorem boundaryReferenceShared_false :
     intro i
     fin_cases i <;> decide +kernel
   parent_all := rfl
-  requirement := by
-    intro n
-    simp
+  requirement _ := rfl
 
 def referenceCost : SectorMap.ReferenceCost Reference := Localization.unitEventCost
 

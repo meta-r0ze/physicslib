@@ -97,5 +97,5 @@ These are services on the refresh; see ParticleSubstrate TODO "Service schedule 
   shares `unitShare` / `halfTurnShare` as couplings without a transitive group proof on the 14
   quark channels. `NucleonOperations.reference_funding` relies on the full-permutation `hsym`
   hypothesis for the four colour rows. `PionLink` (and `PionMaintenance`) use `unitShare`
-  as a mode coupling with no group premise. See `tools/inhabitability_audit.md` §2; no values
+  as a mode coupling with no group premise. See `tools/premise_audit.md` §2; no values
   changed.

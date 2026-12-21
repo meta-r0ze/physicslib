@@ -1,29 +1,33 @@
-# Inhabitability audit (2026-12-21)
+# Premise audit (2026-12-21)
 
-Lean proves anything from a hypothesis that cannot be inhabited. This audit lists the
-premise structures, reading/postulate/identification bundles and global Prop hypotheses used in
-`src/` (excluding `src/PersistenceMechanics/Execution/`, under active edit, and treating the
-vendored `src/classification/` library as read-only). Counts by class:
+Two audits: §1 asks whether each premise can be met at all, §2 whether each uniform share and each
+use of Economy has its symmetry or survival premise.
+
+# 1. Can the premises be met?
+
+Lean proves anything from a hypothesis that nothing satisfies. This section lists the premise
+structures, reading, postulate and identification bundles and global Prop hypotheses used in
+`src/` (excluding `src/PersistenceMechanics/Execution/`, and treating the vendored
+`src/classification/` as read-only).
+
+An empty structure is not always a defect. Ask what its emptiness says before changing it:
 
 | Class | Count | Meaning |
 |---|---:|---|
-| Contradictory | 4 | fields inconsistent; `IsEmpty`/`False` proved or supplied by the library’s own steps |
-| Cheap | 11 | easy instance built near the definition in this commit |
-| Inhabited | 25 | constructed instance or existence proof already in the library |
-| Unknown | 3 | no instance supplied; what an instance needs is stated |
+| Defect | 1 | fields inconsistent by mistake; theorems using it said nothing. Fixed |
+| Empty on purpose | 1 | the hypothesis of a proof by contradiction; its emptiness is the theorem |
+| Restated | 2 | emptiness was the physical result, but was hidden in a hypothesis. Now stated directly |
+| Cheap | 10 | easy instance built near the definition |
+| Inhabited | 27 | constructed instance or existence proof in the library |
+| Unknown | 3 | no unconditional instance; what an instance needs is stated |
 
-## Contradictory structures
+## Empty structures
 
-| Structure | Proof | Theorems depending on it |
+| Structure | Class | What its emptiness says |
 |---|---|---|
-| `E8Action.CoulombKernel.Kernel` (old delta-source form, deleted) | `isEmpty_delta_kernel`, `not_delta_kernel` (`lap_sum_zero`) | old `pairEnergy`, `pairEnergy_symm`; fixed by replacing with neutral-source `Kernel`, `singleton_kernel` |
-| `ParticleAction.ColourConfinement.ColourField m` | `isEmpty_colourField` (disjoint shells, `fluxFloor > 0`, fixed `m.demand`) | `coloured_source_not_persists` (field hypotheses impossible), `isolated_colour` (its `ColourField` hypothesis impossible) | Reading: this emptiness is the confinement result (an isolated coloured source cannot pay for its field); restate the dependent implications directly (ParticleAction TODO).
-| `ParticleAction.ColourConfinement.ColouredRecord o m` for non-singlet `o` | `isEmpty_colouredRecord_nonsinglet` via `coloured_gauss` + `isEmpty_colourField` | `coloured_gauss`, `coloured_support_unbounded`, non-singlet branch of `RecordPersists`, `isolated_colour_records`, `persistent_subset_records` | Reading: this emptiness is the confinement result (an isolated coloured source cannot pay for its field); restate the dependent implications directly (ParticleAction TODO).
-| `classification.ELEM.AnalyticSetting q` | Intended: uninhabited by design. It is the hypothesis of the class-number-one proof by contradiction (`ELEM.Glue`, "The analytic contradiction": no q ≥ 2^15 with class number one), so its emptiness is the theorem. Not a defect | none |
-
-The two `ParticleAction` structures are recorded in `src/ParticleAction/TODO.md`; do not
-redesign them here. The `AnalyticSetting` structure is an intentional contradiction scaffold of
-the vendored ELEM proof, not an E8Action/PM hypothesis; its emptiness is the proof by contradiction.
+| `E8Action.CoulombKernel.Kernel`, old delta-source form | Defect, fixed | `lap_sum_zero` forbids a net source on a closed substrate (`isEmpty_delta_kernel`). Replaced by the neutral-source `Kernel` |
+| `classification.ELEM.AnalyticSetting q` | Empty on purpose | No discriminant `q ≥ 2^15` has class number one (`ELEM.Glue.false_of_analyticSetting`). Vendored; not edited |
+| `ParticleAction.ColourConfinement.ColourField m`, `ColouredRecord o m` (both retired) | Restated | Confinement. They bundled a source's field with a record that pays for it, so every theorem about the field was vacuous too. Now `SourceField` is the field (`sourceField_exists`), `CoversField` the payment, and `coloured_field_unpayable` the result. `coloured_gauss` and `coloured_support_unbounded` now hold of fields that exist |
 
 ## Cheap instances added
 
@@ -32,14 +36,16 @@ the vendored ELEM proof, not an E8Action/PM hypothesis; its emptiness is the pro
 | `E8Substrate.DerivedParameters.BoundaryPostulate` | `boundaryPostulate_sphere` (`S = orientable 0`) |
 | `E8Substrate.E8Unique.Hyp` | `hyp_gram` (using `RankEight.e8_even_unimodular`) |
 | `ParticleConstants.BoundaryInterface.BoundaryStabilizedByInterface` | `canonicalAccount` (owner `.C`, support `interfaceSupport`) |
-| `ParticleConstants.BoundaryCredits.BoundaryReferenceShared` | `boundaryReferenceShared_false` (owner false, no required references) |
+| `ParticleConstants.BoundaryCredits.BoundaryReferenceShared` | `boundaryReferenceShared_attachment` (owned and unowned; the credit theorems use the owned case) |
 | `ParticleConstants.Corrections.ChannelIsIdentity` | `channelIsIdentityWitness` (channel-indexed hop, coupling-label template) |
 | `E8Constants.LinkPreparation.QuarkHops` | `quarkHops_transfer_one` (`transfer (fun _ => 1)`) |
 | `E8Action.Admission.Admitted` | `admitted_identity` (identity matrix supported on diagonal relation) |
 | `PMCosmology.Hypotheses.CosmoModel` | `witness` (`load = 1`, `L = id`, `a = 1`, `w = -4/3`) |
 | `PMCosmology.Readout.HomogeneousReadout` | `witness` (`N = V = a = 1`) |
 | `ParticleAction.WireSchedule.Premises` | `Premises.witness` (zero-tick, always-admitting Boolean) |
-| `ParticleSubstrate.WallRestPhase.StreamBinding` | `StreamBinding.trivial` (empty marker) |
+
+Six of these are arbitrary or degenerate and show consistency only: `ChannelIsIdentity`, `Admitted`,
+`CosmoModel`, `HomogeneousReadout`, `Premises` and `BoundaryStabilizedByInterface`.
 
 ## Inhabited in the library
 
@@ -66,6 +72,8 @@ the vendored ELEM proof, not an E8Action/PM hypothesis; its emptiness is the pro
 | `PersistenceMechanics.ReturnCoordination.ReturnBinding` | `RowRecord.tau_return_binding` witness |
 | `ParticleSubstrate.Components` family (`Clock`, `NodeRegisters`, `Controller`, `RootPulses`, `Receiver`, `Links`, `Payload`, `Reference`, `Readout`, `Records`, `Boundary`, `Maintenance`, `EPEndpoint`) | explicit constructors `clock`, `nodeRegisters`, `controller`, `rootPulses`, `receiver`, `links`, `payload`, `reference`, `readout`, … (conditional on supplied Prop fields) |
 | `ParticleConstants.SectorMap.ReferenceCost` | `Localization.unitEventCost` |
+| `ParticleAction.ColourConfinement.SourceField` | `sourceField_exists`, for every object |
+| `ParticleSubstrate.WallRestPhase.StreamBinding` | `one_marker_binding_coherent` (coherent, not only inhabited); `HadronForm.coverBinding` |
 | `E8Action.GeneratorConstraints.Data` | `GeneratorConstraints.singleSite` supports `zero_admissible` |
 | `E8Action.AmplitudeTrace.Basis` | `AmplitudeTrace.coordinate_basis` at zero momentum and mass |
 | `E8Action.MassGap.SlabGap.Regime` | `SlabGap.point_regime` on one vertex with empty plaquettes |
@@ -75,25 +83,15 @@ The four foundation witnesses in `E8Action.FoundationInstances` establish consis
 They do not certify the intended large lattice or the spectrum at a specific mass.
 The remaining three original unknowns are outside the four foundation layers.
 
-## Unknown (no instance supplied)
+## Unknown (no unconditional instance)
 
 | Candidate | What an instance needs |
 |---|---|
-| `ParticleAction.ColourConfinement.RecordPersists` | a persisting model; for non-singlet objects it is contradictory by the `ColouredRecord` field, singlet branch remains conditional on a model |
+| `ParticleAction.ColourConfinement.RecordPersists` | One persisting record: `recordPersists_iff` then gives exactly the singlets. `E8Action.Execution.RestProtocol.rest_record_persists` supplies one; the two are not yet composed in Lean |
 | `ParticleConstants.SectorCapacity.RefreshAllocation` | a feasible `CapacityPartitioning.Feasible` allocation of the workload in the interface capacity |
 | `ParticleSubstrate.ColourMap.ReferenceRecord` / `ColourReadout` | a concrete model/readout with zero correction at the reference signal; no global instance is supplied |
 
-## What changed
-
-- `E8Action.CoulombKernel`: old delta-source form proved empty and deleted; neutral-source kernel,
-  normalization and harmonic existence criterion installed.
-- `ParticleAction.ColourConfinement`: proved `isEmpty_colourField`,
-  `isEmpty_colouredRecord_nonsinglet`; recorded in `ParticleAction/TODO.md`.
-- Added the cheap witnesses listed above in their owning modules; no values or definitions were
-  changed.
-- `PersistenceMechanics/TODO.md` review item points here.
-
-## Uniform allocations and Economy audit (2026-12-21)
+# 2. Uniform allocations and Economy
 
 This section audits the two review items from `src/E8Substrate/TODO.md`: uniform allocations
 (`ClosureSymmetry.invariant_measure_uniform`, `CapacityPartitioning.symmetric_share`, the
@@ -201,6 +199,10 @@ foundation status. The SCOPE names give exact conditions and dependencies.
 | E4, E14 | `Clock.unique_of_chart_budget`, `least_unique_clock_most_persistent` | Clock chart recovery and cost |
 | E6, E10–12, E15–19 | Equal total counterexample, conditional selection or arithmetic cost inequalities | Local resource ownership, Preparation and availability, Ledger price comparison |
 | E9, E20–23 | Supplied energy and gate-count orders | Action comparisons |
+
+U26–U30 are marked missing because the number is used without citing its premise. They are not five
+further symmetry premises: the values are those of U11–U19. Reading a share as a coupling strength
+(U26, U28) is a separate identification (HadronAction TODO).
 
 The downstream uses in U11–19, U26–30 and E13 retain their original status.
 U31 and U32 are downstream consumers. Only their upstream implications were reviewed here.

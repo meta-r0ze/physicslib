@@ -234,9 +234,6 @@ cover), present when some site carries the marker. Coherence needs presence (`no
 structure StreamBinding where
   marker : Fin 43 → Bool
 
-/-- The trivial stream binding (no marker); coherent bindings are separate and nonzero. -/
-def StreamBinding.trivial : StreamBinding := ⟨fun _ => false⟩
-
 def StreamBinding.Coherent (b : StreamBinding) : Prop :=
   ∀ p : Ports, ((step b.marker)^[43] p).2 = !p.2
 

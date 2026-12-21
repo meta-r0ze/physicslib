@@ -8,8 +8,10 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 /-!
 # Confinement as a Capacity statement
 
-`PersistenceMechanics.FluxShells.isolated_source_not_persists` excludes an isolated source once
-three inputs hold. Each is read here from the substrate and PM, with no added choice.
+An isolated coloured source cannot pay for its own field. The field and the payment are kept
+apart: `SourceField` is the field (it exists for every object, `sourceField_exists`), `CoversField`
+is the payment, and `coloured_field_unpayable` proves that no finite demand makes the payment when
+the source is not a singlet. Each input is read from the substrate and PM, with no added choice.
 
 * **Gauss.** A physical state is gauge invariant (the gauge layer, `GaugeInvariance`; colour has
   no invariant readout off the singlet, ParticleSubstrate `ColourMap`). Inside a closed shell whose links all
@@ -26,13 +28,13 @@ three inputs hold. Each is read here from the substrate and PM, with no added ch
   colour state is restored each refresh; the record that keeps it pays one payload refresh per
   refresh, `fluxFloor = η/Δ` per tick (`fluxFloor_pos`). Costs are event counts, never negative
   (`colourCost_nonneg`). The record pays for its whole field each tick: that is its demand.
-* **The catalogue.** `isolated_colour_records`: with the catalogue's persistence (`RecordPersists`:
-  a persisting record, holding its colour source on the D4 shells), `Catalogue.IsolatedColour` is a theorem;
-  `persistent_subset_records` is the persistence filter with it.
-* **Assembly.** `coloured_source_not_persists`: a record whose demand covers its field, around a
-  source with flux on every shell, does not persist. `isolated_colour`: so
-  `Catalogue.IsolatedColour` holds for any persistence whose non-singlet objects keep their
-  colour field (`ColourField`).
+* **Unpayable.** `coloured_field_unbounded`: flux on every one of infinitely many disjoint shells,
+  at a positive floor, costs more than any bound (`PersistenceMechanics.FluxShells`).
+  `coloured_field_unpayable`: so no record's demand covers the field of a non-singlet source.
+* **The catalogue.** `RecordPersists`: a persisting record that, for a non-singlet object, covers
+  its source field. `isolated_colour_records`: every such object is a singlet
+  (`Catalogue.IsolatedColour`). `persistent_subset_records` is the persistence filter with it.
+  `recordPersists_iff`: colour is the only thing this predicate tests.
 -/
 
 noncomputable section
@@ -183,85 +185,32 @@ theorem colourCost_nonneg {L : Type*} (carries : L → Prop) [DecidablePred carr
   · exact fluxFloor_pos.le
   · exact le_rfl
 
-/-- **A coloured source does not persist.** Flux on every shell (Gauss), a record whose demand
-covers its field, and the floor: the demand exceeds any intake. -/
-theorem coloured_source_not_persists {E : Type*} [NormedAddCommGroup E] {Q : Type*}
-    [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
-    (m : PersistenceMechanics.PillarNecessity.Model E Q) {L : Type*} [DecidableEq L]
+/-- **An isolated coloured source's field costs more than any bound.** Disjoint shells, a link
+carrying colour flux on each (Gauss), and a positive price per flux link. -/
+theorem coloured_field_unbounded {L : Type*} [DecidableEq L]
     (shell : ℕ → Finset L) (hdisj : Pairwise (Function.onFun Disjoint shell))
     (carries : L → Prop) [DecidablePred carries] (hgauss : ∀ n, ∃ l ∈ shell n, carries l)
-    (hfield : ∀ N : ℕ,
-      ∑ l ∈ (Finset.range N).biUnion shell, colourCost carries l ≤ m.demand) :
-    ¬ PersistenceMechanics.PillarNecessity.Persists m :=
-  PersistenceMechanics.FluxShells.isolated_source_not_persists m fluxFloor fluxFloor_pos
-    fun N => (PersistenceMechanics.FluxShells.shells_cost (colourCost carries) shell hdisj carries
-      hgauss fluxFloor (fun l hl => by simp [colourCost, hl]) (colourCost_nonneg carries) N).trans
-      (hfield N)
-
-/-- The field a coloured record keeps: shells of links around its source, flux on every shell
-(Gauss, from `fundamental_no_fixed`, `conjugate_no_fixed`, `adjoint_no_fixed`), and a demand that
-covers the field each tick (the vacuum restores every coloured channel each refresh). -/
-structure ColourField {E : Type*} [NormedAddCommGroup E] {Q : Type*}
-    (m : PersistenceMechanics.PillarNecessity.Model E Q) where
-  L : Type
-  decEq : DecidableEq L
-  shell : ℕ → Finset L
-  disjoint : Pairwise (Function.onFun Disjoint shell)
-  carries : L → Prop
-  decCarries : DecidablePred carries
-  gauss : ∀ n, ∃ l ∈ shell n, carries l
-  field : ∀ N : ℕ,
-    @Finset.sum L ℝ _ (@Finset.biUnion ℕ L decEq (Finset.range N) shell)
-      (@colourCost L carries decCarries) ≤ m.demand
-
-/-- **`ColourField` cannot be inhabited by any finite-demand model.** Every shell carries at
-least one flux link of cost `fluxFloor > 0`, and disjoint shells make the field cost grow without
-bound, contradicting the claimed fixed bound `m.demand`. This makes any theorem assuming
-`ColourField` vacuous; the field/floor bound needs a different accounting (e.g. per-shell
-cancellation or a non-finite demand) to carry its intended content. -/
-theorem isEmpty_colourField {E : Type*} [NormedAddCommGroup E] {Q : Type*}
-    (m : PersistenceMechanics.PillarNecessity.Model E Q) : IsEmpty (ColourField m) := by
-  refine ⟨fun F => ?_⟩
-  letI : DecidableEq F.L := F.decEq
-  letI : DecidablePred F.carries := F.decCarries
-  obtain ⟨N, hN⟩ := PersistenceMechanics.FluxShells.shells_unbounded
-    (colourCost F.carries) F.shell F.disjoint F.carries F.gauss
-    fluxFloor fluxFloor_pos (fun l hl => by simp [colourCost, hl])
-    (colourCost_nonneg F.carries) m.demand
-  exact not_lt_of_ge (F.field N) hN
-
-/-- **Isolated colour does not persist.** If every non-singlet object's record keeps its colour
-field, every persisting object is a colour singlet: `Catalogue.IsolatedColour`. -/
-theorem isolated_colour {E : Type*} [NormedAddCommGroup E] {Q : Type*}
-    [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
-    (persists : Catalogue.Object → Prop)
-    (rec : Catalogue.Object → PersistenceMechanics.PillarNecessity.Model E Q)
-    (hrec : ∀ o, persists o → PersistenceMechanics.PillarNecessity.Persists (rec o))
-    (hfield : ∀ o, ¬ Catalogue.colourSinglet o → ColourField (rec o)) :
-    Catalogue.IsolatedColour persists := by
-  intro o ho
-  by_contra hs
-  let F := hfield o hs
-  let _ := F.decEq
-  let _ := F.decCarries
-  exact coloured_source_not_persists (rec o) F.shell F.disjoint F.carries F.gauss F.field (hrec o ho)
+    (bound : ℝ) :
+    ∃ N : ℕ, bound < ∑ l ∈ (Finset.range N).biUnion shell, colourCost carries l :=
+  PersistenceMechanics.FluxShells.shells_unbounded (colourCost carries) shell hdisj carries hgauss
+    fluxFloor fluxFloor_pos (fun l hl => by simp [colourCost, hl]) (colourCost_nonneg carries) bound
 
 /-! ## The catalogue's persistence
 
-The record notion of the library, applied to catalogue objects: an object persists when it has a
-persisting record (`RecordPersists`). A non-singlet object's record holds its colour source on the
-D4 lattice (`ColouredRecord`):
+The record notion of the library, applied to catalogue objects. An object's colour source sits on
+the D4 lattice inside a field (`SourceField`):
 
 * its links carry representations (`rep`);
 * the state is gauge invariant: inside a shell whose links are all trivial, the constant rotations
-  act through the source alone, so the source has a state fixed by `D` and `P` (`invariant`);
-* it pays for its field each tick (`field`): the vacuum restores every coloured channel each
-  refresh (`RequirementComplement.colour_requirement`), so every flux link it keeps costs
-  `fluxFloor`.
+  act through the source alone, so the source has a state fixed by `D` and `P` (`invariant`).
+
+A record covers that field (`CoversField`) when its demand pays for it each tick: the vacuum
+restores every coloured channel each refresh (`RequirementComplement.colour_requirement`), so every
+flux link it keeps costs `fluxFloor`. An object persists when it has a persisting record that, for a
+non-singlet, covers its field (`RecordPersists`).
 
 The shells are the sup-norm shells of the D4 lattice (`shell`): links between level `n` and level
-`n + 1` along a D4 root, pairwise disjoint (`shell_disjoint`). `isolated_colour_records`: with this
-persistence, `Catalogue.IsolatedColour` holds. -/
+`n + 1` along a D4 root, none empty (`shell_nonempty`) and pairwise disjoint (`shell_disjoint`). -/
 
 /-- Lattice sites. -/
 abbrev Site := Fin 4 → ℤ
@@ -288,6 +237,18 @@ theorem shell_disjoint : Pairwise (Function.onFun Disjoint shell) := by
   simp only [shell, Finset.mem_filter] at hp hq
   exact hnm (hp.2.1.symm.trans hq.2.1)
 
+/-- **No shell is empty**: the link from `(n, 0, 0, 0)` along the root `(1, 1, 0, 0)`. -/
+theorem shell_nonempty (n : ℕ) : (shell n).Nonempty := by
+  refine ⟨(![(n : ℤ), 0, 0, 0], ![(n : ℤ) + 1, 1, 0, 0]), ?_⟩
+  simp only [shell, Finset.mem_filter, Finset.mem_product, Fintype.mem_piFinset, Finset.mem_Icc]
+  refine ⟨⟨fun i => ?_, fun i => ?_⟩, ?_, ?_, ?_⟩
+  · fin_cases i <;> simp <;> omega
+  · fin_cases i <;> simp <;> omega
+  · simp [supNorm, Fin.univ_succ]
+  · simp [supNorm, Fin.univ_succ]
+    omega
+  · simp [IsRootStep, Fin.sum_univ_four]
+
 /-- A representation has a nonzero state fixed by `D` and `P`. -/
 def HasFixedState : Catalogue.ColourRep → Prop
   | .singlet => True
@@ -310,68 +271,85 @@ theorem no_fixed_state (r : Catalogue.ColourRep) (h : r ≠ .singlet) : ¬ HasFi
       rintro ⟨X, hX, ht, h1, h2⟩
       exact hX (adjoint_no_fixed X ht h1 h2)
 
-/-- The record of a non-singlet object on the D4 lattice. -/
-structure ColouredRecord (o : Catalogue.Object)
-    (m : PersistenceMechanics.PillarNecessity.Model ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol) where
+/-- **The colour field around an object's source** on the D4 lattice. It says nothing about who pays
+for the field, so it exists for every object (`sourceField_exists`). -/
+structure SourceField (o : Catalogue.Object) where
+  /-- The representation each link carries. -/
   rep : Site × Site → Catalogue.ColourRep
+  /-- Inside a shell with trivial links, the source itself must be colour invariant. -/
   invariant : ∀ n, (∀ l ∈ shell n, rep l = .singlet) → HasFixedState (Catalogue.colourRep o)
-  field : ∀ N : ℕ, ∑ l ∈ (Finset.range N).biUnion shell,
-    colourCost (fun l => rep l ≠ .singlet) l ≤ m.demand
 
-/-- **Gauss on the D4 shells.** A non-singlet record has a flux link on every shell. -/
-theorem coloured_gauss {o : Catalogue.Object}
-    {m : PersistenceMechanics.PillarNecessity.Model ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol}
-    (R : ColouredRecord o m) (ho : ¬ Catalogue.colourSinglet o) (n : ℕ) :
-    ∃ l ∈ shell n, R.rep l ≠ .singlet := by
+/-- Every object's source has a field: put flux on every link. -/
+theorem sourceField_exists (o : Catalogue.Object) : Nonempty (SourceField o) :=
+  ⟨⟨fun _ => .fundamental, fun n h => by
+    obtain ⟨l, hl⟩ := shell_nonempty n
+    exact absurd (h l hl) (by decide)⟩⟩
+
+/-- **Gauss on the D4 shells.** The field of a non-singlet source has a flux link on every shell. -/
+theorem coloured_gauss {o : Catalogue.Object} (F : SourceField o)
+    (ho : ¬ Catalogue.colourSinglet o) (n : ℕ) : ∃ l ∈ shell n, F.rep l ≠ .singlet := by
   by_contra h
   push Not at h
-  exact no_fixed_state _ ho (R.invariant n h)
+  exact no_fixed_state _ ho (F.invariant n h)
 
-/-- **`ColouredRecord` is empty for every non-singlet object**: its `invariant` + `field`
-constructs an impossible `ColourField`. -/
-theorem isEmpty_colouredRecord_nonsinglet {o : Catalogue.Object}
-    {m : PersistenceMechanics.PillarNecessity.Model ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol}
-    (ho : ¬ Catalogue.colourSinglet o) : IsEmpty (ColouredRecord o m) := by
-  refine ⟨fun R => ?_⟩
-  let F : ColourField m :=
-    { L := Site × Site
-      decEq := inferInstance
-      shell := shell
-      disjoint := shell_disjoint
-      carries := fun l => R.rep l ≠ .singlet
-      decCarries := fun l => inferInstance
-      gauss := coloured_gauss R ho
-      field := R.field }
-  exact isEmpty_colourField m |>.false F
+/-- The record's demand per tick covers the source's field out to every shell. -/
+def CoversField {o : Catalogue.Object} (F : SourceField o)
+    (record : PersistenceMechanics.PillarNecessity.Model ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol) :
+    Prop :=
+  ∀ N : ℕ, ∑ l ∈ (Finset.range N).biUnion shell,
+    colourCost (fun l => F.rep l ≠ .singlet) l ≤ record.demand
 
-/-- Catalogue persistence: a persisting record, which for a non-singlet object holds its colour. -/
+/-- **Confinement: no record covers the field of an isolated coloured source.** The field costs more
+than any demand, whatever the record. -/
+theorem coloured_field_unpayable {o : Catalogue.Object} (F : SourceField o)
+    (ho : ¬ Catalogue.colourSinglet o)
+    (record : PersistenceMechanics.PillarNecessity.Model ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol) :
+    ¬ CoversField F record := by
+  intro hcovers
+  obtain ⟨N, hN⟩ := coloured_field_unbounded shell shell_disjoint (fun l => F.rep l ≠ .singlet)
+    (coloured_gauss F ho) record.demand
+  exact not_lt_of_ge (hcovers N) hN
+
+/-- Catalogue persistence: a persisting record which, for a non-singlet object, covers its source's
+colour field. -/
 def RecordPersists (o : Catalogue.Object) : Prop :=
-  ∃ m : PersistenceMechanics.PillarNecessity.Model ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol,
-    PersistenceMechanics.PillarNecessity.Persists m ∧
-      (¬ Catalogue.colourSinglet o → Nonempty (ColouredRecord o m))
+  ∃ record : PersistenceMechanics.PillarNecessity.Model ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol,
+    PersistenceMechanics.PillarNecessity.Persists record ∧
+      (¬ Catalogue.colourSinglet o → ∃ F : SourceField o, CoversField F record)
 
-/-- **Confinement for the catalogue.** -/
+/-- **Confinement for the catalogue.** A persisting object is a colour singlet: otherwise its record
+would cover an unpayable field. -/
 theorem isolated_colour_records : Catalogue.IsolatedColour RecordPersists := by
-  intro o ⟨m, hp, hc⟩
-  by_contra hs
-  obtain ⟨R⟩ := hc hs
-  exact coloured_source_not_persists m shell shell_disjoint (fun l => R.rep l ≠ .singlet)
-    (coloured_gauss R hs) R.field hp
+  intro o ⟨record, _, hfield⟩
+  by_contra ho
+  obtain ⟨F, hcovers⟩ := hfield ho
+  exact coloured_field_unpayable F ho record hcovers
+
+/-- **`RecordPersists` tests colour and nothing else.** Given one persisting record
+(E8Action `RestProtocol.rest_record_persists` supplies them), the objects that persist in this sense
+are exactly the singlets. It is a necessary filter, not a stability proof. -/
+theorem recordPersists_iff
+    (hrecord : ∃ record : PersistenceMechanics.PillarNecessity.Model ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol,
+      PersistenceMechanics.PillarNecessity.Persists record) (o : Catalogue.Object) :
+    RecordPersists o ↔ Catalogue.colourSinglet o := by
+  refine ⟨isolated_colour_records o, fun ho => ?_⟩
+  obtain ⟨record, hpersists⟩ := hrecord
+  exact ⟨record, hpersists, fun hn => absurd ho hn⟩
 
 /-- **The persistence filter for the catalogue**, with confinement derived. -/
 theorem persistent_subset_records (hMap : ∀ o, RecordPersists o → Catalogue.mapReadable o) :
     ∀ o, RecordPersists o → o ∈ Catalogue.isolatedCandidates :=
   Catalogue.persistent_subset RecordPersists hMap isolated_colour_records
 
-/-- **A coloured record's support closes inside no surface.** Its flux links meet every shell, so
-no sup-norm sphere encloses them: a coloured record owns no boundary (PM-5: an owned boundary closes
-the record's support). -/
-theorem coloured_support_unbounded {o : Catalogue.Object}
-    {m : PersistenceMechanics.PillarNecessity.Model ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol}
-    (R : ColouredRecord o m) (ho : ¬ Catalogue.colourSinglet o) :
-    ¬ ∃ N : ℕ, ∀ n, N ≤ n → ∀ l ∈ shell n, R.rep l = .singlet := by
+/-- **A coloured source's field closes inside no surface.** Its flux links meet every shell, so no
+sup-norm sphere encloses them: a coloured record owns no boundary (PM-5: an owned boundary closes
+the record's support). This is a statement about the field alone, so it holds of fields that exist
+(`sourceField_exists`). -/
+theorem coloured_support_unbounded {o : Catalogue.Object} (F : SourceField o)
+    (ho : ¬ Catalogue.colourSinglet o) :
+    ¬ ∃ N : ℕ, ∀ n, N ≤ n → ∀ l ∈ shell n, F.rep l = .singlet := by
   rintro ⟨N, hN⟩
-  obtain ⟨l, hl, hne⟩ := coloured_gauss R ho N
+  obtain ⟨l, hl, hne⟩ := coloured_gauss F ho N
   exact hne (hN N le_rfl l hl)
 
 end ParticleAction.ColourConfinement
