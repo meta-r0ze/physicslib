@@ -37,7 +37,7 @@ Draft paper write ups of these can be found here which provide a more narrative 
 ### PM applied on Particle to get Hadrons
  * [Hadron Substrate](src/HadronSubstrate): What a hadron is: composites of catalogue objects, the nucleon systems on the colour axes, minimum room, the one-cycle causal cone, and the counts a composite reads (line, cell, spin-flavour, axial, channel shares, strange register).
 
-**Status.** The main derivations through Hadron Substrate are in place. Work from Hadron Action onward is more exploratory. Open proof steps and numerical discrepancies remain on both sides of this line. Experimental values can guide the search. A result counts as derived from PM only when the proof traces back to PM and the stated substrate facts. A fit or an extra assumption remains open, even when the number agrees. We revisit gaps as results elsewhere in the tower become available. See [SCOPE](SCOPE.md) and each library’s TODO for the current gaps.
+*Status*: Lean above this line has derivations in place with minor todos or work to support what comes below, below this line is currently partially done or drafts.
 
  * [Hadron Action](src/HadronAction): The composite's own execution: closure and charge switches, hold and covering, the closed hold, the nucleon as parts + binding + interface + whole, and the records an event moves.
  * [Hadron Constants](src/HadronConstants): Masses and spectrum: the proton, neutron, pion and kaon ledgers as template + rest, the nucleon ledger by system rows, the pair spin price, magnetic shares.
