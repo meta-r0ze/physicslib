@@ -31,8 +31,7 @@ capacity ledger (`WeakField`, with `ν = E8Substrate.E8Values.nu = 16`): `g_00 =
 both the paper's linearized pair and the exact clock-squared pair, with
 `Φ = −K/ν + K²/(2ν²)`. The **discrete causal structure** (`DiscreteCausal`) and the
 **discrete response law** (`ResponseLaw`: Laplacian source-neutrality) and the
-**Coulomb kernel** interface (`CoulombKernel`: `lap G = δ`, concrete 2/3/4-site
-path Green functions) are derived from
+**Coulomb kernel** interface (`CoulombKernel`: neutral-source `lap G(·,y) = δ_y − 1/|X|`, concrete 2/3/4-site Dirichlet path Green functions) are derived from
 the actual update stencil and adjacency, not postulated.
 
 ## Where to look

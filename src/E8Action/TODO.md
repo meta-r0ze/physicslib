@@ -6,12 +6,19 @@ and inputs (Lorentzian signature, complex amplitudes) are in
 
 ## Review items (2026-12-21)
 
-- **Closed Coulomb kernel is uninhabitable.** `CoulombKernel.Kernel` asks `lap G(·,y) = δ_y`, but
-  `ResponseLaw.lap_sum_zero` gives `Σₓ lap f x = 0`, so summing over x gives 0 = 1 on any nonempty
-  finite substrate. Every theorem taking a `Kernel` is vacuous. Replace it with a neutral-source
-  kernel (`lap G(·,y) = δ_y − 1/|X|`) or a Dirichlet kernel, prove `IsEmpty (Kernel e)` for the old
-  form, and derive charge balance on the closed substrate (Gauss: an isolated charge needs a
-  compensating record or boundary flux). Lead for the proton's −1 (HadronConstants TODO §1).
+- **Closed Coulomb kernel — resolved (2026-12-21).** The old delta-source equation
+  `lap G(·,y) = δ_y` is impossible on any nonempty finite substrate: summing over `x` contradicts
+  `ResponseLaw.lap_sum_zero` (`not_delta_kernel`, `isEmpty_delta_kernel`). Replaced by the
+  canonical neutral-source kernel `lap G(·,y) x = δ_xy − 1/|X|` with zero-mean normalization
+  (`Kernel.mean_zero`; `neutral_lap_add_const` shows why the normalization is needed). On a
+  connected substrate the Laplacian's harmonic kernel is exactly the constants
+  (`harmonic_const_of_connected`, `HarmonicKernelConstants`); existence is the standard
+  finite-dimensional inverse on the zero-sum subspace, while `singleton_kernel` supplies a
+  nonempty instance and `Kernel.ext_green`/`Kernel.ext` prove uniqueness under the normalization.
+  The concrete `green2/3/4` and `LatticeGreen`/`CubeGreen3` Dirichlet functions are unchanged.
+  Remaining physical consequence: Gauss charge balance on the closed substrate still requires a
+  compensating record or boundary flux for an isolated charge (lead for the proton's −1,
+  HadronConstants TODO §1).
 - **α by an experiment inside the substrate.** Two normalized charged records, separated; solve
   for the field their maintained distinction needs; compute its incremental action; read the
   long-distance coefficient; prove it equals the admittance `1/geometricIndex`.

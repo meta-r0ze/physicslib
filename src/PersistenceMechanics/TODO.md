@@ -38,7 +38,9 @@ of these premises remains open for ParticleAction and hadrons; see `tools/hadron
   system's update, admissible disturbances and readout.
 - **Inhabitability audit (repo-wide).** List structures used as theorem hypotheses with no
   constructed instance or existence proof; Lean proves anything from an empty hypothesis. First
-  found: E8Action `CoulombKernel.Kernel`.
+  found and fixed 2026-12-21: E8Action `CoulombKernel.Kernel` old delta-source form was empty
+  (`isEmpty_delta_kernel`); replaced by the neutral-source kernel with `singleton_kernel` and
+  the connected/harmonic existence criterion. Continue auditing other structures.
 
 ## Applications (owned downstream)
 
