@@ -18,7 +18,9 @@ limit is the continuum (`tools/beta_channel_modes.py`). The
 rate is then the same phase-space construction as the muon's (`ParticleTransitions.MuonRate`,
 `PolarMeasure`):
 
-`Γ = G_F² |q V_ud|² (1 + Δ_R^V) (1 + 3 g_A²) f / (2π³)`,  `f = ∫₁^{E₀} √(E²−1) E (E₀−E)² dE`,
+`Γ = G_F² |q V_ud|² (1 + Δ_R^V) (1 + 3 g_A²) f / (2π³)` with the full
+`f = ∫₁^{E₀} F(E) √(E²−1) E (E₀−E)² [1 + α/(2π) g(E,E₀)] dE` (`neutronRadiativeIntegral`);
+the unweighted base integral is `∫₁^{E₀} √(E²−1) E (E₀−E)² dE` (`phase_integral`),
 
 the mesons' one charged-current normalization (`ChargedCurrentRate`): ParticleTransfer's dressing
 `q² = 515/516`, the E8 `|V_ud|`, and the full inner radiative correction `Δ_R^V = 0.02467(22)`,
@@ -32,14 +34,17 @@ its short-distance part is `ShortDistanceRunning`'s `R − 1 = 0.0212`. `E₀ = 
 * `coulomb_linear_integral`: the leading term of the Fermi factor, `F ≈ 1 + παE/p`, adds
   `πα ∫₁^{E₀} E²(E₀−E)² dE = πα (E₀−1)³(E₀²+3E₀+6)/30`.
 * `neutronContinuum_rate`: the lifetime has the rate above.
-* `neutronLifetimeContinuumSeconds_bounds`: `910.95–911.24 s` without the Coulomb pull;
-  `neutronLifetimeContinuumCoulombSeconds_bounds`: `881.41–881.68 s` with its leading term
-  (measured `878.4 s`). The full Fermi factor lowers it by about `0.5 s`
-  (`tools/beta_channel_modes.py`).
-
-What remains between `880 s` and `878.4 s`: the electron's outer radiative correction (about
-`−1.5%`, `tools/neutron_rc_certificate.py`, which takes it to about `867 s`), the full Fermi factor
-(about `−0.5 s`), and the first-order cloud's own error.
+* `neutronRadiativeIntegral`: supplied evaluation of the full Fermi factor and electron outer
+  radiative correction,
+  `∫₁^{E₀} F(E) √(E²−1) E (E₀−E)² [1 + α/(2π) g(E,E₀)] dE`, with the interval-arithmetic
+  enclosure `tools/neutron_rc_certificate.py` (`neutronRadiativeIntegral_bounds`). This is
+  supplied mathematics like `PionCloud`'s cloud integrals; the interval proof is not in Lean.
+* `neutronLifetimeContinuumCompleteSeconds_bounds`: `867.9–868.3 s` for the canonical complete
+  continuum lifetime. It includes the full Fermi factor and the electron's outer radiative
+  correction on top of the E8 `G_F`, dressed `q²|V_ud|²(1+Δ_R^V)`, `g_A` from `PionCloud`,
+  `α`, and `m_n − m_p`; the remaining miss is dominated by the first-order cloud's `g_A`.
+* The earlier no-Coulomb (`910.95–911.24 s`) and leading-Coulomb-only (`881.41–881.68 s`)
+  lifetimes are retained only as labelled intermediates; neither is the scored route.
 -/
 
 noncomputable section
@@ -166,6 +171,18 @@ theorem neutronNorm_bounds : (0.9711723 : ℝ) < neutronNorm ∧ neutronNorm < 0
   rw [ParticleTransfer.Values.q2_eq]
   constructor <;> nlinarith [hv.1, hv.2]
 
+/-- Full Fermi factor times the electron's outer radiative correction, on the base phase-space
+measure `√(E²−1) E (E₀−E)²`: supplied value evaluated by interval arithmetic in
+`tools/neutron_rc_certificate.py` from the E8 bounds `α`, `E₀`, `m_p`. The tool encloses
+`1.7169975855077189 < I < 1.7172603821806052`; this definition is its midpoint. -/
+noncomputable def neutronRadiativeIntegral : ℝ := 1.717128983844162
+
+theorem neutronRadiativeIntegral_bounds :
+    (1.7169975855077189 : ℝ) < neutronRadiativeIntegral ∧
+      neutronRadiativeIntegral < 1.7172603821806052 := by
+  unfold neutronRadiativeIntegral
+  constructor <;> norm_num
+
 /-- Lifetime in seconds for a normalized phase-space factor `x = neutronNorm · f`. -/
 def secondsOf (x : ℝ) : ℝ :=
   2 * (PhysicalUnits.electronTime * Real.pi ^ 3) / ((E8Constants.Values.fermi 1) ^ 2 * x)
@@ -183,12 +200,19 @@ theorem axialFactor_bounds : (5.9475 : ℝ) < axialFactor ∧ axialFactor < 5.94
 /-- Lifetime in seconds for a phase-space factor `f`. -/
 def neutronContinuumSeconds (f : ℝ) : ℝ := secondsOf (neutronNorm * axialFactor * f)
 
-/-- The E8 neutron lifetime on the continuum route, no Coulomb pull. -/
+/-- Intermediate only: the E8 neutron lifetime on the continuum route with no Coulomb pull. -/
 def neutronLifetimeContinuumSeconds : ℝ := neutronContinuumSeconds neutronPhaseSpace
 
-/-- The same with the Fermi factor's leading term, `f + πα ∫E²(E₀−E)²`. -/
+/-- Intermediate only: the old leading-Coulomb term, `f + πα ∫E²(E₀−E)²`, not the scored
+complete lifetime. -/
 def neutronLifetimeContinuumCoulombSeconds : ℝ :=
   neutronContinuumSeconds (neutronPhaseSpace + Real.pi * E8Constants.Values.alpha * neutronCoulombLinear)
+
+/-- **The canonical complete E8 neutron lifetime on the continuum route**: full Fermi factor and
+electron outer radiative correction (`neutronRadiativeIntegral`) with the same E8 normalization
+and `PionCloud.gA`. -/
+def neutronLifetimeContinuumCompleteSeconds : ℝ :=
+  neutronContinuumSeconds neutronRadiativeIntegral
 
 /-- **The rate is `G_F² q²|V_ud|²(1 + Δ_R^V)(1+3g_A²) f/(2π³)`** with the dressed `g_A`
 (`PionCloud.gA`): the `2` of `2π³`. -/
@@ -378,6 +402,22 @@ theorem neutronLifetimeContinuumCoulombSeconds_bounds :
   have hna2 := mul_lt_mul'' n2 g2 (by linarith) (by linarith)
   have hx1 := mul_lt_mul'' hna1 hf1 (by norm_num) (by norm_num)
   have hx2 := mul_lt_mul'' hna2 hf2 (by nlinarith) (by linarith)
+  exact seconds_bounds hx1 hx2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- **Complete E8 neutron lifetime on the continuum route: `867.9–868.3 s`.** This is the
+canonical scored lifetime: it includes the full Fermi factor and the electron's outer radiative
+correction on top of the E8 normalization and `PionCloud.gA`. The integral is the supplied
+`neutronRadiativeIntegral` enclosed by `tools/neutron_rc_certificate.py`. -/
+theorem neutronLifetimeContinuumCompleteSeconds_bounds :
+    (867.9 : ℝ) < neutronLifetimeContinuumCompleteSeconds ∧
+      neutronLifetimeContinuumCompleteSeconds < 868.3 := by
+  obtain ⟨f1, f2⟩ := neutronRadiativeIntegral_bounds
+  obtain ⟨n1, n2⟩ := neutronNorm_bounds
+  obtain ⟨g1, g2⟩ := axialFactor_bounds
+  have hna1 := mul_lt_mul'' n1 g1 (by norm_num) (by norm_num)
+  have hna2 := mul_lt_mul'' n2 g2 (by linarith) (by linarith)
+  have hx1 := mul_lt_mul'' hna1 f1 (by norm_num) (by norm_num)
+  have hx2 := mul_lt_mul'' hna2 f2 (by nlinarith) (by linarith)
   exact seconds_bounds hx1 hx2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 end HadronTransitions.NeutronContinuum

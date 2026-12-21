@@ -46,24 +46,18 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 - **Axial and spin-flavour currents (from HadronSubstrate).** Derive the current behind the
   finite `AxialCount` and `SpinFlavor` coefficients and its coupling to the whole's spin record
   before reading them as g_A inputs.
-- **Neutron: one miss, not two (zoom-out 2026-12-21).** The scored lifetime 881.5 s (+6.3σ)
-  has only the leading Coulomb term. With the full Fermi factor and the electron's outer
-  radiative correction (≈ −1.5%, `tools/neutron_rc_certificate.py`) the route gives ≈ 867 s,
-  about 1.3% short. `1 + 3g_A²` with g_A 0.7% high is 1.2% high, so the completed lifetime miss is
-  the g_A miss. The 881.5 agreement is partly a cancellation of the two. Formalize the outer
-  correction first (the item below), then treat g_A as the one test. `PionCloud` is a
-  first-order cloud (cloud probability 0.21) with supplied integrals and a borrowed
-  spin-flavor/N–Δ structure: its truncation error is far above the 0.1% experimental error, so
-  the +6.8σ pull is not a PM test. The PM part is the bare count (5/3)⟨Σ_z⟩ = 1.377; the dressing
-  needs the whole's joint spin record (HadronConstants §2, ParticleSubstrate "Joint spin
-  readout").
 - **Neutron low-energy matching.** Derive the axial radiative shift, including the nucleon
   low-energy constants and counterterm. `g_A = 1.2843` is the carrier dressed by its pion cloud at
   first order (`PionCloud`); the axial radiative shift and electromagnetic effects are separate
-  corrections on top of it. Formalize the full Fermi-factor and outer-radiative integrals
-  already evaluated in `tools/neutron_rc_certificate.py`. The published 1.4–2.6% axial-shift
-  estimate sets an unknown counterterm contribution to zero; its 871–889 s diagnostic band is not
-  a parameter-free E8 lifetime prediction. Do not insert measured `g_A` as the derivation.
+  corrections on top of it. The full Fermi factor and outer radiative correction are now in the
+  scored route as the supplied interval-certified integral `neutronRadiativeIntegral`
+  (`tools/neutron_rc_certificate.py`), giving `867.9–868.3 s`; the remaining lifetime miss is
+  dominated by the first-order cloud's `g_A` (0.7% high, about 1.2% in `1 + 3g_A²`) and its
+  truncation error, which is far above the experimental 0.1%. The PM part is the bare count
+  `(5/3)⟨Σ_z⟩ = 1.377`; the dressing needs the whole's joint spin record (HadronConstants §2,
+  ParticleSubstrate "Joint spin readout"). The published 1.4–2.6% axial-shift estimate sets an
+  unknown counterterm contribution to zero; its 871–889 s diagnostic band is not a parameter-free
+  E8 lifetime prediction. Do not insert measured `g_A` as the derivation.
   Benchmark: [Cirigliano et al.](https://arxiv.org/pdf/2202.10439).
 - **Meson emission and finite radiation.** Derive one emission-space rule for both mesons,
   reusing `EmissionSpace`'s pion cone-plus-survivors construction. Explain from line-carrier

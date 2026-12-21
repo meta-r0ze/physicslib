@@ -20,10 +20,13 @@ Single import for the hadron decay values that `PMAtoms` and `e8p` use. Masses a
 * Decay constants: `pionDecayConstantE8`, `kaonDecayConstantE8` (`v/1890`, `v/1593`) with their
   `m_e` and MeV bounds.
 * Lifetimes, all on one charged-current normalization (`ChargedCurrentRate`):
-  `neutronLifetimeContinuumCoulombSeconds` (the E8 neutron: continuum route with the Fermi factor's
-  leading term, `881.41–881.68 s`), `neutronLifetimeContinuumSeconds` (no Coulomb, `910.95–911.24 s`),
-  `pionMuLifetimeSeconds`, `kaonMuLifetimeSeconds` and `kaonPionRatioRadiative`,
-  `neutralPionFiniteLifetimeSeconds`, with bounds; `kaonPionWidthRatio` (tree ratio).
+  `neutronLifetimeContinuumCompleteSeconds` (the canonical E8 neutron: continuum route with the
+  full Fermi factor and electron outer radiative correction, `867.9–868.3 s`);
+  `neutronLifetimeContinuumSeconds` (no Coulomb, `910.95–911.24 s`) and
+  `neutronLifetimeContinuumCoulombSeconds` (leading Coulomb only, `881.41–881.68 s`) are
+  labelled intermediates; `pionMuLifetimeSeconds`, `kaonMuLifetimeSeconds` and
+  `kaonPionRatioRadiative`, `neutralPionFiniteLifetimeSeconds`, with bounds;
+  `kaonPionWidthRatio` (tree ratio).
 * Tau hadronic width: `RtauUndressed`, `RtauDressed`, `BeUndressed`, `BeDressed`,
   `tauLifetimeUndressedSeconds`, `tauLifetimeDressedSeconds`, with their bounds and the
   strange-mass/dimension-two inputs (`TauHadronic`).
@@ -44,7 +47,8 @@ export HadronTransitions
   (neutronMarginFactor neutronMarginFactor_eq
     neutralPionFiniteLifetimeSeconds neutralPionFiniteLifetimeSeconds_bounds)
 export HadronTransitions.NeutronContinuum
-  (neutronLifetimeContinuumSeconds neutronLifetimeContinuumSeconds_bounds
+  (neutronLifetimeContinuumCompleteSeconds neutronLifetimeContinuumCompleteSeconds_bounds
+    neutronLifetimeContinuumSeconds neutronLifetimeContinuumSeconds_bounds
     neutronLifetimeContinuumCoulombSeconds neutronLifetimeContinuumCoulombSeconds_bounds)
 export HadronTransitions.ChargedCurrentRate
   (pionMuLifetimeSeconds pionMuLifetimeSeconds_bounds kaonMuLifetimeSeconds

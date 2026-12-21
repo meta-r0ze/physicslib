@@ -157,7 +157,7 @@ def value : Key → ℝ
   | .vudDressed => ParticleTransfer.Values.vudDressed
   | .neutronSpectralFraction => HadronTransitions.neutronSpectralFraction
   | .muonLifetimeSeconds => ParticleTransitions.Values.muonLifetimeSeconds
-  | .neutronLifetimePredicted => HadronTransitions.Values.neutronLifetimeContinuumCoulombSeconds
+  | .neutronLifetimePredicted => HadronTransitions.Values.neutronLifetimeContinuumCompleteSeconds
   | .pionLifetimePredicted => HadronTransitions.Values.pionMuLifetimeSeconds
   | .kaonMuLifetimeSeconds => HadronTransitions.Values.kaonMuLifetimeSeconds
   | .kaonPionRatio => HadronTransitions.Values.kaonPionRatioRadiative
@@ -378,7 +378,7 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutronLifetimePredicted =>
-    have h := HadronTransitions.Values.neutronLifetimeContinuumCoulombSeconds_bounds
+    have h := HadronTransitions.Values.neutronLifetimeContinuumCompleteSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | pionLifetimePredicted =>

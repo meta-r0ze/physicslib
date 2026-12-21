@@ -265,7 +265,7 @@ def bounds : Key → Rat × Rat
   | .bRes => (15.3260359807, 15.3260359808)
   | .neutronSpectralFraction => (0.45, 1)
   | .muonLifetimeSeconds => (2.1969728e-6, 2.1969821e-6)
-  | .neutronLifetimePredicted => (881.41, 881.68)
+  | .neutronLifetimePredicted => (867.9, 868.3)
   | .pionLifetimePredicted => (2.61592e-8, 2.61602e-8)
   | .kaonMuLifetimeSeconds => (1.99692e-8, 1.99700e-8)
   | .kaonPionRatio => (1.309978, 1.309980)
@@ -419,7 +419,7 @@ def Key.theoremName : Key → String
   | .bRes => "E8Constants.Values.residual_tight_bounds"
   | .neutronSpectralFraction => "HadronTransitions.neutronSpectralFraction_bounds"
   | .muonLifetimeSeconds => "ParticleTransitions.Values.muonLifetimeSeconds_bounds"
-  | .neutronLifetimePredicted => "HadronTransitions.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds"
+  | .neutronLifetimePredicted => "HadronTransitions.NeutronContinuum.neutronLifetimeContinuumCompleteSeconds_bounds"
   | .pionLifetimePredicted => "HadronTransitions.ChargedCurrentRate.pionMuLifetimeSeconds_bounds"
   | .kaonMuLifetimeSeconds => "HadronTransitions.ChargedCurrentRate.kaonMuLifetimeSeconds_bounds"
   | .kaonPionRatio => "HadronTransitions.ChargedCurrentRate.kaonPionRatioRadiative_bounds"
@@ -557,7 +557,7 @@ def Key.formula : Key → String
   | .kaonPionRatio => "HadronTransitions.ChargedCurrentRate.kaonPionRatioRadiative"
   | .pionLifetimePredicted => "HadronTransitions.ChargedCurrentRate.pionMuLifetimeSeconds"
   | .kaonMuLifetimeSeconds => "HadronTransitions.ChargedCurrentRate.kaonMuLifetimeSeconds"
-  | .neutronLifetimePredicted => "HadronTransitions.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds"
+  | .neutronLifetimePredicted => "HadronTransitions.NeutronContinuum.neutronLifetimeContinuumCompleteSeconds"
   | .muonLifetimeSeconds => "\\tau_\\mu=192\\pi^3/(G_F^2 m_\\mu^5(f(r)+\\Delta q)(1+\\frac{3}{5}m_\\mu^2/M_W^2)),\\ \\Delta q=\\sum_{i=1}^3\\Delta q^{(i)}"
   | .fermi => "G_F=\\frac{1}{\\sqrt2\\,v^2}"
   | .hubbleLate => "H_0^{\\rm late}=67.4\\,\\mathcal L"
@@ -587,8 +587,8 @@ def Key.decayInfo : Key → Option DecayInfo
       "contact width, massive electron phase factor, radiative factor through three loops (H1 proved, running from RunningCoefficients, H2 photonic part supplied, tau loop, X3 = -18.3(1.6), muon loop at third order), orders 4-6 bounded, hadronic allowance, W propagator (E8 M_W)",
       "E8 G_F and the canonical muon row; hadronic terms are a model allowance, not an E8 input"⟩
   | .neutronLifetimePredicted => some ⟨"inclusive beta-channel lifetime approximation", "n -> p e nubar [gamma]",
-      "continuum; leading Coulomb; outer radiation, axial EM matching and recoil omitted",
-      "dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 1.2843 from the carrier and its pion cloud (PionCloud); outer radiative correction (about -1.5%) not included"⟩
+      "continuum; full Fermi factor and electron outer radiative correction; axial EM matching and recoil omitted",
+      "dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 1.2843 from the carrier and its pion cloud (PionCloud); full Fermi factor and electron outer radiative correction included via the interval-certified supplied integral tools/neutron_rc_certificate.py"⟩
   | .pionFiniteWidth => some ⟨"muonic partial width", "pi+ -> mu+ nu",
       "two-body tree; all finite modes open", "no CKM or radiative factor; intermediate"⟩
   | .pionFiniteLifetime | .pionFiniteLifetimeSeconds => some ⟨"inverse muonic partial width", "pi+ -> mu+ nu",
@@ -652,7 +652,7 @@ def Key.caveat : Key → String
   | .pionLifetimePredicted => "one charged-current normalization (HadronTransitions.ChargedCurrentRate): E8 G_F, f_pi = v/1890, dressed |V_ud| and the supplied full radiative correction delta_pi = 0.0176 (arXiv:1509.02220); the width tests the dressed product squared times (1 + delta_pi); pull excludes supplied radiative uncertainty; comparison uses tau_pi/BR(mu nu [gamma])"
   | .kaonMuLifetimeSeconds => "E8 G_F, f_K = v/1593 and dressed |V_us|; supplied full radiative correction delta_K = 0.0107 (arXiv:1509.02220); shares comparison inputs with the scored kaon/pion width ratio"
   | .muonLifetimeSeconds => "Tier Ladder muon: E8 G_F and muon row; corrections added to the phase factor through three loops; Dq1 with the massive electron (H1 = -(1/2) int F1 proved, electron-mass shift a mathematics value); Dq2 = H2 alpha_e^2 - 0.434 ppm + tau loop -0.0032 ppm; X3 = -18.3(1.6); muon loop +0.027 ppm; hadronic order-2 coefficient in [-0.0440,-0.0416] and order-3 in [0,0.054] ppm are a model allowance (needs the E8 hadron spectral function); orders 4-6 bounded; W factor within w_application"
-  | .neutronLifetimePredicted => "continuum route: the emitted electron is not confined, so its modes are the continuum limit of the lattice; phase space as for the muon, Fermi factor to first order (full factor 922.9 s); remaining gap: g_A (PionCloud 1.2843 vs 1.2754) and the low-energy radiative correction"
+  | .neutronLifetimePredicted => "continuum route: the emitted electron is not confined, so its modes are the continuum limit of the lattice; phase space as for the muon, full Fermi factor and electron outer radiative correction included (supplied integral certified by tools/neutron_rc_certificate.py); remaining gap is dominated by first-order g_A (PionCloud 1.2843 vs 1.2754) and low-energy axial matching"
   | .pionFiniteWidth | .pionFiniteLifetime | .pionFiniteLifetimeSeconds =>
       "raw muonic partial channel; no CKM or radiative factor; finite modes all open; broad intermediate enclosure"
   | .kaonFiniteWidth | .kaonFiniteLifetime | .kaonFiniteLifetimeSeconds =>
@@ -781,7 +781,7 @@ def Key.leanFormula : Key → String
   | .bRes => "↑E8Substrate.E8Values.nu - ↑E8Substrate.E8Values.chi / (↑E8Substrate.E8Values.sigma - ↑E8Substrate.E8Values.chi) - Values.alpha"
   | .neutronSpectralFraction => "(1 * 1 * ∑ p ∈ ParticleTransitions.betaOpenModes HadronTransitions.neutronCube HadronTransitions.neutronCutoff, ParticleTransitions.betaSpectralWeight HadronTransitions.neutronCube (↑p.1 + 1) (↑p.2.1 + 1) (↑p.2.2 + 1)) / ∑ p, ParticleTransitions.betaSpectralWeight HadronTransitions.neutronCube (↑p.1 + 1) (↑p.2.1 + 1) (↑p.2.2 + 1)"
   | .muonLifetimeSeconds => "ParticleTransitions.MuonDecay.treeLifetimeSeconds / ((1 + ParticleTransitions.MuonDecay.deltaQ / ParticleTransitions.MuonDecay.phaseFactor) * ParticleTransitions.MuonDecay.wFactor)"
-  | .neutronLifetimePredicted => "2 * (ParticleAction.PhysicalUnits.electronTime * Real.pi ^ 3) / (Values.fermi 1 ^ 2 * (HadronTransitions.NeutronContinuum.neutronNorm * HadronTransitions.NeutronContinuum.axialFactor * (HadronTransitions.NeutronContinuum.neutronPhaseSpace + Real.pi * Values.alpha * HadronTransitions.NeutronContinuum.neutronCoulombLinear)))"
+  | .neutronLifetimePredicted => "2 * (ParticleAction.PhysicalUnits.electronTime * Real.pi ^ 3) / (Values.fermi 1 ^ 2 * (HadronTransitions.NeutronContinuum.neutronNorm * HadronTransitions.NeutronContinuum.axialFactor * HadronTransitions.NeutronContinuum.neutronRadiativeIntegral))"
   | .pionLifetimePredicted => "HadronTransitions.ChargedCurrentRate.pionBaseSeconds / (ParticleTransfer.Values.q2 * ParticleTransfer.Values.vud ^ 2 * (1 + HadronTransitions.ChargedCurrentRate.deltaPi))"
   | .kaonMuLifetimeSeconds => "HadronTransitions.KaonWidth.kaonLifetimeE8 * ParticleAction.PhysicalUnits.electronTime / (ParticleTransfer.Values.q2 * (1 + HadronTransitions.ChargedCurrentRate.deltaK))"
   | .kaonPionRatio => "HadronTransitions.KaonPionRatio.kaonPionWidthRatio * ((1 + HadronTransitions.ChargedCurrentRate.deltaK) / (1 + HadronTransitions.ChargedCurrentRate.deltaPi))"

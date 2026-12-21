@@ -58,8 +58,8 @@ The physical kernels and channel normalization are owned by
 [ParticleAction](../../src/ParticleAction/TODO.md) and
 [HadronConstants](../../src/HadronConstants/TODO.md); do not patch catalogue numbers to match data.
 
-- **Follow improved source calculations (upstream dependency).** Add the corrected tau partial-width ratio, full-Fermi/outer-radiative
-  neutron rows, and kaon semileptonic rows as their source proofs become available. The kaon
+- **Follow improved source calculations (upstream dependency).** Add the corrected tau partial-width ratio
+  and kaon semileptonic rows as their source proofs become available. The kaon
   pion-charge and lepton-mass kinematics must be fixed upstream first. Update correction-order
   metadata and keep older stages as marked intermediates; do not turn approximate review
   diagnostics into certified catalogue intervals. Reference covariances may replace the current
