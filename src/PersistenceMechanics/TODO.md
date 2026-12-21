@@ -40,7 +40,8 @@ of these premises remains open for ParticleAction and hadrons; see `tools/hadron
   constructed instance or existence proof; Lean proves anything from an empty hypothesis. First
   found and fixed 2026-12-21: E8Action `CoulombKernel.Kernel` old delta-source form was empty
   (`isEmpty_delta_kernel`); replaced by the neutral-source kernel with `singleton_kernel` and
-  the connected/harmonic existence criterion. Continue auditing other structures.
+  the connected/harmonic existence criterion. Continue auditing other structures; results and
+  instances are in `tools/inhabitability_audit.md`.
 
 ## Applications (owned downstream)
 

@@ -47,6 +47,11 @@ structure Hyp (A : Matrix (Fin 8) (Fin 8) ℤ) : Prop where
   even : ∀ z : Fin 8 → ℤ, Even (z ⬝ᵥ (A *ᵥ z))
   det : IsUnit A.det
 
+/-- The explicit E8 Gram matrix inhabits `Hyp`. -/
+theorem hyp_gram : Hyp Lattices.gram := by
+  obtain ⟨hpos, heven, hdet⟩ := e8_even_unimodular
+  exact ⟨hpos, heven, hdet⟩
+
 /-- The bilinear form. -/
 def B (A : Matrix (Fin 8) (Fin 8) ℤ) (x y : Fin 8 → ℤ) : ℤ := x ⬝ᵥ (A *ᵥ y)
 

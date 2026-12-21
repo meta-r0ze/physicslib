@@ -26,4 +26,11 @@ structure ChannelIsIdentity (channel : Channels) (index : Channels ≃ Fin 16) (
 theorem coupling_label_count : couplingLabels.card=sigma+chi ∧ couplingLabels.card=7 := by
  decide +kernel
 
+/-- Any channel and channel-indexing admit the `ChannelIsIdentity` contract with the
+channel-indexed hop and the restored coupling-label template. -/
+theorem channelIsIdentityWitness (channel : Channels) (index : Channels ≃ Fin 16) :
+    ChannelIsIdentity channel index
+      (fun _ => (index channel, 0, (0 : Fin 2))) (fun _ => couplingLabels) :=
+  ⟨fun _ => rfl, fun _ => rfl⟩
+
 end ParticleConstants.Corrections

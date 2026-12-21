@@ -46,6 +46,27 @@ structure CosmoModel where
   L_ne : L a ≠ 0
   a_pos : 0 < a
 
+/-- A concrete `CosmoModel` witness (matter equation of state, `a = 1`). -/
+noncomputable def witness : CosmoModel where
+  load := 1
+  load_ne := by norm_num
+  H_early := 0
+  S_early := 0
+  hubble_late := 0
+  clustering_late := 0
+  hubble_rule := by ring
+  clustering_rule := by simp
+  L := fun x => x
+  rho0 := 1
+  a := 1
+  Ldot := 1
+  w := -4 / 3
+  derivative := hasDerivAt_id' (1 : ℝ)
+  continuity := by norm_num
+  rho0_ne := by norm_num
+  L_ne := by norm_num
+  a_pos := by norm_num
+
 namespace CosmoModel
 variable (M : CosmoModel)
 

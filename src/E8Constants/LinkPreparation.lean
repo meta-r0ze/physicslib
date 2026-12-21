@@ -128,6 +128,10 @@ theorem transfer_quark_hops (m : CarrierRepresentation.V → ℂ)
   · refine ⟨.inl downCarrier,.inr downCarrier,down_types.1,down_types.2,?_⟩
     simpa only [transfer,fromBlocks_apply₁₂,diagonal_apply_eq] using hd
 
+/-- A concrete hop witness: the constant nonzero transfer has both Q–u and Q–d entries. -/
+theorem quarkHops_transfer_one : QuarkHops (transfer (fun _ => 1)) :=
+  transfer_quark_hops (fun _ => (1 : ℂ)) (by norm_num) (by norm_num)
+
 /-- For the isolated-pair transfer family, even a general coherent matrix
 commuting with the generator has equal populations on the two ends of each
 nonzero pair. No positivity or diagonal-density assumption is needed. -/

@@ -26,6 +26,10 @@ structure BoundaryStabilizedByInterface (owner : Subsystem)
  in_C : owner=.C
  execution : support=interfaceSupport
 
+/-- Canonical System-5 placement: the interface owns `interfaceSupport`. -/
+theorem canonicalAccount : BoundaryStabilizedByInterface .C interfaceSupport :=
+  ⟨rfl, rfl⟩
+
 theorem interface_leg_count {n : ℕ} (hn : 1≤n) :
  (interfaceSupport true 0).card=0 ∧ (interfaceSupport true n).card=sigma+chi ∧ sigma+chi=7 := by
  have hc : (configurations∪boundaries).card=sigma+chi := by decide +kernel

@@ -32,6 +32,15 @@ structure HomogeneousReadout where
   a_cube : a ^ 3 = V
   N_pos : 0 < N
 
+/-- A concrete unit homogeneous cell witness. -/
+def witness : HomogeneousReadout where
+  N := 1
+  V := 1
+  a := 1
+  a_pos := by norm_num
+  a_cube := by norm_num
+  N_pos := by norm_num
+
 namespace HomogeneousReadout
 variable (H : HomogeneousReadout)
 

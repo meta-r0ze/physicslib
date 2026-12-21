@@ -32,4 +32,14 @@ structure Admitted (R : X → X → Prop) (A : Matrix (X × Sites) (X × Sites) 
   isUnitary : A ∈ unitary (Matrix (X × Sites) (X × Sites) ℂ)
   isLocal : SplitUpdate.Supported R A
 
+/-- The identity matrix is admitted for the diagonal relation. -/
+theorem admitted_identity :
+    Admitted (fun x y : X => x = y) (1 : Matrix (X × Sites) (X × Sites) ℂ) := by
+  refine ⟨(unitary _).one_mem, ?_⟩
+  intro x y a b hn
+  have hne : (x, a) ≠ (y, b) := by
+    intro h
+    exact hn (congrArg Prod.fst h)
+  simp [hne]
+
 end E8Action.Admission

@@ -214,6 +214,22 @@ structure ColourField {E : Type*} [NormedAddCommGroup E] {Q : Type*}
     @Finset.sum L ℝ _ (@Finset.biUnion ℕ L decEq (Finset.range N) shell)
       (@colourCost L carries decCarries) ≤ m.demand
 
+/-- **`ColourField` cannot be inhabited by any finite-demand model.** Every shell carries at
+least one flux link of cost `fluxFloor > 0`, and disjoint shells make the field cost grow without
+bound, contradicting the claimed fixed bound `m.demand`. This makes any theorem assuming
+`ColourField` vacuous; the field/floor bound needs a different accounting (e.g. per-shell
+cancellation or a non-finite demand) to carry its intended content. -/
+theorem isEmpty_colourField {E : Type*} [NormedAddCommGroup E] {Q : Type*}
+    (m : PersistenceMechanics.PillarNecessity.Model E Q) : IsEmpty (ColourField m) := by
+  refine ⟨fun F => ?_⟩
+  letI : DecidableEq F.L := F.decEq
+  letI : DecidablePred F.carries := F.decCarries
+  obtain ⟨N, hN⟩ := PersistenceMechanics.FluxShells.shells_unbounded
+    (colourCost F.carries) F.shell F.disjoint F.carries F.gauss
+    fluxFloor fluxFloor_pos (fun l hl => by simp [colourCost, hl])
+    (colourCost_nonneg F.carries) m.demand
+  exact not_lt_of_ge (F.field N) hN
+
 /-- **Isolated colour does not persist.** If every non-singlet object's record keeps its colour
 field, every persisting object is a colour singlet: `Catalogue.IsolatedColour`. -/
 theorem isolated_colour {E : Type*} [NormedAddCommGroup E] {Q : Type*}
@@ -310,6 +326,23 @@ theorem coloured_gauss {o : Catalogue.Object}
   by_contra h
   push Not at h
   exact no_fixed_state _ ho (R.invariant n h)
+
+/-- **`ColouredRecord` is empty for every non-singlet object**: its `invariant` + `field`
+constructs an impossible `ColourField`. -/
+theorem isEmpty_colouredRecord_nonsinglet {o : Catalogue.Object}
+    {m : PersistenceMechanics.PillarNecessity.Model ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol}
+    (ho : ¬ Catalogue.colourSinglet o) : IsEmpty (ColouredRecord o m) := by
+  refine ⟨fun R => ?_⟩
+  let F : ColourField m :=
+    { L := Site × Site
+      decEq := inferInstance
+      shell := shell
+      disjoint := shell_disjoint
+      carries := fun l => R.rep l ≠ .singlet
+      decCarries := fun l => inferInstance
+      gauss := coloured_gauss R ho
+      field := R.field }
+  exact isEmpty_colourField m |>.false F
 
 /-- Catalogue persistence: a persisting record, which for a non-singlet object holds its colour. -/
 def RecordPersists (o : Catalogue.Object) : Prop :=

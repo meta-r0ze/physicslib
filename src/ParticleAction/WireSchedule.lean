@@ -428,6 +428,15 @@ structure Premises (ticks : ℕ) where
   otherTicks : Event → ℕ
   admits : Schedule ticks → Bool
 
+/-- A trivial zero-tick `Premises` witness (the Boolean admission always accepts). -/
+def Premises.witness : Premises 0 where
+  address := 0
+  shortFlip := false
+  quarterTicks := 0
+  chargedCurrent := false
+  otherTicks := fun _ => 0
+  admits := fun _ => true
+
 /-- Flip budgets from the two certified beta words. The crossing budgets
 assume serial principal half-pulses on their common root clock. -/
 def duration {ticks : ℕ} (p : Premises ticks) : Event → ℕ
