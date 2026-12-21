@@ -28,6 +28,9 @@ bindings for π and K, refresh inventories). See OVERVIEW.
   Open: the shared binding/charge-load/hold/charged-return recheck listed in HadronConstants TODO.
 - **s̄ direction-register service word.** State, update, tick and owner of the register on the
   kaon's σ lines (`StrangeCarrier`; see §4).
+- **Nucleon items below (parked 2026-12-21, lessons rule).** They need the sub-visit
+  operation word (SCOPE): the local operations inside one stationary mode visit
+  (`NucleonGross.fractional_visit`, `owner_obstruction`). Work them after that object exists.
 - **Neutron content.** Identify which part or interface visit carries the extra
   orientation and whether the spin states share it. Exhibit the changed gross work or
   saving beyond the fixed cone that produces a net price.
@@ -71,6 +74,8 @@ These are services on the refresh; see ParticleSubstrate TODO "Service schedule 
 
 - **ClosedHold.** Derive the displacement law and the owned surface behind `Closes`.
   Zero incident flux does not identify `Closes` with a sphere.
+- **Reference funding and cover reuse (parked 2026-12-21).** Booked as cited readings in
+  HadronConstants; their location waits on the sub-visit operation word (SCOPE).
 - **Reference funding.** Identify the shared interface visit, its four equivalent claimants
   and the gross payment displaced by their use of the maintained reference.
 - **Cover reuse.** Identify the four independent stream traversals in the gross cone
