@@ -15,8 +15,8 @@ that is not derived (D) or a cited reading (C).
   also performs the proton electric hold, or derive its incremental price.
 - **Neutron content.** Derive the net σ/2 through a change of gross work or credit
   beyond the fixed cone. Identify whether spin shares the extra orientation.
-- **Reference funding.** Identify the shared unit event and its four equivalent claims.
-- **Cover reuse.** Locate the independent traversals displaced in the gross hold.
+- **Reference funding.** Identify the unit suboperation inside the paid visits and its four equivalent claims.
+- **Cover reuse.** Derive the independent stream baseline displaced by the marker and locate its work inside the occupied modes.
 - **Toll currency.** Identify the sampled cell events on the three position wires
   and the two additional proton boundary wires, including their incident loads.
 - **Margin domains.** Derive the repair carriers, divisor and credit sign.

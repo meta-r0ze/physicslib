@@ -47,7 +47,7 @@ Status key: **D** derived in Lean; **C** cited PM reading; **P** paper draft (pr
 
 | Named premise | What the local execution must establish |
 |---|---|
-| Cone occupation | Identify each part and interface advance in the gross 43-per-tick provision, including where the binding reversal is performed. |
+| Cone occupation | Gross amount derived for stationary realizations (`gross_hold`). Identify the service inside each priced mode visit and the work shared with the marker. |
 | Electric refresh reuse | Identify the proton's one held electric return with the very same paid update in the gross baseline to fund −1. The colour projection alone loses the information needed to check this. |
 | Neutron content allocation | Exhibit net work σ/2 outside the fixed-cone redistribution. The stored content difference 7/2 includes the proton offset. |
 | Reference funding | Exhibit the already paid interface visit and a transitive action on its four claimants. |
@@ -55,6 +55,14 @@ Status key: **D** derived in Lean; **C** cited PM reading; **P** paper draft (pr
 | Wire registration and repair domains | Identify which wire landings incur the sampled cell Toll. Independently identify the repaired records sharing the Margin credit. |
 | Outlet response | Identify the proton's loaded interface operation and the displaced work giving the cited charge credit. Zero incident transfer fixes no such price. |
 | Spin service | Identify the coupled pair updates and their occupation. The relative spin correction vanishes at the nucleon anchor. |
+
+**Gross hold.** `gross_hold` equates the local owner sum to `hold` for both
+nucleons. The stationary word contains 129 part ticks, 43 shared marker steps
+and 473 interface visits. At this resolution no binding step costs π and
+every interface visit costs more than two. The independent cover and the
+unit reference event in the conditional baseline below cannot be identified
+with intact visits of their respective owners. The numerator 1849 prices
+work over a refresh. Its native cone slices have varying sizes.
 
 **Operational booking.** `row_from_operations` reads the existing row on one
 43-tick baseline if the gross hold contains both the reference visit and the

@@ -1,4 +1,4 @@
-import HadronAction.NucleonAllocation
+import HadronAction.NucleonGross
 import HadronConstants.Content
 import ParticleConstants.CorrectionsII
 import ParticleConstants.CorrectionsIIMargin
@@ -21,6 +21,20 @@ theorem boundary_requirements :
   · simp only [boundary, charged_switches.1, ↓reduceIte, ← add_assoc,
       nucleon_content.2, zero_add]
   · simp [boundary, proposed, neutron_closes, charged_switches.2.1]
+
+/-- On the calibrated stationary realization the actual owner accounts
+pay exactly the gross hold. The credit hypotheses in row_from_operations
+are stronger: they require separately identifiable suboperations. -/
+theorem gross_hold {n : Nucleon} (g : Gross n) :
+    (∑ a, g.book.accountWork a) = hold n.toComposite := by
+  rw [g.refresh.2]
+  have hc : Closes n.toComposite := by cases n; exact proton_closes; exact neutron_closes
+  have hl : lineParts n.toComposite = 0 := by
+    cases n
+    · exact lineParts_proton
+    · exact lineParts_neutron
+  unfold hold
+  rw [if_pos hc, lineCost_of_zero hl, add_zero]
 
 /-- Conditional booking against one gross refresh. The independent
 traversals and the shared visit must be distinct actual work in that
