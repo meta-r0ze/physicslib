@@ -35,19 +35,32 @@ Status key: **D** derived in Lean; **C** cited PM reading; **P** paper draft (pr
 | Cone hold Δ² | closed | 1849 | C | `CausalCone.causalCone_eq_sq`; the hold is Capacity |
 | Cell hold χ·G (G = `geometricIndex`) | open | 274.072 | C | one cell = one minimal defect |
 | Line cost σ/2·G per line part (`strangeStep`) | K, Λ | 342.590 | P | half-step; no occupation or currency (`lineCost`) |
-| Covering −πD | closed | −12.566 | C | FC `LightPair` |
-| Reference −1/D | closed | −0.25 | P | symmetric share only (`SingletReference`); total and funding open |
-| Toll legs × `tollTerm` | p: σ, n: σ−χ | 5.9e-5, 3.6e-5 | S | candidate reading: configuration wires |
-| Margin `marginTerm`/divisor | p: χ, n: 1 | −1.5e-6, −2.9e-6 | S | divisor not derived |
-| Charged returns | p 1, π⁺ 9, K⁺ 9 | | D | `held_return_counts` (C) on `validReturns` |
-| Charge load | p: −(D+1/D)α; open: −(σ−χ)α/χ | −0.031, −0.011 | C | |
+| Covering −πD | closed | −12.566 | C | Pair run. Binding saves four π visits if independently present in the gross bill (`covering_removed`). Reuse open |
+| Reference −1/D | closed | −0.25 | P | `reference_funding` tests one interface event shared by D equivalent claims. Event and claim symmetry open |
+| Toll legs × `tollTerm` | p: σ, n: σ−χ | 5.9e-5, 3.6e-5 | S | position and charged boundary wires (`nucleon_binding_legs`). The cover word does not select these registrations |
+| Margin `marginTerm`/divisor | p: χ, n: 1 | −1.5e-6, −2.9e-6 | S | `closed_coverage` verifies support under the cutoff. Independent repair domains open |
+| Charged returns | p 1, π⁺ 9, K⁺ 9 | | D | `held_return_counts` (C) on `validReturns`. Interface electric hold. Singlet has no extra colour landing |
+| Charge load | p: −(D+1/D)α; open: −(σ−χ)α/χ | −0.031, −0.011 | C | Outlet update and incremental price open |
+
+### Nucleon operations still required by the ledger
+
+| Named premise | What the local execution must establish |
+|---|---|
+| Cone occupation | Identify each part and interface advance in the gross 43-per-tick provision, including where the binding reversal is performed. |
+| Electric refresh reuse | Identify the proton's one held electric return with the very same paid update in the gross baseline to fund −1. The colour projection alone loses the information needed to check this. |
+| Neutron content allocation | Exhibit the paid operation or sharing across spins giving the u→d difference of 7/2. One extra retained boundary stream gives π, two independent copies give 2π. |
+| Reference funding | Exhibit the already paid interface visit and a transitive action on its four claimants. |
+| Cover reuse | Show that the two independent double-stream payments occur in the gross inventory and are replaced by existing steps. |
+| Wire registration and repair domains | Identify separately priced wire landings and their Toll currency, then identify independently disturbed boundary records for the Margin divisors. |
+| Outlet response | Identify the proton's loaded interface operation and the displaced work giving the cited charge credit. Zero incident transfer fixes no such price. |
+| Spin service | Identify the coupled pair updates and their occupation. The relative spin correction vanishes at the nucleon anchor. |
 
 ### Content (`proposed.content`)
 
 | Composite | Content | Status |
 |---|---|---|
-| p | −1 | O: unowned offset added in 779c5f0f; the closed cover does **not** own this return — cover returns 2 orientations (`closed_cover_returns`), charged return is 1 (`chargedReturns_proton`), and the cover/reference prices `−πD`, `−1/D` are not `−1` (`proton_cover_not_charged_return`). Premise open |
-| n | σ/2 = 2.5 | P (PM-5) |
+| p | −1 | O: unowned offset added in 779c5f0f; the closed cover does **not** own this return — cover returns 2 orientations (`closed_cover_returns`), charged return is 1 (`chargedReturns_proton`), and the cover/reference prices `−πD`, `−1/D` are not `−1` (`proton_cover_not_charged_return`). `no_whole_offset` and `cover_existence` give zero extra unit. Reuse of a paid electric visit open |
+| n | σ/2 = 2.5 | P (PM-5). Extra d owns a boundary stream at π if retained. Spin allocation open |
 | π⁰, π⁺ | −χσ + 1/14 | −χσ: C (PM-5 MAP intersection). 1/14: D (flip share = binding coupling, `pion_content_flip_coupling`) |
 | K⁰ | −σ + Dσ − χ·π/14 | −σ, Dσ: P. χ·π/14: D as a coupling (`strangeExchangeBinding`); K⁰-only booking not derived |
 | K⁺ | −σ + Dπ − 1/√2 − 9 | −σ, Dπ, −1/√2: P. −9: O (779c5f0f) |
@@ -189,8 +202,8 @@ K⁰ ≈ 961.9338 m_e / 491.5472 MeV and K⁺ ≈ 967.79225 m_e / 494.54082 MeV 
 | A. Capacity Partitioning | hold Δ² (closed) or χ + σℓ/2 cells (open) | Capacity | Derived from the parts (HadronAction `Closes`, `ClosedHold`) |
 | B. Reversible Encoding | colour and spin record | Map | `withSpin` applies the pair reading once relative to N or π. `spin_anchor` leaves their rows unchanged |
 | C. Impedance Matching | reference −1/D | Rule-1 credit | Symmetric share derived; funding open |
-| C. Impedance Matching | covering −πD | Protocol | Derived: the ud pair's run (`residual_is_pair_run`) |
-| C. Impedance Matching | binding: n · tollTerm − marginTerm / j | Toll, Margin | Legs reduced to cited readings (`nucleon_binding_legs`: position wires 3, plus boundary wires 2 when charged); Margin divisor open (data-selected 2, 1) |
+| C. Impedance Matching | covering −πD | Protocol | Pair amount derived (`residual_is_pair_run`). Gross baseline open |
+| C. Impedance Matching | binding: n · tollTerm − marginTerm / j | Toll, Margin | Selected legs agree with cited readings (`nucleon_binding_legs`: position wires 3, plus boundary wires 2 when charged); Margin divisor open (data-selected 2, 1) |
 | C. Impedance Matching | charged term: one electron unit per valid colour return of the electric reading | Rule-1 hold (state identity) | In the row for every charged composite (`chargedReturns`: p 1, π⁺ 9, K⁺ 9; `pion_charged_returns`) |
 | C. Impedance Matching | charge load −α(σ−χ)/χ (open), −α(D + 1/D) (p) | charge load | Cited PM-5 readings |
 | C. Impedance Matching | content: σ/2 (n), meson terms | content | Named; stored per extra light d: π 0, N 3.5, K 16.69; local kaon light-line operation is π (not the stored 16.69) |

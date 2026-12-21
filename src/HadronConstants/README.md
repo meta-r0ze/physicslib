@@ -8,6 +8,7 @@ and `NucleonLedger` proves cancellation and split pricing. The library also cove
 lines, the relative spin price (`CompositeTemplate.withSpin`, applied in `SpinFlip`), magnetic shares, spin-flavour masses, the Coleman–Glashow relation and the
 strong-dressing interval. Public values are in `Values`.
 
+HadronAction `NucleonOperations` tests the reference and covering baselines used by the Row ledger.
 The electric shell reading leaves the incremental price open (HadronAction `ElectricReader`).
 The ledgers are proposed (`M`): a proved identity between them does not derive their physical
 allocation. For comparison only, `StrongDressing` evaluates supplied perturbative QCD coefficients; it is not an E8
