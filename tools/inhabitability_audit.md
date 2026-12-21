@@ -17,13 +17,13 @@ vendored `src/classification/` library as read-only). Counts by class:
 | Structure | Proof | Theorems depending on it |
 |---|---|---|
 | `E8Action.CoulombKernel.Kernel` (old delta-source form, deleted) | `isEmpty_delta_kernel`, `not_delta_kernel` (`lap_sum_zero`) | old `pairEnergy`, `pairEnergy_symm`; fixed by replacing with neutral-source `Kernel`, `singleton_kernel` |
-| `ParticleAction.ColourConfinement.ColourField m` | `isEmpty_colourField` (disjoint shells, `fluxFloor > 0`, fixed `m.demand`) | `coloured_source_not_persists` (field hypotheses impossible), `isolated_colour` (its `ColourField` hypothesis impossible) |
-| `ParticleAction.ColourConfinement.ColouredRecord o m` for non-singlet `o` | `isEmpty_colouredRecord_nonsinglet` via `coloured_gauss` + `isEmpty_colourField` | `coloured_gauss`, `coloured_support_unbounded`, non-singlet branch of `RecordPersists`, `isolated_colour_records`, `persistent_subset_records` |
-| `classification.ELEM.AnalyticSetting q` | `ELEM.false_of_analyticSetting` applied to all eight proved ELEM step theorems (`Primes.lemmaTwoA`, `Count.splitBound`, `Count.auxPrime`, `nonvanishing`, `Size.Bound`, `divisibilityBound`, `Endpoint.endpoint`, `Sieve.sieve`) gives `False` | all ELEM lemmas taking `hq : AnalyticSetting q` (`SplitBound`, `AuxPrime`, `Nonvanishing`, `SizeBound`, `DivisibilityBound`, `Count/Lattice`, etc.). Vendored; not edited per `AGENTS.md`; recorded here only |
+| `ParticleAction.ColourConfinement.ColourField m` | `isEmpty_colourField` (disjoint shells, `fluxFloor > 0`, fixed `m.demand`) | `coloured_source_not_persists` (field hypotheses impossible), `isolated_colour` (its `ColourField` hypothesis impossible) | Reading: this emptiness is the confinement result (an isolated coloured source cannot pay for its field); restate the dependent implications directly (ParticleAction TODO).
+| `ParticleAction.ColourConfinement.ColouredRecord o m` for non-singlet `o` | `isEmpty_colouredRecord_nonsinglet` via `coloured_gauss` + `isEmpty_colourField` | `coloured_gauss`, `coloured_support_unbounded`, non-singlet branch of `RecordPersists`, `isolated_colour_records`, `persistent_subset_records` | Reading: this emptiness is the confinement result (an isolated coloured source cannot pay for its field); restate the dependent implications directly (ParticleAction TODO).
+| `classification.ELEM.AnalyticSetting q` | Intended: uninhabited by design. It is the hypothesis of the class-number-one proof by contradiction (`ELEM.Glue`, "The analytic contradiction": no q ≥ 2^15 with class number one), so its emptiness is the theorem. Not a defect | none |
 
 The two `ParticleAction` structures are recorded in `src/ParticleAction/TODO.md`; do not
 redesign them here. The `AnalyticSetting` structure is an intentional contradiction scaffold of
-the vendored ELEM proof, not an E8Action/PM hypothesis.
+the vendored ELEM proof, not an E8Action/PM hypothesis; its emptiness is the proof by contradiction.
 
 ## Cheap instances added
 
