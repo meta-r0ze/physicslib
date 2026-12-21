@@ -3,7 +3,7 @@ import PersistenceMechanics.TickRegistration
 
 /-! ### Which work is visible to the neutral pion link?
 
-The direct lift stores no extra state between ticks. All results about
+The link stores both payload colours between ticks. All results about
 landings below concern only that register, never the two moving ports. -/
 noncomputable section
 namespace HadronAction.PionExecution
@@ -14,63 +14,136 @@ open HadronSubstrate.ChannelShares Matrix
 variable (q : Fin 2 → LightParams) (τ : ℝ) (hτ : 0 < τ)
   (ov : ℝ) (hov : 0 ≤ ov) (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ)
 
-/-- On the link alone there is no distinct off-refresh Toll landing,
-regardless of the number or types of operations within a tick. -/
-theorem link_landings {T : Type} [DecidableEq T]
-    (word : List (Step T (pionLink q τ hτ ov hov d hd θ hθ).B)) :
-    registered () word = ∅ :=
-  return_free _ _ (fun _ _ => Subsingleton.elim _ _)
+open HadronAction.MesonInventory
 
-/-- The register has one state. Map exactly cancels the model's drift
-and reserve balance fixes intake to demand. Neither identity counts
-repair visits. The radius is a perturbation test on the read model. -/
+/-- A witness schedule. Any ordering works. Visit its entries on ticks
+1 through 9, then hold the last entry to the next refresh. The last
+entry is also the initial colour. The nine levels are the entire
+quarkAntiquarkColours set, with no extra state for timing. -/
+def colourTour (order : Fin 9 ≃ ColourState) (t : ℕ) : ColourState :=
+  order (if h : 0 < t % 43 ∧ t % 43 ≤ 9 then ⟨t % 43 - 1,by omega⟩ else 8)
+
+variable (order : Fin 9 ≃ ColourState)
+
+theorem tour_visit (i : Fin 9) : colourTour order (i.val+1) = order i := by
+  unfold colourTour
+  rw [dite_eq_left (by omega)]
+  congr 1
+  apply Fin.ext
+  simp
+  omega
+
+/-- A sequential word needs axes from the previous landing, whereas
+colourRefreshWord lists exchanges from a common reference. Their
+landing and registration counts agree. -/
+def tourWord :=
+  (List.finRange 9).map fun i =>
+    (colourExchangeAxes (colourTour order i.val) (order i),order i)
+
+theorem link_landings :
+    (tourWord order).toFinset.image Prod.snd = E8Action.PairSubRecord.quarkAntiquarkColours ∧
+    (registered (colourTour order 0) (tourWord order)).card = 8 := by
+  classical
+  let f := fun i : Fin 9 => (colourExchangeAxes (colourTour order i.val) (order i),order i)
+  have hs : (tourWord order).toFinset = Finset.univ.image f := by
+    ext x
+    simp [tourWord,f]
+  constructor
+  · rw [hs,Finset.image_image]
+    ext x
+    exact ⟨fun _ => Finset.mem_univ _,fun _ =>
+      Finset.mem_image.mpr ⟨order.symm x,Finset.mem_univ _,order.apply_symm_apply _⟩⟩
+  · unfold registered
+    rw [hs,Finset.filter_image,Finset.card_image_of_injective _
+      (show Function.Injective f from fun _ _ h => order.injective (congrArg Prod.snd h))]
+    change (Finset.univ.filter (fun i : Fin 9 => order i ≠ order 8)).card = 8
+    simp only [ne_eq, Equiv.apply_eq_iff_eq]
+    decide
+
+/-- The neutral tour and the charged refresh use the very same landing
+keys. Counting the union of their keys adds no new colour state.
+An electric comparison would need its own operation type. -/
+theorem same_colour_keys :
+    (tourWord order).toFinset.image Prod.snd =
+      (colourRefreshWord (colourTour order 0)).toFinset.image Prod.snd := by
+  rw [(link_landings order).1, colourRefreshWord_toFinset, Finset.image_image]
+  exact (Finset.image_id (s := (Finset.univ : Finset ColourState))).symm
+
+/-- The held interval contains consecutive identical register states.
+Thus reserve flows balance and Map cancels drift at that landing.
+These equations specify no count of paid restoration events. -/
 theorem link_balance
     (a : (pion0Execution q τ hτ ov hov d hd θ hθ).Maintenance
-      (pionLink q τ hτ ov hov d hd θ hθ)) :
+      (pionLink q τ hτ ov hov d hd θ hθ (colourTour order))) :
     let m := a.model
     m.intake = m.demand ∧
-    m.mapGain * ((m.trace 0).record - m.reference) = m.drift := by
+    m.mapGain * ((m.trace 9).record - m.reference) = m.drift := by
   intro m
-  have ht : m.trace 1 = m.trace 0 :=
-    (a.reads 1).trans ((congrArg a.read (by change (_ : Unit) = _; exact Subsingleton.elim _ _)).trans (a.reads 0).symm)
-  have hr := m.reserve_step 0
-  have hm := m.record_step 0
-  rw [show 0 + 1 = (1 : ℕ) by rfl, ht] at hr hm
+  have hr (t : ℕ) : m.trace t = a.read (colourTour order t) :=
+    (a.reads t).trans (congrArg a.read (congrArg Prod.snd
+      (colour_orbit q τ hτ ov hov d hd θ hθ (colourTour order) t)))
+  have ht : m.trace (9+1) = m.trace 9 := (hr 10).trans (hr 9).symm
+  have h := m.reserve_step 9
+  have hm := m.record_step 9
+  rw [ht] at h hm
   constructor <;> linarith
 
-/-- Countermodels, not an assigned price. Use the constant trace of
-the saturated rest witness for every p. Its restoration, perturbation
-window and binding stay fixed. Changing both flows by the same amount
-preserves the reserve equation. Even with the same tick duration and
-all six pillars the funded price ranges over the full overhead interval. -/
+/-- A faithful position read for countermodels. The scale is chosen
+only to leave a common perturbation window inside the rest model. -/
+private def colourRead (x : ColourState) : State ℝ :=
+  ⟨0,((order.symm x).val : ℝ)/100,Real.pi,1⟩
+
+/-- Even distinguishing all nine positions on the actual orbit and
+holding the clock, perturbation radius, restoration and protocol fixed,
+every funded demand is compatible with persistence. This does not impose
+an extra law equating the demand to a particular event inventory. -/
 theorem link_price_free (p : ℝ) (hp : 0 ≤ p) (hf : p ≤ ov) :
     let c := pion0Execution q τ hτ ov hov d hd θ hθ
-    let b := pionLink q τ hτ ov hov d hd θ hθ
+    let b := pionLink q τ hτ ov hov d hd θ hθ (colourTour order)
     ∃ a : c.Maintenance b, (c.linkRecord b a).Persists ∧
       a.model.demand = p ∧ a.model.tollFloor = τ ∧
-      a.model.trace = RestExecution.trace Real.pi := by
+      Function.Injective a.read ∧ a.model.trace = colourRead order ∘ colourTour order := by
   intro c b
   let base := RestExecution.model openPairBinding Real.pi Real.pi_pos
-  have hbase := RestExecution.restExecution_persists openPairBinding openPairBinding_coherent
-    Real.pi Real.pi_pos le_rfl
   let m : Model ℝ UnitaryPillars.UnitaryProtocol := { base with
+    trace := colourRead order ∘ colourTour order
     demand := p
     demand_nonneg := hp
     intake := p
     intake_nonneg := hp
-    reserve_step := by intro t; simp [base, RestExecution.model, RestExecution.trace]
+    reserve_step := by intro t; simp [colourRead]
+    record_step := by intro t; simp [base,RestExecution.model,colourRead]
+    feedback_initial := by norm_num [colourRead]
+    feedback_step := by intro t; simp [base,RestExecution.model,colourRead]
+    radius := 1/4
+    radius_pos := by norm_num
     tollFloor := τ
     toll_nonneg := hτ.le }
   let a : c.Maintenance b := {
     model := m
-    read := fun _ => RestExecution.trace Real.pi 0
-    reads := by intro t; change RestExecution.trace Real.pi t = _; simp [RestExecution.trace]
+    read := colourRead order
+    reads := fun t => congrArg (colourRead order) (congrArg Prod.snd
+      (colour_orbit q τ hτ ov hov d hd θ hθ (colourTour order) t)).symm
     protocol := rfl
     funded := hf }
-  refine ⟨a,⟨hbase.1,?_,hbase.2.2⟩,rfl,rfl,rfl⟩
-  intro dt had T
-  obtain ⟨N,hN⟩ := Pillars.toll_excludes_zeno hτ (fun k => (had k).2) T
-  exact ⟨N,hN N le_rfl⟩
+  refine ⟨a,⟨?_,?_,openPairBinding_coherent⟩,rfl,rfl,?_,rfl⟩
+  · intro t u hu
+    have hb : |u| < 1/4 := by simpa [a,m,CompositeExecution.linkRecord] using hu
+    obtain ⟨hl,hr⟩ := abs_lt.mp hb
+    let i := order.symm (colourTour order t)
+    have hi : (i.val : ℝ) < 9 := by exact_mod_cast i.isLt
+    have hn : (0:ℝ) ≤ i.val := by positivity
+    change 0 ≤ (0:ℝ) ∧ ((i.val : ℝ)/100 + u) ∈ Set.Ioo (-1/2 : ℝ) (1/2) ∧
+      |Real.pi - 0| ≤ Real.pi ∧ (1:ℝ) ≤ 1
+    exact ⟨le_rfl,⟨by linarith,by linarith⟩,by simp,le_rfl⟩
+  · intro dt had T
+    obtain ⟨N,hN⟩ := Pillars.toll_excludes_zeno hτ (fun k => (had k).2) T
+    exact ⟨N,hN N le_rfl⟩
+  · change Function.Injective (colourRead order)
+    intro x y h
+    have he := congrArg State.position h
+    simp [colourRead] at he
+    exact order.symm.injective (Fin.ext he)
 
 /-- The canonical (unnormalized) light vector determines its energy.
 Thus scaling both of its components scales its energy. -/

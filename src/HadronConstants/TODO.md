@@ -25,9 +25,10 @@ operation word (SCOPE). Covering and reference are cited readings (Row ledger). 
 
 ### Pions
 
-- **Occupied pion maintenance realization** (HadronAction TODO). Show that the
+- **Pion colour service law** (HadronAction TODO). Show that the
   owned word discharges 2·upkeep over the refresh without supplying the price
-  as overhead. Derive the constituent budgets independently of the row.
+  as overhead or charging the shared colour tour again for π⁺. Derive the
+  constituent budgets independently of the row.
 - **Content −χσ (C, PM-5 MAP intersection) and one flip per cycle.** Derive the intersection
   credit and the flip workload locally. The flip share is the derived binding coupling.
 

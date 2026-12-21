@@ -9,11 +9,11 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 
 ## π⁰ occupied link
 
-- **Occupied pion maintenance realization.** Identify the local preparation of the two
-  cover orientations from the equal-energy starts and the maintained state whose
-  restoration and registration word carries the two cells' upkeep. The singleton
-  register cannot distinguish those landings. Direct wall-by-wall preparation is
-  excluded. The price must follow from the owned word independently of the row.
+- **Pion colour service law.** Identify the compulsory colour service word and
+  which of its landings require separately owned restoration, repair or electric
+  comparisons. Derive their prices and how the service prepares the relative
+  orientation from equal-energy starts. A colour permutation alone preserves
+  the direct embedding obstruction.
 
 ## 1. Executions still to build
 

@@ -811,4 +811,17 @@ theorem pion0_inventory_embedding_excluded (q : Fin 2 → LightParams)
     (mul_right_cancel₀ E8Substrate.ClockScale.recordTick.positive.ne'
       ((hrow 0).trans (hrow 1).symm))
 
+open HadronAction.MesonInventory HadronAction.PionExecution in
+/-- If each non-refresh colour registration were separately charged
+one electron unit, the word would already exceed both cells' upkeep.
+The charged row counts valid electric comparisons, including the
+refresh landing. Shared colour keys alone give no second invoice. -/
+theorem pion0_colour_overrun (order : Fin 9 ≃ ColourState) :
+    (E8Substrate.E8Values.Delta : ℝ) * pion0Overhead <
+      ((PersistenceMechanics.TickRegistration.registered
+        (colourTour order 0) (tourWord order)).card : ℝ) := by
+  rw [(link_landings order).2, pion0Overhead, delta_real]
+  norm_num
+  linarith [upkeep_bounds.2]
+
 end HadronConstants.MesonLines
