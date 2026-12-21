@@ -52,13 +52,26 @@ selection theorem to rule out alternatives within that explicitly stated class.
 - **Unique clock.** Show that inequivalent clock realizations carry an operational cost (an extra
   chart label to communicate, which needs capacity; Reversible Encoding), so Economy selects the
   unique one. Mathematical non-uniqueness alone could be unused freedom.
-- **Economy and Closure audit.** `Vacuum.economy_from_hazard` needs the candidates' hazard
-  composition and comparable exposure. Every uniform allocation
-  (`ClosureSymmetry.invariant_measure_uniform`, `CapacityPartitioning.symmetric_share`) needs the
-  substrate's symmetry group to act transitively on the sample it is applied to.
+- **Economy and Closure audit (results in `tools/inhabitability_audit.md` §2).**
+  `economy_from_hazard` still leaves candidates' register hazard composition and comparable
+  exposure as supplied premises (the main theorem still assumes `Economical`); uniform
+  allocations still need the physical transitive group premise on their named sample. Cheap
+  transitivity lemmas and the conditional `e8_economical_of_hazard` /
+  `least_unique_clock_most_persistent` wrappers were added; remaining items are in the audit
+  follow-up below.
 
 ## Open premises from the E8 audit
 
 Each row is an unforced choice to eliminate (OVERVIEW, "Premise audit"; SCOPE lines at `97c61b17`).
 
 - **Units · complex history law** (SCOPE Amplitude law). Derive the action of the oriented volume on retained records and the addition and multiplication rules for histories.
+
+- **Uniform/Economy audit follow-up (2026-12-21).** See `tools/inhabitability_audit.md` §2.
+  Cheap cases added: `ClosureSymmetry.perm_transitive`, `ImpedanceTerms.shift_transitive`, and
+  `Clock.least_unique_clock_most_persistent`; `Vacuum.e8_economical_of_hazard` links the supplied
+  hazard package to `Economical e8`. Still open: actual geometric register hazard composition and
+  comparable exposure (the main theorem still takes `hmin : Economical`; `economy_from_hazard` has
+  no prior caller), and concrete physical symmetry transitivity for the samples used by the
+  ChannelShares/SingletReference/part-share/LawSelection applications. The availability-grid
+  direction invariance `hd` is not supplied by existing modules; the `D₄` relabelings are not
+  transitive (`AvailabilityAudit.d4_relabel_fixes_center`).

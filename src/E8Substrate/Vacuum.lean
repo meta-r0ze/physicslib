@@ -188,6 +188,25 @@ theorem economy_from_hazard (F : ℕ → ℝ) (hpos : ∀ n, 0 < F n)
   rw [survival_geometric F hpos hmul s.n, survival_geometric F hpos hmul e8.n]
   exact pow_le_pow_of_le_one (hpos 1).le h1.le (geometric_rank h)
 
+
+/-- **`Economical e8` from the supplied hazard package.** This closes the formal bridge from
+`economy_from_hazard` to the `Economical` predicate used by the main theorem: with a common
+positive multiplicative survival `F` and `F 1 < 1`, every geometric substrate has survival at
+most `F e8.n`, so e8 has least rank. Independent-register hazard composition and equal exposure
+remain the supplied premises (see `economy_from_hazard`). -/
+theorem e8_economical_of_hazard (F : ℕ → ℝ) (hpos : ∀ n, 0 < F n)
+    (hmul : ∀ m n, F (m + n) = F m * F n) (h1 : F 1 < 1) :
+    Economical e8 := by
+  intro t ht
+  have hle := economy_from_hazard F hpos hmul h1 ht
+  have hpow := survival_geometric F hpos hmul
+  rw [hpow t.n, hpow e8.n] at hle
+  by_contra hlt
+  have hlt' : t.n < e8.n := by omega
+  have hstrict : F 1 ^ e8.n < F 1 ^ t.n :=
+    pow_lt_pow_right_of_lt_one₀ (hpos 1) h1 hlt'
+  linarith
+
 /-- **Main lattice theorem.** The geometric postulates and Economy force `E₈`. -/
 theorem geometric_selects_e8 {s : Substrate} (h : Geometric s) (hmin : Economical s) :
     ClaimBoundary.IsE8 s.A := by

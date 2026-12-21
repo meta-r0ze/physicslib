@@ -14,6 +14,14 @@ force saturation. Maximizing regulatory margin is an explicit objective.
 namespace E8Constants.RegulatoryBudget
 open Finset
 
+
+/-- The cyclic shift `finRotate N` acts transitively on `Fin N`. -/
+theorem finRotate_transitive {N : ℕ} [NeZero N] (i j : Fin N) :
+    ∃ k : ℕ, ((finRotate N)^[k]) i = j := by
+  refine ⟨(j - i).val, ?_⟩
+  rw [← finCycle_eq_finRotate_iterate (k := j - i)]
+  simp [finCycle_apply]
+
 theorem cyclic_uniform {N : ℕ} [NeZero N] (credit : Fin N → ℝ)
     (hinv : ∀ i, credit (finRotate N i) = credit i)
     (hsum : ∑ i, credit i = 1) (i : Fin N) : credit i = 1/N := by

@@ -41,3 +41,12 @@ the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data
 Each row is an unforced choice to eliminate (OVERVIEW, "Premise audit"; SCOPE lines at `97c61b17`).
 
 - **Normalization · strong CP and VEV** (SCOPE 65). `UnitTransferWitness` needs the two inertia certificates and the history law of `SubstrateCharge`. `VevClosure` composes factors. `StrongLedgerBounds` tests colour coupling, not CP.
+
+- **Uniform/Economy audit follow-up (2026-12-21).** See `tools/inhabitability_audit.md` §2.
+  Added cheap transitivity lemmas `RegulatoryBudget.finRotate_transitive` and
+  `AvailabilityAudit.dir_cycle_transitive`. Still open: physical transitivity of the colour rows /
+  14 quark channels / three parts used by the SingletReference, ChannelShares, CompositeTemplate
+  and MagneticShare applications; `AvailabilityAudit.uniform_of_dir_invariant` needs its direction
+  invariance `hd` (and the actual `D₄` relabelings are not transitive). Economy selections
+  `ReferenceEconomy`, non-persistent `SectorObligations`/`VevEntry`/`ContentWeight`/`TransitionLedger`
+  are cost-only and do not establish hazard composition or comparable exposure.

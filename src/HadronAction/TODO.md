@@ -90,3 +90,12 @@ These are services on the refresh; see ParticleSubstrate TODO "Service schedule 
   and show the common marker performs their work, including the mode coupling.
 - **Binding overhead.** Derive whether the marker reuses occupied phase or requires
   intake beyond the cone. Identify which wire restorations are separate registered events.
+
+## Uniform-share audit follow-up (2026-12-21)
+
+- `PionExecution.openPairBinding` and `KaonExecution.strangeExchangeBinding` take the numeric
+  shares `unitShare` / `halfTurnShare` as couplings without a transitive group proof on the 14
+  quark channels. `NucleonOperations.reference_funding` relies on the full-permutation `hsym`
+  hypothesis for the four colour rows. `PionLink` (and `PionMaintenance`) use `unitShare`
+  as a mode coupling with no group premise. See `tools/inhabitability_audit.md` §2; no values
+  changed.

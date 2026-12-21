@@ -356,4 +356,16 @@ theorem least_unique_clock : IsLeast {Δ : ℕ | 32 ≤ Δ ∧ UniqueClock (-(Δ
   omega
 
 
+
+/-- **Conditional hazard reading of `least_unique_clock`.** If one period of `Δ` slots survives
+independently per slot as `r ^ Δ` with a common `0 < r < 1` (same per-slot hazard and one-period
+exposure for every candidate), then the least admissible unique clock also maximizes survival.
+This supplies a hazard wrapper for `least_unique_clock`; the physical per-slot hazard and the
+candidate clock families' comparable exposure remain supplied premises. -/
+theorem least_unique_clock_most_persistent {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
+    {Δ : ℕ} (h32 : 32 ≤ Δ) (hU : UniqueClock (-(Δ : ℤ))) :
+    r ^ Δ ≤ r ^ 43 :=
+  pow_le_pow_of_le_one hr0.le hr1.le ((least_unique_clock).2 ⟨h32, hU⟩)
+
+
 end E8Substrate.Clock

@@ -28,6 +28,11 @@ namespace PersistenceMechanics.CapacityPartitioning
 
 open Finset
 
+
+/-- The full symmetric group on `Fin N` acts transitively on the `N` rows. -/
+theorem perm_transitive {N : ℕ} (i j : Fin N) : ∃ σ : Equiv.Perm (Fin N), σ i = j :=
+  ⟨Equiv.swap i j, Equiv.swap_apply_left i j⟩
+
 /-- **Symmetric share.** If no permutation of the `N` rows changes an allocation, and the
 allocation sums to `v`, each row gets `v / N`. -/
 theorem symmetric_share {N : ℕ} (hN : 0 < N) (f : Fin N → ℝ) (v : ℝ)

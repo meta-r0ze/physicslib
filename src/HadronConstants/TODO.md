@@ -65,3 +65,13 @@ operation word (SCOPE). Covering and reference are cited readings (Row ledger). 
 ## 4. Probes
 
 - **MagneticShare.** Derive the probe operator, inertia and allocation (the μ_Λ core is 7 standard deviations off).
+
+## Uniform-share audit follow-up (2026-12-21)
+
+- `CompositeTemplate.proposed` uses `ChannelShares.unitShare` / `halfTurnShare` directly, and
+  `Units.inverseD` hard-codes the singlet reference share `-1/D`; neither use carries the required
+  transitive colour-channel or quark-channel group. `NucleonLedger.reference_eq_share` and
+  `NucleonBooking.row_from_operations` only pass the full-permutation `hsym` premise forward.
+  `MagneticShare.part_share` is conditional on `Equiv.Perm (Fin 3)`, while the moment formulas
+  hard-code `M/3` and `/6` without a symmetry proof. These are the missing physical transitivity
+  premises; no values were changed. See `tools/inhabitability_audit.md` §2.

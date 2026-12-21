@@ -32,3 +32,9 @@ Questions about pricing the `MassHop` and `NeutralCarriers` routes belong in the
   `NodeReferenceSelection.selected_support_singleton`.
 - The typed-sector decay contract: the reference/current contract, admitted channel and event
   price of a typed-sector decay.
+
+- **Uniform-slot audit follow-up (2026-12-21).** `WireReferenceCost.uniform_slot_weights` uses
+  the counting measure directly, and `uniform_if_maximin` only carries a maximin premise;
+  `uniform_if_inherited` is the proved channel-symmetry route (requires the inherited law `hP`).
+  Establish the writer's physical population/symmetry premise before reading these as uniform
+  initial data. See `tools/inhabitability_audit.md` §2.

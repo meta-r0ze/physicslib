@@ -45,6 +45,12 @@ theorem invariant_set (S : Finset α) (h : ∀ σ : Equiv.Perm α, S.map σ.toEm
   rw [this, Equiv.swap_apply_left] at hmem
   exact hb hmem
 
+
+omit [Fintype α] in
+/-- The full relabeling group acts transitively: a transposition moves any label to any other. -/
+theorem perm_transitive (a b : α) : ∃ σ : Equiv.Perm α, σ a = b :=
+  ⟨Equiv.swap a b, Equiv.swap_apply_left a b⟩
+
 /-- A probability on labels fixed by every relabeling is uniform. -/
 theorem invariant_measure_uniform (p : α → ℝ) (h : ∀ σ : Equiv.Perm α, ∀ a, p (σ a) = p a)
     (hsum : ∑ a, p a = 1) (a : α) : p a = 1 / Fintype.card α := by

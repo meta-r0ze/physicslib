@@ -28,6 +28,22 @@ open Finset
 
 /-! ## Governor: shift invariance forces uniform distribution -/
 
+
+/-- The cyclic successor `i ↦ i + 1` acts transitively on `ZMod n`: repeated shifts reach any
+target from any start. -/
+theorem shift_transitive {n : ℕ} [NeZero n] (i j : ZMod n) :
+    ∃ k : ℕ, ((fun x : ZMod n => x + 1)^[k]) i = j := by
+  refine ⟨(j - i).val, ?_⟩
+  have hiter : ∀ k : ℕ, ((fun x : ZMod n => x + 1)^[k]) i = i + k := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih => rw [Function.iterate_succ_apply', ih, Nat.cast_succ, add_assoc]
+  rw [hiter]
+  have h : ((((j - i).val : ℕ)) : ZMod n) = j - i := ZMod.natCast_zmod_val (j - i)
+  rw [h]
+  exact add_sub_cancel i j
+
 theorem shift_invariant_const {n : ℕ} [NeZero n] (f : ZMod n → ℝ)
     (h : ∀ i, f (i + 1) = f i) : ∀ i, f i = f 0 := by
   have hk : ∀ k : ℕ, f (k : ZMod n) = f 0 := by

@@ -56,3 +56,11 @@ of these premises remains open for ParticleAction and hadrons; see `tools/hadron
 - Identify the retained reserve/intake, robust coarse viable neighbourhood, record drift/
   tolerance, Protocol and feedback observable before claiming whole pillar transfer.
   Prove coarse clock inheritance; do not invent a positive-drift model for a stationary grain.
+
+- **Uniform-share and generic Economy audit (2026-12-21).** See
+  `tools/inhabitability_audit.md` §2. `invariant_measure_uniform` and
+  `CapacityPartitioning.symmetric_share` are formal full-permutation results (now with explicit
+  `perm_transitive`); applications must still supply the actual substrate symmetry group on their
+  sample. Generic `Selection`/`LawSelection` comparisons supply common `β`, time and candidate
+  costs, but applications must establish the physical hazard composition and comparable exposure;
+  cardinality/cost-only Economy theorems do not supply them.

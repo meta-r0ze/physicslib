@@ -98,6 +98,14 @@ theorem row_excluded :
 
 /-! ## 2. Uniformity needs an added direction symmetry -/
 
+
+/-- The direction-cycle generator `finRotate 4` acts transitively on the four rows. -/
+theorem dir_cycle_transitive (d e : Fin 4) :
+    ∃ k : ℕ, ((finRotate 4)^[k]) d = e := by
+  refine ⟨(e - d).val, ?_⟩
+  rw [← finCycle_eq_finRotate_iterate (k := e - d)]
+  simp [finCycle_apply]
+
 def dirTick (x : Grid) : Grid := (finRotate 4 x.1, x.2)
 
 lemma rot4_to : ∀ d : Fin 4, (finRotate 4)^[d.val] 0 = d := by decide +kernel

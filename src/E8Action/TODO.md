@@ -68,3 +68,10 @@ Each row is an unforced choice to eliminate (OVERVIEW, "Premise audit"; SCOPE li
 - **Clock · receiver tick** (SCOPE 53). `ClockRing.least_site_advance` selects one root for phase alone. It does not decide if a packet job needs more work.
 - **Units · phase billing** (SCOPE 77). Event counts need a phase-bearing operation and an occupied mode. SI conversion is D.
 - **Units · coherent rest** (SCOPE 102). `MassCurrency.principal_energy_events` needs a vacuum, ordered evolution and winding branch.
+
+- **Uniform/Economy audit follow-up (2026-12-21).** See `tools/inhabitability_audit.md` §2.
+  `PersistenceSelection` supplies the common `β`/cost comparison, and `OtherWallStationary.economy_selects`
+  is conditional on the common price. `PersistenceSelections` and `Execution.PersistingSelection`
+  use supplied energy/floor prices without a hazard-composition or comparable-exposure model; the
+  class-routing Economy step is prose only. Establish those premises before treating these as
+  physical Economy derivations.
