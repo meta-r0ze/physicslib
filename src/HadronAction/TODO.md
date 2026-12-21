@@ -7,6 +7,13 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 Built: nucleon, π⁰, π⁺, K⁺, K⁰ (executions, induced wholes, persistence, six pillars, derived
 bindings for π and K, refresh inventories). See OVERVIEW.
 
+## π⁰ occupied link
+
+- **Orientation embedding.** Derive how the two cover orientations are encoded in the
+  occupied wall amplitudes. The direct lift in `PionLink` admits a product mode, but
+  equal initial ports do not prepare its relative eigenvector. Identify the local
+  operation that pays the two cells' upkeep before extending this test to nucleons.
+
 ## 1. Executions still to build
 
 - **Λ.** Closed, so it uses the cover binding (`coverBinding_coherent`) and the n-line clock

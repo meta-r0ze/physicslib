@@ -85,6 +85,7 @@ occupied, and a unit can be split out of any visit without changing its bill.
 |---|---|---|
 | p | −1 | O: unowned offset added in 779c5f0f; the closed cover does **not** own this return — cover returns 2 orientations (`closed_cover_returns`), charged return is 1 (`chargedReturns_proton`), and the cover/reference prices `−πD`, `−1/D` are not `−1` (`proton_cover_not_charged_return`). `no_whole_offset` and `cover_existence` give zero extra unit. Reuse of a paid electric visit open |
 | n | σ/2 = 2.5 | P (PM-5). Extra d owns a boundary stream at π if retained. Spin allocation open |
+| π⁰ | Two-cell upkeep inside the hold | `MesonLines.pion0_link_shortfall` excludes the direct binding eigenphase as its price, even granting both part budgets. The row and the conditional inventory identity stand. |
 | π⁰, π⁺ | −χσ + 1/14 | −χσ: C (PM-5 MAP intersection). 1/14: D (flip share = binding coupling, `pion_content_flip_coupling`) |
 | K⁰ | −σ + Dσ − χ·π/14 | −σ, Dσ: P. χ·π/14: D as a coupling (`strangeExchangeBinding`); K⁰-only booking not derived |
 | K⁺ | −σ + Dπ − 1/√2 − 9 | −σ, Dπ, −1/√2: P. −9: O (779c5f0f) |

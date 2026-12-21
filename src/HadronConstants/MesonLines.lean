@@ -775,4 +775,26 @@ theorem kaon0_binding_holds_derived
     HadronAction.KaonExecution.strangeExchangeBinding_coherent hq'
     (by rw [sub_self, mul_zero, add_zero]; exact kaon0Overhead_le_pi)
 
+/-- Calibration of the direct endpoint lift in PionExecution.binding_mode.
+One refresh lasts one electron time unit. Even after supplying the part
+budgets from pion0_inventory_row, the binding eigenphase cannot discharge
+the remaining upkeep. The flip coefficient enters under a square root.
+This excludes identifying those prices, without changing the row. -/
+theorem pion0_link_shortfall :
+    let E := lightEnergy 1 ChannelShares.unitShare
+    let Δ := (E8Substrate.E8Values.Delta : ℝ)
+    1 < E ∧ E < 1.003 ∧
+    E < Δ * pion0Overhead ∧
+    Δ * (2 * pion0Beta + E / Δ) < CompositeMasses.pion0 := by
+  intro E Δ
+  have he : E ^ 2 = 1 + (1/14 : ℝ)^2 := by
+    unfold E
+    rw [lightEnergy_sq,ChannelShares.unitShare,ChannelShares.quarkChannels]
+    norm_num
+  have hn : 0 ≤ E := Real.sqrt_nonneg _
+  have hl : 1 < E := by nlinarith
+  have hu : E < 1.003 := by nlinarith
+  refine ⟨hl,hu,?_,?_⟩ <;> unfold Δ <;>
+    simp only [pion0Overhead,pion0Beta,delta_real] <;> linarith [upkeep_bounds.1]
+
 end HadronConstants.MesonLines
