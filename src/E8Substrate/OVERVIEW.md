@@ -218,6 +218,30 @@ separate F2 Capacity reading.
 | --- | --- | --- | --- |
 | Canonical glue group, nonzero key type, placed-index chart and omitted-class conversion | GenerationKeys; Channels.glueClass | E8Action labels; ParticleSubstrate clock; ParticleAction placement; ParticleConstants and ParticleTransfer | Check Generation.key/index first. A chart is not a physical family assignment. |
 
+## Finite generation route (S1)
+
+`RequirementMap.finite_generated_of_local_moves` proves: if elementary moves have a common finite
+cost bound, the substrate is connected from `0` under them, cost sublevels are finite, and moves
+compose additively (`step x y ↔ ∃ s, y = x + move s`), then `M` is finitely generated as a
+`ℤ`-module. `finite_generated_of_PM_local_moves` takes finite sublevels from
+`PMRequirements.finiteness`; `S1_residual_of_local_moves` states the conditional implication to
+`RequirementMap.S1_residual`.
+
+Before the lattice exists, only finite sublevels is sourced from `PersistenceMechanics`
+(`PMRequirements.finiteness`). The common move-cost bound, connectivity, and additive composition
+are open: `Postulate.clockSchedule` is gap-only observation; Toll
+(`Pillars.toll_excludes_zeno`) is a lower bound on duration, not an upper bound on move cost;
+`PMRequirements.causality` is surjectivity, not orbit connectivity; and
+`Requirements.requirements_not_lattice` supplies a non-additive permutation model. Locality and
+reachability in `E8Action.Admission`, `NativePacketUpdate.native_local`, and
+`DiscreteCausal.ReachN` are post-lattice statements.
+
+`Address.weightedQ` gives the reverse witness on `ℤ^(∞)`: `Σ (i+1)xᵢ²` has finite cost sublevels
+(`weightedQ_finite_levels`, `weightedQ_finite_cost_levels`) and is not finitely generated
+(`finsupp_not_finite_generated`), but fails bit-addressing (`weighted_not_bit_addressed`) and the
+common move-cost bound (`weighted_no_common_move_bound`). Thus `S1_residual` remains open, now
+conditional on the named pre-lattice package.
+
 ## Premise audit
 
 A = PM rule or definition, B = proved substrate result, D = comparison convention (moved to SCOPE "Outside comparisons"), E = open choice. Numbers are SCOPE lines at baseline `97c61b17`. Each library keeps its own rows; open (E) rows are also in its TODO.

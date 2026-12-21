@@ -22,11 +22,33 @@ selection theorem to rule out alternatives within that explicitly stated class.
 
 ## Review items (2026-12-21)
 
-- **Finite generation (reopened).** The `ℤ^{(∞)}` and `D_∞` witnesses do not have finite cost
-  sublevels (every `eᵢ`, every `e₀ + eᵢ`, costs 1 or 2), so `RequirementMap.S1_residual` is
-  unrefuted. Try the PM route: a common cost bound on elementary moves, connectivity under them,
-  finitely many move increments (Finiteness) and additive composition give a finite generating
-  set. Check whether locality, Toll and reachability supply these before the lattice exists.
+- **Finite generation (conditional lemma added; `S1_residual` still open).**
+  `RequirementMap.finite_generated_of_local_moves` proves that a common finite cost bound on
+  elementary move increments, connectivity from `0` under those moves, finite cost sublevels, and
+  additive composition force `Module.Finite ℤ M`. `finite_generated_of_PM_local_moves` takes the
+  finite-sublevel premise directly from `PMRequirements.finiteness`; `S1_residual_of_local_moves`
+  records the exact remaining package and proves `S1_residual` from it. Premise traces before the
+  lattice:
+  1. **Finite move increments** — sourced (`PMRequirements.finiteness` plus the common bound puts
+     all increments in one finite sublevel);
+  2. **Common finite cost bound** — open: PM has no pre-lattice locality axiom bounding move cost
+     (`Requirements.Postulate.clockSchedule` is gap-only observation);
+     `Pillars.toll_excludes_zeno` is a positive *lower* bound on transition duration, not an upper
+     bound on move cost; `E8Action.Admission` / `NativePacketUpdate.native_local` (bounded stencil)
+     are post-lattice;
+  3. **Connectivity under moves** — open: `PMRequirements.causality` is surjectivity of an arbitrary
+     update (bijective with Conservation), not one orbit; `Requirements.requirements_not_lattice`
+     witnesses a disconnected permutation model with zero cost; `E8Action.DiscreteCausal.ReachN`
+     is defined only after the lattice update stencil exists;
+  4. **Additive composition** — open: `PMRequirements.step : S → S` has no additive structure
+     (`Requirements.requirements_not_lattice`), so `hcompose` is not a PM consequence.
+  Reverse witness: the weighted form `Σ (i+1)xᵢ²` on `ℤ^(∞)` has finite cost sublevels
+  (`Address.weightedQ_finite_levels`, `weightedQ_finite_cost_levels`) and is not finitely generated
+  (`Address.finsupp_not_finite_generated`), but fails bit-addressing
+  (`Address.weighted_not_bit_addressed`) and fails the common move-cost bound
+  (`Address.weighted_no_common_move_bound`). The old `D_∞` witness also lacks finite sublevels.
+  `RequirementMap.S1_residual` remains unproved either way (open conditional package, not a
+  contradiction).
 - **Unique clock.** Show that inequivalent clock realizations carry an operational cost (an extra
   chart label to communicate, which needs capacity; Reversible Encoding), so Economy selects the
   unique one. Mathematical non-uniqueness alone could be unused freedom.
