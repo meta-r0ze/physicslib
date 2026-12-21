@@ -19,8 +19,8 @@ Laplacian equation and symmetry unchanged (`neutral_lap_add_const`). Existence o
 connected substrate is the standard finite-dimensional inversion of the Laplacian on its
 zero-sum subspace; equivalently the only harmonic functions are the constants
 (`harmonic_const_of_connected`). The module proves that characterization, uniqueness under
-the normalization, and a nonempty singleton example; it does not construct the arbitrary
-matrix inverse for a general permutation family.
+the normalization, and a nonempty singleton example; `NeutralInverse.kernel_exists` constructs the
+normalized Green matrix for every nonempty connected family.
 
 The concrete `pathLap*` / `green2..4` functions below are Dirichlet Green functions (used by
 `PMAtoms.LatticeGreen` and `PMAtoms.NuclearCharge`), not `Kernel` instances; they are
@@ -161,8 +161,7 @@ theorem harmonic_const_of_connected [Nonempty X] {e : Fin 3 → Equiv.Perm X}
 /-- The Laplacian's harmonic kernel is the constants: the stated existence condition for the
 normalized neutral-source Green function on the closed substrate. On a nonempty connected
 substrate this follows from `harmonic_const_of_connected`; the converse is the standard
-finite-dimensional inversion of the Laplacian on its zero-sum subspace (not constructed for an
-arbitrary permutation family here). -/
+finite-dimensional inversion of the Laplacian on its zero-sum subspace (see `NeutralInverse.solvable_iff`). -/
 def HarmonicKernelConstants (e : Fin 3 → Equiv.Perm X) : Prop :=
   ∀ f : X → ℝ, (∀ x, lap e f x = 0) → ∃ c : ℝ, ∀ x, f x = c
 
