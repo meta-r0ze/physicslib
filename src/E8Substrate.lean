@@ -57,6 +57,7 @@ import E8Substrate.NetIndex
 -- Main theorem
 import E8Substrate.MainTheorem
 import E8Substrate.RequirementMap
+import E8Substrate.SelectionBridge
 -- PM pillars and comparison with measurement
 import PersistenceMechanics.Pillars
 import PersistenceMechanics.MinimumMargin

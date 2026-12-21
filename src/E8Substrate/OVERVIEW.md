@@ -224,8 +224,7 @@ separate F2 Capacity reading.
 cost bound, the substrate is connected from `0` under them, cost sublevels are finite, and moves
 compose additively (`step x y ↔ ∃ s, y = x + move s`), then `M` is finitely generated as a
 `ℤ`-module. `finite_generated_of_PM_local_moves` takes finite sublevels from
-`PMRequirements.finiteness`; `S1_residual_of_local_moves` states the conditional implication to
-`RequirementMap.S1_residual`.
+`PMRequirements.finiteness` on that carrier.
 
 Before the lattice exists, only finite sublevels is sourced from `PersistenceMechanics`
 (`PMRequirements.finiteness`). The common move-cost bound, connectivity, and additive composition
@@ -239,8 +238,7 @@ reachability in `E8Action.Admission`, `NativePacketUpdate.native_local`, and
 `Address.weightedQ` gives the reverse witness on `ℤ^(∞)`: `Σ (i+1)xᵢ²` has finite cost sublevels
 (`weightedQ_finite_levels`, `weightedQ_finite_cost_levels`) and is not finitely generated
 (`finsupp_not_finite_generated`), but fails bit-addressing (`weighted_not_bit_addressed`) and the
-common move-cost bound (`weighted_no_common_move_bound`). Thus `S1_residual` remains open, now
-conditional on the named pre-lattice package.
+common move-cost bound (`weighted_no_common_move_bound`). Thus `RequirementMap.not_S1_residual` refutes the bare implication. Bit-addressing is absent from its quantified hypotheses. The stronger question with bit-addressing remains open.
 
 ## Premise audit
 
@@ -253,3 +251,11 @@ Summary and the recurring question: [E8Constants OVERVIEW](../E8Constants/OVERVI
 | 46 | Units · root duration | B | `ClockScale.mass_reading_iff`, `ModeRecord.tick_forced` already fix 1/Δ for a nonzero unwrapped mode. |
 | 58 | Units · complex history law | E | Under Paper I G, `Clifford.volume_complex_iff` derives the geometric complex copy. `euclidean_plane` shows the weaker phase requirement allows a chosen plane too. The remaining issue is how histories compose on the representation. |
 | 71 | Clock · serialization | A | `Clock.least_unique_clock`: Δ ≥ 32 (one distinct state per slot, Paper I causal aliasing, `serialization_bound`), a unique clock, and Economy (every slot is a paid tick) give 43 as the least admissible period. No observation model is needed; the gap-bit route of `ScheduleReconstruction` stays as a second derivation. |
+
+## Selection and exposure
+
+`Main.from_survival` calls the canonical main theorem with Economy proved for the selected candidate. Its rank comparison runs through `Vacuum.e8_economical_of_hazard` and `economy_from_hazard`. Sector, clock, signature and boundary inputs are unchanged.
+
+`Clock.unique_of_chart_budget` rules out two inequivalent charts when a common decoder must recover their labels and the extra price outweighs other savings. `positive_price_insufficient` gives the short-period arithmetic obstruction at discriminant −32. It makes no claim that a −32 implementation is competitive on the full substrate. A permanently chosen chart carries no demonstrated per-cycle communication cost.
+
+`toll_of_joint_maximin` connects the full boundary event to the worst-claim criterion. `ChannelSymmetry.orbit_all` and `ImpedanceTerms.shift_transitive` cover the channel and clock actions respectively. See SCOPE for the joint workload still needed.
