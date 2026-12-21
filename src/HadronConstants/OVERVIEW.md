@@ -36,8 +36,8 @@ Status key: **D** derived in Lean; **C** cited PM reading; **P** paper draft (pr
 | Cone hold Δ² | closed | 1849 | C | `CausalCone.causalCone_eq_sq`; the hold is Capacity |
 | Cell hold χ·G (G = `geometricIndex`) | open | 274.072 | C | one cell = one minimal defect |
 | Line cost σ/2·G per line part (`strangeStep`) | K, Λ | 342.590 | P | half-step; no occupation or currency (`lineCost`) |
-| Covering −πD | closed | −12.566 | C | Pair run. Binding saves four π visits if independently present in the gross bill (`covering_removed`). Reuse open |
-| Reference −1/D | closed | −0.25 | P | `reference_funding` tests one interface event shared by D equivalent claims. Event and claim symmetry open |
+| Covering −πD | closed | −12.566 | C | Same reading as the particle holonomy −πχ (HadronSubstrate pillar map). `covering_removed` gives the saving if four π traversals are in the gross bill; locating them needs the sub-visit operation word (SCOPE) |
+| Reference −1/D | closed | −0.25 | C | Same reading as the particle Rule-1 credit (SCOPE: one shared cell booked once across D rows; `SingletReference`). `reference_funding` gives one event shared by D claims; locating it needs the sub-visit operation word (SCOPE) |
 | Toll legs × `tollTerm` | p: σ, n: σ−χ | 5.9e-5, 3.6e-5 | S | position and charged boundary wires (`nucleon_binding_legs`). The cover word does not select these registrations |
 | Margin `marginTerm`/divisor | p: χ, n: 1 | −1.5e-6, −2.9e-6 | S | `closed_coverage` verifies support under the cutoff. Independent repair domains open |
 | Charged returns | p 1, π⁺ 9, K⁺ 9 | | D | `held_return_counts` (C) on `validReturns`. Interface electric hold. Singlet has no extra colour landing |
@@ -94,8 +94,8 @@ occupied, and a unit can be split out of any visit without changing its bill.
 
 | Composite | Row | Data | Pull | Terms not D or C |
 |---|---|---|---|---|
-| p | 1836.152673444 | 1836.152673426(32) | +0.6σ | reference, Toll legs, Margin divisor, unowned content offset (cover does not own the charged return) |
-| n | 1838.683662050 | 1838.683662000(740) | +0.1σ | reference, Toll legs, Margin divisor, content σ/2 |
+| p | 1836.152673444 | 1836.152673426(32) | +0.6σ | Toll legs, Margin divisor (S); content −1 (unit question) |
+| n | 1838.683662050 | 1838.683662000(740) | +0.1σ | Toll legs, Margin divisor (S); content σ/2 (unit question) |
 | π⁰ | 134.97701 MeV | 134.97680(50) | +0.4σ | none beyond the PM-5 readings |
 | π⁺ | 139.570411 MeV | 139.570390(180) | +0.1σ | none beyond the PM-5 readings |
 | K⁰ | 497.61241 MeV | 497.61100(1300) | +0.1σ | line cost; content −σ, Dσ; binding booking |

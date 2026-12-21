@@ -11,16 +11,17 @@ that is not derived (D) or a cited reading (C).
 
 ### Proton and neutron
 
-- **Electric refresh reuse.** Identify the previously paid interface update that
-  also performs the proton electric hold, or derive its incremental price.
-- **Neutron content.** Derive the net σ/2 through a change of gross work or credit
-  beyond the fixed cone. Identify whether spin shares the extra orientation.
-- **Reference funding.** Identify the unit suboperation inside the paid visits and its four equivalent claims.
-- **Cover reuse.** Derive the independent stream baseline displaced by the marker and locate its work inside the occupied modes.
-- **Toll currency.** Identify the sampled cell events on the three position wires
-  and the two additional proton boundary wires, including their incident loads.
-- **Margin domains.** Derive the repair carriers, divisor and credit sign.
-- **Outlet response.** Identify the operation behind the cited proton load.
+Stopped here on the lessons rule (2026-12-21): two runs in a row ended "identify it one level
+finer" (`NucleonGross`, `NucleonAllocation`). The common missing object is the sub-visit
+operation word (SCOPE). Covering and reference are cited readings (Row ledger). Open:
+
+- **Unit question.** One premise for the proton's −1 (electric refresh reuse) and the
+  neutron's σ/2 (a net change of gross work or credit; fixed-cone moves cancel,
+  `cone_reallocation`). Data fixes the answer (rows match to 1e-11); nothing derives it. Δ⁺
+  inherits it.
+- **Toll legs and Margin divisors (S).** The cell and particle currencies differ
+  (`reflection_exceeds_cell`; `margin_currency_iff`: equal only at provision Δ·j). They stay
+  data-selected unless a composite Toll or Margin event is derived.
 
 ### Pions
 
