@@ -101,6 +101,8 @@ import E8Constants.CurrentConstants
 import E8Constants.Values
 import E8Constants.Provenance
 import E8Constants.ResponseMatching
+import E8Constants.AllocationSymmetry
+import E8Constants.DipoleMatching
 import E8Constants.LinkSpectralResponse
 import E8Constants.LinkMassExponential
 import E8Constants.PacketGaugeActions

@@ -504,3 +504,9 @@ a particle's tier and its per-refresh phase execution are not selected.
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
 | Reference axis, carrier charges and colour-equivariant link constraints | GenerationKeys; E8Action.GenerationWalls and CyclicSeesaw | ParticleSubstrate typed geometry; ParticleAction catalogue; ParticleConstants carrier/mass readings | Check the carrier/reference contract. GenerationWeak now belongs to ParticleTransfer. |
+
+## Allocation and electric probes
+
+`AllocationSymmetry` proves reachability of every grid address under both generators. Direction invariance is additional. Joint maximin yields the same exclusion fraction. For carrier preparations `packet_not_transitive` separates the electron from the neutral type under weak and colour words. `weights_of_packet_maximin` fixes per-packet weights with the worst-claim criterion. A separate route restricts the invariant substrate preparation to the placed packet.
+
+`ResponseMatching.dipole_matching_iff` compares an independently evaluated infrared response with the reciprocal index. Under the rationalized Green tail the matching equation is exactly the existing electric calibration. Its application still requires the charged source, Green asymptotic and event product identified in SCOPE.

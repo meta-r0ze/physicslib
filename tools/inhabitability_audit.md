@@ -9,8 +9,8 @@ vendored `src/classification/` library as read-only). Counts by class:
 |---|---:|---|
 | Contradictory | 4 | fields inconsistent; `IsEmpty`/`False` proved or supplied by the library’s own steps |
 | Cheap | 11 | easy instance built near the definition in this commit |
-| Inhabited | 21 | constructed instance or existence proof already in the library |
-| Unknown | 7 | no instance supplied; what an instance needs is stated |
+| Inhabited | 25 | constructed instance or existence proof already in the library |
+| Unknown | 3 | no instance supplied; what an instance needs is stated |
 
 ## Contradictory structures
 
@@ -60,21 +60,25 @@ the vendored ELEM proof, not an E8Action/PM hypothesis; its emptiness is the pro
 | `E8Constants.ColourReference.ColourLayout` | `witness` |
 | `E8Constants.ControllerLedger` admissibility predicates | `baseline_controller_least`, `target_controller_least`, `allEqual_controller_least` witnesses |
 | `E8Action.GeneratorConstraints.Admissible` | `zero_admissible` (for any supplied `Data`) |
-| `E8Action.CoulombKernel.Kernel` (neutral-source form) | `singleton_kernel`; conditional harmonic condition `HarmonicKernelConstants` |
+| `E8Action.CoulombKernel.Kernel` (neutral-source form) | `kernel_exists` on every nonempty connected substrate, including `singleton_kernel` |
 | `E8Action.CoulombKernel.HarmonicKernelConstants` | `harmonicKernelConstants_of_connected`; singleton instance |
 | `PersistenceMechanics.UnitaryPillars.UnitaryProtocol` | `openPairBinding` (HadronAction), `movingProtocol` instances |
 | `PersistenceMechanics.ReturnCoordination.ReturnBinding` | `RowRecord.tau_return_binding` witness |
 | `ParticleSubstrate.Components` family (`Clock`, `NodeRegisters`, `Controller`, `RootPulses`, `Receiver`, `Links`, `Payload`, `Reference`, `Readout`, `Records`, `Boundary`, `Maintenance`, `EPEndpoint`) | explicit constructors `clock`, `nodeRegisters`, `controller`, `rootPulses`, `receiver`, `links`, `payload`, `reference`, `readout`, … (conditional on supplied Prop fields) |
 | `ParticleConstants.SectorMap.ReferenceCost` | `Localization.unitEventCost` |
+| `E8Action.GeneratorConstraints.Data` | `GeneratorConstraints.singleSite` supports `zero_admissible` |
+| `E8Action.AmplitudeTrace.Basis` | `AmplitudeTrace.coordinate_basis` at zero momentum and mass |
+| `E8Action.MassGap.SlabGap.Regime` | `SlabGap.point_regime` on one vertex with empty plaquettes |
+| `E8Action.MassGap.HessianGap.Region` / `PathSystem` | `HessianGap.directPaths` on any finite set, unit length and congestion |
+
+The four foundation witnesses in `E8Action.FoundationInstances` establish consistency.
+They do not certify the intended large lattice or the spectrum at a specific mass.
+The remaining three original unknowns are outside the four foundation layers.
 
 ## Unknown (no instance supplied)
 
 | Candidate | What an instance needs |
 |---|---|
-| `E8Action.GeneratorConstraints.Data` | finite site/index/carrier data with injective root positions, sector-compatible root set and unitary symmetry; `Admissible` is inhabited only once `Data` is supplied |
-| `E8Action.AmplitudeTrace.Basis` | an explicit orthonormal basis `e` of `ker (D p m)` for the chosen `p,m,ι`; the theorem does not construct it |
-| `E8Action.MassGap.SlabGap.Regime` | connected finite graph with a generating plaquette family of bounded slab degree; `regime_of_small` gives it once those graph/plaquette inputs are supplied |
-| `E8Action.MassGap.HessianGap.Region` / `PathSystem` | supplied finite region and length/energy data satisfying the Hessian bounds |
 | `ParticleAction.ColourConfinement.RecordPersists` | a persisting model; for non-singlet objects it is contradictory by the `ColouredRecord` field, singlet branch remains conditional on a model |
 | `ParticleConstants.SectorCapacity.RefreshAllocation` | a feasible `CapacityPartitioning.Feasible` allocation of the workload in the interface capacity |
 | `ParticleSubstrate.ColourMap.ReferenceRecord` / `ColourReadout` | a concrete model/readout with zero correction at the reference signal; no global instance is supplied |
@@ -128,7 +132,7 @@ the transitive group or without the needed hazard composition/comparable-exposur
 | U22 | `SelectedAvailability.selected_mass`, `selected_normalized`, `selected_tick_invariant`, `selected_excluded` | no group; direct `LawSelection.uniform` | 172-cell `Grid` | selection model family/action rate not supplied | cited reading |
 | U23 | `PersistenceEvents.corrections_as_probabilities`, `toll_persistence`, `protocol_persistence` | counting `EventCount.prob`; symmetry only cited in doc | residual addresses, clock slots, packet/address samples | arithmetic counts; no group transitive proof attached | cited reading |
 | U24 | `PersistenceMaximin.toll_maximin`, `protocol_maximin`, `margin_maximin` | maximin premise | Toll/Protocol/Margin configuration samples | conditional on `Maximin`; no symmetry group | cited reading |
-| U25 | `GaugeReadoutWeights.weights_unique`; `GaugePersistenceChoice`; `SelectedColourLoad.average_minimizer_uniform` / `worst_minimizer_uniform` | no group; cost-minimizer premise | 16 carriers / colour grid | `hopt` minimizer premise; no symmetry group | cited reading |
+| U25 | `CarrierReadoutOrbits.weights_unique`; `GaugePersistenceChoice`; `SelectedColourLoad.average_minimizer_uniform` / `worst_minimizer_uniform` | no group; cost-minimizer premise | 16 carriers / colour grid | `hopt` minimizer premise; no symmetry group | cited reading |
 | U26 | Direct `unitShare` uses in `PionExecution.openPairBinding`/coherence, `PionLink`, `PionMaintenance` | none | abstract 14 quark channels | no transitivity theorem; numeric share used directly | missing |
 | U27 | Direct `unitShare` uses in `CompositeTemplate.proposed`, `CompositeMasses`, `MesonLines` pion row | none | abstract 14 quark channels | no transitivity theorem; numeric share used directly | missing |
 | U28 | Direct `halfTurnShare` uses in `KaonExecution.strangeExchangeBinding`, `Content` kaon terms, `CompositeTemplate.proposed`, `CompositeMasses` | none | abstract 14 quark channels | no transitivity theorem; numeric share used directly | missing |
@@ -137,7 +141,7 @@ the transitive group or without the needed hazard composition/comparable-exposur
 | U31 | `WireReferenceCost.uniform_slot_weights` | none | 16 packet channels | counting `EventCount.prob`; no symmetry/maximin premise | missing |
 | U32 | `TollGovernor.emissionBoundary_weight`, `emission_nonaliasing` | none | Toll sample / 172 target addresses | counting fractions; no transitivity proof | missing |
 
-Counts (rows): **proved 10**, **cited reading 15**, **missing 7**. The physical-symmetry
+Original counts before the foundation review: **proved 10**, **cited reading 15**, **missing 7**. The physical-symmetry
 transitivity missing from the cited-reading rows remains: U11–U19 (colour rows, 14 quark channels,
 three parts), U20 (maximin alternative), U21–U22 (selection-model premises), U23–U24 (maximum/
 counting premises), U25 (cost-minimizer premise). The `symmetric_share` and
@@ -178,18 +182,25 @@ changed.
 | E22 | `Execution.PersistingSelection.no_persisting_minimum`, `floor_selects` | supplied energy price/floor; no hazard composition | no hazard/exposure; floor is supplied | missing |
 | E23 | Cardinality-only Economy uses (`PersistenceClosures.one_repair`, `RootRepairRule.rule_least`/`repairs_least`, `FactorRepair.repair_least`, `VacuumCellService.gauge_lines_least`, etc.) | least nonnegative count at positive price; no hazard composition | no hazard/exposure; pure count minimization | missing |
 
-Counts (rows): **proved 6** (4 conditional comparisons + 2 counterexamples), **cited reading 7**,
-**missing 10**. Main findings: `Vacuum.economy_from_hazard` has no caller in
-the main theorem; `MainTheorem`/`DerivedParameters` still take `hmin : Economical`. Its `hmul`
-premise is a register-composition assumption, not a proved hazard composition for geometric
-candidates, and no comparable exposure is derived. `Clock.least_unique_clock` is a pure least-set
-statement; the only hazard reading is the supplied `r ^ Δ` wrapper added in E4. `ReferenceEconomy`,
-`SectorObligations` non-persistent forms, `VevEntry.economy_one_insertion`,
-`ContentWeight.economy_selects_intensive`, and most selection-cost theorems do not establish a
-hazard/exposure model at all. `ReferenceMaintenanceLedger.alternative_same_total` is a proved
-counterexample to additive Economy selecting the weak assignment; `PersistenceSelections` and
-`Execution.PersistingSelection` expose missing price/floor premises.
+Original counts before the foundation review: **proved 6** (4 conditional comparisons + 2 counterexamples), **cited reading 7**,
+**missing 10**.
 
-Cheap cases proved: `Clock.least_unique_clock_most_persistent` (conditional per-slot hazard
-wrapper) and `Vacuum.e8_economical_of_hazard` (conditional rank-Economy wrapper from the supplied
-multiplicative hazard package). No value or definition was changed.
+### Foundation disposition
+
+The two preceding tables record the original calls. These dispositions supersede their
+foundation status. The SCOPE names give exact conditions and dependencies.
+
+| Audit rows | Foundation result | Remaining SCOPE condition |
+|---|---|---|
+| U1–3, U9 | Formal permutations and full enumerations act transitively. | An application must realize the claimed action or orbit. See Supported execution contract. |
+| U4–5, U20–21, U25, U31 | The 32-channel orbit is transitive. Normalized restriction is conditional on inherited weights. Weak and colour words alone preserve six types (`packet_not_transitive`). `weights_of_packet_maximin` fixes the per-slot law. The wire census is counting only. | Preparation and availability |
+| U6–8, U22 | The clock cycle is transitive. `grid_reachable` uses two generators. D4 diagram permutations fix the center. `grid_exclusion_of_maximin` gives the independent selection route. | Preparation and availability |
+| U10, U23–24, U32 | `maximin_iff`, `toll_of_joint_maximin`, `protocol_maximin`, `margin_maximin` determine joint counting weights under the specified objective. | Joint event exposure |
+| E1–2 | Conditional survival comparisons | Comparable alternatives |
+| E3, E5, E7–8 | `Main.from_survival` supplies Economy to `Main.persistence_selects` and hence `Derived.parameters_forced`. The higher-rank witness remains. | Rank exposure |
+| E4, E14 | `Clock.unique_of_chart_budget`, `least_unique_clock_most_persistent` | Clock chart recovery and cost |
+| E6, E10–12, E15–19 | Equal total counterexample, conditional selection or arithmetic cost inequalities | Local resource ownership, Preparation and availability, Ledger price comparison |
+| E9, E20–23 | Supplied energy and gate-count orders | Action comparisons |
+
+The downstream uses in U11–19, U26–30 and E13 retain their original status.
+U31 and U32 are downstream consumers. Only their upstream implications were reviewed here.
