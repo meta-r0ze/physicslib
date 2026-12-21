@@ -17,8 +17,13 @@ Questions about pricing the `MassHop` and `NeutralCarriers` routes belong in the
   `isolated_colour` (its `hfield` for non-singlets is impossible), `coloured_gauss` and
   `coloured_support_unbounded` (their `ColouredRecord`/non-singlet hypotheses are impossible),
   and the non-singlet branch of `RecordPersists` / `isolated_colour_records` /
-  `persistent_subset_records`. Do not redesign here; a valid field accounting needs per-shell
-  cancellation or a non-finite/unbounded demand model. See `tools/inhabitability_audit.md`.
+  `persistent_subset_records`. Reading (2026-12-21): this emptiness is the confinement result, not
+  a broken accounting. `ColourField` bundles Gauss (flux on every shell) with "the record's
+  demand covers its field"; `isEmpty_colourField` says no record can do both, i.e. an isolated
+  coloured source cannot pay for its field. The theorems that take `ColourField` as a hypothesis
+  state that content as a vacuous implication. Restate them in the direct form: Gauss on disjoint
+  shells ⇒ the field cost exceeds every bound (`FluxShells.isolated_source_not_persists`), so no
+  record with a non-singlet source covers its field. See `tools/inhabitability_audit.md`.
 
 ## Named premises (not worked unless a value needs them)
 
