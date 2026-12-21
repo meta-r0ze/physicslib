@@ -28,15 +28,12 @@ bindings for π and K, refresh inventories). See OVERVIEW.
   Open: the shared binding/charge-load/hold/charged-return recheck listed in HadronConstants TODO.
 - **s̄ direction-register service word.** State, update, tick and owner of the register on the
   kaon's σ lines (`StrangeCarrier`; see §4).
-- **Nucleon u→d.** `NucleonContent` gives one extra closing orientation / boundary stream
-  (`u_to_d_stream_increment_card`). The rest-slot gain 2→4 is the same change, not a second
-  operation: `HadronForm.restSlots` is 2 spin states × `closingOrientations`. Open: whether the
-  extra orientation is billed once (one stream, π) or once per held spin state, which waits on
-  the joint spin record (HadronConstants §2).
-- **Nucleon service assignment.** Determine the u,d phases and which of the 11 lines
-  implements electric refresh, outlet load, wire flux, colour, repairs and pair spin.
+- **Neutron content.** Identify which part or interface visit carries the extra
+  orientation and whether the spin states share it. Exhibit the changed gross work or
+  saving beyond the fixed cone that produces a net price.
+- **Nucleon service assignment.** Determine the u,d phases and the line, tick and
+  state update for electric refresh, outlet load, wire flux, colour, repairs and pair spin.
   Identify the gross paid event reused by the proton electric hold, if any.
-  Distinguish the neutron half-support allocation from a boundary stream.
 - **Held pair.** Identify the two ports, trusted target, disturbance, repair carrier and
   tolerance. A single coherent port cannot hold an absolute orientation.
 

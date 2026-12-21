@@ -5,6 +5,7 @@ import HadronAction.EventPassages
 import HadronAction.HadronForm
 import HadronAction.InterfaceBilling
 import HadronAction.NucleonOperations
+import HadronAction.NucleonAllocation
 import HadronAction.PionExecution
 import HadronAction.MesonInventory
 import HadronAction.KaonExecution

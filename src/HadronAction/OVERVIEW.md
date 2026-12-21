@@ -17,6 +17,7 @@ Open work is in [TODO](TODO.md).
 | `InterfaceBilling` | bounded-debt phase bill, sharp line capacity and clock-preserving interface visits | independent lines and local service realization |
 | `NucleonInventory` | mode and cover steps, ranked local attribution and partition | stream synchronization, extra service word and prices |
 | `EventPassages` | owner/constituent passage counts and conditional event probabilities | physical crossing admission and independent weights |
+| `NucleonAllocation` | lower bound on every occupied line, electric split, refresh-scale u→d feasibility and cancellation | incremental service prices |
 | `NucleonOperations` | conditional reference and cover funding, binding headroom, line updates and debt, support coverage, registration and relative orientation | actual service word, baseline reuse, displacement and error model |
 | `NucleonContent` | u→d closing orientation and boundary-stream increment (`runStreams_cards`, `u_to_d_stream_increment_card`, `u_to_d_stream_cost` = `π`); rest-slot gain 2→4; `π ≠ (σ+χ)/2` (`stream_price_ne_half_support`) | identifying the nucleon's symbolic stream bill with the boundary price `π`; a PM-5 half-support allocation if the stored `(σ+χ)/2` content is retained |
 
@@ -133,6 +134,22 @@ each feasible f by a scalar mode rotation exp(−if) with reserve increment π�
 `line_debt` computes zero debt from those reserves when the split sums to H.
 This witnesses feasibility for any such split. `binding_headroom` leaves zero
 extra marker price at fixed cone intake. No service-to-line assignment follows.
+
+**Which services fit.** All eleven lines are required even before assigning a
+charged word. Each stationary visit costs at least 43−13π > 2
+(`occupied_line_floor`). A unit electric or reference visit cannot be an entire
+such visit. Any single line can absorb a one-event component on any tick, or
+none, at unchanged total (`electric_split`). This leaves the electric refresh
+reuse question open. Counting additional colour landings alone would count
+eight for the pion, whereas the held word includes refresh. The charm area
+likewise pays for holding a configuration even with one valid return.
+
+The difference bound on u and d is **per tick**. The added stream is π
+**per refresh**. Even two copies fit the part-phase bound simultaneously
+for both nucleons (`stream_split_fits`). This is a capacity witness only.
+Moving x into the part bill takes exactly x out of interface work on a fixed
+cone (`cone_reallocation`). A net content term therefore needs a change
+in the work outside that partition or a change in which gross work is reused.
 
 **What the clock remembers.** A held two-direction observation factors through
 XOR (`joint_held_iff`). A unilateral error survives synchronous reversal
