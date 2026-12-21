@@ -29,6 +29,7 @@ import PersistenceMechanics.OperationalBilling
 
 import PersistenceMechanics.Pillars
 import PersistenceMechanics.PillarNecessity
+import PersistenceMechanics.RepresentationLimits
 import PersistenceMechanics.Execution.AdmittedExecution
 import PersistenceMechanics.Execution.CompositeExecution
 import PersistenceMechanics.Execution.TransitionExecution

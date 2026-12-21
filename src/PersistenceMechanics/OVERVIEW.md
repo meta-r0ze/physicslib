@@ -379,3 +379,7 @@ clock/currency identification of the attached stationary accounts. Shared host r
 a joint allocation rather than added duplicate intake. A stationary reference used in the
 host's encoding needs a physical metadata/reference map; the attachment preserves existing
 host labels and does not automatically permit borrowing stationary slack for host overload.
+
+## Scope of representation
+
+`PillarNecessity.flip_not_record` excludes a direct faithful moving scalar for a reversible alternating bit. Necessity applies to the exhibited observables. The stationary model and active model have different obligations. `ReversibleEncoding.retained_pair_cost` separates a two-level capacity bound from a strictly increasing resource price. See SCOPE for application contracts and the audit for the scope of the instance search.
