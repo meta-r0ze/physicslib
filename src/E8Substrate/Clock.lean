@@ -177,7 +177,13 @@ lemma reduced_min {f : Form} (hred : f.Reduced) (hpos : f.PosDef) {x y : ℤ}
         have := mul_le_mul_of_nonneg_left (show (1 : ℤ) ≤ X ^ 2 by nlinarith) ha.le; linarith
       linarith
 
-/-- The clock geometry of discriminant `D` exists and is unique up to equivalence. -/
+/-- The clock geometry of discriminant `D` exists and is unique up to equivalence.
+
+Reading (PM-1 Closure): with one class, naming the clock takes no information beyond `D`. With more
+classes an outside source must say which one, and the substrate has no outside. This is the rule that
+keeps E8, the only even unimodular lattice of rank 8, and rejects the two of rank 16. If the class is
+instead part of the state, Conservation gives the same condition
+(`Clock.unique_of_chart_recovery`). -/
 def UniqueClock (D : ℤ) : Prop :=
   (∃ f : Form, f.PosDef ∧ f.disc = D) ∧
     ∀ f g : Form, f.PosDef → g.PosDef → f.disc = D → g.disc = D → Equiv f g
