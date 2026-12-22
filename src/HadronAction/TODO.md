@@ -9,10 +9,13 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 
 ## Baryon spin
 
-- **Binding spin action.** Identify the tick on the symmetric three-spin component from
-  the local binding dynamics. `BaryonTick` admits identity and reflection at the same
-  singlet refresh. Establish any separate occupied modes beyond that one colour factor
-  before billing additional lines.
+- **Binding spin action.** Establish the occupied spin update beyond the cover
+  and colour permutations. For a linear tick fixing the 12 and 23 singlets
+  with a scalar symmetric sector, derive the single amplitude ↑↑↓ → ↓↑↑.
+  A phased permutation with common outgoing auxiliary state forces zero
+  (`BaryonTick.permutation_rigidity`). Check those sector and factorization
+  hypotheses on the occupied binding before applying this conclusion.
+  Identify any separately paid lines beyond the common colour factor.
 
 ## π⁰ occupied link
 

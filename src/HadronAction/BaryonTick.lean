@@ -112,13 +112,118 @@ theorem aligned (v : Fibre) (h : ∀ a b c, v a b c = v b c a) :
   rw [← h b c a, ← h a b c]
   ring
 
+section
+variable (U : Fibre →ₗ[ℂ] Fibre) (z : ℂ)
+    (h12 : ∀ v : Fibre, (∀ a b c, v b a c = -v a b c) → U v = v)
+    (h23 : ∀ v : Fibre, (∀ a b c, v a c b = -v a b c) → U v = v)
+    (hs : ∀ v : Fibre, (∀ a b c, v a b c = v b c a) → U v = z • v)
+include h12 h23 hs
+
+/-- Exact classification on one flavour fibre. Fixing singlets on
+overlapping pairs kills the change on their span. The only remaining
+input is the multiplier on the symmetric sector, if scalar there. -/
+theorem action_forced (v : Fibre) (a b c : Bool) :
+    U v a b c = v a b c + (z - 1) * ((v a b c + v b c a + v c a b) / 3) := by
+  let D := U - LinearMap.id
+  have fix (w : Fibre) (h : U w = w) : D w = 0 := by simp [D, h]
+  have s12 (w : Fibre) : D (fun i j k => w j i k) = D w := by
+    rw [← sub_eq_zero, ← map_sub]
+    apply fix
+    apply h12
+    intro i j k
+    simp
+  have s23 (w : Fibre) : D (fun i j k => w i k j) = D w := by
+    rw [← sub_eq_zero, ← map_sub]
+    apply fix
+    apply h23
+    intro i j k
+    simp
+  let u : Fibre := fun i j k => v j k i
+  let w : Fibre := fun i j k => v k i j
+  have hu : D u = D v := (s12 (fun i j k => v i k j)).trans (s23 v)
+  have hw : D w = D v := (s23 (fun i j k => v j i k)).trans (s12 v)
+  have e : D (v + u + w) = z • (v + u + w) - (v + u + w) := by
+    change U (v + u + w) - (v + u + w) = _
+    rw [hs]
+    intro i j k
+    simp only [Pi.add_apply, u, w]
+    ring
+  rw [map_add, map_add, hu, hw] at e
+  have eq := congrFun (congrFun (congrFun e a) b) c
+  simp only [D, LinearMap.sub_apply, LinearMap.id_apply, Pi.add_apply, Pi.sub_apply,
+    Pi.smul_apply, smul_eq_mul, u, w] at eq
+  linear_combination eq / 3
+
+/-- Up-up-down at fixed flavour labels, used to probe exchange. -/
+def probe : Fibre := fun a b c => if (!a && !b && c) then 1 else 0
+
+/-- One off-diagonal amplitude determines the entire action.
+A gate leaving the third spin untouched has zero such amplitude. -/
+theorem action_from_probe :
+    z = 1 + 3 * U probe true false false ∧
+    (U = LinearMap.id ↔ U probe true false false = 0) := by
+  have e := action_forced U z h12 h23 hs probe true false false
+  norm_num [probe] at e
+  have hz : z = 1 + 3 * U probe true false false := by
+    linear_combination -3 * e
+  refine ⟨hz, ?_⟩
+  constructor
+  · rintro rfl
+    simp [probe]
+  · intro h
+    rw [h, mul_zero, add_zero] at hz
+    apply LinearMap.ext
+    intro v
+    funext a b c
+    rw [action_forced U z h12 h23 hs, hz]
+    simp
+
+/-- One output row with only one possible input excludes a split
+between two incoming spin amplitudes. -/
+theorem single_input (a b c : Bool) (w : ℂ)
+    (row : ∀ v, U v true false false = w * v a b c) :
+    U = LinearMap.id := by
+  apply (action_from_probe U z h12 h23 hs).2.mpr
+  let other : Fibre := fun i j k => probe k i j
+  have eq : U probe true false false = U other true false false := by
+    rw [action_forced U z h12 h23 hs, action_forced U z h12 h23 hs]
+    norm_num [other,probe]
+  by_cases h : probe a b c = 0
+  · rw [row,h,mul_zero]
+  · have ho : other a b c = 0 := by
+      cases a <;> cases b <;> cases c <;> simp [other,probe] at *
+    rw [eq,row,ho,mul_zero]
+
+/-- Allow arbitrary coherent colour, port and link amplitudes.
+A permutation with phases cannot mix spin if the final auxiliary
+state factors back out for every spin input. The output auxiliary
+state may differ from its input. -/
+theorem permutation_rigidity {A : Type*}
+    (input output : A → ℂ) (hne : output ≠ 0)
+    (p : Equiv.Perm (A × Bool × Bool × Bool)) (phase : A × Bool × Bool × Bool → ℂ)
+    (word : ∀ (v : Fibre) (x : A × Bool × Bool × Bool),
+      output x.1 * U v x.2.1 x.2.2.1 x.2.2.2 =
+      phase x * (input (p x).1 * v (p x).2.1 (p x).2.2.1 (p x).2.2.2)) :
+    U = LinearMap.id := by
+  obtain ⟨i, hi⟩ := Function.ne_iff.mp hne
+  change output i ≠ 0 at hi
+  let x := (i,true,false,false)
+  apply single_input U z h12 h23 hs (p x).2.1 (p x).2.2.1 (p x).2.2.2
+    ((phase x * input (p x).1) / output i)
+  intro v
+  apply mul_left_cancel₀ hi
+  rw [← mul_assoc, mul_div_cancel₀ _ hi, mul_assoc]
+  exact word v x
+
+end
+
 /-- With a contrary spectator the same up-up pair need not be a
 phase mode. The reflected state has a nonzero exchanged component. -/
 theorem spectator :
-    let v : Fibre := fun a b c => if (!a && !b && c) then 1 else 0
+    let v := probe
     spinStep true v false false true = 1/3 ∧
     spinStep true v true false false = -2/3 ∧
     spinStep false v true false false = 0 := by
-  norm_num [spinStep]
+  norm_num [spinStep, probe]
 
 end HadronAction.BaryonTick

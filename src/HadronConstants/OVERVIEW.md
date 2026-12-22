@@ -54,7 +54,7 @@ Status key: **D** derived in Lean; **C** cited PM reading; **P** paper draft (pr
 | Cover reuse | Show that the two independent double-stream payments occur in the gross inventory and are replaced by existing steps. |
 | Wire registration and repair domains | Identify which wire landings incur the sampled cell Toll. Independently identify the repaired records sharing the Margin credit. |
 | Outlet response | Identify the proton's loaded interface operation and the displaced work giving the cited charge credit. Zero incident transfer fixes no such price. |
-| Spin exchange | `BaryonTick.nucleon_phase` gives zero on both nucleons for two singlet-preserving gates. `aligned` gives 0 or π on the fully aligned Δ. Both use one common colour factor. The proposed 9/2 lines still requires additional additive pair work and a selected gate. The singlet pair's exchange phase is zero in both tests. |
+| Spin exchange | `BaryonTick.nucleon_phase` gives zero on both nucleons for two singlet-preserving gates. `aligned` gives 0 or π on the fully aligned Δ. Both use one common colour factor. Under `permutation_rigidity` the spin contribution is zero. The proposed 9/2 lines requires a mechanism outside that case and independently additive work. The singlet pair's exchange phase is zero in both tests. |
 
 **Gross hold.** `gross_hold` equates the local owner sum to `hold` for both
 nucleons. The stationary word contains 129 part ticks, 43 shared marker steps
