@@ -48,7 +48,7 @@ operation word (SCOPE). Covering and reference are cited readings (Row ledger). 
 
 ## 2. Spin
 
-- **Light flip.** Derive the baryon exchange amplitude (`BaryonTick.action_from_probe`) and any additive phase work beyond
+- **Light flip.** Derive the baryon pair angle and common phase against free part work (HadronAction `PairExchange`), and justify any additive work beyond
   the common singlet (`BaryonTick.on_singlet`) before using three full lines. Establish
   aligned reversal and independent return phases separately for the meson.
 - **Unequal parts.** Derive the reversal duty or partial phase from joint dynamics.
