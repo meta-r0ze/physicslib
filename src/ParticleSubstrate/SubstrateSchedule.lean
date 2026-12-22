@@ -11,6 +11,7 @@ import E8Constants.ReferenceAxis
 import ParticleSubstrate.TypedModes
 import ParticleSubstrate.RestSchedule
 import E8Substrate.ScheduleReconstruction
+import E8Substrate.SelectionBridge
 import E8Action.GenerationEncoding
 
 /-!
@@ -30,6 +31,17 @@ GenerationEncoding. No D4-sector label is identified with a ParticleSubstrate ou
 (`RecordLabels.light_wall_type`, `hop_hypercharge`).
 Class permutations below are symmetries of this counting/label model,
 not asserted clock-preserving symmetries of the interacting walk.
+
+Zero-bit audit (2026-12-21): `Choice` has nine labelled possibilities, but
+(1) it is not a dynamical state here — it is a parameter of the static
+service coding/chart and no update rule acts on it; (2) the available
+diagonal class relabelings and sector swap preserve whether the two sectors
+omit equal or unequal classes, so they form two orbits rather than one
+(`choiceAction_equal_iff`, `choice_not_transitive`); and (3) no theorem
+selects one of the nine (a vector-class reference chart merely requires
+`o s ≠ 0`, leaving four). The omitted class is therefore a free choice, not
+derived by PM-1 Closure. See `tools/inhabitability_audit.md` and E8Substrate
+TODO.
 
 The ParticleSubstrate symmetric tick still has 48 root factors before its coin. Their
 physical durations, resource ownership and parallel realization are absent.
@@ -79,7 +91,11 @@ open Matrix E8Substrate E8Substrate.E8Values E8Action
 These are channel service labels, not a physical primitive instruction list. -/
 abbrev Service := Fin 2 × Fin 2 × Fin Channels.channelCapacity
 
-/-- The omitted nonzero glue class in each D4 sector; the pair is not selected. -/
+/-- The omitted nonzero glue class in each D4 sector; the pair is not selected.
+
+Zero-bit audit: the nine possible pairs are not a dynamical state, no
+substrate symmetry is proved transitive on them, and no selector is given
+(`choice_not_transitive`, `choiceAction_equal_iff`). -/
 abbrev Choice := Fin 2 → Fin 3
 
 def serviceClass (o : Choice) (x : Service) : Fin 3 :=
@@ -133,7 +149,63 @@ theorem choice_count : Fintype.card Choice=9 ∧
  · norm_num [Choice,Fintype.card_fun]
  · exact GenerationEncoding.pair_types_three
 
-/-- A labelled realization of the fixed refresh; no specific pattern is chosen. -/
+/-- Apply a class relabeling in the two sectors together with a sector
+permutation. This is the diagonal class symmetry available in the counting
+model; independent class relabelings in the two sectors are not constructed
+as E8-preserving symmetries. -/
+def choiceAction (p : Equiv.Perm (Fin 3)) (σ : Equiv.Perm (Fin 2)) (o : Choice) : Choice :=
+  fun s => p (o (σ s))
+
+/-- Diagonal class relabeling and sector exchange preserve equality versus
+inequality of the two omitted classes. -/
+theorem choiceAction_equal_iff (p : Equiv.Perm (Fin 3)) (σ : Equiv.Perm (Fin 2)) (o : Choice) :
+    choiceAction p σ o 0 = choiceAction p σ o 1 ↔ o 0 = o 1 := by
+  unfold choiceAction
+  have hσ : σ = Equiv.refl (Fin 2) ∨ σ = Equiv.swap 0 1 := by revert σ; decide
+  rcases hσ with rfl | rfl
+  · simp
+  · simp [Equiv.swap_apply_left, Equiv.swap_apply_right, eq_comm]
+
+/-- All equal choices are one diagonal-class orbit. -/
+theorem choice_equal_orbit (o o' : Choice) (h : o 0 = o 1) (h' : o' 0 = o' 1) :
+    ∃ p : Equiv.Perm (Fin 3), choiceAction p (Equiv.refl (Fin 2)) o = o' := by
+  revert o o'
+  decide
+
+/-- All unequal choices are one diagonal-class orbit. -/
+theorem choice_unequal_orbit (o o' : Choice) (h : o 0 ≠ o 1) (h' : o' 0 ≠ o' 1) :
+    ∃ p : Equiv.Perm (Fin 3), choiceAction p (Equiv.refl (Fin 2)) o = o' := by
+  revert o o'
+  decide
+
+/-- The diagonal class symmetry is not transitive on the nine choices:
+equal and unequal pairs are different orbits. -/
+theorem choice_not_transitive :
+    ¬ ∀ o o' : Choice, ∃ (p : Equiv.Perm (Fin 3)) (σ : Equiv.Perm (Fin 2)),
+      choiceAction p σ o = o' := by
+  intro h
+  obtain ⟨p, σ, hpσ⟩ := h (fun _ => (0 : Fin 3))
+    (fun s => if s = (0 : Fin 2) then (0 : Fin 3) else 1)
+  have heq : (choiceAction p σ (fun _ : Fin 2 => (0 : Fin 3))) 0 =
+      (choiceAction p σ (fun _ : Fin 2 => (0 : Fin 3))) 1 := by
+    simp [choiceAction]
+  have heq' : (fun s : Fin 2 => if s = (0 : Fin 2) then (0 : Fin 3) else 1) 0 =
+      (fun s : Fin 2 => if s = (0 : Fin 2) then (0 : Fin 3) else 1) 1 := by
+    rw [← hpσ]
+    exact heq
+  norm_num at heq'
+
+/-- A vector-class reference chart excludes class `0` as omitted, leaving
+four of the nine choices; still no unique choice. -/
+theorem vector_choice_count : Fintype.card {o : Choice // ∀ s, o s ≠ 0} = 4 := by decide
+
+/-- A labelled realization of the fixed refresh; no specific pattern is chosen.
+
+Zero-bit audit: `refresh_pattern_freedom` proves two admissible active
+patterns are not related by cyclic translation or reflection; the library
+puts no update law on `Refresh` (so the pattern is not a dynamical state),
+no substrate symmetry is proved to relate all patterns, and no PM-1 rule
+selects one pattern. -/
 structure Refresh where
  active : Finset (Fin Delta)
  label : Service ≃ {s : Fin Delta // s∈active}
@@ -152,6 +224,49 @@ theorem refresh_exists : Nonempty Refresh := by
  obtain ⟨active,ha,hg⟩ := baseline_schedule_exists
  refine ⟨⟨active,Fintype.equivOfCardEq ?_,hg⟩⟩
  simp [Service,Delta_eq,ha,Channels.channel_capacity.1]
+
+/-- Build a labelled refresh on any admissible 32-slot active set. The
+labeling is a coding bijection, not a physical carrier ordering. -/
+noncomputable def refreshOfActive (A : Finset (Fin Delta))
+    (hcard : A.card = 32) (hgap : NoAdjacentIdle (finRotate Delta) A) : Refresh :=
+  let hc : Fintype.card Service = Fintype.card {s : Fin Delta // s ∈ A} := by
+    rw [show Fintype.card {s : Fin Delta // s ∈ A} = A.card by simp, hcard]
+    simp [Service, Channels.channel_capacity.1]
+  ⟨A, Fintype.equivOfCardEq hc, hgap⟩
+
+/-- **The idle pattern is a free refresh parameter.** Two admissible refresh
+patterns exist that are not related by cyclic rotation or reflection of the
+43-cycle. No library update maps one to the other; no symmetry proves all
+admissible patterns equivalent; PM-1 reconstruction fixes only the period and
+no-adjacent-idle condition. -/
+theorem refresh_pattern_freedom :
+    ∃ R S : Refresh, R.active ≠ S.active ∧
+      (∀ k : Fin Delta, S.active ≠ R.active.image (fun x => k + x)) ∧
+      (∀ k : Fin Delta, S.active ≠ R.active.image (fun x => k - x)) := by
+  obtain ⟨hA, hB, hgA, hgB, hrot, href⟩ := E8Substrate.Clock.gap_patterns_freedom
+  have hA' : E8Substrate.Clock.gapPatternA.card = 32 := hA
+  have hB' : E8Substrate.Clock.gapPatternB.card = 32 := hB
+  have hgA' : NoAdjacentIdle (finRotate Delta) E8Substrate.Clock.gapPatternA := hgA
+  have hgB' : NoAdjacentIdle (finRotate Delta) E8Substrate.Clock.gapPatternB := hgB
+  let R := refreshOfActive E8Substrate.Clock.gapPatternA hA' hgA'
+  let S := refreshOfActive E8Substrate.Clock.gapPatternB hB' hgB'
+  refine ⟨R, S, ?_, ?_, ?_⟩
+  · intro h
+    have h' : E8Substrate.Clock.gapPatternB = E8Substrate.Clock.gapPatternA := by
+      simpa [R, S, refreshOfActive] using h.symm
+    have h0 : E8Substrate.Clock.gapPatternB ≠ E8Substrate.Clock.gapPatternA := by
+      simpa using hrot 0
+    exact h0 h'
+  · intro k hk
+    have h' : E8Substrate.Clock.gapPatternB =
+        E8Substrate.Clock.gapPatternA.image (fun x => k + x) := by
+      simpa [R, S, refreshOfActive] using hk
+    exact hrot k h'
+  · intro k hk
+    have h' : E8Substrate.Clock.gapPatternB =
+        E8Substrate.Clock.gapPatternA.image (fun x => k - x) := by
+      simpa [R, S, refreshOfActive] using hk
+    exact href k h'
 
 /-- Numerical forcing under exactly the existing schedule/candidate premises. -/
 theorem forced_refresh {D : ℕ}

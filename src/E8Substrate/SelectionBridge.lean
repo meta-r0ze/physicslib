@@ -70,7 +70,15 @@ theorem period_of_one_level {Δ : ℕ} {M : Type*} [Subsingleton M]
 Its gap bit still distinguishes schedules. One pattern has eleven
 consecutive gap-bearing active positions. The other splits those into
 ten and one, so even cyclic rephasing cannot account for the extra run.
-This supplies an observable distinction, not a writable chart register. -/
+This supplies an observable distinction, not a writable chart register.
+
+Zero-bit audit (2026-12-21): the gap pattern is not a dynamical state in the
+library (there is no update map on `Refresh` or on active sets), no substrate
+symmetry is proved to make the admissible patterns one orbit, and no PM-1
+closure/observation rule selects one pattern. `gap_patterns_freedom` proves
+that two admissible 43-slot patterns are not related even by a cyclic
+translation or reflection of the cycle; hence the zero-bit rule does not
+select this pattern. -/
 theorem gap_bit_available :
     ∃ g h : Fin 32 → ℕ, (∀ i, g i ≤ 1) ∧ (∀ i, h i ≤ 1) ∧
       Sectors.period g = 43 ∧ Sectors.period h = 43 ∧
@@ -78,6 +86,36 @@ theorem gap_bit_available :
   refine ⟨fun i => if i.val < 11 then 1 else 0,
     fun i => if i.val < 10 ∨ i.val = 11 then 1 else 0, ?_⟩
   decide +kernel
+
+/-- A concrete admissible 32-active-slot pattern: idle slots `1,3,...,21`. -/
+def gapPatternA : Finset (Fin 43) :=
+  Finset.univ.filter fun t => t.val % 2 = 0 ∨ 22 ≤ t.val
+
+/-- An inequivalent admissible pattern: idle slots `1,3,...,19,22`. -/
+def gapPatternB : Finset (Fin 43) :=
+  Finset.univ \ Finset.univ.filter fun t : Fin 43 =>
+    (t.val % 2 = 1 ∧ t.val ≤ 19) ∨ t.val = 22
+
+theorem gapPatternA_card : gapPatternA.card = 32 := by decide +kernel
+theorem gapPatternB_card : gapPatternB.card = 32 := by decide +kernel
+theorem gapPatternA_noAdjacentIdle : NoAdjacentIdle (finRotate 43) gapPatternA := by
+  unfold NoAdjacentIdle; decide +kernel
+theorem gapPatternB_noAdjacentIdle : NoAdjacentIdle (finRotate 43) gapPatternB := by
+  unfold NoAdjacentIdle; decide +kernel
+
+/-- **The idle-gap pattern is not selected by cyclic or reflected rephasing.**
+Two admissible 32-of-43 no-adjacent-idle patterns are not related by any
+rotation `x ↦ k + x` or reflection `x ↦ k - x` of the 43-cycle. -/
+theorem gap_patterns_freedom :
+    gapPatternA.card = 32 ∧ gapPatternB.card = 32 ∧
+      NoAdjacentIdle (finRotate 43) gapPatternA ∧
+      NoAdjacentIdle (finRotate 43) gapPatternB ∧
+      (∀ k : Fin 43, gapPatternB ≠ gapPatternA.image (fun x => k + x)) ∧
+      (∀ k : Fin 43, gapPatternB ≠ gapPatternA.image (fun x => k - x)) := by
+  refine ⟨gapPatternA_card, gapPatternB_card, gapPatternA_noAdjacentIdle,
+    gapPatternB_noAdjacentIdle, ?_, ?_⟩
+  · decide +kernel
+  · decide +kernel
 
 /-- The observed discriminant alone merges every chart. If each
 inequivalent pair must remain recoverable, two levels cost strictly
