@@ -92,6 +92,8 @@ A selection of results you may recognize. Each link goes to a Lean theorem, and 
 * [Dirac equation](src/E8Action/Dirac.lean#L38): a first-order Hamiltonian has E² = p² + m² exactly when it has Dirac's algebra.
 * [Electron g = 2](src/E8Action/RunningResponse.lean#L50): the leading magnetic response of spin falls out of that algebra.
 * [CPT](src/ParticleSubstrate/Inversion.lean#L101): flip space, reverse the links and run time backwards, and a fermion line is unchanged in any gauge field.
+* [Schwarzschild gravity](src/E8Action/CapacityMetric.lean#L403): a mass uses up local capacity, and the resulting geometry solves Einstein's vacuum equations exactly (given that clocks slow as much as radial distance stretches).
+* [Black hole horizon](src/E8Action/CapacityMetric.lean#L436): outward light stops exactly where capacity is full.
 
 **Forces**
 * [Yang–Mills](src/E8Action/LatticeSiteAction.lean#L189): the D4 lattice action converges to the classical Yang–Mills action.
