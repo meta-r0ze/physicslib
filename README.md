@@ -75,6 +75,42 @@ Some other excellent examples (see complete list in the e8p output) include:
  * PMHadronsDecay: f_pi_mev
  * PMCosmology: hubble_late and hubble_sigma
 
+# Familiar physics that shows up here
+
+A selection of results you may recognize. Each link goes to a Lean theorem, and the notes say what goes in.
+
+**Quantum behavior**
+* [Born rule](src/E8Action/ReadoutRule.lean#L149): probability is amplitude squared. It's the only readout that adds up, never decreases with amplitude, and doesn't change under rotation.
+* [A full turn flips the sign](src/E8Action/CarrierStatistics.lean#L40): rotating a carrier by 360° gives −1. It takes 720° to get back.
+* [Pauli exclusion](src/E8Action/CarrierStatistics.lean#L102): two identical carriers can't share a slot (given that swapping them flips the sign).
+* [Bell violation](src/E8Action/Entanglement.lean#L159): an entangled pair reaches 2√2, past the classical limit of 2.
+
+**Space, time and matter**
+* [One time dimension](src/E8Substrate/DerivedParameters.lean#L32): requiring a built-in complex phase leaves one time and three space directions, up to sign convention.
+* [A speed limit](src/E8Action/DiscreteCausal.lean#L88): nothing reaches past its neighbors in one tick.
+* [The lattice hides its grid](src/E8Action/D4Isotropy.lean#L53): its directions look perfectly round through fourth order. [A cubic grid fails this test](src/E8Action/D4Isotropy.lean#L97).
+* [Dirac equation](src/E8Action/Dirac.lean#L38): a first-order Hamiltonian has E² = p² + m² exactly when it has Dirac's algebra.
+* [Electron g = 2](src/E8Action/RunningResponse.lean#L50): the leading magnetic response of spin falls out of that algebra.
+* [CPT](src/ParticleSubstrate/Inversion.lean#L101): flip space, reverse the links and run time backwards, and a fermion line is unchanged in any gauge field.
+
+**Forces**
+* [Yang–Mills](src/E8Action/LatticeSiteAction.lean#L189): the D4 lattice action converges to the classical Yang–Mills action.
+* [Gauge invariance](src/E8Action/GaugeInvariance.lean#L62): exact on the lattice, not only in the limit.
+* [Gauss's law](src/E8Action/DipoleProbe.lean#L79): every surface separating two charges carries the same flux.
+* [Coulomb's 1/r](src/E8Action/CubicGreenTail.lean#L1856): the lattice potential falls off as 1/(4πr), proved along an axis of an infinite cubic lattice.
+* [Color confinement](src/ParticleAction/ColourConfinement.lean#L323): a lone colored object can't persist, because its field costs more than any budget.
+* [Asymptotic freedom](src/E8Constants/RunningDerived.lean#L43): the strong force weakens at short distance for up to 16 quark flavors, and it's the gluon's spin that does it.
+
+**Particles**
+* [Standard Model charges](src/E8Constants/CarrierRepresentation.lean#L137): the hypercharge table, given a lepton charge of −1 and one unit of charge per link.
+* [Anomaly cancellation](src/E8Constants/ChiralAnomalies.lean#L36): the cubic anomaly also cancels, without being assumed.
+* [Three generations](src/E8Action/Generations.lean#L38): there are exactly three ways to pair the lattice's classes (reading a pair as a generation is ours).
+* [No strong CP violation](src/E8Constants/ThetaBarSelection.lean#L67): the vacuum with θ̄ = 0 costs strictly less than any other (given contributions from windings 0 and 1).
+
+**And the math underneath**
+* [E8 is unique](src/E8Substrate/E8Unique.lean#L446): there's only one even unimodular lattice in 8 dimensions.
+* [Why 43](src/E8Substrate/Clock.lean#L357): it's the smallest clock of at least 32 ticks with only one possible shape.
+
 ## Audit
 
 To have e8p generate the audits for some or all of the results using --audit
