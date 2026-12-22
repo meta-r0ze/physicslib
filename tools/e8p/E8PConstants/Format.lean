@@ -1,3 +1,4 @@
+import E8PConstants.Basis
 import E8PConstants.Experimental
 import Lean.Data.Json
 
@@ -133,6 +134,8 @@ def rowJson (k : Key) (digits : Nat) : Lean.Json :=
     ("id", .str k.id), ("module", .str k.moduleName),
     ("role", .str k.role), ("unit", .str k.unit),
     ("caveat", .str k.caveat), ("decay", decayJson k),
+    ("basis", .str k.basis), ("short_formula", .str k.shortFormula),
+    ("input_details", .arr (k.inputDetails.map Lean.Json.str).toArray),
     ("inputs", .arr (k.inputs.map Lean.Json.str).toArray),
     ("theorem", .str k.theoremName), ("formula", .str k.leanFormula), ("latex", .str k.formula),
     ("rational_lower", .str (fraction lo)), ("rational_upper", .str (fraction hi)),
@@ -201,12 +204,14 @@ def latexRows (k : Key) (digits : Nat) : List String :=
 /-- Friendly multi-line detail for one key. -/
 def detailLines (k : Key) (digits : Nat) : List String :=
   let (lo, hi) := bounds k
-  let head := s!"  {k.id}  —  {Key.leanFormula k}"
+  let head := s!"  {k.id}  —  {k.shortFormula}"
   let val := s!"    value   = [{fixedDecimal (lowerScaled lo digits) digits}, {fixedDecimal (upperScaled hi digits) digits}] {k.unit}"
       ++ (if lo = hi then s!"  (exact {fraction lo})" else "")
   let thm := s!"    theorem = {k.theoremName}"
   let refs := expRefs k
-  let base := [head, val, thm] ++
+  let inputs := if k.inputDetails.isEmpty then "none" else String.intercalate " · " k.inputDetails
+  let base := [head, val, s!"    basis   = {k.basis}", s!"    inputs  = {inputs}",
+    s!"    Lean    = {k.leanFormula}", thm] ++
     (if (decayText k).isEmpty then [] else [s!"    decay   = {decayText k}"]) ++
     (if k.caveat.isEmpty then [] else [s!"    note    = {k.caveat}"]) ++
     (if (comparisonNote k).isEmpty then [] else [s!"    comparison = {comparisonNote k}"])

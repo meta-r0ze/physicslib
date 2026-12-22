@@ -1,6 +1,6 @@
 """Exercise the compiled e8p reporter with an independent exact-rational parser.
 
-Physics formulas are certified by PMConstantsProof. These checks cover CLI,
+Lean formulas are checked by E8PConstantsProof. These checks cover CLI,
 serialization, outward formatting, module/only filtering, audit, and LaTeX blocks.
 """
 import json
@@ -53,6 +53,35 @@ EXPECTED = {
     "load", "hubble_late", "clustering_late", "hubble_sigma", "s8_sigma",
     "omega_ratio", "baryon_pmJ", "baryon_pm3J", "z_eq", "dark_raw",
 }
+
+
+def check_disclosures(rows):
+    """Check sources of displayed decimal inputs independently of the proof checker."""
+    src = Path(__file__).resolve().parents[3] / "src"
+    shown = " ".join(note for row in rows for note in row["input_details"]).replace("−", "-")
+    for module, names in {
+        "ParticleTransitions/TauLeptonic": "electronShift muonShift electronMoment muonMoment longitudinalLoss",
+        "ParticleTransitions/MuonDecay": "twoLoop threeLoop electronMassTwoLoop tauLoopTwoLoop muonLoopThreeLoop",
+        "HadronConstants/StrongDressing": "fopt2 fopt3 fopt4",
+        "HadronTransitions/TauHadronic": "alphaStrongMid strangeFopt1 strangeFopt2 msOverMtauSq sEWMtau deltaNPMid",
+        "HadronTransitions/PionCloud": "sigmaZ jNN jND jDD",
+        "HadronTransitions/ChargedCurrentRate": "deltaPi deltaK",
+        "HadronTransitions/NeutronContinuum": "deltaRV neutronRadiativeIntegral",
+    }.items():
+        source = (src / (module + ".lean")).read_text()
+        for name in names.split():
+            literal = re.search(rf"def {name} : ℝ := ([-.0-9e]+)", source)
+            assert literal, (module, name)
+            number = literal[1].removesuffix(".0")
+            assert re.search(rf"(?<![0-9.]){re.escape(number)}(?![0-9.])", shown), (name, number)
+    scope = (src.parent / "SCOPE.md").read_text()
+    for row in rows:
+        assert row["short_formula"] and row["formula"]
+        assert row["basis"].startswith(("derived", "uses supplied", "unit only", "supplied input"))
+        for section in re.findall(r"SCOPE.md#([a-z0-9-]+)", row["basis"]):
+            assert section.replace("-", " ") in scope.lower()
+        if row["basis"].startswith(("uses supplied", "unit only", "supplied input")):
+            assert row["input_details"], row["id"]
 
 
 def main():
@@ -184,7 +213,17 @@ def main():
     assert by_id["hubble_late"]["inputs"] == ["h0_anchor"]
     assert by_id["clustering_late"]["inputs"] == ["s8_anchor"]
 
+    check_disclosures(rows)
     human = run(binary, "--values").stdout
+    for row in rows:
+        assert f'{row["id"]}  —  {row["short_formula"]}\n' in human
+        assert "Lean    = " + row["formula"] in human
+        assert "basis   = " + row["basis"] in human
+        assert "inputs  = " + (" · ".join(row["input_details"]) or "none") in human
+    assert "sin²θ₁₂ = π/10" in human and "|Uμ2|²" in human
+    assert "selected against data" in human
+    assert human.index("Pure ratios") < human.index("Physical units")
+
     everything = run(binary).stdout
     assert "comparisons over" in everything and "Periodic table" in everything and "Shells" in everything
     assert "Substrate" in human and "Constants" in human and "Atoms" in human
@@ -196,7 +235,7 @@ def main():
     audit = run(binary, "--audit").stdout
     assert "σ" in audit and "comparisons over" in audit and "✓" in audit
     assert "undressed; compare vud_dressed" in audit
-    assert "Tier Ladder muon: E8 G_F and muon row" in audit
+    assert "Three-loop central calculation with the Tier Ladder muon" in audit
     audit_only = run(binary, "--audit", "--only=wolf_rho").stdout
     assert "wolf_rho" in audit_only and "omega_ratio" not in audit_only
 
@@ -206,7 +245,7 @@ def main():
     def check_chi(args, selected):
         text = run(binary, "--audit", *args).stdout
         parsed = dict((label, (int(n), Fraction(chi), red)) for label, n, chi, red in
-                      re.findall(r"(PM[A-Za-z]+|PersistenceMechanics|All selected): N = ([0-9]+); χ² = ([0-9.]+); reduced χ² = ([0-9.]+|n/a)", text))
+                      re.findall(r"([A-Za-z][A-Za-z0-9]+|All selected): N = ([0-9]+); χ² = ([0-9.]+); reduced χ² = ([0-9.]+|n/a)", text))
         def expected(rs):
             pulls = []
             for row in rs:
@@ -270,6 +309,7 @@ def main():
     assert "2S+1" in table.stdout
     summ = run(binary, "--summary")
     assert summ.returncode == 0
+    assert "No parameter is fitted" not in summ.stdout and "data-selected" in summ.stdout
     assert "## Decay conventions and comparison errors" in summ.stdout
     assert "## Scoreboard" in summ.stdout and "## Tensions" in summ.stdout and "proton_ratio" in summ.stdout
     shells = run(binary, "--shells")

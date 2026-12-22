@@ -435,11 +435,26 @@ theorem tauWFactor_bounds : (1.00030 : ℝ) < tauWFactor ∧ tauWFactor < 1.0003
       rw [div_lt_iff₀ hp]; nlinarith [hw.1]
     linarith
 
+/-- Electron-channel massive-daughter shift, leading evaluation of the
+inclusive one-loop integral (DecayPremises, hep-ph/9507232). -/
+def electronShift : ℝ := 2.68e-5
+
+/-- Muon-channel numerical one-loop integral shift (DecayPremises). -/
+def muonShift : ℝ := 0.283
+
+/-- Supplied W-propagator first moments and longitudinal loss at the
+model rows. See tools/w_factor_check.py and DecayPremises. -/
+def muonMoment : ℝ := 0.30636
+/-- Magnitude subtracted in the muon channel, same continuum calculation. -/
+def longitudinalLoss : ℝ := 3.4e-6
+/-- Electron-channel first moment in that calculation. -/
+def electronMoment : ℝ := 0.3
+
 /-- Corrected universality ratio: the tau-electron channel through the loop series and the
 tau W factor, over the muon channel with its radiative and W factors. -/
 def universality : ℝ :=
   (ParticleConstants.RowTemplate.tau / ParticleConstants.RowTemplate.muon) ^ 5 *
-    (MassiveWidth.phase rE * tauWFactor + truncate (tauCoeff 2.68e-5) tauAPi 6) /
+    (MassiveWidth.phase rE * tauWFactor + truncate (tauCoeff electronShift) tauAPi 6) /
       (MuonDecay.phaseFactor * (MuonDecay.radiativeFactor * MuonDecay.wFactor))
 
 /-- The muon-side factor with free orders four to six and a tail. -/
@@ -450,7 +465,7 @@ def muonRadiativeWith (c4 c5 c6 rest : ℝ) : ℝ :=
 muon factor. -/
 def universalityWith (c4 c5 c6 rest m4 m5 m6 mrest : ℝ) : ℝ :=
   (ParticleConstants.RowTemplate.tau / ParticleConstants.RowTemplate.muon) ^ 5 *
-    (MassiveWidth.phase rE * tauWFactor + truncate (tauCoeff 2.68e-5) tauAPi 6 +
+    (MassiveWidth.phase rE * tauWFactor + truncate (tauCoeff electronShift) tauAPi 6 +
         tauHigher c4 c5 c6 rest) /
       (MuonDecay.phaseFactor * (muonRadiativeWith m4 m5 m6 mrest * MuonDecay.wFactor))
 
@@ -471,7 +486,7 @@ theorem universality_true (c4 c5 c6 rest m4 m5 m6 mrest : ℝ)
   have hq := tau_ratio_bounds
   have he := phase_rE_bounds
   have hwτ := tauWFactor_bounds
-  have hT := tauSeriesWith_bounds (Δ := 2.68e-5) (by norm_num) (by norm_num)
+  have hT := tauSeriesWith_bounds (Δ := electronShift) (by norm_num [electronShift]) (by norm_num [electronShift])
     hc4 hc5 hc6 hrest
   have hfμ := MuonDecay.phase_bounds
   have hrμ : (0.9958008 : ℝ) < muonRadiativeWith m4 m5 m6 mrest ∧
@@ -490,12 +505,12 @@ theorem universality_true (c4 c5 c6 rest m4 m5 m6 mrest : ℝ)
       (16.8178 : ℝ) ^ 5 :=
     pow_lt_pow_left₀ hq.2 hqpos.le (by norm_num)
   have hNlo : (0.99999933 : ℝ) * 1.00030 + (-0.004284) ≤
-      MassiveWidth.phase rE * tauWFactor + truncate (tauCoeff 2.68e-5) tauAPi 6 +
+      MassiveWidth.phase rE * tauWFactor + truncate (tauCoeff electronShift) tauAPi 6 +
         tauHigher c4 c5 c6 rest := by
     have hP : (0.99999933 : ℝ) * 1.00030 ≤ MassiveWidth.phase rE * tauWFactor :=
       mul_le_mul he.1.le hwτ.1.le (by norm_num) (by linarith)
     linarith [hP, hT.1]
-  have hNhi : MassiveWidth.phase rE * tauWFactor + truncate (tauCoeff 2.68e-5) tauAPi 6 +
+  have hNhi : MassiveWidth.phase rE * tauWFactor + truncate (tauCoeff electronShift) tauAPi 6 +
         tauHigher c4 c5 c6 rest ≤
       (0.99999934 : ℝ) * 1.000305 + (-0.004225) := by
     have hP : MassiveWidth.phase rE * tauWFactor ≤ (0.99999934 : ℝ) * 1.000305 :=
@@ -528,11 +543,11 @@ theorem universality_true (c4 c5 c6 rest m4 m5 m6 mrest : ℝ)
   have hNlononneg : (0 : ℝ) ≤ (0.99999933 : ℝ) * 1.00030 + (-0.004284) := by norm_num
   have hqNlo : (16.8176 : ℝ) ^ 5 * ((0.99999933 : ℝ) * 1.00030 + (-0.004284)) ≤
       (ParticleConstants.RowTemplate.tau / ParticleConstants.RowTemplate.muon) ^ 5 *
-        (MassiveWidth.phase rE * tauWFactor + truncate (tauCoeff 2.68e-5) tauAPi 6 +
+        (MassiveWidth.phase rE * tauWFactor + truncate (tauCoeff electronShift) tauAPi 6 +
           tauHigher c4 c5 c6 rest) :=
     mul_le_mul hq5lo.le hNlo hNlononneg hq5nonneg
   have hqNhi : (ParticleConstants.RowTemplate.tau / ParticleConstants.RowTemplate.muon) ^ 5 *
-        (MassiveWidth.phase rE * tauWFactor + truncate (tauCoeff 2.68e-5) tauAPi 6 +
+        (MassiveWidth.phase rE * tauWFactor + truncate (tauCoeff electronShift) tauAPi 6 +
           tauHigher c4 c5 c6 rest) ≤
       (16.8178 : ℝ) ^ 5 * ((0.99999934 : ℝ) * 1.000305 + (-0.004225)) :=
     mul_le_mul hq5hi.le hNhi (by linarith [hNlo]) (by norm_num)
@@ -747,10 +762,10 @@ theorem muOverE_true (Φm Φe Δm Δe
 /-- **The corrected `B_μ/B_e`** at the central values: `m₁ = 0.30636`, `L = −3.4e-6` (μ),
 `m₁ = 0.3` (e), `Δ_μ = 0.283`, `Δ_e = 2.68e-5`. -/
 def muOverECorrected : ℝ :=
-  (MassiveWidth.phase rMu * (1 + 2 * tauEps * 0.30636 - 3.4e-6) +
-      truncate (tauCoeff 0.283) tauAPi 6) /
-    (MassiveWidth.phase rE * (1 + 2 * tauEps * 0.3) +
-      truncate (tauCoeff 2.68e-5) tauAPi 6)
+  (MassiveWidth.phase rMu * (1 + 2 * tauEps * muonMoment - longitudinalLoss) +
+      truncate (tauCoeff muonShift) tauAPi 6) /
+    (MassiveWidth.phase rE * (1 + 2 * tauEps * electronMoment) +
+      truncate (tauCoeff electronShift) tauAPi 6)
 
 /-- **`B_μ/B_e` = 0.9725-0.9730** (PDG 2024: 0.9762(28)). -/
 theorem muOverECorrected_bounds : (0.9725 : ℝ) < muOverECorrected ∧ muOverECorrected < 0.9730 := by
@@ -763,7 +778,7 @@ theorem muOverECorrected_bounds : (0.9725 : ℝ) < muOverECorrected ∧ muOverEC
     (by norm_num : |(0 : ℝ)| ≤ 1000) (by norm_num : |(0 : ℝ)| ≤ 1000)
     (by norm_num : |(0 : ℝ)| ≤ 1000) (by norm_num : |(0 : ℝ)| ≤ 1000)
     (by norm_num : |(0 : ℝ)| ≤ 1e-12) (by norm_num : |(0 : ℝ)| ≤ 1e-12)
-  simpa [muOverECorrected, tauHigher] using h
+  simpa [muOverECorrected, tauHigher, muonMoment, longitudinalLoss, electronMoment, muonShift, electronShift] using h
 
 /-- A common nonzero parent factor cancels from the two tau daughter channels. -/
 theorem common_parent_cancels (f : ℝ) (hf : f ≠ 0) :

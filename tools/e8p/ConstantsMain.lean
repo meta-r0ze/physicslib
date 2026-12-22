@@ -129,12 +129,23 @@ private def printText (ks : List Key) (o : Opts) : IO Unit := do
     out.putStrLn "e8p: no values match the filter."
     return
   out.putStrLn "e8p: proved enclosures of conditional model values, with experimental comparisons."
-  out.putStrLn "Intervals are exact-rational roundings; 'supplied input' rows are not predictions.\n"
-  for s in sections ks do
-    out.putStrLn s
-    for k in inSection ks s do
-      for line in detailLines k o.digits do out.putStrLn line
-    out.putStrLn ""
+  out.putStrLn "Enclosures certify the expression. They do not measure model uncertainty. Experimental references are separate."
+  out.putStrLn "The supplied input mₑ fixes the unit only. Z = geometric index, α = 1/Z, tₑ = ℏ/(mₑc²), q² = 515/516."
+  out.putStrLn "Basis names the immediate dependency. SCOPE.md lists upstream conditions. Reused inputs correlate rows."
+  let group (k : Key) : Nat :=
+    if ["dimensionless","1"].contains k.unit then 0
+    else if ["states","generations","m_e","m_e^-1","μ_N"].contains k.unit then 1
+    else 2
+  for (idx, title) in [(0, "Pure ratios and dimensionless quantities"),
+      (1, "Counts and normalized quantities"), (2, "Physical units and conversions")] do
+    let selected := ks.filter (fun k => group k == idx)
+    unless selected.isEmpty do
+      out.putStrLn s!"\n=== {title} ==="
+      for s in sections selected do
+        out.putStrLn s
+        for k in inSection selected s do
+          for line in detailLines k o.digits do out.putStrLn line
+        out.putStrLn ""
 
 private def printAudit (ks : List Key) (o : Opts) : IO Unit := do
   let out ← IO.getStdout

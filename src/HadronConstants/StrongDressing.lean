@@ -30,20 +30,29 @@ noncomputable section
 namespace HadronConstants.StrongDressing
 open E8Action.LoopSeries
 
+/-- Supplied order 2 massless FOPT coefficient (Baikov–Chetyrkin–Kühn, PRL 101, 012002). -/
+def fopt2 : ℝ := 5.20232
+
+/-- Supplied order 3 massless FOPT coefficient (Baikov–Chetyrkin–Kühn, PRL 101, 012002). -/
+def fopt3 : ℝ := 26.3659
+
+/-- Supplied order 4 massless FOPT coefficient (Baikov–Chetyrkin–Kühn, PRL 101, 012002). -/
+def fopt4 : ℝ := 127.079
+
 /-- The FOPT coefficients of the massless quark-pair rate; order five is left to `c5`. -/
 def rtauCoeff : ℕ → ℝ
   | 0 => 0
   | 1 => 1
-  | 2 => 5.20232
-  | 3 => 26.3659
-  | 4 => 127.079
+  | 2 => fopt2
+  | 3 => fopt3
+  | 4 => fopt4
   | _ => 0
 
 theorem rtau_truncate_eq (a : ℝ) :
     truncate rtauCoeff a 5 =
       a + 5.20232 * a ^ 2 + 26.3659 * a ^ 3 + 127.079 * a ^ 4 := by
   rw [truncate]
-  norm_num [rtauCoeff, Finset.sum_range_succ]
+  norm_num [rtauCoeff, fopt2, fopt3, fopt4, Finset.sum_range_succ]
 
 /-- Beneke-Jamin five-loop estimate, JHEP 0809:044 eq. `c51`. -/
 def c5Estimate : ℝ := 283

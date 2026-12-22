@@ -690,11 +690,47 @@ partial def formulaBody (e : Expr) (fuel : Nat := 12) : MetaM Expr := do
     formulaBody e' (fuel - 1)
   | none => return e
 
+/-- Follow the selected branch of the real-valued recipe through project definitions.
+Do not count proof references or experimental comparison machinery as ingredients. -/
+partial def recipeDeps (env : Environment) (e : Expr) (seen : NameSet := {}) : NameSet := Id.run do
+  let mut out := seen
+  for n in e.getUsedConstants do
+    if ownRoots.contains n.getRoot && !out.contains n then
+      out := out.insert n
+      if let some (.defnInfo d) := env.find? n then
+        out := recipeDeps env d.value out
+  return out
+
+/-- Require a disclosure wherever these named calculations occur, including indirect uses. -/
+def checkedInputs : List (Name × String) :=
+  [(`ParticleTransitions.TauLeptonic.electronShift, "Δe="),
+   (`ParticleTransitions.TauLeptonic.muonMoment, "W moments"),
+   (`ParticleTransitions.MuonDecay.twoLoop, "H₂="),
+   (`ParticleTransitions.MuonDecay.muonLoopThreeLoop, "μ₃="),
+   (`HadronConstants.StrongDressing.fopt2, "FOPT"),
+   (`HadronTransitions.TauHadronic.alphaStrongMid, "αₛ(mτ)="),
+   (`HadronTransitions.KaonWidth.kaonDecayConstantE8, "kaon count="),
+   (`HadronTransitions.PionCloud.jNN, "JNN"),
+   (`HadronTransitions.NeutronContinuum.neutronRadiativeIntegral, "Iβ="),
+   (`HadronTransitions.ChargedCurrentRate.deltaPi, "δπ="),
+   (`HadronTransitions.ChargedCurrentRate.deltaK, "δK=")]
+
+def checkInputs (c : Name) (e : Expr) : MetaM Unit := do
+  let idExpr ← whnf (mkApp (mkConst ``E8PConstants.Key.id) (mkConst c))
+  let .lit (.strVal id) := idExpr | throwError "missing literal id for {c}"
+  let some k := E8PConstants.keys.find? (fun k => k.id == id) | throwError "unlisted {c}"
+  let deps := recipeDeps (← getEnv) e
+  let notes := String.intercalate " " k.inputDetails
+  for (n, tag) in checkedInputs do
+    if deps.contains n != notes.contains tag then
+      throwError "{c}: dependency {n} used={deps.contains n}, check disclosure {tag}"
+
 /-- The printed Lean formula for one key constructor. -/
 def leanFormulaOf (c : Name) : MetaM String := do
   let e := mkApp (mkConst ``E8PConstants.ConstantReport.value) (mkConst c)
   let some e ← unfoldDefinition? e | throwError "cannot unfold value for {c}"
   let e ← whnfCore e
+  checkInputs c e
   let body ← formulaBody e
   let fmt ← ppExpr body
   let str := (toString fmt).replace "\n" " "
@@ -713,6 +749,7 @@ elab "#check_lean_formulas" : command => liftTermElabM do
     throwError m!"Key.leanFormula is out of date for {bad.size} keys. Replace these lines in \
       tools/e8p/E8PConstants/Catalog.lean:\n{"\n".intercalate bad.toList}"
 
+set_option maxHeartbeats 4000000 in
 #check_lean_formulas
 
 end E8PConstants.ConstantReport

@@ -130,6 +130,9 @@ def certifiedRow (z a : Nat) : String :=
     | none => ("—", "—")
   s!"{z}  {symbol z}  {a}  {n}  {meStr}  {uStr}  {isoStr z a}  {rU}  {rME}  {zStr z n}  {regimeStr z n}"
 
+def ledgerBasis : String :=
+  "Basis for all mass rows: PMAtoms.certifiedMass (packing and paired shell ledger), with data-selected p/n binding (CompositeTemplate.proposed). Inputs: mₑ=0.000548579909065 u (SIUnits), scatter=5 mₑ (stable-line RMS, score only)."
+
 def certifiedTable (maxZ : Nat) : List String :=
   let header :=
     "Z  Sym  A   N   E8 ledger (m_e)          E8 ledger (u)         measured(u)  E8−meas(u)  E8−meas(m_e)  z(scatter)  regime"
@@ -139,6 +142,7 @@ def certifiedTable (maxZ : Nat) : List String :=
   let summary :=
     s!"{zs.length} nuclei compared:  |z| ≤ 1: {within 1}   |z| ≤ 2: {within 2}   |z| ≤ 3: {within 3}"
   let notes := [
+    ledgerBasis,
     "E8 ledger = PMAtoms.certifiedMass (stable-line nuclear ledger), printed as its proved rational",
     "  enclosure: the formula's exact value to these digits, not its accuracy.",
     "z(scatter) = (E8 − measured) / 5.0 m_e, the ledger's rms scatter on the stable line",
@@ -154,6 +158,7 @@ def certifiedNuclide (z n : Nat) : List String :=
   | some p, some q =>
       let head := [
         s!"{symbol z}-{a}  Z={z} N={n}  regime={regimeStr z n}",
+        ledgerBasis,
         "  E8 ledger mass  (PMAtoms.certifiedMass, stable-line nuclear ledger; exact rational enclosure)",
         s!"    m_e   {bracket p.1 p.2 4}",
         s!"    u     {bracket q.1 q.2 6}" ]
@@ -207,7 +212,7 @@ def periodicTable (maxZ : Nat) : List String :=
   let notes := [
     "configuration = PMAtoms.Aufbau.configuration: capacities 2(2ℓ+1) proved (PMAtoms.Shells); the fill order is a supplied input.",
     s!"2S+1 = PMAtoms.Hund.groundMultiplicity: Hund's first rule derived by counting same-spin pairs (PMAtoms.HundRule); g≠o marks an observed term o that differs; {(multiplicityScore maxZ).1} of {(multiplicityScore maxZ).2} match (misses are Aufbau configuration exceptions).",
-    "E8 ledger = midpoint of the PMAtoms.certifiedMass enclosure (— for A ≤ 4); z = residual / 5.0 m_e (the ledger's stable-line scatter).",
+    ledgerBasis ++ " Masses use enclosure midpoints (— for A ≤ 4).",
     "cloud = hydrogenic electron binding Σ −R∞/n² (PMAtoms.ElectronCloud, certified R∞), no screening.",
     "measured = frozen isotope mass (comparison only)." ]
   (header :: rows) ++ ("" :: notes)

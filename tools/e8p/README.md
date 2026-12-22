@@ -1,9 +1,42 @@
 # e8p — the E8-Persistence value tool
 
-One Lean-compiled executable that reports every value the paper series has *proved*,
-as exact-rational enclosures, and compares it with a frozen experimental reference.
-It replaces the older Python calculators (and `pm-constants`): the model
-values come from the actual Lean theorems, not from re-implemented floating point.
+e8p prints certified enclosures of Lean expressions alongside frozen comparisons.
+The proof certifies the arithmetic under the stated assumptions. The basis and
+inputs explain where those assumptions enter.
+
+## Reading a row
+
+`e8p --only=sin2_theta12` shows **sin²θ₁₂ = π/10** before the zero-based Lean
+vector lookup. The relevant condition is [Lepton 12 — whole-jump conductance](../../SCOPE.md#particles).
+`e8p --only=tau_mu_over_e` shows the daughter moments and supplied loop
+coefficients separately from the comparison. Use `--derivation ID` to inspect
+the certificate's proof tree.
+
+- **Derived** covers the stated count or identity. **Derived given** points to a
+  named reading, model choice or [coefficient entry](../../src/ParticleConstants/CoefficientPremises.lean).
+  The [upstream conditions](../../SCOPE.md#named-premises) still apply.
+- **Uses supplied calculations** includes integral evaluations, radiative
+  corrections and perturbative coefficients. **Supplied input** includes
+  rescaled observational anchors. **Unit only** identifies conversion inputs.
+  The electron mass sets the unit. Dimensionless comparisons involving
+  dimensionful external integrals still show the conversion to common units.
+- Inputs exclude the comparison column. A row with no numerical inputs can
+  still depend on a modelling choice. The nucleon binding choices were
+  selected against data. Their reuse and shared references limit what the
+  aggregate scores can establish.
+- JSON retains the v2 `role` and legacy `inputs` identifiers. Read `basis`,
+  `input_details` and `short_formula` for the detailed disclosures. `formula`
+  remains the Lean expression. The values view groups pure numbers, normalized
+  quantities and counts, then dimensional readouts. The registered Tier Ladder
+  comparison retains its original unit reference and source freeze.
+
+`E8PConstantsProof` checks every full formula and traces selected named
+ingredients through the definitions of each value. The CLI tests also check
+the displayed decimal inputs against their source definitions. The short
+mathematical labels and interpretation of the premises are editorial.
+When adding a row, extend both exhaustive matches in
+[Basis.lean](E8PConstants/Basis.lean), the input list and the dependency
+checks for any new external calculation.
 
 Binary: **`e8p`** (E8-Persistence). Directory: `e8p`.
 

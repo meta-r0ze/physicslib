@@ -78,6 +78,14 @@ until the LaTeX pipeline is pointed at `e8p --latex`.
 
 ## Tool backlog
 
+- Extend the dependency checks to new supplied calculations as they appear.
+  Check the short mathematical readings against symbolic normal forms where
+  feasible. The current build checks the full expressions.
+- Revisit the geometric equality multiplier, geometric J versus the CKM
+  invariant, the kaon emission count and the data-selected nucleon binding
+  coefficients with independent derivations in their owning libraries.
+  Keep the frozen comparison series separate.
+
 - Emit `--audit` tiers (bosonic / spectrum / combined).
 
 - `--nuclear` still prints the He-4 closure gap, the mirror link difference and the static

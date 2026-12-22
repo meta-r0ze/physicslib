@@ -90,13 +90,19 @@ theorem msOverMtauSq_bounds :
 
 /-! ## The dimension-two strange correction -/
 
+/-- Supplied order 1 strange correction (hep-ph/0412350, eq. 12). -/
+def strangeFopt1 : ℝ := 5.33
+
+/-- Supplied order 2 strange correction (hep-ph/0412350, eq. 12). -/
+def strangeFopt2 : ℝ := 46.0
+
 /-- Coefficients of the fixed-order dimension-two series through the last
 computed order: `1, 5.33, 46.0` (Baikov--Chetyrkin--Kühn, hep-ph/0412350,
 eq. (12)). -/
 def deltaMsCoeff : ℕ → ℝ
   | 0 => 1
-  | 1 => 5.33
-  | 2 => 46.0
+  | 1 => strangeFopt1
+  | 2 => strangeFopt2
   | _ => 0
 
 /-- Model bound on the next coefficient, twice the last known one. -/
@@ -110,7 +116,7 @@ def deltaMs (r a c3 : ℝ) : ℝ :=
 
 theorem deltaMs_truncate_eq (r a c3 : ℝ) :
     deltaMs r a c3 = -8 * r * (1 + 5.33 * a + 46.0 * a ^ 2 + c3 * a ^ 3) := by
-  unfold deltaMs deltaMsCoeff
+  unfold deltaMs deltaMsCoeff strangeFopt1 strangeFopt2
   rw [truncate]
   norm_num [Finset.sum_range_succ]
 
@@ -236,7 +242,10 @@ theorem Rtau_eq_split (VudSq VusSq h δms δNP : ℝ) :
   ring
 
 /-- The common strong-dressing point: `α_s` midpoint, `S_EW` midpoint, `c₅ = 0`. -/
-def aMtau : ℝ := 0.313 / Real.pi
+def alphaStrongMid : ℝ := 0.313
+/-- Expansion variable at the supplied running midpoint (tools/strong_running_check.py). -/
+def aMtau : ℝ := alphaStrongMid / Real.pi
+/-- Supplied electroweak midpoint from the StrongDressing window. -/
 def sEWMtau : ℝ := 1.0197
 def c5Mtau : ℝ := 0
 def hMtau : ℝ := HadronConstants.StrongDressing.h aMtau sEWMtau c5Mtau
@@ -244,10 +253,10 @@ def hMtau : ℝ := HadronConstants.StrongDressing.h aMtau sEWMtau c5Mtau
 theorem hMtau_bounds : (1.207 : ℝ) < hMtau ∧ hMtau < 1.226 := by
   have hp : 0 < Real.pi := Real.pi_pos
   apply HadronConstants.StrongDressing.h_bounds
-  · unfold aMtau
+  · unfold aMtau alphaStrongMid
     rw [div_lt_div_iff_of_pos_right hp]
     norm_num [HadronConstants.StrongDressing.asMtau_lo]
-  · unfold aMtau
+  · unfold aMtau alphaStrongMid
     rw [div_lt_div_iff_of_pos_right hp]
     norm_num [HadronConstants.StrongDressing.asMtau_hi]
   · norm_num [sEWMtau, HadronConstants.StrongDressing.sEW_lo]
@@ -262,10 +271,10 @@ def deltaNPMid : ℝ := -0.005
 theorem aMtau_bounds : (0.098 : ℝ) < aMtau ∧ aMtau < 0.1013 := by
   have hp : 0 < Real.pi := Real.pi_pos
   constructor
-  · unfold aMtau
+  · unfold aMtau alphaStrongMid
     rw [lt_div_iff₀ hp]
     nlinarith [Real.pi_lt_d20]
-  · unfold aMtau
+  · unfold aMtau alphaStrongMid
     rw [div_lt_iff₀ hp]
     nlinarith [Real.pi_gt_d20]
 
