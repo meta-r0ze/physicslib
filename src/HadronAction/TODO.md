@@ -9,11 +9,12 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 
 ## π⁰ occupied link
 
-- **Pion colour service law.** Identify the compulsory colour service word and
-  which of its landings require separately owned restoration, repair or electric
-  comparisons. Derive their prices and how the service prepares the relative
-  orientation from equal-energy starts. A colour permutation alone preserves
-  the direct embedding obstruction.
+- **Exchange cadence.** Show that the binding performs one spin exchange per tick on each valid colour
+  return. Then a light flip costs one line per return (`ExchangePhase.flip_price`), and π⁰, being
+  spin-0, pays nothing for the exchange (`exchange_refresh`), as its row says.
+- **Pion upkeep.** The two cells' upkeep (3.895 per refresh) is each cell's own non-Capacity terms, not
+  colour work. Find its owned operations and the preparation of the relative orientation. A colour
+  permutation alone preserves the direct embedding obstruction.
 
 ## 1. Executions still to build
 
@@ -39,8 +40,9 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 - **Nucleon items below (parked 2026-12-21, lessons rule).** They need the sub-visit
   operation word (SCOPE): the local operations inside one stationary mode visit
   (`NucleonGross.fractional_visit`, `owner_obstruction`). Work them after that object exists.
-- **Neutron content.** Identify which part or interface visit carries the extra
-  orientation and whether the two inputs have the same service key (`NucleonSpin.orientation_bill`). Exhibit the changed gross work or
+- **Neutron content.** The extra orientation costs `π`, not `2π`: the boundary step
+  (`WallRestPhase.step`) reads position and direction and no spin, so both spin inputs share one phase
+  (`ExchangePhase.spin_blind_phase`). Still open: which visit carries it, and the changed gross work or
   saving beyond the fixed cone that produces a net price.
 - **Nucleon service assignment.** Determine the u,d phases and the line, tick and
   state update for electric refresh, outlet load, wire flux, colour, repairs and pair spin.

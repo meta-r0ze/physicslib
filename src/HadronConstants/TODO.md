@@ -25,10 +25,8 @@ operation word (SCOPE). Covering and reference are cited readings (Row ledger). 
 
 ### Pions
 
-- **Pion colour service law** (HadronAction TODO). Show that the
-  owned word discharges 2·upkeep over the refresh without supplying the price
-  as overhead or charging the shared colour tour again for π⁺. Derive the
-  constituent budgets independently of the row.
+- **Pion upkeep** (HadronAction TODO). Derive the two cells' upkeep, 3.895 per refresh, from the cells' own
+  non-Capacity terms. It is not colour work.
 - **Content −χσ (C, PM-5 MAP intersection) and one flip per cycle.** Derive the intersection
   credit and the flip workload locally. The flip share is the derived binding coupling.
 
@@ -50,12 +48,14 @@ operation word (SCOPE). Covering and reference are cited readings (Row ledger). 
 
 ## 2. Spin
 
-- **Spin service law.** Identify the scheduled exchange on the shared carrier state,
-  the owned operation per held colour return and its demand w. Derive how the joint
-  triplet weight couples to that work. `NucleonSpin.flip_account` needs w = line·rᵢrⱼ
-  for the current price. `same_visits` leaves w free at fixed ownership and timing.
-  Constraints: a universal additive pair-only price forces Σ*−Σ = Ξ*−Ξ; cheap demand-ratio tests
-  fail (`tools/spin_level_occupancy.py`). `flipPrice`'s product is a borrowed reading.
+- **Exchange cadence** (HadronAction TODO). `ExchangePhase` derives w = one line for light parts from
+  the sign of the exchange, given one exchange per tick per valid colour return. The earlier search
+  for restoration work was the wrong currency: colour refresh costs `η ≈ 1`, a line is `πΔ ≈ 135`.
+- **Unequal parts.** Derive the factor `rᵢ rⱼ`, for example from how often a heavier part completes an
+  exchange. Constraints: a universal additive pair-only price forces Σ*−Σ = Ξ*−Ξ; cheap demand-ratio
+  tests fail (`tools/spin_level_occupancy.py`).
+- **Zero point.** `unitPrice` credits a spin-0 pair; `ExchangePhase` counts it as zero. Differences
+  within one content agree. Across contents (Λ − N, Σ − N) they do not, and the data prefer the credit.
 - **Δ.** Derive the charge-dependent Δ boundary terms.
 - **Vector versus pseudoscalar.** Derive the difference in non-spin work.
 

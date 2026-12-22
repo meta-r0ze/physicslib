@@ -54,7 +54,7 @@ Status key: **D** derived in Lean; **C** cited PM reading; **P** paper draft (pr
 | Cover reuse | Show that the two independent double-stream payments occur in the gross inventory and are replaced by existing steps. |
 | Wire registration and repair domains | Identify which wire landings incur the sampled cell Toll. Independently identify the repaired records sharing the Margin credit. |
 | Outlet response | Identify the proton's loaded interface operation and the displaced work giving the cited charge credit. Zero incident transfer fixes no such price. |
-| Spin service | `NucleonSpin.nucleon_reading` and `delta_reading` give joint triplet weights 3/2 and 3. The light flip account would cost 3w per refresh for one equal service per colour return. The Δ increment is then 9w/2 under additive pricing. Identifying w with one line remains open. |
+| Spin exchange | `NucleonSpin.nucleon_reading` and `delta_reading` give joint triplet weights 3/2 and 3. `ExchangePhase.flip_price`: an aligned pair reverses sign under the exchange, which is `π` per tick, so one line per colour return per refresh. Then Δ − N is 9/2 lines. Premise: one exchange per tick per valid return. The factor for unequal parts is open. |
 
 **Gross hold.** `gross_hold` equates the local owner sum to `hold` for both
 nucleons. The stationary word contains 129 part ticks, 43 shared marker steps
