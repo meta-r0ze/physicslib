@@ -17,7 +17,9 @@ to `δ_ij / c_j²`). This module derives:
   substrate load*, not an assumption.
 
 The identification of `g_ij = n_j² δ_ij` as the physical spatial metric is the proposed
-optical-metric reading; the off-diagonal/cross-axis response (shear) is not derived.
+optical-metric reading; the off-diagonal/cross-axis response (shear) is not derived. It puts the whole
+index into space and none into clocks. `CapacityMetric` splits it equally, which solves the vacuum
+equations.
 -/
 
 noncomputable section

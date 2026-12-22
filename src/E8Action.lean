@@ -321,6 +321,7 @@ import E8Action.SpatialComparison
 import E8Action.TensorObservation
 import E8Action.Continuity
 import E8Action.WeakField
+import E8Action.CapacityMetric
 import E8Action.DiscreteCausal
 import E8Action.ResponseLaw
 import E8Action.CoulombKernel

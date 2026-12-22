@@ -20,14 +20,14 @@ and states exactly what the deficit does and does not supply.
   satisfying the identification (`g00_eq`), with `Phi = −K/ν + K²/(2ν²)`
   (`Phi_eq`). It is strictly attractive for `0 < K < ν` (`Phi_neg`).
 * `Phi_eq_linear` — the exact potential is **twice** the linearized proposal at
-  leading order plus `K²/(2ν²)`. So the two candidate readouts are different; the
-  response law must select one.
+  leading order plus `K²/(2ν²)`. So the two candidate readouts are different. `CapacityMetric`
+  selects the linear one: `C/ν` is the speed of radial light, not the rate of a clock. With equal
+  shares in time and radius, `g_00 = −(1 − K/ν)` holds exactly.
 * `clockSpeed_at_capacity`, `g00_at_capacity` — at `K = ν` the clock stops and
   `g_00 = 0`. This is a *local* statement; a horizon is global and not proved here.
 
-**What is not proved.** The propagation/response law that would select `c_loc` and
-the weak-field ansatz, the spatial metric, the field equation, and the global
-causal structure. The capacity deficit alone supplies neither.
+**What is not proved here.** The spatial metric and the field equation are in `CapacityMetric`, for one
+round load and under its equal-shares premise. The capacity deficit alone does not supply them.
 -/
 
 noncomputable section
