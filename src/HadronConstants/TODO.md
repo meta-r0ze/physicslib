@@ -48,14 +48,13 @@ operation word (SCOPE). Covering and reference are cited readings (Row ledger). 
 
 ## 2. Spin
 
-- **Exchange cadence** (HadronAction TODO). `ExchangePhase` derives w = one line for light parts from
-  the sign of the exchange, given one exchange per tick per valid colour return. The earlier search
-  for restoration work was the wrong currency: colour refresh costs `η ≈ 1`, a line is `πΔ ≈ 135`.
-- **Unequal parts.** Derive the factor `rᵢ rⱼ`, for example from how often a heavier part completes an
-  exchange. Constraints: a universal additive pair-only price forces Σ*−Σ = Ξ*−Ξ; cheap demand-ratio
-  tests fail (`tools/spin_level_occupancy.py`).
-- **Zero point.** `unitPrice` credits a spin-0 pair; `ExchangePhase` counts it as zero. Differences
-  within one content agree. Across contents (Λ − N, Σ − N) they do not, and the data prefer the credit.
+- **Light flip.** Establish aligned reversal and return additivity (HadronAction TODO)
+  before using 3 or 9 full lines as an owned price.
+- **Unequal parts.** Derive the reversal duty or partial phase from joint dynamics.
+  In the binary model the product requires exactly Δ·rᵢrⱼ reversal ticks per return.
+  Identify spectator dependence or additional spin work to break the additive gap tie.
+- **Signed baseline.** Identify gross work that funds the three-unit subtraction
+  per pair, or its compensation elsewhere in the rest row (`strange_baseline_shift`).
 - **Δ.** Derive the charge-dependent Δ boundary terms.
 - **Vector versus pseudoscalar.** Derive the difference in non-spin work.
 

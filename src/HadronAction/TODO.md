@@ -9,9 +9,10 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 
 ## π⁰ occupied link
 
-- **Exchange cadence.** Show that the binding performs one spin exchange per tick on each valid colour
-  return. Then a light flip costs one line per return (`ExchangePhase.flip_price`), and π⁰, being
-  spin-0, pays nothing for the exchange (`exchange_refresh`), as its row says.
+- **Aligned reversal.** Derive why re-assertion must reverse the aligned sector on
+  every tick. A gate call or final sign leaves the intermediate word free.
+- **Return additivity.** Exhibit separately occupied phase modes for the held
+  colour returns. A faithful colour index alone allows a single common phase.
 - **Pion upkeep.** The two cells' upkeep (3.895 per refresh) is each cell's own non-Capacity terms, not
   colour work. Find its owned operations and the preparation of the relative orientation. A colour
   permutation alone preserves the direct embedding obstruction.

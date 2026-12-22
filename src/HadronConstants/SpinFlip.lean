@@ -219,10 +219,29 @@ theorem delta_row_spin (n : Nucleon) (r : ℝ) :
   push_cast
   ring
 
-/-- For any common additive pair prices, the light-light and strange-strange
-terms cancel separately. Both splittings change only the light-strange
-weight, from −4 to +2. -/
-theorem additive_gap_tie (ll ls ss : ℝ) :
-    (ll + 2 * ls) - (ll - 4 * ls) = (2 * ls + ss) - (-4 * ls + ss) := by ring
+/-- A singlet has zero gross exchange phase. The signed price
+subtracts a common three-unit baseline per pair, including the
+singlet. A saving against actual work needs a funded baseline. -/
+theorem signed_baseline (units price : ℝ) :
+    (units + 3) / 4 * (4 * price) - units * price = 3 * price := by ring
+
+/-- Λ and Σ both replace two light-light pairs by two light-strange
+pairs. Moving the zero to the singlet shifts both comparisons to N
+by the same amount unless the non-spin baseline compensates. -/
+theorem strange_baseline_shift (a b : ℚ) :
+    let u := unitPrice quarkPairStates line 1 1
+    ((a : ℝ) + 3) * u + ((b : ℝ) + 6) * (u * strangeRatio) - 6 * u =
+      spin quarkPairStates strangeRatio a b 0 + 6 * u * (strangeRatio - 1) := by
+  dsimp only
+  unfold spin
+  push_cast
+  ring
+
+/-- If the mixed pair responds differently in the two environments,
+the splitting difference measures precisely that change under the
+same additive weights. A spin-independent baseline cancels. -/
+theorem environment_gap (ll lsSigma lsXi ss : ℝ) :
+    ((ll + 2 * lsSigma) - (ll - 4 * lsSigma)) - ((2 * lsXi + ss) - (-4 * lsXi + ss)) =
+      6 * (lsSigma - lsXi) := by ring
 
 end HadronConstants.SpinFlip

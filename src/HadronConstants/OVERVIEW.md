@@ -54,7 +54,7 @@ Status key: **D** derived in Lean; **C** cited PM reading; **P** paper draft (pr
 | Cover reuse | Show that the two independent double-stream payments occur in the gross inventory and are replaced by existing steps. |
 | Wire registration and repair domains | Identify which wire landings incur the sampled cell Toll. Independently identify the repaired records sharing the Margin credit. |
 | Outlet response | Identify the proton's loaded interface operation and the displaced work giving the cited charge credit. Zero incident transfer fixes no such price. |
-| Spin exchange | `NucleonSpin.nucleon_reading` and `delta_reading` give joint triplet weights 3/2 and 3. `ExchangePhase.flip_price`: an aligned pair reverses sign under the exchange, which is `π` per tick, so one line per colour return per refresh. Then Δ − N is 9/2 lines. Premise: one exchange per tick per valid return. The factor for unequal parts is open. |
+| Spin exchange | `NucleonSpin` reads weights 3/2 and 3. Δ − N is 9/2 lines conditional on saturated ticks and additive returns. `ExchangePhase.full_line_iff` needs a reversal every tick. `colour_components` permits a common phase. The singlet exchange phase is zero. Funding a signed credit and the unequal response remain open. |
 
 **Gross hold.** `gross_hold` equates the local owner sum to `hold` for both
 nucleons. The stationary word contains 129 part ticks, 43 shared marker steps
@@ -130,8 +130,9 @@ apply to a joint whole-held reading; a joint candidate space, update and demand 
 
 `CompositeTemplate.row` accepts an optional spin sector. `SpinFlip` uses
 the same `withSpin` operation on isospin means. `delta_row_spin` links
-the occupation and signed accounts. `additive_gap_tie` holds independently
-of the price assigned to each pair type.
+the occupation and signed accounts. `environment_gap` gives the difference of the Σ and Ξ splittings as six times the difference of the mixed-pair unit prices under these weights.
+
+`signed_baseline` separates a zero singlet phase from the signed price. For one strange constituent, two light-light pairs become light-strange. Relative to N, a gross projector reading with the current ratio r and unchanged non-spin work would shift both Λ and Σ by 6u(r−1), where u is the light-light unit price (`strange_baseline_shift`). No such rebasing is applied. The subtraction needs a funded comparison in each content.
 
 `PairSpin.alignedPairs` is the canonical triplet-projector sum in a specified total-spin sector.
 For three parts its spin-half value is 3/2. Overlapping pair projectors need not commute, so that

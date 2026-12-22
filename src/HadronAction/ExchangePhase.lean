@@ -23,9 +23,10 @@ exchange per tick then costs one line per refresh for an aligned pair and nothin
 * `spin_blind_phase`: a gate that does not read spin has one phase for both spins, so an orientation
   reversed once costs `π`, not `π` for each spin.
 
-Premise (exchange cadence): the binding performs one exchange per tick on each valid colour return. Not
-covered: the factor `rᵢ rⱼ` for unequal parts, and the zero point. `PairSubRecord.unitPrice` credits a
-spin-0 pair, while this counts it as zero. The two agree on every difference within one flavour content.
+Open: per-tick aligned reversal and additive occupation across colour returns.
+PM-1 §6 requires re-assertion. Link.coupledTick runs a gate, but a gate
+may preserve the ports. Neither assertion specifies its spin action.
+A signed credit also needs a separately funded reference operation.
 -/
 noncomputable section
 namespace HadronAction.ExchangePhase
@@ -108,5 +109,62 @@ theorem spin_blind_phase {Orientation : Type*}
     funext o; simp [mul_comm]
   rw [he, map_smul, h]
   simp [mul_comm, mul_left_comm]
+
+/-- Re-assertion can use a reversible gate at every tick and still
+exchange on only a subset of ticks. Both branches fix the singlet. -/
+theorem gated_exchange (active : Bool) (zero : Spin × Spin → ℂ)
+    (h : swap zero = -zero) :
+    let gate := fun v : Spin × Spin → ℂ => if active then -swap v else v
+    Function.Involutive gate ∧ gate zero = zero ∧
+      ∀ v, swap v = v → gate v = if active then -v else v := by
+  intro gate
+  cases active
+  · simp [gate, Function.Involutive]
+  · refine ⟨?_, by simp [gate,h], fun v hv => by simp [gate,hv]⟩
+    intro v
+    funext p
+    simp [gate,swap]
+
+/-- A single reversal and a full refresh have the same terminal
+multiplier despite different sums of principal phases. -/
+theorem endpoint_ambiguous :
+    (-1 : ℂ) ^ Delta = (-1 : ℂ) ∧ Real.pi < line := by
+  rw [line, Delta_eq]
+  norm_num
+  all_goals linarith [Real.pi_pos]
+
+/-- A full line is equivalent to saturation at every tick. This
+forces a multiplier, not a count of swaps inside the tick. -/
+theorem full_line_iff (θ : Fin Delta → ℝ)
+    (lo : ∀ t, 0 ≤ θ t) (hi : ∀ t, θ t ≤ Real.pi) :
+    (∑ t, θ t) = line ↔ ∀ t, Complex.exp ((-θ t : ℝ) * Complex.I) = -1 := by
+  have h : line = ∑ _ : Fin Delta, Real.pi := by simp [line, mul_comm]
+  rw [h, Finset.sum_eq_sum_iff_of_le (fun t _ => hi t)]
+  simp only [Finset.mem_univ, forall_const, reversal_phase _ (lo _) (hi _)]
+
+/-- Even a faithful colour index can be a component of one state.
+The same reversal on every occupied fibre gives one global sign. -/
+theorem colour_components {Colour : Type*} (v : Colour → Spin × Spin → ℂ)
+    (hv : ∀ c, swap (v c) = v c) :
+    (fun c => -swap (v c)) = (-1 : ℂ) • v := by
+  funext c
+  simp [hv]
+
+/-- Only additive, separately occupied return phases imply this
+capacity bound. It makes no assignment of particular colours to lines. -/
+theorem additive_returns (k n : ℕ) (p : Fin n → ℝ) (hp : ∀ i, p i ≤ line)
+    (bill : ∑ i, p i = k * line) : k ≤ n := by
+  have h := Finset.sum_le_sum (s := Finset.univ) (fun i _ => hp i)
+  rw [bill, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h
+  have hl : 0 < line := by unfold line; rw [Delta_eq]; positivity
+  exact_mod_cast (le_of_mul_le_mul_right h hl)
+
+/-- In a binary exchange word the unequal-pair factor is the
+fraction of sign-reversing ticks. This does not select that fraction. -/
+theorem duty_iff (ticks : Finset (Fin Delta)) (r : ℝ) :
+    (∑ _ ∈ ticks, Real.pi) = line * r ↔ (ticks.card : ℝ) / Delta = r := by
+  have hd : 0 < (Delta : ℝ) := by rw [Delta_eq]; norm_num
+  rw [Finset.sum_const, nsmul_eq_mul, line, div_eq_iff hd.ne', mul_assoc,
+    mul_comm (Delta : ℝ) r, mul_comm (ticks.card : ℝ), mul_right_inj' Real.pi_pos.ne']
 
 end HadronAction.ExchangePhase
