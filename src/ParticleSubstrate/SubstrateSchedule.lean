@@ -41,6 +41,45 @@ has no update law. The omitted class is the generation label of the packet a sec
 proved. As labels alone the nine choices form two orbits, equal and unequal (`choice_equal_orbit`,
 `choice_unequal_orbit`), and the counts here hold for every choice.
 
+The ParticleSubstrate symmetric tick still has 48 root factors before its coin. Their
+physical durations, resource ownership and parallel realization are absent.
+Neither a multi-slot serial tick nor a one-slot parallel tick is selected.
+The conditional rate conversion states its clock input explicitly. A
+positive timing annotation alone is not an admitted factor execution.
+
+The reference has internal vector class and axis zero. Its stationary
+reference-wall state has zero beta detuning. If that detuning uses the
+specified lazy beta law, its beta attempt probability is zero. Uniformity,
+reserved-frame accounting and cheapest-read pricing still supply no service
+ownership, primitive read count or maintenance cadence. A supplied reference
+booking fits inside the active slots, but that is conditional accounting,
+not a constructed physical reference execution.
+
+The active residual has 32 minus the reference-booked services, with eight
+minus its bookings in each selected class. The eleven idle slots remain
+idle. Service opportunities do not determine primitive attempt probabilities.
+Even after the lazy gap law is imposed on a common clock, every nonnegative
+carrier magnitude ratio has scalar witnesses for the same booking; both
+positive reciprocal branches remain. This does not admit those witnesses as
+physical executions.
+
+The reference booking is no longer free. Under confinement to the vector
+class, sector exchange, the axis stabilizer and D services, it is the two
+lepton-axis signs in each sector (`VectorChart.least_hop_support`), leaving 2·(6+8)
+services (`VectorChart.residual`). Why physical maintenance has those
+properties is open. The rest of the joint labelled stochastic execution of
+reference and sector (wall/class map, attempt and read law, tick-to-slot
+conversion) is also open.
+
+A carrier translation also supplies no rotation path or phase. Flavor's
+`GenerationCurrent` changes glue labels by affine shifts. An angle between
+endpoint vectors is not an operator holonomy. The internal carrier class
+is distinct from the spacetime spin factor in `AlignedSpinLift`. The stream
+spectrum in `WallRestPhase` needs a selected mode and an event duration
+before it can price a label event's phase. `LinkFlux.flux_cyclic` exposes a
+free transport phase; none of these facts selects it. The exact lattice
+and unassigned phase-borrowing checks are in `tools/cycle_carrier_phase.py`.
+
 -/
 noncomputable section
 namespace ParticleSubstrate.SubstrateSchedule
