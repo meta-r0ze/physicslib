@@ -13,6 +13,7 @@ import ParticleSubstrate.RestSchedule
 import E8Substrate.ScheduleReconstruction
 import E8Substrate.SelectionBridge
 import E8Action.GenerationEncoding
+import E8Action.GenerationWalls
 
 /-!
 # The substrate refresh before reference and particle execution
@@ -35,11 +36,12 @@ not asserted clock-preserving symmetries of the interacting walk.
 Fixed or state (2026-12-21). PM-1 Closure bars outside bits from the architecture, not from state.
 The idle pattern is state: it is the history that `ScheduleReconstruction.Reconstructible` ranges
 over, so its freedom (`refresh_pattern_freedom`) is expected. `Refresh` records one such history and
-has no update law. The omitted class is the generation label of the packet a sector serves
-(`GenerationEncoding.pair_classification`), and that label is updated downstream (ParticleAction
-`FirstTransfer.tick`). Reading a sector's omitted class as the generation of the record there is not
-proved. As labels alone the nine choices form two orbits, equal and unequal (`choice_equal_orbit`,
-`choice_unequal_orbit`), and the counts here hold for every choice.
+has no update law. The omitted class is state as well. A sector serves two of its three classes, and
+with the sectors read as the two walls (`GenerationWalls`) each class on a wall belongs to one
+generation, so no fixed choice serves all three (`no_choice_serves_all`). When both sectors omit the
+same class, that class is the generation served (`equal_choice_serves`). Every generation can be
+served together with the vector reference (`served_with_reference`). The counts here hold for every
+choice.
 
 The ParticleSubstrate symmetric tick still has 48 root factors before its coin. Their
 physical durations, resource ownership and parallel realization are absent.
@@ -194,6 +196,31 @@ theorem choice_not_transitive :
 /-- A vector-class reference chart excludes class `0` as omitted, leaving
 four of the nine choices; still no unique choice. -/
 theorem vector_choice_count : Fintype.card {o : Choice // ∀ s, o s ≠ 0} = 4 := by decide
+
+/-- The two sectors, read as the two walls through `wallSector`, serve both occupied classes of the
+packet of generation `g` (`GenerationWalls.side`: class `g + 1` on one wall, `g - 1` on the other). -/
+def Serves (o : Choice) (wallSector : Bool → Fin 2) (g : Fin 3) : Prop :=
+  ∀ c, c ≠ g → o (wallSector (GenerationWalls.side g c)) ≠ c
+
+instance (o : Choice) (wallSector : Bool → Fin 2) (g : Fin 3) : Decidable (Serves o wallSector g) :=
+  inferInstanceAs (Decidable (∀ c, c ≠ g → o (wallSector (GenerationWalls.side g c)) ≠ c))
+
+/-- **No fixed choice serves every generation.** A sector serves two of its three classes, and each
+class on a wall belongs to one generation. So a choice fixed once for the whole homogeneous substrate
+would bar a generation everywhere: with three generations the omitted class has to vary. -/
+theorem no_choice_serves_all : ∀ (o : Choice) (wallSector : Bool → Fin 2),
+    ∃ g, ¬ Serves o wallSector g := by decide
+
+/-- **When both sectors omit the same class, that class is the generation served**, and the only
+one. -/
+theorem equal_choice_serves : ∀ (x g : Fin 3) (wallSector : Bool → Fin 2),
+    Serves (fun _ => x) wallSector g ↔ g = x := by decide
+
+/-- Every generation can be served while both sectors keep the vector class of the reference. For
+generation `0` the two omitted classes must then differ. -/
+theorem served_with_reference : ∀ wallSector : Bool → Fin 2, wallSector true ≠ wallSector false →
+    (∀ g, ∃ o : Choice, (∀ s, o s ≠ 0) ∧ Serves o wallSector g) ∧
+    ∀ o : Choice, (∀ s, o s ≠ 0) → Serves o wallSector 0 → o 0 ≠ o 1 := by decide
 
 /-- One refresh: a gap pattern and a labelling of its active slots. The pattern is a history, not a
 fixed schedule, so none is chosen; results about the substrate hold for every `Refresh`. -/

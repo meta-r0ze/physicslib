@@ -32,6 +32,15 @@ structure RefreshAllocation {J : Type*} [Fintype J]
  overhead_nonneg : ∀ j,0≤overhead j
  rule1 : CapacityPartitioning.Feasible (fun _ : Unit => w) (fun _ : J => lineCapacity) overhead service
 
+/-- **When one line can serve.** A single line has a refresh allocation exactly when work and overhead
+are nonnegative and fit in its intake. -/
+theorem refreshAllocation_one_line (w overhead : ℝ) :
+    RefreshAllocation w (fun _ : Unit => overhead) (fun _ _ => w) ↔
+      0 ≤ w ∧ 0 ≤ overhead ∧ w + overhead ≤ lineCapacity :=
+  ⟨fun h => ⟨h.workload_nonneg, h.overhead_nonneg (), by simpa using h.rule1.fits ()⟩,
+   fun h => ⟨h.1, fun _ => h.2.1,
+    ⟨fun _ _ => h.1, fun _ => by simp, fun _ => by simpa using h.2.2⟩⟩⟩
+
 /-- The Rule 1 allocation also gives LineCount's additive real phase budget,
 IF service-plus-overhead is the admitted independent-line phase reading. -/
 theorem additive_line_reading {n : ℕ} {w : ℝ} {overhead : Fin n → ℝ}

@@ -1,12 +1,8 @@
 # E8Substrate — open work
 
-- R1 requires **Bounded elementary moves**, **Move connectivity** and **Translation composition** on the intended pre-lattice carrier if deriving finite generation independently of Paper I L. The stronger bit-addressed question is separate.
-- Derive the **Vacuum readings** beyond their PM-1 status, including the sector and clock realizations. Establish **Rank exposure**, and **Joint event exposure** for those candidates.
+- Derive the **Vacuum readings** beyond their PM-1 status, including the sector and clock realizations. Establish **Joint event exposure**.
 - Derive the action of oriented volume on retained records and the history composition law (SCOPE **Amplitude law**). The electromagnetic test is owned by E8Action and E8Constants.
-- **Omitted class as generation.** Closure bars outside bits from the architecture, not from state
-  (SCOPE, Clock reconstruction from the order). The gap pattern is state (PM-1
-  Relational Time), so it cannot carry the chart (`Clock.unique_of_free_history`).
-  The omitted class per sector is the generation label in `E8Action.GenerationEncoding`, which
-  transfers update, but no theorem says that a sector's omitted class is the generation of the record
-  it serves (ParticleSubstrate `SubstrateSchedule`). Prove that link, or select equal or unequal. The
-  value 43 and the schedule counts do not depend on it.
+- **Rank by zero bits.** PM-1 selects rank 8 because it is the only rank with one even unimodular
+  lattice, not because it is least. Prove that every rank `8k` with `k ≥ 2` has two inequivalent ones
+  (`E8 ⊕ E8` and `D₁₆⁺` at 16, each summed with copies of `E8` above). Then "one class at its rank"
+  replaces `Vacuum.Economical` as the selector, and **Rank exposure** is not needed.

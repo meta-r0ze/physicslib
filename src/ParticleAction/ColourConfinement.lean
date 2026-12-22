@@ -2,6 +2,7 @@ import ParticleAction.Catalogue
 import PersistenceMechanics.FluxShells
 import PersistenceMechanics.UnitaryPillars
 import E8Constants.RequirementComplement
+import E8Action.Execution.RestProtocol
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
@@ -34,7 +35,7 @@ the source is not a singlet. Each input is read from the substrate and PM, with 
 * **The catalogue.** `RecordPersists`: a persisting record that, for a non-singlet object, covers
   its source field. `isolated_colour_records`: every such object is a singlet
   (`Catalogue.IsolatedColour`). `persistent_subset_records` is the persistence filter with it.
-  `recordPersists_iff`: colour is the only thing this predicate tests.
+  `recordPersists_iff`: the objects it admits are exactly the singlets.
 -/
 
 noncomputable section
@@ -325,16 +326,14 @@ theorem isolated_colour_records : Catalogue.IsolatedColour RecordPersists := by
   obtain ⟨F, hcovers⟩ := hfield ho
   exact coloured_field_unpayable F ho record hcovers
 
-/-- **`RecordPersists` tests colour and nothing else.** Given one persisting record
-(E8Action `RestProtocol.rest_record_persists` supplies them), the objects that persist in this sense
-are exactly the singlets. It is a necessary filter, not a stability proof. -/
-theorem recordPersists_iff
-    (hrecord : ∃ record : PersistenceMechanics.PillarNecessity.Model ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol,
-      PersistenceMechanics.PillarNecessity.Persists record) (o : Catalogue.Object) :
-    RecordPersists o ↔ Catalogue.colourSinglet o := by
-  refine ⟨isolated_colour_records o, fun ho => ?_⟩
-  obtain ⟨record, hpersists⟩ := hrecord
-  exact ⟨record, hpersists, fun hn => absurd ho hn⟩
+/-- **`RecordPersists` tests colour and nothing else**: the objects that persist in this sense are
+exactly the colour singlets. The record at rest supplies the persisting record for each of them. It is
+a necessary filter, not a stability proof. -/
+theorem recordPersists_iff (o : Catalogue.Object) :
+    RecordPersists o ↔ Catalogue.colourSinglet o :=
+  ⟨isolated_colour_records o, fun ho =>
+    ⟨_, E8Action.Execution.RestProtocol.rest_record_persists 1 one_ne_zero 1 one_pos
+      (by linarith [Real.two_le_pi]), fun hn => absurd ho hn⟩⟩
 
 /-- **The persistence filter for the catalogue**, with confinement derived. -/
 theorem persistent_subset_records (hMap : ∀ o, RecordPersists o → Catalogue.mapReadable o) :

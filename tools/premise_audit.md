@@ -18,8 +18,8 @@ An empty structure is not always a defect. Ask what its emptiness says before ch
 | Empty on purpose | 1 | the hypothesis of a proof by contradiction; its emptiness is the theorem |
 | Restated | 2 | emptiness was the physical result, but was hidden in a hypothesis. Now stated directly |
 | Cheap | 10 | easy instance built near the definition |
-| Inhabited | 27 | constructed instance or existence proof in the library |
-| Unknown | 3 | no unconditional instance; what an instance needs is stated |
+| Inhabited | 30 | constructed instance or existence proof in the library |
+| Unknown | 0 | all closed |
 
 ## Empty structures
 
@@ -72,6 +72,9 @@ Six of these are arbitrary or degenerate and show consistency only: `ChannelIsId
 | `PersistenceMechanics.ReturnCoordination.ReturnBinding` | `RowRecord.tau_return_binding` witness |
 | `ParticleSubstrate.Components` family (`Clock`, `NodeRegisters`, `Controller`, `RootPulses`, `Receiver`, `Links`, `Payload`, `Reference`, `Readout`, `Records`, `Boundary`, `Maintenance`, `EPEndpoint`) | explicit constructors `clock`, `nodeRegisters`, `controller`, `rootPulses`, `receiver`, `links`, `payload`, `reference`, `readout`, … (conditional on supplied Prop fields) |
 | `ParticleConstants.SectorMap.ReferenceCost` | `Localization.unitEventCost` |
+| `ParticleAction.ColourConfinement.RecordPersists` | `recordPersists_iff`: exactly the colour singlets |
+| `ParticleConstants.SectorCapacity.RefreshAllocation` | `refreshAllocation_one_line`: work and overhead that fit one line |
+| `ParticleSubstrate.ColourMap.ReferenceRecord` / `ColourReadout` | `ReferenceRecord.ofModel`, `ColourReadout.ofModel`; `ColourReadout.blind` for zero response |
 | `ParticleAction.ColourConfinement.SourceField` | `sourceField_exists`, for every object |
 | `ParticleSubstrate.WallRestPhase.StreamBinding` | `one_marker_binding_coherent` (coherent, not only inhabited); `HadronForm.coverBinding` |
 | `E8Action.GeneratorConstraints.Data` | `GeneratorConstraints.singleSite` supports `zero_admissible` |
@@ -82,14 +85,6 @@ Six of these are arbitrary or degenerate and show consistency only: `ChannelIsId
 The four foundation witnesses in `E8Action.FoundationInstances` establish consistency.
 They do not certify the intended large lattice or the spectrum at a specific mass.
 The remaining three original unknowns are outside the four foundation layers.
-
-## Unknown (no unconditional instance)
-
-| Candidate | What an instance needs |
-|---|---|
-| `ParticleAction.ColourConfinement.RecordPersists` | One persisting record: `recordPersists_iff` then gives exactly the singlets. `E8Action.Execution.RestProtocol.rest_record_persists` supplies one; the two are not yet composed in Lean |
-| `ParticleConstants.SectorCapacity.RefreshAllocation` | a feasible `CapacityPartitioning.Feasible` allocation of the workload in the interface capacity |
-| `ParticleSubstrate.ColourMap.ReferenceRecord` / `ColourReadout` | a concrete model/readout with zero correction at the reference signal; no global instance is supplied |
 
 # 2. Uniform allocations and Economy
 

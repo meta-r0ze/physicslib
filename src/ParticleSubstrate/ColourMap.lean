@@ -46,6 +46,26 @@ structure ReferenceRecord (E Signal P : Type*) [NormedAddCommGroup E] where
  correction_eq : ∀ p t, (model p).mapGain *
    (((model p).trace t).record - (model p).reference) = correction (readout p t)
 
+/-- Every family of record models gives a `ReferenceRecord`: read the correction itself. So the
+interface can be met, and by persisting records when the family persists. -/
+def ReferenceRecord.ofModel (model : SectorPillars.Candidate → PillarNecessity.Model E P) :
+    ReferenceRecord E ℝ P where
+  model := model
+  readout p t := (model p).mapGain * (((model p).trace t).record - (model p).reference)
+  referenceSignal := 0
+  correction := id
+  correction_zero := rfl
+  correction_eq _ _ := rfl
+
+/-- The same record with its correction switched off: it drifts away from the reference. -/
+def uncorrected (m : PillarNecessity.Model E P) : PillarNecessity.Model E P :=
+  { m with
+    trace := fun t => { m.trace t with record := m.reference + t * m.drift }
+    mapGain := 0
+    mapGain_nonneg := le_rfl
+    mapGain_le_one := zero_le_one
+    record_step := by intro t; push_cast; ring }
+
 /-- Physical Map is positive corrective gain in the admitted drifting record,
 separate from SectorPillars.Map's gauge-label screen. -/
 def PhysicalMap {Signal : Type*} (r : ReferenceRecord E Signal P)
@@ -136,6 +156,25 @@ structure ColourReadout {Signal : Type*} (r : ReferenceRecord E Signal P)
   read : ℝ → Signal
   read_zero : read 0 = r.referenceSignal
   readout_eq : ∀ t, r.readout p t = read (response * deviation t)
+
+/-- A readout with full colour response. -/
+def ColourReadout.ofModel (model : SectorPillars.Candidate → PillarNecessity.Model E P)
+    (p : SectorPillars.Candidate) : ColourReadout (ReferenceRecord.ofModel model) p where
+  response := 1
+  deviation t := (model p).mapGain * (((model p).trace t).record - (model p).reference)
+  read := id
+  read_zero := rfl
+  readout_eq _ := (one_mul _).symm
+
+/-- A readout with no colour response, on the uncorrected record. So the hypotheses of
+`colour_blind_reference_not_persistent` can be met. -/
+def ColourReadout.blind (m : PillarNecessity.Model E P) (p : SectorPillars.Candidate) :
+    ColourReadout (ReferenceRecord.ofModel fun _ => uncorrected m) p where
+  response := 0
+  deviation _ := 0
+  read := id
+  read_zero := rfl
+  readout_eq _ := by simp [ReferenceRecord.ofModel, uncorrected]
 
 /-- **A colour-blind reference leaves a drifting colour record without a signal.** -/
 theorem colour_blind_reference_not_persistent {Signal : Type*} (r : ReferenceRecord E Signal P)
