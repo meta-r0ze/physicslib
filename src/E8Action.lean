@@ -326,6 +326,7 @@ import E8Action.ResponseLaw
 import E8Action.CoulombKernel
 import E8Action.NeutralInverse
 import E8Action.DipoleProbe
+import E8Action.CubicGreenTail
 import E8Action.FoundationInstances
 import E8Action.SpatialResponse
 import E8Action.TensorEvolution
