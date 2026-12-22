@@ -11,10 +11,13 @@ not only some intake. Then:
 * `no_seventh`: any requirement met by every persisting model already follows from the six;
 * `none_redundant`: each pillar can fail alone while the other five hold.
 
-Scope. The model's state is a reserve, a position, a record, a feedback level, two components and a
-clock. A system with a further kind of state is outside it, so this does not prove the paper's general
-completeness conjecture (Persistence Mechanics, "Completeness: Compositional Closure"). There the open
-step is that every way to fail falls under Finiteness, Conservation or Causality.
+The model's state is a reserve, a position, a record, a feedback level, two components and a clock.
+The last section drops that restriction. For any system and any constraint, holding forever under every
+disturbance is the same as two roles (`Completeness.always_iff`): a safe region that contains the start
+and meets the constraint (provision), and an update that never leaves it (defense). Three constraints
+therefore give six roles and no seventh (`Completeness.persists_iff_six`), and neither role replaces
+the other. This is the paper's table of pillars. What it takes as given is the paper's first step: that
+persisting means keeping Finiteness, Conservation and Causality.
 -/
 noncomputable section
 namespace PersistenceMechanics.PillarNecessity
@@ -187,3 +190,82 @@ theorem none_redundant (i : Fin 6) :
       exacts [h0, h1, h2, h3, h4, absurd rfl hj]
 
 end PersistenceMechanics.PillarNecessity
+
+/-! ## Any system: three constraints, two roles each -/
+
+namespace PersistenceMechanics.Completeness
+
+variable {State Disturbance : Type*}
+
+/-- Any system: a start and an update that a disturbance can alter. The state may hold anything,
+including elapsed time. -/
+structure System (State Disturbance : Type*) where
+  start : State
+  step : Disturbance → State → State
+
+/-- The states some sequence of disturbances can produce. -/
+inductive Reached (s : System State Disturbance) : State → Prop
+  | start : Reached s s.start
+  | step (d : Disturbance) {x : State} : Reached s x → Reached s (s.step d x)
+
+/-- The constraint holds forever, whatever the disturbances. -/
+def Always (s : System State Disturbance) (constraint : State → Prop) : Prop :=
+  ∀ x, Reached s x → constraint x
+
+/-- **Provision**: the system starts in a safe region where the constraint is met. -/
+def Provides (s : System State Disturbance) (constraint safe : State → Prop) : Prop :=
+  safe s.start ∧ ∀ x, safe x → constraint x
+
+/-- **Defense**: no disturbance takes the system out of the safe region. -/
+def Defends (s : System State Disturbance) (safe : State → Prop) : Prop :=
+  ∀ d x, safe x → safe (s.step d x)
+
+/-- **Keeping a constraint is providing it and defending it.** -/
+theorem always_iff (s : System State Disturbance) (constraint : State → Prop) :
+    Always s constraint ↔ ∃ safe, Provides s constraint safe ∧ Defends s safe := by
+  constructor
+  · exact fun h => ⟨Reached s, ⟨.start, h⟩, fun d _ hx => .step d hx⟩
+  · rintro ⟨safe, ⟨h0, hmeets⟩, hkeep⟩ x hx
+    refine hmeets x ?_
+    induction hx with
+    | start => exact h0
+    | step d _ ih => exact hkeep d _ ih
+
+/-- The paper's three constraints. -/
+inductive Constraint | finiteness | conservation | causality
+
+/-- **Three constraints, six roles.** A system keeps Finiteness, Conservation and Causality exactly
+when each one is provided and each one is defended. -/
+theorem persists_iff_six (s : System State Disturbance) (holds : Constraint → State → Prop) :
+    (∀ c, Always s (holds c)) ↔
+      ∃ safe : Constraint → State → Prop,
+        (∀ c, Provides s (holds c) (safe c)) ∧ ∀ c, Defends s (safe c) := by
+  constructor
+  · intro h
+    choose safe hsafe using fun c => (always_iff s (holds c)).mp (h c)
+    exact ⟨safe, fun c => (hsafe c).1, fun c => (hsafe c).2⟩
+  · rintro ⟨safe, hp, hd⟩ c
+    exact (always_iff s (holds c)).mpr ⟨safe c, hp c, hd c⟩
+
+/-- **No seventh role.** Whatever every system keeping the three constraints satisfies already follows
+from the six roles. -/
+theorem no_seventh_role (holds : Constraint → State → Prop)
+    (requirement : System State Disturbance → Prop)
+    (h : ∀ s, (∀ c, Always s (holds c)) → requirement s) (s : System State Disturbance)
+    (safe : Constraint → State → Prop) (hp : ∀ c, Provides s (holds c) (safe c))
+    (hd : ∀ c, Defends s (safe c)) : requirement s :=
+  h s ((persists_iff_six s holds).mpr ⟨safe, hp, hd⟩)
+
+/-- **Provision does not replace defense**: a system that starts well and is then disturbed. -/
+theorem provision_alone_fails : ∃ (s : System Bool Unit) (constraint : Bool → Prop),
+    Provides s constraint constraint ∧ ¬ Always s constraint :=
+  ⟨⟨true, fun _ _ => false⟩, (· = true), ⟨rfl, fun _ h => h⟩,
+    fun h => Bool.noConfusion (h _ (.step () .start))⟩
+
+/-- **Defense does not replace provision**: a region that is never left, and never entered. -/
+theorem defense_alone_fails : ∃ (s : System Bool Unit) (constraint : Bool → Prop),
+    Defends s constraint ∧ ¬ Always s constraint :=
+  ⟨⟨false, fun _ x => x⟩, (· = true), fun _ _ h => h,
+    fun h => Bool.noConfusion (h _ .start)⟩
+
+end PersistenceMechanics.Completeness
