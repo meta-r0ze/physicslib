@@ -48,8 +48,9 @@ operation word (SCOPE). Covering and reference are cited readings (Row ledger). 
 
 ## 2. Spin
 
-- **Light flip.** Establish aligned reversal and return additivity (HadronAction TODO)
-  before using 3 or 9 full lines as an owned price.
+- **Light flip.** Derive the occupied baryon gate and any additive phase work beyond
+  the common singlet (`BaryonTick.on_singlet`) before using three full lines. Establish
+  aligned reversal and independent return phases separately for the meson.
 - **Unequal parts.** Derive the reversal duty or partial phase from joint dynamics.
   In the binary model the product requires exactly Δ·rᵢrⱼ reversal ticks per return.
   Identify spectator dependence or additional spin work to break the additive gap tie.

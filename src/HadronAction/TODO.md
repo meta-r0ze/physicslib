@@ -7,6 +7,13 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 Built: nucleon, π⁰, π⁺, K⁺, K⁰ (executions, induced wholes, persistence, six pillars, derived
 bindings for π and K, refresh inventories). See OVERVIEW.
 
+## Baryon spin
+
+- **Binding spin action.** Identify the tick on the symmetric three-spin component from
+  the local binding dynamics. `BaryonTick` admits identity and reflection at the same
+  singlet refresh. Establish any separate occupied modes beyond that one colour factor
+  before billing additional lines.
+
 ## π⁰ occupied link
 
 - **Aligned reversal.** Derive why re-assertion must reverse the aligned sector on

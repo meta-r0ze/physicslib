@@ -14,6 +14,7 @@ import HadronAction.MesonInventory
 import HadronAction.KaonExecution
 import HadronAction.NucleonContent
 import HadronAction.NucleonSpin
+import HadronAction.BaryonTick
 import HadronAction.ExchangePhase
 
 /-! # HadronAction
