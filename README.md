@@ -71,9 +71,9 @@ Some other excellent examples (see complete list in the e8p output) include:
  * E8Constants: fermi_constant or higgs_mass
  * ParticleConstants: muon_ratio
  * ParticleTransfer: cabibbo
- * PMHadrons: proton_ratio
- * PMHadronsDecay: f_pi_mev
- * PMCosmology: hubble_late and hubble_sigma
+ * Hadron: proton_ratio
+ * HadronDecay: f_pi_mev
+ * Cosmology: hubble_late and hubble_sigma
 
 # Familiar physics that shows up here
 
@@ -161,7 +161,7 @@ OVERVIEW.md         what is checked, with theorem entry points
 TODO.md  what remains open and roadmap for additions
 ```
 
-How a lattice gives continuum results, and when it does not, is explained in
+Various examples are found in the source such as how a lattice gives continuum results, and when it does not, is explained in
 [`src/ParticleTransitions/PolarMeasure.lean`](src/ParticleTransitions/PolarMeasure.lean).
 
 # AI usage disclaimer
