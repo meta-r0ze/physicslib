@@ -88,8 +88,10 @@ The detailed table, ownership audit and reproducible candidate tests are in
 | Interface rule | In-Lean conditional instance | Open physical identification |
 | --- | --- | --- |
 | Capacity partitioning | `nucleon_phase_partition`, `total_demand_le_capacity`: part plus additional interface demand | Cone phase vs final ledger, whole work and complete primitive ownership |
-| Reversible encoding | Relative labels, `reads_up_to_shift`, invariant three-part triality | Joint colour/spin record and its paid restoration operations |
+| Reversible encoding | Relative labels, `reads_up_to_shift`, invariant three-part triality. `NucleonSpin` reads the joint spin on the carrier bits. | Paid spin service and restoration schedule |
 | Impedance matching | `no_flux_admissible` at incident zero | Boundary response/price and the named proton/neutron coefficients |
+
+In the AxialCount orbital, `exchange_return` and `shared_endpoint` test reversible, overlapping spin exchanges. The sum of triplet projectors reads 3/2 on p and n and 3 on the aligned Δ witness. The passive whole adds no operation. A separately maintained link copy would require its own evidence. `same_visits` varies one account's work without moving a visit. `orientation_bill` counts distinct landings for the two spin inputs.
 
 ## Operations in one rest refresh
 

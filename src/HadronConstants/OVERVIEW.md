@@ -54,7 +54,7 @@ Status key: **D** derived in Lean; **C** cited PM reading; **P** paper draft (pr
 | Cover reuse | Show that the two independent double-stream payments occur in the gross inventory and are replaced by existing steps. |
 | Wire registration and repair domains | Identify which wire landings incur the sampled cell Toll. Independently identify the repaired records sharing the Margin credit. |
 | Outlet response | Identify the proton's loaded interface operation and the displaced work giving the cited charge credit. Zero incident transfer fixes no such price. |
-| Spin service | Identify the coupled pair updates and their occupation. The relative spin correction vanishes at the nucleon anchor. |
+| Spin service | `NucleonSpin.nucleon_reading` and `delta_reading` give joint triplet weights 3/2 and 3. The light flip account would cost 3w per refresh for one equal service per colour return. The Δ increment is then 9w/2 under additive pricing. Identifying w with one line remains open. |
 
 **Gross hold.** `gross_hold` equates the local owner sum to `hold` for both
 nucleons. The stationary word contains 129 part ticks, 43 shared marker steps
@@ -84,7 +84,7 @@ occupied, and a unit can be split out of any visit without changing its bill.
 | Composite | Content | Status |
 |---|---|---|
 | p | −1 | O: unowned offset added in 779c5f0f; the closed cover does **not** own this return — cover returns 2 orientations (`closed_cover_returns`), charged return is 1 (`chargedReturns_proton`), and the cover/reference prices `−πD`, `−1/D` are not `−1` (`proton_cover_not_charged_return`). `no_whole_offset` and `cover_existence` give zero extra unit. Reuse of a paid electric visit open |
-| n | σ/2 = 2.5 | P (PM-5). Extra d owns a boundary stream at π if retained. Spin allocation open |
+| n | σ/2 = 2.5 | P (PM-5). Extra d owns a boundary stream at π if retained. `NucleonSpin.orientation_bill` gives π for a shared visit or 2π for distinct visits per refresh. The visit identity and net saving remain open |
 | π⁰ | Two-cell upkeep inside the hold | `MesonLines.pion0_link_shortfall` excludes the direct binding eigenphase as its price, even granting both part budgets. `PionExecution.link_price_free` permits any per-refresh bill between zero and 2·upkeep when that budget is supplied, even for a faithful nine-colour trace. `pion0_colour_overrun` excludes an additional unit per non-refresh landing as the upkeep. The same nine keys index the charged reading. Only a distinct electric comparison can carry an additional price. `pion0_inventory_embedding_excluded` rules out the direct binding preparation under the inventory hypothesis. The row and conditional identity stand. |
 | π⁰, π⁺ | −χσ + 1/14 | −χσ: C (PM-5 MAP intersection). 1/14: D (flip share = binding coupling, `pion_content_flip_coupling`) |
 | K⁰ | −σ + Dσ − χ·π/14 | −σ, Dσ: P. χ·π/14: D as a coupling (`strangeExchangeBinding`); K⁰-only booking not derived |

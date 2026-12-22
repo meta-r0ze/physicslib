@@ -40,7 +40,7 @@ bindings for π and K, refresh inventories). See OVERVIEW.
   operation word (SCOPE): the local operations inside one stationary mode visit
   (`NucleonGross.fractional_visit`, `owner_obstruction`). Work them after that object exists.
 - **Neutron content.** Identify which part or interface visit carries the extra
-  orientation and whether the spin states share it. Exhibit the changed gross work or
+  orientation and whether the two inputs have the same service key (`NucleonSpin.orientation_bill`). Exhibit the changed gross work or
   saving beyond the fixed cone that produces a net price.
 - **Nucleon service assignment.** Determine the u,d phases and the line, tick and
   state update for electric refresh, outlet load, wire flux, colour, repairs and pair spin.

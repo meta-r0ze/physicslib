@@ -50,8 +50,10 @@ operation word (SCOPE). Covering and reference are cited readings (Row ledger). 
 
 ## 2. Spin
 
-- **Joint spin record.** Decide whether it is whole-held or a pair subsystem; derive its candidate
-  space, update and demand (`E8Action.PairSubRecord`: 3/9 held states, levels reserve capacity).
+- **Spin service law.** Identify the scheduled exchange on the shared carrier state,
+  the owned operation per held colour return and its demand w. Derive how the joint
+  triplet weight couples to that work. `NucleonSpin.flip_account` needs w = line·rᵢrⱼ
+  for the current price. `same_visits` leaves w free at fixed ownership and timing.
   Constraints: a universal additive pair-only price forces Σ*−Σ = Ξ*−Ξ; cheap demand-ratio tests
   fail (`tools/spin_level_occupancy.py`). `flipPrice`'s product is a borrowed reading.
 - **Δ.** Derive the charge-dependent Δ boundary terms.

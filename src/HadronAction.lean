@@ -13,6 +13,7 @@ import HadronAction.PionMaintenance
 import HadronAction.MesonInventory
 import HadronAction.KaonExecution
 import HadronAction.NucleonContent
+import HadronAction.NucleonSpin
 
 /-! # HadronAction
 

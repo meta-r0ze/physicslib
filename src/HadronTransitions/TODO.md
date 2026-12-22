@@ -44,7 +44,7 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   normalization and slope, radiative and isospin corrections, and bound-state
   amplitudes for the semileptonic and nonleptonic channels.
 - **Axial and spin-flavour currents (from HadronSubstrate).** Derive the current behind the
-  finite `AxialCount` and `SpinFlavor` coefficients and its coupling to the whole's spin record
+  finite `AxialCount` and `SpinFlavor` coefficients and its coupling to the shared carrier state (HadronAction `NucleonSpin`)
   before reading them as g_A inputs.
 - **Neutron low-energy matching.** Derive the axial radiative shift, including the nucleon
   low-energy constants and counterterm. `g_A = 1.2843` is the carrier dressed by its pion cloud at
