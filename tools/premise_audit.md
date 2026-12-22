@@ -196,7 +196,7 @@ foundation status. The SCOPE names give exact conditions and dependencies.
 | U10, U23–24, U32 | `maximin_iff`, `toll_of_joint_maximin`, `protocol_maximin`, `margin_maximin` determine joint counting weights under the specified objective. | Joint event exposure |
 | E1–2 | Conditional survival comparisons | Comparable alternatives |
 | E3, E5, E7–8 | `Main.from_survival` supplies Economy to `Main.persistence_selects` and hence `Derived.parameters_forced`. The higher-rank witness remains. | Rank exposure |
-| E4, E14 | `Clock.unique_of_chart_budget`, `least_unique_clock_most_persistent` | Clock chart recovery and cost |
+| E4, E14 | `Clock.unique_of_chart_recovery` uses PM-1 R3. The alternative `Clock.unique_of_chart_budget` requires a competitor and a sufficient price differential. `least_unique_clock_most_persistent` compares equal slot exposures. | Clock reconstruction from the order |
 | E6, E10–12, E15–19 | Equal total counterexample, conditional selection or arithmetic cost inequalities | Local resource ownership, Preparation and availability, Ledger price comparison |
 | E9, E20–23 | Supplied energy and gate-count orders | Action comparisons |
 

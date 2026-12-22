@@ -1,3 +1,4 @@
+import E8Substrate.ScheduleReconstruction
 import E8Substrate.PhysicalBridge
 import E8Substrate.PersistenceMaximin
 import E8Substrate.MainTheorem
@@ -42,6 +43,42 @@ theorem Main.from_survival {s : Vacuum.Substrate} {Δ : ℕ} {q : Fin 5} {S : Cl
 namespace Clock
 open PersistenceMechanics.ReversibleEncoding
 
+/-- PM-1 R3 and the class-number appendix, on the fibre of a fixed
+discriminant. One available metadata level suffices for this implication.
+It is enough that the *used* signatures coincide on the fibre, even if
+the ambient alphabet is larger. Recovery ranges over all positive forms
+in the fibre, not merely the charts used by one fixed implementation. -/
+theorem unique_of_chart_recovery {D : ℤ} {M : Type*}
+    (hex : ∃ f : Form, f.PosDef ∧ f.disc = D) (read : Form → M)
+    (one : ∀ f g : Form, f.PosDef → g.PosDef → f.disc = D → g.disc = D →
+      read f = read g)
+    (recover : ∀ f g : Form, f.PosDef → g.PosDef → f.disc = D → g.disc = D →
+      read f = read g → Equiv f g) : UniqueClock D :=
+  ⟨hex, fun f g hf hg df dg => recover f g hf hg df dg (one f g hf hg df dg)⟩
+
+/-- One metadata level and reconstructible gaps select the existing
+period without a storage price or a comparison between rival clocks. -/
+theorem period_of_one_level {Δ : ℕ} {M : Type*} [Subsingleton M]
+    (h : ScheduleReconstruction.Reconstructible 32 Δ)
+    (hex : ∃ f : Form, f.PosDef ∧ f.disc = -(Δ : ℤ)) (read : Form → M)
+    (recover : ∀ f g : Form, f.PosDef → g.PosDef → f.disc = -(Δ : ℤ) →
+      g.disc = -(Δ : ℤ) → read f = read g → Equiv f g) : Δ = 43 :=
+  ScheduleReconstruction.schedule_selects_43_of_clock_reconstructible _ (neg_neg _).symm
+    (unique_of_chart_recovery hex read (fun _ _ _ _ _ _ => Subsingleton.elim _ _) recover) h
+
+/-- PM-1 Relational Time forbids counting repeated inert intervals.
+Its gap bit still distinguishes schedules. One pattern has eleven
+consecutive gap-bearing active positions. The other splits those into
+ten and one, so even cyclic rephasing cannot account for the extra run.
+This supplies an observable distinction, not a writable chart register. -/
+theorem gap_bit_available :
+    ∃ g h : Fin 32 → ℕ, (∀ i, g i ≤ 1) ∧ (∀ i, h i ≤ 1) ∧
+      Sectors.period g = 43 ∧ Sectors.period h = 43 ∧
+      Sectors.obs g 10 ≠ Sectors.obs h 10 := by
+  refine ⟨fun i => if i.val < 11 then 1 else 0,
+    fun i => if i.val < 10 ∨ i.val = 11 then 1 else 0, ?_⟩
+  decide +kernel
+
 /-- The observed discriminant alone merges every chart. If each
 inequivalent pair must remain recoverable, two levels cost strictly
 more than one. Selection excludes that pair only if the incremental
@@ -54,9 +91,8 @@ theorem unique_of_chart_budget {D : ℤ} {M : Type*} [Fintype M]
     (p : ℕ → ℝ) (hp : StrictMono p) (work alt : ℝ)
     (saving : alt - work < p 2 - p 1)
     (chosen : work + p (Fintype.card M) ≤ alt + p 1) : UniqueClock D := by
-  refine ⟨hex,?_⟩
+  refine unique_of_chart_recovery hex read ?_ recover
   intro f g hf hg df dg
-  apply recover f g hf hg df dg
   by_contra h
   have hi : Function.Injective (encode (fun _ : Bool => D) (fun i => if i then read f else read g)) := by
     intro i j he
