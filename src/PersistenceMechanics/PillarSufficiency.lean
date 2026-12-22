@@ -17,7 +17,8 @@ disturbance is the same as two roles (`Completeness.always_iff`): a safe region 
 and meets the constraint (provision), and an update that never leaves it (defense). Three constraints
 therefore give six roles and no seventh (`Completeness.persists_iff_six`), and neither role replaces
 the other. This is the paper's table of pillars. What it takes as given is the paper's first step: that
-persisting means keeping Finiteness, Conservation and Causality.
+persisting means keeping Finiteness, Conservation and Causality. The count of two is proved and the
+count of three is an input. `Distinguishability` replaces that list by one definition.
 -/
 noncomputable section
 namespace PersistenceMechanics.PillarNecessity

@@ -20,8 +20,8 @@ readout**, from which the Born rule follows.
 * `measure_prepare` — the post-measurement state is the **entangled/diagonal** state
   `Σ_i ψ_i |i⟩⟨i|`.
 * `pointerProj j` — the pointer projection on outcome `j`.
-* `born` — the pointer outcome `j` has probability `‖ψ_j‖²`: the **Born rule**, derived from the
-  premeasurement and pointer orthogonality rather than postulated.
+* `born` — the pointer outcome `j` has weight `‖ψ_j‖²`. The squared weight itself is derived in
+  `ReadoutRule.born` (additive, monotone, kept by every rotation); here it is carried to the pointer.
 
 This constructs the joint space and the measurement; identifying the substrate's own readout with
 this apparatus interaction is the modelling boundary.

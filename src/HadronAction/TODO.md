@@ -9,6 +9,12 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 
 ## Baryon spin
 
+- **Pair exchange (check first).** `action_forced` and `permutation_rigidity` assume the tick fixes the
+  spin-0 pairs on 12 and on 23 whatever the third carrier does. That already gives every spin-½
+  baryon zero phase. A pair's own exchange returns its spin-0 state (`ExchangePhase.exchange_sign`),
+  but the exchanges with the third carrier do not commute with it. The pair ledger Σ P_triplet has
+  levels 3/2 (spin ½) and 3 (spin 3/2), so it is a reversible, colour-preserving update that those
+  theorems exclude by hypothesis. Decide from the binding which of the two it is.
 - **Binding spin action.** Establish the occupied spin update beyond the cover
   and colour permutations. For a linear tick fixing the 12 and 23 singlets
   with a scalar symmetric sector, derive the single amplitude ↑↑↓ → ↓↑↑.

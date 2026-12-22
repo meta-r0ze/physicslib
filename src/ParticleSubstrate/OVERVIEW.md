@@ -362,6 +362,15 @@ The theorem tests a supplied ray. Finding a coin and occupied coherent
 ray that realize this phase is a spectral question. It leaves the
 Tier Ladder price unchanged.
 
+**Electron coin.** `ElectronCoin.electron_state`: with on-site coin 1 the light mode of the walk at
+rest has energy exactly 1, one radian per refresh. The coin cancels the twelve clock roots
+(`clock_roots_unit`) and leaves the silent roots, √2. Premise: the coin is 1 (SCOPE, Serial realization
+of the electron).
+
+**Total inversion (CPT).** `Inversion.total_inversion`: chirality, inverted sites and reversed links turn
+the walk into itself run backwards, in every gauge field and for couplings that act on one wall only.
+The inversion is four root reflections (`four_roots`).
+
 **Exact automaton record.** `RefreshCost.serialTick` applies the
 24 full-angle factors in the order product and the on-site coin.
 `serial_unitary` proves unitarity. Supply an occupied eigenvector with

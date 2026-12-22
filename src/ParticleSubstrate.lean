@@ -34,6 +34,7 @@ import ParticleSubstrate.GradedWalls
 import ParticleSubstrate.WallBridge
 import ParticleSubstrate.CoinWall
 import ParticleSubstrate.WilsonRoots
+import ParticleSubstrate.Inversion
 import ParticleSubstrate.GenerationIndex
 import ParticleSubstrate.FixedWalk
 import ParticleSubstrate.RootFermion
@@ -47,6 +48,7 @@ import ParticleSubstrate.RestSchedule
 import ParticleSubstrate.SubstrateSchedule
 import ParticleSubstrate.TollBooking
 import ParticleSubstrate.RefreshCost
+import ParticleSubstrate.ElectronCoin
 import ParticleSubstrate.AutomatonRequirements
 import ParticleSubstrate.ReservedRecord
 import ParticleSubstrate.VertexTicks
