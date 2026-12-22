@@ -77,7 +77,7 @@ Some other excellent examples (see complete list in the e8p output) include:
 
 # Familiar physics that shows up here
 
-A selection of results you may recognize. Each link goes to a Lean theorem, and the notes say what goes in.
+A selection of results that you may recognize. Each link goes to a Lean theorem, and the notes say what goes in.
 
 **Quantum behavior**
 * [Born rule](src/E8Action/ReadoutRule.lean#L149): probability is amplitude squared. It's the only readout that adds up, never decreases with amplitude, and doesn't change under rotation.
