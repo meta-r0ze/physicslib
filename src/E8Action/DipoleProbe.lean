@@ -74,4 +74,41 @@ theorem attraction_limit (g₂ L : ℝ) (r G : ℕ → ℝ)
   funext n
   ring
 
+/-- Every separating cut carries the same net source flux. Internal
+edges cancel. This is a static balance, with no trial clock. -/
+theorem dipole_cut (K : Kernel e) (a b : X) (g₂ : ℝ) (S : Finset X)
+    (ha : a ∈ S) (hb : b ∉ S) :
+    let φ := fun x => g₂ * (K.green x a - K.green x b)
+    (∑ x ∈ S, ∑ y ∈ Sᶜ, summand e φ x y) = g₂ := by
+  intro φ
+  have hz : (∑ x ∈ S, ∑ y ∈ S, summand e φ x y) = 0 := by
+    have h : (∑ x ∈ S, ∑ y ∈ S, summand e φ x y) =
+        -(∑ x ∈ S, ∑ y ∈ S, summand e φ x y) := by
+      conv_lhs => rw [Finset.sum_comm]
+      simp only [← Finset.sum_neg_distrib]
+      exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
+        summand_antisymm e φ i j
+    linarith
+  have he : ∀ x, lap e φ x = g₂ * dipole a b x := (dipole_response K a b g₂).1
+  rw [← zero_add (∑ x ∈ S, ∑ y ∈ Sᶜ, summand e φ x y), ← hz,
+    ← Finset.sum_add_distrib]
+  unfold lap at he
+  simp_rw [Finset.sum_add_sum_compl S, he]
+  simp [dipole, mul_sub, mul_ite, Finset.sum_sub_distrib, ha, hb]
+
+open Filter Topology
+
+/-- Transfer an infinite-lattice asymptotic to a finite family.
+An O(1/L) image correction suffices only in the regime r/L → 0. -/
+theorem bulk_tail (r L G Ginf : ℕ → ℝ) (C : ℝ)
+    (hbulk : Tendsto (fun i => r i / L i) atTop (𝓝 0))
+    (himage : ∀ᶠ i in atTop, |r i * (G i - Ginf i)| ≤ C * (r i / L i))
+    (hinf : Tendsto (fun i => r i * Ginf i) atTop (𝓝 (1 / (4 * Real.pi)))) :
+    Tendsto (fun i => r i * G i) atTop (𝓝 (1 / (4 * Real.pi))) := by
+  have hz : Tendsto (fun i => r i * (G i - Ginf i)) atTop (𝓝 0) := by
+    apply squeeze_zero_norm' (a := fun i => C * (r i / L i))
+    · simpa only [Real.norm_eq_abs] using himage
+    · simpa using hbulk.const_mul C
+  simpa only [mul_sub, sub_add_cancel, zero_add] using hz.add hinf
+
 end E8Action.CoulombKernel

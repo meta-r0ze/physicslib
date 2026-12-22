@@ -34,20 +34,40 @@ theorem phase_eq_crossings (g₂ T r : ℝ) :
     T * (g₂ * (1 / (4 * Real.pi * r))) = (T / r) * (g₂ / (4 * Real.pi)) := by
   ring
 
-/-- **The electric calibration is one statement about crossings**: over the `r` ticks light needs to
-cross between two distant unit charges, the pair gains the phase `κ = 1/Z_geo`.
-
-Reading. PM-1's Network Admittance Postulate makes `κ` the chance that a transfer to the next node
-succeeds. Take one crossing between the two charges as one such transfer: then `κ` is the expected
-number of exchange events per crossing. One event is one radian, the electron's unit
-(ParticleConstants `serial_priced_unit`). That a crossing is one transfer is the open step. The
-statement needs no `4π`, footprint or event price for the field. -/
+/-- Phase calibration in the bulk. PM-1 §6 prices a temporal
+transfer. The receiver trial rate and phase kick require a separate
+law. The electron sums fractional visits over an entire refresh. -/
 theorem phase_per_crossing_iff (toll : ℝ) (m : ℕ) (W : ℝ) (r G : ℕ → ℝ)
     (htail : Tendsto (fun n => r n * G n) atTop (𝓝 (1 / (4 * Real.pi)))) :
     Tendsto (fun n => r n * (irResponse toll m W * G n)) atTop
       (𝓝 E8Substrate.causalCoupling) ↔ matching_frontier toll m W := by
   rw [← dipole_matching_iff toll m W r G htail, admittance_eq_inv_index]
   simp only [neg_mul, mul_neg, neg_neg]
+
+/-- Serial survival with conditional success κ at each of n steps
+vanishes at large depth. This differs from conserved static cut flux. -/
+theorem serial_loss :
+    Tendsto (fun n : ℕ => E8Substrate.causalCoupling ^ n) atTop (𝓝 0) :=
+  tendsto_pow_atTop_nhds_zero_of_lt_one E8Substrate.causalCoupling_bounds.1.le
+    E8Substrate.causalCoupling_bounds.2
+
+/-- If the interaction phase is the mean additive receiver kick,
+calibration fixes only attempts per crossing times radians per success.
+Neither factor is separately determined by the static experiment. -/
+theorem receiver_matching_iff (toll : ℝ) (m : ℕ) (W : ℝ) (r G : ℕ → ℝ)
+    (attempts kick : ℝ)
+    (htail : Tendsto (fun n => r n * G n) atTop (𝓝 (1 / (4 * Real.pi))))
+    (hread : Tendsto (fun n => r n * (irResponse toll m W * G n)) atTop
+      (𝓝 (attempts * E8Substrate.causalCoupling * kick))) :
+    matching_frontier toll m W ↔ attempts * kick = 1 := by
+  rw [← phase_per_crossing_iff toll m W r G htail]
+  constructor
+  · intro h
+    apply mul_right_cancel₀ E8Substrate.causalCoupling_bounds.1.ne'
+    rw [one_mul, mul_right_comm]
+    exact tendsto_nhds_unique hread h
+  · intro h
+    rwa [mul_right_comm attempts, h, one_mul] at hread
 
 /-- **The event price of the field is then an output**: `toll·m·W = Z_geo/(4π)`. -/
 theorem event_price_of_crossing (toll : ℝ) (m : ℕ) (W : ℝ) (h : toll * m * W ≠ 0) (r G : ℕ → ℝ)
