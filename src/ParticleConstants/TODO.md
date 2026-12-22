@@ -1,7 +1,7 @@
 # ParticleConstants — open work
 
 Rows and their status are in [OVERVIEW](OVERVIEW.md) ("Rows"). The lepton rows have no `model`
-premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder named premises).
+premise left (`BoundaryHolonomyOwnsPath` is a cited reading; `CoefficientPremises`).
 
 ## Rows
 

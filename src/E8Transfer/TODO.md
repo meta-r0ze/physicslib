@@ -23,6 +23,6 @@ Move each once its E8Action importers no longer need it (or the importer moves t
 
 ## Open premises from the E8 audit
 
-Each row is an unforced choice to eliminate (OVERVIEW, "Premise audit"; SCOPE lines at `97c61b17`).
+Each row is an unforced choice to eliminate (OVERVIEW, "Premise audit").
 
-- **Transfer · node** (SCOPE 105). `ReferenceRouting` and `NodeElimination` give incidence and a conditional network response. Port drive and carrier coupling are independent.
+- **Transfer · node** (SCOPE, Route to carrier rate). `ReferenceRouting` and `NodeElimination` give incidence and a conditional network response. Port drive and carrier coupling are independent.

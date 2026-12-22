@@ -24,15 +24,15 @@ premises of records that run on the automaton, not open pillars of the automaton
 
 ## Stream binding
 
-- **Joint spin readout** for `PairSubRecord` (consumer HadronConstants). Common boundary clock
-  itself is reduced (SCOPE).
+- **Joint spin readout.** HadronAction `NucleonSpin` reads the joint spin on the three carriers. What the
+  binding does to it (aligned reversal) is owned by the HadronAction TODO.
 
 ## Lines and interface
 
-- **Independent lines** (SCOPE 45). `LineCount.sector_needs_lines` assumes additive unwrapped phases. Extend the single-record billing to justified multi-line owners;
+- **Independent lines** (SCOPE, Coherent phase and workload). `LineCount.sector_needs_lines` assumes additive unwrapped phases. Extend the single-record billing to justified multi-line owners;
   a product phase fixes a sum only modulo a turn. Needed only for multi-line records (ParticleConstants
   rows above one line).
-- **Machine parameters** (SCOPE 66). `Interface` takes a workload, detector and tariff as client
+- **Machine parameters** (SCOPE, Execution workload). `Interface` takes a workload, detector and tariff as client
   inputs. Test against set 1 (25 registrations per ordered tick) and the Tier Ladder prices before
   treating them as free.
 
