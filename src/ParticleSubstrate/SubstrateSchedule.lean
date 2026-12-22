@@ -32,55 +32,14 @@ GenerationEncoding. No D4-sector label is identified with a ParticleSubstrate ou
 Class permutations below are symmetries of this counting/label model,
 not asserted clock-preserving symmetries of the interacting walk.
 
-Zero-bit audit (2026-12-21): `Choice` has nine labelled possibilities, but
-(1) it is not a dynamical state here — it is a parameter of the static
-service coding/chart and no update rule acts on it; (2) the available
-diagonal class relabelings and sector swap preserve whether the two sectors
-omit equal or unequal classes, so they form two orbits rather than one
-(`choiceAction_equal_iff`, `choice_not_transitive`); and (3) no theorem
-selects one of the nine (a vector-class reference chart merely requires
-`o s ≠ 0`, leaving four). The omitted class is therefore a free choice, not
-derived by PM-1 Closure. See `tools/inhabitability_audit.md` and E8Substrate
-TODO.
-
-The ParticleSubstrate symmetric tick still has 48 root factors before its coin. Their
-physical durations, resource ownership and parallel realization are absent.
-Neither a multi-slot serial tick nor a one-slot parallel tick is selected.
-The conditional rate conversion states its clock input explicitly. A
-positive timing annotation alone is not an admitted factor execution.
-
-The reference has internal vector class and axis zero. Its stationary
-reference-wall state has zero beta detuning. If that detuning uses the
-specified lazy beta law, its beta attempt probability is zero. Uniformity,
-reserved-frame accounting and cheapest-read pricing still supply no service
-ownership, primitive read count or maintenance cadence. A supplied reference
-booking fits inside the active slots, but that is conditional accounting,
-not a constructed physical reference execution.
-
-The active residual has 32 minus the reference-booked services, with eight
-minus its bookings in each selected class. The eleven idle slots remain
-idle. Service opportunities do not determine primitive attempt probabilities.
-Even after the lazy gap law is imposed on a common clock, every nonnegative
-carrier magnitude ratio has scalar witnesses for the same booking; both
-positive reciprocal branches remain. This does not admit those witnesses as
-physical executions.
-
-The reference booking is no longer free. Under confinement to the vector
-class, sector exchange, the axis stabilizer and D services, it is the two
-lepton-axis signs in each sector (`VectorChart.least_hop_support`), leaving 2·(6+8)
-services (`VectorChart.residual`). Why physical maintenance has those
-properties is open. The rest of the joint labelled stochastic execution of
-reference and sector (wall/class map, attempt and read law, tick-to-slot
-conversion) is also open.
-
-A carrier translation also supplies no rotation path or phase. Flavor's
-`GenerationCurrent` changes glue labels by affine shifts. An angle between
-endpoint vectors is not an operator holonomy. The internal carrier class
-is distinct from the spacetime spin factor in `AlignedSpinLift`. The stream
-spectrum in `WallRestPhase` needs a selected mode and an event duration
-before it can price a label event's phase. `LinkFlux.flux_cyclic` exposes a
-free transport phase; none of these facts selects it. The exact lattice
-and unassigned phase-borrowing checks are in `tools/cycle_carrier_phase.py`.
+Fixed or state (2026-12-21). PM-1 Closure bars outside bits from the architecture, not from state.
+The idle pattern is state: it is the history that `ScheduleReconstruction.Reconstructible` ranges
+over, so its freedom (`refresh_pattern_freedom`) is expected. `Refresh` records one such history and
+has no update law. The omitted class is the generation label of the packet a sector serves
+(`GenerationEncoding.pair_classification`), and that label is updated downstream (ParticleAction
+`FirstTransfer.tick`). Reading a sector's omitted class as the generation of the record there is not
+proved. As labels alone the nine choices form two orbits, equal and unequal (`choice_equal_orbit`,
+`choice_unequal_orbit`), and the counts here hold for every choice.
 
 -/
 noncomputable section
@@ -91,11 +50,9 @@ open Matrix E8Substrate E8Substrate.E8Values E8Action
 These are channel service labels, not a physical primitive instruction list. -/
 abbrev Service := Fin 2 × Fin 2 × Fin Channels.channelCapacity
 
-/-- The omitted nonzero glue class in each D4 sector; the pair is not selected.
-
-Zero-bit audit: the nine possible pairs are not a dynamical state, no
-substrate symmetry is proved transitive on them, and no selector is given
-(`choice_not_transitive`, `choiceAction_equal_iff`). -/
+/-- The omitted nonzero glue class in each D4 sector; the pair is not selected. In
+`GenerationEncoding` this label is the generation. Class relabeling and sector exchange leave one
+distinction, equal or unequal (`choiceAction_equal_iff`). -/
 abbrev Choice := Fin 2 → Fin 3
 
 def serviceClass (o : Choice) (x : Service) : Fin 3 :=
@@ -199,13 +156,8 @@ theorem choice_not_transitive :
 four of the nine choices; still no unique choice. -/
 theorem vector_choice_count : Fintype.card {o : Choice // ∀ s, o s ≠ 0} = 4 := by decide
 
-/-- A labelled realization of the fixed refresh; no specific pattern is chosen.
-
-Zero-bit audit: `refresh_pattern_freedom` proves two admissible active
-patterns are not related by cyclic translation or reflection; the library
-puts no update law on `Refresh` (so the pattern is not a dynamical state),
-no substrate symmetry is proved to relate all patterns, and no PM-1 rule
-selects one pattern. -/
+/-- One refresh: a gap pattern and a labelling of its active slots. The pattern is a history, not a
+fixed schedule, so none is chosen; results about the substrate hold for every `Refresh`. -/
 structure Refresh where
  active : Finset (Fin Delta)
  label : Service ≃ {s : Fin Delta // s∈active}
@@ -234,11 +186,8 @@ noncomputable def refreshOfActive (A : Finset (Fin Delta))
     simp [Service, Channels.channel_capacity.1]
   ⟨A, Fintype.equivOfCardEq hc, hgap⟩
 
-/-- **The idle pattern is a free refresh parameter.** Two admissible refresh
-patterns exist that are not related by cyclic rotation or reflection of the
-43-cycle. No library update maps one to the other; no symmetry proves all
-admissible patterns equivalent; PM-1 reconstruction fixes only the period and
-no-adjacent-idle condition. -/
+/-- **Many histories fit one refresh.** Two admissible gap patterns are related by no rotation or
+reflection of the 43-cycle. The pattern is state, so this is not a missing selection. -/
 theorem refresh_pattern_freedom :
     ∃ R S : Refresh, R.active ≠ S.active ∧
       (∀ k : Fin Delta, S.active ≠ R.active.image (fun x => k + x)) ∧

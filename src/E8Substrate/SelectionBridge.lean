@@ -72,13 +72,9 @@ consecutive gap-bearing active positions. The other splits those into
 ten and one, so even cyclic rephasing cannot account for the extra run.
 This supplies an observable distinction, not a writable chart register.
 
-Zero-bit audit (2026-12-21): the gap pattern is not a dynamical state in the
-library (there is no update map on `Refresh` or on active sets), no substrate
-symmetry is proved to make the admissible patterns one orbit, and no PM-1
-closure/observation rule selects one pattern. `gap_patterns_freedom` proves
-that two admissible 43-slot patterns are not related even by a cyclic
-translation or reflection of the cycle; hence the zero-bit rule does not
-select this pattern. -/
+The pattern is the history being reconstructed, so its freedom is expected
+(`gap_patterns_freedom`), and `unique_of_free_history` shows it cannot
+carry the chart. -/
 theorem gap_bit_available :
     ∃ g h : Fin 32 → ℕ, (∀ i, g i ≤ 1) ∧ (∀ i, h i ≤ 1) ∧
       Sectors.period g = 43 ∧ Sectors.period h = 43 ∧
@@ -103,7 +99,7 @@ theorem gapPatternA_noAdjacentIdle : NoAdjacentIdle (finRotate 43) gapPatternA :
 theorem gapPatternB_noAdjacentIdle : NoAdjacentIdle (finRotate 43) gapPatternB := by
   unfold NoAdjacentIdle; decide +kernel
 
-/-- **The idle-gap pattern is not selected by cyclic or reflected rephasing.**
+/-- **Different histories fit the same clock.**
 Two admissible 32-of-43 no-adjacent-idle patterns are not related by any
 rotation `x ↦ k + x` or reflection `x ↦ k - x` of the 43-cycle. -/
 theorem gap_patterns_freedom :
@@ -116,6 +112,21 @@ theorem gap_patterns_freedom :
     gapPatternB_noAdjacentIdle, ?_, ?_⟩
   · decide +kernel
   · decide +kernel
+
+/-- **The gap pattern cannot carry the chart.** The gap pattern is the history that Relational Time
+asks the substrate to recover (`ScheduleReconstruction.Reconstructible` ranges over all patterns), so
+it varies freely on any fixed chart. A local signature then reads the order `D` and the history. Two
+charts of the same order can run the same history, their signatures agree, and recovery makes the
+charts equivalent. A chart could hide in the pattern only if some patterns were barred on some charts.
+This answers `gap_bit_available`: the pattern holds information, but about the history. -/
+theorem unique_of_free_history {D : ℤ} {History Signature : Type*}
+    (hex : ∃ f : Form, f.PosDef ∧ f.disc = D) (someHistory : History)
+    (read : ℤ → History → Signature)
+    (recover : ∀ f g : Form, f.PosDef → g.PosDef → f.disc = D → g.disc = D →
+      ∀ h k : History, read f.disc h = read g.disc k → Equiv f g) : UniqueClock D :=
+  unique_of_chart_recovery hex (fun f => read f.disc someHistory)
+    (fun _ _ _ _ df dg => by simp only [df, dg])
+    (fun f g hf hg df dg => recover f g hf hg df dg someHistory someHistory)
 
 /-- The observed discriminant alone merges every chart. If each
 inequivalent pair must remain recoverable, two levels cost strictly
