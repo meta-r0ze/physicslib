@@ -4,6 +4,7 @@ import E8Substrate.Lattices
 import E8Substrate.RankEight
 import E8Substrate.ThetaE8
 import E8Substrate.E8Unique
+import E8Substrate.RankZeroBits
 import E8Substrate.Translation
 import E8Substrate.TranslationD
 import E8Substrate.Postulates

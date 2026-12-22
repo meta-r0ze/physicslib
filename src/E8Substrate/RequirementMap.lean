@@ -41,12 +41,14 @@ def Consequence : Postulate → Prop
   | .bitAddressed =>
       ∀ s : Substrate, Geometric s → ∃ M : Matrix (Fin s.n) (Fin s.n) ℤ, s.A * M = (2 : ℤ) • 1
   | .exchange => ∀ s : Substrate, Geometric s → ∀ z : Fin s.n → ℤ, Even (z ⬝ᵥ (s.A *ᵥ z))
-  | .economy => ∀ s : Substrate, Geometric s → Economical s → ClaimBoundary.IsE8 s.A
+  | .oneClass => ∀ s : Substrate, Geometric s → OneClassAtRank s.n → ClaimBoundary.IsE8 s.A
   | .sectors => ∀ s : Substrate, SectorPostulates s →
       ∃ S : Matrix (Fin s.n) (Fin 8) ℤ, Sᵀ * s.A * S = Channels.d4d4
-  | .clockPlane => ∀ (s : Substrate) (Δ : ℕ), Geometric s → Economical s → SectorPostulates s →
+  | .clockPlane => ∀ (s : Substrate) (Δ : ℕ), Geometric s → OneClassAtRank s.n →
+      SectorPostulates s →
       ClockPostulates s Δ → Δ = 43
-  | .clockSchedule => ∀ (s : Substrate) (Δ : ℕ), Geometric s → Economical s → SectorPostulates s →
+  | .clockSchedule => ∀ (s : Substrate) (Δ : ℕ), Geometric s → OneClassAtRank s.n →
+      SectorPostulates s →
       ClockPostulates s Δ → Δ = 43
   | .signature => ∀ q : Fin 5, Derived.SignaturePostulate q → q.val = 1
   | .boundary => ∀ S : ImpedanceTerms.ClosedSurface, Derived.BoundaryPostulate S → S.euler = 2
@@ -62,10 +64,10 @@ theorem consequence_holds : ∀ p : Postulate, Consequence p := by
   · intro s h; exact (geometric_lattice h).2.2.1
   · intro s h; exact h.bitAddressed
   · intro s h z; exact (geometric_lattice h).2.1 z
-  · intro s h hm; exact geometric_selects_e8 h hm
+  · intro s h hc; exact geometric_selects_e8 h hc
   · intro s h; exact sectors_are_d4 h
-  · intro s Δ h hm hsec hc; exact (vacuum_selects h hm hsec hc).2.2.1
-  · intro s Δ h hm hsec hc; exact (vacuum_selects h hm hsec hc).2.2.1
+  · intro s Δ h hc hsec hcl; exact (vacuum_selects h hc hsec hcl).2.2.1
+  · intro s Δ h hc hsec hcl; exact (vacuum_selects h hc hsec hcl).2.2.1
   · intro q h; exact Derived.one_time h
   · intro S h; exact (Derived.boundary_sphere h).2
 

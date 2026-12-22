@@ -61,10 +61,11 @@ lemma rank_eight {s : Vacuum.Substrate} (h : ClaimBoundary.IsE8 s.A) : s.n = 8 :
 
 /-- **All integer inputs are forced.** -/
 theorem parameters_forced {s : Vacuum.Substrate} {Δ : ℕ} {q : Fin 5} {S : ClosedSurface}
-    (h : Vacuum.Geometric s) (hmin : Vacuum.Economical s) (hsec : Vacuum.SectorPostulates s)
+    (h : Vacuum.Geometric s) (hclass : Vacuum.OneClassAtRank s.n)
+    (hsec : Vacuum.SectorPostulates s)
     (hc : Vacuum.ClockPostulates s Δ) (hG : SignaturePostulate q) (hH : BoundaryPostulate S) :
     derived s Δ q S = baseline := by
-  obtain ⟨he8, -, h43, -⟩ := Vacuum.vacuum_selects h hmin hsec hc
+  obtain ⟨he8, -, h43, -⟩ := Vacuum.vacuum_selects h hclass hsec hc
   have hn := rank_eight he8
   have hq := one_time hG
   have hS := (boundary_sphere hH).2
@@ -79,11 +80,12 @@ theorem e8Values_nu_eq_channels : E8Substrate.E8Values.nu = Channels.nu := by
 /-- **Main numerical theorem.** All postulates force the parameter record, and the six-term
 index evaluated on it lies in the certified interval. -/
 theorem index_bounds {s : Vacuum.Substrate} {Δ : ℕ} {q : Fin 5} {S : ClosedSurface}
-    (h : Vacuum.Geometric s) (hmin : Vacuum.Economical s) (hsec : Vacuum.SectorPostulates s)
+    (h : Vacuum.Geometric s) (hclass : Vacuum.OneClassAtRank s.n)
+    (hsec : Vacuum.SectorPostulates s)
     (hc : Vacuum.ClockPostulates s Δ) (hG : SignaturePostulate q) (hH : BoundaryPostulate S) :
     (137.035999212381397211 : ℝ) < impedance (derived s Δ q S) ∧
       impedance (derived s Δ q S) < (137.035999212381397213 : ℝ) := by
-  rw [parameters_forced h hmin hsec hc hG hH]
+  rw [parameters_forced h hclass hsec hc hG hH]
   exact geometricIndex_bounds
 
 theorem signature_witness : SignaturePostulate 1 := ⟨by norm_num, by decide⟩

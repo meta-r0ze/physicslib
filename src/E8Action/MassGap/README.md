@@ -98,7 +98,7 @@ Premises and scope:
 - The PM premise is `SpacetimeCost`: a site changing between ticks is a distinction and costs
   the same as a spatial one.
 - The coupling is not fixed by PM: the survival `p = e^{−β}` per transition is free
-  (`E8Substrate.Vacuum.survival_geometric`). The theorem holds for every `β` above the threshold.
+  (`p = e^{−β}` per transition). The theorem holds for every `β` above the threshold.
 - The gap is for the flip-even sector. The odd sector (tunnelling between the two vacua) has no
   volume-uniform gap and is not claimed.
 - The gauge layer is not covered (see the top of this file). `PeierlsDichotomy` also shows this
@@ -167,8 +167,9 @@ question for the physics test, not for this branch.
   `transfer_contracts_excitations`); the gap survives a form-bounded perturbation with `ε < m/2`
   (`GapStability.gap_pos`, `DefectGap.gap_survives_offdiagonal`). The same "discrete count +
   unique minimizer" shape appears in the framework's selection results
-  (`SelectionSymmetry.unique_minimizer_fixed`, `Vacuum.least_rank_most_persistent`, E6's
-  `probability_uniform_of_const_weight`) — worth reusing wherever an input is a count.
+  (`SelectionSymmetry.unique_minimizer_fixed`, `Vacuum.geometric_selects_e8` via zero-bit
+  `OneClassAtRank`, E6's `probability_uniform_of_const_weight`) — worth reusing wherever an
+  input is a count.
 - **Complementary gap halves.** `DefectGap` (diagonal cost) and a linearized Hessian/Schur gap
   (the retired cubic split had one; git history) are the two halves of a transfer-matrix gap; for the distinction substrate the
   volume-uniform off-diagonal control is now supplied by the cluster expansion in `MassGap/`.

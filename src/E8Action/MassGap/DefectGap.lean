@@ -27,9 +27,9 @@ Setting: any finite connected graph `G` of sites (any volume, any shape), config
 * `cost_ge_one`: every non-uniform configuration costs **at least one transition**.
 * `gap_uniform_in_volume`: the same bound, quantified over every finite connected graph. The
   constant `1` does not depend on the number of sites.
-* `survival_vacuum`, `survival_excited`: with per-transition survival `p ∈ (0,1)`
-  (`E8Substrate.Vacuum.survival_geometric`: hazard-form survival of `n` transitions is `p ^ n`),
-  the vacuum survives with weight `1` and every excitation with weight at most `p`.
+* `survival_vacuum`, `survival_excited`: with per-transition survival `p ∈ (0,1)`,
+  the survival of `n` transitions is `p ^ n`; the vacuum survives with weight `1` and
+  every excitation with weight at most `p`.
 * `transfer_contracts_excitations`: the diagonal one-tick transfer operator
   `v ↦ (x ↦ p ^ cost x · v x)` shrinks every vector supported off the vacuum by at least `p`
   in `ℓ²`. In Euclidean language the top eigenvalue is `1` (vacuum) and the rest of the spectrum

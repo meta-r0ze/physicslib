@@ -54,7 +54,7 @@ Six of these are arbitrary or degenerate and show consistency only: `ChannelIsId
 | `E8Substrate.Vacuum.Geometric` | `e8_geometric` |
 | `E8Substrate.Vacuum.ClockPostulates` | `e8_clock` |
 | `E8Substrate.Vacuum.SectorPostulates` | `e8_sectors` |
-| `E8Substrate.Vacuum.Economical` | `e8_economical` |
+| `E8Substrate.Vacuum.OneClassAtRank` | `e8_oneClass` |
 | `E8Substrate.Vacuum.Substrate` | `e8` |
 | `E8Substrate.DerivedParameters.SignaturePostulate` | `signature_witness` |
 | `E8Substrate.Impedance.Parameters.Admissible` | `baseline_admissible` |
@@ -90,8 +90,9 @@ The three Particle rows that were open here were closed on 2026-12-21.
 
 This section audits the two review items from `src/E8Substrate/TODO.md`: uniform allocations
 (`ClosureSymmetry.invariant_measure_uniform`, `CapacityPartitioning.symmetric_share`, the
-`ChannelShares` shares, and similar uniform-share results) and Economy uses (`economy_from_hazard`,
-`Economical`, `Clock.least_unique_clock`, and the explicit Economy-selection theorems).
+`ChannelShares` shares, and similar uniform-share results) and Economy/selection uses
+(the zero-bit rank selector `OneClassAtRank`, `Clock.least_unique_clock`, and the explicit
+Economy-selection theorems; the old least-rank hazard route was removed).
 Classes: **proved** means the concrete group/transitivity (or the conditional hazard comparison)
 is proved in Lean; **cited reading** means the application carries an unproved symmetry/selection
 premise or named reading; **missing** means a uniform share or Economy selection is used without
@@ -153,12 +154,12 @@ changed.
 |---|---|---|---|---|
 | E1 | `PersistenceMechanics.Selection.selection_principle`; `LawSelection.law_selection`, `selected_uniform_average`, `selected_uniform_worst` | candidate action functions `S i T` supplied; common `β`; composition not required by the theorem | common time `T` and asymptotic rates explicit | proved conditional |
 | E2 | `E8Action.PersistenceSelection.most_persistent_iff_cheapest`, `within_family_iff_cheapest` | costs `C` supplied; common `β`; monotone `exp(-β C)` | common cost/exposure `C` in the theorem | proved conditional |
-| E3 | `Vacuum.e8_economical_of_hazard` (added) | `F` positive, multiplicative (`hmul`), `F 1 < 1`; per-register composition supplied | same `F` for all geometric ranks | proved conditional |
+| E3 | `Vacuum.e8_economical_of_hazard` | retired with `Vacuum.Economical`; zero-bit rank selection replaces it | — | retired |
 | E4 | `Clock.least_unique_clock_most_persistent` (added) | per-slot survival `r ^ Δ`, common `0 < r < 1` | one-period exposure `Δ` slots common | proved conditional |
-| E5 | `VacuumIndependence.economy_needed` | no hazard comparison; geometric `e8⊕e8` non-economic witness | not applicable | proved counterexample |
+| E5 | `VacuumIndependence.zero_bit_selection_needed` | geometric `E₈ ⊕ E₈` and `D₁₆⁺`; inequivalent by the norm-two span invariant; rank 16 not one-class | not applicable | proved counterexample |
 | E6 | `ReferenceMaintenanceLedger.alternative_same_total`, `alternative_unreachable` | no hazard; equal additive total cost and equal executable work | same supplied ledger currency | proved counterexample |
-| E7 | `Vacuum.economy_from_hazard`; `least_rank_most_persistent` | `hmul`/`hpos`/`h1` and common `F` supplied; no construction of independent geometric registers | same `F` assumed; no candidate exposure proof | cited reading |
-| E8 | `Vacuum.Economical`, `e8_economical`, `geometric_selects_e8`, `MainTheorem`, `DerivedParameters`, `RequirementMap` consumers | rank minimization by definition/hypothesis `hmin`; no hazard composition | no hazard/exposure; `MainTheorem` still assumes `hmin` | cited reading |
+| E7 | `Vacuum.economy_from_hazard`; `least_rank_most_persistent` | retired with the least-rank route; rank selection now uses zero-bit Closure (`OneClassAtRank`) | — | retired |
+| E8 | `Vacuum.OneClassAtRank`, `RankZeroBits.oneClassAtRank_eight`, `RankZeroBits.not_oneClassAtRank_mul_eight`, `Vacuum.geometric_selects_e8`, `MainTheorem`, `DerivedParameters`, `RequirementMap` consumers | zero-bit Closure class count; rank 8 unique, rank `8k` (`k ≥ 2`) has at least two classes | not applicable; `MainTheorem` assumes `hclass : OneClassAtRank s.n` | proved |
 | E9 | `E8Action.OtherWallStationary.economy_selects` | common `β`, supplied price `p`; no independent hazard composition proof | same price model on all `(δ,v)` options | cited reading |
 | E10 | `PreparationSelection.preparation_selected`, `any_family_selects_uniform` | explicit candidate family `{uniform, rescue}` or arbitrary containing uniform; average-rate action supplied | common `T`, `β`; physical hazard identification explicitly open | cited reading |
 | E11 | `SectorObligations.persistent_owner` | common `β`, `c0`, `p`; cost linear in sector count; no per-sector hazard composition | same cost unit/card exposure | cited reading |
@@ -190,7 +191,7 @@ foundation status. The SCOPE names give exact conditions and dependencies.
 | U6–8, U22 | The clock cycle is transitive. `grid_reachable` uses two generators. D4 diagram permutations fix the center. `grid_exclusion_of_maximin` gives the independent selection route. | Preparation and availability |
 | U10, U23–24, U32 | `maximin_iff`, `toll_of_joint_maximin`, `protocol_maximin`, `margin_maximin` determine joint counting weights under the specified objective. | Joint event exposure |
 | E1–2 | Conditional survival comparisons | Comparable alternatives |
-| E3, E5, E7–8 | `Main.from_survival` supplies Economy to `Main.persistence_selects` and hence `Derived.parameters_forced`. The higher-rank witness remains. | Rank exposure |
+| E3, E5, E7–8 | `Main.persistence_selects` takes `hclass : OneClassAtRank s.n`; `zero_bit_selection_needed` gives the rank-16 two-class witness. The least-rank hazard route and Rank exposure row are retired. | Zero external specification bits (Closure); no ranked exposure premise |
 | E4, E14 | `Clock.unique_of_chart_recovery` uses PM-1 R3. The alternative `Clock.unique_of_chart_budget` requires a competitor and a sufficient price differential. `least_unique_clock_most_persistent` compares equal slot exposures. | Clock reconstruction from the order |
 | E6, E10–12, E15–19 | Equal total counterexample, conditional selection or arithmetic cost inequalities | Local resource ownership, Preparation and availability, Ledger price comparison |
 | E9, E20–23 | Supplied energy and gate-count orders | Action comparisons |

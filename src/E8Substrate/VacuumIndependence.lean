@@ -1,6 +1,7 @@
 import E8Substrate.Vacuum
 import E8Substrate.Channels
 import E8Substrate.Postulates
+import E8Substrate.RankZeroBits
 
 /-!
 # The vacuum postulates: equivalence and independence
@@ -9,8 +10,9 @@ import E8Substrate.Postulates
   unimodular, nonzero lattices. They are therefore a PM reading of the classical conditions,
   neither weaker nor stronger.
 * Each postulate is needed: `finiteness_needed` (hyperbolic plane), `readability_needed`
-  (`D₄`), `bitAddressing_needed` (`A₂`), `exchange_needed` (`ℤ`), `economy_needed`
-  (`E₈ ⊕ E₈`). Each witness satisfies every other postulate.
+  (`D₄`), `bitAddressing_needed` (`A₂`), `exchange_needed` (`ℤ`), and
+  `zero_bit_selection_needed` (`E₈ ⊕ E₈` versus `D₁₆⁺` at rank 16, both geometric with
+  their exchange law, not integrally equivalent). Each witness satisfies every other postulate.
 -/
 
 namespace E8Substrate.Vacuum
@@ -203,24 +205,68 @@ def e8e8 : Substrate :=
       rw [IsSymm, fromBlocks_transpose, Lattices.gram_symmetric]; simp
     exact hs.submatrix _⟩
 
-/-- `E₈ ⊕ E₈` meets every geometric postulate but has rank 16. **Economy is needed.** -/
-theorem economy_needed : Geometric e8e8 ∧ ¬ Economical e8e8 := by
+/-- `E₈ ⊕ E₈` meets every geometric postulate, including the exchange law. -/
+theorem e8e8_geometric : Geometric e8e8 := by
   obtain ⟨_, hp, he, hd⟩ := Postulates.minimality_needed
-  refine ⟨(geometric_iff _).mpr ⟨?_, ?_, ?_, by show 0 < 16; decide⟩, fun h => ?_⟩
-  · show (e8e8A.map (Int.cast : ℤ → ℝ)).PosDef
-    unfold e8e8A
-    rw [← Matrix.submatrix_map]
-    exact hp.submatrix (finSumFinEquiv (m := 8) (n := 8)).symm.injective
-  · show ∀ z : Fin 16 → ℤ, Even (z ⬝ᵥ (e8e8A *ᵥ z))
-    intro z
-    unfold e8e8A
-    rw [submatrix_mulVec_equiv]
-    have := he (z ∘ (finSumFinEquiv (m := 8) (n := 8)).symm.symm)
-    rwa [← dotProduct_comp_equiv_symm] at this
-  · show IsUnit e8e8A.det
-    unfold e8e8A
-    rw [det_submatrix_equiv_self]; exact hd
-  · have := h e8 e8_geometric
-    exact absurd this (by show ¬ (16 ≤ 8); decide)
+  exact (geometric_iff _).mpr ⟨by
+      show (e8e8A.map (Int.cast : ℤ → ℝ)).PosDef
+      unfold e8e8A
+      rw [← Matrix.submatrix_map]
+      exact hp.submatrix (finSumFinEquiv (m := 8) (n := 8)).symm.injective,
+    by
+      show ∀ z : Fin 16 → ℤ, Even (z ⬝ᵥ (e8e8A *ᵥ z))
+      intro z
+      unfold e8e8A
+      rw [submatrix_mulVec_equiv]
+      have := he (z ∘ (finSumFinEquiv (m := 8) (n := 8)).symm.symm)
+      rwa [← dotProduct_comp_equiv_symm] at this,
+    by
+      show IsUnit e8e8A.det
+      unfold e8e8A
+      rw [det_submatrix_equiv_self]; exact hd,
+    by show 0 < 16; decide⟩
+
+/-- `D₁₆⁺` as a geometric substrate (including its exchange law). -/
+def d16Substrate : Substrate :=
+  ⟨16, E8Substrate.RankZeroBits.d16A, by
+    change E8Substrate.RankZeroBits.d16Aᵀ = E8Substrate.RankZeroBits.d16A
+    exact E8Substrate.RankZeroBits.d16_symm⟩
+
+theorem d16_geometric : Geometric d16Substrate := by
+  refine (geometric_iff d16Substrate).mpr ⟨?_, ?_, ?_, by show 0 < 16; decide⟩
+  · exact E8Substrate.RankZeroBits.d16_good.1
+  · exact E8Substrate.RankZeroBits.even_of_good E8Substrate.RankZeroBits.d16_good
+  · exact E8Substrate.RankZeroBits.d16_good.2.2
+
+lemma e8e8A_rootsSpanTop :
+    E8Substrate.RankZeroBits.rootsSpanTop e8e8A := by
+  have hre : e8e8A = Matrix.reindex (finSumFinEquiv (m := 8) (n := 8))
+      (finSumFinEquiv (m := 8) (n := 8)) (Postulates.blk Lattices.gram) := rfl
+  rw [hre, E8Substrate.RankZeroBits.rootsSpanTop_reindex]
+  exact E8Substrate.RankZeroBits.blk_gram_rootsSpanTop
+
+/-- `D₁₆⁺` and `E₈ ⊕ E₈` are not integrally equivalent in either direction. -/
+theorem d16_e8e8_inequivalent :
+    ¬ E8Substrate.RankZeroBits.SameClass E8Substrate.RankZeroBits.d16A e8e8A ∧
+      ¬ E8Substrate.RankZeroBits.SameClass e8e8A E8Substrate.RankZeroBits.d16A := by
+  constructor
+  · intro h
+    have hiff := E8Substrate.RankZeroBits.rootsSpanTop_sameClass h
+    exact E8Substrate.RankZeroBits.d16_not_rootsSpanTop
+      (hiff.mpr e8e8A_rootsSpanTop)
+  · intro h
+    have hiff := E8Substrate.RankZeroBits.rootsSpanTop_sameClass h
+    exact E8Substrate.RankZeroBits.d16_not_rootsSpanTop
+      (hiff.mp e8e8A_rootsSpanTop)
+
+/-- **Zero-bit Closure selection is needed.** Both rank-16 lattices are geometric
+(with the exchange law) and inequivalent; zero-bit selection rejects the rank. -/
+theorem zero_bit_selection_needed :
+    Geometric e8e8 ∧ Geometric d16Substrate ∧
+      (¬ E8Substrate.RankZeroBits.SameClass E8Substrate.RankZeroBits.d16A e8e8A ∧
+        ¬ E8Substrate.RankZeroBits.SameClass e8e8A E8Substrate.RankZeroBits.d16A) ∧
+      ¬ E8Substrate.RankZeroBits.OneClassAtRank 16 := by
+  refine ⟨e8e8_geometric, d16_geometric, d16_e8e8_inequivalent, ?_⟩
+  simpa using E8Substrate.RankZeroBits.not_oneClassAtRank_mul_eight 2 (by norm_num)
 
 end E8Substrate.Vacuum

@@ -126,8 +126,9 @@ inductive Postulate
   | bitAddressed
   /-- A nontrivial exchange law exists in which zero-pairing operations commute. -/
   | exchange
-  /-- Least rank among such substrates (Economy). -/
-  | economy
+  /-- Zero external specification bits: one isometry class at the geometric rank
+  (PM-1 Closure). -/
+  | oneClass
   /-- Two orthogonal irreducible bit-addressed rank-four root sectors. -/
   | sectors
   /-- The clock is a nondegenerate substrate plane; states are its discriminant group. -/
@@ -142,7 +143,7 @@ inductive Postulate
 
 instance : Fintype Postulate where
   elems := {Postulate.addresses, Postulate.finiteLevels, Postulate.readable, Postulate.bitAddressed,
-    Postulate.exchange, Postulate.economy, Postulate.sectors, Postulate.clockPlane,
+    Postulate.exchange, Postulate.oneClass, Postulate.sectors, Postulate.clockPlane,
     Postulate.clockSchedule, Postulate.signature, Postulate.boundary}
   complete := by intro x; cases x <;> simp
 
@@ -151,12 +152,13 @@ def Postulate.requirement : Postulate → Requirement
   | .addresses | .finiteLevels => .finiteness
   | .readable | .bitAddressed | .sectors | .clockPlane | .signature => .conservation
   | .exchange | .clockSchedule => .causality
-  | .economy | .boundary => .finiteness
+  | .oneClass | .boundary => .finiteness
 
 /-- Whether a reading additionally invokes PM's **Selection Principle** (least cost / Economy),
-which is how ties between admissible structures are broken. -/
+which is how ties between admissible structures are broken. Zero-bit Closure selection is
+not a cost comparison, so `oneClass` does not use this premise; boundary still does. -/
 def Postulate.usesSelection : Postulate → Bool
-  | .economy | .boundary => true
+  | .boundary => true
   | _ => false
 
 /-- Every PM requirement is formalized by at least one reading. -/

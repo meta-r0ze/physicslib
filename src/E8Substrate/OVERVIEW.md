@@ -46,7 +46,7 @@ satisfies every postulate, so the set is consistent. Comparison with measured α
 | Every one-bit distinction is readable by the substrate itself | Conservation, Closure | `Vacuum.Geometric.readable` | odd determinant (`SelfReadable.bitReadable_iff_odd`) |
 | Glue elements are bits, 2Λ* ⊆ Λ | Map | `Vacuum.Geometric.bitAddressed` | with the above, unimodular |
 | A nontrivial exchange law in which zero-pairing operations commute | Protocol, Causality | `Vacuum.Geometric.exchange` | even (`OrthogonalExchange.orthogonal_nontrivial_exchange_forces_even`) |
-| Least rank among substrates meeting the above | Economy (PM selection) | `Vacuum.Economical` | rank 8, then E8 (`RankEight.rank_dvd_eight`, `E8Unique.e8_unique`) |
+| One isometry class at the geometric rank (zero external bits) | Closure (PM-1) | `Vacuum.OneClassAtRank` | rank 8, then E8 (`RankZeroBits.oneClassAtRank_eight`, `RankZeroBits.not_oneClassAtRank_mul_eight`, `Vacuum.geometric_selects_e8`) |
 | Two orthogonal irreducible bit-addressed rank-4 root sectors | Postulate B | `Vacuum.SectorPostulates` | D4 (`Sectors.sector_selection`) |
 | Clock = a substrate plane; states = its discriminant group; unique geometry; gap-only observations | Closure, Map, Causality | `Vacuum.ClockPostulates` | Δ = 43 (`Vacuum.vacuum_selects`) |
 | Oriented volume represents i | Paper I G | `Clifford.volume_complex_iff`, `Derived.one_time` | unique complex copy and one time direction up to sign |
@@ -54,7 +54,10 @@ satisfies every postulate, so the set is consistent. Comparison with measured α
 
 `Vacuum.geometric_iff`: the first four postulates hold exactly for positive-definite, even,
 unimodular, nonzero lattices. `VacuumIndependence` gives, for each postulate, a lattice meeting
-every other one but not that one (hyperbolic plane, D4, A2, ℤ, E8 ⊕ E8).
+every other one but not that one (hyperbolic plane, D4, A2, ℤ). At rank 16 it gives both
+`E8 ⊕ E8` and `D₁₆⁺` as geometric forms (with exchange) that are inequivalent:
+`D₁₆⁺` is built explicitly in `RankZeroBits` and the roots-span invariant separates it from
+`E8 ⊕ E8`; adding copies of `E8` gives two geometric classes at every rank `8k`, `k ≥ 2`.
 
 `Channels.sectorBasis` is one placement of the two D4 sectors; it is not clock-aligned.
 `E8Action.AlignedSectors.alignedSectorBasis` is the clock-aligned placement with the same
@@ -126,7 +129,8 @@ The share is signed and is given as a percent. A zero entry is exact.
 | Path | Contents |
 |---|---|
 | `E8Substrate/MainTheorem.lean` | main theorem and satisfiability |
-| `E8Substrate/Vacuum.lean`, `VacuumIndependence.lean` | postulates, E8 and clock selection, independence |
+| `E8Substrate/Vacuum.lean`, `VacuumIndependence.lean` | postulates, zero-bit E8 and clock selection, independence, rank-16 `E₈ ⊕ E₈`/`D₁₆⁺` witnesses |
+| `E8Substrate/RankZeroBits.lean` | explicit `D₁₆⁺`, roots-span invariant, rank `8k` two-class theorem, `OneClassAtRank` |
 | `E8Substrate/Lattices`, `RankEight`, `ThetaE8`, `E8Unique`, `Translation*`, `Postulates`, `ClaimBoundary` | lattice classification: theta series, rank divisible by 8, uniqueness of E8 |
 | `E8Substrate/Clock`, `ClockPlane`, `DiscriminantGroup`, `Scheduling`, `Selection`, `ClassNumber`, `ScheduleReconstruction`, `ScheduleReconstructionField` | clock, schedule window (the no-adjacent-idle hypothesis of the older route is discharged from gap-only reconstruction in `ScheduleReconstruction`), class number one |
 | `E8Substrate/SelfReadable`, `Parity`, `OrthogonalExchange`, `Sectors`, `Channels`, `ChannelSymmetry` | unimodularity, evenness, sectors, channels; the uniform channel measure from E8 symmetry |
@@ -254,7 +258,7 @@ Summary and the recurring question: [E8Constants OVERVIEW](../E8Constants/OVERVI
 
 ## Selection and exposure
 
-`Main.from_survival` calls the canonical main theorem with Economy proved for the selected candidate. Its rank comparison runs through `Vacuum.e8_economical_of_hazard` and `economy_from_hazard`. Sector, clock, signature and boundary inputs are unchanged.
+`Main.persistence_selects` takes zero-bit Closure selection `hclass : Vacuum.OneClassAtRank s.n`, not a rank-exposure comparison. The lattice side is `RankZeroBits.oneClassAtRank_eight`, `RankZeroBits.not_oneClassAtRank_mul_eight`, and `Vacuum.geometric_selects_e8`; `VacuumIndependence.zero_bit_selection_needed` gives the rank-16 `E8 ⊕ E8`/`D₁₆⁺` witnesses. Sector, clock, signature and boundary inputs are unchanged.
 
 PM-1 projection R3 and the class-number appendix restrict the decoder to the endomorphism order and require global recovery. `Clock.unique_of_chart_recovery` uses only constancy of the local signature at fixed discriminant and recovery on the entire positive-form fibre. `period_of_one_level` combines the single-level case with reconstructible gaps to give 43. Lean quantifies over all positive forms. The appendix concerns tori with a specified endomorphism ring, so applying it requires the domain identification in SCOPE.
 

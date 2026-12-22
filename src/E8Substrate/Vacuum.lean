@@ -5,6 +5,7 @@ import E8Substrate.ClockPlane
 import E8Substrate.Channels
 import E8Substrate.DiscriminantGroup
 import E8Substrate.Sectors
+import E8Substrate.RankZeroBits
 
 /-!
 # The vacuum postulates and the main selection theorem
@@ -16,13 +17,15 @@ motivation is recorded in the docstrings and in the paper's postulate table.
 
 Main results:
 
-* `geometric_selects_e8`: the geometric postulates plus Economy force `E₈`.
+* `geometric_selects_e8`: the geometric postulates plus zero-bit Closure selection
+  (`OneClassAtRank`) force `E₈`.
 * `e8_satisfies`: `E₈` satisfies every postulate (the set is consistent).
 * `vacuum_selects`: adding the clock postulates also forces `Δ = 43`, and the
   six-term index then lies in `(137.035999212381397211, 137.035999212381397213)`.
 
 Rank divisibility by eight, positivity, evenness and unimodularity are not
-assumed: they are derived from the postulates.
+assumed: they are derived from the postulates. Selection uses PM-1 Closure's
+zero-bit rule — one isometry class at the rank — not a least-rank exposure cost.
 -/
 
 namespace E8Substrate.Vacuum
@@ -48,9 +51,10 @@ structure Geometric (s : Substrate) : Prop where
   exchange : ∃ C : OrthogonalExchange.Exchange s.n, OrthogonalExchange.Alternating C ∧
     OrthogonalExchange.OrthogonalLocal s.A C ∧ C ≠ 0
 
-/-- **Economy** (PM selection principle): no substrate meeting the geometric postulates
-has smaller rank. -/
-def Economical (s : Substrate) : Prop := ∀ t : Substrate, Geometric t → s.n ≤ t.n
+/-- **Zero-bit Closure selection.** The rank has at most one isometry class of
+positive-definite even unimodular integral forms. PM-1 selects by zero specification
+bits: rank 8 has one class; every rank `8k`, `k ≥ 2`, has at least two. -/
+abbrev OneClassAtRank (n : ℕ) : Prop := RankZeroBits.OneClassAtRank n
 
 /-- What the geometric postulates imply about the lattice. -/
 theorem geometric_lattice {s : Substrate} (h : Geometric s) :
@@ -69,11 +73,10 @@ theorem geometric_lattice {s : Substrate} (h : Geometric s) :
   · exact h0
 
 /-- **Every geometric substrate is unimodular: `det = 1`.** Positive-definiteness gives
-`det > 0`; self-readability gives `IsUnit det` (`det = ±1`). Hence a *volume*-based economy
-is **degenerate** over the geometric family — every candidate has unit covolume — and rank is
-the only nondegenerate economy parameter, which is why `Economical` is selection by rank.
-(Independence of that selection is `VacuumIndependence.economy_needed`: `E₈ ⊕ E₈` is
-geometric with rank 16.) -/
+`det > 0`; self-readability gives `IsUnit det` (`det = ±1`). Volume is therefore
+**degenerate** over the geometric family — every candidate has unit covolume.
+(`VacuumIndependence.zero_bit_selection_needed` gives the two rank-16 geometric
+forms separated by zero-bit Closure selection.) -/
 theorem geometric_det_one {s : Substrate} (h : Geometric s) : s.A.det = 1 := by
   obtain ⟨hp, -, hd, -⟩ := geometric_lattice h
   rcases Int.isUnit_iff.mp hd with h1 | h1
@@ -133,96 +136,37 @@ theorem e8_geometric : Geometric e8 := by
     change Lattices.gram * ((2 : ℤ) • Lattices.gramInverse) = (2 : ℤ) • 1
     rw [Matrix.mul_smul, h1]
 
-theorem e8_economical : Economical e8 := fun _ ht => geometric_rank ht
+theorem e8_oneClass : OneClassAtRank e8.n := by
+  simpa [e8] using RankZeroBits.oneClassAtRank_eight
 
-/-- **Survival dilutes with rank.** If a substrate's `n` registers each survive a cycle
-independently with probability `p ∈ (0,1)`, the whole reference survives with probability `p ^ n`,
-strictly decreasing in the rank `n`. -/
-theorem survival_dilutes {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) {m n : ℕ} (h : m < n) :
-    p ^ n < p ^ m := by
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le (le_of_lt h)
-  have hk : k ≠ 0 := by omega
-  rw [pow_add]
-  calc p ^ m * p ^ k < p ^ m * 1 :=
-        mul_lt_mul_of_pos_left (pow_lt_one₀ hp0.le hp1 hk) (pow_pos hp0 m)
-    _ = p ^ m := mul_one _
-
-/-- **Persistence selects the least rank.** Under independent register survival at rate `p < 1`,
-the most persistent geometric substrate is the one of least rank, and `geometric_rank` gives
-`8 ≤ s.n` with `e8` attaining it. This *derives* the `Economical` cost from a survival mechanism
-instead of postulating it: Economy reduces to "registers survive independently with `p < 1`". -/
-theorem least_rank_most_persistent {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) {s : Substrate}
-    (h : Geometric s) : p ^ s.n ≤ p ^ e8.n :=
-  pow_le_pow_of_le_one hp0.le hp1.le (geometric_rank h)
-
-/-- **Multiplicative survival is geometric.** A positive function `F` of the register count that
-multiplies over independent registers is `F n = F 1 ^ n`. This is the discrete `HazardForm` form
-(one currency + no memory of exposure), so the substrate's per-period survival is the *product* of
-its per-register survivals `F 1`. -/
-theorem survival_geometric (F : ℕ → ℝ) (hpos : ∀ n, 0 < F n)
-    (hmul : ∀ m n, F (m + n) = F m * F n) : ∀ n, F n = F 1 ^ n := by
-  have h0 : F 0 = 1 := by
-    have h := hmul 0 0
-    simp only [add_zero] at h
-    nlinarith [h, hpos 0]
-  intro n
-  induction n with
-  | zero => simpa using h0
-  | succ n ih => rw [hmul n 1, ih, pow_succ]
-
-/-- **A positive per-register cost gives `p ∈ (0,1)`.** The exponential filter `p = exp(−x)` of a
-strictly positive cost `x` lies in `(0,1)`. -/
-theorem exp_survival_unit (x : ℝ) (hx : 0 < x) :
-    0 < Real.exp (-x) ∧ Real.exp (-x) < 1 :=
-  ⟨Real.exp_pos _, Real.exp_lt_one_iff.mpr (by linarith)⟩
-
-/-- **Economy from the hazard form (S3 closed).** Suppose period survival is a positive
-function `F` of the register count that multiplies over independent registers (HazardForm premises
-1–2) and that a positive per-register cost makes it strictly shrink (`F 1 < 1`, e.g. `F 1 = exp(−x)`
-with `x > 0` by `exp_survival_unit`). Then `F s.n = F 1 ^ s.n` is maximized at the least geometric
-rank, so **`Economical` is a consequence of the hazard form plus a positive per-register cost** — not
-an independent postulate. -/
-theorem economy_from_hazard (F : ℕ → ℝ) (hpos : ∀ n, 0 < F n)
-    (hmul : ∀ m n, F (m + n) = F m * F n) (h1 : F 1 < 1) {s : Substrate} (h : Geometric s) :
-    F s.n ≤ F e8.n := by
-  rw [survival_geometric F hpos hmul s.n, survival_geometric F hpos hmul e8.n]
-  exact pow_le_pow_of_le_one (hpos 1).le h1.le (geometric_rank h)
-
-
-/-- **`Economical e8` from the supplied hazard package.** This closes the formal bridge from
-`economy_from_hazard` to the `Economical` predicate used by the main theorem: with a common
-positive multiplicative survival `F` and `F 1 < 1`, every geometric substrate has survival at
-most `F e8.n`, so e8 has least rank. Independent-register hazard composition and equal exposure
-remain the supplied premises (see `economy_from_hazard`). -/
-theorem e8_economical_of_hazard (F : ℕ → ℝ) (hpos : ∀ n, 0 < F n)
-    (hmul : ∀ m n, F (m + n) = F m * F n) (h1 : F 1 < 1) :
-    Economical e8 := by
-  intro t ht
-  have hle := economy_from_hazard F hpos hmul h1 ht
-  have hpow := survival_geometric F hpos hmul
-  rw [hpow t.n, hpow e8.n] at hle
-  by_contra hlt
-  have hlt' : t.n < e8.n := by omega
-  have hstrict : F 1 ^ e8.n < F 1 ^ t.n :=
-    pow_lt_pow_right_of_lt_one₀ (hpos 1) h1 hlt'
-  linarith
-
-/-- **Main lattice theorem.** The geometric postulates and Economy force `E₈`. -/
-theorem geometric_selects_e8 {s : Substrate} (h : Geometric s) (hmin : Economical s) :
-    ClaimBoundary.IsE8 s.A := by
+/-- **Main lattice theorem.** A geometric substrate with one isometry class at its
+rank is `E₈`. The one-class ranks are exactly eight by
+`RankZeroBits.not_oneClassAtRank_mul_eight` and `RankEight.rank_dvd_eight`. -/
+theorem geometric_selects_e8 {s : Substrate} (h : Geometric s)
+    (hclass : OneClassAtRank s.n) : ClaimBoundary.IsE8 s.A := by
+  obtain ⟨n, A, hsym⟩ := s
   obtain ⟨hp, he, hd, hn⟩ := geometric_lattice h
-  have hle : s.n ≤ 8 := hmin e8 e8_geometric
-  obtain ⟨n, A, hs⟩ := s
-  have h8 : n = 8 := RankEight.minimal_rank_eight_of_lattice A hp he hd hn hle
-  subst h8
-  obtain ⟨P, hP, hgram⟩ := E8Unique.e8_unique A hp he hd
-  exact ⟨Equiv.refl _, P, hP, by simpa using hgram⟩
+  change 0 < n at hn
+  obtain ⟨k, hk⟩ := RankEight.rank_dvd_eight A hp he hd
+  cases k with
+  | zero => omega
+  | succ k =>
+    cases k with
+    | zero =>
+      have h8 : n = 8 := by omega
+      subst h8
+      obtain ⟨P, hP, hgram⟩ := E8Unique.e8_unique A hp he hd
+      exact ⟨Equiv.refl _, P, hP, by simpa using hgram⟩
+    | succ k =>
+      have hge : 2 ≤ k + 2 := by omega
+      have hnot := RankZeroBits.not_oneClassAtRank_mul_eight (k + 2) hge
+      exact (hnot (by simpa [hk] using hclass)).elim
 
-/-- The postulates are consistent and determine the substrate up to isometry. -/
+/-- The zero-bit postulates are consistent and determine the substrate up to isometry. -/
 theorem substrate_exists_unique :
-    (∃ s, Geometric s ∧ Economical s) ∧
-      ∀ s, Geometric s → Economical s → ClaimBoundary.IsE8 s.A :=
-  ⟨⟨e8, e8_geometric, e8_economical⟩, fun _ h hm => geometric_selects_e8 h hm⟩
+    (∃ s, Geometric s ∧ OneClassAtRank s.n) ∧
+      ∀ s, Geometric s → OneClassAtRank s.n → ClaimBoundary.IsE8 s.A :=
+  ⟨⟨e8, e8_geometric, e8_oneClass⟩, fun _ h hc => geometric_selects_e8 h hc⟩
 
 /-- Gram matrix of two orthogonal copies of a rank-4 sector of type `k`
 (`Sectors.cand`: `A₄, D₄, A₃A₁, A₂A₂, A₂A₁A₁, A₁⁴`, the rank-4 simply-laced root lattices). -/
@@ -294,7 +238,8 @@ theorem period_window {Δ : ℕ} (h : ∃ (k : ℕ) (g : Fin Channels.channelTot
 
 /-- **Main theorem.** The vacuum postulates force the `E₈` substrate, the clock period
 `Δ = 43`, and the stated bounds on the six-term index. -/
-theorem vacuum_selects {s : Substrate} {Δ : ℕ} (h : Geometric s) (hmin : Economical s)
+theorem vacuum_selects {s : Substrate} {Δ : ℕ} (h : Geometric s)
+    (hclass : OneClassAtRank s.n)
     (hsec : SectorPostulates s) (hc : ClockPostulates s Δ) :
     ClaimBoundary.IsE8 s.A ∧ (∃ S : Matrix (Fin s.n) (Fin 8) ℤ, Sᵀ * s.A * S = Channels.d4d4) ∧
       Δ = 43 ∧
@@ -316,7 +261,7 @@ theorem vacuum_selects {s : Substrate} {Δ : ℕ} (h : Geometric s) (hmin : Econ
   have hD := (Clock.clock_unique_iff _ (by omega) (by omega)).mp hU
   have h43 : Δ = 43 := by omega
   subst h43
-  exact ⟨geometric_selects_e8 h hmin, sectors_are_d4 hsec, rfl, geometricIndex_bounds⟩
+  exact ⟨geometric_selects_e8 h hclass, sectors_are_d4 hsec, rfl, geometricIndex_bounds⟩
 /-- `E₈` with the 43-cycle satisfies the clock postulates. -/
 lemma first_eleven (m : ℕ) (hm : 11 ≤ m) :
     ∑ i : Fin m, (if (i : ℕ) < 11 then 1 else 0) = 11 := by
@@ -345,7 +290,7 @@ theorem e8_clock : ClockPostulates e8 43 := by
 
 /-- All postulates together are consistent. -/
 theorem postulates_consistent :
-    ∃ s Δ, Geometric s ∧ Economical s ∧ SectorPostulates s ∧ ClockPostulates s Δ :=
-  ⟨e8, 43, e8_geometric, e8_economical, e8_sectors, e8_clock⟩
+    ∃ s Δ, Geometric s ∧ OneClassAtRank s.n ∧ SectorPostulates s ∧ ClockPostulates s Δ :=
+  ⟨e8, 43, e8_geometric, e8_oneClass, e8_sectors, e8_clock⟩
 
 end E8Substrate.Vacuum

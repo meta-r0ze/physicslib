@@ -1,44 +1,17 @@
 import E8Substrate.ScheduleReconstruction
+import E8Substrate.ImpedanceTerms
 import E8Substrate.PhysicalBridge
 import E8Substrate.PersistenceMaximin
-import E8Substrate.MainTheorem
 import PersistenceMechanics.RepresentationLimits
 
-/-! ## What Economy selects at fixed exposure
+/-! ## Selection and exposure
 
-The hazard law ranks geometric candidates. Using its winner requires
-actual survival selection. Register hazard and clock chart storage are
-different comparisons and have different competitors. -/
+Rank selection is now PM-1 Closure's zero-bit rule (`Vacuum.geometric_selects_e8`:
+one isometry class at the rank), not a least-rank survival comparison. The remaining
+Clock results concern reconstructing the period with one metadata level and the
+stored-gap alternatives. -/
 namespace E8Substrate
 open ImpedanceTerms
-namespace Vacuum
-
-/-- It suffices to survive at least as well as the geometric E8
-witness. The same multiplicative law must cover every rank. -/
-theorem economical_of_survival {s : Substrate} (F : ℕ → ℝ) (hpos : ∀ n, 0 < F n)
-    (hmul : ∀ m n, F (m+n) = F m * F n) (h1 : F 1 < 1)
-    (hw : F e8.n ≤ F s.n) : Economical s := by
-  intro t ht
-  apply le_trans _ (e8_economical_of_hazard F hpos hmul h1 t ht)
-  by_contra! h
-  rw [survival_geometric F hpos hmul, survival_geometric F hpos hmul s.n] at hw
-  exact (survival_dilutes (hpos 1) h1 h).not_ge hw
-
-end Vacuum
-
-/-- The hazard route to the existing Main theorem, including its
-Derived.parameters_forced conclusion. No least-rank input is needed. -/
-theorem Main.from_survival {s : Vacuum.Substrate} {Δ : ℕ} {q : Fin 5} {S : ClosedSurface}
-    (F : ℕ → ℝ) (hpos : ∀ n, 0 < F n) (hmul : ∀ m n, F (m+n) = F m * F n)
-    (h1 : F 1 < 1) (hw : F Vacuum.e8.n ≤ F s.n)
-    (h : Vacuum.Geometric s) (hs : Vacuum.SectorPostulates s)
-    (hc : Vacuum.ClockPostulates s Δ) (hg : Derived.SignaturePostulate q)
-    (hb : Derived.BoundaryPostulate S) :
-    ClaimBoundary.IsE8 s.A ∧ Δ = 43 ∧ Derived.derived s Δ q S = baseline ∧
-    impedance (Derived.derived s Δ q S) = geometricIndex := by
-  obtain ⟨ha, -, hd, hp, -⟩ := Main.persistence_selects h
-    (Vacuum.economical_of_survival F hpos hmul h1 hw) hs hc hg hb
-  exact ⟨ha,hd,hp,by rw [hp]; exact rfl⟩
 
 namespace Clock
 open PersistenceMechanics.ReversibleEncoding
