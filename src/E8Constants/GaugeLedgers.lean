@@ -25,8 +25,8 @@ With the minimal-refresh rule (one refresh per distinct required resource):
 
 The alternative that excludes the sterile reference from hypercharge's requirements gives
 `ResourceLedger.footprint15` and is disfavoured by the W mass at more than 3.1σ
-(`ResourceLedger.sterile_counted`). Premises: the minimal-refresh rule and the requirement
-table above, read from Papers III and V.
+(`ResourceLedger.sterile_counted`). That mass is a check and not the reason: the table is derived
+from one owner per job, clock cover and weak reach (`TableConsequences.assignment`, `end_to_end`).
 -/
 
 noncomputable section

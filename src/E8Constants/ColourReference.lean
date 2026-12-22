@@ -7,8 +7,8 @@ import E8Constants.GaugeLedgers
 # Colour reads the payload: the ledger `12η`
 
 `ColourChannels` reads the colour ledger as the payload of the coloured channels,
-`L₃ = 12η`, and lists as its remaining premise that colour links maintain the payload rather
-than the reference. The single-reference result supplies that.
+`L₃ = 12η`. This module shows why colour links maintain the payload and not the reference. It follows
+from the single-reference result.
 
 * `colour_reference_in_payload`: in a layout whose single reserved cell carries the lepton-doublet
   reference (selected in `SharedReference.reference_selected`), a reference that responds to

@@ -21,7 +21,7 @@ These are identities for root-direction moments. They do not by themselves prove
 rotation invariance of discretization corrections to the D₄ triangle gauge action:
 the corrections also depend on the triangle/link scheme and field derivatives.
 Indeed midpoint links admit rotated smooth U(1) fields with different O(h²) errors
-(see `LEAN-AUDIT-YANG-MILLS.md`). Neither a full gauge-action correction formula nor
+(SCOPE, Lorentz invariance). Neither a full gauge-action correction formula nor
 O(4) restoration in the quantum continuum limit is proved here.
 -/
 

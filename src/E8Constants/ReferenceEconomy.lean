@@ -4,7 +4,7 @@ import E8Constants.SharedReference
 /-!
 # Economy places the references; unbroken colour picks the lepton doublet
 
-`SharedReference` takes two premises: distinct reference types occupy distinct reserved cells, and
+`SharedReference` takes two inputs: distinct reference types occupy distinct reserved cells, and
 the weak and hypercharge refreshes both read the reserved reference. Both follow from Economy once
 the reserved cell is priced.
 
@@ -15,7 +15,7 @@ reference; any other sector needs a payload reference, costing `η > 0`.
 * `extra_cost`: the added reference cost of a reserved type `t` is `η · (3 - #served t)`.
 * `reads_reserved`: between reading the reserved cell (added cost `0`) and a payload reference
   (`η > 0`), the reserved cell is the unique cheapest read; so whenever `t` serves weak and
-  hypercharge, both read the reserved reference. This is the second premise, given this pricing.
+  hypercharge, both read the reserved reference. This is the second input, given this pricing.
 * `economy_unconstrained`: minimizing the added cost over all types selects `Q`, which serves all
   three sectors.
 * `colour_unbroken_iff`: a type with zero colour response is `L`, `e` or `ν`. A coloured reserved
@@ -25,7 +25,7 @@ reference; any other sector needs a payload reference, costing `η > 0`.
   (`SharedReference.reference_selected`) is then an independent check, and also excludes `Q`.
 
 **One cell, one type.** `cell_inj_of_content`: if each reserved cell holds one carrier state, whose
-type is a function of the cell, then the cell map is injective on types. This is the first premise.
+type is a function of the cell, then the cell map is injective on types. This is the first input.
 -/
 
 noncomputable section

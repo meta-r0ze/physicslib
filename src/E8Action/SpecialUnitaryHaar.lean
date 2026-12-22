@@ -17,7 +17,6 @@ closed subgroup `SU(N)` (`det = 1`) to the same argument. This file supplies it.
 * `suN_gibbs`: PM's D₄ survival weight normalizes product Haar measure on `SU(N)`
   link configurations to a probability measure.
 
-This closes the "`SU(N)` is not constructed" caveat of `YANG-MILLS-STATUS.md`.
 It does not select `SU(N)` from the postulates; the gauge group remains an input.
 -/
 

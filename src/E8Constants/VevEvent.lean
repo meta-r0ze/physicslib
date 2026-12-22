@@ -5,7 +5,7 @@ import E8Action.LinkExpansion
 /-!
 # The VEV is read from an event, and events happen only on spatial hops
 
-`VevReadout` reduced the noise divisor to one premise: the VEV's normalized readout puts no weight
+`VevReadout` reduced the noise divisor to one question: whether the VEV's normalized readout puts any weight
 on the reference's time axis. A normalized law with weight `w₀` there reads `(1 − w₀) Y/3`, so
 `w₀ = 0` gives the divisor `3` and the uniform four-axis law gives `4`. This module derives
 `w₀ = 0` from the event principle already used for depth (`DepthEvents.no_event_no_advance`:
@@ -23,7 +23,7 @@ nothing is registered without an event).
   prior law. The uniform four-axis reading `Y/4` would need the time comparison to fire, which
   exact repair forbids.
 
-Premise: the VEV is read from a comparison that registers (an event), the same event principle as
+Rests on one reading: the VEV is read from a comparison that registers (an event), the same event principle as
 `DepthEvents`. Together with `VevReadout`, both correction factors of the VEV now rest on exact
 repair, one repair (`PersistenceClosures.one_repair`) and this event principle.
 -/

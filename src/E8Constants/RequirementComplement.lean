@@ -19,7 +19,7 @@ coupling the whole footprint (`GaugeLedgers.footprint_from_rule`). The complemen
   clock row and nothing else, then hypercharge refreshes exactly `GaugeLedgers.reqY`: the spatial
   rows, the wires and all sixteen payloads, including the sterile one.
 * `hyper_ledger`: hence `129 + 5 + 16η`. The wires and the payloads, including `ν_R`, are not
-  separate premises: they are what is left once weak has its row.
+  separate inputs: they are what is left once weak has its row.
 
 **Colour routes per channel.** Colour has no frame-stored reference (`ColourReference`: the reserved
 cell is colourless), so there is no shared resource to refresh once; each channel's colour state can
@@ -30,8 +30,9 @@ none it fixes:
 
 The asymmetry between weak (one shared resource) and colour (one per channel) is therefore whether
 the sector's frame is stored in the reference.
-Premises: the electroweak pair covers the phase's resources once each; weak's refresh is confined to
-the reference row; a sector without a stored reference restores each moved channel separately.
+Rests on: the electroweak pair covers the phase's resources once each, and weak's refresh is confined
+to the reference row (both supplied by `TableConsequences.assignment`; SCOPE, Local resource
+ownership). A sector without a stored reference restores each moved channel separately.
 -/
 
 noncomputable section

@@ -4,7 +4,7 @@ import Mathlib.Tactic
 /-!
 # Site reflection of the D₄ lattice: no triangle crosses the plane
 
-The geometric half of Osterwalder–Seiler reflection positivity (`YANG-MILLS-STATUS.md`, item 2)
+The geometric half of Osterwalder–Seiler reflection positivity
 needs a reflection that maps PM's lattice to itself and splits its action into two reflected
 halves. The site reflection `θ : x₀ ↦ −x₀` does both.
 

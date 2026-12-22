@@ -3,11 +3,11 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Measure.OpenPos
 
 /-!
-# The winding-sector weights are positive: what `θ = 0` still needs
+# The winding-sector weights are positive
 
 `VacuumModulus.strict_modulus` makes `θ = 0` the unique least-cost vacuum once the trivial winding
 sector and the unit winding sector both have positive weight (`w₀ > 0`, `w₁ > 0`). This module
-derives those two positivity premises from persistence plus one geometric fact.
+derives both from persistence plus one geometric fact.
 
 **Persistence.** Every history of the gauge links has finite cost, so its survival weight
 `exp(−β S)` is strictly positive (`β ≥ 0`, `S ≥ 0`: PM's D₄ action, `LatticeGibbs`, with the
@@ -23,14 +23,14 @@ over the sector's histories:
   histories, `‖Z(θ)‖ < Z(0)` for every `θ ≠ 0` in `(−π, π]`, so `θ = 0` is the unique least-cost
   vacuum (`VacuumModulus.strict_modulus`).
 
-**The geometric premise that remains.** Each of the sectors `0` and `1` contains a nonempty open
+**The geometric fact.** Each of the sectors `0` and `1` contains a nonempty open
 set of link histories. For a lattice topological charge that is locally constant on its domain of
 definition (the standard construction on admissible fields), every nonempty sector has nonempty
-interior, so the premise reduces to the existence of a unit-winding history on the region. That
-existence is lattice gauge geometry; the admissible set it lives in is an input (below).
+interior, so this reduces to the existence of a unit-winding history on the region. That
+existence is checked by the certificate in `UnitTransferWitness`. The admissible set is below.
 
 * `chargeSector_open`, `theta_zero_admissible`: a charge that is continuous (locally constant) on
-  an open admissible set has open sectors, so the premise becomes "some admissible history has
+  an open admissible set has open sectors, so the fact needed becomes "some admissible history has
   charge `1`". Without an admissible set there are no integer sectors at all: the SU(N) link space
   is connected and every lattice pure gauge is gauge-equivalent to the identity
   (`E8Action.MassGap.SlabGeometry`: time is an open path, no winding cycle).
@@ -39,7 +39,7 @@ existence is lattice gauge geometry; the admissible set it lives in is an input 
 Phillips–Stone, Commun. Math. Phys. 103 (1986)) is defined on every field outside an
 *exceptional* set of measure zero, is an integer, and does not change under deformations that
 avoid that set. So `Adm` = the non-exceptional fields: open, of full measure, with `Q` locally
-constant, which are exactly the premises above. A hard plaquette bound (Margin) is not needed, and
+constant, which is exactly what is needed above. A hard plaquette bound (Margin) is not needed, and
 would conflict with `E8Action.Admission` (a local, conserving, priced factor is admitted unless a
 persistence reason excludes it; the repair cost `1 − cos` is finite on every plaquette). For
 `U(1)` the exceptional fields are those with some plaquette at `−1`, exactly where the least-cost
@@ -57,7 +57,7 @@ of a non-exceptional history of charge `1` (every integer sector is nonempty on 
 region; the substrate is unbounded).
 
 With quark masses, `ThetaBarSelection` applies the same weights to `θ̄ = θ − arg det M`, so no
-sector-exchange (Hermiticity) premise is needed for `θ̄ = 0`.
+sector-exchange (Hermiticity) argument is needed for `θ̄ = 0`.
 -/
 
 noncomputable section
@@ -115,7 +115,7 @@ theorem theta_zero_unique [TopologicalSpace Ω] [μ.IsOpenPosMeasure] {β : ℝ}
 
 A lattice topological charge is defined on an **admissible** set of histories (every plaquette
 within a fixed bound of the identity; Lüscher's construction), open in the full history space, and
-is locally constant there. Its sectors are then open, so the open-set premise above reduces to:
+is locally constant there. Its sectors are then open, so the open-set condition above reduces to:
 each of the charges `0` and `1` is taken by some admissible history. -/
 
 /-- The histories of charge `n`: admissible histories `x` with `Q x = n`. -/

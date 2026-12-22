@@ -4,7 +4,7 @@ import E8Constants.VacuumWeight
 /-!
 # Closures by persistence
 
-Five premises left open by the reference chain, each settled by asking what persists.
+Five questions left by the reference chain, each answered by asking what persists.
 
 **Exact restoration, from Finiteness (partial).** `finite_restorer_exact`: on a finite state space
 with the discrete topology, a restorer under which every state converges to the reference state
@@ -14,7 +14,7 @@ real-linear restorer **is** proved, in Paper II: an operational encoding law
 `encode (f s) = (id − K)(encode s)` on a spanning encoding forces `K` nilpotent and
 `E8Action.FiniteRestorationBridge.finite_restoration_gain_trace`/`convergent_gain_trace` give
 `trace K = finrank V`. So `ReferenceRestoration.finite_restore_trace` (the `V = ℝ × ℂ` case,
-trace `3`) is its instance; the encoding law is the remaining premise, not the bridge.
+trace `3`) is its instance. The encoding law is an input.
 
 **The link's charge, from covariance.** The restoring term pairs the regulator (charge `a`) with the
 displacement it cancels (charge `b`). Under a phase action it changes by `exp(iθ(a+b))`.
@@ -31,9 +31,8 @@ from `Re Z`**. `abs_not_unique` gives positive weights (on `{−1, 1}` only) for
 `‖Z(π)‖ = Z(0)`; once the trivial sector is weighted the modulus decides too
 (`VacuumModulus.strict_modulus`), and `WindingWeights` derives that weight.
 `strict_selects_zero` records the selection step: a least-cost `θ` under a strict inequality is `0`.
-Premise: `θ̄` is a vacuum variable the selection acts on. `θ̄ = θ` via Hermitian masses
-(`HermitianMass`, `WallParityExchange`) is no longer needed: with the chiral-anomaly premise the
-selection lands on `θ̄ = 0` for any mass phase (`ThetaBarSelection`).
+This reads `θ̄` as a vacuum variable that selection acts on. The full result, `θ̄ = 0` for any mass
+phase, is `ThetaBarSelection`.
 
 **One repair, from persistence and Economy.** `one_repair`: an unmaintained state does not persist,
 so the repair count is positive, and Economy takes the least such count, `1`. This fixes the count
@@ -124,7 +123,7 @@ theorem strict_vafa_witten (S : Finset ℤ) (w : ℤ → ℝ) (hw : ∀ n, 0 ≤
       subst this; simp at hk; exact hne hk.symm
     simpa using (mul_lt_mul_of_pos_left hc hpos)
 
-/-- **`Re Z` is not `|Z|`.** Unit weights on the windings `{-1, 1}` satisfy the premises of
+/-- **`Re Z` is not `|Z|`.** Unit weights on the windings `{-1, 1}` satisfy the hypotheses of
 `strict_vafa_witten`, yet `‖Z(π)‖ = Z(0)`: the modulus does not single out `θ = 0`. Uniqueness of
 the physical vacuum needs the cost to be read from `Re Z`, or stronger support assumptions. -/
 theorem abs_not_unique :

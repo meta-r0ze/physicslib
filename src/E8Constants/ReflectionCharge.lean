@@ -5,8 +5,8 @@ import E8Constants.BudgetReadout
 /-!
 # The reflection charge rate `c`
 
-`PersistentGain` left the rate `c` at which reflected load is charged to the scalar ledger open
-("Deriving `c` remains open"). With the budget's readout (`BudgetReadout`) and Paper II's
+`PersistentGain` leaves free the rate `c` at which reflected load is charged to the scalar ledger.
+With the budget's readout (`BudgetReadout`) and Paper II's
 response scaling, it is fixed.
 
 * `reflected_response`: a reflected amplitude `√R · ψ` has comparison response `R` times that of
@@ -23,7 +23,7 @@ response scaling, it is fixed.
   every label carries the same gain (`RegulatoryMaximin`), so each reflects the same fraction `R` of
   its equal share `B/N`; over `N` labels that is `R·B`, the fraction of the complete repair.
 
-Premises: what is reflected is a fraction of the complete repair's displacement (by
+Rests on two readings: what is reflected is a fraction of the complete repair's displacement (by
 `labels_sum_to_whole`, the same as every label reflecting its share at the common gain), and it is
 restored by the same kind of repair, read out in the same unit. The second
 needs no new rule: the reflected part is a displacement in the same space, and

@@ -8,7 +8,7 @@ import E8Constants.GaugeReadoutWeights
 # Gauge group factors from the event-priced D₄ action
 
 `GaugeStiffness` takes `β = c₀W` and Paper II's Abelian normalization `g² = 1/(2β)` for every
-sector and leaves the non-Abelian group factor as part of its premise. Here the triangle
+sector and leaves the non-Abelian group factor open. Here the triangle
 holonomies of any unitary link family are priced by Paper II's common readout event
 (`CommonResponse.stateFlag`, toll and repair length `m`, `W` refreshes), with the reference
 carrier sampled uniformly over the `N` basis carriers, and summed with the D₄ per-volume

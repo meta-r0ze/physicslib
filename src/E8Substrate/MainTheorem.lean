@@ -20,7 +20,7 @@ and the index, read as net transitions per cycle, is
 `43π + 2 + 334/(32³·5·172) + 1/(31·6·43²) − 1/167 − 2/43 ∈ (137.035999212381397211, …213)`.
 
 The meaning of each term (Capacity, Map, Toll, Margin, Protocol, Governor) is established by the
-supporting modules; see `E8-SUBSTRATE-VALUES.md` for the map from term to theorem.
+supporting modules; see `OVERVIEW.md` for the map from term to theorem.
 -/
 
 namespace E8Substrate.Main

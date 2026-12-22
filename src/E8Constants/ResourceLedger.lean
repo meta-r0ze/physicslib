@@ -16,14 +16,15 @@ work (Economy); dropping a distinct required resource loses a distinction (Conse
 `DefectDescription.description_minimal`).
 
 * `ledger_shared`: if every channel maps to one resource `r`, the ledger is `w r` however many
-  channels use it. For SU(2) the resource is the clock row, `w = Δ = 43`: `GaugeStiffness`'s
-  premise `W = Δ` follows.
+  channels use it. For SU(2) the resource is the clock row, `w = Δ = 43`, which is
+  the workload `W = Δ` of `GaugeStiffness`.
 * `ledger_per_channel`: if channels map injectively to resources of weight `η`, the ledger is
   `(number of channels) · η`. For colour, `12η` (`ColourChannels`).
 * `su2_ledger`, `colour_ledger_rule`: the two instances with Paper V's channel table.
 
-The sterile channel 16 is Paper V's locked reference. Whether its capacity counts in the
-footprint is decided by the W mass: `sterile_counted` shows that dropping it (`15η` payload)
+The sterile channel 16 is Paper V's locked reference. Its capacity counts in the footprint because it
+falls to hypercharge as the complement (`TableConsequences.sterile_included`). The W mass is a check:
+`sterile_counted` shows that dropping it (`15η` payload)
 moves `m_W` below `80.3268` GeV, more than 3.1σ under the direct world average, while the
 counted footprint (`WMassTest`) is within 1.3σ. The sterile channel's capacity persists in the
 footprint as the reference it holds.

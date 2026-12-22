@@ -5,9 +5,9 @@ import E8Constants.GaugeGroupFactor
 /-!
 # Reference stiffness from the event-priced D₄ continuum limit
 
-`ReferenceCharge` takes as premise that a refresh's stiffness is the comparison response of
+`ReferenceCharge` takes as given that a refresh's stiffness is the comparison response of
 its reference carrier, and then shows the lepton-doublet reference gives the manuscript weak
-fraction. Paper II's `ReferenceSampling` now derives that premise from the gauge action:
+fraction. Paper II's `ReferenceSampling` derives that from the gauge action:
 if a sector's `W` refreshes read the orthonormal reference states `E`, the event-priced D₄
 density converges to `(toll·m·W/(4r)) Σ‖F E‖²_F`, and in generator components this is the
 reference trace `κ_R = tr(Eᴴ TᵃTᵃ E)` times `g²`.

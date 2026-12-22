@@ -4,7 +4,8 @@ import E8Substrate.Impedance
 namespace E8Substrate
 
 /-- End-to-end conditional result. The schedule determines the period; all
-other architectural integers and the impedance law remain model inputs. -/
+other architectural integers and the impedance law are taken as given here.
+`Derived.parameters_forced` supplies the integers and `Vacuum.vacuum_selects` the full chain. -/
 theorem schedule_impedance_bounds {Δ : ℕ}
     (encode : Fin 32 → Fin Δ) (hinj : Function.Injective encode)
     (advance : Equiv.Perm (Fin Δ)) (active : Finset (Fin Δ))

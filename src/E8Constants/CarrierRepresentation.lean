@@ -5,7 +5,7 @@ import E8Constants.RequirementTable
 # The channel representation from Paper I's carriers
 
 Paper III took the representation content of a generation (`Q, u, d, L, e, ν` with multiplicities
-`6, 3, 3, 2, 1, 1`) as a premise. Paper II identified the actual carriers: each nontrivial D₄ glue
+`6, 3, 3, 2, 1, 1`) as an input. Paper II identified the actual carriers: each nontrivial D₄ glue
 class has eight minimal vectors (`E8Action.CarrierEvents.carrier_card`). In the vector class these
 are `±2eᵢ`, four axes with two signs each: the `(4, 2)` of Pati–Salam's `SU(4) × SU(2)`, with
 lepton number as the fourth "colour".
@@ -27,7 +27,7 @@ lepton number as the fourth "colour".
   insertion of a link of unit charge, not a separate reading (`carrier_table`,
   `carrierCharges_yukawa`).
 
-Premises: both domain-wall sectors use a class carried to the vector class by triality (any
+Rests on three readings. Both domain-wall sectors use a class carried to the vector class by triality (any
 nontrivial class is, keeping the roots: `E8Substrate.ChannelSymmetry.class_to_vector`; and all
 three classes are admitted, `E8Action.ClassAdmission`), the sign is the doublet index (the only
 move keeping a carrier's axis, `CarrierActions.same_axis_iff`, so the refresh that moves the
@@ -37,10 +37,10 @@ and a carrier lies on exactly one axis (`one_axis`), so the reference singles ou
 (`ReferenceAxis`). Which axis that is breaks `SU(4)` to colour
 times lepton number; a natural reading is the temporal axis, whose clock SU(2) refreshes.
 
-So this module's premises are three, and they are the only inputs to the charge table: the
+These three are the only inputs to the charge table (SCOPE, Representation content): the
 triality carry of both sectors to the vector class, the sign as the doublet index, and the
 reserved axis. The lepton charge `−1` is the normalization of `bl_traceless`, and the unit link is
-`SectorLinks`. `Hypercharge`'s flux and Yukawa conditions are consequences, not further premises
+`SectorLinks`. `Hypercharge`'s flux and Yukawa conditions are consequences, not further inputs
 (`carrierCharges_flux`, `carrierCharges_yukawa`).
 -/
 
@@ -133,7 +133,7 @@ theorem carrierCharges_yukawa (a b h : ℚ) : Hypercharge.Yukawa (carrierCharges
 
 /-- **The carrier table is the standard table.** Tracelessness over the four axes with the forced
 lepton charge (`bl_traceless`) and one unit of link charge give exactly `Hypercharge.standard`.
-No Yukawa-invariance premise is used. -/
+Yukawa invariance is not assumed. -/
 theorem carrierCharges_eq_standard (a b : ℚ) (htr : 3 * a + b = 0) (hl : b = -1) :
     carrierCharges a b 1 = Hypercharge.standard := by
   obtain ⟨ha, -⟩ := bl_traceless a b htr hl

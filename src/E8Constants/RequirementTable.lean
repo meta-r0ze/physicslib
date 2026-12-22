@@ -14,13 +14,13 @@ hypercharges forced by flux, one unit link and a neutral sterile channel
   triplet.
 * `active_column`: a channel couples to the active temporal boundary exactly when its type is an
   SU(2) doublet, the states the weak links act on (left-handed sector, `LinkMass`).
-* `hyper_column`: for any charges satisfying the forcing premises, a channel carries nonzero
+* `hyper_column`: for any charges satisfying the forcing conditions, a channel carries nonzero
   hypercharge exactly when it is not the sterile channel 16. Hypercharge's requirement is these
   fifteen plus the sterile reference against which flux is measured: all sixteen payloads.
 
-The ledgers of `GaugeLedgers` then depend only on representation data already in Paper III and
-on one stated premise: the sterile channel is the flux reference (Paper V), which the W mass
-supports (`ResourceLedger.sterile_counted`).
+The ledgers of `GaugeLedgers` then depend only on representation data already in Paper III. The
+sterile channel falls to hypercharge as the complement of weak's row
+(`TableConsequences.sterile_included`). The W mass agrees (`ResourceLedger.sterile_counted`).
 -/
 
 namespace E8Constants.RequirementTable

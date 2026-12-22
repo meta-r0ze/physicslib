@@ -5,7 +5,7 @@ import E8Constants.CarrierRepresentation
 # The reference singles out the lepton axis
 
 `CarrierRepresentation` reads the vector-class carriers `±2eᵢ` as the `(4, 2)` of `SU(4) × SU(2)`
-and takes as a premise that one of the four axes is the lepton axis, which breaks `SU(4)` to colour.
+and needs one of the four axes to be the lepton axis, which breaks `SU(4)` to colour.
 The reserved reference supplies the axis.
 
 * The reserved cell holds one carrier state (`ReferenceEconomy.cell_inj_of_content`), and every
@@ -22,20 +22,20 @@ The reserved reference supplies the axis.
   makes the charge equal on the three colour axes, which `CarrierRepresentation.bl_traceless`
   previously read off the colour interpretation. So the hypercharge generator is the reference
   axis's consequence, not a separate choice, and `PacketGaugeActions` needs neither the colour
-  subgroup nor the `U(1)` direction as a premise.
+  subgroup nor the `U(1)` direction as an input.
 * `skipped_maintenance_fails`: with a drift `d > 0` per update and no repair, the displacement
   exceeds any tolerance after finitely many updates. The reference's maintenance is required work,
   not optional: skipping it does not persist.
 
-What is still a premise is the weak `SU(2)`. The discrete half holds: the sign flip is the only
-move between the two carriers on one axis (`CarrierActions.same_axis_iff`), so a refresh that keeps
-the reference's axis acts on the sign pair. That the action on the pair is the continuous `SU(2)`
-is the continuous completion and is named in SCOPE.
+The weak `SU(2)` comes from the same axis. The sign flip is the only move between the two carriers on
+one axis (`CarrierActions.same_axis_iff`), so a refresh that keeps the reference's axis acts on the
+sign pair. `WeakPair.comm_is_third` and `transport_form` show that its moves close on `su(2)`, reading
+each member of the pair as a record with its own phase.
 
 The persistence reading: a maintained reference vector is refreshed against every symmetry that
 moves it and needs nothing for those that fix it. Its axis is the lepton axis by definition, the
-three others are colour, and the premise "one axis is the lepton axis" becomes "the reserved cell
-holds one carrier state".
+three others are colour, and "one axis is the lepton axis" becomes "the reserved cell holds one
+carrier state".
 -/
 
 noncomputable section

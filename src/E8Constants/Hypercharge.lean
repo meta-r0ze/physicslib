@@ -12,8 +12,8 @@ charge removes the freedom (`charges_forced`). No geometric numerator is chosen 
 (`carrierCharges_flux`) and the Yukawa balance is the statement that the link carries one unit of
 charge (`carrierCharges_yukawa`). With the forced lepton charge of `bl_traceless`, the table here
 is the carrier table. The literal `standard` is the Standard Model test target
-for `carrierCharges_eq_standard`. What stays a premise is the representation
-content (one generation with a sterile singlet) and the three carrier premises listed in
+for `carrierCharges_eq_standard`. The inputs are the representation
+content (one generation with a sterile singlet) and the three carrier readings listed in
 `CarrierRepresentation`.
 -/
 

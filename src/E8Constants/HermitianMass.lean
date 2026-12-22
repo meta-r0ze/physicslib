@@ -17,7 +17,7 @@ complex phases must sit in flavor mixing while the strong-CP combination
 `θ̄ = θ − arg det(M_u M_d)` stays real. Paper IV's `CKM.ckm_det` shows complex mixing with a
 real determinant is possible. This module supplies the mass-matrix side.
 
-Premise (sector exchange). The two D₄ sectors are copies of the same lattice (Paper I's
+Assumption of this route (sector exchange). The two D₄ sectors are copies of the same lattice (Paper I's
 `d4d4`); nothing in the substrate distinguishes them, only the vacuum's choice of which side of
 the domain wall holds the left-handed states. An update coefficient that persists must then be
 invariant under exchanging the sectors. Exchange maps the inter-sector link matrix `M`
@@ -35,9 +35,7 @@ invariant under exchanging the sectors. Exchange maps the inter-sector link matr
 Which of `θ = 0` and `θ = π` persists is `VacuumWeight`'s question: the persistent vacuum is
 `θ = 0` (`VacuumWeight.theta_zero_maximal`, `theta_pi_costlier`), and with Hermitian positive link
 masses `θ̄ = 0`.
-Remaining premise: sector-exchange invariance of the link coefficients. For `θ̄` alone this route
-is superseded: `ThetaBarSelection` gives `θ̄ = 0` for any mass phase from the chiral-anomaly
-premise. Hermitian links still matter for `cp_with_hermitian` (CP violation in mixing).
+`ThetaBarSelection` gives `θ̄ = 0` for any mass phase and does not need this assumption. Hermitian links still matter for `cp_with_hermitian` (CP violation in mixing).
 -/
 
 noncomputable section

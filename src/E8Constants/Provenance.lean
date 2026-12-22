@@ -4,8 +4,7 @@ import Lean
 /-!
 # Constant provenance — the degrees-of-freedom ledger
 
-The force of the PM result rests on **how many headline constants are predictions vs
-comparisons**. This module labels each canonical constant by where it comes from, and points at the
+This module labels each canonical constant by where it comes from, and points at the
 actual declaration (a `Lean.Name`, so a non-existent reference fails to compile, and the table is
 genuinely checked):
 
@@ -14,12 +13,12 @@ genuinely checked):
   normalization, or an independent dressing);
 * `anchor` — an external unit / measured input.
 
-The point of the ledger: the *only* anchor is the electron mass; every other headline constant is
-derived or a named conditional. So the comparison is not a fit — there is one dimensionful input and
-a fixed integer substrate behind the dimensionless predictions.
+The only anchor in this table is the electron mass, which sets the unit. Every other row is derived
+or a named conditional. The conditions still open are listed in SCOPE, and `e8p` shows the basis of
+each row.
 
 (The companion comparison-level hypotheses — matching law, physical measure, state space — are
-listed in the module `TODO.md` files; here we label the constants they act on.)
+listed in SCOPE; here we label the constants they act on.)
 -/
 
 noncomputable section

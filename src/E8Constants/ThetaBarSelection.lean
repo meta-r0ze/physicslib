@@ -9,14 +9,13 @@ import E8Constants.HermitianMass
 step needs a unique least-cost update (`exchange_fixed_of_unique`), which fails for continuous
 tie families (`ParticleTransfer.ReferenceSelection`).
 
-With quarks the second step is not needed. The vacuum phase `θ` is what persistence selects (the
-premise `VacuumModulus` already uses), and the winding weights it selects from carry the quark
-mass phase:
+With quarks the second step is not needed. Persistence selects the vacuum phase `θ`, and the
+winding weights it selects from carry the quark mass phase.
 
-**Premise (chiral anomaly).** Write `α = arg det(M_u M_d)`. A history of winding `n` carries the
-mass phase `e^{−inα}` times a nonnegative weight `w n` computed with the masses made real and
-positive. On the substrate this is derived with the winding read as the transfer count
-(`E8Transfer.WallTransfer`): chirality changes only by carriers moving between the two walls
+**The mass phase (derived, `E8Transfer.WallTransfer`).** Write `α = arg det(M_u M_d)`. A history of
+winding `n` carries the mass phase `e^{−inα}` times a nonnegative weight `w n` computed with the
+masses made real and positive. The winding is the number of carriers a history moves between the
+two walls, and three facts give the phase: chirality changes only by carriers changing walls
 (Conservation, `chirality_change`); a flavor-blind background moves the same number `n` in every
 flavor (`flavor_blind_transfer`); and fermion statistics make the amplitude of those moves through
 `M` carry `(det M)ⁿ`, phase `n·arg det M` (`history_factor`, `FermionFlip.winding_phase`). With real
@@ -30,10 +29,11 @@ integer charge on invertible histories (`SubstrateCharge`), so Lüscher's charge
 * `thetaBar_least_cost`, `thetaBar_selected_zero`: in terms of `HermitianMass.thetaBar`, every
   vacuum with `θ̄ ≠ 0` costs strictly more, and the selected one has `θ̄ = 0`.
 
-So `θ̄ = 0` holds for any invertible `M_u, M_d`, Hermitian or not; the uniqueness premise of
-`SectorExchange` is no longer on the strong-CP path. The weights' positivity is
-`WindingWeights.theta_zero_admissible`. In the Standard Model this relaxation is the axion's job;
-here it is the persistence selection of the vacuum phase.
+So `θ̄ = 0` holds for any invertible `M_u, M_d`, Hermitian or not. The weights' positivity is
+`SubstrateCharge.theta_zero_substrate`. In the Standard Model this relaxation is the axion's job.
+
+Still open (SCOPE, Winding support): that survival acts on the size of this weighted sum, and a Lean
+proof that a unit-winding history exists. A computer certificate covers it (`UnitTransferWitness`).
 -/
 
 noncomputable section

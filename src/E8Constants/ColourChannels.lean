@@ -23,8 +23,8 @@ SU(2) from the clock row. This module asks what colour links act on.
 
 So the two non-abelian sectors refresh different resources: SU(2) the clock (the chiral sector
 carries the arrow of time), SU(3) the coloured payload (vector-like, independent of time
-orientation). Deriving that assignment from the update is the remaining premise; with it, the
-weak premise `W = Δ` of `GaugeStiffness` and the colour ledger are one statement.
+orientation). `ColourReference` and `TableConsequences.assignment` derive that assignment, so the
+weak workload `W = Δ` of `GaugeStiffness` and the colour ledger are one statement.
 -/
 
 noncomputable section

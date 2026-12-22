@@ -18,10 +18,10 @@ chirality is `right f − left f`.
   fermionic amplitude by `(det M)ⁿ` (`FermionFlip.flip_amplitude`), whose phase is `e^{i n arg det M}`
   (`FermionFlip.winding_phase`).
 
-So the premise of `E8Constants.ThetaBarSelection` (a winding-`n` history carries the mass phase
-`n · arg det M` times a nonnegative weight) holds with the winding read as the substrate's own
-transfer count `n`. What remains imported is only the identification of that count with the
-lattice topological charge (Lüscher), which `WindingWeights` uses to make the sectors open.
+So a winding-`n` history carries the mass phase `n · arg det M` times a nonnegative weight, with the
+winding read as the substrate's own transfer count `n`. `E8Constants.ThetaBarSelection` uses this.
+`SubstrateCharge` shows that the count is locally constant, so Lüscher's lattice charge is needed only
+to identify it with the usual topological charge.
 -/
 
 noncomputable section

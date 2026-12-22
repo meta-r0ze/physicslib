@@ -6,7 +6,7 @@ import Mathlib.Analysis.Complex.Basic
 /-!
 # The Osterwalder–Seiler kernel is positive definite
 
-Reflection positivity of a Wilson-type lattice measure (`YANG-MILLS-STATUS.md` item 2) rests on
+Reflection positivity of a Wilson-type lattice measure rests on
 one kernel inequality: across a reflection plane, the action contributes a factor
 `exp(β Re tr(Φ Ψᴴ))` with `Φ` a product of links on one side and `Ψ` the reflected product. The
 needed fact is that this kernel is positive definite for `β ≥ 0`:

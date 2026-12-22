@@ -36,7 +36,7 @@ phase only if `43 ∣ n`, so it has at least `Δ = 43` handoffs, and the clock c
 
 The handoff probability is the coupling `α`: a node's through weight is its conductance in units of
 one open channel (`HandoffAdmittance.node_current`, `through_eq_conductance`), which is the node
-admittance `1/Z_geo = α` (`handoff_from_conductance`). Remaining premise: the residual factor
+admittance `1/Z_geo = α` (`handoff_from_conductance`). Still open (SCOPE, Gravity handoff interpretation): the residual factor
 `16 − 2/3 − α` (its `2/3` read as the boundary's colour-axis charge quanta,
 `BoundaryStorage.storage_is_charge_quantum`).
 -/

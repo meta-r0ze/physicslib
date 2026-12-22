@@ -7,7 +7,7 @@ import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Tactic
 
 /-! Clock-equivariant full-alphabet coding on the actual 4 × 43 phase grid.
-Adapted from Claude's grid-sufficiency proof; the grid and update are imported
+The grid and update are imported
 from ReferenceCapacity so necessity and sufficiency concern the same objects.
 This is a choice-based existence result, with no encoding-cost or locality bound. -/
 namespace E8Constants.General.ReferenceCapacity.GridEncoding

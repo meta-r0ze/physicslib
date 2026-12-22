@@ -4,8 +4,8 @@ import Mathlib.LinearAlgebra.Determinant
 /-!
 # The many-flavor flip amplitude is the determinant
 
-Part of the substrate version of the chiral-anomaly relation (`E8Constants.ThetaBarSelection`'s
-premise): a unit winding flips one zero mode per flavor, and the amplitude that does it carries
+Part of the substrate version of the chiral-anomaly relation (used by
+`E8Constants.ThetaBarSelection`): a unit winding flips one zero mode per flavor, and the amplitude that does it carries
 `det M`.
 
 Carriers are fermions (`CarrierStatistics.exchange_is_minus_one`): an amplitude for `n` carriers

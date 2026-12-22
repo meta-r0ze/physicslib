@@ -4,7 +4,7 @@ import E8Constants.RepairBudget
 /-!
 # The reference's real drift family under Paper II's reset response
 
-Paper II's `RestorationResponse` (Codex) derives the comparison response of any exact unitary
+Paper II's `RestorationResponse` derives the comparison response of any exact unitary
 reset and warns that its trace theorem counts *complex* coordinate modes, while Paper III's
 reference tangent has *three real* directions inside two complex modes. This file evaluates the
 response on the actual reference tangent of the coherent restorer (`CoherentBudget`) and shows
@@ -24,7 +24,7 @@ which count the response sees.
 So under the common response, the budget's "one unit per restored direction" is "one direction's
 response per unit drift test", and the test family has to be the real drift directions (the
 electroweak drifts, `RepairBudget.drift_covers_neighborhood`), not the complex coordinates.
-Premises (as Codex's note says): that the maintained disturbance family is the real drift
+Premises: that the maintained disturbance family is the real drift
 family, unit-normalized per test, and that the budget is this summed response in units of one
 test. This is a net-response readout; it is not a primitive event ledger
 (`RestorationResponse.roundtrip_instruction_price`).

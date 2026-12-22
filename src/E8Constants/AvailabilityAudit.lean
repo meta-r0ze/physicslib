@@ -5,7 +5,7 @@ import Mathlib.Tactic
 /-!
 # Availability measures and event semantics on the actual phase grid
 
-Integrated from Claude's availability audit. Counterexamples
+The counterexamples
 concern the stated measure/encoding models, not all substrate postulates.
 
 Uses `Grid`, `gridTick`, `gridUpdate` from `E8Constants.General.ReferenceCapacity` and `cD4`

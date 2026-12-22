@@ -5,7 +5,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic
 
 /-!
-# Two-system entanglement and no-signalling
+# Entanglement, no-signalling and Bell violation
 
 The measurement construction (`E8Action.Measurement`) gives one system and one apparatus. This
 module extends it to **two** systems: a joint two-qubit state space, an **entangled** Bell state
@@ -16,7 +16,7 @@ with perfect correlations, and the fact that it is not a product state.
 * `singlet_normalized` — `‖singlet‖² = 1`.
 * `singlet_anticorrelated` — measuring both qubits in the `Z` basis gives **opposite** outcomes
   (`P(0,1) = P(1,0) = 1/2`, `P(0,0) = P(1,1) = 0`): a maximal correlation.
-* `singlet_not_product` — the Bell state is **entangled** (not a product state).
+* `singlet_not_product` — entangled. `no_signalling_singlet`, `chsh_violates` — no signal, yet `2√2 > 2`.
 -/
 
 noncomputable section

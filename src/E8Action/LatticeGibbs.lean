@@ -6,7 +6,7 @@ import Mathlib.MeasureTheory.Measure.WithDensity
 /-!
 # A lattice quantum measure from PM's survival weight
 
-`YANG-MILLS-STATUS.md` item 1 asks for a finite-volume lattice measure `Z⁻¹ exp(−β S) dν`. PM's
+This module builds the finite-volume lattice measure `Z⁻¹ exp(−β S) dν`. PM's
 survival law weights a configuration of cost `S` by `exp(−β S)` (`PersistenceSelection`). On a
 finite region that weight is a valid Gibbs density, because PM's action is bounded.
 

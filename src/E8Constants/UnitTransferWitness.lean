@@ -13,7 +13,7 @@ inequality and sign check on `B = Qᴴ H Q`.
 * `theta_zero_of_certificates`: so `theta_zero_substrate` holds with its four count hypotheses
   replaced by two certificates.
 
-**External premise** (the only numerical input). For the two Wilson kernels of
+**External certificate** (the only numerical input). For the two Wilson kernels of
 `tools/unit_transfer_certificate.py` (`L = 3`, the trivial history and the unit history
 `(n₁₂, n₃₄) = (1, −1)`, dimension `324`), there are `Q₀`, `Q₁` with `Bᵢ = Qᵢᴴ H Qᵢ` strictly
 row-dominant, with `162` and `163` negative diagonal entries. The script checks these inequalities
@@ -33,7 +33,7 @@ the `site × spin` Kronecker order; `H = (1 ⊗ γ₅) D` row block by row block
 exact `exp(2πi f)` balls. The site ordering (`ravel_multi_index`) is a permutation `P`, and it does
 not matter: if `B = Qᴴ (P H Pᴴ) Q` then `B = (PᴴQ)ᴴ H (PᴴQ)`, the same `B`, so the certificate
 transfers unchanged.
-The vacuum-selection premise of `ThetaBarSelection` stays separate.
+That survival selects by the weighted sum is separate (SCOPE, Winding support and vacuum action).
 -/
 
 noncomputable section

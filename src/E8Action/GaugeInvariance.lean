@@ -3,7 +3,7 @@ import E8Action.LatticeGibbs
 /-!
 # Gauge invariance of PM's lattice action and its measure
 
-`YANG-MILLS-STATUS.md` item 3 asks for gauge-invariant observables and a gauge-invariant measure.
+The action, the observables and the measure do not depend on the choice of local frames.
 A lattice gauge transformation assigns a unitary `g(y)` to every site and acts on links by
 `U(y, v) ↦ g(y) U(y, v) g(y + h v)ᴴ`.
 

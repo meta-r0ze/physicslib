@@ -7,7 +7,7 @@ import Mathlib.Tactic
 /-!
 # Exact-update omission and conditional relational-load contracts
 
-Integrated from Claude's exclusion-law audit. Load arithmetic and constant
+Load arithmetic and constant
 backlog do not by themselves prove a conservative physical operation model.
 
 1. Skipping a job inside a reversible cycle preserves every outcome iff the job is the identity.

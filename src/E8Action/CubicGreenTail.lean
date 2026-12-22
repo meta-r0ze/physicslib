@@ -27,8 +27,8 @@ theorem `axis_green_tail` proves the continuum tail
 
 `n * axisGreen n → 1 / (4π)`.
 
-This is the infinite-lattice asymptotic only; the mean-zero periodic correction of a finite
-torus is not included here.
+This is the infinite-lattice asymptotic. `TorusGreenTail` bounds the correction on a finite torus
+and transfers the tail to it.
 -/
 
 namespace E8Action.CoulombKernel

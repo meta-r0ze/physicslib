@@ -2,10 +2,9 @@ import E8Substrate.Parity
 import E8Substrate.RankEight
 
 /-!
-# Orthogonal exchange locality: checking the independent research proposal
+# Orthogonal exchange locality as a route to evenness
 
-The evenness theorem is inspired by Claude's supplied research note. The proof
-uses an explicit orthogonal integer combination, avoiding factorization through
+The proof uses an explicit orthogonal integer combination, avoiding factorization through
 an ideal. Orthogonal exchange locality and nontrivial exchange remain extra
 physical premises; metric orthogonality is not identified with causal separation.
 -/
@@ -65,7 +64,7 @@ theorem odd_norm_trivializes_exchange {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
     exact hr
   · exact odd_row_zero A C halt hloc x ((hcases _).resolve_left hx) z
 
-/-- Claude's proposed sufficient evenness criterion, with a direct proof.
+/-- A sufficient evenness criterion, with a direct proof.
 The commutator form must be alternating and bi-additive, orthogonal pairs
 must commute, and the exchange form must be nontrivial. These conditions are
 not derived from the existing persistence postulates in this theorem. -/

@@ -4,7 +4,7 @@ import E8Action.EventCoupling
 /-!
 # One rule for the gauge readouts: link stiffness proportional to refresh workload
 
-Premise (refresh ledger). A gauge sector whose links are refreshed `W` times per cycle, each
+The refresh ledger. A gauge sector whose links are refreshed `W` times per cycle, each
 refresh paying the local curvature cost at Paper I's common toll `c₀`, accumulates curvature
 cost `c₀ W Σ(1 − cos θ)` per cycle (`refresh_ledger`). Its lattice stiffness is therefore
 `β = c₀ W`, and with Paper II's D₄ normalization `β = 1/(2g²)` its coupling is
@@ -17,12 +17,12 @@ cost `c₀ W Σ(1 − cos θ)` per cycle (`refresh_ledger`). Its lattice stiffne
   The matching condition `s = g'²/(g² + g'²)` becomes a consequence of the refresh ledger.
 * `strong_workload`: the same rule gives `α_s/α = N_sys/W₃`. The paper's
   `α_s = (16η + 1/4)α` corresponds to `W₃ = N_sys/(16η + 1/4)`, which lies strictly between
-  11 and 12 (`strong_workload_not_integer`). The strong formula is not of the electroweak
-  form with an integer workload; one of the two needs revision.
+  11 and 12 (`strong_workload_not_integer`). So the paper's strong formula does not fit the rule with
+  an integer workload. It has been replaced by the colour ledger `12η` (`ColourChannels`).
 
 Scope: the rule uses one normalization constant for every sector. Non-abelian Wilson
 actions carry group factors (`β = 2N/g²` in the usual SU(N) convention) and hypercharge has
-its own normalization; deriving those relative factors is part of the premise.
+its own normalization. `GaugeGroupFactor` and `ReferenceStiffness` derive those relative factors.
 -/
 
 noncomputable section

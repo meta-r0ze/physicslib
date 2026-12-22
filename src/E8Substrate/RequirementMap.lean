@@ -109,19 +109,22 @@ finite spanning set is finite generation (`Module.Finite.span_of_finite` /
 
 * finiteness of move increments: sourced from `PersistenceMechanics.Requirements` —
   `PMRequirements.finiteness` (exactly `hfin` via `finite_generated_of_PM_local_moves`);
-* common cost bound on elementary moves: **open**. PM has no pre-lattice locality axiom
+* common cost bound on elementary moves: **cited PM-1 reading** (System 0, "Finiteness Mandates a
+  Discrete, Homogeneous Lattice": a finite local description lists finitely many moves). PM alone has no pre-lattice locality axiom
   bounding move cost: `Requirements.Postulate.clockSchedule` is gap-only observation, Toll
   (`PersistenceMechanics.Pillars.toll_excludes_zeno`) gives a positive *lower* bound on
   transition duration, not an upper bound on move cost, and `E8Action.Admission` /
   `NativePacketUpdate.native_local` (bounded stencil) are post-lattice statements;
-* connectivity under the moves: **open**. `PMRequirements.causality` is only surjectivity of
+* connectivity under the moves: **reading**: the carrier is the reachable addresses, since an address
+  that no move reaches affects nothing. It is not automatic: `PMRequirements.causality` is only surjectivity of
   the arbitrary update (with Conservation a bijection), not a single orbit; the permutation
   model in `PersistenceMechanics.Requirements.requirements_not_lattice` is disconnected under
   additive moves (and has no additive structure). `E8Action.DiscreteCausal.ReachN` is defined
   only after the lattice update stencil exists;
-* additive composition: **open**. `PMRequirements` has an arbitrary update `step : S → S`;
+* additive composition: **cited PM-1 reading** (homogeneity: the same moves at every address). It is not
+  automatic either: `PMRequirements` has an arbitrary update `step : S → S`;
   `requirements_not_lattice` explicitly notes that Finiteness, Conservation and Causality
-  carry no additive/address structure. This is the `hcompose` premise below.
+  carry no additive/address structure. This is the `hcompose` hypothesis below.
 -/
 theorem finite_generated_of_local_moves
     {M : Type*} [AddCommGroup M] {S : Type*} (move : S → M) (step : M → M → Prop)
@@ -154,9 +157,9 @@ theorem finite_generated_of_local_moves
     exact Submodule.fg_span hfinite_move
   exact Module.Finite.of_fg_top hfg
 
-/-- The same lemma with the finite-cost premise taken directly from PM's Finiteness
-requirement (`PMRequirements.finiteness`). The other three premises remain the named open
-pre-lattice obligations traced in `finite_generated_of_local_moves`. -/
+/-- The same lemma with the finite-cost hypothesis taken directly from PM's Finiteness
+requirement (`PMRequirements.finiteness`). The other three hypotheses are the cited
+readings traced in `finite_generated_of_local_moves`. -/
 theorem finite_generated_of_PM_local_moves
     {M : Type*} [AddCommGroup M] (r : PMRequirements M)
     {S : Type*} (move : S → M) (step : M → M → Prop)

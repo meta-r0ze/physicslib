@@ -5,11 +5,9 @@ import E8Constants.RepairBudget
 # The scalar's repair with the weak doublet on its own payload index
 
 An earlier construction (`WalkBudget`, now removed) encoded the reference doublet
-directly in the walk spinor's two velocity channels. Codex's review (`WALK-REFERENCE-PROTOCOL.md`)
-points out that this does not identify the encoded pair with the weak-isospin doublet, and it
-cannot: the spinor's transport commutant is Abelian (shown in the former research file
-`TransportCarriers`). This file rebuilds the repair on Codex's
-`GaugeRecordEmbedding`: two live/record control channels times a separate payload index
+directly in the walk spinor's two velocity channels. That does not identify the encoded pair with the
+weak-isospin doublet, and it cannot: the spinor's transport commutant is Abelian. This file rebuilds
+the repair on `GaugeRecordEmbedding`: two live/record control channels times a separate payload index
 `Fin 2`, the lepton doublet on which weak acts. The embedding is an isometry into spinor × payload
 modes, and `γ ⊗ 1` exchanges live and record without touching the payload.
 

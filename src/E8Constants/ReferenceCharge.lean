@@ -26,8 +26,9 @@ type's summed squared charges `T₃²` and `(Y/2)²` (`reference_indices`).
   untouched by colour actions is exactly `L`. So "the reference is on the lepton axis" follows
   from requiring that the shared reference persist under the other sector's actions.
 
-Premises: weak and hypercharge refreshes share one reference carrier type, and colour actions
-do not change it. The lepton axis is the one `CarrierRepresentation` reads as the temporal axis
+Taken as given here: weak and hypercharge refreshes share one reference carrier type, and colour
+actions do not change it. `ReferenceEconomy` derives the sharing from Economy and selects `L` when
+colour is unbroken (`economy_selects_lepton`). The lepton axis is the one `CarrierRepresentation` reads as the temporal axis
 the clock SU(2) refreshes.
 -/
 

@@ -7,13 +7,13 @@ import E8Constants.PersistenceClosures
 is read from `Re Z`; `abs_not_unique` shows the modulus `‖Z‖` does not decide when only the windings
 `±1` are weighted (then `‖Z(π)‖ = Z(0)`). That counterexample omits the topologically trivial sector.
 
-Premise: the zero-winding sector, the vacuum persisting without tunnelling, has positive weight
-`w₀ > 0` (the weights are nonnegative because the transfer operator `e^{−H}` is positive). With it:
+Input, derived in `WindingWeights`: the zero-winding sector, the vacuum persisting without tunnelling,
+has positive weight `w₀ > 0` (the weights are nonnegative because the transfer operator `e^{−H}` is positive). With it:
 
 * `pair_strict`: `‖w₀ + w₁ e^{iθ}‖ < w₀ + w₁` whenever `w₀, w₁ > 0` and `cos θ < 1`.
 * `strict_modulus`: if `0` and `1` are both weighted, `‖Z(θ)‖ < Z(0)` for every `θ ≠ 0` in `(−π, π]`.
-  So `θ = 0` is the unique least-cost vacuum for the cost `−log ‖Z‖` as well; the `Re Z` premise
-  is replaced by the positivity of the trivial sector's weight.
+  So `θ = 0` is the unique least-cost vacuum for the cost `−log ‖Z‖` as well. Reading the cost from
+  `Re Z` is replaced by the positivity of the trivial sector's weight.
 * `abs_counterexample_lacks_zero`: the `abs_not_unique` weights sit on `{−1, 1}`, without `0`.
 -/
 

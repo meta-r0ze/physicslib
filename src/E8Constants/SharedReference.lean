@@ -4,8 +4,8 @@ import E8Constants.ReferenceFrames
 /-!
 # One reserved cell, one reference: the weak and hypercharge refreshes share it
 
-`ReferenceCharge` left one premise: the weak and hypercharge refreshes read against a single
-reference type. It follows from the premise that already fixes `η = 171/172`.
+`ReferenceCharge` takes as given that the weak and hypercharge refreshes read against a single
+reference type. It follows from the reserved cell that already fixes `η = 171/172`.
 
 * `reserved_single`: a mandatory in-band reference with maximal payload reserves exactly one of
   the 172 cells (the argument of `ReferenceFrames.optimal_172_overhead`).
@@ -19,15 +19,16 @@ reference type. It follows from the premise that already fixes `η = 171/172`.
 The measured selection (a quark reference puts the W mass more than `2400σ` below the direct
 average, so the shared reference is the lepton doublet) lives in
 `tools/e8p/E8PConstants/E8Constants/ReadoutPulls.lean` (`quark_w_window`, `quark_reference_excluded`,
-`reference_selected_wmass`). No colour-invariance premise is needed.
+`reference_selected_wmass`). Colour invariance is not assumed.
 * `colour_not_reserved`: if the colour refresh also read against the single reserved reference,
   that type would need colour response as well, which only `Q` has, and `Q` is excluded. So the
   colour refresh's reference is not the reserved cell, consistent with its payload-weighted
   ledger `12η`.
 
-Premises: the in-band reference and maximal payload of `ResourceSelection` (already used for
+Rests on the in-band reference and maximal payload of `ResourceSelection` (already used for
 `η`), one reserved cell per distinct reference type, and that the weak and hypercharge refreshes
-both read against a reserved reference with nonzero response.
+both read against a reserved reference with nonzero response. `ReferenceEconomy` derives the last two
+from Economy.
 -/
 
 noncomputable section

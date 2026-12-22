@@ -3,7 +3,7 @@ import E8Action.Machine.WalkReferenceCycle
 import E8Constants.BudgetReadout
 
 /-!
-# Codex's finite walk protocol, read against the scalar ledger
+# The finite walk protocol, read against the scalar ledger
 
 Paper II now has a complete finite protocol (`WalkReferenceProtocol`, `WalkReferenceCycle`): one
 `γ` coupling exchanges live and record packets losslessly, forward preparation forces the
@@ -24,7 +24,7 @@ priced. Three consequences for Paper III's ledger `(B − 1/43)/23`:
   preparation, response `(1 − cos(π/4))/2` (`WalkReferenceCoupling.preparation_response`), that is
   `1 − cos(π/4)` in units of one direction's response `1/2`. Charged once per cycle and spread over
   the 43 phases, the ledger stays in the `λ` window. So `BudgetReadout.renewal_per_direction_excluded`
-  rules out only *per-direction* renewal pricing; at Codex's actual preparation price `λ` cannot
+  rules out only *per-direction* renewal pricing; at the protocol's actual preparation price `λ` cannot
   tell whether renewal is charged to the budget.
 -/
 
