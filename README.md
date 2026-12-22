@@ -75,9 +75,15 @@ Some other excellent examples (see complete list in the e8p output) include:
  * HadronDecay: f_pi_mev
  * Cosmology: hubble_late and hubble_sigma
 
-# Familiar physics that shows up here
+# Familiar Physics Counterparts
 
-A selection of results that you may recognize. Each link goes to a Lean theorem, and the notes say what goes in.
+Cascading Persistence Mechanics across these substrates produces formal analogues, limiting forms, and structural counterparts to familiar results in the Standard Model, effective field theory, and general relativity. Here is a selection:
+
+**Action, conservation and time**
+* [Least cost wins](src/PersistenceMechanics/Selection.lean#L77): histories that cost more per unit time vanish from what survives.
+* [Why decay is exponential](src/PersistenceMechanics/HazardForm.lean#L109): it's the only survival law with no memory, where more exposure never helps.
+* [Everything finite returns](src/PersistenceMechanics/Distinguishability.lean#L99): a finite system that never merges two states must come back to where it started.
+* [No infinite rush](src/PersistenceMechanics/Pillars.lean#L160): if every step takes some minimum time, only finitely many fit in any interval.
 
 **Quantum behavior**
 * [Born rule](src/E8Action/ReadoutRule.lean#L149): probability is amplitude squared. It's the only readout that adds up, never decreases with amplitude, and doesn't change under rotation.
@@ -94,6 +100,8 @@ A selection of results that you may recognize. Each link goes to a Lean theorem,
 * [CPT](src/ParticleSubstrate/Inversion.lean#L101): flip space, reverse the links and run time backwards, and a fermion line is unchanged in any gauge field.
 * [Schwarzschild gravity](src/E8Action/CapacityMetric.lean#L403): a mass uses up local capacity, and the resulting geometry solves Einstein's vacuum equations exactly (given that clocks slow as much as radial distance stretches).
 * [Black hole horizon](src/E8Action/CapacityMetric.lean#L436): outward light stops exactly where capacity is full.
+* [Symmetry gives conservation](src/E8Action/RestPhaseBridge.lean#L166): anything that commutes with the update keeps its value forever. [Energy](src/E8Action/RestPhaseBridge.lean#L177) is one case.
+* [A cosmological constant](src/E8Action/CapacityMetric.lean#L369): Einstein's equations with Λ. A closed lattice [has to balance its mass](src/E8Action/CapacityMetric.lean#L448), which makes that term positive.
 
 **Forces**
 * [Yang–Mills](src/E8Action/LatticeSiteAction.lean#L189): the D4 lattice action converges to the classical Yang–Mills action.
@@ -102,6 +110,10 @@ A selection of results that you may recognize. Each link goes to a Lean theorem,
 * [Coulomb's 1/r](src/E8Action/CubicGreenTail.lean#L1856): the lattice potential falls off as 1/(4πr), proved along an axis of an infinite cubic lattice.
 * [Color confinement](src/ParticleAction/ColourConfinement.lean#L323): a lone colored object can't persist, because its field costs more than any budget.
 * [Asymptotic freedom](src/E8Constants/RunningDerived.lean#L43): the strong force weakens at short distance for up to 16 quark flavors, and it's the gluon's spin that does it.
+* [Maxwell's action](src/E8Action/GaugeContinuum.lean#L98): the lattice gauge cost becomes the electromagnetic action at small spacing.
+* [Ward identity](src/E8Action/LoopWard.lean#L47): the charge bookkeeping of quantum electrodynamics holds exactly for the loop, not only approximately.
+* [Optical theorem](src/E8Action/InclusiveRate.lean#L97): what a state loses equals the total going into every final state.
+* [One Higgs-like link](src/E8Constants/SectorLinks.lean#L39): all four mass links carry one unit of charge, so one field can carry them all.
 
 **Particles**
 * [Standard Model charges](src/E8Constants/CarrierRepresentation.lean#L137): the hypercharge table, given a lepton charge of −1 and one unit of charge per link.
@@ -112,6 +124,9 @@ A selection of results that you may recognize. Each link goes to a Lean theorem,
 **And the math underneath**
 * [E8 is unique](src/E8Substrate/E8Unique.lean#L446): there's only one even unimodular lattice in 8 dimensions.
 * [Why 43](src/E8Substrate/Clock.lean#L357): it's the smallest clock of at least 32 ticks with only one possible shape.
+
+All of these rest on this root Lean proof from the Persistence Mechanics paper:
+* [Distinguishability](src/PersistenceMechanics/Distinguishability.lean): defines persistence as distinguishability across occurrences.
 
 ## Audit
 
