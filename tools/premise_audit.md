@@ -84,7 +84,7 @@ Six of these are arbitrary or degenerate and show consistency only: `ChannelIsId
 
 The four foundation witnesses in `E8Action.FoundationInstances` establish consistency.
 They do not certify the intended large lattice or the spectrum at a specific mass.
-The remaining three original unknowns are outside the four foundation layers.
+The three Particle rows that were open here were closed on 2026-12-21.
 
 # 2. Uniform allocations and Economy
 
