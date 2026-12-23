@@ -86,6 +86,8 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 * [Born rule](src/E8Action/ReadoutRule.lean#L149): probability is amplitude squared. It's the only readout that adds up, never decreases with amplitude, and doesn't change under rotation.
 * [A full turn flips the sign](src/E8Action/CarrierStatistics.lean#L40): rotating a carrier by 360° gives −1. It takes 720° to get back.
 * [Pauli exclusion](src/E8Action/CarrierStatistics.lean#L102): two identical carriers can't share a slot (given that swapping them flips the sign).
+* [Entangled pairs](src/E8Action/Entanglement.lean#L138): two carriers sharing a mode must have opposite spins, in a single entangled state (given that swapping them flips the sign).
+* [Bell violation](src/E8Action/Entanglement.lean#L299): that pair reaches 2√2, and no answers agreed in advance can pass 2.
 
 **Space, time and matter**
 * [One time dimension](src/E8Substrate/DerivedParameters.lean#L32): requiring a built-in complex phase leaves one time and three space directions, up to sign convention.
