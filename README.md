@@ -2,11 +2,11 @@ This repository contains Lean proofs for the Physics application of Persistence 
 
 # Overview
 
-Persistence Mechanics describes the basic mechanics for any complex system that persists.  More about Persistence Mechanics can be found here: https://github.com/meta-r0ze/Persistence-Mechanics.
+Persistence Mechanics describes the basic mechanics for any complex system that persists. The paper on Persistence Mechanics can be found here: https://github.com/meta-r0ze/Persistence-Mechanics.
 
-This repository tests the premise that the universe persists and thus its substrate and dynamics must satisfy the structural and informational constraints of Persistence Mechanics without inserting Standard Model constants, equations, free parameters, or searching over combinations. We formalize that here from the vacuum up using Lean and then compare the output to experimental values.
+This repository applies Persistence Mechanics to a vacuum structure to see what type of universe it creates. It does not insert the Standard Model constants, equations, any free parameters, or searching over combinations, it only satisfies the structural and informational constraints of Persistence Mechanics. This is done recursively using Lean. We then compare the output to the standard model and experimental physics values.
 
-The result is an information-theoretic dual to the Standard Model. This does not replace EFT, but is an open hypothesis addressing its unsolved areas, backed by inspectable Lean proofs and falsifiable predictions.
+The result is a candidate information-theoretic dual to the Standard Model. It preserves EFT's working structure while deriving its unexplained constants and gaps from persistence alone. It is an open, falsifiable hypothesis rather than a replacement. Persistence Mechanics' primary addition to obtain this result is utilizing the presumption that the universe persists.
 
 ## Lean src/ overview
 
@@ -53,7 +53,7 @@ Draft paper write ups of these can be found here which provide a more narrative 
 Todo: need to write a better overview, but as a placeholder here is my blog summary from April 2026 which walks through the layers at a high level.
 https://metamagic.substack.com/p/persistence-mechanics-and-the-quantum-vacuum
 
-# Results
+## Results
 
 Beyond the fact that applying PM recursively resulted in the same shape of physics, the Lean proofs generate values that can be compared against the Standard Model, known physics equations, and experimental constants. This can be seen via tools/e8p (aka E8-Persistence), which can output all or any specific Lean values alongside the matching experimental reference.
 
@@ -75,7 +75,7 @@ Some other excellent examples (see complete list in the e8p output) include:
  * HadronDecay: f_pi_mev
  * Cosmology: hubble_late and hubble_sigma
 
-# Familiar Physics Counterparts
+## Familiar Physics Counterparts
 
 Cascading Persistence Mechanics across these substrates produces formal analogues, limiting forms, and structural counterparts to familiar results in the Standard Model, effective field theory, and general relativity. Here is a selection:
 
@@ -114,6 +114,8 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 * [Ward identity](src/E8Action/LoopWard.lean#L47): the charge bookkeeping of quantum electrodynamics holds exactly for the loop, not only approximately.
 * [Optical theorem](src/E8Action/InclusiveRate.lean#L97): what a state loses equals the total going into every final state.
 * [One Higgs-like link](src/E8Constants/SectorLinks.lean#L39): all four mass links carry one unit of charge, so one field can carry them all.
+* [Faraday's law](src/E8Action/MaxwellLattice.lean#L127) and [no magnetic charge](src/E8Action/MaxwellLattice.lean#L105): exact on the lattice for every field.
+* [Gauss and Ampère](src/E8Action/MaxwellLattice.lean#L646): the condition that the leading (quadratic) gauge action is stationary.
 
 **Particles**
 * [Standard Model charges](src/E8Constants/CarrierRepresentation.lean#L137): the hypercharge table, given a lepton charge of −1 and one unit of charge per link.
@@ -125,7 +127,7 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 * [E8 is unique](src/E8Substrate/E8Unique.lean#L446): there's only one even unimodular lattice in 8 dimensions.
 * [Why 43](src/E8Substrate/Clock.lean#L357): it's the smallest clock of at least 32 ticks with only one possible shape.
 
-All of these rest on this root Lean proof from the Persistence Mechanics paper:
+**All of these rest on this root Lean proof from the Persistence Mechanics paper:**
 * [Distinguishability](src/PersistenceMechanics/Distinguishability.lean): defines persistence as distinguishability across occurrences.
 
 ## Audit
