@@ -1,3 +1,4 @@
+import ParticleTransitions.DaughterCorrection
 import ParticleConstants.RowTemplate
 import ParticleTransitions.DecayPremises
 import ParticleTransitions.DecayLaw
@@ -27,15 +28,14 @@ registry (`DecayPremises`) lists, each with its premises:
 
 `width = G_F^2 m^5 f(r) / (192 pi^3)` (`width_eq_integral`: the massless-pair integral times `f`).
 `treeLifetimeSeconds = electronTime / width` reads it in seconds with the measured `m_e` and `hbar c`
-(a unit conversion, not an input of the width): `2.18775-2.18776 us`, `0.42%` below MuLan.
+(a unit conversion, not an input of the width): `2.18775-2.18776 us`.
 
 **The radiative and W factors** (section below). The width is `Γ₀ (f(r) + Δq)`, with
 `Δq` the loop series through six loops: the massive-electron one-loop term, the two-loop term and
-the three-loop coefficient `X₃ = −15.3`; orders four to six are bounded in the true-value theorem.
+the three-loop coefficient `X₃ = −18.3`; orders four to six are bounded in the true-value theorem.
 The W factor is `WPropagator`'s (`w_application`). The substrate's rate is the continuum's (the
 bridge, Decay OVERVIEW); the values of the continuum integrals are mathematics (`DecayPremises`).
-`muonLifetimeSeconds = 2.1969723-2.1969825 us` (`muonLifetimeSeconds_bounds`): MuLan `2.1969803(22) us`
-and the PDG average `2.1969811(22) us` both lie inside.
+See `muonLifetimeSeconds_bounds` for the central enclosure.
 -/
 
 noncomputable section
@@ -199,45 +199,9 @@ theorem treeLifetimeSeconds_bounds :
 `Γ = Γ₀ (f(r) + Δq) w`, `Γ₀ = G_F² m⁵/(192π³)`, in the form of van Ritbergen-Stuart and
 arXiv:2607.02657 (the corrections add to the phase factor). `Δq = truncate loopCoeff aPiE 6`.
 The coupling is `α_e(m_μ)`: `1/α_r = 1/α + (b/2π) ln(m_μ/m_e)` plus the third-order term
-`α³L/(4π²)` (`aCube`; vR-S eq. 8). Both this module and arXiv:2607.02657 expand in the MS-bar
-coupling at the muon scale (`1/ᾱ(m_μ) = 135.901928274(21)` there), so the coefficients compare
-directly; the paper's numbers below are converted to our `aPiE` only by their common `a` powers.
-
-| term | arXiv:2607.02657 | here |
-| --- | ---: | ---: |
-| `Δq⁽⁰⁾ = F(ρ)-1` | −187.051 ppm | the tree `phaseFactor` carries it, not `loopCoeff` |
-| `Δq⁽¹⁾` | −4233.738 ppm | `oneLoopTerm`, −4233.75 ppm |
-| `Δq⁽²⁾` mass-independent | +36.990 ppm | `twoLoop` = 6.743 coefficient |
-| electron mass at two loops | −0.434 ppm | `electronMassTwoLoop` = −0.079159704 |
-| closed tau loop at two loops | −0.0032 ppm | `tauLoopTwoLoop` = −0.00058 |
-| `Δq⁽³⁾` QED coefficient | −18.3 ± 1.6, eq. (10) | `threeLoop` = −18.3; true interval `[-19.9,-16.7]` |
-| closed muon loop at three loops | +0.027 ppm | `muonLoopThreeLoop` = 27e-9 |
-| hadronic order two | −0.2346(33) ppm, eq. (15) | model coefficient `[-0.0440,-0.0416]`, true theorem only |
-| hadronic order three | +0.027(27) ppm, eq. (16) | model `[0, 0.054]` ppm, true theorem only |
-| orders four to six | not listed | `|cₙ| ≤ 1000`, tail below `1e-12` |
-
-The first two loop orders agree with the paper to about `0.02 ppm`; the earlier `Δq⁽²⁾`
-"MuLan 36.3 − 0.4" gap was the `α(0)` versus MS-bar coupling convention, not a missing term.
-The hadronic terms are deliberately absent from `loopCoeff`'s central value; they enter only the
-true-value enclosure. Their replacement by the E8 hadron spectral function is the open HadronSubstrate
-item.
-
-The W factor is `w = 1 + (3/5) m_μ²/M_W²` with the E8 `M_W` (`wFactor`; the true factor is within
-`w_application`'s interval).
-
-Central `muonLifetimeSeconds_bounds` gives `2.1969728-2.1969821 us`; the hadronic-inclusive
-`muonLifetime_true` gives `2.1969731-2.1969828 us`, midpoint `2.1969780 us` (about −1.1σ against
-MuLan `2.1969803(22) us`, −1.4σ against the paper/PDG average `2.1969811(22) us`).
-
-**G_F reading.** Since `τ ∝ G_F⁻²`, the E8 lifetime implies
-
-`G_F(E8)/G_F(meas) - 1 = (τ_E8/τ_meas)^{1/2} - 1`,
-
-which for the central interval is `−1.89` to `+0.23 ppm` (midpoint `−0.83 ppm`), and for the
-hadronic-inclusive true interval is `−1.82` to `+0.39 ppm` (midpoint `−0.72 ppm`). The paper's
-`G_F = 1.16637859(59)×10⁻⁵ GeV⁻²` has a `5.1 ppm` relative uncertainty, so the E8 residual is
-within it; the lifetime row, not a separate G_F fit, is the test.
-
+`α³L/(4π²)` (`aCube`; vR-S eq. 8). The running and closed-loop conventions
+are documented with the coefficients below. The central rate excludes the
+hadronic allowance, which enters only the uncertainty theorem.
 -/
 
 theorem one_loop_coefficient :
@@ -301,9 +265,6 @@ def runningAlphaInv : ℝ :=
 /-- `alpha_r/pi`. -/
 def aPi : ℝ := 1 / (Real.pi * runningAlphaInv)
 
-/-- The two-loop number `H2` (supplied). -/
-def twoLoop : ℝ := 6.743
-
 /-- `α³ L/(4π³)` with `L = ln(m_μ²/m_e²) = 2 ln m_μ`: the third-order term of van Ritbergen-Stuart's
 coupling `α_e(m_μ) = α/(1 − (α/3π)L) + α³L/(4π²)` (their eq. 8), divided by `π`. -/
 def aCube : ℝ :=
@@ -312,13 +273,11 @@ def aCube : ℝ :=
 /-- `α_e(m_μ)/π`, the coupling the radiative coefficients are quoted with. -/
 def aPiE : ℝ := aPi + aCube
 
-/-- **The electron-mass shift of the one-loop function**, leading term:
-`g(r) − g(0) = −24 r (ln r + 17/6)` with `g(0) = 25/4 − π²` (the massive-daughter one-loop
-inclusive integral; the remainder is `O(r² ln² r)`, below `1e-8`). -/
-def massShift : ℝ := -24 * r * (Real.log r + 17 / 6)
+/-! ### Published QED coefficients and hadronic uncertainty inputs
+The tau series reuses the same mass-independent coefficients. -/
 
-/-- **`Δq⁽¹⁾`**, the one-loop term with the massive electron: `(α_e/π)(H1 + Δg/2)`. -/
-def oneLoopTerm : ℝ := aPiE * ((25 / 8 - Real.pi ^ 2 / 2) + massShift / 2)
+/-- The two-loop number `H2` (van Ritbergen–Stuart, hep-ph/9812323, eq. 9). -/
+def twoLoop : ℝ := 6.743
 
 /-- The electron-mass term at two loops: the coefficient `−0.079159704` multiplying
 `aPiE²` (arXiv:2607.02657 eq. (9), `−0.434 ppm` at the paper's coupling). -/
@@ -328,16 +287,32 @@ def electronMassTwoLoop : ℝ := -0.079159704
 (arXiv:2607.02657, after eq. (9); `−0.0032 ppm`). -/
 def tauLoopTwoLoop : ℝ := -0.00058
 
-/-- **`Δq⁽²⁾`**: the mass-independent `H2`, the electron-mass and tau-loop coefficients,
-all multiplying `aPiE²`. -/
-def twoLoopTerm : ℝ := (twoLoop + electronMassTwoLoop + tauLoopTwoLoop) * aPiE ^ 2
-
 /-- **`X₃`**, the three-loop coefficient at the physical electron-muon mass ratio:
 `−18.3` (arXiv:2607.02657 eq. (10); earlier `−15.3(2.3)` in arXiv:2011.13654). -/
 def threeLoop : ℝ := -18.3
 
 /-- The closed-muon-loop contribution at three loops: `+0.027 ppm` (arXiv:2607.02657). -/
 def muonLoopThreeLoop : ℝ := 27e-9
+
+/-- The hadronic order-two coefficient interval of arXiv:2607.02657 eqs. (13)-(14),
+covering both datasets. -/
+def hadronicTwoLoop_lo : ℝ := -0.0440
+/-- Upper order-two allowance, same source. -/
+def hadronicTwoLoop_hi : ℝ := -0.0416
+/-- The hadronic order-three allowance of arXiv:2607.02657 eq. (16), in absolute `Δq`. -/
+def hadronicThreeLoop_lo : ℝ := 0
+/-- Upper order-three allowance, same source. -/
+def hadronicThreeLoop_hi : ℝ := 54e-9
+
+/-- Nir (12), including the nonanalytic term in (14). -/
+def massShift : ℝ := DaughterCorrection.shift r
+
+/-- **`Δq⁽¹⁾`**, the one-loop term with the massive electron: `(α_e/π)(H1 + Δg/2)`. -/
+def oneLoopTerm : ℝ := aPiE * ((25 / 8 - Real.pi ^ 2 / 2) + massShift / 2)
+
+/-- **`Δq⁽²⁾`**: the mass-independent `H2`, the electron-mass and tau-loop coefficients,
+all multiplying `aPiE²`. -/
+def twoLoopTerm : ℝ := (twoLoop + electronMassTwoLoop + tauLoopTwoLoop) * aPiE ^ 2
 
 /-- The same as a third-order coefficient. -/
 def muonLoopThreeLoopCoeff : ℝ := muonLoopThreeLoop / aPiE ^ 3
@@ -360,14 +335,6 @@ closed-muon-loop third-order term is included. -/
 def deltaQWith (X3 c4 c5 c6 rest : ℝ) : ℝ :=
   oneLoopTerm + twoLoopTerm + muonLoopThreeLoop + X3 * aPiE ^ 3 + c4 * aPiE ^ 4 +
     c5 * aPiE ^ 5 + c6 * aPiE ^ 6 + rest
-
-/-- The hadronic order-two coefficient interval of arXiv:2607.02657 eqs. (13)-(14),
-covering both datasets. -/
-def hadronicTwoLoop_lo : ℝ := -0.0440
-def hadronicTwoLoop_hi : ℝ := -0.0416
-/-- The hadronic order-three allowance of arXiv:2607.02657 eq. (16), in absolute `Δq`. -/
-def hadronicThreeLoop_lo : ℝ := 0
-def hadronicThreeLoop_hi : ℝ := 54e-9
 
 /-- The hadronic allowance in `Δq`. -/
 def hadronicShift (c2 c3 : ℝ) : ℝ := c2 * aPiE ^ 2 + c3
@@ -466,38 +433,30 @@ theorem log_r_eq : Real.log r = -2 * Real.log ParticleConstants.RowTemplate.muon
   push_cast
   ring
 
-theorem massShift_bounds : (4.3947e-3 : ℝ) < massShift ∧ massShift < 4.3959e-3 := by
-  have hr := r_bounds
-  have hL := log_muon_bounds
-  have k1 : (7.82866 : ℝ) < 2 * Real.log ParticleConstants.RowTemplate.muon - 17 / 6 := by
-    linarith [hL.1]
-  have k2 : 2 * Real.log ParticleConstants.RowTemplate.muon - 17 / 6 < (7.83067 : ℝ) := by
-    linarith [hL.2]
-  have m1 := mul_lt_mul'' hr.1 k1 (by norm_num) (by norm_num)
-  have m2 := mul_lt_mul'' hr.2 k2 (by linarith [hr.1]) (by linarith)
-  unfold massShift
+theorem massShift_bounds : (0.0044277 : ℝ) < massShift ∧ massShift < 0.004429 := by
+  apply DaughterCorrection.muon r_bounds
   rw [log_r_eq]
-  constructor <;> nlinarith
+  constructor <;> linarith [log_muon_bounds.1, log_muon_bounds.2]
 
 /-- The known part of `Δq`: orders one and two plus the closed-muon-loop third-order term. -/
 theorem knownLoop_bounds :
-    (-0.004197190 : ℝ) < oneLoopTerm + twoLoopTerm + muonLoopThreeLoop ∧
-      oneLoopTerm + twoLoopTerm + muonLoopThreeLoop < (-0.004197150 : ℝ) := by
+    (-0.004197155 : ℝ) < oneLoopTerm + twoLoopTerm + muonLoopThreeLoop ∧
+      oneLoopTerm + twoLoopTerm + muonLoopThreeLoop < (-0.004197120 : ℝ) := by
   have ha := aPiE_bounds
   have hm := massShift_bounds
   have hp1 : (3.14159265358979 : ℝ) < Real.pi := by linarith [Real.pi_gt_d20]
   have hp2 : Real.pi < (3.14159265358980 : ℝ) := by linarith [Real.pi_lt_d20]
   have hH1 : (-1.8098022006 : ℝ) < 25 / 8 - Real.pi ^ 2 / 2 := by nlinarith
   have hH2 : 25 / 8 - Real.pi ^ 2 / 2 < (-1.8098022005 : ℝ) := by nlinarith
-  have hX1 : (-1.8076049 : ℝ) < (25 / 8 - Real.pi ^ 2 / 2) + massShift / 2 := by linarith [hm.1]
-  have hX2 : (25 / 8 - Real.pi ^ 2 / 2) + massShift / 2 < (-1.8076034 : ℝ) := by linarith [hm.2]
+  have hX1 : (-1.8075884 : ℝ) < (25 / 8 - Real.pi ^ 2 / 2) + massShift / 2 := by linarith [hm.1]
+  have hX2 : (25 / 8 - Real.pi ^ 2 / 2) + massShift / 2 < (-1.8075876 : ℝ) := by linarith [hm.2]
   have hapos : (0 : ℝ) < aPiE := by linarith [ha.1]
-  have q1l : (0.0023421943 : ℝ) * (-1.8076049) < oneLoopTerm := by
+  have q1l : (0.0023421943 : ℝ) * (-1.8075884) < oneLoopTerm := by
     unfold oneLoopTerm
-    nlinarith [mul_pos hapos (by linarith : (0 : ℝ) < (25 / 8 - Real.pi ^ 2 / 2) + massShift / 2 + 1.8076049)]
-  have q1u : oneLoopTerm < (0.0023421863 : ℝ) * (-1.8076034) := by
+    nlinarith [mul_pos hapos (by linarith : (0 : ℝ) < (25 / 8 - Real.pi ^ 2 / 2) + massShift / 2 + 1.8075884)]
+  have q1u : oneLoopTerm < (0.0023421863 : ℝ) * (-1.8075876) := by
     unfold oneLoopTerm
-    nlinarith [mul_pos hapos (by linarith : (0 : ℝ) < -1.8076034 - ((25 / 8 - Real.pi ^ 2 / 2) + massShift / 2))]
+    nlinarith [mul_pos hapos (by linarith : (0 : ℝ) < -1.8075876 - ((25 / 8 - Real.pi ^ 2 / 2) + massShift / 2))]
   have s1 : (0.0023421863 : ℝ) ^ 2 < aPiE ^ 2 := pow_lt_pow_left₀ ha.1 (by norm_num) (by norm_num)
   have s2 : aPiE ^ 2 < (0.0023421943 : ℝ) ^ 2 := pow_lt_pow_left₀ ha.2 hapos.le (by norm_num)
   have q2l : 6.663260296 * (0.0023421863 : ℝ) ^ 2 < twoLoopTerm := by
@@ -510,11 +469,11 @@ theorem knownLoop_bounds :
   constructor <;> linarith
 
 /-- **The radiative factor with the massive electron through three loops**:
-`0.99580178-0.99580184`. The central value uses `Δq⁽¹⁾ = -4233.7 ppm`, the updated
+`0.99580178-0.99580187`. The central value uses `Δq⁽¹⁾ = -4233.7 ppm`, the updated
 `Δq⁽²⁾ = +36.56 ppm`, the closed-muon-loop third-order term `+0.027 ppm`, and
 `X₃ = -18.3`; the hadronic terms are excluded from the central value. -/
 theorem radiativeFactor_bounds :
-    (0.99580178 : ℝ) < radiativeFactor ∧ radiativeFactor < 0.99580184 := by
+    (0.99580178 : ℝ) < radiativeFactor ∧ radiativeFactor < 0.99580187 := by
   obtain ⟨hQ1, hQ2⟩ := knownLoop_bounds
   have ha := aPiE_bounds
   have hf := phase_bounds
@@ -540,14 +499,14 @@ theorem radiativeFactor_bounds :
   have hD1 : (-0.004197432 : ℝ) < deltaQ := by
     rw [deltaQ_eq]
     linarith
-  have hD2 : deltaQ < (-0.004197379 : ℝ) := by
+  have hD2 : deltaQ < (-0.004197354 : ℝ) := by
     rw [deltaQ_eq]
     linarith
   have hfpos : (0 : ℝ) < phaseFactor := by linarith [hf.1]
   have d1 : (-0.00419822 : ℝ) < deltaQ / phaseFactor := by
     rw [lt_div_iff₀ hfpos]
     nlinarith [hD1, hf.2]
-  have d2 : deltaQ / phaseFactor < (-0.00419816 : ℝ) := by
+  have d2 : deltaQ / phaseFactor < (-0.00419813 : ℝ) := by
     rw [div_lt_iff₀ hfpos]
     nlinarith [hD2, hf.1]
   rw [radiativeFactor_eq_deltaQ]
@@ -555,19 +514,19 @@ theorem radiativeFactor_bounds :
 
 /-- **The radiative factor over the unknown higher orders.** For `X₃` in `[-17.6, -13.0]`, orders
 four to six bounded by `1000`, and a remainder below `1e-12`, the factor lies in
-`0.99580175-0.99580195`. This is the plain-real interval lemma; the product bounds are explicit. -/
+`0.99580148-0.99580176`. This is the plain-real interval lemma; the product bounds are explicit. -/
 theorem radiativeFactor_interval
     (fm A B X3 c4 c5 c6 rest : ℝ)
     (hfm1 : (0.99981294 : ℝ) < fm) (hfm2 : fm < 0.99981296)
     (hA1 : (0.0023421863 : ℝ) < A) (hA2 : A < 0.0023421943)
-    (hB1 : (-0.004197432 : ℝ) < B) (hB2 : B < (-0.004197320 : ℝ))
+    (hB1 : (-0.004197432 : ℝ) < B) (hB2 : B < (-0.004197290 : ℝ))
     (hX3lo : (-19.9 : ℝ) ≤ X3) (hX3hi : X3 ≤ (-16.7 : ℝ))
     (hc4 : |c4| ≤ 1000) (hc5 : |c5| ≤ 1000) (hc6 : |c6| ≤ 1000)
     (hrest : |rest| ≤ 1e-12) :
     (0.99580148 : ℝ) <
         1 + (B + X3 * A ^ 3 + c4 * A ^ 4 + c5 * A ^ 5 + c6 * A ^ 6 + rest) / fm ∧
       1 + (B + X3 * A ^ 3 + c4 * A ^ 4 + c5 * A ^ 5 + c6 * A ^ 6 + rest) / fm <
-        0.99580172 := by
+        0.99580176 := by
   have hApos : (0 : ℝ) < A := by linarith
   have hfmpos : (0 : ℝ) < fm := by linarith
   have hA4hi : A ^ 4 ≤ (0.0023421943 : ℝ) ^ 4 :=
@@ -618,12 +577,12 @@ theorem radiativeFactor_interval
     linarith [hB1, hX3lo', hTlo, hrestlo]
   have hnumhi :
       B + X3 * A ^ 3 + c4 * A ^ 4 + c5 * A ^ 5 + c6 * A ^ 6 + rest ≤
-        (-0.004197320 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
+        (-0.004197290 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
           1000 * ((0.0023421943 : ℝ) ^ 4 + (0.0023421943 : ℝ) ^ 5 +
             (0.0023421943 : ℝ) ^ 6) + 1e-12 := by
     linarith [hB2, hX3hi', hThi, hresthi]
   have hnumHighNeg :
-      (-0.004197320 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
+      (-0.004197290 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
           1000 * ((0.0023421943 : ℝ) ^ 4 + (0.0023421943 : ℝ) ^ 5 +
             (0.0023421943 : ℝ) ^ 6) + 1e-12 < 0 := by
     norm_num
@@ -646,19 +605,19 @@ theorem radiativeFactor_interval
     linarith
   have hdivhi :
       (B + X3 * A ^ 3 + c4 * A ^ 4 + c5 * A ^ 5 + c6 * A ^ 6 + rest) / fm ≤
-        ((-0.004197320 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
+        ((-0.004197290 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
           1000 * ((0.0023421943 : ℝ) ^ 4 + (0.0023421943 : ℝ) ^ 5 +
             (0.0023421943 : ℝ) ^ 6) + 1e-12) / 0.99981296 := by
     rw [div_le_div_iff₀ hfmpos (by norm_num : (0 : ℝ) < 0.99981296)]
     have h1 : (B + X3 * A ^ 3 + c4 * A ^ 4 + c5 * A ^ 5 + c6 * A ^ 6 + rest) * 0.99981296 ≤
-        ((-0.004197320 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
+        ((-0.004197290 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
           1000 * ((0.0023421943 : ℝ) ^ 4 + (0.0023421943 : ℝ) ^ 5 +
             (0.0023421943 : ℝ) ^ 6) + 1e-12) * 0.99981296 :=
       mul_le_mul_of_nonneg_right hnumhi (by norm_num)
-    have h2 : ((-0.004197320 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
+    have h2 : ((-0.004197290 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
           1000 * ((0.0023421943 : ℝ) ^ 4 + (0.0023421943 : ℝ) ^ 5 +
             (0.0023421943 : ℝ) ^ 6) + 1e-12) * 0.99981296 ≤
-        ((-0.004197320 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
+        ((-0.004197290 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
           1000 * ((0.0023421943 : ℝ) ^ 4 + (0.0023421943 : ℝ) ^ 5 +
             (0.0023421943 : ℝ) ^ 6) + 1e-12) * fm :=
       mul_le_mul_of_nonpos_left hfm2.le hnumHighNeg.le
@@ -676,14 +635,14 @@ theorem radiativeFactor_interval
             (0.0023421943 : ℝ) ^ 6) - 1e-12)) / 0.99981294 by ring]
     rw [lt_div_iff₀ hd]
     norm_num
-  have hhigh : 1 + ((-0.004197320 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
+  have hhigh : 1 + ((-0.004197290 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
           1000 * ((0.0023421943 : ℝ) ^ 4 + (0.0023421943 : ℝ) ^ 5 +
-            (0.0023421943 : ℝ) ^ 6) + 1e-12) / 0.99981296 < 0.99580172 := by
+            (0.0023421943 : ℝ) ^ 6) + 1e-12) / 0.99981296 < 0.99580176 := by
     have hd : (0 : ℝ) < 0.99981296 := by norm_num
-    rw [show 1 + ((-0.004197320 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
+    rw [show 1 + ((-0.004197290 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
           1000 * ((0.0023421943 : ℝ) ^ 4 + (0.0023421943 : ℝ) ^ 5 +
             (0.0023421943 : ℝ) ^ 6) + 1e-12) / 0.99981296 =
-        (0.99981296 + ((-0.004197320 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
+        (0.99981296 + ((-0.004197290 : ℝ) + (-16.7 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
           1000 * ((0.0023421943 : ℝ) ^ 4 + (0.0023421943 : ℝ) ^ 5 +
             (0.0023421943 : ℝ) ^ 6) + 1e-12)) / 0.99981296 by ring]
     rw [div_lt_iff₀ hd]
@@ -693,7 +652,7 @@ theorem radiativeFactor_interval
 /-- **The radiative factor with the higher orders as unknowns.** `X₃` is in
 `[-19.9, -16.7]`, orders four to six are bounded by `1000`, the tail is below `1e-12`, and the
 hadronic allowance is `h2 ∈ [-0.0440, -0.0416]`, `h3 ∈ [0, 54e-9]`. The factor lies in
-`0.99580148-0.99580172`. -/
+`0.99580148-0.99580176`. -/
 theorem radiativeFactor_true_bounds (X3 c4 c5 c6 rest h2 h3 : ℝ)
     (hX3lo : (-19.9 : ℝ) ≤ X3) (hX3hi : X3 ≤ (-16.7 : ℝ))
     (hc4 : |c4| ≤ 1000) (hc5 : |c5| ≤ 1000) (hc6 : |c6| ≤ 1000)
@@ -703,7 +662,7 @@ theorem radiativeFactor_true_bounds (X3 c4 c5 c6 rest h2 h3 : ℝ)
     (0.99580148 : ℝ) <
         1 + (deltaQWith X3 c4 c5 c6 rest + hadronicShift h2 h3) / phaseFactor ∧
       1 + (deltaQWith X3 c4 c5 c6 rest + hadronicShift h2 h3) / phaseFactor <
-        0.99580172 := by
+        0.99580176 := by
   have hA := aPiE_bounds
   have hB := knownLoop_bounds
   have hf := phase_bounds
@@ -724,7 +683,7 @@ theorem radiativeFactor_true_bounds (X3 c4 c5 c6 rest h2 h3 : ℝ)
   have hB1 : (-0.004197432 : ℝ) < B := by
     unfold B hadronicShift
     nlinarith [hB.1, h2prodlo, h3lo]
-  have hB2 : B < (-0.004197320 : ℝ) := by
+  have hB2 : B < (-0.004197290 : ℝ) := by
     unfold B hadronicShift
     nlinarith [hB.2, h2prodhi, h3hi]
   have hconv : deltaQWith X3 c4 c5 c6 rest + hadronicShift h2 h3 =
@@ -874,7 +833,7 @@ theorem radiativeFactor_true_bounds_qed (X3 c4 c5 c6 rest : ℝ)
 /-- **The lifetime with unknown higher orders and the true W factor.** For `X₃` in
 `[-19.9, -16.7]`, orders four to six bounded by `1000`, a tail below `1e-12`, the hadronic
 allowance, and any W factor in `(1.00000105, 1.0000011)`, the lifetime is
-`2.1969731-2.1969828 us`. -/
+`2.1969730-2.1969828 us`. -/
 theorem muonLifetime_true
     (X3 c4 c5 c6 rest h2 h3 Φ : ℝ)
     (hX3lo : (-19.9 : ℝ) ≤ X3) (hX3hi : X3 ≤ (-16.7 : ℝ))
@@ -883,7 +842,7 @@ theorem muonLifetime_true
     (hh2lo : hadronicTwoLoop_lo ≤ h2) (hh2hi : h2 ≤ hadronicTwoLoop_hi)
     (hh3lo : hadronicThreeLoop_lo ≤ h3) (hh3hi : h3 ≤ hadronicThreeLoop_hi)
     (hΦ : (1.00000105 : ℝ) < Φ ∧ Φ < 1.0000011) :
-    (2.1969731e-6 : ℝ) <
+    (2.1969730e-6 : ℝ) <
         treeLifetimeSeconds /
           ((1 + (deltaQWith X3 c4 c5 c6 rest + hadronicShift h2 h3) / phaseFactor) * Φ) ∧
       treeLifetimeSeconds /
@@ -896,7 +855,7 @@ theorem muonLifetime_true
       (1 + (deltaQWith X3 c4 c5 c6 rest + hadronicShift h2 h3) / phaseFactor) * Φ :=
     mul_lt_mul'' hf1 hΦ.1 (by norm_num) (by norm_num)
   have hqw2 : (1 + (deltaQWith X3 c4 c5 c6 rest + hadronicShift h2 h3) / phaseFactor) * Φ <
-      (0.99580172 : ℝ) * 1.0000011 :=
+      (0.99580176 : ℝ) * 1.0000011 :=
     mul_lt_mul'' hf2 hΦ.2 (by linarith) (by linarith)
   have hpos : (0 : ℝ) <
       (1 + (deltaQWith X3 c4 c5 c6 rest + hadronicShift h2 h3) / phaseFactor) * Φ := by linarith
@@ -912,8 +871,7 @@ theorem muonLifetimeSeconds_eq_radiative :
     muonLifetimeSeconds = treeLifetimeSeconds / (radiativeFactor * wFactor) := by
   rw [muonLifetimeSeconds, radiativeFactor_eq_deltaQ]
 
-/-- `2.1969728-2.1969821 us`, against MuLan `2.1969803(22) us` and the average
-`2.1969811(22) us` used in arXiv:2607.02657. -/
+/-- Central lifetime in seconds. -/
 theorem muonLifetimeSeconds_bounds :
     (2.1969728e-6 : ℝ) < muonLifetimeSeconds ∧ muonLifetimeSeconds < 2.1969821e-6 := by
   obtain ⟨hq1, hq2⟩ := radiativeFactor_bounds
@@ -921,7 +879,7 @@ theorem muonLifetimeSeconds_bounds :
   obtain ⟨ht1, ht2⟩ := treeLifetimeSeconds_bounds
   have hqw1 : (0.99580178 : ℝ) * 1.000001074 < radiativeFactor * wFactor :=
     mul_lt_mul'' hq1 hw1 (by norm_num) (by norm_num)
-  have hqw2 : radiativeFactor * wFactor < (0.99580184 : ℝ) * 1.000001075 :=
+  have hqw2 : radiativeFactor * wFactor < (0.99580187 : ℝ) * 1.000001075 :=
     mul_lt_mul'' hq2 hw2 (by linarith) (by linarith)
   have hpos : (0 : ℝ) < radiativeFactor * wFactor := by linarith
   rw [muonLifetimeSeconds_eq_radiative]

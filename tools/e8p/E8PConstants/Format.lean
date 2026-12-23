@@ -209,9 +209,13 @@ def detailLines (k : Key) (digits : Nat) : List String :=
       ++ (if lo = hi then s!"  (exact {fraction lo})" else "")
   let thm := s!"    theorem = {k.theoremName}"
   let refs := expRefs k
-  let inputs := if k.inputDetails.isEmpty then "none" else String.intercalate " · " k.inputDetails
-  let base := [head, val, s!"    basis   = {k.basis}", s!"    inputs  = {inputs}",
-    s!"    Lean    = {k.leanFormula}", thm] ++
+  let basis := if k.basis.startsWith "derived given SCOPE.md#" then
+      String.intercalate " · " ((k.basis.splitOn " · ").drop 1)
+    else k.basis
+  let inputs := if k.inputDetails.isEmpty then []
+    else [s!"    inputs  = {String.intercalate " · " k.inputDetails}"]
+  let base := [head, val, s!"    basis   = {basis}"] ++ inputs ++
+    [s!"    Lean    = {k.leanFormula}", thm] ++
     (if (decayText k).isEmpty then [] else [s!"    decay   = {decayText k}"]) ++
     (if k.caveat.isEmpty then [] else [s!"    note    = {k.caveat}"]) ++
     (if (comparisonNote k).isEmpty then [] else [s!"    comparison = {comparisonNote k}"])

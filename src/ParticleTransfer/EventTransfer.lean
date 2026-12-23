@@ -66,10 +66,7 @@ transition (`reverse_zero`; `PersistenceMechanics.RouteCount.eventCount`), so a 
 counted event has none (`one_event_iff`) and the only second-order route is `N * N`
 (`one_event_second_order`); the conjugate event's amplitude enters only as the depletion unitarity
 forces. Premise (cited, PM-1 Toll, `PersistenceMechanics.EventCount`): every transition is one
-counted event. The data select it given the PM
-amplitudes (`κ₀ = π/14`, `κ₂ = |V_cb|`, `κ₁ = s₁₃`, `Φ = 68.2°`): `w = 0` gives `|V_ub| = 0.00361`,
-`|V_td| = 0.00861` (data `0.00382(20)`, `0.00860(20)`); the exponential `w = ½` gives `0.0047` for
-both (`+4σ`, `−19σ`); `w = 1` swaps the two. So the data agree with the count.
+counted event.
 
 **The cycle phase.** Rephasing the label states leaves only the product of the three changes round
 the cycle, `κ₀κ₁κ₂` (`cycle_invariant`); its argument `Φ` is the holonomy of the directed 3-cycle,

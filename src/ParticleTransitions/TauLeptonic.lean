@@ -1,3 +1,4 @@
+import ParticleTransitions.DaughterMoments
 import ParticleTransitions.MuonDecay
 import E8Action.LoopSeries
 import Mathlib.Analysis.Complex.ExponentialBounds
@@ -14,7 +15,7 @@ the shared `E8Action.LoopSeries.loopTail_bound`. The common two- and three-loop 
 `ratio_bounds`.
 
 * `muOverE`: `Gamma(tau -> mu)/Gamma(tau -> e) = f(r_mu)/f(r_e)`, the phase factors alone
-  (`muOverE_bounds`: 0.9724-0.9727; PDG 2024 B_mu/B_e = 0.9762(28)).
+  (`muOverE_bounds`: 0.9724-0.9727).
 * `contactUniversality` is the contact ratio. `universality` uses the tau loop series and tau W
   factor over the muon radiative and W factors (`universality_bounds`: 1.3458e6-1.3461e6).
 
@@ -185,7 +186,7 @@ theorem phase_rE_bounds :
   unfold MassiveWidth.phase
   constructor <;> nlinarith [hr.1, hr.2]
 
-/-- **B_mu/B_e at the rows**: 0.9724-0.9727 (PDG 2024: 0.9762(28)). -/
+/-- **B_mu/B_e at the rows**: 0.9724-0.9727. -/
 theorem muOverE_bounds : (0.9724 : ℝ) < muOverE ∧ muOverE < 0.9727 := by
   have hm := phase_rMu_bounds
   have he := phase_rE_bounds
@@ -435,20 +436,15 @@ theorem tauWFactor_bounds : (1.00030 : ℝ) < tauWFactor ∧ tauWFactor < 1.0003
       rw [div_lt_iff₀ hp]; nlinarith [hw.1]
     linarith
 
-/-- Electron-channel massive-daughter shift, leading evaluation of the
-inclusive one-loop integral (DecayPremises, hep-ph/9507232). -/
-def electronShift : ℝ := 2.68e-5
+/-- Published massive-daughter shifts evaluated on the two placed mass ratios. -/
+def electronShift : ℝ := DaughterCorrection.shift rE
+def muonShift : ℝ := DaughterCorrection.shift rMu
 
-/-- Muon-channel numerical one-loop integral shift (DecayPremises). -/
-def muonShift : ℝ := 0.283
+theorem electronShift_bounds : 2.61e-5 < electronShift ∧ electronShift < 2.82e-5 :=
+  DaughterCorrection.tauElectron rE_bounds log_rE_bounds
 
-/-- Supplied W-propagator first moments and longitudinal loss at the
-model rows. See tools/w_factor_check.py and DecayPremises. -/
-def muonMoment : ℝ := 0.30636
-/-- Magnitude subtracted in the muon channel, same continuum calculation. -/
-def longitudinalLoss : ℝ := 3.4e-6
-/-- Electron-channel first moment in that calculation. -/
-def electronMoment : ℝ := 0.3
+theorem muonShift_bounds : 0.281 < muonShift ∧ muonShift < 0.285 :=
+  DaughterCorrection.tauMuon rMu_bounds
 
 /-- Corrected universality ratio: the tau-electron channel through the loop series and the
 tau W factor, over the muon channel with its radiative and W factors. -/
@@ -486,7 +482,7 @@ theorem universality_true (c4 c5 c6 rest m4 m5 m6 mrest : ℝ)
   have hq := tau_ratio_bounds
   have he := phase_rE_bounds
   have hwτ := tauWFactor_bounds
-  have hT := tauSeriesWith_bounds (Δ := electronShift) (by norm_num [electronShift]) (by norm_num [electronShift])
+  have hT := tauSeriesWith_bounds (Δ := electronShift) (by linarith [electronShift_bounds.1]) (by linarith [electronShift_bounds.2])
     hc4 hc5 hc6 hrest
   have hfμ := MuonDecay.phase_bounds
   have hrμ : (0.9958008 : ℝ) < muonRadiativeWith m4 m5 m6 mrest ∧
@@ -562,7 +558,7 @@ theorem universality_true (c4 c5 c6 rest m4 m5 m6 mrest : ℝ)
       ((0.99999934 : ℝ) * 1.000305 + (-0.004225)) <
         (1.3461e6 : ℝ) * (0.99981294 * 0.9958008 * 1.000001074))]
 
-/-- Certified corrected ratio. Against 1.3486(38)e6 its pull is between -0.737 and -0.658. -/
+/-- Certified corrected ratio. -/
 theorem universality_bounds : (1.3458e6 : ℝ) < universality ∧ universality < 1.3461e6 := by
   have h := universality_true 0 0 0 0 0 0 0 0
     (by norm_num : |(0 : ℝ)| ≤ 1000) (by norm_num : |(0 : ℝ)| ≤ 1000)
@@ -593,8 +589,7 @@ theorem tauEps_bounds : (5e-4 : ℝ) < tauEps ∧ tauEps < 5.0834e-4 := by
   rw [tauWFactor_eq] at h
   constructor <;> linarith [h.1, h.2]
 
-/-- **T1, the muon daughter's W factor**: `m₁ ∈ [0.305, 0.308]`, `L ∈ [−5e-6, 0]` (values of defined
-continuum integrals: `0.30636`, `−3.4e-6`, `tools/w_factor_check.py`). -/
+/-- Generic W-factor bound for a normalized muon daughter spectrum. -/
 theorem w_mu_daughter (ρ : ℝ → ℝ) (hc : ContinuousOn ρ (Set.Icc 0 1))
     (h0 : ∀ y ∈ Set.Icc (0 : ℝ) 1, 0 ≤ ρ y) (hn : ∫ y in (0 : ℝ)..1, ρ y = 1)
     (hm : (0.305 : ℝ) ≤ ∫ y in (0 : ℝ)..1, y * ρ y ∧ ∫ y in (0 : ℝ)..1, y * ρ y ≤ 0.308)
@@ -759,26 +754,48 @@ theorem muOverE_true (Φm Φe Δm Δe
       (by nlinarith [hΔe.1, hp1, hp2]) (by nlinarith [hΔe.2, hp1, hp2])
       hΦm hΦe hB2lo hB2hi hX3lo hX3hi hHm hHe)
 
-/-- **The corrected `B_μ/B_e`** at the central values: `m₁ = 0.30636`, `L = −3.4e-6` (μ),
-`m₁ = 0.3` (e), `Δ_μ = 0.283`, `Δ_e = 2.68e-5`. -/
+/-- Normalized transfer moments. The longitudinal correction is retained
+on the muon branch of the ratio, as in the original truncation. -/
+def muonMoment : ℝ := DaughterMoments.moment rMu
+def electronMoment : ℝ := DaughterMoments.moment rE
+def longitudinalLoss : ℝ := DaughterMoments.loss rMu tauEps
+
+theorem muonMoment_bounds : 0.305 < muonMoment ∧ muonMoment < 0.308 :=
+  DaughterMoments.moment_bounds _ _ _ _ _ _ rMu_bounds (by norm_num) (by norm_num)
+    phase_rMu_bounds (by norm_num) (by norm_num) (by norm_num)
+    ⟨by linarith [log_rMu_bounds.1], by linarith [log_rMu_bounds.2]⟩ (by norm_num) (by norm_num)
+
+theorem electronMoment_bounds : 0.299 < electronMoment ∧ electronMoment < 0.301 :=
+  DaughterMoments.moment_bounds _ _ _ _ _ _ rE_bounds (by norm_num) (by norm_num)
+    phase_rE_bounds (by norm_num) (by norm_num) (by norm_num)
+    ⟨log_rE_bounds.1, by linarith [log_rE_bounds.2]⟩ (by norm_num) (by norm_num)
+
+theorem longitudinalLoss_bounds : 3.2e-6 < longitudinalLoss ∧ longitudinalLoss < 3.5e-6 :=
+  DaughterMoments.loss_bounds rMu_bounds tauEps_bounds phase_rMu_bounds
+
+/-- Corrected ratio with the massive first transverse moments. -/
 def muOverECorrected : ℝ :=
   (MassiveWidth.phase rMu * (1 + 2 * tauEps * muonMoment - longitudinalLoss) +
       truncate (tauCoeff muonShift) tauAPi 6) /
     (MassiveWidth.phase rE * (1 + 2 * tauEps * electronMoment) +
       truncate (tauCoeff electronShift) tauAPi 6)
 
-/-- **`B_μ/B_e` = 0.9725-0.9730** (PDG 2024: 0.9762(28)). -/
+/-- **`B_μ/B_e` = 0.9725-0.9730**. -/
 theorem muOverECorrected_bounds : (0.9725 : ℝ) < muOverECorrected ∧ muOverECorrected < 0.9730 := by
   obtain ⟨e1, e2⟩ := tauEps_bounds
-  have h := muOverE_true (1 + 2 * tauEps * 0.30636 - 3.4e-6) (1 + 2 * tauEps * 0.3) 0.283 2.68e-5
-    0 0 0 0 0 0 0 0
-    ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ ⟨by norm_num, by norm_num⟩
-    ⟨by norm_num, by norm_num⟩
+  obtain ⟨m1,m2⟩ := muonMoment_bounds
+  obtain ⟨a1,a2⟩ := electronMoment_bounds
+  obtain ⟨b1,b2⟩ := longitudinalLoss_bounds
+  have h := muOverE_true (1 + 2 * tauEps * muonMoment - longitudinalLoss)
+    (1 + 2 * tauEps * electronMoment) muonShift electronShift 0 0 0 0 0 0 0 0
+    ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
+    ⟨by linarith [muonShift_bounds.1], by linarith [muonShift_bounds.2]⟩
+    ⟨by linarith [electronShift_bounds.1], by linarith [electronShift_bounds.2]⟩
     (by norm_num : |(0 : ℝ)| ≤ 1000) (by norm_num : |(0 : ℝ)| ≤ 1000)
     (by norm_num : |(0 : ℝ)| ≤ 1000) (by norm_num : |(0 : ℝ)| ≤ 1000)
     (by norm_num : |(0 : ℝ)| ≤ 1000) (by norm_num : |(0 : ℝ)| ≤ 1000)
     (by norm_num : |(0 : ℝ)| ≤ 1e-12) (by norm_num : |(0 : ℝ)| ≤ 1e-12)
-  simpa [muOverECorrected, tauHigher, muonMoment, longitudinalLoss, electronMoment, muonShift, electronShift] using h
+  simpa [muOverECorrected, tauHigher] using h
 
 /-- A common nonzero parent factor cancels from the two tau daughter channels. -/
 theorem common_parent_cancels (f : ℝ) (hf : f ≠ 0) :

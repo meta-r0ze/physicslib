@@ -94,6 +94,10 @@ run_e8p_tests() {
   python3 tools/e8p/tests/constants_report.py .lake/build/bin/e8p
 }
 
+if [[ "${1:-all}" != help && "${1:-all}" != --help && "${1:-all}" != -h ]]; then
+  python3 tools/numeric_inputs.py
+fi
+
 case "${1:-all}" in
   help|-h|--help)
     usage

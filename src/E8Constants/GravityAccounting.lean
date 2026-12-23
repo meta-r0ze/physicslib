@@ -10,13 +10,10 @@ formula persists only when `ν` counts channels as frame (unit weight), not thei
 The gravitational coupling, measured to about `2.2·10⁻⁵`, tests the same question independently.
 
 * `attenuation_bounds`: `1.143021965·10⁻⁴⁶ < E8Substrate.causalCoupling^{43/2} < 1.143021969·10⁻⁴⁶`.
-* `channels_as_frame`: with `ν = 16`, `1.7517995·10⁻⁴⁵ < α_G < 1.7517996·10⁻⁴⁵`, inside the CODATA
-  2022 comparison window; about `−0.25σ`.
-* `channels_as_payload`: counting the channels as stored payload, `16η`, gives `α_G < 1.7412·10⁻⁴⁵`,
-  more than `200σ` below.
+* `channels_as_frame`: with `ν = 16`, `1.7517995·10⁻⁴⁵ < α_G < 1.7517996·10⁻⁴⁵`.
+* `channels_as_payload`: counting the channels as stored payload, `16η`, gives `α_G < 1.7412·10⁻⁴⁵`.
 
-Two independent precision observables, the Fermi constant and Newton's constant, therefore pick the
-same accounting: in both scale formulas `ν` is the channel frame, while in the per-phase footprint
+In this accounting, in both scale formulas `ν` is the channel frame, while in the per-phase footprint
 the payload carried by those channels weighs `η`.
 -/
 

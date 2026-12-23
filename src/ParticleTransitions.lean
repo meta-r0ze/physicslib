@@ -40,6 +40,8 @@ import ParticleTransitions.SubstrateBridge
 import ParticleTransitions.ScalingObligations
 import ParticleTransitions.DecayPremises
 import ParticleTransitions.RadiativeFactor
+import ParticleTransitions.DaughterCorrection
+import ParticleTransitions.DaughterMoments
 import ParticleTransitions.MuonDecay
 import ParticleTransitions.TauLeptonic
 import ParticleTransitions.Values

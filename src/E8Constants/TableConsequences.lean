@@ -19,9 +19,7 @@ Inventory row.
 * `assignment`: the weak set is `reqSU2` and the hypercharge set is `reqY`.
 * `weak_mixing`: `s = 43/N_sys = 1849/8295`.
 * `strong_coupling`: `0.11799 < α N_sys/L₃ < 0.11800`, with `L₃ = 12η` from per-channel routing.
-* `sterile_included`: the sterile payload is in the hypercharge set. Excluding it (`footprint15`) is
-  what `ResourceLedger.sterile_counted` puts more than `3.1σ` from the W mass; that is now a check,
-  not the selector.
+* `sterile_included`: the sterile payload is in the hypercharge set.
 * `electric_partition`: the two sets are disjoint and their ledgers add to the footprint; with
   stiffness proportional to the ledger, `1/e² = 1/g² + 1/g'²` is the sum over that partition
   (`E8Action.EventCoupling.electric`).

@@ -204,7 +204,7 @@ def Key.basis : Key → String
   | .gANucleon | .neutronLifetimePredicted =>
     "uses supplied calculations · PionCloud first order, assumed Δ gap 9/2 lines"
   | .tauMuOverE | .tauUniversality | .muonLifetimeSeconds =>
-    "uses supplied calculations · ParticleTransitions.DecayPremises"
+    "uses supplied calculations · QED (DecayPremises)"
   | .tauBeUndressed | .tauBeDressed | .rTauUndressed | .rTauDressed | .tauLifetimeUndressed | .tauLifetimeDressed =>
     "uses supplied calculations · TauHadronic and StrongDressing"
   | .pionLifetimePredicted | .kaonMuLifetimeSeconds | .kaonPionRatio =>
@@ -226,13 +226,9 @@ def Key.inputDetails (k : Key) : List String := Id.run do
   let tauRatio := [.tauMuOverE,.tauBeUndressed,.tauBeDressed,.tauLifetimeUndressed,.tauLifetimeDressed].contains k
   let mu := [.muonLifetimeSeconds,.tauUniversality,.tauLifetimeUndressed,.tauLifetimeDressed].contains k
   if tauRatio || mu then
-    xs := xs ++ ["QED H₂=6.743 (van Ritbergen–Stuart), H₃=−18.3 (2607.02657), H₄–₆=0 (truncation)"]
+    xs := xs ++ ["Nir (12) · QED H₂=6.743 (van Ritbergen–Stuart), H₃=−18.3 (2607.02657), H₄–₆=0 (truncation)"]
   if mu then
     xs := xs ++ ["MuonDecay (2607.02657) e₂=−0.079159704, τ₂=−0.00058, μ₃=27e−9"]
-  if tauRatio || k == .tauUniversality then
-    xs := xs ++ ["Δe=2.68e−5 (DecayPremises, hep-ph/9507232)"]
-  if tauRatio then
-    xs := xs ++ ["Δμ=0.283 (DecayPremises), W moments μ=0.30636, e=0.3, longitudinal loss=3.4e−6 (w_factor_check.py)"]
   if [.rTauUndressed,.rTauDressed,.tauBeUndressed,.tauBeDressed,.tauLifetimeUndressed,.tauLifetimeDressed].contains k then
     xs := xs ++ ["FOPT₂–₅=(5.20232,26.3659,127.079,0) (PRL 101 012002 + truncation), strange=(5.33,46,0) (hep-ph/0412350 + truncation)",
       "TauHadronic midpoint αₛ(mτ)=0.313, (ms/mτ)²=0.003042, SEW=1.0197, δNP=−0.005"]
@@ -256,10 +252,10 @@ def Key.inputDetails (k : Key) : List String := Id.run do
     xs := xs ++ ["triangle and phase space=1/(32π³) (NeutralPionWidth)"]
   return xs ++ match k with
     | .zEq => ["multiplier=1075 (Background.z_eq_bounds, proposed)"]
-    | .hubbleLate => ["H₀=67.4 km/s/Mpc (Tensions, CMB anchor)"]
-    | .clusteringLate => ["S₈=0.832 (Tensions, CMB anchor)"]
-    | .hubbleSigma => ["σH=0.5 km/s/Mpc (Tensions, CMB anchor)"]
-    | .s8Sigma => ["σS=0.013 (Tensions, CMB anchor)"]
+    | .hubbleLate => ["H₀=67.4 km/s/Mpc (e8p, CMB anchor)"]
+    | .clusteringLate => ["S₈=0.832 (e8p, CMB anchor)"]
+    | .hubbleSigma => ["σH=0.5 km/s/Mpc (e8p, CMB anchor)"]
+    | .s8Sigma => ["σS=0.013 (e8p, CMB anchor)"]
     | .neutronSpectralFraction => ["cube side=3, cutoff=253/100 (NeutronPrediction)"]
     | .pionFiniteWidth | .pionFiniteLifetime | .pionFiniteLifetimeSeconds
     | .kaonFiniteWidth | .kaonFiniteLifetime | .kaonFiniteLifetimeSeconds

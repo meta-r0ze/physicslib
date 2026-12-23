@@ -28,7 +28,7 @@ parts, holds and saves its own `pi chi`. Both nucleons contain one `ud` pair, so
 shared base; the pion (`q qbar`) has no `ud` pair and no such term.
 
 The reading leaves every existing row unchanged. Its one sharp consequence is the isospin-symmetric
-ratio: with `(u + d)/2 = pi chi`, `s_over_mud` gives `ms/mud = 27.220` (FLAG 2024: `27.23(10)`).
+ratio: with `(u + d)/2 = pi chi`, `s_over_mud` gives `ms/mud = 27.220`.
 
 **The split (reading `ClosureByDown`).** Closing a sphere takes `chi` full turns
 (`E8Substrate.Descartes.sphere_two_turns`). d closes on both time orientations, `chi` of them; u on
@@ -38,13 +38,10 @@ d's closing orientations are both time orientations, so d runs every boundary st
 stream turns `2 pi` per double cover (`down_runs_every_stream`, `down_streams_close`). u runs one
 stream, inside d's, so its part is booked once (`BoundaryHolonomyOwnsPath`). u holds its tier-0
 cone `D` (`row_u`); d holds what u does not: `downRow = 2 pi chi - D`. Then
-`u_over_d`: `mu/md = 1/(pi - 1) = 0.4669` (FLAG 2024 0.465(24), BMW 0.485(19)) and `s_over_d`:
-`ms/md = 19.965` (19.89(48)).
+`u_over_d`: `mu/md = 1/(pi - 1) = 0.4669` and `s_over_d`:
+`ms/md = 19.965`.
 
-**Checks and retired readings.** Data in s-row units (s = 171.029): FLAG 2024 ms/mud = 27.23(10)
-gives u + d = 12.562(46); mu/md is scheme-dependent through QED (BMW 0.485(19), MILC about 0.458,
-FLAG 0.465(24)); Q = 22.6 against 22.3(8) (eta -> 3 pi). Excluded: d = D (u + d = 8), d = 2D
-(u + d = 12, ms/mud 28.50), and a 1 : 2 split by orientations (mu/md 0.5). PM-3's hypercharge table
+PM-3's hypercharge table
 types u_R as manifold (D) and d_R as reflection (chi), as `ClosureByDown` does. A record-level
 covering rule fails: `covering_requires_two` lets no colour record hold a cover, and owner and
 closing cancelling for the electron contradicts the muon's `-pi chi`; the rule is split between
@@ -73,7 +70,7 @@ theorem strangeRow_bounds : (171.029 : ℝ) < strangeRow ∧ strangeRow < 171.03
   norm_num [margin_exact, toll_formula, Delta_eq, D_eq] at *
   constructor <;> linarith [ht.1, ht.2]
 
-/-- **ms/mud = 27.220** with `mud = pi chi` (FLAG 2024: `27.23(10)`). -/
+/-- **ms/mud = 27.220** with `mud = pi chi`. -/
 theorem s_over_mud :
     (27.219 : ℝ) < strangeRow / (pairCovering / 2) ∧ strangeRow / (pairCovering / 2) < 27.221 := by
   have hs := strangeRow_bounds
@@ -110,7 +107,7 @@ theorem u_over_d : (0.4669 : ℝ) < upRow / downRow ∧ upRow / downRow < 0.4670
   rw [lt_div_iff₀ hpos, div_lt_iff₀ hpos, hu]
   constructor <;> linarith [hd.1, hd.2]
 
-/-- **ms/md = 19.965** (19.89(48)). -/
+/-- **ms/md = 19.965**. -/
 theorem s_over_d : (19.964 : ℝ) < strangeRow / downRow ∧ strangeRow / downRow < 19.966 := by
   have hd := downRow_bounds
   have hs := strangeRow_bounds

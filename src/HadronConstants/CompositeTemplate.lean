@@ -65,7 +65,7 @@ structure ProposedCoefficients where
   chargeLoad : ℝ := 0
 
 /-- Proposed coefficients for the nucleon, pion and kaon switch patterns.
-The nucleon Toll and Margin coefficients were selected by matching data
+The nucleon (Toll legs, Margin divisor) pairs (5,2) and (3,1) were selected by matching data
 (`CompositeMassPulls`). Closure alone does not derive these assignments. -/
 def proposed (x : Composite) : ProposedCoefficients :=
   if Closes x then

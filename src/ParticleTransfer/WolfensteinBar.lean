@@ -1,12 +1,10 @@
 import ParticleTransfer.Wolfenstein
 
 /-!
-# The barred Wolfenstein parameters `ρ̄`, `η̄` (the PDG definition), and a tight `A`
+# The barred Wolfenstein parameters `ρ̄`, `η̄`, and a tight `A`
 
-`Wolfenstein.wRho`, `wEta` are the paper's `ρ + iη = conj(V_ub)/(Aλ³)`, the *unbarred* pair. The PDG
-global fit quotes the *barred* pair, `ρ̄ + iη̄ = −V_ud V_ub* / (V_cd V_cb*)` (PDG 2024, eq. 12.4),
-with `ρ̄ = ρ(1 − λ²/2 + …)`. Comparing the unbarred values with the PDG's barred ones mixes two
-definitions (about `2.5 %`). This module defines the barred pair on the same matrix.
+`Wolfenstein.wRho`, `wEta` are the paper's `ρ + iη = conj(V_ub)/(Aλ³)`, the *unbarred* pair. The rephasing invariant uses the *barred* pair, `ρ̄ + iη̄ = −V_ud V_ub* / (V_cd V_cb*)` (PDG 2024, eq. 12.4),
+with `ρ̄ = ρ(1 − λ²/2 + …)`. This module defines the barred pair on the same matrix.
 
 With the standard parametrization (`V_ud = c₁₂c₁₃`, `V_ub* = s₁₃ e^{iδ}`, `V_cb = s₂₃c₁₃`,
 `V_cd = −s₁₂c₂₃ − c₁₂s₂₃s₁₃ e^{iδ}`), write `P = s₁₂c₂₃`, `R = c₁₂s₂₃s₁₃`. Then
@@ -17,7 +15,7 @@ so with `apexDenominator = P² + 2PR cos δ + R²`:
 
   `ρ̄ = c₁₂ s₁₃ (P cos δ + R) / (s₂₃ apexDenominator)`,  `η̄ = c₁₂ s₁₃ P sin δ / (s₂₃ apexDenominator)`.
 
-* `zbar_eq`: the closed form equals the PDG ratio `−V_ud V_ub*/(V_cd V_cb*)` on `Wolfenstein.matrix`.
+* `zbar_eq`: the closed form equals the invariant ratio `−V_ud V_ub*/(V_cd V_cb*)` on `Wolfenstein.matrix`.
 * `rhoBar_bounds`, `etaBar_bounds`, `wA_tight`: enclosures narrow enough for e8p's σ.
 -/
 
@@ -125,7 +123,7 @@ theorem wA_tight : (0.8200 : ℝ) < wA ∧ wA < 0.8207 := by
       norm_num
     linarith [h.2]
 
-/-! ## The closed form is the PDG ratio -/
+/-! ## The closed form is the invariant ratio -/
 
 theorem m00 : matrix 0 0 = ((c12 * c13 : ℝ) : ℂ) := by unfold matrix; simp [ckm]
 theorem m10 : matrix 1 0 = -((s12 * c23 : ℝ) : ℂ) -
@@ -164,7 +162,7 @@ theorem im_part : s23 * c13 * (rhoBar * (-(R * Real.sin δ)) + etaBar * (-(P + R
     unfold rhoBar etaBar; ring
   rw [e, key_im]; field_simp
 
-/-- **`(ρ̄ + iη̄) · V_cd V_cb* = −V_ud V_ub*`**: the closed forms are the PDG definition. -/
+/-- **`(ρ̄ + iη̄) · V_cd V_cb* = −V_ud V_ub*`**: the closed forms are the invariant definition. -/
 theorem zbar_eq :
     ((rhoBar : ℂ) + (etaBar : ℂ) * Complex.I) * (matrix 1 0 * conj (matrix 1 2)) =
       -(matrix 0 0 * conj (matrix 0 2)) := by

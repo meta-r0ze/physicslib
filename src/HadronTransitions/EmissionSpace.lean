@@ -23,7 +23,7 @@ substrate. The reading "emission = within-cycle cone + boundary survivors" is th
 **The kaon (step 2, open).** One rule must give both mesons, the only difference being the
 kaon's line carrier (`StrangeCarrier`: a line-tier carrier holds the `σ`-direction register;
 occupancy `χ` → `χ + σ`). The obvious substrate operations on this set, fixed before comparing
-(counts by enumeration outside Lean; FLAG `fK/fπ = 1.1934(19)` needs `|Ω_K| ≈ 1581–1586`):
+(counts by enumeration outside Lean):
 
 | rule (what the line carrier does) | `|Ω_K|` | `fK/fπ` |
 |---|---:|---:|

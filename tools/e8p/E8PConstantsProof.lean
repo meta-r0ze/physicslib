@@ -611,11 +611,11 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     have h := E8Constants.Values.channels_as_frame
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
-  | hubbleSigma => norm_num [bounds, value, PMCosmology.loadFactor]
-  | s8Sigma => norm_num [bounds, value, PMCosmology.loadFactor]
+  | hubbleSigma => norm_num [bounds, value, PMCosmology.exact_ratios.2.1]
+  | s8Sigma => norm_num [bounds, value, PMCosmology.exact_ratios.2.1]
   | load => norm_num [bounds, value, PMCosmology.loadFactor]
-  | hubbleLate => norm_num [bounds, value, PMCosmology.loadFactor]
-  | clusteringLate => norm_num [bounds, value, PMCosmology.loadFactor]
+  | hubbleLate => norm_num [bounds, value, PMCosmology.exact_ratios.2.1]
+  | clusteringLate => norm_num [bounds, value, PMCosmology.exact_ratios.2.1]
   | overhead | footprint | weakFraction | scalar | scalarToll | electronMassInput =>
     norm_num [bounds, value, E8Constants.Values.weakFraction, E8Constants.Values.scalar,
       overhead, footprint, clockRatio, selfCoupling, scalarStiffnessCost, E8Constants.Values.electronGeV_eq, E8Substrate.Values.electronMassGeV]
@@ -703,8 +703,7 @@ partial def recipeDeps (env : Environment) (e : Expr) (seen : NameSet := {}) : N
 
 /-- Require a disclosure wherever these named calculations occur, including indirect uses. -/
 def checkedInputs : List (Name × String) :=
-  [(`ParticleTransitions.TauLeptonic.electronShift, "Δe="),
-   (`ParticleTransitions.TauLeptonic.muonMoment, "W moments"),
+  [(`ParticleTransitions.DaughterCorrection.shift, "Nir (12)"),
    (`ParticleTransitions.MuonDecay.twoLoop, "H₂="),
    (`ParticleTransitions.MuonDecay.muonLoopThreeLoop, "μ₃="),
    (`HadronConstants.StrongDressing.fopt2, "FOPT"),

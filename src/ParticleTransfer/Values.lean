@@ -19,7 +19,7 @@ Single source for the CKM magnitudes used by later libraries, mirroring
   with Paper IV's angles (`s₁₂ = π/14`, `s₁₃ = 1/(2α⁻¹+π)`).
 * `q2 = 515/516`, `vudDressed = q·vud` — the Cabibbo dressing (`CabibboDressing`).
 * `jarlskog = pmJ`, `jarlskogGeo = pm3J`.
-* `cabibbo = s₁₂`, `ckmS13 = s₁₃`, `ckmS23 = s₂₃`; Wolfenstein `wolfLambda`, `wolfA`, and the barred `wolfRho = ρ̄`, `wolfEta = η̄` (PDG definition,
+* `cabibbo = s₁₂`, `ckmS13 = s₁₃`, `ckmS23 = s₂₃`; Wolfenstein `wolfLambda`, `wolfA`, and the barred `wolfRho = ρ̄`, `wolfEta = η̄` (definition,
   `WolfensteinBar`; the paper's unbarred `ρ`, `η` are `wolfRhoPaper`, `wolfEtaPaper`);
   `ckmDeltaDeg` (`CPPhases.δdeg`), `sin2Beta`, `gammaDeg` (the triangle angles).
 * PMNS: `pmnsSin2 j` (12, 23, 13), `pmnsEntry i j = |U_ij|²`, `pmnsJarlskog`.
@@ -96,7 +96,7 @@ abbrev wolfA : ℝ := Wolfenstein.wA
 abbrev wolfRho : ℝ := WolfensteinBar.rhoBar
 /-- Wolfenstein `η̄`. -/
 abbrev wolfEta : ℝ := WolfensteinBar.etaBar
-/-- The paper's unbarred `ρ` (`conj(V_ub)/(Aλ³)`), not the PDG `ρ̄`. -/
+/-- The paper's unbarred `ρ` (`conj(V_ub)/(Aλ³)`), not the `ρ̄`. -/
 abbrev wolfRhoPaper : ℝ := Wolfenstein.wRho
 /-- The paper's unbarred `η`. -/
 abbrev wolfEtaPaper : ℝ := Wolfenstein.wEta

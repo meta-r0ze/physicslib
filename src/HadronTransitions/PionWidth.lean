@@ -18,7 +18,7 @@ Two-body charged-pion width:
 
 On E8, `f_π` is the composite's **emission overlap** for a single carrier -- how readily the
 persistent configuration sheds one -- not an independent scale. It is currently the assigned
-placeholder `pionDecayConstantE8 = v/(Δ²+Δ−χ)` (`M`); the SM comparison is `f_π ≈ 130.2` MeV.
+placeholder `pionDecayConstantE8 = v/(Δ²+Δ−χ)` (`M`).
 Computing the overlap from the composite configuration is the open construction
 (`TODO.md` item 2).
 -/
@@ -161,8 +161,7 @@ noncomputable def pionElectronWidthE8 : ℝ :=
 noncomputable def pionElectronLifetimeE8 : ℝ :=
   1 / pionElectronWidthE8
 
-/-- E8 pion decay constant in MeV (`m_e` conversion): ≈ 130.27 MeV, to compare with
-FLAG 2024 `130.2(8)` MeV. -/
+/-- E8 pion decay constant in MeV (`m_e` conversion): ≈ 130.27 MeV. -/
 theorem pionDecayConstantMeV_bounds :
     (130.27 : ℝ) < pionDecayConstantE8 * HadronConstants.CompositeMasses.me ∧
       pionDecayConstantE8 * HadronConstants.CompositeMasses.me < (130.28 : ℝ) := by

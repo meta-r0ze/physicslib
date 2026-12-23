@@ -8,8 +8,9 @@ inputs explain where those assumptions enter.
 
 `e8p --only=sin2_theta12` shows **sin²θ₁₂ = π/10** before the zero-based Lean
 vector lookup. The relevant condition is [Lepton 12 — whole-jump conductance](../../SCOPE.md#particles).
-`e8p --only=tau_mu_over_e` shows the daughter moments and supplied loop
-coefficients separately from the comparison. Use `--derivation ID` to inspect
+`e8p --only=tau_mu_over_e` uses the integrated daughter moments and the published Nir correction. The
+input line identifies the supplied loop coefficients. The text view abbreviates
+SCOPE references to the premise name and omits empty input lines. Use `--derivation ID` to inspect
 the certificate's proof tree.
 
 - **Derived** covers the stated count or identity. **Derived given** points to a
@@ -31,7 +32,7 @@ the certificate's proof tree.
   comparison retains its original unit reference and source freeze.
 
 `E8PConstantsProof` checks every full formula and traces selected named
-ingredients through the definitions of each value. The CLI tests also check
+ingredients through the definitions of each value. Run `python3 tools/numeric_inputs.py --list` at the project root for the input register. The CLI tests also check
 the displayed decimal inputs against their source definitions. The short
 mathematical labels and interpretation of the premises are editorial.
 When adding a row, extend both exhaustive matches in

@@ -5,8 +5,7 @@ import E8Constants.NeutralCurrent
 /-!
 # Why the colour formula pairs `α(0)` with `α_s(M_Z)`
 
-`ScalePairing` showed the data keep the pairing of `α(0)` with `α_s(M_Z)` and exclude the same-scale
-pairing at `9σ`, but did not say why. Persistence gives a reason: a readout that persists must not
+A readout that persists must not
 depend on an arbitrary choice of where it is read. A running coupling has such a scale-free value
 only on an interval where it does not run.
 

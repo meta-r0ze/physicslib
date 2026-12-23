@@ -22,12 +22,7 @@ unit:
   `CarrierRepresentation.charges_from_carriers`), so `μ = 1`. This gives the manuscript value
   `1849/8295` (`charge_units_give_effective`).
 
-The measured W-mass decision (`normalization_decided`) lives in
-`tools/e8p/E8PConstants/E8Constants/ReadoutPulls.lean`: with the measured `m_Z`, the trace-form
-normalization puts the W mass more than `289σ` above the direct average, while the
-charge-unit normalization lies within `1.3σ`. So the substrate's own trace form is
-**not** the normalization of the gauge stiffness; the charge quanta are. The vacuum is
-not normalized as a unified group: the 3/5 that unification would introduce is absent.
+The normalization comparison is in tools/e8p/E8PConstants/E8Constants/ReadoutPulls.lean.
 
 The two normalizations also differ in how the conserved electric charge is assembled. On the
 packet `Q = T₃ + Y/2` (`electron_charge` gives the electron `−1`). It is the plain sum of the

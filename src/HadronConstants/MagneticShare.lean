@@ -21,13 +21,13 @@ gives each of the three parts `M/3` (`part_share`, from `PersistenceMechanics.Ca
   (`coreMoment_proton`), the neutron's `−2 m_p/m_n` (`coreMoment_neutron`).
 
 * `strangeShare`, `lambdaCore`: the Λ's strange share `(m_p + m_n)/6 + (σ/2)α⁻¹` and core
-  moment `−(1/3)·m_p/strangeShare`; measured `−0.613`.
+  moment `−(1/3)·m_p/strangeShare`.
 * `omegaCore`: the Ω⁻ (three strange carriers, spin 3/2) is `3 μ_Λ` (`omegaCore_eq_three_lambda`):
-  `−1.92255 < μ_Ω < −1.92252` (`omegaCore_bounds`); measured `−2.02(5)`, `−4.8%`.
+  `−1.92255 < μ_Ω < −1.92252` (`omegaCore_bounds`).
 
 Named premise (Impedance row for an external probe): each part is read at the whole's share.
 Comparison (tools/carrier_magnetic_moment.py, not in Lean): with the carrier's pion cloud the
-moments are `2.716` and `−1.877` against the measured `2.793` and `−1.913`; the native carrier
+moments are `2.716` and `−1.877`. The native carrier
 current alone (each part at its own mode energy, the bag reading) gives `1.83` and `−1.29`.
 -/
 

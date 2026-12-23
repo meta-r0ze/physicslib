@@ -16,8 +16,7 @@ reference type. It follows from the reserved cell that already fixes `η = 171/1
 * `reference_selected`: the E8 part of the selection — the shared reference responds to both
   refreshes, hence is `Q` or `L`, and `L` gives the manuscript `s = 1849/8295`.
 
-The measured selection (a quark reference puts the W mass more than `2400σ` below the direct
-average, so the shared reference is the lepton doublet) lives in
+The comparison lives in
 `tools/e8p/E8PConstants/E8Constants/ReadoutPulls.lean` (`quark_w_window`, `quark_reference_excluded`,
 `reference_selected_wmass`). Colour invariance is not assumed.
 * `colour_not_reserved`: if the colour refresh also read against the single reserved reference,

@@ -24,8 +24,7 @@ With the minimal-refresh rule (one refresh per distinct required resource):
 * `strong_from_rule`: `α N_sys/(12η)`, the colour readout of `ColourChannels`.
 
 The alternative that excludes the sterile reference from hypercharge's requirements gives
-`ResourceLedger.footprint15` and is disfavoured by the W mass at more than 3.1σ
-(`ResourceLedger.sterile_counted`). That mass is a check and not the reason: the table is derived
+`ResourceLedger.footprint15`. The table is derived
 from one owner per job, clock cover and weak reach (`TableConsequences.assignment`, `end_to_end`).
 -/
 

@@ -43,7 +43,7 @@ theorem kaonLifetime_eq (fK : ℝ) : kaonLifetime fK = 1 / kaonWidth fK := rfl
 def kaonWidthCKM (fK Vus : ℝ) : ℝ :=
   kaonWidth fK * Vus ^ 2
 
-/-- E8 kaon decay constant `v/(Δ²−ν²) = v/1593`. -/
+/-- Assigned emission count, not a selection theorem. Kaon decay constant `v/(Δ²−ν²) = v/1593`. -/
 noncomputable def kaonDecayConstantE8 : ℝ :=
   E8Constants.Values.vev 1 /
     (((E8Substrate.E8Values.Delta : ℝ) ^ 2 - (E8Substrate.E8Values.nu : ℝ) ^ 2))
@@ -64,7 +64,7 @@ noncomputable def kaonWidthE8 : ℝ :=
 /-- E8 kaon lifetime. -/
 noncomputable def kaonLifetimeE8 : ℝ := 1 / kaonWidthE8
 
-/-- Broad enclosure of the E8 kaon decay constant in `m_e` units. -/
+/-- Broad enclosure of the Assigned emission count, not a selection theorem. Kaon decay constant in `m_e` units. -/
 theorem kaonDecayConstantE8_bounds :
     (302.47 : ℝ) < kaonDecayConstantE8 ∧ kaonDecayConstantE8 < (302.48 : ℝ) := by
   unfold kaonDecayConstantE8 E8Constants.Values.vev E8Constants.ElectroweakE8.vev
@@ -171,8 +171,7 @@ theorem kaonLifetimeE8_bounds :
   · rw [div_lt_iff₀ hwpos]
     nlinarith [hw.1]
 
-/-- E8 kaon decay constant in MeV (`m_e` conversion): ≈ 154.56 MeV, to compare with
-FLAG 2024 `155.7(3)` MeV. This is the weakest number at the hadron level (~3.8σ low). -/
+/-- Assigned emission count, not a selection theorem. Kaon decay constant in MeV (`m_e` conversion): ≈ 154.56 MeV. -/
 theorem kaonDecayConstantMeV_bounds :
     (154.56 : ℝ) < kaonDecayConstantE8 * HadronConstants.CompositeMasses.me ∧
       kaonDecayConstantE8 * HadronConstants.CompositeMasses.me < (154.57 : ℝ) := by

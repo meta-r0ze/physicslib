@@ -273,8 +273,7 @@ theorem tau_value : (3477.36 : ℝ) < tau ∧ tau < 3477.37 := by
   norm_num [rowBounds] at h
   exact ⟨by unfold tau; linarith [h.1], by unfold tau; linarith [h.2]⟩
 
-/-- **b over s.** The down-family ratio at one scale: 54.028 (data: mb/ms = 53.93(12),
-FNAL/MILC/TUMQCD 2018). -/
+/-- **b over s.** The down-family ratio at one scale: 54.028. -/
 theorem b_over_s :
     (54.027 : ℝ) * row sSwitches ((D : ℝ) * Delta) < row bSwitches ((sigma : ℝ) * Delta ^ 2) ∧
       row bSwitches ((sigma : ℝ) * Delta ^ 2) < 54.029 * row sSwitches ((D : ℝ) * Delta) := by
@@ -285,7 +284,7 @@ theorem b_over_s :
   norm_num [margin_exact, toll_formula, sigma_eq, Delta_eq, D_eq] at *
   constructor <;> linarith [ht.1, ht.2, hc.1, hc.2]
 
-/-- **c over s.** 11.7953 (data: mc/ms = 11.766(30) FLAG 2024, 11.784(22) FNAL/MILC/TUMQCD). -/
+/-- **c over s.** 11.7953. -/
 theorem c_over_s :
     (11.795 : ℝ) * row sSwitches ((D : ℝ) * Delta) < row cSwitches ((Delta : ℝ) ^ 2 + D * Delta) ∧
       row cSwitches ((Delta : ℝ) ^ 2 + D * Delta) < 11.796 * row sSwitches ((D : ℝ) * Delta) := by
@@ -296,7 +295,7 @@ theorem c_over_s :
   norm_num [margin_exact, toll_formula, Delta_eq, D_eq] at *
   constructor <;> linarith [ht.1, ht.2, hc.1, hc.2]
 
-/-- **b over c.** 4.5804 (data: mb/mc = 4.577(8) FNAL/MILC/TUMQCD, 4.586(12) HPQCD). -/
+/-- **b over c.** 4.5804. -/
 theorem b_over_c :
     (4.580 : ℝ) * row cSwitches ((Delta : ℝ) ^ 2 + D * Delta) <
         row bSwitches ((sigma : ℝ) * Delta ^ 2) ∧
@@ -339,8 +338,7 @@ theorem row_d : row dSwitches downProvision = downProvision := by
   simp only [row, dSwitches]
   norm_num
 
-/-- **s over u.** 42.757 (data: ms/mu about 42.9, from FLAG 2024 ms/mud = 27.23(10) and
-mu/md = 0.465(24)). -/
+/-- **s over u.** 42.757. -/
 theorem s_over_u :
     (42.757 : ℝ) * row uSwitches (D : ℝ) < row sSwitches ((D : ℝ) * Delta) ∧
       row sSwitches ((D : ℝ) * Delta) < 42.758 * row uSwitches (D : ℝ) := by

@@ -60,7 +60,6 @@ def check_disclosures(rows):
     src = Path(__file__).resolve().parents[3] / "src"
     shown = " ".join(note for row in rows for note in row["input_details"]).replace("−", "-")
     for module, names in {
-        "ParticleTransitions/TauLeptonic": "electronShift muonShift electronMoment muonMoment longitudinalLoss",
         "ParticleTransitions/MuonDecay": "twoLoop threeLoop electronMassTwoLoop tauLoopTwoLoop muonLoopThreeLoop",
         "HadronConstants/StrongDressing": "fopt2 fopt3 fopt4",
         "HadronTransitions/TauHadronic": "alphaStrongMid strangeFopt1 strangeFopt2 msOverMtauSq sEWMtau deltaNPMid",
@@ -218,8 +217,14 @@ def main():
     for row in rows:
         assert f'{row["id"]}  —  {row["short_formula"]}\n' in human
         assert "Lean    = " + row["formula"] in human
-        assert "basis   = " + row["basis"] in human
-        assert "inputs  = " + (" · ".join(row["input_details"]) or "none") in human
+        basis = row["basis"]
+        if basis.startswith("derived given SCOPE.md#"):
+            basis = basis.split(" · ", 1)[1]
+        assert "basis   = " + basis in human
+        if row["input_details"]:
+            assert "inputs  = " + " · ".join(row["input_details"]) in human
+    assert "inputs  = none" not in human and "derived given SCOPE.md#" not in human
+    assert "Nir (12)" in human and "0.30636" not in str(by_id["tau_mu_over_e"]["input_details"])
     assert "sin²θ₁₂ = π/10" in human and "|Uμ2|²" in human
     assert "selected against data" in human
     assert human.index("Pure ratios") < human.index("Physical units")

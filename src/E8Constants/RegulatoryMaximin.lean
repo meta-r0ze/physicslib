@@ -18,13 +18,6 @@ import E8Constants.RegulatoryBudget
 So maximizing the worst label's restoring margin (the persistence maximin of the framework's
 selection) selects equal gains; `RegulatoryBudget.Feasible`'s uniform form is a consequence.
 
-**The count is pinned once the budget is.**
-
-* `count_unique`: with `B = 3` (`ReferenceDirections.budget_is_moved_count`) and the clock credit
-  `1/43`, only `N = 23` puts `(3 - 1/43)/N` within `3σ` of the measured `λ`.
-* `pair_not_pinned`: the pair `(B, N)` is not fixed by `λ` alone: `(7, 54)` also fits. The budget
-  has to come from elsewhere, and the moved-direction count supplies it.
-
 **The unit per direction.** `full_restore_trace`: a restoring map that returns every displacement
 of the reference in one step is the identity on the displacement space, so its total gain (trace)
 is `3`. This is the same additive gain accounting as the label side `Σ g`. The budget premise of

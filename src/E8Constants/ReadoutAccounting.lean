@@ -21,8 +21,7 @@ Two inputs now settle it.
   response indices are `2/16, 2/16, (10/3)/16` (`selected_indices`): exactly the uniform
   readout behind both readings. A nonuniform preparation that rescues the raw reading
   (`(6,3,6,3,2,2)/73`) is not the selected law.
-* **The measured W mass.** With the measured `m_Z`, the raw reading is more than `289σ` above the
-  direct world average, while the effective reading is within `1.3σ`.
+
 
 The measured W-mass comparison (`raw_w_window`, `raw_excluded`, `ledgers_are_effective`) lives in
 `tools/e8p/E8PConstants/E8Constants/ReadoutPulls.lean`; this module keeps the E8 selection and the raw mixing.

@@ -36,7 +36,7 @@ theorem equality_redshift (ρm ρr z : ℝ) (hr : 0 < ρr) (hz : -1 < z) :
     field_simp
     ring
 
-/-- The proposed geometric equality redshift requires a density-amplitude
+/-- Assigned multiplier 1075. The proposed geometric equality redshift requires a density-amplitude
 ratio; the geometric product alone does not derive that ratio. -/
 theorem geometric_equality_requires_ratio (ρm ρr : ℝ) (hr : 0 < ρr) :
     matter ρm (1075*Real.pi) = radiation ρr (1075*Real.pi) ↔
@@ -95,7 +95,7 @@ theorem vacuum_equation_iff (a L Ldot : ℝ) (ha : 0 < a) (hL : L ≠ 0) :
   · intro h; simp [h]
 
 
-/-- The proposed geometric equality redshift `z_eq = 1075π`, with a rational enclosure. -/
+/-- Assigned multiplier 1075. The proposed geometric equality redshift `z_eq = 1075π`, with a rational enclosure. -/
 theorem z_eq_bounds : (3377.2121 : ℝ) < 1075*Real.pi ∧ 1075*Real.pi < 3377.2122 := by
   have hp1 := Real.pi_gt_d20
   have hp2 := Real.pi_lt_d20

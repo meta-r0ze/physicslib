@@ -92,12 +92,10 @@ theorem vacuum_iff : M.w = -1 ↔ M.Ldot = 0 := by
   rw [M.equation_of_state]
   exact Background.vacuum_equation_iff M.a (M.L M.a) M.Ldot M.a_pos M.L_ne
 
-/-- With the paper's load and draft early inputs, the response rule gives the
-certified headline value `H_late = 502467/6880`. -/
-theorem headline (hL : M.load = loadFactor) (hH : M.H_early = 674 / 10) :
-    M.hubble_late = 502467 / 6880 := by
-  rw [M.hubble_rule, hH, hL, exact_ratios.2.1]
-  norm_num
+/-- The model consumes an arbitrary early anchor. -/
+theorem headline (hL : M.load = loadFactor) :
+    M.hubble_late = M.H_early * (1491 / 1376) := by
+  rw [M.hubble_rule, hL, exact_ratios.2.1]
 
 end CosmoModel
 

@@ -49,18 +49,12 @@ theorem added_term_exact : loadFactor-(1+1/32+2/43) = (1 : ℝ)/172 := by
 theorem load_spectral_relation : loadFactor = 2-scalarIndex+(9 : ℝ)/(4*43) := by
   norm_num [loadFactor, scalarIndex]
 
-theorem revised_numerical_outputs :
-    (674 : ℝ)/10*loadFactor = 502467/6880 ∧
-    (832 : ℝ)/1000/loadFactor = 143104/186375 := by
-  norm_num [loadFactor]
-
-/-- Exact rational bounds certify the displayed rounding, not experimental inputs. -/
-theorem output_rounding :
-    (7303299 : ℝ)/100000 < (674 : ℝ)/10*loadFactor ∧
-    (674 : ℝ)/10*loadFactor < (7303300 : ℝ)/100000 ∧
-    (7678283 : ℝ)/10000000 < (832 : ℝ)/1000/loadFactor ∧
-    (832 : ℝ)/1000/loadFactor < (7678284 : ℝ)/10000000 := by
-  norm_num [loadFactor]
+/-- Both central readings and their input uncertainties transform by this
+same linear scaling. The caller supplies the anchors. -/
+theorem response (H S : ℝ) :
+    H * loadFactor = H * (1491 / 1376) ∧ S / loadFactor = S / (1491 / 1376) := by
+  rw [exact_ratios.2.1]
+  exact ⟨rfl, rfl⟩
 
 /-- Interval propagation assumes a fixed load factor; it does not bound model error. -/
 theorem input_error_propagation {H H0 ε : ℝ} (h : |H-H0| ≤ ε) :
@@ -78,9 +72,5 @@ theorem joint_targets_require_product (H0 S0 H1 S1 L : ℝ)
     (hL : L ≠ 0) (hH : H1=H0*L) (hS : S1=S0/L) : H1*S1=H0*S0 := by
   rw [hH, hS]
   field_simp
-
-/-- These are the draft's frozen central inputs, not a statistical rejection. -/
-theorem draft_central_targets_not_exact :
-    (674 : ℝ)/10*((832 : ℝ)/1000) ≠ (73 : ℝ)*((776 : ℝ)/1000) := by norm_num
 
 end PMCosmology.SubstrateLoad
