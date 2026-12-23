@@ -112,7 +112,7 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 * [Ward identity](src/E8Action/LoopWard.lean#L47): the charge bookkeeping of quantum electrodynamics holds exactly for the loop, not only approximately.
 * [Optical theorem](src/E8Action/InclusiveRate.lean#L97): what a state loses equals the total going into every final state.
 * [One Higgs-like link](src/E8Constants/SectorLinks.lean#L39): all four mass links carry one unit of charge, so one field can carry them all.
-* [Faraday's law](src/E8Action/MaxwellLattice.lean#L123) and [no magnetic charge](src/E8Action/MaxwellLattice.lean#L101): exact on the lattice for every field.
+* [Faraday's law](src/E8Action/MaxwellLattice.lean#L144) and [no magnetic charge](src/E8Action/MaxwellLattice.lean#L122): exact on the lattice for every field.
 
 **Particles**
 * [Standard Model charges](src/E8Constants/CarrierRepresentation.lean#L137): the hypercharge table, given a lepton charge of −1 and one unit of charge per link.
