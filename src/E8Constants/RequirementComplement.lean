@@ -18,7 +18,7 @@ coupling the whole footprint (`GaugeLedgers.footprint_from_rule`). The complemen
 * `hyper_is_complement`: if every resource is refreshed by weak or hypercharge, weak refreshes the
   clock row and nothing else, then hypercharge refreshes exactly `GaugeLedgers.reqY`: the spatial
   rows, the wires and all sixteen payloads, including the sterile one.
-* `hyper_ledger`: hence `129 + 5 + 16η`. The wires and the payloads, including `ν_R`, are not
+* `GaugeLedgers.hyper_value`: hence `129 + 5 + 16η`. The wires and the payloads, including `ν_R`, are not
   separate inputs: they are what is left once weak has its row.
 
 **Colour routes per channel.** Colour has no frame-stored reference (`ColourReference`: the reserved
@@ -57,8 +57,6 @@ theorem hyper_is_complement (f : Res → RequirementRows.Sector) (hclock : f .cl
     cases hf : f r with
     | weak => exact absurd (hconf r hf) hne
     | hyper => rfl
-
-theorem hyper_ledger : ledger reqY = 129 + 5 + 16 * overhead := hyper_value
 
 /-- **Colour's per-channel requirement.** -/
 theorem colour_requirement :

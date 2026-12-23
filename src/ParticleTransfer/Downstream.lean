@@ -3,6 +3,7 @@ import ParticleTransfer.PMNS
 import ParticleTransfer.Wolfenstein
 import ParticleTransfer.UnitarityTriangle
 import Mathlib.Tactic
+import ParticleTransfer.PMNSIntervals
 
 /-!
 # Downstream handoff: CP violation and its sign (Papers V and VI)
@@ -23,7 +24,7 @@ re-derive them or assume them.
   gives `sin δ ≠ 0`.
 
 **PMNS: leptonic CP is on the `sin δ < 0` branch.**
-* `PMNS.sin_delta_eq`, `PMNS.sin_delta_nonpos` — `sin δ = −√(1 − cos²δ) ≤ 0`; the
+* `PMNSIntervals.sin_delta`, `PMNS.sin_delta_nonpos` — `sin δ = −√(1 − cos²δ) ≤ 0`; the
   persistence sum rule fixes `cos δ`, and `PMNS.delta` is chosen on the negative
   branch.
 * `PMNS.jarlskog_nonpos` — the leptonic Jarlskog is `≤ 0`, the opposite sign to
@@ -95,16 +96,9 @@ theorem pm3J_pos : 0 < CKM.pm3J := by
 
 /-! ## PMNS: leptonic CP on the negative branch -/
 
-/-- `sin δ = −√(1 − cos²δ)`: the `PMNS.delta` branch has `sin δ ≤ 0`. -/
-theorem PMNS.sin_delta_eq :
-    Real.sin PMNS.delta = -Real.sqrt (1 - PMNS.cosDelta ^ 2) := by
-  unfold PMNS.delta
-  rw [Real.sin_sub, Real.sin_two_pi, Real.cos_two_pi, Real.sin_arccos]
-  ring
-
 /-- **The leptonic CP phase is on the `sin δ < 0` branch.** -/
 theorem PMNS.sin_delta_nonpos : Real.sin PMNS.delta ≤ 0 := by
-  rw [PMNS.sin_delta_eq]
+  rw [ParticleTransfer.PMNSIntervals.sin_delta]
   have := Real.sqrt_nonneg (1 - PMNS.cosDelta ^ 2)
   linarith
 

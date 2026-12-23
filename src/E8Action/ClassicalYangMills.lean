@@ -67,8 +67,8 @@ theorem holonomy_uniform {A : V4 → V4 →L[ℝ] Matrix (Fin N) (Fin N) ℂ}
   obtain ⟨C0, hC0, hb⟩ := UniformGaugeAction.triangle_uniform hs hA hDA hL0 (rv p.1) (rv p.2)
     (fun x hx y hy => hL x hx y (hy.trans (rv_pair p)))
   refine ⟨C0 + 3 * K, by positivity, fun x hx h hh h1 => ?_⟩
-  have ha := LinkConsistency.rv_norm p.1
-  have hb2 := LinkConsistency.rv_norm p.2
+  have ha := E8Action.VaryingFields.rv_norm_le_one p.1
+  have hb2 := E8Action.VaryingFields.rv_norm_le_one p.2
   have hba : ‖rv p.2 - rv p.1‖ ≤ 2 := (norm_sub_le _ _).trans (by linarith)
   have hclose : ‖LinkConsistency.holonomy U x (rv p.1) (rv p.2) h -
       triangle A x (rv p.1) (rv p.2) h‖ ≤ 3 * K * h ^ 3 := by

@@ -22,7 +22,7 @@ follows from a proved fact plus the definition of an independently drifting reso
   directions, so weak maintains no independently drifting resource beyond the reference row.
 * `colour_needs_twelve_reads`: an exact refresh of the twelve independently drifting coloured
   payload channels keeps at least twelve records, one read per channel
-  (`ReadoutAdditivity.exact_refresh_needs_records`).
+  (`RecordTransport.history_packet_bound`).
 * `colour_cost`: with additive event pricing at the payload price `η` per read, the cost is
   `12η = ColourChannels.colourLedger`.
 * `weak_is_owner`: weak can repair every reference drift by itself and hypercharge cannot
@@ -31,7 +31,7 @@ follows from a proved fact plus the definition of an independently drifting reso
 * `full_column`, `coversFull_iff`: colour's generator moves no part of the reference column
   (`colour_unbroken`), so coverage with colour's actual generator is exactly `Covers`.
   `economy_single_owner_full` and `persistent_owner` use the derived form.
-* `refresh_exact_homogeneous`: the translation routing is no longer assumed. Any site-homogeneous
+* `HomogeneousRouting.homogeneous_forever`: the translation routing is no longer assumed. Any site-homogeneous
   routing that moves records gives the same exactness.
 * `economy_single_owner`: single ownership is not a separate principle. With a positive price
   per engaged sector, the unique cheapest set covering every reference correction is `{weak}`.
@@ -93,7 +93,7 @@ theorem weak_is_owner :
 theorem colour_needs_twelve_reads {n : Type*} [Fintype n] [Nonempty n] (R : ℕ)
     (P : ((Fin 12 → n → ℂ) × (Fin R → n → ℂ)) →ₗ[ℂ] ((Fin 12 → n → ℂ) × (Fin R → n → ℂ)))
     (hP : Function.Injective P) (hreset : ∀ inputs, (P (inputs, 0)).1 = 0) : 12 ≤ R :=
-  E8Action.ReadoutAdditivity.exact_refresh_needs_records 12 R P hP hreset
+  E8Action.RecordTransport.history_packet_bound 12 R P hP hreset
 
 /-- **The colour ledger is twelve payload reads.** -/
 theorem colour_cost (C : Finset (Fin 12) → ℝ) (hempty : C ∅ = 0)
@@ -109,16 +109,6 @@ theorem refresh_exact {d : ℕ} (v : Fin d → ℤ) (hv : v ≠ 0) (o : Fin d �
     (s : (Fin d → ℤ) → A × A) (r : A) (hrec : ∀ x, (s x).2 = r) (t : ℕ) (ht : 1 ≤ t) :
     (E8Action.RecordSupply.run o (Equiv.addRight v) t s o).1 = r :=
   E8Action.RecordSupply.lattice_forever v hv o s r hrec t ht
-
-/-- **The refresh is exact for any homogeneous routing that moves records.** No translation
-premise: site-homogeneity makes the routing a translation
-(`HomogeneousRouting.equivariant_is_translation`), and a routing that leaves the site fixed
-never repairs it (`fixed_routing_returns`). -/
-theorem refresh_exact_homogeneous {d : ℕ} (e : Equiv.Perm (Fin d → ℤ))
-    (hcomm : ∀ w x, e (x + w) = e x + w) (o : Fin d → ℤ) (hmove : e o ≠ o) {A : Type*}
-    (s : (Fin d → ℤ) → A × A) (r : A) (hrec : ∀ x, (s x).2 = r) (t : ℕ) (ht : 1 ≤ t) :
-    (E8Action.RecordSupply.run o e t s o).1 = r :=
-  E8Action.HomogeneousRouting.homogeneous_forever e hcomm o hmove s r hrec t ht
 
 /-! ## Single ownership is Economy
 

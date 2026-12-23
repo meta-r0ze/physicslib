@@ -452,13 +452,6 @@ theorem pairWeight_rot01 (c s : ℝ) :
   · show Complex.normSq (rot01 c s 1 2) + Complex.normSq (rot01 c s 2 1) = 0
     simp only [rot01]; simp
 
-/-- Consistency: the pair-price formula reproduces the plane closed form. -/
-theorem plane_cost01_from_price (phase : Fin 3 → ℂ) (c s : ℝ) :
-    frameCost (diagonal phase) (rot01 c s) = gap phase 0 1 * s^2 / 6 := by
-  have hw := pairWeight_rot01 c s
-  rw [frame_price, hw.1, hw.2.1, hw.2.2]
-  ring
-
 /-! ## Range, attainability and the ties that remain -/
 
 /-- The signal of one plane is bounded by that plane's gap over six. -/

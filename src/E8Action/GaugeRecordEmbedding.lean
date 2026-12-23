@@ -1,4 +1,5 @@
 import E8Action.Machine.WalkReferenceCoupling
+import E8Action.ColourRegister
 
 /-!
 # Gauge-compatible record modes with a separate payload index
@@ -133,14 +134,6 @@ theorem mode_count : Fintype.card (Fin 4 × n) = 4 * Fintype.card n ∧
     Fintype.card (Fin 2 × n) = 2 * Fintype.card n := by simp
 
 end Payload
-
-/-- Preparation, coupling and spatial propagation all commute with a common
-payload action when lifted on the independent payload index. -/
-theorem payload_commutes {s n : Type*} [Fintype s] [DecidableEq s] [Fintype n] [DecidableEq n]
-    (A : Matrix s s ℂ) (G : Matrix n n ℂ) :
-    (A ⊗ₖ (1 : Matrix n n ℂ)) * ((1 : Matrix s s ℂ) ⊗ₖ G) =
-      ((1 : Matrix s s ℂ) ⊗ₖ G) * (A ⊗ₖ (1 : Matrix n n ℂ)) := by
-  simp [← mul_kronecker_mul]
 
 /-- The independent-index construction preserves the supplied unitary actions. -/
 theorem tensor_unitary {s n : Type*} [Fintype s] [DecidableEq s] [Fintype n] [DecidableEq n]

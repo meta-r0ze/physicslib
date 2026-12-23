@@ -2,6 +2,7 @@ import ParticleTransfer.PMNS
 import ParticleTransfer.FlavorInvariants
 import E8Action.ChiralityConvention
 import ParticleTransfer.DressingEvent
+import ParticleTransfer.WolfensteinOctant
 
 /-! **PMNS geometry as chamber/capacity statements.**
 
@@ -62,14 +63,6 @@ theorem atmospheric_role_form : PMNS.sineSquared 1 = bareBisection * (1 + bulkSt
   rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.sigma_eq]
   simp [PMNS.sineSquared]
   ring
-
-/-- The bulk strain puts the atmospheric angle in the upper octant. -/
-theorem atmos_upper_octant : (1 / 2 : ℝ) < PMNS.sineSquared 1 := by
-  rw [atmospheric_role_form]
-  unfold bareBisection bulkStrain capacityBasin
-  rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.sigma_eq]
-  norm_num
-  nlinarith [Real.pi_pos]
 
 /-- Colour-sector remainder `σ−χ`. -/
 def colourRemainder : ℕ := E8Substrate.E8Values.sigma - E8Substrate.E8Values.chi

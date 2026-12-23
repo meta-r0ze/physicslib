@@ -127,9 +127,6 @@ def sphereCoulomb (c : ℝ) (z a : Nat) : ℝ :=
     ((z * (z - 1) : Nat) : ℝ) /
     Real.sqrt (((a : ℝ) ^ (((χ : ℝ) / (σ - χ : Nat)))) + 1)
 
-theorem sphereCoulomb_factor :
-    (((σ - χ : Nat) : ℝ) / (σ : ℝ)) = 3 / 5 := sphere_factor
-
 theorem sphereCoulomb_exponent :
     ((χ : ℝ) / (σ - χ : Nat)) = (2 : ℝ) / 3 := by
   norm_num [σ, χ, E8Substrate.baseline]

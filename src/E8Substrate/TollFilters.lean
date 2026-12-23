@@ -8,7 +8,7 @@ does not occupy form the residual set; any injective placement leaves exactly `R
 them (`residual_card`). Protocol's channel count and Toll's non-aliasing factor are both this
 set, so `167` is one quantity, not two choices.
 
-`toll_as_filters`: Toll is the product of independent filter probabilities on uniform labels —
+`ProtocolToll.toll_factorization`: Toll is the product of independent filter probabilities on uniform labels —
 two legs fixed (`1/N` each), the third leg in one of `χ` boundary orientations (`χ/N`), the
 interaction label fixed (`1/σ`), and a non-aliasing target address (`(R_M − σ)/R_M`).
 -/
@@ -36,10 +36,5 @@ theorem protocol_residual {σ R : ℕ} (e : Fin σ → Fin R) (he : Function.Inj
   have hle : σ ≤ R := by simpa using Fintype.card_le_of_injective e he
   simp only [ProtocolToll.protocolCredit, ProtocolToll.parallelAdmittance, sum_const, card_univ,
     Fintype.card_coe, residual_card e he, nsmul_eq_mul, mul_one, one_div, Nat.cast_sub hle]
-
-/-- **Toll as independent filters.** -/
-theorem toll_as_filters (N σ R χ : ℝ) :
-    χ * (R - σ) / (N ^ 3 * σ * R) = (1 / N) * (1 / N) * (χ / N) * (1 / σ) * ((R - σ) / R) :=
-  ProtocolToll.toll_factorization N σ R χ
 
 end E8Substrate.TollFilters

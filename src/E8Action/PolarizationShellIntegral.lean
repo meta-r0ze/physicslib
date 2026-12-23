@@ -80,7 +80,7 @@ lemma sym_pos {a lo hi : ℝ} (ha : 0 < a) (hlo : 0 < lo) (hah : 2 * a * hi ≤ 
   have hq0 := norm_nonneg q
   have hpos : 0 < ‖k + p‖ := by linarith
   have h2 : ‖k + p‖ ≤ 2 * hi := by linarith
-  have hsq := sq4_mom (k + p)
+  have hsq := E8Action.FiniteKernel.sq4_norm (k + p)
   have h6 : a ^ 2 * sq4 (fun i => (k + p) i) ≤ 6 := by
     rw [hsq]
     have h0 : 0 ≤ 2 * a * hi :=

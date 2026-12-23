@@ -30,7 +30,7 @@ coupling in `substrate_sourced_variation_identity`; the Euler–Lagrange coeffic
 `continuumDivergence − J` plus an exact boundary derivative
 (`hasDerivAt_substrate_boundary`). Exact lattice current conservation and total source
 neutrality follow from antisymmetry (`source_conserved_of_divF`, `source_conserved_of_divSin`,
-`sum_source_zero_of_divF`), and `static_gauss_neutral_via_ResponseLaw` records the static
+`sum_source_zero_of_divF`), and `ResponseLaw.response_source_neutral` records the static
 neutrality through `ResponseLaw.response_source_neutral`.
 
 **Time direction and Euclidean label.** `one_time_signs` derives from
@@ -239,74 +239,13 @@ lemma divF_zero (θ : Fin 4 → α → ℝ) (x : α) :
   rw [h0, h1, h2, h3]
   ring
 
-lemma divF_spatial_zero (θ : Fin 4 → α → ℝ) (x : α) :
-    divF e θ 1 x = ampereSource e θ 0 x := by
-  unfold divF divOf ampereSource curlBback dback magnetic
-  rw [Fin.sum_univ_four]
-  have h0 : plaquette e θ 1 0 x - plaquette e θ 1 0 (x - e 0) =
-      electric e θ 0 x - electric e θ 0 (x - e 0) := by
-    have h := plaquette_antisymm e θ 0 1 x
-    have h' := plaquette_antisymm e θ 0 1 (x - e 0)
-    unfold electric
-    simp only [sp]
-    linarith
-  have h1 : plaquette e θ 1 1 x - plaquette e θ 1 1 (x - e 1) = 0 := by
-    rw [plaquette_self e θ 1 x, plaquette_self e θ 1 (x - e 1)]
+/-- The spatial components of the lattice divergence are the Ampère expressions. -/
+lemma divF_spatial (θ : Fin 4 → α → ℝ) (i : Fin 3) (x : α) :
+    divF e θ (sp i) x = ampereSource e θ i x := by
+  fin_cases i <;>
+    simp only [divF, divOf, ampereSource, curlBback, dback, magnetic, electric, plaquette, sp,
+      Fin.sum_univ_four] <;>
     ring
-  have h2 : plaquette e θ 1 2 x - plaquette e θ 1 2 (x - e 2) =
-      plaquette e θ 1 2 x - plaquette e θ 1 2 (x - e 2) := rfl
-  have h3 : plaquette e θ 1 3 x - plaquette e θ 1 3 (x - e 3) =
-      - (plaquette e θ 3 1 x - plaquette e θ 3 1 (x - e 3)) := by
-    rw [plaquette_antisymm e θ 1 3 x, plaquette_antisymm e θ 1 3 (x - e 3)]
-    ring
-  rw [h0, h1, h2, h3]
-  ring
-
-lemma divF_spatial_one (θ : Fin 4 → α → ℝ) (x : α) :
-    divF e θ 2 x = ampereSource e θ 1 x := by
-  unfold divF divOf ampereSource curlBback dback magnetic
-  rw [Fin.sum_univ_four]
-  have h0 : plaquette e θ 2 0 x - plaquette e θ 2 0 (x - e 0) =
-      electric e θ 1 x - electric e θ 1 (x - e 0) := by
-    have h := plaquette_antisymm e θ 0 2 x
-    have h' := plaquette_antisymm e θ 0 2 (x - e 0)
-    unfold electric
-    simp only [sp]
-    linarith
-  have h1 : plaquette e θ 2 1 x - plaquette e θ 2 1 (x - e 1) =
-      - (plaquette e θ 1 2 x - plaquette e θ 1 2 (x - e 1)) := by
-    rw [plaquette_antisymm e θ 2 1 x, plaquette_antisymm e θ 2 1 (x - e 1)]
-    ring
-  have h2 : plaquette e θ 2 2 x - plaquette e θ 2 2 (x - e 2) = 0 := by
-    rw [plaquette_self e θ 2 x, plaquette_self e θ 2 (x - e 2)]
-    ring
-  have h3 : plaquette e θ 2 3 x - plaquette e θ 2 3 (x - e 3) =
-      plaquette e θ 2 3 x - plaquette e θ 2 3 (x - e 3) := rfl
-  rw [h0, h1, h2, h3]
-  ring
-
-lemma divF_spatial_two (θ : Fin 4 → α → ℝ) (x : α) :
-    divF e θ 3 x = ampereSource e θ 2 x := by
-  unfold divF divOf ampereSource curlBback dback magnetic
-  rw [Fin.sum_univ_four]
-  have h0 : plaquette e θ 3 0 x - plaquette e θ 3 0 (x - e 0) =
-      electric e θ 2 x - electric e θ 2 (x - e 0) := by
-    have h := plaquette_antisymm e θ 0 3 x
-    have h' := plaquette_antisymm e θ 0 3 (x - e 0)
-    unfold electric
-    simp only [sp]
-    linarith
-  have h1 : plaquette e θ 3 1 x - plaquette e θ 3 1 (x - e 1) =
-      plaquette e θ 3 1 x - plaquette e θ 3 1 (x - e 1) := rfl
-  have h2 : plaquette e θ 3 2 x - plaquette e θ 3 2 (x - e 2) =
-      - (plaquette e θ 2 3 x - plaquette e θ 2 3 (x - e 2)) := by
-    rw [plaquette_antisymm e θ 3 2 x, plaquette_antisymm e θ 3 2 (x - e 2)]
-    ring
-  have h3 : plaquette e θ 3 3 x - plaquette e θ 3 3 (x - e 3) = 0 := by
-    rw [plaquette_self e θ 3 x, plaquette_self e θ 3 (x - e 3)]
-    ring
-  rw [h0, h1, h2, h3]
-  ring
 
 /-- Total lattice source over a closed finite torus vanishes for every component. -/
 lemma sum_divOf_eq_zero (S : Fin 4 → Fin 4 → α → ℝ) (μ : Fin 4) :
@@ -806,13 +745,6 @@ theorem continuum_wilson_density_limit (h : ℕ → ℝ) (θs : ℕ → Fin 4 �
   rw [hlim_eq]
   ring
 
-/-- Static Gauss neutrality on the substrate adjacency via
-`ResponseLaw.response_source_neutral`. -/
-theorem static_gauss_neutral_via_ResponseLaw {X : Type*} [Fintype X] [DecidableEq X]
-    (e : Fin 3 → Equiv.Perm X) (K s : X → ℝ)
-    (h : ∀ x, ResponseLaw.lap e K x = s x) : (∑ x : X, s x) = 0 :=
-  ResponseLaw.response_source_neutral e K s h
-
 /-- Continuum specialization of the spatial Bianchi identity:
 `∂₁F₂₃ + ∂₂F₃₁ + ∂₃F₁₂ = 0` (no magnetic charge). -/
 theorem continuum_no_magnetic_charge (a : Fin 4 → V4 → ℝ)
@@ -1087,8 +1019,6 @@ lemma plaquette_zero_difference (a : Fin 4 → V4 → ℝ)
   ring_nf
   rw [hsym]
   ring
-
--- test placeholder done
 
 lemma sin_error_scaled_tendsto_zero {P : ℝ → ℝ} {F0 : ℝ}
     (hP : Tendsto (fun h => P h / h ^ 2) (𝓝[≠] 0) (𝓝 F0)) :

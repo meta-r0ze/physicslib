@@ -201,7 +201,7 @@ theorem routed_response {d : ℕ} (e : Equiv.Perm (Fin d → ℤ))
     let out := E8Action.RecordSupply.run o e (t+1) s o
     out.1 = (1 - MinimumMargin.optimalGain a.W a.R) * out.2 ↔ a.W = a.R := by
   dsimp only
-  rw [SectorObligations.refresh_exact_homogeneous e comm o moves s 0 clean (t+1) (by omega),
+  rw [E8Action.HomogeneousRouting.homogeneous_forever e comm o moves s 0 clean (t+1) (by omega),
       E8Action.RecordSupply.disturbance_exported, eq_comm, mul_eq_zero, or_iff_left hit,
       sub_eq_zero, eq_comm (a := (1 : ℝ)), MinimumMargin.optimalGain,
       div_eq_one_iff_eq a.radius_pos.ne']

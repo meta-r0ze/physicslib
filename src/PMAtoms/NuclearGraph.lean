@@ -88,10 +88,6 @@ theorem tetrahedron_degreeCap : degreeCap tetrahedron := by
   rw [tetrahedron_neighbors]
   norm_num
 
-/-- The tetrahedron is closed: every vertex has all three internal neighbours. -/
-theorem tetrahedron_closed (v : Fin 4) : neighborCount tetrahedron v = 3 :=
-  tetrahedron_neighbors v
-
 /-- Binding of a complete labelled graph, given link weights and a closure term. -/
 def bindingComplete {n : Nat} (w : LinkType → ℝ) (label : Fin n → NucleonLabel)
     (closure : ℝ) : ℝ :=

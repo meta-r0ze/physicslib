@@ -1,5 +1,6 @@
 import E8Action.PolarizationPointwise
 import E8Action.ShellMoments
+import E8Action.FiniteKernel
 
 /-!
 # Step (d1) of the subtracted lattice polarization: the pointwise bound on the Euclidean shell
@@ -43,8 +44,6 @@ lemma n1_le_sq4 (w : Fin 4 → ℝ) : n1 w ^ 2 ≤ 4 * sq4 w := by
 lemma le_of_sq_le {x y : ℝ} (hy : 0 ≤ y) (h : x ^ 2 ≤ y ^ 2) : x ≤ y := by
   nlinarith [sq_nonneg (x - y), sq_nonneg (x + y)]
 
-lemma sq4_mom (k : Mom) : sq4 (fun i => k i) = ‖k‖ ^ 2 := (EuclideanSpace.real_norm_sq_eq k).symm
-
 lemma inner_eq_dot (k q : Mom) :
     inner ℝ k q = PolarizationOrders.dot (fun i => q i) (fun i => k i) := by
   simp [PiLp.inner_apply, PolarizationOrders.dot, mul_comm]
@@ -56,8 +55,8 @@ theorem coefC_eq_Q (q k : Mom) (μ ν : Fin 4) (hk : k ≠ 0) :
       (PolarizationOrders.dot (fun i => q i) (fun i => q i)) 0 := by
   have hn : 0 < ‖k‖ := norm_pos_iff.2 hk
   have hqq : PolarizationOrders.dot (fun i => q i) (fun i => q i) = ‖q‖ ^ 2 := by
-    rw [← sq4_mom q]; simp [PolarizationOrders.dot, sq4, sq]
-  rw [sq4_mom, hqq, ← inner_eq_dot]
+    rw [← E8Action.FiniteKernel.sq4_norm q]; simp [PolarizationOrders.dot, sq4, sq]
+  rw [E8Action.FiniteKernel.sq4_norm, hqq, ← inner_eq_dot]
   unfold coefC Q
   field_simp
   ring
@@ -73,8 +72,8 @@ theorem shell_pointwise_sharp {a lo hi : ℝ} (ha : 0 < a) (hlo : 0 < lo) (hah :
   have hr : 0 < ‖k‖ := hlo.trans hk1
   have hk0 : k ≠ 0 := norm_pos_iff.1 hr
   have hq0 := norm_nonneg q
-  have hK := sq4_mom k
-  have hQ := sq4_mom q
+  have hK := E8Action.FiniteKernel.sq4_norm k
+  have hQ := E8Action.FiniteKernel.sq4_norm q
   have hκr2 : ‖k‖ ^ 2 ≤ n1 (fun i => k i) ^ 2 := hK ▸ sq4_le_n1 _
   have hκ2 : n1 (fun i => k i) ^ 2 ≤ 4 * ‖k‖ ^ 2 := hK ▸ n1_le_sq4 _
   have hκr : ‖k‖ ≤ n1 (fun i => k i) := le_of_sq_le (n1_nonneg _) hκr2
@@ -112,7 +111,7 @@ theorem shell_pointwise_sharp {a lo hi : ℝ} (ha : 0 < a) (hlo : 0 < lo) (hah :
     have hl : ‖k‖ - ‖p‖ ≤ ‖k + p‖ := by
       have := norm_sub_norm_le k (-p); rwa [norm_neg, sub_neg_eq_add] at this
     have hu : ‖k + p‖ ≤ ‖k‖ + ‖p‖ := norm_add_le _ _
-    have hsq := sq4_mom (k + p)
+    have hsq := E8Action.FiniteKernel.sq4_norm (k + p)
     have h6' : a ^ 2 * sq4 (fun i => (k + p) i) ≤ 6 := by
       rw [hsq]
       have h2 : ‖k + p‖ ≤ 2 * hi := by linarith

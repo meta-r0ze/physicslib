@@ -11,7 +11,7 @@ record (a light record, `MovingRecord.LightParams`; part `1`). Their interface:
 * Labels (`hydrogen_labels`). The parts carry charge `+1` and `-1` (`charges`). Charge is an
   absolute label (`NucleonInterface.nucleon_labels`), so with the proton as reference the labels
   are fixed, not only up to shift (`AtomInterface.atom_labels`). The total is `0`.
-* Boundary (`neutral_shells_free`, `hydrogen_admissible`). With total charge `0`, Gauss forces no
+* Boundary (`neutral_shells_free`, `AtomInterface.atom_admissible`). With total charge `0`, Gauss forces no
   flux: zero flux on every shell satisfies every shell's invariance. A lone part has charge `±1`,
   so every shell around it carries flux (`lone_part_shells_carry`, `FluxShells.gauss_center`). The
   atom's incident flux is `0`, and the transfer is admissible for any nonnegative reserve.
@@ -95,11 +95,6 @@ theorem hydrogen_labels {Q : Type*} (e : LightParams) (τ : ℝ) (hτ : 0 < τ)
     d.interface.label = chargeLabel ∧ ∑ i, chargeLabel i = 0 :=
   AtomInterface.atom_labels 1 p (fun _ => e) τ hτ b ov hov cap reserve w d href hd
     (by simpa using habs)
-
-/-- **No flux out: hydrogen's boundary transfer is admissible.** -/
-theorem hydrogen_admissible (reserve : ℝ) (hr : 0 ≤ reserve) :
-    PersistenceMechanics.ImpedanceMatching.Admissible 0 reserve 1 1 :=
-  AtomInterface.atom_admissible reserve hr
 
 /-- **Hydrogen persists** given its parts, a coherent binding and enough capacity. -/
 theorem hydrogen_persists {Q : Type*} [ProtocolReading Q] (e : LightParams) (τ : ℝ) (hτ : 0 < τ)

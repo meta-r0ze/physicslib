@@ -222,16 +222,10 @@ theorem root_phase_observed (c : Fin 3) (a : Fin 3) (j : Fin 4) (p t : ℝ) :
     (NativeObservation.sub NativeObservation.one (root_observed c a j))
   exact NativeObservation.add hp (NativeObservation.smul _ hm)
 
-lemma quarter_angle (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2) :
-    RootTransferPhase.gap p * RootTransferPhase.quarterTime p = Real.pi/2 := by
-  have hn := (RootTransferPhase.gap_positive p hp hp1).ne'
-  unfold RootTransferPhase.quarterTime
-  field_simp
-
 lemma quarter_coeff (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2) :
     Complex.exp (-(RootTransferPhase.gap p*RootTransferPhase.quarterTime p : ℝ)*Complex.I) =
       -Complex.I := by
-  rw [quarter_angle p hp hp1]
+  rw [E8Action.RootPulseEvents.quarter_angle p hp hp1]
   push_cast
   convert Complex.exp_neg_pi_div_two_mul_I using 1
   congr 1
@@ -240,7 +234,7 @@ lemma quarter_coeff (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2) :
 lemma inverse_quarter_coeff (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2) :
     Complex.exp (-(RootTransferPhase.gap p*(-RootTransferPhase.quarterTime p) : ℝ)*Complex.I) =
       Complex.I := by
-  rw [mul_neg, quarter_angle p hp hp1]
+  rw [mul_neg, E8Action.RootPulseEvents.quarter_angle p hp hp1]
   push_cast
   convert Complex.exp_pi_div_two_mul_I using 1
   congr 1
@@ -316,7 +310,7 @@ lemma four_quarter_return {n : Type*} [Fintype n] [DecidableEq n]
   have hz : Complex.exp (-(RootTransferPhase.gap p*(4*RootTransferPhase.quarterTime p) : ℝ)*
       Complex.I) = 1 := by
     have ht : RootTransferPhase.gap p*(4*RootTransferPhase.quarterTime p) = 2*Real.pi := by
-      nlinarith [quarter_angle p hp hp1]
+      nlinarith [E8Action.RootPulseEvents.quarter_angle p hp hp1]
     rw [ht]
     push_cast
     simp [neg_mul, Complex.exp_neg]

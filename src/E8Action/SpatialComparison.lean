@@ -99,7 +99,7 @@ theorem circuit_observed (live record : X) (h : live ≠ record) (e : Equiv.Perm
   have hd (w : ℂ) := phase_observed live record h (controlled e) w
   have hx (w : ℂ) := phase_observed live record h (Equiv.sumComm n n) w
   simp only [controlled, ← ComparisonFactorization.ctrl_permutation] at hd
-  rw [← exchange_permutation] at hx
+  rw [← E8Action.CoherentRecordRestoration.exchange_is_permutation] at hx
   have ht := NativeObservation.mul (NativeObservation.mul (NativeObservation.mul
     (NativeObservation.mul (hd (-Complex.I)) (hx (-Complex.I))) (hd z))
     (hx Complex.I)) (hd Complex.I)

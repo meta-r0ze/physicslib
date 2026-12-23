@@ -96,11 +96,4 @@ theorem decay_through_slow_channel (decays chargedCurrent : Object → List Obje
     (ht : SlowChannel decays chargedCurrent p channel beta hazard ceiling)
     (final : List Object) (hd : decays p final) : chargedCurrent p final := ht.1 final hd
 
-/-- The tau contact-rate comparison works for supplied mode energies; its
-electronic branching fraction and total lifetime remain separate inputs. -/
-theorem tau_rate_link (G second third : ℝ) (hG : G≠0) (hm : second≠0) :
-    (∫ E in (0:ℝ)..(third/2), MuonRate.rate G third E) /
-      (∫ E in (0:ℝ)..(second/2), MuonRate.rate G second E)=(third/second)^5 :=
- MuonRate.rate_ratio G second third hG hm
-
 end ParticleTransitions.SectorStability

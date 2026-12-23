@@ -38,13 +38,6 @@ namespace HadronTransitions.EmissionScale
 open HadronSubstrate
 open E8Substrate.E8Values
 
-/-- The composite's emission configuration is the persistence-selected uniform law over its
-emission mode space. -/
-theorem emission_configuration_uniform {Ω : Type*} [Fintype Ω] [Nonempty Ω] :
-    PersistenceMechanics.LawSelection.PosLaw
-      (PersistenceMechanics.LawSelection.uniform (Ω := Ω)) :=
-  PersistenceMechanics.LawSelection.uniform_law
-
 /-- **The decay-constant comparison ratio is above one** (from the E8 enclosures). -/
 theorem fK_over_fPi_gt_one :
     1 < HadronTransitions.KaonWidth.kaonDecayConstantE8 / HadronTransitions.PionWidth.pionDecayConstantE8 := by

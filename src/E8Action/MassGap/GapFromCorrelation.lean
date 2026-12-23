@@ -129,7 +129,7 @@ theorem gap_of_truncated_decay {n : Type*} [Fintype n] (T : Matrix n n ℝ) (hT 
       ring
   have heig : ∀ L : ℕ, ψ ⬝ᵥ (T.mulVec)^[L] ψ = lam ^ L * (ψ ⬝ᵥ ψ) := by
     intro L
-    rw [GapFromDecay.iterate_eigen T ψ lam hψ L, dotProduct_smul, smul_eq_mul]
+    rw [E8Action.MassGap.SpectralBounds.iterate_eig T ψ lam hψ L, dotProduct_smul, smul_eq_mul]
   refine rate_of_asymptotics hlam0 hlamΛ hρ hN (sq_nonneg (ψ ⬝ᵥ v₀)) hC hκ hK
     (fun L => v₀ ⬝ᵥ (T.mulVec)^[L] v₀) hZlo hZhi ?_
   intro L

@@ -32,7 +32,7 @@ Integrated over `ℓ`, the first term is at most `16 a² ∫ (|ℓ|² + Δ)⁻²
 `MassiveKernel.shell_mass_error`; the second is `64 a² (|p|² + |q|²)² ∫ (|ℓ|² + Δ)⁻⁴`, of order
 `a²(|p|² + |q|²)²/Δ²`. So the shift costs `O(a² ln(1/(a²Δ)))`, the order of the master integral's
 own gap (`MassiveKernel.zone_massive`). The integrated statement (the zone translated by
-`u p + v q`) is open (Decay TODO, bridge task B4).
+`u p + v q`) is open (SCOPE, Field limits and polarization).
 -/
 
 noncomputable section

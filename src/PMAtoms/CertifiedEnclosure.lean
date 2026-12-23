@@ -48,7 +48,7 @@ theorem chargeTermSphere_eq (z a : ℕ) :
       (6 / 25) * Real.pi * ((z * (z - 1) : ℕ) : ℝ) /
         Real.sqrt (((a : ℝ) ^ ((2 : ℝ) / 3)) + 1) := by
   unfold chargeTermSphere sphereCoulomb e8ChargeCoupling
-  rw [sphereCoulomb_factor, sphereCoulomb_exponent]
+  rw [PMAtoms.sphere_factor, sphereCoulomb_exponent]
   have hD : (D : ℝ) = 4 := by norm_num [D, E8Substrate.baseline]
   have hs : (σ : ℝ) = 5 := by norm_num [σ, E8Substrate.baseline]
   rw [hD, hs]

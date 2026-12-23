@@ -38,6 +38,4 @@ theorem same_class_loses (a : Fin 3) :
 theorem three_pairs :
     (Finset.univ.filter fun p : Fin 3 × Fin 3 => p.1 < p.2).card = 3 := by decide
 
-theorem packets_sixteen (a b : Fin 3) : Fintype.card (Packet a b) = 16 := packet_card a b
-
 end E8Action.Generations

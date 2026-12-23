@@ -1,6 +1,7 @@
 import E8Action.LeadingLog
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Algebra.Order.Chebyshev
+import E8Action.CubicGreenTail
 
 /-!
 # The D₄ Brillouin-zone lower bound
@@ -170,14 +171,6 @@ lemma one_sub_cos_le_quad {y : ℝ} (hy0 : 0 ≤ y) (hyp : y ≤ π) :
     ring
   linarith [h', e]
 
-/-- Jordan's inequality in the form used below: for `|x| ≤ π`,
-`2x²/π² ≤ 1 − cos x`. -/
-lemma jordan (x : ℝ) (hx : |x| ≤ π) : 2 * x ^ 2 / π ^ 2 ≤ 1 - cos x := by
-  have h := Real.cos_le_one_sub_mul_cos_sq (x := x) hx
-  have e : 2 * x ^ 2 / π ^ 2 = 2 / π ^ 2 * x ^ 2 := by ring
-  rw [e]
-  linarith
-
 /-- On the zone the sum of the `1 − cos x_i` is at most `6`. The proof uses
 `1 − cos y ≤ 4y/π − 2y²/π²` and Cauchy on `Σ|x_i|`. -/
 lemma sum_one_sub_cos_le_six {x : Fin 4 → ℝ} (hx : Zone x) :
@@ -247,7 +240,7 @@ theorem zone_lower {x : Fin 4 → ℝ} (hx : Zone x) :
       have e : (∑ i, 2 * x i ^ 2 / π ^ 2) = 2 * (∑ i, x i ^ 2) / π ^ 2 := by
         rw [← Finset.sum_div, Finset.mul_sum]
       rw [← e]
-      exact Finset.sum_le_sum fun i _ => jordan (x i) (hx.1 i)
+      exact Finset.sum_le_sum fun i _ => E8Action.CoulombKernel.one_sub_cos_ge (hx.1 i)
     have hju' : 2 * sq4 x ≤ u * π ^ 2 := by
       rw [div_le_iff₀ (by positivity)] at hju
       exact hju

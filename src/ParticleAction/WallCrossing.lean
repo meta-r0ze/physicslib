@@ -1,4 +1,5 @@
 import E8Action.ClockAlignment
+import E8Action.GenerationLabel
 
 /-!
 # Glue cosets are wall-crossing steps
@@ -27,37 +28,22 @@ open E8Action.ClockRing
 open E8Action.ClockAlignment
 
 
-/-- Every key is its own negative in `ZMod 2 × ZMod 2`. -/
-theorem key_add_self : ∀ k : E8Substrate.Glue, k + k = 0 := by
-  decide
-
-/-- The sum of two distinct nonzero keys is nonzero and differs from both. -/
-theorem key_add_distinct :
-    ∀ x y : E8Substrate.Glue, x ≠ 0 → y ≠ 0 → x ≠ y →
-      x + y ≠ 0 ∧ x + y ≠ x ∧ x + y ≠ y := by
-  decide
-
 /-- With three distinct nonzero keys, the third is the sum of the other two. -/
 theorem third_key_add :
     ∀ g x y : E8Substrate.Glue, g ≠ 0 → x ≠ 0 → y ≠ 0 → g ≠ x → g ≠ y → x ≠ y →
       x + y = g := by
   decide
 
-/-- Adding a root adds its glue key. -/
-theorem glueKey_add' (z r : V) :
-    glueKey (z + r) = glueKey z + glueKey r :=
-  glueKey_add z r
-
 /-- A root moves a vector from key `x` to key `y` exactly when the root lies in
 the coset `x + y`. -/
 theorem moves_iff (z r : V) (x y : E8Substrate.Glue) (hx : glueKey z = x) :
     glueKey (z + r) = y ↔ glueKey r = x + y := by
-  rw [glueKey_add', hx]
+  rw [E8Action.ClockAlignment.glueKey_add, hx]
   constructor
   · intro h
-    rw [← h, ← add_assoc, key_add_self, zero_add]
+    rw [← h, ← add_assoc, E8Action.GenerationLabel.add_self, zero_add]
   · intro h
-    rw [h, ← add_assoc, key_add_self, zero_add]
+    rw [h, ← add_assoc, E8Action.GenerationLabel.add_self, zero_add]
 
 /-- **The roots moving from key `x` to key `y` are the coset `x + y`.** -/
 theorem wall_crossing_filter (x y : E8Substrate.Glue) (z : V) (hx : glueKey z = x) :

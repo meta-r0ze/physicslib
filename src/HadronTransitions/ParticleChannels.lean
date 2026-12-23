@@ -67,7 +67,7 @@ theorem seconds_of_rateFromSeconds {seconds : ℝ} (hs : 0 < seconds) :
   unfold rateFromSeconds
   field_simp [PhysicalUnits.electronTime_pos.ne', hs.ne']
 
-/-! Muon and tau channels are rebuilt on the Tier Ladder rows (FC TODO, Decays). -/
+/-! Muon and tau channels are rebuilt on the Tier Ladder rows (ParticleTransitions `DecayPremises`). -/
 
 def pionMuonChannel : ParticleChannel :=
   ⟨"μ⁺ ν [γ]", rateFromSeconds ChargedCurrentRate.pionMuLifetimeSeconds, .modelInput⟩

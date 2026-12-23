@@ -3,6 +3,7 @@ import E8Action.CommonResponse
 import E8Action.GaugeTransport
 import E8Constants.EventStiffness
 import E8Constants.GaugeReadoutWeights
+import E8Action.ClassicalYangMills
 
 /-!
 # Gauge group factors from the event-priced D₄ action
@@ -60,19 +61,13 @@ def eventDensity (U : V → V → ℝ → Matrix (Fin N) (Fin N) ℂ) (x : V) (t
   (1 / 12) * ∑ p ∈ D4Gauge.tri,
     W * responseCost toll m (E8Action.GaugeTransport.avgFlag (holonomy U x (rv p.1) (rv p.2) h)) / h ^ 4
 
-lemma holonomy_unitary (U : V → V → ℝ → Matrix (Fin N) (Fin N) ℂ)
-    (hU : ∀ y v h, U y v h ∈ unitary (Matrix (Fin N) (Fin N) ℂ)) (x a b : V) (h : ℝ) :
-    holonomy U x a b h ∈ unitary (Matrix (Fin N) (Fin N) ℂ) := by
-  unfold holonomy
-  exact (unitary _).mul_mem ((unitary _).mul_mem (hU _ _ _) (hU _ _ _)) (Unitary.star_mem (hU _ _ _))
-
 /-- **The event-priced density is the D₄ link density with `β = toll·m·W/(2N)`.** -/
 theorem event_density_eq (U : V → V → ℝ → Matrix (Fin N) (Fin N) ℂ)
     (hU : ∀ y v h, U y v h ∈ unitary (Matrix (Fin N) (Fin N) ℂ)) (x : V) (toll : ℝ) (m : ℕ)
     (W h : ℝ) :
     eventDensity U x toll m W h = linkDensity U x (toll * m * W / (2 * N)) h := by
   unfold eventDensity linkDensity
-  simp only [E8Action.GaugeTransport.avg_flag _ (holonomy_unitary U hU _ _ _ _), responseCost]
+  simp only [E8Action.GaugeTransport.avg_flag _ (E8Action.ReferenceSampling.holonomy_unitary U hU _ _ _ _), responseCost]
   rw [Finset.mul_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun p _ => ?_
   ring
@@ -149,16 +144,6 @@ theorem summed_sampler (P : Matrix (Fin N) (Fin N) ℂ) (hP : P ∈ unitary (Mat
 
 /-! ## The generator trace identity behind `κ` -/
 
-lemma frob_trace (M : Matrix (Fin N) (Fin N) ℂ) :
-    ∑ i, ∑ j, ‖M i j‖ ^ 2 = (trace (Mᴴ * M)).re := by
-  simp only [trace, diag, mul_apply, conjTranspose_apply, Complex.re_sum]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  rw [← Complex.normSq_eq_norm_sq]
-  simp only [Complex.normSq_apply, Complex.mul_re, Complex.star_def, Complex.conj_re,
-    Complex.conj_im]
-  ring
-
 /-- **Frobenius norm in generator components.** For Hermitian generators with
 `tr(TᵃTᵇ) = κ δᵃᵇ` and real components, `‖g Σ_a f_a (i Tᵃ)‖²_F = κ g² Σ_a f_a²`. -/
 theorem frobenius_generators {G : Type*} [Fintype G] [DecidableEq G]
@@ -166,7 +151,7 @@ theorem frobenius_generators {G : Type*} [Fintype G] [DecidableEq G]
     (htr : ∀ a b, trace (T a * T b) = if a = b then (κ : ℂ) else 0) (g : ℝ) (f : G → ℝ) :
     ∑ i, ∑ j, ‖(∑ a, ((g * f a : ℝ) : ℂ) • (Complex.I • T a)) i j‖ ^ 2 =
       κ * g ^ 2 * ∑ a, f a ^ 2 := by
-  rw [frob_trace]
+  rw [E8Action.ClassicalYangMills.frobenius_eq]
   have hM : (∑ a, ((g * f a : ℝ) : ℂ) • (Complex.I • T a))ᴴ =
       ∑ a, ((g * f a : ℝ) : ℂ) • (-Complex.I • T a) := by
     rw [conjTranspose_sum]

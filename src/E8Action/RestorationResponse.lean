@@ -27,7 +27,7 @@ lemma response_formula {ι : Type*} [Fintype ι] [DecidableEq ι]
     (U : Matrix ι ι ℂ) (hu : U ∈ unitary (Matrix ι ι ℂ)) (ψ : ι → ℂ) :
     stateFlag U ψ = (nsq ψ - (star ψ ⬝ᵥ (U *ᵥ ψ)).re) / 2 := by
   unfold stateFlag nsq
-  rw [star_sub, sub_dotProduct, dotProduct_sub, dotProduct_sub, unitary_nsq U hu]
+  rw [star_sub, sub_dotProduct, dotProduct_sub, dotProduct_sub, PersistenceMechanics.UnitaryPillars.unitary_inner U hu]
   simp only [Complex.sub_re]
   rw [cross_re]
   ring
@@ -243,7 +243,7 @@ theorem transported_pair_norm (U : Matrix n n ℂ)
     (hu : U ∈ unitary (Matrix n n ℂ)) (φ : n → ℂ) (hφ : nsq φ = 1) :
     nsq (balanced (U *ᵥ φ) φ) = 1 := by
   apply balanced_norm _ _ _ hφ
-  exact (congrArg Complex.re (unitary_nsq U hu φ)).trans hφ
+  exact (congrArg Complex.re (PersistenceMechanics.UnitaryPillars.unitary_inner U hu φ)).trans hφ
 
 /-- The return exchange has the same response as the outward exchange. -/
 theorem return_response (x : n → ℂ) :

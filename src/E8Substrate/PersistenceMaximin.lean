@@ -51,19 +51,17 @@ def guaranteed (p : Ω → ℝ) : ℝ := univ.inf' univ_nonempty p
 /-- No law guarantees more persistence for every reference. -/
 def Maximin (p : Ω → ℝ) : Prop := IsLaw p ∧ ∀ q : Ω → ℝ, IsLaw q → guaranteed q ≤ guaranteed p
 
-lemma card_pos : (0 : ℝ) < Fintype.card Ω := by exact_mod_cast Fintype.card_pos
-
 /-- **No law guarantees more than `1/|Ω|`.** -/
 theorem guaranteed_le (p : Ω → ℝ) (hp : IsLaw p) : guaranteed p ≤ 1 / Fintype.card Ω := by
   have h : ∑ _ω : Ω, guaranteed p ≤ ∑ ω, p ω :=
     sum_le_sum fun ω _ => inf'_le _ (mem_univ ω)
   rw [sum_const, card_univ, nsmul_eq_mul, hp.2] at h
-  rw [le_div_iff₀ card_pos]; linarith
+  rw [le_div_iff₀ PersistenceMechanics.LawSelection.card_pos]; linarith
 
 theorem uniform_law : IsLaw (PersistenceMechanics.LawSelection.uniform (Ω := Ω)) := by
   refine ⟨fun _ => by unfold PersistenceMechanics.LawSelection.uniform; positivity, ?_⟩
   simp only [PersistenceMechanics.LawSelection.uniform, sum_const, card_univ, nsmul_eq_mul]
-  field_simp [card_pos.ne']
+  field_simp [PersistenceMechanics.LawSelection.card_pos.ne']
 
 theorem uniform_guaranteed : guaranteed (PersistenceMechanics.LawSelection.uniform (Ω := Ω)) = 1 / Fintype.card Ω := by
   unfold guaranteed PersistenceMechanics.LawSelection.uniform
@@ -77,7 +75,7 @@ theorem maximin_iff (p : Ω → ℝ) : Maximin p ↔ ∀ ω, p ω = 1 / Fintype.
     have hlow : ∀ ω, 1 / Fintype.card Ω ≤ p ω := fun ω => hg.trans (inf'_le _ (mem_univ ω))
     have hz : ∑ ω, (p ω - 1 / Fintype.card Ω) = 0 := by
       rw [sum_sub_distrib, hp.2, sum_const, card_univ, nsmul_eq_mul]
-      field_simp [card_pos.ne']; ring
+      field_simp [PersistenceMechanics.LawSelection.card_pos.ne']; ring
     have := (sum_eq_zero_iff_of_nonneg fun ω _ => sub_nonneg.2 (hlow ω)).mp hz
     intro ω; linarith [this ω (mem_univ ω)]
   · intro h

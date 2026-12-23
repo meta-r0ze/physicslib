@@ -666,7 +666,7 @@ counterexample to inferring a mandatory node leg from the hop label. -/
 theorem direct_at_reference (k : Glue) (hk : k ≠ 0) (r : AlignedRootWalk.Root) :
     E8Transfer.ReferenceRouting.Direct k (k + E8Action.ClockAlignment.glueKey r.val) := by
   rw [LineCount.update_preserves_key]
-  exact (SectorToll.reference_routing k k hk hk).mpr rfl
+  exact (E8Transfer.ReferenceRouting.direct_iff k k hk hk).mpr rfl
 
 private theorem root_count : Fintype.card AlignedRootWalk.Root = 24 := by
     rw [← card_univ, show (univ : Finset AlignedRootWalk.Root) = order.toFinset by

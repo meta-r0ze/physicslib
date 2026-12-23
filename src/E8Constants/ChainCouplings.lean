@@ -45,7 +45,6 @@ open scoped Matrix.Norms.L2Operator
 
 open E8Action.EventCoupling (chainCoupling chain_canonical)
 
-lemma hf : (0 : ℝ) < footprint - 43 := by norm_num [footprint, overhead]
 lemma hfp : (0 : ℝ) < footprint := by norm_num [footprint, overhead]
 
 /-- Electric coupling of the two electroweak refreshes. -/
@@ -56,7 +55,7 @@ def electromagneticCouplingSquared (toll : ℝ) (m : ℕ) : ℝ :=
 theorem chain_electric {toll : ℝ} {m : ℕ} (ht : 0 < toll) (hm : 0 < m) :
     electromagneticCouplingSquared toll m = 2 / (toll * m * footprint) := by
   have hm' : (0 : ℝ) < m := by exact_mod_cast hm
-  have := hf
+  have := E8Constants.GeneratorNormalization.footprint_sub
   have := hfp
   simp only [electromagneticCouplingSquared, chainCoupling]
   field_simp
@@ -67,7 +66,7 @@ theorem chain_mixing {toll : ℝ} {m : ℕ} (ht : 0 < toll) (hm : 0 < m) :
         (chainCoupling (1 / 2) toll m 43 + chainCoupling (1 / 2) toll m (footprint - 43)) =
       clockRatio := by
   have hm' : (0 : ℝ) < m := by exact_mod_cast hm
-  have := hf
+  have := E8Constants.GeneratorNormalization.footprint_sub
   have := hfp
   simp only [chainCoupling, clockRatio]
   rw [E8Substrate.E8Values.Delta_eq]
@@ -130,7 +129,7 @@ theorem mean_read_strong_factor {toll : ℝ} {m : ℕ} (ht : 0 < toll) (hm : 0 <
             GaugeGroupFactor.eventCoupling 2 (1 / 2) toll m (footprint - 43))) =
       3 / 2 * (footprint / ColourChannels.colourLedger) := by
   have hm' : (0 : ℝ) < m := by exact_mod_cast hm
-  have := hf
+  have := E8Constants.GeneratorNormalization.footprint_sub
   have := hfp
   have hc : (0 : ℝ) < ColourChannels.colourLedger := by
     rw [ColourChannels.colour_ledger]; norm_num

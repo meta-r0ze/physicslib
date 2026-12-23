@@ -398,7 +398,7 @@ theorem certain_quarter_even {p t : ℝ} (hp : 0 < p) (hp1 : p < 1/2)
   obtain ⟨k, hk⟩ := Real.cos_eq_zero_iff.mp hfull
   have ht : t = (2 * (k : ℝ) + 1) * RootTransferPhase.quarterTime p := by
     apply mul_left_cancel₀ (RootTransferPhase.gap_positive p hp hp1).ne'
-    rw [hk, mul_left_comm, quarter_angle p hp hp1]
+    rw [hk, mul_left_comm, E8Action.RootPulseEvents.quarter_angle p hp hp1]
     ring
   have hreal : (2 : ℝ) * n = (2 * (k : ℝ) + 1) * q := by
     rw [← hq, ← hn, ht]
@@ -489,7 +489,7 @@ theorem full_turn_same_time_and_readout {p : ℝ} (hp : 0 < p) (hp1 : p < 1/2)
       (∑ j, forwardTimes p 10 j) = (∑ j, forwardTimes p 2 j) ∧
       ∀ c, forwardPulse c p 10 = forwardPulse c p 2 := by
   have h2 : RootTransferPhase.gap p * 2 = Real.pi / 2 := by
-    simpa only [hq] using quarter_angle p hp hp1
+    simpa only [hq] using E8Action.RootPulseEvents.quarter_angle p hp hp1
   have h10 : RootTransferPhase.gap p * 10 = Real.pi / 2 + 2 * Real.pi := by linarith
   refine ⟨?_, by linarith, by rw [forwardTimes_total, forwardTimes_total], ?_⟩
   · intro j

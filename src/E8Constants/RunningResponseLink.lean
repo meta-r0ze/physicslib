@@ -25,7 +25,7 @@ Clifford relations (`zeeman`, `concrete_spin`). For spin `0`, `a = 0`.
   `{1, −1, 0, 0}` (`charged_spin`, `helicity_spectrum`). The ghost operator has no spin term
   (`ghost_operator`). The vector-minus-ghost kernel is a helicity pair with `a = 2`
   (`vector_kernel`), and its `B²` coefficient is `11/3` (`vector_coefficient`).
-* `gauge_coefficient_derived`, `strong_coefficients_derived`: Paper III's `gaugeCoeff`, and
+* `RunningLinks.gauge_coefficient`, `strong_coefficients_derived`: Paper III's `gaugeCoeff`, and
   `b₀(SU(3), n_f)` at its thresholds, use only these derived terms.
 
 **Premises** (from Paper II's modules):
@@ -98,11 +98,6 @@ theorem gauge_term_derived :
             2 * (x / Real.sinh x) - 2 - 11 / 3 * x ^ 2| ≤ C * x ^ 4 :=
   ⟨E8Action.GaugeFluctuation.spin_one_term, spin_terms.1,
     E8Action.GaugeFluctuation.vector_coefficient⟩
-
-/-- Paper III's gauge coefficient is the derived spin-1 term times `C_A`. -/
-theorem gauge_coefficient_derived (cA : ℚ) :
-    BetaUniversality.gaugeCoeff cA = spinTerm 2 * cA :=
-  RunningLinks.gauge_coefficient cA
 
 /-- `b₀(SU(3), n_f)` is built only from the derived spin-1 and spin-`1/2` terms. -/
 theorem strong_coefficients_derived (nf : ℕ) :

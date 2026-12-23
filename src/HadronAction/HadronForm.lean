@@ -398,7 +398,7 @@ theorem closed_cover_returns {x : Composite} (h : Closes x) : (coverReturns x).c
 
 The `-πD` residual (`base_residual_pair_covering`): `πD = 2πχ` (`D = 2χ`), the full curvature of
 the owned sphere, two spin-half covers (FC `LightPair.pairCovering`). Candidate reading
-(`CoveringAtRest`, FC TODO u and d rows; `residual_is_pair_run`: the pair runs every boundary
+(`CoveringAtRest`; `residual_is_pair_run`: the pair runs every boundary
 stream of the sphere): the composite owns the sphere and saves its covering, as
 the muon saves its `πχ` (`CorrectionsII.DynamicalPricing`: the structural phase is included once and
 saved once); here the inclusion sits in the light pair (`u + d = 2πχ`) and the saving in the

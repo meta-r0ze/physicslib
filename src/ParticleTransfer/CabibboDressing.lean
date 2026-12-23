@@ -14,7 +14,7 @@ uniform four-axis share `1 − (1−η)/D = 687/688`, which needs the time compa
 
 * `q2_eq_spatial_reference`, `q2_eq_frame_deficit` — the number is `1 − (1−η)/(D − 1)`, hence
   also `1 − 1/((D − 1)·R_M)` with `R_M = D·Δ = 172`.
-* `spatial_denominator`, `deficit_eq` — the first-row deficit `1 − q²` is exactly
+* `FlavorDressing.spatial_denominator`, `deficit_eq` — the first-row deficit `1 − q²` is exactly
   `1/((D − 1)·D·Δ) = 1/516`.
 * `q2_pos`, `q2_lt_one` — the dressing keeps the amplitude in `(0,1)`, so the dressed matrix is a
   genuine contraction.
@@ -43,11 +43,6 @@ theorem q2_eq_frame_deficit :
   rw [E8Constants.FlavorDressing.cabibbo_deficit_frame]
   unfold CKMDressing.q2
   norm_num
-
-/-- **The denominator `516` is `(D − 1)·R_M`.** -/
-theorem spatial_denominator :
-    ((E8Substrate.E8Values.D : ℝ) - 1) * (E8Substrate.E8Values.RM : ℝ) = 516 :=
-  E8Constants.FlavorDressing.spatial_denominator
 
 /-- **The first-row deficit is `1/((D − 1)·R_M)`.** -/
 theorem deficit_eq :

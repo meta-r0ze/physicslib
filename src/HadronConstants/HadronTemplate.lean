@@ -62,7 +62,7 @@ theorem lambda0_template_mev :
     (1113.47878 : ℝ) < template lambda0 * CompositeMasses.me ∧
       template lambda0 * CompositeMasses.me < 1113.47879 := by
   rw [lambda0_template]
-  have hg := CompositeMasses.g_b; have hp := CompositeMasses.pi_b
+  have hg := E8Substrate.geometricIndex_bounds; have hp := CompositeMasses.pi_b
   unfold CompositeMasses.me E8Substrate.SIUnits.electronMassMeV
   rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.D_eq, E8Substrate.E8Values.Delta_eq]
   constructor <;> nlinarith [hg.1, hg.2, hp.1, hp.2]

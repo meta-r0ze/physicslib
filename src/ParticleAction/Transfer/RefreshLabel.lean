@@ -17,7 +17,7 @@ the other (`refresh_is_sign`, `refresh_fixes_other`).
 So the weak refresh changes the protocol (doublet position: up ↔ down, `ν ↔ e`) and never the
 label. In particular it does not supply `EventTransfer.J`'s in-cycle entry `κ₀` (labels `2 → 1`),
 which needs a single-wall shift by the nontrivial vector class (`ParticleAction.Transfer.GenerationCurrent`). Where that
-change comes from, if anywhere at the event level, is ParticleTransfer TODO (native event admission).
+change comes from, if anywhere at the event level, is a named premise (ParticleTransfer TODO, Admission).
 -/
 
 namespace ParticleAction.Transfer.RefreshLabel
@@ -42,9 +42,5 @@ theorem refresh_same_axis (v : V) :
 theorem refresh_keeps_label : ∀ b c : E8Substrate.Glue, IsGen b c →
     E8Action.GenerationLabel.label (-b) c = E8Action.GenerationLabel.label b c :=
   fun b c h => (E8Action.SignFlip.flip_keeps_state b c h).2
-
-/-- **It is not a label change**: no nontrivial single-wall shift gives the flipped class. -/
-theorem refresh_not_label_change : ∀ b a : E8Substrate.Glue, a ≠ 0 → b + a ≠ -b :=
-  E8Action.SignFlip.flip_not_label_change
 
 end ParticleAction.Transfer.RefreshLabel

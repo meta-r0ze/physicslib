@@ -23,7 +23,7 @@ comparison.
 | Module | Checked result | Model inputs (E8 choices not yet derived) |
 | --- | --- | --- |
 | `Emission` | the composite emission overlap and width: `emissionOverlap` (composite configuration vs outgoing carrier — the SM comparison's `fπ`/`fK`), `emissionWidth = emissionWeight · |overlap|² · phaseSpace`, `emissionWidth_eq_partialWidth` (`= |T|²·phaseSpace` with `T = √emissionWeight·overlap`), positivity | the composite configuration (the overlap value) |
-| `EmissionScale` | the emission configuration is the persistence-selected **uniform** law (`emission_configuration_uniform`), so `fπ = v/|Ω_π|`; **no-go**: the emission mode count is **not** the occupancy (`occupancy_reading_excluded` — `fK/fπ > 1` while `χ/(σ+χ) = 2/7 < 1`); `pionModes = 1890 = causalCone + (Δ−χ)`, `kaonModes = 1593` | the emission mode space (separate from the occupancy) |
+| `EmissionScale` | the emission configuration is the persistence-selected **uniform** law (`LawSelection.uniform_law`), so `fπ = v/|Ω_π|`; **no-go**: the emission mode count is **not** the occupancy (`occupancy_reading_excluded` — `fK/fπ > 1` while `χ/(σ+χ) = 2/7 < 1`); `pionModes = 1890 = causalCone + (Δ−χ)`, `kaonModes = 1593` | the emission mode space (separate from the occupancy) |
 | `EmissionSpace` | the pion's emission space as a set: Margin's one-cycle cone plus the Governor's surviving phases, `pionEmission_card = 1890`; six candidate kaon rules (enumerated outside Lean) all miss FLAG `fK/fπ` | the kaon's rule (open) |
 | `CubeScales` | the lepton cube (neutron final state, units `m_e`) and the carrier cube (confined carrier, units `ħc/a`) cannot share one spacing: `single_unit_rms_bound`, `two_units` (the carrier unit exceeds the lepton unit by more than `300`) | the carrier rms radius `ρ = 1.354` (numerical) |
 
@@ -119,7 +119,7 @@ because the nonleptonic entries are blocked. `totalRate` and `totalLifetime`
 retain the arithmetic of the listed rates for partial-sum calculations.
 
 The muon and tau inventories were retired with the legacy lepton ledger; they are rebuilt on the
-Tier Ladder rows (ParticleConstants TODO, Decays).
+Tier Ladder rows (ParticleTransitions `DecayPremises`).
 
 ## E8 decay checks at this level
 

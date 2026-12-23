@@ -34,7 +34,7 @@ E8Action/GaugeFluctuation.quart 1/4
 E8Action/GaugeTransport.eventDensity 1/12
 E8Action/GeneratorSelection.Feasible 1/2
 E8Action/HermitianTransport.coefficient 5/48
-E8Action/IntegratedScalarAction.scalarTarget 3/4
+E8Action/ScalarTransport.scalarTarget 3/4
 E8Action/InvolutionSpectral.minus 1/2
 E8Action/InvolutionSpectral.plus 1/2
 E8Action/LatticeGreen3D.greenRows 11/315 2/315 4/315 58/315

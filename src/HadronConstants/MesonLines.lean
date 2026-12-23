@@ -474,17 +474,6 @@ theorem pionPlus_colour_return_fits (t : Fin 43) :
   HadronAction.MesonInventory.colourReturnCycle_fits _ _
     (le_of_lt pionPlusChargedTotal_lt_three_pi) t
 
-theorem pionPlus_colour_return_registered_card
-    (r : HadronAction.MesonInventory.ColourState) :
-    (PersistenceMechanics.TickRegistration.registered r
-      (HadronAction.MesonInventory.colourRefreshWord r)).card = 8 :=
-  HadronAction.MesonInventory.colourRefresh_registered_card r
-
-theorem pionPlus_colour_return_word_card
-    (r : HadronAction.MesonInventory.ColourState) :
-    (HadronAction.MesonInventory.colourRefreshWord r).toFinset.card = 9 :=
-  HadronAction.MesonInventory.colourRefreshWord_card r
-
 theorem pionPlus_colour_return_three_ticks :
     3 ≤ (Finset.univ.image
       (HadronAction.MesonInventory.colourReturnCycle pionPlusChargedTotal
@@ -674,6 +663,14 @@ theorem kaon0Overhead_le_pi : kaon0Overhead ≤ Real.pi := by
   norm_num at hprod ⊢
   linarith [hk.2, hprod]
 
+/-- Seven kaon lines, each within `π`, fill at most `7π`. -/
+theorem kaon_lines_le (q : HadronAction.KaonExecution.KaonIndex → LightParams) (τ : ℝ)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi) :
+    (∑ i, lightEnergy (q i).ε (q i).m * τ) ≤ 7 * Real.pi := by
+  refine (Finset.sum_le_sum fun i _ => hq i).trans_eq ?_
+  rw [Finset.sum_const, Finset.card_univ, HadronAction.KaonExecution.kaonIndex_card_seven]
+  norm_num
+
 /-- **K⁺ with its derived binding persists** at the row overhead, seven line parts within `π`
 and one interface line of capacity `π`. -/
 theorem kaonPlus_persists_row (q : HadronAction.KaonExecution.KaonIndex → LightParams)
@@ -685,17 +682,7 @@ theorem kaonPlus_persists_row (q : HadronAction.KaonExecution.KaonIndex → Ligh
       E8Substrate.ClockScale.recordTick.positive
       kaonPlusOverhead kaonPlusOverhead_nonneg d hd θ hθ).Persists := by
   apply HadronAction.KaonExecution.kaonPlus_persists q _ _ _ _ d hd θ hθ hπθ hq
-  have hsum : (∑ i : HadronAction.KaonExecution.KaonIndex,
-      lightEnergy (q i).ε (q i).m *
-      E8Substrate.ClockScale.recordTick.electronUnits) ≤ 7 * Real.pi := by
-    have h := Finset.sum_le_sum (s := Finset.univ) (fun i _ => hq i)
-    calc (∑ i : HadronAction.KaonExecution.KaonIndex,
-          lightEnergy (q i).ε (q i).m *
-            E8Substrate.ClockScale.recordTick.electronUnits)
-        ≤ ∑ _i : HadronAction.KaonExecution.KaonIndex, Real.pi := h
-      _ = (Fintype.card HadronAction.KaonExecution.KaonIndex : ℝ) * Real.pi := by simp
-      _ = 7 * Real.pi := by rw [HadronAction.KaonExecution.kaonIndex_card_seven]; norm_num
-  linarith [kaonPlusOverhead_le]
+  linarith [kaonPlusOverhead_le, kaon_lines_le q _ hq]
 
 /-- **K⁰ with its derived binding persists** at the neutral row overhead, seven line parts
 within `π` and one neutral line of capacity `π`. -/
@@ -708,31 +695,7 @@ theorem kaon0_persists_row (q : HadronAction.KaonExecution.KaonIndex → LightPa
       E8Substrate.ClockScale.recordTick.positive
       kaon0Overhead kaon0Overhead_nonneg d hd θ hθ).Persists := by
   apply HadronAction.KaonExecution.kaon0_persists q _ _ _ _ d hd θ hθ hπθ hq
-  have hsum : (∑ i : HadronAction.KaonExecution.KaonIndex,
-      lightEnergy (q i).ε (q i).m *
-      E8Substrate.ClockScale.recordTick.electronUnits) ≤ 7 * Real.pi := by
-    have h := Finset.sum_le_sum (s := Finset.univ) (fun i _ => hq i)
-    calc (∑ i : HadronAction.KaonExecution.KaonIndex,
-          lightEnergy (q i).ε (q i).m *
-            E8Substrate.ClockScale.recordTick.electronUnits)
-        ≤ ∑ _i : HadronAction.KaonExecution.KaonIndex, Real.pi := h
-      _ = (Fintype.card HadronAction.KaonExecution.KaonIndex : ℝ) * Real.pi := by simp
-      _ = 7 * Real.pi := by rw [HadronAction.KaonExecution.kaonIndex_card_seven]; norm_num
-  linarith [kaon0Overhead_le_pi]
-
-/-- **The K⁺ row inventory** has seven line parts, the binding and one interface line; its
-per-tick work is part demand plus binding overhead plus line price. The row itself is obtained at
-the full seven lines with `kaonPlusOverhead` and the charged line at `kaonPlusLinePrice` only if
-the rest of the content/strange residual is booked somewhere — the charged line alone is
-insufficient (`kaonPlus_charged_line_only_insufficient`). -/
-theorem kaonPlus_inventory_workAt
-    (q : HadronAction.KaonExecution.KaonIndex → LightParams) (τ : ℝ) (_hτ : 0 < τ)
-    (ov : ℝ) (hov : 0 ≤ ov) (linePrice : ℝ) (hline : 0 ≤ linePrice) (t : Fin 43) :
-    (HadronAction.KaonExecution.kaonCycle q τ _hτ ov hov linePrice hline).workAt t =
-      (∑ i : HadronAction.KaonExecution.KaonIndex,
-        (HadronAction.KaonExecution.kaonLine q τ _hτ i).model.demand) + ov + linePrice :=
-  HadronAction.KaonExecution.kaonCycle_workAt q τ _hτ ov hov linePrice hline t
-
+  linarith [kaon0Overhead_le_pi, kaon_lines_le q _ hq]
 
 open E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord in
 /-- **`K⁺` as a seven-line composite with its derived binding:** the strange-exchange binding

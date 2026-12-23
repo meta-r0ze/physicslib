@@ -13,7 +13,7 @@ sectors in E8. Its first four columns are the aligned spacetime D4 of
 `a,b,c,beta,p,q,r,s`; `alignedSectorBasis_eq` certifies that the two writings
 agree. The matrix identity `aligned_d4d4` records the block Gram matrix. The
 spacetime block's slice roots are clock-silent (`sector0_slice_silent`) and the
-internal block has no clock-silent root (`sector1_not_silent`).
+internal block has no clock-silent root (`ClockAlignment.internalRoots_not_silent`).
 
 The aligned placement is now the only one; the old unaligned coordinates are
 gone from `Channels.sectorBasis`.
@@ -82,11 +82,6 @@ theorem sector0_slice_silent (z : V) (hz : z ∈ spacetimeRoots)
   apply sliceRoots_silent
   rw [sliceRoots]
   exact List.mem_filter.mpr ⟨hz, by simp [hcu, hcv]⟩
-
-/-- **Sector 1 has no clock-silent root.** -/
-theorem sector1_not_silent : ∀ z ∈ internalRoots, clockReading z ≠ 0 :=
-  internalRoots_not_silent
-
 
 /-- Combined witness: the aligned D4 block Gram, the clock plane, silent
 spacetime slice roots and clock-axis roots of reading `±1`. This stays in

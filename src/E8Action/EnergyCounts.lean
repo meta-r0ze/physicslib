@@ -7,11 +7,11 @@ open Matrix Polynomial ConcreteFermion
 
 lemma light_energy_square (v : Fin 3 → ℝ) (δ : ℝ) :
     (lightEnergy v δ)^2=ConcreteSpectrum.lineNorm v+(DetuningGap.lightGap δ)^2 :=
-  Real.sq_sqrt (add_nonneg (kinetic_nonneg v) (sq_nonneg _))
+  Real.sq_sqrt (add_nonneg (E8Action.ConcreteSpectrum.lineNorm_nonneg v) (sq_nonneg _))
 
 lemma heavy_energy_square (v : Fin 3 → ℝ) (δ : ℝ) :
     (heavyEnergy v δ)^2=ConcreteSpectrum.lineNorm v+(DetuningGap.lightGap δ+1)^2 :=
-  Real.sq_sqrt (add_nonneg (kinetic_nonneg v) (sq_nonneg _))
+  Real.sq_sqrt (add_nonneg (E8Action.ConcreteSpectrum.lineNorm_nonneg v) (sq_nonneg _))
 
 theorem heavy_pair_multiplicity (v : Fin 3 → ℝ) (δ : ℝ) :
     (lineHamiltonian v δ).charpoly.rootMultiplicity (heavyEnergy v δ : ℂ)=2 ∧
@@ -39,7 +39,7 @@ theorem light_zero_iff (v : Fin 3 → ℝ) (δ : ℝ) :
     have hs := light_energy_square v δ
     rw [h] at hs
     have hm := (DetuningGap.gap_le δ).1
-    have hk := kinetic_nonneg v
+    have hk := E8Action.ConcreteSpectrum.lineNorm_nonneg v
     have hz : DetuningGap.lightGap δ=0 := by nlinarith [sq_nonneg (DetuningGap.lightGap δ)]
     have hd := DetuningGap.gap_relation δ
     rw [hz] at hd

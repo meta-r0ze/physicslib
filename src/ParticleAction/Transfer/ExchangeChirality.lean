@@ -14,7 +14,7 @@ test. This module places them on the two walls of `E8Action.GenerationWalls`, wh
   hopping between walls is what moves a mode from `g` to `g'`. This is the class `m + m'` of
   `GenerationLabel.transition_class`, so the two pictures agree on which class carries each
   mixing.
-* `free_generation_split`: the reference-free generation (`g = v`) has its two classes on
+* `GenerationOrientation.side_classes`: the reference-free generation (`g = v`) has its two classes on
   **opposite walls**. So the two node-crossing mixings hop classes that sit on opposite walls of
   that generation: one on the reference's (weak) wall, one on the other.
 * `swap_reverses_side`: the class swap fixing `v` (`x ↦ 2v − x`, the generation-level action of
@@ -42,9 +42,6 @@ open E8Action.GenerationWalls
 theorem hop_class : ∀ g g' : Fin 3, g ≠ g' →
     ∃! c : Fin 3, c ≠ g ∧ c ≠ g' := by
   simp only [ExistsUnique]
-  decide
-
-theorem free_generation_split : ∀ v : Fin 3, side v (v + 1) = true ∧ side v (v - 1) = false := by
   decide
 
 /-- The class swap fixing `v`. -/

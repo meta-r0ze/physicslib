@@ -1,4 +1,5 @@
 import E8Action.CommonResponse
+import E8Action.LinkExpansion
 
 /-!
 # Flat links are the most persistent
@@ -7,7 +8,7 @@ import E8Action.CommonResponse
 a loop with holonomy `U` raises a flag with probability `stateFlag U φ = ‖φ − Uφ‖²/4`, and each
 flag costs `toll · m`. This file proves that the total cost is minimized exactly by flat links.
 
-* `nsq_eq_sum`, `nsq_eq_zero`: the squared norm is the sum of `|xᵢ|²` and vanishes only at zero.
+* `LinkExpansion.nsq_eq`, `nsq_eq_zero`: the squared norm is the sum of `|xᵢ|²` and vanishes only at zero.
 * `flag_nonneg`, `flag_zero_iff`: a flag probability is nonnegative and vanishes exactly when the
   holonomy fixes the carrier.
 * `cost_nonneg`, `total_cost_zero_iff`: for positive toll and repair length, the summed cost over
@@ -32,17 +33,8 @@ open Matrix Finset E8Action.CommonResponse
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 omit [DecidableEq ι] in
-lemma nsq_eq_sum (x : ι → ℂ) : nsq x = ∑ i, Complex.normSq (x i) := by
-  unfold nsq dotProduct
-  rw [Complex.re_sum]
-  refine Finset.sum_congr rfl (fun i _ => ?_)
-  simp only [Pi.star_apply, RCLike.star_def, Complex.mul_re, Complex.conj_re, Complex.conj_im,
-    Complex.normSq_apply]
-  ring
-
-omit [DecidableEq ι] in
 lemma nsq_eq_zero (x : ι → ℂ) : nsq x = 0 ↔ x = 0 := by
-  rw [nsq_eq_sum, Finset.sum_eq_zero_iff_of_nonneg (fun i _ => Complex.normSq_nonneg _)]
+  rw [E8Action.LinkExpansion.nsq_eq, Finset.sum_eq_zero_iff_of_nonneg (fun i _ => Complex.normSq_nonneg _)]
   constructor
   · intro h; funext i; exact Complex.normSq_eq_zero.mp (h i (Finset.mem_univ i))
   · rintro rfl i _; simp
@@ -50,7 +42,7 @@ lemma nsq_eq_zero (x : ι → ℂ) : nsq x = 0 ↔ x = 0 := by
 omit [DecidableEq ι] in
 lemma flag_nonneg (U : Matrix ι ι ℂ) (φ : ι → ℂ) : 0 ≤ stateFlag U φ := by
   unfold stateFlag
-  rw [nsq_eq_sum]
+  rw [E8Action.LinkExpansion.nsq_eq]
   exact div_nonneg (Finset.sum_nonneg fun i _ => Complex.normSq_nonneg _) (by norm_num)
 
 omit [DecidableEq ι] in

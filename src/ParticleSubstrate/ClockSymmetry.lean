@@ -517,9 +517,6 @@ theorem reflection_preserves_clockReading (r z : V) (hr : clockReading r = 0) :
   push_cast at hr ⊢
   linear_combination (-((pairing z r : ℤ) : ZMod 43)) * hr
 
-theorem clock_silent_root_count :
-    (rootList.filter fun r => clockReading r = 0).length = 22 := by decide +kernel
-
 /-! ## The ten aligned placements -/
 
 /-- The silent root outside A4: it reads zero (`<r,cu> = -2`, `<r,cv> = -1`) but does not

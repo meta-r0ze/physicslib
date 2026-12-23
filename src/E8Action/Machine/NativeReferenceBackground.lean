@@ -180,7 +180,7 @@ theorem discrepancy_population (o : X) (e : Equiv.Perm X) (r : Fin 2 → ℂ)
     CommonResponse.nsq (RootCarrierWalk.update o e *ᵥ (referenceField r+d)-referenceField r) =
       CommonResponse.nsq d := by
   rw [discrepancy_evolution]
-  exact congrArg Complex.re (CommonResponse.unitary_nsq _ (RootCarrierWalk.update_unitary o e) d)
+  exact congrArg Complex.re (PersistenceMechanics.UnitaryPillars.unitary_inner _ (RootCarrierWalk.update_unitary o e) d)
 
 section Economy
 variable {A : Type*} [DecidableEq A]

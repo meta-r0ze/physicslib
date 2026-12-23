@@ -9,7 +9,7 @@ The muon is massive, so its spin sum is `p̸ + m_μ` (Paper II's `SpinorComplete
 not `p̸`. In the V−A amplitude the muon's spinor sits between two chiral vertices, and the mass term
 is killed there by chirality:
 
-* `chiral_sandwich`: `(1 − γ⁵) γ^ν (1 − γ⁵) = 0` for every `ν`.
+* `MassiveVATrace.chiral_vertex_zero`: `(1 − γ⁵) γ^ν (1 − γ⁵) = 0` for every `ν`.
 * `E8Action.MassiveVATrace.mass_cancels`: `Tr[a̸ γ^μ (1−γ⁵) (b̸ + m) γ^ν (1−γ⁵)] = Tr[a̸ γ^μ (1−γ⁵) b̸ γ^ν (1−γ⁵)]` for
   every complex `m`.
 * `massive_amplitude`: hence `muon_amplitude` holds unchanged with the muon factor `p̸ + m_μ`:
@@ -20,10 +20,6 @@ is killed there by chirality:
 noncomputable section
 namespace ParticleTransitions.MassiveMuon
 open Matrix E8Action VATrace ConcreteFermion
-
-theorem chiral_sandwich (ν : Fin 4) : L * g ν * L = 0 := by
-  fin_cases ν <;> ext a b <;> fin_cases a <;> fin_cases b <;>
-    simp [L, g, mul_apply, Fin.sum_univ_four]
 
 theorem massive_amplitude (G m : ℂ) (p pe k kbar : Fin 4 → ℂ) :
     G ^ 2 / 2 * (∑ μ, ∑ ν, η μ * η ν * E8Action.MassiveVATrace.vaTraceWithMassParameter k p m μ ν * W pe kbar μ ν) =

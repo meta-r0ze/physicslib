@@ -1,6 +1,7 @@
 import ParticleAction.TrialityWalk
 import ParticleSubstrate.ClockSymmetryGenerators
 import E8Action.AlignedWalk
+import E8Transfer.SelectiveCarrierRouting
 
 /-!
 # A native carrier obstruction to the full clock-group Clifford assignment
@@ -80,14 +81,6 @@ theorem coordinate_hermitian : coordinateAction.IsHermitian := by
     norm_num [coordinateAction,coordinateSwap,conjTranspose_apply,
       Equiv.Perm.permMatrix,PEquiv.toMatrix_apply,Equiv.swap_apply_def]
 
-theorem clifford_sum (j : Fin 3) :
-    LocalUnitary.coefficient j+(LocalUnitary.coefficient j)ᴴ=ConcreteFermion.beta := by
-  simp only [LocalUnitary.coefficient,conjTranspose_add,conjTranspose_smul,
-    ConcreteFermion.beta_hermitian.eq,(ConcreteFermion.alpha_hermitian j).eq]
-  ext a b
-  simp [RCLike.star_def]
-  ring
-
 /-- No native Clifford direction can meet the fixed-root commutator. -/
 theorem no_fixed_root_clifford (j : Fin 3) :
     coordinateAction*LocalUnitary.coefficient j ≠ LocalUnitary.coefficient j*coordinateAction := by
@@ -97,7 +90,7 @@ theorem no_fixed_root_clifford (j : Fin 3) :
       (LocalUnitary.coefficient j)ᴴ*coordinateAction := by
     simpa only [conjTranspose_mul,coordinate_hermitian.eq] using ha.symm
   have hb : coordinateAction*ConcreteFermion.beta=ConcreteFermion.beta*coordinateAction := by
-    rw [← clifford_sum j,mul_add,add_mul,h,hadj]
+    rw [← E8Transfer.SelectiveCarrierRouting.beta_split j,mul_add,add_mul,h,hadj]
   have he := beta_commutator
   rw [hb,sub_self] at he
   norm_num at he

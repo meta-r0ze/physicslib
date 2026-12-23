@@ -86,17 +86,13 @@ lemma ratio_bounds (S : Finset P) {γ : P} (hγ : γ ∈ S) :
   unfold ratio
   exact ⟨(le_div_iff₀ hp).mpr hg.1, (div_le_iff₀ hp).mpr hg.2⟩
 
-omit [Fintype P] [DecidableEq P] hsymm hx0 hw in
-lemma prodR_pos (R : Finset P) : 0 < ∏ r ∈ R, (1 - x r) :=
-  prod_pos fun r _ => by linarith [hx1 r]
-
 /-- The peeled quotient is at most `1 / Π_R (1 − x)`. -/
 lemma quot_le (T R : Finset P) (hR : R ⊆ T) :
     Z inc w (T \ R) / Z inc w T ≤ 1 / ∏ r ∈ R, (1 - x r) := by
   have hpeel := peel inc w x hx1 T
     (fun U _ => dobrushin inc w hsymm x hx0 hx1 hw U) R hR
   have hT := Z_pos inc w x hsymm hx0 hx1 hw T
-  have hq := prodR_pos x hx1 R
+  have hq := E8Action.MassGap.PolymerConvergence.prod_pos_of_lt_one x hx1 R
   rw [div_le_div_iff₀ hT hq, one_mul]
   linarith [hpeel]
 
@@ -134,7 +130,7 @@ theorem quot_diff (T T' : Finset P) (ε : P → ℝ) (hε : ∀ r, 0 ≤ ε r) :
     have h1x : 0 < 1 - x a := by linarith [hx1 a]
     have hρpos : 0 < ρ := lt_of_lt_of_le h1x hρ
     have hρpos' : 0 < ρ' := lt_of_lt_of_le h1x hρ'
-    have hpRpos : 0 < pR := prodR_pos x hx1 R
+    have hpRpos : 0 < pR := E8Action.MassGap.PolymerConvergence.prod_pos_of_lt_one x hx1 R
     have hs0 : 0 ≤ sR := sum_nonneg fun r _ => div_nonneg (hε r) (by linarith [hx1 r])
     have hq'le : q' ≤ 1 / pR := quot_le inc w x hsymm hx0 hx1 hw T' R hRT₀'
     have hq'0 : 0 ≤ q' := div_nonneg (Z_pos inc w x hsymm hx0 hx1 hw _).le
@@ -249,7 +245,7 @@ theorem ratio_decay (b : P → ℝ) (hb : ∀ γ, 1 ≤ b γ) (θ : ℝ) (hθ0 :
       rw [e1, e2]
       exact ih _ _ r hrT hrT' hag
     have hq := quot_diff inc w x hsymm hx0 hx1 hw T T' ε hε R hRT hRT' hpeeled
-    have hpR := prodR_pos x hx1 R
+    have hpR := E8Action.MassGap.PolymerConvergence.prod_pos_of_lt_one x hx1 R
     -- `Π_N ≤ Π_R` since `R ⊆ N` and every factor is in `(0,1]`
     have hNR : ∏ r ∈ nbhd inc γ, (1 - x r) ≤ ∏ r ∈ R, (1 - x r) := by
       rw [← prod_sdiff hRN]

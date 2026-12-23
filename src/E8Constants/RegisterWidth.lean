@@ -30,7 +30,7 @@ be carried inside the 172. The reference is an origin among them, `r = 172`.
 * `channel_width_optimal`: if a cell held only a channel label (`a = ν = 16`), the origin would
   need two cells and the optimum would be `K = 170`, a different overhead `170/172`.
 * `width_threshold`: statically, the one-slot optimum holds exactly when `172 ≤ a`.
-* `clock_width_threshold`, `e8_width_clock`: the physical update advances the 43 phases of the
+* `GridEncoding.grid_one_slot_iff`, `e8_width_clock`: the physical update advances the 43 phases of the
   `4 × 43` grid (`GridEncoding.gridTick`). A one-slot code that commutes with it exists exactly
   when `173 ≤ a` (`GridEncoding.grid_one_slot_iff`); a cell of exactly 172 symbols is enough
   statically but not under the clock (`ReferenceCapacity.grid_172_payload_bound`). Root-wide cells
@@ -45,25 +45,10 @@ theorem.
 namespace E8Constants.RegisterWidth
 open General.ReferenceCapacity Matrix
 
-/-- The node's register count is its forced resolution. -/
-theorem closed_registers : E8Substrate.E8Values.RM = 172 :=
-  E8Substrate.baseline_loads.2.1
-
-/-- The E8 root count, the alphabet of a cell holding one transition. -/
-theorem root_alphabet :
-    Nat.card {z : Fin 8 → ℤ // z ⬝ᵥ (E8Substrate.Lattices.gram *ᵥ z) = 2} = 240 :=
-  E8Substrate.ThetaE8.e8_card_roots
-
 /-- **The one-slot optimum holds exactly when a cell can hold the origin.** -/
 theorem width_threshold (a : ℕ) (ha : 1 ≤ a) :
     Encodable 172 171 a 172 ↔ 172 ≤ a :=
   one_slot_iff 172 a 172 (by decide) ha
-
-/-- **Under the clock the threshold is `173`.** -/
-theorem clock_width_threshold (a : ℕ) (ha : 1 ≤ a) :
-    (∃ code : Grid × (Fin 171 → Fin a) → (Grid → Fin a), Function.Injective code ∧
-      ∀ o p, gridUpdate (code (o, p)) = code (gridTick o, p)) ↔ 173 ≤ a :=
-  GridEncoding.grid_one_slot_iff ha
 
 /-- **Root-wide cells carry the reference in one slot with the clock running.** -/
 theorem e8_width_clock :

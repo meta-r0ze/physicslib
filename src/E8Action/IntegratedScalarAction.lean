@@ -12,96 +12,10 @@ set_option backward.isDefEq.respectTransparency false
 namespace E8Action.IntegratedScalarAction
 open Matrix Set Filter Topology MeasureTheory BoxIntegral VaryingFields ScalarTransport
   ReferenceSampling
-open LinkConsistency (CubicConsistent rv_norm)
+open LinkConsistency (CubicConsistent)
 open scoped Matrix.Norms.L2Operator
 
 variable {N : ℕ}
-
-/-- The continuum scalar density. -/
-def scalarTarget (A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ) (Φ : V → Col N)
-    (DΦ : V → V →L[ℝ] Col N) (x : V) (toll : ℝ) (m : ℕ) : ℝ :=
-  3 / 4 * (toll * m) * ∑ μ, ∑ i, ‖covD A Φ DΦ x (basis μ) i 0‖ ^ 2
-
-/-- The per-root constant. -/
-def rootBound (A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ)
-    (DA : V → V →L[ℝ] (V →L[ℝ] Matrix (Fin N) (Fin N) ℂ)) (Φ : V → Col N)
-    (DΦ : V → V →L[ℝ] Col N) (x : V) (L LΦ K : ℝ) (k : Fin 4 → Fin 3) : ℝ :=
-  N * (covBound A DA Φ DΦ x L LΦ K (rv k) *
-    (2 * ‖covD A Φ DΦ x (rv k)‖ + covBound A DA Φ DΦ x L LΦ K (rv k)))
-
-/-- **Explicit pointwise bound.** -/
-theorem scalar_bound {A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ}
-    {DA : V → V →L[ℝ] (V →L[ℝ] Matrix (Fin N) (Fin N) ℂ)} {x : V} {L K : ℝ}
-    (hA : ∀ y, HasFDerivAt A (DA y) y) (hL0 : 0 ≤ L)
-    (hL : ∀ y, ‖DA y - DA x‖ ≤ L * ‖y - x‖)
-    {Φ : V → Col N} {DΦ : V → V →L[ℝ] Col N} {LΦ : ℝ}
-    (hΦ : ∀ y, HasFDerivAt Φ (DΦ y) y) (hLΦ0 : 0 ≤ LΦ)
-    (hLΦ : ∀ y, ‖DΦ y - DΦ x‖ ≤ LΦ * ‖y - x‖)
-    (U : V → V → ℝ → Matrix (Fin N) (Fin N) ℂ) (hK : 0 ≤ K) (hc : CubicConsistent U A x K)
-    (toll : ℝ) (m : ℕ) (h : ℝ) (hh : 0 < h) (h1 : h ≤ 1) :
-    |scalarDensity U Φ x toll m h - scalarTarget A Φ DΦ x toll m| ≤
-      (|toll * m| / 16 * ∑ k ∈ D4Gauge.roots, rootBound A DA Φ DΦ x L LΦ K k) * h := by
-  have hroot : ∀ k : Fin 4 → Fin 3,
-      |(∑ i, ‖(U x (rv k) h * Φ (x + h • rv k) - Φ x : Col N) i 0‖ ^ 2) / h ^ 2 -
-        ∑ i, ‖covD A Φ DΦ x (rv k) i 0‖ ^ 2| ≤ rootBound A DA Φ DΦ x L LΦ K k * h := by
-    intro k
-    obtain ⟨hC, hb⟩ := covariant_expand_explicit hA hL0 hL hΦ hLΦ0 hLΦ (rv k)
-      (fun h => U x (rv k) h) hK
-      (fun h hh h1 => hc x (rv k) h hh h1 (by simp) ((rv_norm k).trans (by norm_num)))
-    set C := covBound A DA Φ DΦ x L LΦ K (rv k)
-    have hent : ∀ i, |‖(U x (rv k) h * Φ (x + h • rv k) - Φ x : Col N) i 0‖ ^ 2 / h ^ 2 -
-        ‖covD A Φ DΦ x (rv k) i 0‖ ^ 2| ≤ C * (2 * ‖covD A Φ DΦ x (rv k)‖ + C) * h := by
-      intro i
-      have hi : ‖(U x (rv k) h * Φ (x + h • rv k) - Φ x : Col N) i 0 -
-          h • covD A Φ DΦ x (rv k) i 0‖ ≤ C * h ^ 2 := by
-        have := entry_le' ((U x (rv k) h * Φ (x + h • rv k) - Φ x) -
-          h • covD A Φ DΦ x (rv k)) i 0
-        simp only [Matrix.sub_apply, Matrix.smul_apply] at this
-        exact this.trans (hb h hh h1)
-      refine (quadratic_close hh h1 hC hi).trans ?_
-      gcongr
-      exact entry_le' _ i 0
-    have e2 : (∑ i, ‖(U x (rv k) h * Φ (x + h • rv k) - Φ x : Col N) i 0‖ ^ 2) / h ^ 2 -
-        ∑ i, ‖covD A Φ DΦ x (rv k) i 0‖ ^ 2 =
-        ∑ i, (‖(U x (rv k) h * Φ (x + h • rv k) - Φ x : Col N) i 0‖ ^ 2 / h ^ 2 -
-          ‖covD A Φ DΦ x (rv k) i 0‖ ^ 2) := by
-      rw [Finset.sum_div, ← Finset.sum_sub_distrib]
-    rw [e2]
-    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-    refine (Finset.sum_le_sum fun i _ => hent i).trans ?_
-    simp only [rootBound, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, C]
-    apply le_of_eq
-    ring
-  have hmom : (∑ k ∈ D4Gauge.roots, ∑ i, ‖covD A Φ DΦ x (rv k) i 0‖ ^ 2) =
-      12 * ∑ μ, ∑ i, ‖covD A Φ DΦ x (basis μ) i 0‖ ^ 2 := by
-    simp only [covD_expand A Φ DΦ x (rv _)]
-    rw [Finset.sum_comm]
-    simp only [complex_moment, ← Finset.mul_sum]
-    congr 1
-    exact Finset.sum_comm
-  set T := toll * m
-  have e : scalarDensity U Φ x toll m h - scalarTarget A Φ DΦ x toll m =
-      (T / 16) * ∑ k ∈ D4Gauge.roots,
-        ((∑ i, ‖(U x (rv k) h * Φ (x + h • rv k) - Φ x : Col N) i 0‖ ^ 2) / h ^ 2 -
-          ∑ i, ‖covD A Φ DΦ x (rv k) i 0‖ ^ 2) := by
-    have hA1 : scalarDensity U Φ x toll m h = T / 16 * ∑ k ∈ D4Gauge.roots,
-        (∑ i, ‖(U x (rv k) h * Φ (x + h • rv k) - Φ x : Col N) i 0‖ ^ 2) / h ^ 2 := by
-      rw [scalarDensity, Finset.mul_sum, Finset.mul_sum]
-      exact Finset.sum_congr rfl fun k _ => by simp only [T]; ring
-    have hA2 : scalarTarget A Φ DΦ x toll m =
-        T / 16 * ∑ k ∈ D4Gauge.roots, ∑ i, ‖covD A Φ DΦ x (rv k) i 0‖ ^ 2 := by
-      rw [scalarTarget, hmom]; ring
-    rw [hA1, hA2, ← mul_sub, ← Finset.sum_sub_distrib]
-  rw [e, abs_mul, show |T / 16| = |T| / 16 by rw [abs_div]; norm_num]
-  have hs : |∑ k ∈ D4Gauge.roots,
-      ((∑ i, ‖(U x (rv k) h * Φ (x + h • rv k) - Φ x : Col N) i 0‖ ^ 2) / h ^ 2 -
-        ∑ i, ‖covD A Φ DΦ x (rv k) i 0‖ ^ 2)| ≤
-      (∑ k ∈ D4Gauge.roots, rootBound A DA Φ DΦ x L LΦ K k) * h := by
-    rw [Finset.sum_mul]
-    exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun k _ => hroot k)
-  calc |T| / 16 * |_| ≤ |T| / 16 * ((∑ k ∈ D4Gauge.roots, rootBound A DA Φ DΦ x L LΦ K k) * h) := by
-        gcongr
-    _ = _ := by ring
 
 theorem rootBound_continuous (A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ)
     (DA : V → V →L[ℝ] (V →L[ℝ] Matrix (Fin N) (Fin N) ℂ)) (Φ : V → Col N)

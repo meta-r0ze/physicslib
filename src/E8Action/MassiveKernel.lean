@@ -29,7 +29,7 @@ Read at `Δ ~ m²`: the gap relative to `π²/(2Δ)` is `O((am)² ln(1/(am)))`. 
 `FiniteKernel.zone_finite`, no infrared cut `μ` is needed: the mass closes the kernel at `k = 0`.
 The momentum shift that completes the square (`ℓ = k + x p`) is a continuum step; on the substrate
 the shifted symbol differs from the continuum's by the same `symbol_gap`, and that step is open
-(Decay TODO, bridge task B4).
+(SCOPE, Field limits and polarization).
 -/
 
 noncomputable section

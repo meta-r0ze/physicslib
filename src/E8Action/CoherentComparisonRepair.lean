@@ -138,7 +138,7 @@ theorem conditional_preserves_flag_norm (A B : Matrix n n ℂ)
     CommonResponse.nsq (minusPart (fromBlocks 1 A 0 B*ᵥ ψ))=
       CommonResponse.nsq (minusPart ψ) := by
   rw [conditional_minus_part]
-  have he := CommonResponse.unitary_nsq B (conditional_unitary_blocks A B hr).2 (minusPart ψ)
+  have he := PersistenceMechanics.UnitaryPillars.unitary_inner B (conditional_unitary_blocks A B hr).2 (minusPart ψ)
   exact congrArg Complex.re he
 
 /-- The norm of the actual comparison's minus branch is the old flag

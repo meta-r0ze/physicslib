@@ -15,7 +15,7 @@ Single import for the hadron-level values (masses, radius, emission weight) that
   `protonRadius_value` (fm).
 * Mesons: `pionPlus`, `pion0`, `kaon0`, `kaonPlus` with their `m_e` and MeV enclosures;
   (`α⁻¹` is one cell's six-pillar budget, `CompositeTemplate.geometricIndex_pillars`).
-* Emission: `emissionWeight` (Toll), `governorPerSlot`.
+* Emission: `emissionWeight` (Toll), `ImpedanceTerms.governor_baseline`.
 * Λ template `lambda0_template_mev` (MeV, no rest); core moments `lambdaCore`, `omegaCore` (each part
   read at the whole's share, `MagneticShare`).
 -/
@@ -27,7 +27,7 @@ export HadronConstants.CompositeMasses
   (proton neutron proton_value neutron_value protonRadius_value
     pion0 pionPlus kaon0 kaonPlus pion0_value pionPlus_value kaonPlus_value pion0_mev_value
     pionPlus_mev_value kaon0_mev_value kaonPlus_mev_value)
-export HadronSubstrate.TollGovernor (emissionWeight emissionWeight_pos governorPerSlot)
+export HadronSubstrate.TollGovernor (emissionWeight emissionWeight_pos)
 export HadronConstants.HadronTemplate (lambda0_template_mev)
 export HadronConstants.MagneticShare (lambdaCore omegaCore lambdaCore_bounds omegaCore_bounds)
 

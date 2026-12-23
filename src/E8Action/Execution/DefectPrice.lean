@@ -1,5 +1,6 @@
 import E8Action.Execution.ModeRecord
 import E8Substrate.CapacityBarbier
+import E8Action.PersistenceSelection
 
 /-!
 # Defect prices read from execution records
@@ -105,9 +106,6 @@ theorem capacity_two_ways :
       (capacityTerm baseline) :=
   ⟨Capacity.capacity_is_max baseline, line_capacity⟩
 
-theorem tollTerm_pos : 0 < tollTerm baseline := by
-  norm_num [tollTerm, baseline, Parameters.nodeCapacity, Parameters.resolution]
-
 /-- **Toll: the price is positive exactly when the record has its Toll pillar.** The price of the
 System-2 Toll term is `c₀ · f_TOL` with `c₀` the record's floor. -/
 theorem toll_price_pos_iff {E P : Type*} [NormedAddCommGroup E]
@@ -115,7 +113,7 @@ theorem toll_price_pos_iff {E P : Type*} [NormedAddCommGroup E]
     0 < m.tollFloor * tollTerm baseline ↔ PersistenceMechanics.PillarNecessity.Toll m := by
   unfold PersistenceMechanics.PillarNecessity.Toll
   constructor
-  · intro h; exact (pos_iff_pos_of_mul_pos h).2 tollTerm_pos
-  · intro h; exact mul_pos h tollTerm_pos
+  · intro h; exact (pos_iff_pos_of_mul_pos h).2 E8Action.PersistenceSelection.toll_pos
+  · intro h; exact mul_pos h E8Action.PersistenceSelection.toll_pos
 
 end E8Action.Execution.DefectPrice

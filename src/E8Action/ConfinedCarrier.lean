@@ -151,12 +151,6 @@ theorem spin_commutes_beta (a1 a2 β : R)
     _ = -(a1 * β * a2) := by rw [h2β]; noncomm_ring
     _ = β * (a1 * a2) := by rw [h1β]; noncomm_ring
 
-/-- `α₁α₂` commutes with `α₄`. -/
-theorem spin_commutes_alpha4 (a1 a2 α4 : R)
-    (h14 : a1 * α4 = -(α4 * a1)) (h24 : a2 * α4 = -(α4 * a2)) :
-    a1 * a2 * α4 = α4 * (a1 * a2) :=
-  spin_commutes_beta a1 a2 α4 h14 h24
-
 /-- `α₁` anticommutes with `α₁α₂`, hence with `Σ_z = −i α₁α₂`. -/
 theorem spin_anticommutes_alpha1 (a1 a2 : R) (h1 : a1 * a1 = 1)
     (hac : a1 * a2 = -(a2 * a1)) :

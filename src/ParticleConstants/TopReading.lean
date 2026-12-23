@@ -12,7 +12,7 @@ A record that decays at rate `Γ` (electron units) over that read is expected to
 one colour reading once `Γ / Delta > log 2` (`PersistenceMechanics.ReadSurvival.unread_of`), and is
 then not read by colour. `top_unread`: under `TopWidthBound` (the top's width exceeds
 `Delta log 2`, about `29.8` electron masses or `15 MeV`), colour never reads the top. So the top is
-read like an isolated persistent record, on shell (`ReadoutScale.persistent_record_read_at_rest`),
+read like an isolated persistent record, on shell (`OnShell.scale_at_rest`),
 and the t row is compared on shell while the other colour rows are compared as ratios.
 
 `TopWidthBound` is the one input. Decay `TopWidth.top_width_bound` proves it for the E8 width

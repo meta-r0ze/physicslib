@@ -26,8 +26,6 @@ lemma pi_b : (3.14159265358979323846 : ℝ) < Real.pi ∧ Real.pi < 3.1415926535
   ⟨Real.pi_gt_d20, Real.pi_lt_d20⟩
 lemma a_b : (0.007297352562 : ℝ) < E8Constants.Values.alpha ∧ E8Constants.Values.alpha < 0.007297352563 :=
   E8Constants.Values.alpha_bounds
-lemma g_b : (137.035999212381397211 : ℝ) < E8Substrate.geometricIndex ∧ E8Substrate.geometricIndex < 137.035999212381397213 :=
-  geometricIndex_bounds
 
 theorem fermiME_pos : 0 < (E8Constants.Values.fermi 1) := by
   have h := Values.fermi_bounds

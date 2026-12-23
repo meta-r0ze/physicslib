@@ -14,7 +14,7 @@ factorization are now `PairShell.shell_integral` and `PairSphere.shell_tensor_no
 
 * `solidAngle_one` — `∫_{z∈[−1,1]} ∫_{φ∈[0,2π]} 1 = 4π`, the unit-sphere area.
 * `average_one` — the normalized uniform angular average of `1` is `1`.
-* `electron_measure_radial` — the massless radial measure `E/(4π²)` follows from
+* `MuonRate.electron_measure` — the massless radial measure `E/(4π²)` follows from
   `4π` and `p = E`, matching `MuonRate.electron_measure`.
 -/
 
@@ -33,11 +33,5 @@ theorem average_one :
     (1 / (4 * Real.pi)) * ContinuumPair.solidAngle (fun _ _ => (1 : ℝ)) = 1 := by
   rw [solidAngle_one]
   field_simp
-
-/-- **The massless radial electron measure** `E/(4π²)` from the angular area and
-`p = E`: `4π E² / ((2π)³ 2E) = E/(4π²)`. -/
-theorem electron_measure_radial (E : ℝ) (hE : E ≠ 0) :
-    4 * Real.pi * E ^ 2 / ((2 * Real.pi) ^ 3 * (2 * E)) = E / (4 * Real.pi ^ 2) :=
-  MuonRate.electron_measure E hE
 
 end ParticleTransitions.PhaseSpace

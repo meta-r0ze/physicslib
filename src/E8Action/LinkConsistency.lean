@@ -218,11 +218,55 @@ def CubicConsistent (U : V → V → ℝ → Matrix (Fin N) (Fin N) ℂ)
     (A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ) (x : V) (K : ℝ) : Prop :=
   ∀ y v h, 0 < h → h ≤ 1 → ‖y - x‖ ≤ 1 → ‖v‖ ≤ 2 → ‖U y v h - link A y v h‖ ≤ K * h ^ 3
 
-lemma rv_norm (k : Fin 4 → Fin 3) : ‖rv k‖ ≤ 1 := by
-  refine (pi_norm_le_iff_of_nonneg (by norm_num)).mpr fun i => ?_
-  simp only [rv, D4Gauge.vec, Real.norm_eq_abs]
-  generalize k i = m
-  fin_cases m <;> norm_num
+/-- A quantity within `C h` of `l` for `0 < h ≤ 1` tends to `l` as `h → 0⁺`. -/
+theorem tendsto_of_linear_bound {f : ℝ → ℝ} {l C : ℝ}
+    (hb : ∀ h, 0 < h → h ≤ 1 → |f h - l| ≤ C * h) :
+    Filter.Tendsto f (nhdsWithin 0 (Set.Ioi 0)) (nhds l) := by
+  have hC : Filter.Tendsto (fun h : ℝ => C * h) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
+    have hcont : Continuous (fun h : ℝ => C * h) := by fun_prop
+    simpa using (hcont.tendsto (0 : ℝ)).mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  refine squeeze_zero' (Filter.Eventually.of_forall fun _ => norm_nonneg _) ?_ hC
+  have h1 : Set.Ioo (0 : ℝ) 1 ∈ nhdsWithin (0 : ℝ) (Set.Ioi 0) := Ioo_mem_nhdsGT (by norm_num)
+  filter_upwards [h1] with h hh
+  rw [Real.norm_eq_abs]
+  exact hb h hh.1 hh.2.le
+
+/-- A weighted finite sum of terms, each at most `C p · h`, is at most `|c| Σ C p · h`. -/
+theorem abs_weighted_sum_le {ι : Type*} (S : Finset ι) (g C : ι → ℝ) (c h : ℝ)
+    (hg : ∀ p ∈ S, |g p| ≤ C p * h) : |c * ∑ p ∈ S, g p| ≤ (|c| * ∑ p ∈ S, C p) * h := by
+  rw [abs_mul, mul_assoc, Finset.sum_mul]
+  gcongr
+  exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum hg)
+
+/-- Each D₄ triangle of a cubically consistent transport is stable against the canonical one. -/
+theorem holonomy_stability {A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ}
+    {DA : V → V →L[ℝ] (V →L[ℝ] Matrix (Fin N) (Fin N) ℂ)} {x : V} {L K : ℝ}
+    (hA : ∀ y, HasFDerivAt A (DA y) y) (hL0 : 0 ≤ L)
+    (hL : ∀ y, ‖DA y - DA x‖ ≤ L * ‖y - x‖)
+    (hskew : ∀ y v, star (A y v) = -A y v)
+    (U : V → V → ℝ → Matrix (Fin N) (Fin N) ℂ) (hU : ∀ y v h, U y v h ∈ unitary _)
+    (hK : 0 ≤ K) (hc : CubicConsistent U A x K) (p : (Fin 4 → Fin 3) × (Fin 4 → Fin 3)) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → h ≤ 1 →
+      ‖holonomy U x (rv p.1) (rv p.2) h - triangle A x (rv p.1) (rv p.2) h‖ ≤ 3 * K * h ^ 3 ∧
+      |(trace (1 - holonomy U x (rv p.1) (rv p.2) h)).re / h ^ 4 -
+        (∑ i, ∑ j, ‖curvature A DA x (rv p.1) (rv p.2) i j‖ ^ 2) / 8| ≤ C * h ∧
+      |(trace (1 - holonomy U x (rv p.1) (rv p.2) h)).re / h ^ 4 -
+        (trace (1 - triangle A x (rv p.1) (rv p.2) h)).re / h ^ 4| ≤ C * h :=
+  have ha := E8Action.VaryingFields.rv_norm_le_one p.1
+  have hb := E8Action.VaryingFields.rv_norm_le_one p.2
+  have hba : ‖rv p.2 - rv p.1‖ ≤ 2 := (norm_sub_le _ _).trans (by linarith)
+  triangle_stability hA hL0 hL hskew (rv p.1) (rv p.2) hK
+    (fun h => U x (rv p.1) h) (fun h => U (x + h • rv p.1) (rv p.2 - rv p.1) h)
+    (fun h => (U x (rv p.2) h)ᴴ)
+    (fun h => ⟨hU _ _ _, hU _ _ _, Unitary.star_mem (hU _ _ _)⟩)
+    (fun h hh h1 => hc _ _ h hh h1 (by simp) (by linarith))
+    (fun h hh h1 => hc _ _ h hh h1 (by
+      rw [add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos hh]
+      nlinarith [norm_nonneg (rv p.1)]) hba)
+    (fun h hh h1 => by
+      rw [← reverse_eq hskew, ← conjTranspose_sub, Matrix.l2_opNorm_conjTranspose]
+      exact hc _ _ h hh h1 (by simp) (by linarith))
 
 /-- **Robustness of the D₄ density.** Unitary links that are cubically consistent give the
 same density as the midpoint links up to `O(h)`. -/
@@ -239,20 +283,7 @@ theorem d4_link_stability {A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ}
       |(trace (1 - holonomy U x (rv p.1) (rv p.2) h)).re / h ^ 4 -
         (trace (1 - triangle A x (rv p.1) (rv p.2) h)).re / h ^ 4| ≤ C * h := by
     intro p
-    have ha := rv_norm p.1
-    have hb := rv_norm p.2
-    have hba : ‖rv p.2 - rv p.1‖ ≤ 2 := (norm_sub_le _ _).trans (by linarith)
-    obtain ⟨C, hC, hs⟩ := triangle_stability hA hL0 hL hskew (rv p.1) (rv p.2) hK
-      (fun h => U x (rv p.1) h) (fun h => U (x + h • rv p.1) (rv p.2 - rv p.1) h)
-      (fun h => (U x (rv p.2) h)ᴴ)
-      (fun h => ⟨hU _ _ _, hU _ _ _, Unitary.star_mem (hU _ _ _)⟩)
-      (fun h hh h1 => hc _ _ h hh h1 (by simp) (by linarith))
-      (fun h hh h1 => hc _ _ h hh h1 (by
-        rw [add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos hh]
-        nlinarith [norm_nonneg (rv p.1)]) hba)
-      (fun h hh h1 => by
-        rw [← reverse_eq hskew, ← conjTranspose_sub, Matrix.l2_opNorm_conjTranspose]
-        exact hc _ _ h hh h1 (by simp) (by linarith))
+    obtain ⟨C, hC, hs⟩ := holonomy_stability hA hL0 hL hskew U hU hK hc p
     exact ⟨C, hC, fun h hh h1 => (hs h hh h1).2.2⟩
   choose C hC0 hCb using hp
   refine ⟨|β| / 12 * ∑ p ∈ D4Gauge.tri, C p,
@@ -261,15 +292,8 @@ theorem d4_link_stability {A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ}
       ((trace (1 - holonomy U x (rv p.1) (rv p.2) h)).re / h ^ 4 -
         (trace (1 - triangle A x (rv p.1) (rv p.2) h)).re / h ^ 4) := by
     rw [linkDensity, d4Density, Finset.sum_sub_distrib, mul_sub]
-  rw [e, abs_mul, show |β / 12| = |β| / 12 by rw [abs_div]; norm_num]
-  have hs : |∑ p ∈ D4Gauge.tri,
-      ((trace (1 - holonomy U x (rv p.1) (rv p.2) h)).re / h ^ 4 -
-        (trace (1 - triangle A x (rv p.1) (rv p.2) h)).re / h ^ 4)| ≤
-      (∑ p ∈ D4Gauge.tri, C p) * h := by
-    rw [Finset.sum_mul]
-    exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun p _ => hCb p h hh h1)
-  calc |β| / 12 * |_| ≤ |β| / 12 * ((∑ p ∈ D4Gauge.tri, C p) * h) := by gcongr
-    _ = _ := by ring
+  rw [e, show |β| / 12 = |β / 12| by rw [abs_div]; norm_num]
+  exact abs_weighted_sum_le _ _ _ _ _ fun p _ => hCb p h hh h1
 
 /-- **Same pointwise limit.** The actual-link density has the limit of
 `VaryingFields.d4_yang_mills_tendsto`. -/
@@ -284,17 +308,9 @@ theorem d4_link_tendsto {A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ}
       (nhds ((β / 2) * ∑ μ, ∑ ν, ∑ i, ∑ j, ‖fieldStrength A DA x μ ν i j‖ ^ 2)) := by
   obtain ⟨C, hC, hb⟩ := d4_link_stability hA hL0 hL hskew U hU hK hc β
   have hlim := d4_yang_mills_tendsto hA hL0 hL hskew β
-  have hCh : Filter.Tendsto (fun h : ℝ => C * h) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
-    have hcont : Continuous (fun h : ℝ => C * h) := by fun_prop
-    have := (hcont.tendsto (0 : ℝ)).mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))
-    simpa using this
   have hd : Filter.Tendsto (fun h => linkDensity U x β h - d4Density A x β h)
-      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
-    refine squeeze_zero_norm' ?_ hCh
-    have h1 : Set.Ioo (0 : ℝ) 1 ∈ nhdsWithin (0 : ℝ) (Set.Ioi 0) := Ioo_mem_nhdsGT (by norm_num)
-    filter_upwards [h1] with h hh
-    rw [Real.norm_eq_abs]
-    exact hb h hh.1 hh.2.le
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) :=
+    tendsto_of_linear_bound fun h hh h1 => by simpa using hb h hh h1
   have := hlim.add hd
   simpa using this
 

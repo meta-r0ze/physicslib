@@ -19,7 +19,7 @@ whole viable until the handoff and both leptons within one line, the transition 
 **Which pillar fails.** The whole's Margin (`MuonTransition.open_channel_not_persists`). The channel is
 allowed (`HadronTransitions.ChannelClass.pion0_ee_allowed`) and electromagnetic
 (`HadronTransitions.ChannelClass.pion0_ee_em`). The dominant π⁰ channel, γγ, needs the photon as a record
-(HadronTransitions TODO, "First open channel"); this one has stable products only.
+(HadronTransitions TODO, "Decay chains"); this one has stable products only.
 
 π⁺ → e⁺ν (`pionPlusTransition_holds`): the π⁺ composite (two lines and one binding line,
 `MesonLines.pionPlus_binding_holds`) to the positron and the neutrino; allowed and weak

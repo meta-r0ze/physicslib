@@ -62,7 +62,7 @@ theorem z_mass_geometric {toll : ℝ} {m : ℕ} (ht : 0 < toll) (hm : 0 < m) (vs
         canonicalVev toll m vsub ^ 2 / 4 =
       3 / 8 * (footprint / (43 * (footprint - 43))) * vsub ^ 2 := by
   have hm' : (0 : ℝ) < m := by exact_mod_cast hm
-  have := hf
+  have := E8Constants.GeneratorNormalization.footprint_sub
   rw [canonical_vev ht.le]
   simp only [chainCoupling, zPhi]
   field_simp
@@ -74,7 +74,7 @@ theorem mass_ratio {toll : ℝ} {m : ℕ} (ht : 0 < toll) (hm : 0 < m) (vsub : �
       ((chainCoupling (1 / 2) toll m 43 + chainCoupling (1 / 2) toll m (footprint - 43)) *
         canonicalVev toll m vsub ^ 2 / 4) = 1 - clockRatio := by
   rw [w_mass_geometric ht hm, z_mass_geometric ht hm]
-  have := hf
+  have := E8Constants.GeneratorNormalization.footprint_sub
   have := hfp
   have hv2 : vsub ^ 2 ≠ 0 := pow_ne_zero 2 hv
   simp only [clockRatio]

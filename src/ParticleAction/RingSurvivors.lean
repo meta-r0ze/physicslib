@@ -36,16 +36,11 @@ theorem empty_pattern_zero (n T : ℕ) (either : Bool) (x0 : Fin n) :
     localizedSumN n either (fun _ => (false, false)) x0 T = 0 :=
   empty_uniform_flags_zero n T either x0
 
-/-- One firing site has the exact per-period count `1` on the 43-ring. -/
-theorem one_site_floor (s x0 : Fin 43) :
-    localizedSumN 43 true (oneFiringN 43 s) x0 43 = 1 :=
-  ring43_one s x0
-
 /-- The positive minimum for a one-site pattern is exactly one. -/
 theorem one_site_min_positive (s x0 : Fin 43) :
     0 < localizedSumN 43 true (oneFiringN 43 s) x0 43 ∧
       localizedSumN 43 true (oneFiringN 43 s) x0 43 = 1 := by
-  rw [one_site_floor s x0]
+  rw [ParticleAction.RingRates.ring43_one s x0]
   norm_num
 
 /-- Two adjacent firing sites with the packet starting at the lower site trap
@@ -77,7 +72,7 @@ theorem oneSiteTotal_eq_hamming (c : E8Constants.PacketGaugeActions.Channels)
   rcases hR : refRecord colourReference with ⟨r1, r2⟩
   cases l1 <;> cases l2 <;> cases r1 <;> cases r2 <;>
     simp [oneSiteTotal, bitOf, hamming, hL, hR, Fin.sum_univ_two,
-      one_site_floor]
+      ParticleAction.RingRates.ring43_one]
 
 /-! ## First-arrival floor on the `n`-ring -/
 
@@ -205,6 +200,6 @@ theorem ringTotal_oneSite (c : E8Constants.PacketGaugeActions.Channels)
   rcases hL : labelRecord c with ⟨l1, l2⟩
   rcases hR : refRecord colourReference with ⟨r1, r2⟩
   cases l1 <;> cases l2 <;> cases r1 <;> cases r2 <;>
-    simp [ringTotal, bitOf, hamming, hL, hR, Fin.sum_univ_two, one_site_floor]
+    simp [ringTotal, bitOf, hamming, hL, hR, Fin.sum_univ_two, ParticleAction.RingRates.ring43_one]
 
 end ParticleAction.RingSurvivors

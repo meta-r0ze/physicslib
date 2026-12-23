@@ -113,7 +113,7 @@ theorem lambda_from_nucleon_mev :
   rw [E8Substrate.E8Values.sigma_eq]
   have hp := CompositeMasses.proton_value
   have hn := CompositeMasses.neutron_value
-  have hg := CompositeMasses.g_b
+  have hg := E8Substrate.geometricIndex_bounds
   constructor <;> nlinarith [hp.1,hp.2,hn.1,hn.2,hg.1,hg.2]
 
 /-- The inherited rest gives a positive shift but does not remove the open mechanism. -/

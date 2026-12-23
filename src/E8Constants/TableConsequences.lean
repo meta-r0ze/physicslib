@@ -60,7 +60,7 @@ theorem weak_mixing (_P : Premises) :
 theorem strong_coupling (_P : Premises) :
     (0.11799 : ℝ) < E8Substrate.causalCoupling * (ledger reqSU2 + ledger reqY) / ledger reqColour ∧
       E8Substrate.causalCoupling * (ledger reqSU2 + ledger reqY) / ledger reqColour < 0.11800 := by
-  rw [strong_from_rule]; exact ColourReference.strong_from_payload
+  rw [strong_from_rule]; exact E8Constants.ColourChannels.strong_from_channels
 
 theorem sterile_included (P : Premises) : P.f (.payload 15) = .hyper := by
   exact ((assignment P _).2).mpr (by simp [reqY])

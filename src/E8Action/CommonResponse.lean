@@ -1,4 +1,5 @@
 import E8Action.Machine.CarrierResponse
+import PersistenceMechanics.UnitaryPillars
 
 /-!
 # One readout, one toll: the common gauge, scalar and fermion response
@@ -46,11 +47,6 @@ def stateFlag (U : Matrix ι ι ℂ) (φ : ι → ℂ) : ℝ := nsq (φ - U *ᵥ
 
 def linkFlag (U : Matrix ι ι ℂ) (φ φ' : ι → ℂ) : ℝ := nsq (φ' - U *ᵥ φ) / 4
 
-lemma unitary_nsq (U : Matrix ι ι ℂ) (hu : U ∈ unitary (Matrix ι ι ℂ)) (φ : ι → ℂ) :
-    star (U *ᵥ φ) ⬝ᵥ (U *ᵥ φ) = star φ ⬝ᵥ φ := by
-  have h1 : Uᴴ * U = 1 := hu.1
-  rw [star_mulVec, ← dotProduct_mulVec, mulVec_mulVec, h1, one_mulVec]
-
 omit [DecidableEq ι] in
 lemma cross_re (U : Matrix ι ι ℂ) (φ : ι → ℂ) :
     (star (U *ᵥ φ) ⬝ᵥ φ).re = (star φ ⬝ᵥ (U *ᵥ φ)).re := by
@@ -62,7 +58,7 @@ theorem state_flag_formula (U : Matrix ι ι ℂ) (hu : U ∈ unitary (Matrix ι
     (hφ : nsq φ = 1) :
     stateFlag U φ = (1 - (star φ ⬝ᵥ (U *ᵥ φ)).re) / 2 := by
   unfold stateFlag nsq at *
-  rw [star_sub, sub_dotProduct, dotProduct_sub, dotProduct_sub, unitary_nsq U hu]
+  rw [star_sub, sub_dotProduct, dotProduct_sub, dotProduct_sub, PersistenceMechanics.UnitaryPillars.unitary_inner U hu]
   simp only [Complex.sub_re]
   rw [cross_re, hφ]
   ring
@@ -70,7 +66,7 @@ theorem state_flag_formula (U : Matrix ι ι ℂ) (hu : U ∈ unitary (Matrix ι
 theorem wilson_form (U : Matrix ι ι ℂ) (hu : U ∈ unitary (Matrix ι ι ℂ)) (ψ : ι → ℂ) :
     stateFlag U ψ = (star ψ ⬝ᵥ ((2 - U - Uᴴ) *ᵥ ψ)).re / 4 := by
   unfold stateFlag nsq
-  rw [star_sub, sub_dotProduct, dotProduct_sub, dotProduct_sub, unitary_nsq U hu]
+  rw [star_sub, sub_dotProduct, dotProduct_sub, dotProduct_sub, PersistenceMechanics.UnitaryPillars.unitary_inner U hu]
   rw [sub_mulVec, sub_mulVec, dotProduct_sub, dotProduct_sub]
   have h2 : (2 : Matrix ι ι ℂ) *ᵥ ψ = (2 : ℂ) • ψ := by
     rw [show (2 : Matrix ι ι ℂ) = (2 : ℂ) • (1 : Matrix ι ι ℂ) by

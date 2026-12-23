@@ -47,7 +47,7 @@ def probability (U : M) (energy : Fin 3 → ℝ) (t : ℝ) (outgoing incoming : 
 /-- Probability is normalized across the complete three-channel output space. -/
 theorem total_probability (U : M) (energy : Fin 3 → ℝ) (hU : U*Uᴴ=1)
     (t : ℝ) (incoming : Fin 3) : ∑ outgoing, probability U energy t outgoing incoming=1 := by
-  have hh := congrArg Complex.re (E8Action.CommonResponse.unitary_nsq
+  have hh := congrArg Complex.re (PersistenceMechanics.UnitaryPillars.unitary_inner
     (evolution U energy t) (evolution_unitary U energy hU t) (Pi.single incoming 1))
   simpa [probability, dotProduct, Complex.mul_conj, ← Complex.normSq_eq_conj_mul_self,
     Matrix.mulVec_single, Pi.single_apply] using hh

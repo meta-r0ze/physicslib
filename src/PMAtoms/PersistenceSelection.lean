@@ -46,11 +46,6 @@ theorem nuclearPersistsOn_iff (p f1 f2 : Nuclide) (T : ℝ) :
     · exact h
   · exact fun h => Or.inr ⟨nuclearExitChannels_ne_nil p f1 f2, h⟩
 
-/-- **The persistence-selected nuclide is the least-total-hazard one** (`PersistenceRate`). -/
-theorem selectedNuclide_min (systems : Finset RateSystem) (h : systems.Nonempty) :
-    ∀ s ∈ systems, (selectedSystem systems h).totalRate ≤ s.totalRate :=
-  selectedSystem_min systems h
-
 /-- **The persistence-selected nuclide has the longest mean life** (among positive-hazard systems).
 So the selection is a persistence selection, not a mass one: a lower-mass neighbour with a higher
 exit hazard is not selected (`CollectiveRate.not_collectivePersists_of_lower`). -/

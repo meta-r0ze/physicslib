@@ -70,11 +70,6 @@ theorem halfTurnShare_pos : HadronSubstrate.ChannelShares.halfTurnShare > 0 := b
 theorem halfTurnShare_ne_zero : HadronSubstrate.ChannelShares.halfTurnShare ≠ 0 :=
   ne_of_gt halfTurnShare_pos
 
-/-- The s̄ ↔ light half-turn exchange share is the CKM angle `s12`. -/
-theorem halfTurnShare_eq_s12' :
-    HadronSubstrate.ChannelShares.halfTurnShare = ParticleTransfer.CKM.s12 :=
-  HadronSubstrate.ChannelShares.halfTurnShare_eq_s12
-
 /-- **The kaon binding.** The strange line exchanges with its light partner by a half-turn
 (`ChannelShares.halfTurnShare = π/14 = CKM.s12`). The coupling is that share; it is nonzero, so
 the two-component protocol is a locked eigenmode and without it the drives wind apart. -/
@@ -91,7 +86,7 @@ theorem strangeExchangeBinding_coupling :
 
 theorem strangeExchangeBinding_coupling_s12 :
     strangeExchangeBinding.J = (ParticleTransfer.CKM.s12 : ℂ) := by
-  rw [strangeExchangeBinding_coupling, halfTurnShare_eq_s12']
+  rw [strangeExchangeBinding_coupling, HadronSubstrate.ChannelShares.halfTurnShare_eq_s12]
 
 theorem strangeExchangeBinding_ne_zero : strangeExchangeBinding.J ≠ 0 := by
   rw [strangeExchangeBinding_coupling]
@@ -380,23 +375,8 @@ theorem kaon0_persists (q : KaonIndex → LightParams) (τ : ℝ) (hτ : 0 < τ)
     (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi)
     (hfit : ov ≤ Real.pi + (7 * Real.pi - ∑ i : KaonIndex,
       lightEnergy (q i).ε (q i).m * τ)) :
-    (kaon0Execution q τ hτ ov hov d hd θ hθ).Persists := by
-  have hq' : ∀ i : Fin (Fintype.card KaonIndex),
-      lightEnergy ((kaonQ q) i).ε ((kaonQ q) i).m * τ ≤ Real.pi :=
-    fun i => hq (kaonIndexEquiv.symm i)
-  have hsum : (∑ i : Fin (Fintype.card KaonIndex),
-      lightEnergy ((kaonQ q) i).ε ((kaonQ q) i).m * τ) =
-      ∑ i : KaonIndex, lightEnergy (q i).ε (q i).m * τ := by
-    simpa [kaonQ] using kaonQ_sum (fun i => lightEnergy (q i).ε (q i).m * τ)
-  have hcard : (Fintype.card KaonIndex : ℝ) = 7 := by
-    rw [kaonIndex_card_seven]; norm_num
-  have hfit' : ov ≤ Real.pi + ((Fintype.card KaonIndex : ℝ) * Real.pi -
-      ∑ i : Fin (Fintype.card KaonIndex),
-        lightEnergy ((kaonQ q) i).ε ((kaonQ q) i).m * τ) := by
-    rw [hsum, hcard]
-    simpa using hfit
-  exact lineExecution_persists (kaonQ q) τ hτ strangeExchangeBinding (kaonInterface ov hov)
-    d hd θ hθ strangeExchangeBinding_coherent hπ hq' hfit' rfl rfl rfl rfl
+    (kaon0Execution q τ hτ ov hov d hd θ hθ).Persists :=
+  kaonPlus_persists q τ hτ ov hov d hd θ hθ hπ hq hfit
 
 /-! ## Kaon catch-all owner hooks -/
 

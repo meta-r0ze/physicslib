@@ -82,11 +82,6 @@ theorem occupied_key_ne_packet (g c : Fin 3) (h : c≠E8Substrate.Generation.omi
   intro he
   exact h (index_bijections.2.1 (he.trans (index_table g).2.2.2.symm))
 
-/-- Index-set bijections do not identify a carrier with a packet: its fibre has two modes. -/
-theorem carrier_has_two_packets (u : GenerationEncoding.Native) :
-    Fintype.card {m : GenerationEncoding.Mode // GenerationEncoding.forget m=u}=2 :=
-  GenerationEncoding.fibre_card u
-
 /-- First outer wall is true, the reference's second outer wall is false. -/
 def wall : Sites → Bool := Sum.elim (fun _ => true) (fun _ => false)
 
@@ -307,11 +302,6 @@ theorem wall_exchange_symmetry (key c : Fin 3) (s : Sites) :
     readout 3 key c s=readout 2 key c (Sum.swap s) := by
   rcases s with i|i <;> rfl
 
-theorem balanced_choices (p : GenerationWalls.Incidence → Bool) :
-    GenerationWalls.Balanced p ↔ p=GenerationWalls.policy ∨ p=fun i => !(GenerationWalls.policy i) :=
-  GenerationWalls.balanced_classification p
-
-
 /-- If C2 includes the on-site hop, incidence is not conserved. The actual
 Hamiltonian has this off-wall entry for every rate, momentum and detuning. -/
 theorem full_hamiltonian_preserves_iff (candidate : Fin 4) (a : Fin 3 → ℝ)
@@ -396,10 +386,6 @@ theorem corner_gap_nonnegative (a : Fin 3 → ℝ) (hB : 0≤Axial a) (hS : 0≤
 
 theorem signed_rate_counterexample : CornersGapped (![-1,0,0]) ∧ ¬0<Axial (![-1,0,0]) := by
   norm_num [corner_gap_exact,Axial]
-
-theorem reversal_constraint (a : Fin 3 → ℝ) :
-    (∀ r, a (AlignedRootWalk.rootKind (SpinRootFamily.negative r))=a (AlignedRootWalk.rootKind r)) ↔ a 0=a 1 :=
-  SpinRootFamily.reversal_rates a
 
 theorem unit_speed_constraint (a : Fin 3 → ℝ) : WilsonRoots.velocity a=1 ↔
     2*(a 0+a 1)+4*Real.sqrt 2*a 2=1 := Iff.rfl

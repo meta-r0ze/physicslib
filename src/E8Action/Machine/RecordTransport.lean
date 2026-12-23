@@ -41,7 +41,7 @@ theorem tick_unitary (R : ℕ) :
 
 theorem tick_norm (R : ℕ) (ψ : Fin (R + 1) × n → ℂ) :
     CommonResponse.nsq (tick R ψ) = CommonResponse.nsq ψ :=
-  congrArg Complex.re (CommonResponse.unitary_nsq _ (tick_unitary R) ψ)
+  congrArg Complex.re (PersistenceMechanics.UnitaryPillars.unitary_inner _ (tick_unitary R) ψ)
 
 /-- The finite basis action uniquely fixes its complex-linear amplitude update. -/
 theorem unique_linear_lift (R : ℕ)

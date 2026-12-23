@@ -1,6 +1,7 @@
 import E8Action.LeadingLog
 import E8Action.ZoneBound
 import Mathlib.Analysis.Real.Pi.Bounds
+import E8Action.PolarizationRemainder
 
 /-!
 # The finite one-loop kernel on the D₄ substrate
@@ -163,12 +164,6 @@ lemma abs_sum_le_two_norm (k : Mom) : ∑ i, |k i| ≤ 2 * ‖k‖ := by
   have := (sq_le_sq.mp hsquare)
   rw [abs_of_nonneg hs, abs_of_nonneg (by positivity : 0 ≤ 2 * ‖k‖)] at this
   exact this
-lemma abs_coord_le_norm (k : Mom) (i : Fin 4) : |k i| ≤ ‖k‖ := by
-  have hsq : (k i) ^ 2 ≤ ‖k‖ ^ 2 := by
-    rw [← sq4_norm k]; unfold sq4
-    exact Finset.single_le_sum (fun j _ => sq_nonneg (k j)) (Finset.mem_univ i)
-  have h := sq_le_sq.mp hsq
-  simpa using h
 lemma ball_sub_zone {a : ℝ} (ha : 0 < a) :
     {k : Mom | a ^ 2 * ‖k‖ ^ 2 ≤ 6} ⊆ zoneSet a := by
   intro k hk
@@ -191,7 +186,7 @@ lemma ball_sub_zone {a : ℝ} (ha : 0 < a) :
     exact this
   constructor
   · intro i
-    have hki := abs_coord_le_norm k i
+    have hki := E8Action.PolarizationRemainder.coord_le k i
     have hlt : |a * k i| ≤ Real.sqrt 6 := by
       rw [abs_mul, abs_of_nonneg ha0]
       calc a * |k i| ≤ a * ‖k‖ := mul_le_mul_of_nonneg_left hki ha0

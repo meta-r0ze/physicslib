@@ -94,10 +94,6 @@ open ParticleAction.EPLabelGen E8Constants.PacketGaugeActions
 
 abbrev Wt := Fin 4 → ℤ
 
-/-- The established library index, not a species tier assignment. -/
-
-theorem key_double_zero : ∀ k : E8Substrate.Glue, k + k = 0 := by decide +kernel
-
 /-- A returning pair need not use the starting key. Using that key kills the
 nonzero intermediate generation slot. -/
 theorem intermediate_key_nonzero_iff : ∀ k h : E8Substrate.Glue, k + h ≠ 0 ↔ h ≠ k := by
@@ -279,7 +275,7 @@ theorem class_species_inventory :
 theorem pair_returns (z r₁ r₂ : V) (k : E8Substrate.Glue)
     (h₁ : glueKey r₁ = k) (h₂ : glueKey r₂ = k) :
     glueKey ((z + r₁) + r₂) = glueKey z := by
-  rw [glueKey_add, glueKey_add, h₁, h₂, add_assoc, key_double_zero, add_zero]
+  rw [glueKey_add, glueKey_add, h₁, h₂, add_assoc, E8Action.GenerationLabel.add_self, add_zero]
 
 /-- This condition is exactly restoration of the fixed-base EPLabel readout. -/
 theorem restoringPairs_mem (g : Fin 3) (r₁ r₂ : V) :

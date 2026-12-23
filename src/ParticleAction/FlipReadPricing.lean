@@ -33,11 +33,6 @@ open E8Action
 
 variable {R : Type*} [DecidableEq R]
 
-/-- Existing expected-event pricing: a read occurs with positive probability.
-No numerical rate is assigned. -/
-theorem positive_read_price (toll p : ℝ) (htoll : toll=1) (hp : 0<p) :
- 0<toll*p := PersistenceSelection.event_price_pos toll p htoll hp
-
 /-- This is the same positive-per-read rule used for vacuum insertions.
 It counts executions, not just distinct predicates or matrix support. -/
 def bill (baseline η : ℝ) (L : List R) :=
@@ -144,14 +139,5 @@ theorem selected_conditions_exactly {I E : Type*} [DecidableEq I] [DecidableEq E
  obtain ⟨hnd,he⟩ := (cheapest_iff_exact_reads baseline η hη _ L hL).mp hmin
  refine ⟨hnd,fun e=>?_⟩
  rw [← List.mem_toFinset,he,required_iff]
-
-/-- Canonical colour test reused without identifying independent internal
-species. The price theorem still needs this admission check for its controls. -/
-theorem colour_control_iff (w : E8Action.GenerationWalls.WallNative→ℂ) :
- (∀a b p,E8Constants.ColourWallCrossing.weighted w (E8Constants.ColourWallCrossing.relabel a b p)=
-   (E8Constants.ColourWallCrossing.relabel a b (E8Constants.ColourWallCrossing.weighted w p).1,
-     (E8Constants.ColourWallCrossing.weighted w p).2)) ↔
- ∀a b p,w (E8Constants.ColourWallCrossing.relabel a b p)=w p :=
- E8Constants.ColourWallCrossing.weighted_equivariant_iff w
 
 end ParticleAction.FlipReadPricing

@@ -6,11 +6,6 @@ import E8Action.SectorObservation
 noncomputable section
 namespace E8Constants.GenerationVacuumChoice
 open Matrix E8Action
-theorem vector_readout_fails (c : Fin 3) :
-    ¬ ∃ update : (Fin 4 → ℤ) → (Fin 4 → ℤ), ∀ v : CarrierCost.Packet c c,
-      CarrierCost.packetVector (CarrierCost.firstWallRoot c v) =
-        update (CarrierCost.packetVector v) :=
-  CarrierCost.equal_class_vector_not_closed c
 
 private theorem common_eigenvalue_line (v : Fin 3 → ℝ) (δ : ℝ) (energy : ℂ)
     (psi : ConcreteFermion.Sites → ℂ)

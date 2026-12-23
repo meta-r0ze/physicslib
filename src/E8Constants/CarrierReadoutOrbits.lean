@@ -1,5 +1,6 @@
 import E8Constants.CarrierActions
 import PersistenceMechanics.LawSelection
+import E8Constants.ColourRouting
 
 /-! Classify basis-preparation weights invariant under the actual weak flip
 and colour-axis exchanges. This is a classification of incoherent basis laws,
@@ -27,8 +28,6 @@ theorem orbit_iff (v w : Packet) : channelType v=channelType w ↔
   · rintro ⟨f,a,b,h⟩; exact ⟨f,a,b,congrArg index h⟩
 
 theorem type_weak : ∀ v : Packet, channelType (weak v)=channelType v := by decide +kernel
-theorem type_colour : ∀ a b : Fin 3, ∀ v : Packet,
-    channelType (colour a b v)=channelType v := by decide +kernel
 
 /-- Protocols formed only from the already defined carrier operations. -/
 inductive Gate | weak | colour (a b : Fin 3)
@@ -49,7 +48,7 @@ theorem protocol_preserves_type (gs : List Gate) (v : Packet) :
     rw [run,ih]
     cases g with
     | weak => exact type_weak v
-    | colour a b => exact type_colour a b v
+    | colour a b => exact E8Constants.ColourRouting.type_invariant a b v
 
 /-- Every finite protocol in this gate set preserves all carrier distinctions. -/
 theorem protocol_bijective (gs : List Gate) : Function.Bijective (run gs) := by
@@ -74,7 +73,7 @@ def typed (w : Ty → ℝ) (v : Packet) : ℝ := w (channelType v)
 theorem typed_symmetric (w : Ty → ℝ) : Symmetric (typed w) := by
   constructor
   · intro v; simp only [typed,type_weak]
-  · intro a b v; simp only [typed,type_colour]
+  · intro a b v; simp only [typed,E8Constants.ColourRouting.type_invariant]
 
 def repIndex : Ty → Fin 16
   | .Q => 0 | .u => 6 | .d => 9 | .L => 12 | .e => 14 | .n => 15

@@ -38,10 +38,6 @@ theorem one_time {q : Fin 5} (h : SignaturePostulate q) : q.val = 1 := by
 topological complexity than any other: its Euler characteristic is maximal. -/
 def BoundaryPostulate (S : ClosedSurface) : Prop := ∀ T : ClosedSurface, T.euler ≤ S.euler
 
-/-- The sphere satisfies the boundary postulate. -/
-theorem boundaryPostulate_sphere : BoundaryPostulate (.orientable 0) :=
-  fun T => euler_le_two T
-
 theorem boundary_sphere {S : ClosedSurface} (h : BoundaryPostulate S) :
     S = .orientable 0 ∧ S.euler = 2 := by
   have h2 : S.euler = 2 := le_antisymm (euler_le_two S) (by simpa [ClosedSurface.euler] using h (.orientable 0))

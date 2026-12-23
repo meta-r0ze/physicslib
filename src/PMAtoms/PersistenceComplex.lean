@@ -23,7 +23,7 @@ credit spread over the `Δ` clock slots) with different credits:
 * `phaseMargin_eq_one_add_governor`: the beta margin `41/43` is `1 + governorTerm` (credit `χ`).
 * `alphaPhaseFraction_eq_governor`: the alpha suppression is `1 − gap/Δ` (credit = isospin
   gap).
-* `neutronMargin_eq_phaseMargin`: the neutron margin is the same `41/43`.
+* `NeutronPrediction.neutronMarginFactor_eq_substrate`: the neutron margin is the same `41/43`.
 -/
 
 noncomputable section
@@ -106,10 +106,5 @@ theorem neutronMarginFactor_eq_phaseFraction :
   rw [neutronMarginFactor_eq]
   rw [alphaPhaseFraction_eq χ (by norm_num [χ, Δ, E8Substrate.baseline])]
   norm_num [χ, Δ, E8Substrate.baseline]
-
-/-- **The neutron margin is the substrate phase margin.** -/
-theorem neutronMargin_eq_phaseMargin :
-    neutronMarginFactor = E8Substrate.E8Margin.phaseMargin := by
-  rw [neutronMarginFactor_eq, E8Substrate.E8Margin.phaseMargin_eq]
 
 end PMAtoms

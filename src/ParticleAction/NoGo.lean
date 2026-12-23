@@ -99,7 +99,7 @@ theorem negative_key (r : V) : glueKey (-r) = glueKey r := by
   have h := glueKey_add r (-r)
   rw [add_neg_cancel, show glueKey (0 : V) = 0 by decide +kernel] at h
   apply add_left_cancel (a := glueKey r)
-  rw [← h, GluedExcursions.key_double_zero]
+  rw [← h, E8Action.GenerationLabel.add_self]
 
 /-- One native forward-to-backward turn has a compatible single zero-key position increment. -/
 theorem zero_key_turn_at_site (z : V) (hz : site z = 42) :

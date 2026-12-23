@@ -31,22 +31,6 @@ theorem line_hamiltonian (v : Fin 3 → ℝ) (δ : ℝ) :
     kinetic_identification,hop_identification,back_identification,Complex.ofReal_one,one_smul]
   congr 1
 
-/-- The exact one-flavor theorem applies at every kinetic vector for
-which the light energy is positive. Its cardinality is a projector trace. -/
-theorem line_branches (v : Fin 3 → ℝ) (δ y : ℝ) (hy : y ≠ 0)
-    (hM : 0<msq3 v+lightGapSq δ y) :
-    (∀ σ : ℂ, σ*σ=1 →
-      Hy v δ y * R v δ y (rhoP δ y) (rhoM δ y) σ=
-        (σ*(Real.sqrt (msq3 v+heavyGapSq δ y) : ℂ)) •
-          R v δ y (rhoP δ y) (rhoM δ y) σ ∧
-      (R v δ y (rhoP δ y) (rhoM δ y) σ).trace=2) ∧
-    (∀ σ : ℂ, σ*σ=1 →
-      Hy v δ y * R v δ y (rhoM δ y) (rhoP δ y) σ=
-        (σ*(Real.sqrt (msq3 v+lightGapSq δ y) : ℂ)) •
-          R v δ y (rhoM δ y) (rhoP δ y) σ ∧
-      (R v δ y (rhoM δ y) (rhoP δ y) σ).trace=2) :=
-  two_dirac_particles v δ y hy hM
-
 /-- At a collinear kinetic vector `(s,0,0)`, the exact mass-squared half-phase error.
 The domain `s>0` is explicit. -/
 theorem half_phase_error (s δ yi yj t : ℝ) (hi : yi ≠ 0) (hj : yj ≠ 0)

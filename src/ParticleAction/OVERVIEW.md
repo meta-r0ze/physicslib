@@ -112,7 +112,7 @@ The W mass is `E8Constants.GaugeSpectrum.wMassSquared` (tree; `WZOnShell` for De
 | Both | `Catalogue.persistent_subset`, `ColourConfinement.persistent_subset_records` | Necessary membership | Not a recurrence or stability proof: `RecordPersists` tests colour only (`recordPersists_iff`) |
 
 **Confinement is not a record statement.** The Map and Margin routes (ParticleSubstrate `ColourMap`:
-`vacuum_reference_not_persistent`, `held_colour_not_persists`, `symmetric_move_free`;
+`vacuum_reference_not_persistent`, `PillarNecessity.point_viable_not_persists`, `symmetric_move_free`;
 `UncorrectedWander.robust_set_component`, `robust_set_path`; `lone_colour_no_readout`,
 `pair_readout_invariant`) show that an isolated non-singlet's colour is unreadable and cannot be part
 of a persisting record. They do not exclude the object: a record that reads "this object, any
@@ -196,7 +196,7 @@ every admitted update. They select no generator, mass, mixing angle or event ord
 | `NodeInterface` | Three-service comparison: labels in `ZMod 3`, relative class reads (`node_reads_relative`), absolute read with a reference (`node_reads_absolute_of_ref`), singleton differences vanish, capacity bound (`node_capacity_needed`) | The reference is an input |
 | `NodeRecord` | Born branch weights: `branchWeight`, `branch_is_born`, `branch_weights_sum`, `branch_weight_nonneg` | `RingReceiver` port identification; registration tolerance |
 | `NodeBoundary` | Class walls; `legs` counts node crossings (0, 1, 2 for classes 0, 2, 1); `adjacent_iff_legs`, `continuous_iff_legs`, `class_two_starts_inside`; the reference couples to its own wall only (`couples_iff`) | Reading: a system's interior is what its held record couples to |
-| `NodeLaws` | Stationary reference (`reference_persists`; repair `reference_service_iff`: w ≤ nπ); response for every unitary (`response`, `reference_response`, `hermitian_response`); doubly stochastic Born weights (`born_rows`, `born_columns`, `born_reference_column`); one-reference law `one_class_node` (a unitary that fixes e_r is 1 ⊕ U(2)); `robust_fixed_iff`; schedule ledger (`ledger`: 32 booked, 11 free of 43, `availableFraction` = 11/43); forward order (`serviceTime`, `service_successor`) | No generator, mode or θ is chosen |
+| `NodeLaws` | Stationary reference (`reference_persists`; repair `reference_service_iff`: w ≤ nπ); response for every unitary (`response`, `reference_response`, `hermitian_response`); doubly stochastic Born weights (`NodeRecord.branch_weights_sum`, `born_columns`, `born_reference_column`); one-reference law `one_class_node` (a unitary that fixes e_r is 1 ⊕ U(2)); `robust_fixed_iff`; schedule ledger (`ledger`: 32 booked, 11 free of 43, `availableFraction` = 11/43); forward order (`serviceTime`, `service_successor`) | No generator, mode or θ is chosen |
 | `NodeReferenceSelection` | A singleton reference is strictly cheaper than any larger support, for any positive edge prices (`singleton_strictly_cheaper`, `selected_support_singleton`) | Admitted competitors and complete edge costs |
 | `DensityGrain` | The density ρ = vv† and indexed column projectors are lumpable for every unitary (`density_lumpable`, `column_lumpable`); Born weights are their diagonals (`born_from_columns`) | Born weights alone are not a closed grain |
 | `PacketCurrent` | The weak vertex is flavour-blind: coefficient δ per colour down → up, 1 charged lepton → neutral (`charged_entries`); the vacant static channel cannot affect it (`vacancy_invisible`) | Cited E8 doublet and chiral attachment |
@@ -223,7 +223,7 @@ A generation is a packet of three class slots, read from the placed E8 channels
   for example (2, 1) → (1, 0). The active slot alone gives (1, 1), which is not a generation
   (`first_pair`, `completion`; `GenerationCurrent.no_single_shift_changes`).
 - Flavor's `TransferGraph` labels transfers by the omitted class. The current acts on the active
-  class. The two charts differ by one cyclic step. This is the frame shift in the Flavor TODO.
+  class. The two charts differ by one cyclic step. ParticleTransfer reads its own chart.
 - `Transfer.FirstTransfer` builds the first ↔ second transfer from existing reflection and
   inverse-triality words (`endpoints`). Without a return, the companion records the path and the
   two paths do not interfere (`raw`). A local, reversible return controlled by the outgoing

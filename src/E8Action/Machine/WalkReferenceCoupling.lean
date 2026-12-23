@@ -235,7 +235,7 @@ theorem seed_zero_mode : hamiltonian 0 0 *ᵥ Sum.elim seed (fun _ => 0) = 0 := 
   simp [seed]
 
 theorem prepared_norm : nsq (preparation *ᵥ seed) = 1 :=
-  (congrArg Complex.re (unitary_nsq preparation preparation_unitary seed)).trans seed_norm
+  (congrArg Complex.re (PersistenceMechanics.UnitaryPillars.unitary_inner preparation preparation_unitary seed)).trans seed_norm
 
 /-- Preparing the coherent record has a nonzero comparison response; the
 operation is not silently assigned zero preparation cost. -/

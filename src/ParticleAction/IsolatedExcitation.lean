@@ -83,14 +83,4 @@ theorem occupiedInput_supply {X : Type*} [DecidableEq X] (o : X)
     (E8Action.RecordSupply.run o e t s o).1 = packet :=
   E8Action.RecordSupply.clean_supply o e s packet T hclean hopen t ht1 htT
 
-/-- Any acceptance rule on the retained route factors through the supplied
-upstream records.  This is the existing `acceptance_iff_supply`, used here
-to certify that the isolated packet is the accepted input of the trace. -/
-theorem occupiedInput_acceptance {V : Type*} (s : ParticleSubstrate.OpenHandoff.State V)
-    (accepts : V → Prop) (N : ℕ) :
-    (∀ j : Fin N, accepts (ParticleSubstrate.OpenHandoff.run s (j.val + 1) 0).1) ↔
-      (∀ j : Fin N, accepts (s (j.val + 1 : ℤ)).2) :=
-  ParticleSubstrate.OpenHandoff.acceptance_iff_supply s accepts N
-
-
 end ParticleAction.IsolatedExcitation

@@ -1,6 +1,7 @@
 import E8Constants.VevReadout
 import E8Constants.DepthEvents
 import E8Action.LinkExpansion
+import E8Action.FlatPersistence
 
 /-!
 # The VEV is read from an event, and events happen only on spatial hops
@@ -11,7 +12,7 @@ on the reference's time axis. A normalized law with weight `w₀` there reads `(
 `w₀ = 0` from the event principle already used for depth (`DepthEvents.no_event_no_advance`:
 nothing is registered without an event).
 
-* `flag_zero_iff`: a comparison of the reference `φ` with its transport `U φ` has flag probability
+* `FlatPersistence.flag_zero_iff`: a comparison of the reference `φ` with its transport `U φ` has flag probability
   `stateFlag U φ = ‖φ − Uφ‖²/4` (Paper II `CommonResponse`), which is zero exactly when `U` fixes `φ`.
 * Along the time axis the transport of the maintained reference is the maintenance update itself.
   Exact repair returns the reference (`RepairBudget`), so that comparison never fires
@@ -32,26 +33,10 @@ noncomputable section
 namespace E8Constants.VevEvent
 open E8Action CommonResponse
 
-/-- **A comparison fires only if the transport moves the reference.** -/
-theorem flag_zero_iff {ι : Type*} [Fintype ι] (U : Matrix ι ι ℂ) (φ : ι → ℂ) :
-    stateFlag U φ = 0 ↔ U.mulVec φ = φ := by
-  unfold stateFlag
-  rw [LinkExpansion.nsq_eq]
-  constructor
-  · intro h
-    have hs : ∑ k, Complex.normSq ((φ - U.mulVec φ) k) = 0 := by linarith
-    have hall := (Finset.sum_eq_zero_iff_of_nonneg (fun k _ => Complex.normSq_nonneg _)).mp hs
-    funext k
-    have := Complex.normSq_eq_zero.mp (hall k (Finset.mem_univ k))
-    simp only [Pi.sub_apply, sub_eq_zero] at this
-    exact this.symm
-  · intro h
-    simp [h]
-
 /-- **The time-axis comparison of an exactly repaired reference never fires.** -/
 theorem time_never_fires {ι : Type*} [Fintype ι] (Umaint : Matrix ι ι ℂ) (φ : ι → ℂ)
     (hfix : Umaint.mulVec φ = φ) : stateFlag Umaint φ = 0 :=
-  (flag_zero_iff Umaint φ).mpr hfix
+  (E8Action.FlatPersistence.flag_zero_iff Umaint φ).mpr hfix
 
 /-- **Conditioning on an event removes the time axis.** -/
 theorem conditioned_on_event (π f : Fin 4 → ℝ) (hπ : ∀ i, 0 ≤ π i) (hf : ∀ i, 0 ≤ f i)

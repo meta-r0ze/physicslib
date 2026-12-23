@@ -3,6 +3,7 @@ import ParticleTransfer.GenerationWeak
 import E8Constants.CarrierActions
 import PersistenceMechanics.RouteCount
 import PersistenceMechanics.EventCount
+import ParticleAction.Transfer.RefreshLabel
 
 /-!
 # The label changes of one charged-current event
@@ -28,11 +29,11 @@ amplitude `1` for no change and `κ c` for the change that uses a carrier of cla
 
 **The actual weak refresh.** `E8Constants.CarrierActions.weak` acts on packets `V ⊕ V`, both copies
 vector-class carriers (`V = Carrier 0`): it reverses the sign of every carrier in the reference's
-sector (`refresh_moves_reference`) and fixes the other sector (`refresh_fixes_other`). It moves no
+sector (`WeakLocality.weak_moves_left`) and fixes the other sector (`RefreshLabel.refresh_fixes_other`). It moves no
 spinor carrier, so the entries through classes `1` and `2` need the node. It does not supply the
 in-cycle entry either: a sign flip is a trivial-class glue move and keeps the label
 (`ParticleAction.Transfer.RefreshLabel.refresh_keeps_label`); it exchanges doublet partners, the protocol change.
-Whether an event makes the class-`0` change at all is ParticleTransfer TODO (native event admission). `J κ` keeps `κ 0` as a
+Whether an event makes the class-`0` change at all is a named premise (ParticleTransfer TODO, Admission). `J κ` keeps `κ 0` as a
 free entry.
 
 **Completion to a unitary transfer.** One event makes only the forward changes; the reverse entries
@@ -147,15 +148,6 @@ theorem node_entries :
   · rw [ParticleAction.NodeBoundary.inCycle_iff]; decide
 
 /-! ## The actual weak refresh -/
-
-open E8Constants.CarrierActions E8Constants.CarrierRepresentation in
-/-- **The refresh fixes the other sector.** -/
-theorem refresh_fixes_other (v : V) : weak (Sum.inr v) = Sum.inr v := rfl
-
-open E8Constants.CarrierActions E8Constants.CarrierRepresentation in
-/-- **The refresh moves every carrier of the reference's sector**, by its sign. -/
-theorem refresh_moves_reference : ∀ v : V, weak (Sum.inl v) ≠ Sum.inl v := by
-  decide +kernel
 
 /-! ## Completion to a unitary transfer -/
 

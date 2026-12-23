@@ -8,7 +8,7 @@ import E8Constants.RunningLinks
 
 **Running coefficients of the derived content.** The per-generation Weyl indices are the packet
 traces already proved in `PacketTraceForm`: `tr(T₃²) = 2` for `SU(2)`, `tr(T₃^{colour}²) = 2` for
-`SU(3)` and `tr((Y/2)²) = 10/3` for hypercharge (`weak_index`, `colour_index`,
+`SU(3)` and `tr((Y/2)²) = 10/3` for hypercharge (`GeneratorNormalization.weak_unit_trace`, `colour_index`,
 `PacketTraceForm.hyper_trace_square`). With three generations (`Generations.three_pairs`) and the
 one link doublet of hypercharge `1` (`ReferenceLink`), whose scalar indices are `1/2` for `SU(2)`
 and `2·(1/2)² = 1/2` for hypercharge:
@@ -27,11 +27,6 @@ reference, so `m_W² = g²v²·⟨T₁²⟩ = g²v²/4`.
 noncomputable section
 namespace E8Constants.MatterRunning
 open E8Constants Matrix PacketTraceForm E8Action.RunningCoefficients
-
-theorem weak_index :
-    (weakGen !![(1 / 2 : ℂ), 0; 0, -1 / 2] * weakGen !![(1 / 2 : ℂ), 0; 0, -1 / 2]).trace = 2 := by
-  rw [weak_trace_product]
-  simp [Matrix.trace, Fin.sum_univ_two]; norm_num
 
 theorem colour_index :
     (colourGen (diagonal ![(1 / 2 : ℂ), -1 / 2, 0]) * colourGen (diagonal ![(1 / 2 : ℂ), -1 / 2, 0])).trace

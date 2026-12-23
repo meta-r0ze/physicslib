@@ -26,7 +26,7 @@ This module uses it to **construct** the `ℝ³` momentum measure:
   from the genuine `S²` measure `volume.toSphere`.
 * `integral_radial_three` — the spherical change of variables
   `∫_{ℝ³} g(‖p‖) = 4π ∫₀^∞ r² g(r) dr`, the Part-A2 target.
-* `electron_measure_from_integral` — the massless radial electron measure `E/(4π²)`,
+* `MuonRate.electron_measure` — the massless radial electron measure `E/(4π²)`,
   now *derived* from `∫_{ℝ³}` rather than supplied.
 * `massless_lorentz_measure` — the Lorentz-invariant measure `d³k/((2π)³ 2E)` as a genuine
   Lebesgue integral, `∫_{ℝ³} f(‖k‖)/((2π)³ 2‖k‖) = (1/(4π²)) ∫₀^∞ r f(r) dr`.
@@ -198,13 +198,6 @@ theorem integral_radial_three (g : ℝ → ℝ) :
   rw [show ((3 : ℕ) - 1) = 2 by norm_num]
   ring_nf
 
-/-- **The massless radial electron measure `E/(4π²)`, derived from `∫_{ℝ³}`.** With the
-massless dispersion `p = E` and `g(r) = r² / ((2π)³ 2r) · δ(r−E)`, the radial integral is
-`E²/((2π)³ 2E) · 4π = E/(4π²)`, matching `MuonRate.electron_measure`. -/
-theorem electron_measure_from_integral (E : ℝ) (hE : E ≠ 0) :
-    4 * Real.pi * E ^ 2 / ((2 * Real.pi) ^ 3 * (2 * E)) = E / (4 * Real.pi ^ 2) :=
-  MuonRate.electron_measure E hE
-
 /-- **The Lorentz-invariant massless measure `d³k/((2π)³ 2E)`, radially reduced.**
 `∫_{ℝ³} f(‖k‖)/((2π)³ 2‖k‖) d³k = (1/(4π²)) ∫₀^∞ r f(r) dr`. The measure factor
 `1/((2π)³ 2E)` is now integrated against a genuine Lebesgue measure (via
@@ -278,7 +271,7 @@ the genuine sphere measure now in hand it **factors** into two derived pieces: t
 uniform average over the unit sphere `1/(4π)` (`normalized_sphere_average`, from `sphere_area_three`)
 and the two-body phase-space factor `Φ₂ = 1/(8π)` (`two_body_phase_space`). So E6's "continuum
 density" sub-item is no longer an independent input, and the electron measure is
-`electron_measure_from_integral`; what remains of E6 is the readout (which E8 modes and their
+`MuonRate.electron_measure`; what remains of E6 is the readout (which E8 modes and their
 `BetaLattice` Boltzmann weights) and the relativistic `2E` normalization convention. -/
 
 /-- **The continuum angular density `1/(32π²)` is the normalized sphere average times `Φ₂`.** -/

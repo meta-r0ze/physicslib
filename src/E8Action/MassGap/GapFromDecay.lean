@@ -4,6 +4,7 @@ import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import E8Action.MassGap.SpectralBounds
 
 /-!
 # From Euclidean decay to a spectral gap
@@ -12,7 +13,7 @@ The cluster expansion delivers decay of Euclidean (imaginary-time) correlations:
 `v` orthogonal to the vacuum, `⟨v, Tᵗ v⟩ ≤ C λᵗ` for every number of ticks `t`. This file proves
 the step from that decay to a spectral statement about the one-tick transfer matrix `T`.
 
-* `iterate_eigen`: if `T v = μ v` then `t` ticks give `μᵗ v`.
+* `SpectralBounds.iterate_eig`: if `T v = μ v` then `t` ticks give `μᵗ v`.
 * `eigen_le_of_decay`: if `v ≠ 0` is an eigenvector with eigenvalue `μ` and
   `⟨v, Tᵗ v⟩ ≤ C λᵗ` for all `t` (with `λ > 0`), then `|μ| ≤ λ`. Neither symmetry nor any bound on
   `C` is needed. Decay holding at all times caps the eigenvalue.
@@ -28,14 +29,6 @@ namespace E8Action.MassGap.GapFromDecay
 open Matrix
 
 variable {n : Type*} [Fintype n]
-
-/-- `t` ticks on an eigenvector multiply it by `μᵗ`. -/
-theorem iterate_eigen (T : Matrix n n ℝ) (v : n → ℝ) (μ : ℝ) (hv : T *ᵥ v = μ • v) (t : ℕ) :
-    (T.mulVec)^[t] v = μ ^ t • v := by
-  induction t with
-  | zero => simp
-  | succ t ih =>
-    rw [Function.iterate_succ_apply', ih, mulVec_smul, hv, smul_smul, pow_succ, mul_comm]
 
 /-- `r^s` with `r > 1` eventually exceeds any bound. -/
 lemma not_bounded_pow {r B : ℝ} (hr : 1 < r) : ¬ ∀ s : ℕ, r ^ s ≤ B := by
@@ -64,7 +57,7 @@ theorem eigen_le_of_decay (T : Matrix n n ℝ) (v : n → ℝ) (hv0 : v ≠ 0) (
   apply not_bounded_pow hr1 (B := C / (v ⬝ᵥ v))
   intro s
   have h := hdec (2 * s)
-  rw [iterate_eigen T v μ hv, dotProduct_smul, smul_eq_mul] at h
+  rw [E8Action.MassGap.SpectralBounds.iterate_eig T v μ hv, dotProduct_smul, smul_eq_mul] at h
   have hl : 0 < lam ^ (2 * s) := by positivity
   rw [le_div_iff₀ hvv, hr, ← pow_mul, div_pow]
   rw [div_mul_eq_mul_div, div_le_iff₀ hl]

@@ -29,7 +29,7 @@ pair costs strictly more for the same delivered transfer.
 `unique_min_concentrates`: under a strictly ordered gap the lower bound is
 attained exactly when the two wider pairs carry nothing. So **which pair
 transfers is fixed by the gap ordering, not by symmetry** — the cost-side half
-of the mixing-selection obligation. `plane_concentrates` shows a plane rotation
+of the mixing-selection obligation. `RelativeFrameCost.pairWeight_rot01` shows a plane rotation
 is exactly such an extremal frame.
 
 **What it does not select.** The total weight `W` itself, and hence the mixing
@@ -206,13 +206,6 @@ theorem concentrate_on_pair (phase : Fin 3 → ℂ) (B : M) (a1 a2 a3 : ℝ)
       ring
     linarith
 
-/-- A plane rotation is an extremal frame: all its weight sits on its own pair,
-split equally over the two directions. -/
-theorem plane_concentrates (c s : ℝ) :
-    pairWeight (rot01 c s) 0 1 = 2 * s^2 ∧ pairWeight (rot01 c s) 0 2 = 0 ∧
-      pairWeight (rot01 c s) 1 2 = 0 :=
-  pairWeight_rot01 c s
-
 /-- **The zero-work obstruction survives.** In any admissible family containing
 an aligned pair of frames, price minimization selects a frame of price zero:
 exactly the zero-flux minimum of `ParticleTransitions.Transfer.TransitionSelection.zero_flux_minimum`. -/
@@ -265,8 +258,8 @@ theorem weight_not_selected (phase : Fin 3 → ℂ) (c s : ℝ) :
         + pairWeight (rot01 c s) 1 2
       = pairWeight (rot01 c (-s)) 0 1 + pairWeight (rot01 c (-s)) 0 2
         + pairWeight (rot01 c (-s)) 1 2
-    obtain ⟨a1, a2, a3⟩ := plane_concentrates c s
-    obtain ⟨b1, b2, b3⟩ := plane_concentrates c (-s)
+    obtain ⟨a1, a2, a3⟩ := ParticleTransfer.RelativeFrameCost.pairWeight_rot01 c s
+    obtain ⟨b1, b2, b3⟩ := ParticleTransfer.RelativeFrameCost.pairWeight_rot01 c (-s)
     rw [a1, a2, a3, b1, b2, b3]
     ring
   · show frameCost (diagonal phase) (rot01 c s) = frameCost (diagonal phase) (rot01 c (-s))

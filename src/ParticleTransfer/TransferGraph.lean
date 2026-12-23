@@ -25,7 +25,7 @@ reference-free label state.
   (`LinkKronComparison.two_leg_from_incidence`); identifying these legs with timed node entry
   and exit still needs the adjacency execution below.
 * `node_walls_opposite`, `reference_omitted_exchange_flips_wall`: the two node-crossing classes sit on opposite walls of the
-  reference-free label state (`ParticleAction.Transfer.ExchangeChirality.free_generation_split`), and the class swap fixing
+  reference-free label state (`GenerationOrientation.side_classes`), and the class swap fixing
   the reference exchanges them while flipping the wall.
 * `three_types`: the data a one-wall current can see, (in-cycle?, wall), separate all three
   transfers. `two_types_blind`: without the wall (a probe symmetric under wall exchange, for which
@@ -43,9 +43,9 @@ wall side. The reference wall is `false`, the wall of the reference background i
 
 The adjacency test does not close at the primitive level. `CarrierActions.weak`
 acts on two vector-carrier banks: sign reversal on the reference bank and identity
-on the other. `EventTransfer.refresh_moves_reference` and `refresh_fixes_other`
+on the other. `WeakLocality.weak_moves_left` and `refresh_fixes_other`
 check that action. They specify no spinor-class maintenance primitive or slot.
-`ParticleAction.Transfer.RefreshLabel.refresh_not_label_change` separates that sign reversal from a
+`SignFlip.flip_not_label_change` separates that sign reversal from a
 single-wall label shift: refresh preserves the generation label. The stationary
 reference wall therefore fixes neither a hop's first primitive nor its slot.
 `SubstrateSchedule.Service` labels channel opportunities, and the reference

@@ -183,7 +183,7 @@ under PM-5’s aligned and crossed totals. The −9 is the bookkeeping
 consequence of treating the crossed total as inclusive. Neither the line
 register nor closing orientations establish that ownership.
 
-`TollGovernor.emissionBoundary_weight` prices the uniform boundary event
+`PhysicalBridge.uniform_toll` prices the uniform boundary event
 (334 favourable addresses), while `CorrectionsII.toll_formula` prices a probe.
 For every positive leg count, `reflection_exceeds_cell` proves the unit-load
 reflection series is strictly dearer than the cell Toll. The two prices cannot

@@ -42,11 +42,6 @@ def perStepRestores (phaseStep : ℝ) : Prop :=
 theorem zero_restores : perStepRestores 0 :=
   ⟨0, by norm_num⟩
 
-/-- A phase-preserving update has unit modulus. -/
-theorem phaseWeight_unit (phase : ℝ) :
-    Complex.normSq (PersistenceMechanics.CoherentAction.phaseWeight phase) = 1 :=
-  PersistenceMechanics.CoherentAction.phaseWeight_normSq phase
-
 /-- The physical preparation spread is an explicit input. -/
 def PreparationSpreadBound (e : Fin 3 → ℝ) : Prop :=
   e 2 - e 0 ≤ Real.pi / (E8Substrate.E8Values.Delta : ℝ)

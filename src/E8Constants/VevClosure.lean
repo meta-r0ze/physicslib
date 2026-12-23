@@ -56,27 +56,6 @@ theorem vev_closure (α me : ℝ) : vev α me = factorProduct α me := by
     VevLedger.repairFactor VevLedger.marginFactor
   ring
 
-/-- The slot count is the closed arithmetic part. -/
-theorem slotCount_closed : VevLedger.slotCount = 3510 :=
-  VevLedger.slotCount_eq
-
-/-- The noise denominator is the reference-orthogonal axis count. -/
-theorem noiseAxes_closed :
-    E8Substrate.E8Values.sigma - E8Substrate.E8Values.chi =
-      E8Substrate.E8Values.D - 1 :=
-  VevLedger.noiseDenominator_eq_orthogonal
-
-/-- The boundary denominator is the `χ/(4π)` term. -/
-theorem boundary_closed :
-    (E8Substrate.E8Values.chi : ℝ) /
-        ((E8Substrate.E8Values.D : ℝ) * Real.pi) =
-      2 / (4 * Real.pi) :=
-  VevLedger.boundaryDenominator
-
-/-- The one-repair count is the least positive repair count. -/
-theorem oneRepair_closed : IsLeast {k : ℕ | 0 < k} 1 :=
-  PersistenceClosures.one_repair
-
 /-- **The repair factor is one repair.** The electron, a colour and weak singlet, is repaired by
 exactly one root event (`RootRepairRule.electron_one_event`), so the repair factor is first order,
 `1 + x`. -/

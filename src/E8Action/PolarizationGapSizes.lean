@@ -1,4 +1,5 @@
 import E8Action.PolarizationMagnitudes
+import E8Action.MassGap.HessianGap
 
 /-!
 # Sizes of the gaps between the lattice orders and the continuum's
@@ -17,9 +18,6 @@ sums into the continuum's values. With `PolarizationMagnitudes`' `n` and `24` ro
 noncomputable section
 namespace E8Action.PolarizationGapSizes
 open Real D4Gauge LeadingLog PolarizationOrders PolarizationMagnitudes
-
-lemma sq_le_of_abs {x X : ℝ} (h : |x| ≤ X) : x ^ 2 ≤ X ^ 2 := by
-  rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) h 2
 
 theorem l0_close {a : ℝ} (ha : 0 < a) (k u : Fin 4 → ℝ) :
     |l0 a k u - 2 * dot u k| ≤ 2 / 3 * a ^ 2 * n1 u * n1 k ^ 3 := by
@@ -43,7 +41,7 @@ theorem l1_close {a : ℝ} (ha : 0 < a) (k q u : Fin 4 → ℝ) :
     (c := n1 u * ((a * n1 q / 2) * ((a * n1 k) ^ 2 / 2))) fun r _ => ?_).trans (le_of_eq (by ring)))
   rw [abs_of_nonneg (by positivity)]
   refine mul_le_mul (rk_le r u) (mul_le_mul (hx_le ha r q) (div_le_div_of_nonneg_right
-    (sq_le_of_abs (hA_le ha r k)) (by norm_num)) (by positivity) (by positivity)) (by positivity)
+    (E8Action.MassGap.HessianGap.sq_le_sq_of_abs_le (hA_le ha r k)) (by norm_num)) (by positivity) (by positivity)) (by positivity)
     (n1_nonneg u)
 
 theorem s1_close {a : ℝ} (ha : 0 < a) (k q : Fin 4 → ℝ) :
@@ -68,8 +66,8 @@ theorem s2_close {a : ℝ} (ha : 0 < a) (k q : Fin 4 → ℝ) :
   refine (le_abs_self _).trans ((root_sum_bound
     (c := 2 * ((a * n1 q / 2) ^ 2 * ((a * n1 k) ^ 2 / 2))) fun r _ => ?_).trans (le_of_eq (by ring)))
   rw [abs_of_nonneg (by positivity)]
-  exact mul_le_mul_of_nonneg_left (mul_le_mul (sq_le_of_abs (hx_le ha r q))
-    (div_le_div_of_nonneg_right (sq_le_of_abs (hA_le ha r k)) (by norm_num)) (by positivity)
+  exact mul_le_mul_of_nonneg_left (mul_le_mul (E8Action.MassGap.HessianGap.sq_le_sq_of_abs_le (hx_le ha r q))
+    (div_le_div_of_nonneg_right (E8Action.MassGap.HessianGap.sq_le_sq_of_abs_le (hA_le ha r k)) (by norm_num)) (by positivity)
     (by positivity)) (by norm_num)
 
 end E8Action.PolarizationGapSizes

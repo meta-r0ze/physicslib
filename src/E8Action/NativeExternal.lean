@@ -8,7 +8,7 @@ import E8Action.SpinorCompleteness
 `AmplitudeTrace` and `WeakVertex` work with Dirac spinors in `ker(p̸ − m)` and bilinears
 `ū γ^μ L w` built from `VATrace.g`. This module identifies both with native objects of the wall.
 
-* `g_eq`: `VATrace.g` is exactly the gamma set `WallChiralCurrent.diracGamma` reconstructed from the
+* `VATrace.g_eq`: `VATrace.g` is exactly the gamma set `WallChiralCurrent.diracGamma` reconstructed from the
   wall Hamiltonian's own matrices (`γ⁰ = β`, `γʲ = β αⱼ`); `γ⁵ = Γ` is `WallChiralCurrent.gammaFive_eq`.
 * `wall_block`: one wall's block of the line Hamiltonian with kinetic vector `v` and detuning `δ`,
   `Σⱼ vⱼ αⱼ + δ β`, is the Dirac Hamiltonian `Hd p δ = Σⱼ pⱼ αⱼ + δ β` at `p⃗ = v` (on the
@@ -30,11 +30,6 @@ Not constructed here: which protocol channels are the final states (ParticleActi
 noncomputable section
 namespace E8Action.NativeExternal
 open Matrix ConcreteFermion VATrace SpinorCompleteness
-
-theorem g_eq : ∀ μ, VATrace.g μ = WallChiralCurrent.diracGamma μ := by
-  intro μ
-  fin_cases μ <;> ext a b <;> fin_cases a <;> fin_cases b <;>
-    simp [VATrace.g, WallChiralCurrent.diracGamma, beta, alpha]
 
 /-- The native current operators: density and the three velocities. -/
 def J : Fin 4 → Spin := ![1, alpha 0, alpha 1, alpha 2]
@@ -59,9 +54,6 @@ lemma g0_D (p : Fin 4 → ℝ) (m : ℝ) :
     simp [D, P, sl, cp, Hd, VATrace.g, alpha, beta, mul_apply, Fin.sum_univ_four,
       Matrix.sub_apply, Matrix.smul_apply, one_apply] <;> ring
 
-lemma g0_sq : g 0 * g 0 = (1 : Spin) := by
-  ext a b; fin_cases a <;> fin_cases b <;> simp [VATrace.g, mul_apply, Fin.sum_univ_four, one_apply]
-
 /-- **External spinors are native eigenmodes.** -/
 theorem kernel_iff_eigen (p : Fin 4 → ℝ) (m : ℝ) (u : Fin 4 → ℂ) :
     D p m *ᵥ u = 0 ↔ Hd p m *ᵥ u = (p 0 : ℂ) • u := by
@@ -74,7 +66,7 @@ theorem kernel_iff_eigen (p : Fin 4 → ℝ) (m : ℝ) (u : Fin 4 → ℂ) :
     have h' : (g 0 * D p m) *ᵥ u = 0 := by
       rw [g0_D, sub_mulVec, smul_mulVec, one_mulVec, h, sub_self]
     have : (g 0 * (g 0 * D p m)) *ᵥ u = 0 := by rw [← mulVec_mulVec, h', mulVec_zero]
-    rwa [← Matrix.mul_assoc, g0_sq, Matrix.one_mul] at this
+    rwa [← Matrix.mul_assoc, E8Action.SpinorCompleteness.g0_sq, Matrix.one_mul] at this
 
 /-- **The native charged current is the vertex bilinear.** -/
 theorem native_current (μ : Fin 4) (u w : Fin 4 → ℂ) :

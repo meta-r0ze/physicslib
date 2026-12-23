@@ -53,7 +53,7 @@ theorem physical_residual (U : M) (hU : U * Uᴴ = 1)
     exact ⟨by simpa only [star_eq_conjTranspose, conjTranspose_conjTranspose] using hU,
       by simpa only [star_eq_conjTranspose, conjTranspose_conjTranspose] using
         (mul_eq_one_comm.mp hU)⟩
-  have h := congrArg Complex.re (E8Action.CommonResponse.unitary_nsq Uᴴ hu
+  have h := congrArg Complex.re (PersistenceMechanics.UnitaryPillars.unitary_inner Uᴴ hu
     (E8Action.FlavorEvolution.hamiltonian U energy *ᵥ Pi.single a 1 - (f : ℂ) • Pi.single a 1))
   simp only [dotProduct, Pi.star_apply, Complex.star_def, ← Complex.normSq_eq_conj_mul_self,
     Complex.re_sum, Complex.ofReal_re] at h

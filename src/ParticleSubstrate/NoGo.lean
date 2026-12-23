@@ -892,11 +892,4 @@ theorem no_rest_phase_reader {A : Type*} (v : A→ℂ) :
   simp [ClockedRootTrials.fire] at h0 h1
   exact Bool.noConfusion (h0.symm.trans h1)
 
-/-- The existing finite-reference tick fixes the full field, hence each site. -/
-theorem reference_tick_fixed {X : Type*} [Fintype X] [DecidableEq X]
-    (o : X) (e : Equiv.Perm X) (r : Fin 2 → ℂ) :
-    RootCarrierWalk.update o e *ᵥ NativeReferenceBackground.referenceField r =
-      NativeReferenceBackground.referenceField (X := X) r :=
-  NativeReferenceBackground.referenceField_fixed o e r
-
 end ParticleSubstrate.NoGo.StationaryReference

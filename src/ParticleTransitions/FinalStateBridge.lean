@@ -40,10 +40,6 @@ def neutrinoFinal : FinalStateChannel where
   charge_conserved := by
     norm_num [chargeSum, CarrierSpecies.charge, ParticleAction.ProtocolInventory.BaseProtocol.leptonAxis, ParticleAction.ProtocolInventory.BaseProtocol.positiveSign, E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign, CarrierSpecies.baseProtocol, ParticleAction.ProtocolInventory.BaseProtocol.charge]
 
-/-- Every declared final-state channel conserves charge by construction. -/
-theorem finalState_charge_conserved (c : FinalStateChannel) :
-    c.initial.charge = chargeSum c.final := c.charge_conserved
-
 /-- The base beta-minus ledger is neutral. -/
 theorem betaMinus_charge :
     betaMinus.initial.charge = chargeSum betaMinus.final :=

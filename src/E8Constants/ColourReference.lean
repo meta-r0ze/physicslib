@@ -20,7 +20,7 @@ from the single-reference result.
   coloured ones (`coloured_card`). Each is a payload resource of weight `η`, so the
   Economy-minimal admissible refresh cost (`E8Action.RefreshSchedule.minimal_is_ledger`) is exactly
   `12η = colourLedger`.
-* `strong_from_payload`: hence `0.11799 < α N_sys/L₃ < 0.11800`
+* `ColourChannels.strong_from_channels`: hence `0.11799 < α N_sys/L₃ < 0.11800`
   (`ColourChannels.strong_from_channels`).
 
 The step "colour maintains the payload, not the reference" is now a consequence.
@@ -78,12 +78,6 @@ theorem colour_ledger_minimal (C : ColourLayout) :
     rw [sum_const, coloured_card, payload_weight C, nsmul_eq_mul, ColourChannels.colourLedger]
     norm_num
   rwa [hs] at h
-
-/-- The strong coupling read on the coloured payload. -/
-theorem strong_from_payload :
-    (0.11799 : ℝ) < E8Substrate.causalCoupling * footprint / ColourChannels.colourLedger ∧
-      E8Substrate.causalCoupling * footprint / ColourChannels.colourLedger < 0.11800 :=
-  ColourChannels.strong_from_channels
 
 /-- The premises are satisfiable: the `SharedReference` witness with a quark colour reference. -/
 def witness : ColourLayout where

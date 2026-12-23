@@ -163,7 +163,7 @@ binding Protocol `b`, and the interface: additional demand the unserved cone pha
 labels `0, 1, 2` relative to part `0`, no incident flux. `nucleon_persists`: with each part's
 eigenphase within `pi`, a coherent binding, `Delta <= cap + 3 pi` and a nonnegative reserve, the nucleon
 persists, given its whole (the record of its collective coordinates, `w`) persists. With `nucleon_binding_capacity` (any persisting nucleon has `cap > 10 pi`) this brackets
-the binding's capacity. Inputs: the light masses (E8Action TODO, calibration chain), the binding
+the binding's capacity. Inputs: the light masses (ParticleConstants rows), the binding
 Protocol, the capacity value. -/
 
 open E8Action.Execution.MovingRecord in

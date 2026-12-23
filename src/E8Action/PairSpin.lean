@@ -14,7 +14,7 @@ and `σᵢ² = 3` give `Σ_{i<j} σᵢ·σⱼ = 2S(S+1) − 3n/2` (`pairUnits`).
 spin 1 adds `4` units (`flip_units`); the aligned-pair count is `(Σσᵢ·σⱼ + 3·C(n,2))/4`
 (`alignedPairs`).
 
-* Mesons (`n = 2`): π `−3`, ρ `+1` (`pion_units`, `rho_units`); ρ − π is one flip
+* Mesons (`n = 2`): π `−3`, ρ `+1` (`pair_singlet`, `pair_triplet`); ρ − π is one flip
   (`rho_minus_pion`).
 * Baryons (`n = 3`): N `−3`, Δ `+3` (`nucleon_units`, `delta_units`); Δ − N is `3/2` flips
   (`delta_minus_nucleon`).
@@ -48,8 +48,6 @@ theorem flip_units : pairUnits 2 2 - pairUnits 0 2 = 4 := by norm_num [pairUnits
 /-- **Sum of pair triplet-projector weights**, `(Σσᵢ·σⱼ + 3·C(n,2))/4`. -/
 def alignedPairs (twoS n : ℕ) : ℚ := (pairUnits twoS n + 3 * (n.choose 2 : ℚ)) / 4
 
-theorem pion_units : pairUnits 0 2 = -3 := pair_singlet
-theorem rho_units : pairUnits 2 2 = 1 := pair_triplet
 theorem nucleon_units : pairUnits 1 3 = -3 := by norm_num [pairUnits]
 theorem delta_units : pairUnits 3 3 = 3 := by norm_num [pairUnits]
 

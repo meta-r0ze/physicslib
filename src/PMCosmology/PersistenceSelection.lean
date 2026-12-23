@@ -18,7 +18,7 @@ any of it; it states the cosmology-facing corollaries and is where Paper VI poin
   rates.
 * `least_rate_takes_over` — the least-rate candidates take over the surviving
   ensemble (`Selection.selection_principle`).
-* `uniform_law_selected` — among candidate laws, the uniform law survives
+* `LawSelection.selected_uniform_average` — among candidate laws, the uniform law survives
   average-cost selection (`LawSelection.selected_uniform_average`).
 
 **Scope.** These select a *state/law* among an explicit family with a cost. They
@@ -52,21 +52,5 @@ theorem least_rate_takes_over {ι : Type*} [Fintype ι] [Nonempty ι]
         PersistenceMechanics.Selection.survivor p β (fun k => s k * T) i) atTop (𝓝 1) :=
   PersistenceMechanics.Selection.selection_principle hp hβ (fun k T => s k * T) s
     (fun _ => by simp)
-
-/-- **Law selection.** Among candidate laws scored by average return cost, the
-uniform law is the survivor (`LawSelection.selected_uniform_average`). This is the
-"there is no free choice of law" statement, within an explicit law family. -/
-theorem uniform_law_selected {Ω : Type*} [Fintype Ω] [Nonempty Ω] {ι : Type*}
-    [Fintype ι] [Nonempty ι] (L : ι → Ω → ℝ)
-    (hL : ∀ i, PersistenceMechanics.LawSelection.PosLaw (L i))
-    (hu : ∃ i, L i = PersistenceMechanics.LawSelection.uniform) {w : ι → ℝ} (hw : ∀ i, 0 < w i)
-    {β : ℝ} (hβ : 0 < β) (S : ι → ℝ → ℝ)
-    (hS : ∀ i, Tendsto
-      (fun T => (S i T - PersistenceMechanics.LawSelection.averageRate (L i) * T) / T)
-      atTop (𝓝 0)) :
-    Tendsto (fun T => ∑ i ∈ univ.filter
-        (fun i => L i = PersistenceMechanics.LawSelection.uniform),
-        PersistenceMechanics.Selection.survivor w β (fun k => S k T) i) atTop (𝓝 1) :=
-  PersistenceMechanics.LawSelection.selected_uniform_average L hL hu hw hβ S hS
 
 end PMCosmology.PersistenceSelection

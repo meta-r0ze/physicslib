@@ -34,19 +34,13 @@ noncomputable section
 namespace ParticleSubstrate.NodeCarriers
 open Matrix E8Action ConcreteFermion
 
-/-- Class-incidence routing on the reference wall, for nonzero glue classes.
-It does not classify each of the eight displacement vectors as a path. -/
-theorem reference_class_direct (r a : E8Substrate.Glue)
- (hr : r≠0) (ha : a≠0) : E8Transfer.ReferenceRouting.Direct r a ↔ a=r :=
- E8Transfer.ReferenceRouting.direct_iff r a hr ha
-
 /-- Every other admissible shift has a starting class touching the reference.
 This is the negation of a universal direct route, not a count of node events. -/
 theorem other_class_touches (r a : E8Substrate.Glue)
  (hr : r≠0) (ha : a≠0) (har : a≠r) :
  ∃ f : E8Substrate.Glue, f≠0 ∧ f+a≠0 ∧ (f=r ∨ f+a=r) := by
  have hn : ¬E8Transfer.ReferenceRouting.Direct r a := by
-  rw [reference_class_direct r a hr ha]
+  rw [E8Transfer.ReferenceRouting.direct_iff r a hr ha]
   exact har
  by_contra h
  apply hn
@@ -76,11 +70,6 @@ theorem vector_axis_counterexample :
  obtain ⟨d,hd⟩ := Finset.card_pos.mp hc
  exact ⟨d,(Finset.mem_filter.mp hd).2⟩
 
-/-- TypedModes places the reference axis in the internal carrier factor. -/
-theorem reference_internal_axis :
- CarrierEvents.vector TypedModes.internalReference=![2,0,0,0] ∧
- SectorCharge.axis 0 TypedModes.internalReference=0 := TypedModes.reference_axis
-
 /-- The exact wall-specific direct-exchange law; no other-wall entry occurs. -/
 theorem reference_wall_direct_zero
  (X : Fin 3 → Fin 3 → Spin) (hX : ∀ a b,ReferenceClassHop.Conserving (X a b))
@@ -88,13 +77,6 @@ theorem reference_wall_direct_zero
  (hs : ReferenceClassHop.act X (ReferenceClassHop.reference r)=0) :
  X 0 1 2 2=0 ∧ X 0 2 2 2=0 :=
  (ReferenceClassHop.stationary_iff X hX h00 r hr).mp hs
-
-/-- After the same stationarity test each such block kills all light
-reference-wall states, not just the chosen nonzero reference. -/
-theorem reference_wall_kills_light (Y : Spin)
- (hY : ReferenceClassHop.Conserving Y) (hz : Y 2 2=0)
- (v : Fin 4 → ℂ) (h0 : v 0=0) (h1 : v 1=0) : Y*ᵥ v=0 :=
- ReferenceClassHop.out_of_reference_kills_light Y hY hz v h0 h1
 
 /-- Every opposite-wall block is invisible to the stationary reference.
 These are spacetime/wall matrices; no internal-axis Dirac placement is used. -/

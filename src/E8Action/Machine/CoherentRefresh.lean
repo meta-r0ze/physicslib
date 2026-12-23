@@ -46,7 +46,7 @@ lemma act_right (S : Finset n) (ψ : n ⊕ n → ℂ) (i : n) :
 
 theorem act_norm (S : Finset n) (ψ : n ⊕ n → ℂ) :
     CommonResponse.nsq (act S ψ) = CommonResponse.nsq ψ :=
-  congrArg Complex.re (CommonResponse.unitary_nsq _ (CarrierResponse.perm_unitary _) ψ)
+  congrArg Complex.re (PersistenceMechanics.UnitaryPillars.unitary_inner _ (CarrierResponse.perm_unitary _) ψ)
 
 /-- Head instruction executes first. -/
 def run : List n → (n ⊕ n → ℂ) → (n ⊕ n → ℂ)

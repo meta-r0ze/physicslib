@@ -159,7 +159,7 @@ theorem margin_necessary (m : Model E P) (hp : Persists m) : Margin m := by
 theorem map_necessary (m : Model E P) (hp : Persists m) : Map m := by
  by_contra h
  have hz : m.mapGain=0 := le_antisymm (le_of_not_gt h) m.mapGain_nonneg
- obtain ⟨t,ht⟩ := Pillars.dissolution (x := fun t => (m.trace t).record) m.drift_pos
+ obtain ⟨t,ht⟩ := PersistenceMechanics.Pillars.drift_unbounded (x := fun t => (m.trace t).record) m.drift_pos
    (fun t => by rw [m.record_step,hz];ring)
    (m.reference+m.recordBound)
  have hb := (abs_le.mp (viable_at m hp t).2.2.1).2

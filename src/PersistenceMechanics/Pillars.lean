@@ -86,7 +86,7 @@ theorem fragility (V : Set E) (x : E) (hne : Vᶜ.Nonempty) (h0 : Metric.infDist
 
 end Margin
 
-/-! ## Map and Protocol (Conservation): dissolution and decoherence -/
+/-! ## Map and Protocol (Conservation): drift_unbounded and decoherence -/
 
 /-- Proportional correction with gain `k ∈ (0, 1]` keeps a deviation bounded under bounded
 disturbances. -/
@@ -127,12 +127,6 @@ theorem map_maintains {x w : ℕ → ℝ} {r k W : ℝ} (hk0 : 0 < k) (hk1 : k �
     (hw : ∀ t, |w t| ≤ W) (h : ∀ t, x (t + 1) = x t - k * (x t - r) + w t) :
     ∀ t, |x t - r| ≤ max |x 0 - r| (W / k) :=
   correction_bounded (x := fun t => x t - r) hk0 hk1 hw (fun t => by rw [h]; ring)
-
-/-- **No Map.** Without a reference there is nothing to correct toward; a persistent
-disturbance carries the state past any boundary. -/
-theorem dissolution {x : ℕ → ℝ} {w : ℝ} (hw : 0 < w) (h : ∀ t, x (t + 1) = x t + w) :
-    ∀ B, ∃ t, B < x t :=
-  drift_unbounded hw h
 
 /-- **With Protocol.** Two replicas with independent bounded disturbances that exchange state
 with gain `k ∈ (0, 1/2]` keep their disagreement bounded. -/

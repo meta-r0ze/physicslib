@@ -130,9 +130,6 @@ theorem crossing_support (y : Fin 3 → ℂ) :
     (∀ i j : Fin 3, i ≠ j+1 → CyclicSeesaw.cyc y i j = 0) :=
  ⟨GenerationParity.crossing_entry, CyclicSeesaw.cyc_support y⟩
 
-theorem fixed_doubler_restriction : GenerationIndex.CornersGapped FixedWalk.fixedRates :=
- FixedWalk.fixed_doublers_gapped
-
 /-- The corner criterion requires the existing nonnegative-rate domain. -/
 theorem doubler_criterion (a : Fin 3 → ℝ) (hA : 0 ≤ a 0+a 1) (hS : 0 ≤ a 2) :
     GenerationIndex.CornersGapped a ↔ 0 < a 0+a 1 :=

@@ -13,14 +13,14 @@ This is the most draft-stage paper, so the "risks" section is as important as th
 | --- | --- | --- |
 | `Scaling` | Exact ratios `L = 1491/1376`, tilt `31/32`, dark ratio `31/6`; conditional Hubble/clustering rescaling; local index bounds | The additive weights and the response rules |
 | `Tensions` | The dark count `248/(48(1−2/43+α))` enclosure; dark-count `31/6` vs `25/6` (in `Scaling`) | `α⁻¹` bounds |
-| `PersistenceSelection` | Reuses `PersistenceMechanics.Selection`: `higher_rate_vanishes`, `least_rate_takes_over`, `uniform_law_selected` — persistence selects the least-cost member of an explicit family; no re-proof | The option family and its cost |
+| `PersistenceSelection` | Reuses `PersistenceMechanics.Selection`: `higher_rate_vanishes`, `least_rate_takes_over`, `LawSelection.selected_uniform_average` — persistence selects the least-cost member of an explicit family; no re-proof | The option family and its cost |
 | `Hypotheses` | `CosmoModel` bundles the load/response/continuity premises and re-derives product invariance, `w`, vacuum-iff, and the headline `H_late` | The premises themselves |
 | `SubstrateLoad` | 172 coordinate slots, one-slot complement of the payload fraction, parametric response, fixed-load error propagation, joint product constraint | The load's cosmological interpretation |
 | `InformationCapacity` | Saturated finite storage cannot injectively absorb a fresh label without extra capacity; recoverable initial states and input histories require at least C₀ bᵗ final states (m + t cells for m initial binary cells and one fresh bit per tick); independent-cell counts; conditional area law | No continuum metric/radiation process |
 | `Saturation` | Residual-capacity speed, zero at capacity, exact weak-load remainder, strict two-load mean-index inequality | The local capacity law (no metric/horizon) |
 | `Background` | Matter/radiation equality at `1+z = ρ_m/ρ_r`; conditional baryon fractions 6/37 in cold matter and 3/37 at equality; density derivative and `w = −1 − aL'/(3L)` under supplied continuity | Dilution laws, load=density, continuity |
 | `Readout` | `HomogeneousReadout`: scale factor = cube root of a comoving cell's volume (`a³=V`); density `N/V = PM-2 Continuity.homogeneousDensity N a`; matter `w=0` from conservation | The expansion history `V(a)` |
-| `Modes` | **Substrate mode is E8-grounded**: `substrate_mode_evolves` re-exports `ParticleSubstrate.AlignedRootWalk.run_plane` (a root word acts on each plane wave by its momentum symbol). The generic `A cos(kt+φ)` is only an ODE test function for the negative result (`amplitude_free`, `power_free`) | Initial data / source (the physical spectrum) |
+| `Modes` | **Substrate mode is E8-grounded**: `AlignedRootWalk.run_plane` re-exports `ParticleSubstrate.AlignedRootWalk.run_plane` (a root word acts on each plane wave by its momentum symbol). The generic `A cos(kt+φ)` is only an ODE test function for the negative result (`amplitude_free`, `power_free`) | Initial data / source (the physical spectrum) |
 | `Continuity` (PM-2) | Reused: a conserved comoving charge gives `matter_continuity` (`aρ'+3ρ=0`) and `w=0,1/3,−1` for matter/radiation/vacuum | Which per-particle scaling holds; the expansion |
 | `Thermodynamics` | Entropy derivative, first-law temperature, conditional `1/(8πM)` comparison, cell-area normalization | Geometry, entropy coefficient, energy law |
 | `Primordial` | Tilt/channel link, 32→16 non-injectivity, retained binary record, two CP-to-baryon windows, baryon-label conservation, source-free oscillator counterexample | A baryon-changing law and dilution |
@@ -56,7 +56,7 @@ The selection principle is **not** re-proved here: `PersistenceMechanics`'
 `PersistenceSelection` states the cosmology-facing corollaries:
 `higher_rate_vanishes` (a dearer option's survivor share → 0), `least_rate_takes_over`
 (the least-rate candidates dominate the surviving ensemble), and
-`uniform_law_selected` (the uniform law survives average-cost selection).
+`LawSelection.selected_uniform_average` (the uniform law survives average-cost selection).
 
 **Where this helps, and where it does not.** Persistence turns a *choice* into a
 *forced outcome* only when there is an explicit option family and a cost. For the

@@ -22,13 +22,9 @@ theorem dressing_squared : (Real.sqrt CKMDressing.q2)^2 = 515/516 := by
   unfold CKMDressing.q2
   rw [Real.sq_sqrt (by norm_num)]
 
-theorem common_nsq_eq_sum {ι : Type*} [Fintype ι] (row : ι → ℂ) :
-    E8Action.CommonResponse.nsq row=∑ i, Complex.normSq (row i) := by
-  simp [E8Action.CommonResponse.nsq,dotProduct,← Complex.normSq_eq_conj_mul_self]
-
 theorem dressed_row_weight {ι : Type*} [Fintype ι] (q : ℝ) (row : ι → ℂ) :
     E8Action.CommonResponse.nsq (fun i => (q : ℂ)*row i) = q^2*E8Action.CommonResponse.nsq row := by
-  simp only [common_nsq_eq_sum, Complex.normSq_mul, Complex.normSq_ofReal]
+  simp only [E8Action.LinkExpansion.nsq_eq, Complex.normSq_mul, Complex.normSq_ofReal]
   rw [← mul_sum]
   ring
 

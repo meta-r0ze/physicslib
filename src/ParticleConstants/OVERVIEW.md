@@ -242,7 +242,7 @@ OVERVIEW or another library.
 | Which chart carries the boundary references | It does not reach any value | `BoundaryCredits.credit_independent_of_chart` |
 | Record W and R | W = one event, R = the held provision | `CoefficientPremises` (`margin`: `MarginQuantum`, `MarginRadius`) |
 | Primitive A/B/C ownership | Every coefficient has one fixed owner | `Coefficients.entry` (owner field) |
-| Colour Protocol | A moving colour record carries its covering in its line (s, c, b book none); a colour pair at rest books it | ParticleConstants TODO, u and d rows (`CoveringAtRest`) |
+| Colour Protocol | A moving colour record carries its covering in its line (s, c, b book none); a colour pair at rest books it | `CoveringAtRest` |
 
 ## Tried and retired
 

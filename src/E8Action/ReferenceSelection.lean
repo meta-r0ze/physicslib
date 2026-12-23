@@ -12,7 +12,7 @@ an appropriate background belongs to the accessible conserved family.
 witness explicitly. The source boundaries (`ReferenceSourceBoundary`,
 `PrimitiveRecordBoundary`) still apply to closed preparation attempts.
 
-* `selected_reference`: the most persistent reference configuration is exactly a uniform
+* `PersistentBackground.persistent_background`: the most persistent reference configuration is exactly a uniform
   background, every live and record cell holding the same reference value
   (`PersistentBackground.persistent_background`). This is minimization for the
   stated price and unrestricted configuration family, not a preparation theorem.
@@ -23,10 +23,10 @@ witness explicitly. The source boundaries (`ReferenceSourceBoundary`,
 * `consumed_records_distinct`: on an orbit that never returns, the records consumed at different
   ticks start at different sites, so `T` ticks of exact maintenance consume `T` distinct clean
   records.
-* `reference_forever`: with the uniform background as the record supply, a homogeneous routing
+* `HomogeneousRouting.homogeneous_forever`: with the uniform background as the record supply, a homogeneous routing
   that moves the coupling site keeps the reference exact at every tick
   (`HomogeneousRouting.homogeneous_forever`).
-* `needs_unbounded`: exact maintenance forever needs an infinite substrate
+* `HomogeneousRouting.forever_needs_infinite`: exact maintenance forever needs an infinite substrate
   (`HomogeneousRouting.forever_needs_infinite`): the record supply is the unbounded background.
 
 
@@ -40,18 +40,6 @@ select its carrier profile.
 noncomputable section
 namespace E8Action.ReferenceSelection
 open RecordSupply
-
-/-- Uniform excess-price minimizers for the supplied protocol; their values and accessibility remain inputs. -/
-theorem selected_reference {X : Type*} [Fintype X] [DecidableEq X] {A : Type*} [DecidableEq A]
-    (o : X) (e : Equiv.Perm X) (hc : NativeReferenceBackground.Connected o e) (toll β : ℝ)
-    (ht : 0 < toll) (hβ : 0 < β) (a : A) (s : NativeCarrierState.Config X A) :
-    (∀ t : NativeCarrierState.Config X A,
-        Real.exp (-β * NativeReferenceBackground.price o e toll t) ≤
-          Real.exp (-β * NativeReferenceBackground.price o e toll s)) ↔
-      ∃ r : Fin 2 → A, ∀ x i,
-        s (x, ActualRootRepair.label (.inl i)) = r i ∧
-        s (x, ActualRootRepair.label (.inr i)) = r i :=
-  PersistentBackground.persistent_background o e hc toll β ht hβ a s
 
 /-- Reading either native port pair after any number of ticks agrees with
 running the extracted stream, including on nonstationary configurations. -/
@@ -87,13 +75,6 @@ theorem consumed_records_distinct {X : Type*} (o : X) (e : Equiv.Perm X)
     apply (e ^ n).injective
     rw [← Equiv.Perm.mul_apply, ← pow_add, show n + (m - n) = m by omega, h]
 
-/-- Exact maintenance from the uniform incoming-record contract and the stated routing. -/
-theorem reference_forever {d : ℕ} (e : Equiv.Perm (Fin d → ℤ))
-    (hcomm : ∀ w x, e (x + w) = e x + w) (o : Fin d → ℤ) (hmove : e o ≠ o) {A : Type*}
-    (s : (Fin d → ℤ) → A × A) (r : A) (hrec : ∀ x, (s x).2 = r) (t : ℕ) (ht : 1 ≤ t) :
-    (run o e t s o).1 = r :=
-  HomogeneousRouting.homogeneous_forever e hcomm o hmove s r hrec t ht
-
 /-- A uniform record bank on the lattice gives the clean supply directly from
 native labels; the live labels can contain disturbances. -/
 theorem native_reference_forever {d : ℕ} (e : Equiv.Perm (Fin d → ℤ))
@@ -102,13 +83,6 @@ theorem native_reference_forever {d : ℕ} (e : Equiv.Perm (Fin d → ℤ))
     (hrec : ∀ x, s (x, ActualRootRepair.label (.inr i)) = r) (t : ℕ) (ht : 1 ≤ t) :
     (NativeReferenceBackground.readPair ((NativeCarrierState.tick o e)^[t] s) i o).1 = r := by
   rw [readPair_run]
-  exact reference_forever e hcomm o hmove _ r hrec t ht
-
-/-- **The supply is unbounded.** -/
-theorem needs_unbounded {X A : Type*} [DecidableEq X] (o : X) (e : Equiv.Perm X) (r d : A)
-    (hd : d ≠ r)
-    (h : ∀ s : X → A × A, (∀ x, (s x).2 = r) → ∀ t, 1 ≤ t → (run o e t s o).1 = r) :
-    Infinite X :=
-  HomogeneousRouting.forever_needs_infinite o e r d hd h
+  exact E8Action.HomogeneousRouting.homogeneous_forever e hcomm o hmove _ r hrec t ht
 
 end E8Action.ReferenceSelection

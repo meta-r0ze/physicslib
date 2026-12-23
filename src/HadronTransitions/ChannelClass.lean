@@ -365,17 +365,6 @@ theorem up_le_products {ds : List Species} {d : Species} (hd : d ∈ ds) :
     exact up_nonneg e
   · exact List.mem_map.mpr ⟨d, hd, rfl⟩
 
-theorem neutron_beta_allowed : ParticleDecay .neutron [.proton, .electron, .antineutrino] := by
-  have hn := HadronConstants.CompositeMasses.neutron_value
-  have hp := HadronConstants.CompositeMasses.proton_value
-  refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · simp [pMass, Species.mass]
-    linarith
-
 /-- **K⁰'s fastest class is weak.** A kept strange count needs K⁰ (too heavy) or K⁺; K⁺ brings an
 up quark that no species can cancel, and K⁰ has none. -/
 theorem kaon0_fastest : FastestClass .kaon0 .weak := by
@@ -408,7 +397,7 @@ theorem kaon0_fastest : FastestClass .kaon0 .weak := by
 /-- **The neutron's fastest class is weak.** A product carries the baryon number: the neutron
 (too heavy) or the proton, whose two up quarks no species can cancel. -/
 theorem neutron_fastest : FastestClass .neutron .weak := by
-  refine ⟨⟨[.proton, .electron, .antineutrino], neutron_beta_allowed, neutron_beta_weak⟩, ?_⟩
+  refine ⟨⟨[.proton, .electron, .antineutrino], HadronTransitions.neutron_beta, neutron_beta_weak⟩, ?_⟩
   intro ds hdec
   by_cases hweak : hasNeutrino ds = true ∨ ¬ flavorKept .neutron ds ∨
       ¬ leptonGenKept .neutron ds

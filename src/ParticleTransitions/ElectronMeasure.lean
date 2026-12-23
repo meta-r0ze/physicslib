@@ -7,7 +7,7 @@ import ParticleTransitions.MassiveDaughterSpectrum
 
 `MassiveDaughterSpectrum.pair_density` writes the decay density as
 `1/(2m) · (P/(4π²)) · 64 G² ⟨pair⟩` with `P = √(E² − μ²)`; the factor `P/(4π²)` was the
-supplied "electron measure" (`PolarMeasure.electron_measure_from_integral` derived only its massless
+supplied "electron measure" (`MuonRate.electron_measure` derived only its massless
 value `E/(4π²)`). Here it is derived for a massive daughter.
 
 * `massive_lorentz_measure`: for `g` continuous on `[μ, B]` and zero above `B`,

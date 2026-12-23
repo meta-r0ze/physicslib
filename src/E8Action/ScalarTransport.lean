@@ -1,4 +1,5 @@
 import E8Action.Machine.ReferenceSampling
+import E8Action.D4Isotropy
 
 /-!
 # Event-priced scalar transport and its continuum limit on D₄
@@ -285,13 +286,9 @@ theorem covariant_expand {A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ}
 
 /-! ## The event-priced scalar action on D₄ -/
 
-/-- Second moment of the 24 D₄ roots: `Σ_k k_μ k_ν = 12 δ_{μν}`. -/
-lemma root_moment_int : ∀ μ ν : Fin 4, (∑ k ∈ D4Gauge.roots, D4Gauge.vec k μ * D4Gauge.vec k ν) =
-    if μ = ν then 12 else 0 := by decide +kernel
-
 lemma root_moment (μ ν : Fin 4) : (∑ k ∈ D4Gauge.roots, rv k μ * rv k ν) =
     if μ = ν then 12 else 0 := by
-  have := congrArg (fun z : ℤ => (z : ℝ)) (root_moment_int μ ν)
+  have := congrArg (fun z : ℤ => (z : ℝ)) (E8Action.D4Isotropy.second_moment μ ν)
   push_cast at this
   simpa [rv] using this
 
@@ -338,10 +335,20 @@ def scalarDensity (U : V → V → ℝ → Matrix (Fin N) (Fin N) ℂ) (Φ : V �
   (1 / 4) * ∑ k ∈ D4Gauge.roots,
     toll * m * ((∑ i, ‖(U x (rv k) h * Φ (x + h • rv k) - Φ x : Col N) i 0‖ ^ 2) / 4) / h ^ 2
 
-/-- **Scalar continuum limit.** For a `C^{1,1}` connection and column field, with links
-cubically consistent at `x`, the event-priced scalar density converges to
-`(3/4)·toll·m · Σ_μ ‖(∂_μ + A_μ)Φ(x)‖²`. -/
-theorem scalar_limit {A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ}
+/-- The continuum scalar density. -/
+def scalarTarget (A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ) (Φ : V → Col N)
+    (DΦ : V → V →L[ℝ] Col N) (x : V) (toll : ℝ) (m : ℕ) : ℝ :=
+  3 / 4 * (toll * m) * ∑ μ, ∑ i, ‖covD A Φ DΦ x (basis μ) i 0‖ ^ 2
+
+/-- The per-root constant. -/
+def rootBound (A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ)
+    (DA : V → V →L[ℝ] (V →L[ℝ] Matrix (Fin N) (Fin N) ℂ)) (Φ : V → Col N)
+    (DΦ : V → V →L[ℝ] Col N) (x : V) (L LΦ K : ℝ) (k : Fin 4 → Fin 3) : ℝ :=
+  N * (covBound A DA Φ DΦ x L LΦ K (rv k) *
+    (2 * ‖covD A Φ DΦ x (rv k)‖ + covBound A DA Φ DΦ x L LΦ K (rv k)))
+
+/-- **Explicit pointwise bound.** -/
+theorem scalar_bound {A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ}
     {DA : V → V →L[ℝ] (V →L[ℝ] Matrix (Fin N) (Fin N) ℂ)} {x : V} {L K : ℝ}
     (hA : ∀ y, HasFDerivAt A (DA y) y) (hL0 : 0 ≤ L)
     (hL : ∀ y, ‖DA y - DA x‖ ≤ L * ‖y - x‖)
@@ -349,17 +356,17 @@ theorem scalar_limit {A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ}
     (hΦ : ∀ y, HasFDerivAt Φ (DΦ y) y) (hLΦ0 : 0 ≤ LΦ)
     (hLΦ : ∀ y, ‖DΦ y - DΦ x‖ ≤ LΦ * ‖y - x‖)
     (U : V → V → ℝ → Matrix (Fin N) (Fin N) ℂ) (hK : 0 ≤ K) (hc : CubicConsistent U A x K)
-    (toll : ℝ) (m : ℕ) :
-    Filter.Tendsto (fun h => scalarDensity U Φ x toll m h) (nhdsWithin 0 (Set.Ioi 0))
-      (nhds (3 / 4 * (toll * m) * ∑ μ, ∑ i, ‖covD A Φ DΦ x (basis μ) i 0‖ ^ 2)) := by
-  -- per-root expansion
-  have hroot : ∀ k : Fin 4 → Fin 3, ∃ C : ℝ, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → h ≤ 1 →
+    (toll : ℝ) (m : ℕ) (h : ℝ) (hh : 0 < h) (h1 : h ≤ 1) :
+    |scalarDensity U Φ x toll m h - scalarTarget A Φ DΦ x toll m| ≤
+      (|toll * m| / 16 * ∑ k ∈ D4Gauge.roots, rootBound A DA Φ DΦ x L LΦ K k) * h := by
+  have hroot : ∀ k : Fin 4 → Fin 3,
       |(∑ i, ‖(U x (rv k) h * Φ (x + h • rv k) - Φ x : Col N) i 0‖ ^ 2) / h ^ 2 -
-        ∑ i, ‖covD A Φ DΦ x (rv k) i 0‖ ^ 2| ≤ C * h := by
+        ∑ i, ‖covD A Φ DΦ x (rv k) i 0‖ ^ 2| ≤ rootBound A DA Φ DΦ x L LΦ K k * h := by
     intro k
-    obtain ⟨C, hC, hb⟩ := covariant_expand hA hL0 hL hΦ hLΦ0 hLΦ (rv k) (fun h => U x (rv k) h) hK
-      (fun h hh h1 => hc x (rv k) h hh h1 (by simp) ((rv_norm k).trans (by norm_num)))
-    refine ⟨N * (C * (2 * ‖covD A Φ DΦ x (rv k)‖ + C)), by positivity, fun h hh h1 => ?_⟩
+    obtain ⟨hC, hb⟩ := covariant_expand_explicit hA hL0 hL hΦ hLΦ0 hLΦ (rv k)
+      (fun h => U x (rv k) h) hK
+      (fun h hh h1 => hc x (rv k) h hh h1 (by simp) ((E8Action.VaryingFields.rv_norm_le_one k).trans (by norm_num)))
+    set C := covBound A DA Φ DΦ x L LΦ K (rv k)
     have hent : ∀ i, |‖(U x (rv k) h * Φ (x + h • rv k) - Φ x : Col N) i 0‖ ^ 2 / h ^ 2 -
         ‖covD A Φ DΦ x (rv k) i 0‖ ^ 2| ≤ C * (2 * ‖covD A Φ DΦ x (rv k)‖ + C) * h := by
       intro i
@@ -380,9 +387,9 @@ theorem scalar_limit {A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ}
     rw [e2]
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
     refine (Finset.sum_le_sum fun i _ => hent i).trans ?_
-    simp [Finset.sum_const, Finset.card_univ]; ring_nf; rfl
-  choose C hC0 hCb using hroot
-  -- the root sum of the limits
+    simp only [rootBound, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, C]
+    apply le_of_eq
+    ring
   have hmom : (∑ k ∈ D4Gauge.roots, ∑ i, ‖covD A Φ DΦ x (rv k) i 0‖ ^ 2) =
       12 * ∑ μ, ∑ i, ‖covD A Φ DΦ x (basis μ) i 0‖ ^ 2 := by
     simp only [covD_expand A Φ DΦ x (rv _)]
@@ -391,41 +398,37 @@ theorem scalar_limit {A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ}
     congr 1
     exact Finset.sum_comm
   set T := toll * m
-  have hbound : ∀ h, 0 < h → h ≤ 1 → |scalarDensity U Φ x toll m h -
-      3 / 4 * T * ∑ μ, ∑ i, ‖covD A Φ DΦ x (basis μ) i 0‖ ^ 2| ≤
-      (|T| / 16 * ∑ k ∈ D4Gauge.roots, C k) * h := by
-    intro h hh h1
-    have e : scalarDensity U Φ x toll m h - 3 / 4 * T * ∑ μ, ∑ i,
-        ‖covD A Φ DΦ x (basis μ) i 0‖ ^ 2 = (T / 16) * ∑ k ∈ D4Gauge.roots,
-          ((∑ i, ‖(U x (rv k) h * Φ (x + h • rv k) - Φ x : Col N) i 0‖ ^ 2) / h ^ 2 -
-            ∑ i, ‖covD A Φ DΦ x (rv k) i 0‖ ^ 2) := by
-      have hA1 : scalarDensity U Φ x toll m h = T / 16 * ∑ k ∈ D4Gauge.roots,
-          (∑ i, ‖(U x (rv k) h * Φ (x + h • rv k) - Φ x : Col N) i 0‖ ^ 2) / h ^ 2 := by
-        rw [scalarDensity, Finset.mul_sum, Finset.mul_sum]
-        exact Finset.sum_congr rfl fun k _ => by simp only [T]; ring
-      have hA2 : 3 / 4 * T * ∑ μ, ∑ i, ‖covD A Φ DΦ x (basis μ) i 0‖ ^ 2 =
-          T / 16 * ∑ k ∈ D4Gauge.roots, ∑ i, ‖covD A Φ DΦ x (rv k) i 0‖ ^ 2 := by
-        rw [hmom]; ring
-      rw [hA1, hA2, ← mul_sub, ← Finset.sum_sub_distrib]
-    rw [e, abs_mul, show |T / 16| = |T| / 16 by rw [abs_div]; norm_num]
-    have hs : |∑ k ∈ D4Gauge.roots,
+  have e : scalarDensity U Φ x toll m h - scalarTarget A Φ DΦ x toll m =
+      (T / 16) * ∑ k ∈ D4Gauge.roots,
         ((∑ i, ‖(U x (rv k) h * Φ (x + h • rv k) - Φ x : Col N) i 0‖ ^ 2) / h ^ 2 -
-          ∑ i, ‖covD A Φ DΦ x (rv k) i 0‖ ^ 2)| ≤ (∑ k ∈ D4Gauge.roots, C k) * h := by
-      rw [Finset.sum_mul]
-      exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun k _ => hCb k h hh h1)
-    calc |T| / 16 * |_| ≤ |T| / 16 * ((∑ k ∈ D4Gauge.roots, C k) * h) := by gcongr
-      _ = _ := by ring
-  set Ct := |T| / 16 * ∑ k ∈ D4Gauge.roots, C k
-  have hCt : Filter.Tendsto (fun h : ℝ => Ct * h) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
-    have hcont : Continuous (fun h : ℝ => Ct * h) := by fun_prop
-    have := (hcont.tendsto (0 : ℝ)).mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))
-    simpa using this
-  rw [tendsto_iff_norm_sub_tendsto_zero]
-  refine squeeze_zero' (Filter.Eventually.of_forall fun _ => norm_nonneg _) ?_ hCt
-  have h1 : Set.Ioo (0 : ℝ) 1 ∈ nhdsWithin (0 : ℝ) (Set.Ioi 0) := Ioo_mem_nhdsGT (by norm_num)
-  filter_upwards [h1] with h hh
-  rw [Real.norm_eq_abs]
-  exact hbound h hh.1 hh.2.le
+          ∑ i, ‖covD A Φ DΦ x (rv k) i 0‖ ^ 2) := by
+    have hA1 : scalarDensity U Φ x toll m h = T / 16 * ∑ k ∈ D4Gauge.roots,
+        (∑ i, ‖(U x (rv k) h * Φ (x + h • rv k) - Φ x : Col N) i 0‖ ^ 2) / h ^ 2 := by
+      rw [scalarDensity, Finset.mul_sum, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun k _ => by simp only [T]; ring
+    have hA2 : scalarTarget A Φ DΦ x toll m =
+        T / 16 * ∑ k ∈ D4Gauge.roots, ∑ i, ‖covD A Φ DΦ x (rv k) i 0‖ ^ 2 := by
+      rw [scalarTarget, hmom]; ring
+    rw [hA1, hA2, ← mul_sub, ← Finset.sum_sub_distrib]
+  rw [e, show |T| / 16 = |T / 16| by rw [abs_div]; norm_num]
+  exact abs_weighted_sum_le _ _ _ _ _ fun k _ => hroot k
+
+/-- **Scalar continuum limit.** For a `C^{1,1}` connection and column field, with links
+cubically consistent at `x`, the event-priced scalar density converges to
+`(3/4)·toll·m · Σ_μ ‖(∂_μ + A_μ)Φ(x)‖²`. -/
+theorem scalar_limit {A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ}
+    {DA : V → V →L[ℝ] (V →L[ℝ] Matrix (Fin N) (Fin N) ℂ)} {x : V} {L K : ℝ}
+    (hA : ∀ y, HasFDerivAt A (DA y) y) (hL0 : 0 ≤ L)
+    (hL : ∀ y, ‖DA y - DA x‖ ≤ L * ‖y - x‖)
+    {Φ : V → Col N} {DΦ : V → V →L[ℝ] Col N} {LΦ : ℝ}
+    (hΦ : ∀ y, HasFDerivAt Φ (DΦ y) y) (hLΦ0 : 0 ≤ LΦ)
+    (hLΦ : ∀ y, ‖DΦ y - DΦ x‖ ≤ LΦ * ‖y - x‖)
+    (U : V → V → ℝ → Matrix (Fin N) (Fin N) ℂ) (hK : 0 ≤ K) (hc : CubicConsistent U A x K)
+    (toll : ℝ) (m : ℕ) :
+    Filter.Tendsto (fun h => scalarDensity U Φ x toll m h) (nhdsWithin 0 (Set.Ioi 0))
+      (nhds (3 / 4 * (toll * m) * ∑ μ, ∑ i, ‖covD A Φ DΦ x (basis μ) i 0‖ ^ 2)) := by
+  simpa [scalarTarget] using tendsto_of_linear_bound
+    (scalar_bound hA hL0 hL hΦ hLΦ0 hLΦ U hK hc toll m)
 
 /-- The covariant derivative is linear in the field. -/
 lemma covD_smul (A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ) (Φ : V → Col N)

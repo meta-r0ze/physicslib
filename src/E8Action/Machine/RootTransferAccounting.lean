@@ -149,7 +149,7 @@ theorem transfer_not_unitary (e : Equiv.Perm n) (he : Function.Involutive e)
     (a : n) (ha : e a ≠ a) (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2) :
     RootTransferPhase.transfer e p ∉ unitary (Matrix n n ℂ) := by
   intro hu
-  have h := congrArg Complex.re (CommonResponse.unitary_nsq _ hu (oddVector e a))
+  have h := congrArg Complex.re (PersistenceMechanics.UnitaryPillars.unitary_inner _ hu (oddVector e a))
   change CommonResponse.nsq (RootTransferPhase.transfer e p *ᵥ oddVector e a) =
       CommonResponse.nsq (oddVector e a) at h
   rw [odd_transfer e he, ControllerHamiltonian.nsq_smul, odd_population e a ha] at h

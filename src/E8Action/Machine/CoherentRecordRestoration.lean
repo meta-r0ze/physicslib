@@ -48,7 +48,7 @@ theorem exchange_action (live record : n → ℂ) :
 
 theorem norm_preserved (ψ : n ⊕ n → ℂ) :
     CommonResponse.nsq (exchange *ᵥ ψ) = CommonResponse.nsq ψ :=
-  congrArg Complex.re (CommonResponse.unitary_nsq _ exchange_unitary ψ)
+  congrArg Complex.re (PersistenceMechanics.UnitaryPillars.unitary_inner _ exchange_unitary ψ)
 
 /-- Every amplitude is restored; every input distinction is retained coherently. -/
 theorem prepared_repair (reference input : n → ℂ) :

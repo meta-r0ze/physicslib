@@ -195,20 +195,7 @@ theorem triangle_ref {A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ}
       |(trace (Eᴴ * (1 - holonomy U x (rv p.1) (rv p.2) h) * E)).re / h ^ 4 -
         (∑ i, ∑ k, ‖(curvature A DA x (rv p.1) (rv p.2) * E : Matrix (Fin N) (Fin r) ℂ) i k‖ ^ 2) / 8|
         ≤ C * h := by
-  have ha := rv_norm p.1
-  have hb := rv_norm p.2
-  have hba : ‖rv p.2 - rv p.1‖ ≤ 2 := (norm_sub_le _ _).trans (by linarith)
-  obtain ⟨Cs, hCs, hs⟩ := triangle_stability hA hL0 hL hskew (rv p.1) (rv p.2) hK
-    (fun h => U x (rv p.1) h) (fun h => U (x + h • rv p.1) (rv p.2 - rv p.1) h)
-    (fun h => (U x (rv p.2) h)ᴴ)
-    (fun h => ⟨hU _ _ _, hU _ _ _, Unitary.star_mem (hU _ _ _)⟩)
-    (fun h hh h1 => hc _ _ h hh h1 (by simp) (by linarith))
-    (fun h hh h1 => hc _ _ h hh h1 (by
-      rw [add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos hh]
-      nlinarith [norm_nonneg (rv p.1)]) hba)
-    (fun h hh h1 => by
-      rw [← reverse_eq hskew, ← conjTranspose_sub, Matrix.l2_opNorm_conjTranspose]
-      exact hc _ _ h hh h1 (by simp) (by linarith))
+  obtain ⟨Cs, hCs, hs⟩ := holonomy_stability hA hL0 hL hskew U hU hK hc p
   obtain ⟨C0, hC0, hexp⟩ := triangle_expand hA hL0 hL (rv p.1) (rv p.2)
   set F := curvature A DA x (rv p.1) (rv p.2)
   set F' : Matrix (Fin N) (Fin N) ℂ := (1 / 2 : ℝ) • F
@@ -297,43 +284,21 @@ theorem ref_limit {A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ}
                 ‖(fieldStrength A DA x μ ν * E : Matrix (Fin N) (Fin r) ℂ) i k‖ ^ 2 :=
                 Finset.sum_comm
             _ = _ := Finset.sum_congr rfl fun μ _ => Finset.sum_comm
-  have hbound : ∀ h, 0 < h → h ≤ 1 → |refDensity U x E toll m W h -
-      β / 2 * ∑ μ, ∑ ν, ∑ i, ∑ k,
-        ‖(fieldStrength A DA x μ ν * E : Matrix (Fin N) (Fin r) ℂ) i k‖ ^ 2| ≤
-      (|β| / 12 * ∑ p ∈ D4Gauge.tri, C p) * h := by
-    intro h hh h1
-    have e : refDensity U x E toll m W h - β / 2 * ∑ μ, ∑ ν, ∑ i, ∑ k,
-        ‖(fieldStrength A DA x μ ν * E : Matrix (Fin N) (Fin r) ℂ) i k‖ ^ 2 =
-        (β / 12) * ∑ p ∈ D4Gauge.tri,
-          ((trace (Eᴴ * (1 - holonomy U x (rv p.1) (rv p.2) h) * E)).re / h ^ 4 -
-            (∑ i, ∑ k, ‖(curvature A DA x (rv p.1) (rv p.2) * E :
-              Matrix (Fin N) (Fin r) ℂ) i k‖ ^ 2) / 8) := by
-      have hs8 : ∑ p ∈ D4Gauge.tri, (∑ i, ∑ k, ‖(curvature A DA x (rv p.1) (rv p.2) * E :
-            Matrix (Fin N) (Fin r) ℂ) i k‖ ^ 2) / 8 =
-          (∑ p ∈ D4Gauge.tri, ∑ i, ∑ k, ‖(curvature A DA x (rv p.1) (rv p.2) * E :
-            Matrix (Fin N) (Fin r) ℂ) i k‖ ^ 2) / 8 := (Finset.sum_div _ _ _).symm
-      rw [ref_density_eq U hU x E hE, Finset.sum_sub_distrib, hs8, hsum]
-      ring
-    rw [e, abs_mul, show |β / 12| = |β| / 12 by rw [abs_div]; norm_num]
-    have hs : |∑ p ∈ D4Gauge.tri,
+  refine tendsto_of_linear_bound (C := |β / 12| * ∑ p ∈ D4Gauge.tri, C p) fun h hh h1 => ?_
+  have e : refDensity U x E toll m W h - β / 2 * ∑ μ, ∑ ν, ∑ i, ∑ k,
+      ‖(fieldStrength A DA x μ ν * E : Matrix (Fin N) (Fin r) ℂ) i k‖ ^ 2 =
+      (β / 12) * ∑ p ∈ D4Gauge.tri,
         ((trace (Eᴴ * (1 - holonomy U x (rv p.1) (rv p.2) h) * E)).re / h ^ 4 -
           (∑ i, ∑ k, ‖(curvature A DA x (rv p.1) (rv p.2) * E :
-            Matrix (Fin N) (Fin r) ℂ) i k‖ ^ 2) / 8)| ≤ (∑ p ∈ D4Gauge.tri, C p) * h := by
-      rw [Finset.sum_mul]
-      exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun p _ => hCb p h hh h1)
-    calc |β| / 12 * |_| ≤ |β| / 12 * ((∑ p ∈ D4Gauge.tri, C p) * h) := by gcongr
-      _ = _ := by ring
-  set Ct := |β| / 12 * ∑ p ∈ D4Gauge.tri, C p
-  have hCt : Filter.Tendsto (fun h : ℝ => Ct * h) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
-    have hcont : Continuous (fun h : ℝ => Ct * h) := by fun_prop
-    have := (hcont.tendsto (0 : ℝ)).mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))
-    simpa using this
-  rw [tendsto_iff_norm_sub_tendsto_zero]
-  refine squeeze_zero' (Filter.Eventually.of_forall fun _ => norm_nonneg _) ?_ hCt
-  have h1 : Set.Ioo (0 : ℝ) 1 ∈ nhdsWithin (0 : ℝ) (Set.Ioi 0) := Ioo_mem_nhdsGT (by norm_num)
-  filter_upwards [h1] with h hh
-  rw [Real.norm_eq_abs]
-  exact hbound h hh.1 hh.2.le
+            Matrix (Fin N) (Fin r) ℂ) i k‖ ^ 2) / 8) := by
+    have hs8 : ∑ p ∈ D4Gauge.tri, (∑ i, ∑ k, ‖(curvature A DA x (rv p.1) (rv p.2) * E :
+          Matrix (Fin N) (Fin r) ℂ) i k‖ ^ 2) / 8 =
+        (∑ p ∈ D4Gauge.tri, ∑ i, ∑ k, ‖(curvature A DA x (rv p.1) (rv p.2) * E :
+          Matrix (Fin N) (Fin r) ℂ) i k‖ ^ 2) / 8 := (Finset.sum_div _ _ _).symm
+    rw [ref_density_eq U hU x E hE, Finset.sum_sub_distrib, hs8, hsum]
+    ring
+  rw [e]
+  exact abs_weighted_sum_le _ _ _ _ _ fun p _ => hCb p h hh h1
 
 /-- **Reference stiffness in generator components.** If `tr(Eᴴ Tᵃ Tᵇ E) = κ_R δᵃᵇ`, then
 `‖(g Σ_a f_a i Tᵃ) E‖²_F = κ_R g² Σ_a f_a²`. -/

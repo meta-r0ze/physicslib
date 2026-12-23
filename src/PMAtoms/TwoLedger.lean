@@ -91,11 +91,6 @@ theorem mirror_h3_he3 :
   simp [chargeTerm_one, chargeTerm_two]
   ring
 
-/-- The mirror difference is exactly the free neutron−proton−electron gap. -/
-theorem mirror_is_free :
-    nuclearMass 1 2 - nuclearMass 2 1 = neutron - proton - 1 :=
-  mirror_h3_he3
-
 /-- The cap is inactive for H-3. -/
 theorem cappedLineCounts_h3 : cappedLineCounts 1 2 = lineCounts 1 2 := by
   decide

@@ -39,12 +39,6 @@ theorem typed_class_support (j : Fin 3) (r : ℂ) {c d : Fin 3} (h : c≠d)
     typedWilson r ⟨c,v⟩ ⟨d,w⟩=0 ∧ typedLinks j ⟨c,v⟩ ⟨d,w⟩=0 :=
   ⟨wilson_cross_class_zero r h v w,link_cross_class_zero j h v w⟩
 
-/-- The retained reference fixes the existing key action. It selects no
-wall-incidence convention or charge for an Economy kernel. -/
-theorem retained_reference {reverse : Bool} (w : fullGroup reverse)
-    (h : internalClass (w.val.val referenceWeight)=internalClass referenceWeight) :
-    generationAction w=1 := reference_class_fixes_generations w h
-
 /-- Catalogue charge is indexed by its channel; the generation coordinate does
 not distinguish charge and its three values do not determine the channel. -/
 theorem charge_independent_of_key (g h : E8Substrate.Generation) (c : E8Constants.PacketGaugeActions.Channels) :

@@ -30,10 +30,6 @@ def neutronCube : Nat := 3
 /-- Neutron cutoff in `m_e` units, near the endpoint `m_n − m_p`. -/
 def neutronCutoff : ℝ := 253 / 100
 
-theorem neutronCube_minimal : ¬ (∃ v, cubeInterior 2 v) := by
-  rw [cube_interior_iff]
-  norm_num
-
 /-- Finite spectral fraction for the minimal cube and neutron cutoff. -/
 def neutronSpectralFraction : ℝ :=
   betaSpectralRateCutoff 1 1 neutronCube neutronCutoff

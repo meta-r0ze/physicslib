@@ -22,7 +22,7 @@ saturation, thermodynamic and primordial arguments. It builds on Papers I–V.
   spectrum needs initial data.
 - **Persistence selection (reused).** `PersistenceSelection` states the cosmology-
   facing corollaries of `PersistenceMechanics.Selection`
-  (`higher_rate_vanishes`, `least_rate_takes_over`, `uniform_law_selected`):
+  (`higher_rate_vanishes`, `least_rate_takes_over`, `LawSelection.selected_uniform_average`):
   among an explicit option family, the least-cost/persistent member survives.
 - **Finite capacity.** `InformationCapacity`: a saturated finite register cannot
   injectively encode a fresh independent label without extra capacity.

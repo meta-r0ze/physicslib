@@ -12,7 +12,7 @@ if a sector's `W` refreshes read the orthonormal reference states `E`, the event
 density converges to `(toll·m·W/(4r)) Σ‖F E‖²_F`, and in generator components this is the
 reference trace `κ_R = tr(Eᴴ TᵃTᵃ E)` times `g²`.
 
-* `canonical_ref_iff`: the reference-sampled limit is canonical exactly when
+* `GaugeGroupFactor.canonical_iff`: the reference-sampled limit is canonical exactly when
   `g² = r/(κ_R·toll·m·W)`.
 * `doublet_weak_trace`, `doublet_hyper_trace`: on the lepton doublet (`r = 2`, `E = 1`) the
   weak generators `σᵃ/2` have `tr(TᵃTᵇ) = δᵃᵇ/2` and `Y/2 = −1/2` has `tr = 1/2`; these are
@@ -35,12 +35,6 @@ noncomputable section
 namespace E8Constants.ReferenceStiffness
 open Matrix E8Action VaryingFields LinkConsistency ReferenceSampling
 open scoped Matrix.Norms.L2Operator
-
-/-- **Canonical normalization for a reference-sampled sector.** -/
-theorem canonical_ref_iff {r : ℕ} {toll κ W g : ℝ} {m : ℕ} (hr : 0 < r) (ht : 0 < toll)
-    (hm : 0 < m) (hκ : 0 < κ) (hW : 0 < W) (hg : g ≠ 0) :
-    (toll * m * W / (2 * r) / 2) * (κ * g ^ 2) = 1 / 4 ↔ g ^ 2 = r / (κ * toll * m * W) :=
-  GaugeGroupFactor.canonical_iff (N := r) hr ht hm hκ hW hg
 
 /-! ## The lepton doublet -/
 

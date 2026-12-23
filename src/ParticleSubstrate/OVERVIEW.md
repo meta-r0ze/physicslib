@@ -56,7 +56,7 @@ Check the second vector before applying a root-stabilizer statement.
 | Object | Result | Lean |
 | --- | --- | --- |
 | Ambient group | Root reflections act as lattice isometries | `ClockSymmetry.Weyl`, `weyl_norm` |
-| Clock-silent reflections | Reflection in a root that reads zero (22 roots) keeps every clock reading | `ClockSymmetry.reflection_preserves_clockReading`, `clock_silent_root_count` |
+| Clock-silent reflections | Reflection in a root that reads zero (22 roots) keeps every clock reading | `ClockSymmetry.reflection_preserves_clockReading`, `ClockRing.silent_roots` |
 | Ten aligned placements | Each is the certified placement moved by a word of silent reflections; all aligned and distinct; no other aligned placement exists (all 960 aligned A3-chain + completing-root tuples have one of the ten internal D4s) | `ClockSymmetry.placementWords`, `moved_placements_aligned`, `moved_placements_distinct`, `aligned_placements_are_ten` |
 | G+ | Keep both D4 factors, fix `cu` | `Gplus`, `projector_sectors` |
 | G+- | Fix `cu` up to sign | `Gpm` |
@@ -405,7 +405,7 @@ No physical instance is asserted.
 | --- | --- | --- | --- |
 | Capacity | Rest-phase demand <= pi*Delta per line | `SectorPillarsCPG.capacity_is_generic`, `excess_needs_lines` | Derived budget; occupied lines open |
 | Protocol | Unitary locking of both wall components | E8Action `RestProtocol.restProtocol_coherent`, `nonzero_energy_both_walls`, `noHop_unlocks` | Closed at rest (`rest_record_persists`); `single_wall_reference_counterexample` at zero energy |
-| Governor | Unit norm gain; restricted crossings; gapped doublers | E8Action `RestProtocol.split_update_governor`, `restRecord`; `fixed_doubler_restriction` | Feedback read as the amplitude norm |
+| Governor | Unit norm gain; restricted crossings; gapped doublers | E8Action `RestProtocol.split_update_governor`, `restRecord`; `FixedWalk.fixed_doublers_gapped` | Feedback read as the amplitude norm |
 | Toll | Registered tick duration; alpha per node leg | `SectorToll.duration_floor`, `registered_not_zeno`, `calibrated_leg_price`; `PersistenceMechanics.TickRegistration` | Registration settled: distinct (type, landing) steps per tick |
 | Map | Record correction toward the reference | `ColourMap.physical_map_necessary`, `no_signal_not_persistent`, `vacuum_reference_not_persistent`, `lone_colour_not_persistent` | No partner, no gauge-invariant colour readout, no Map; the drift is `UncorrectedWander`'s; `stabilizer_not_readout_blind` |
 | Margin | Energy release to a cheaper final; an open channel leaves no room | Decay `SectorStability`, `MuonTransition.open_channel_not_persists`; E8Action `HandoffUpdate.Split.open_channel_drains` | Record thresholds from ParticleAction `CatalogueSelection` |

@@ -125,9 +125,6 @@ def lightEnergy (v : Fin 3 → ℝ) (δ : ℝ) : ℝ :=
 def heavyEnergy (v : Fin 3 → ℝ) (δ : ℝ) : ℝ :=
   Real.sqrt (ConcreteSpectrum.lineNorm v+(DetuningGap.lightGap δ+1)^2)
 
-lemma kinetic_nonneg (v : Fin 3 → ℝ) : 0 ≤ ConcreteSpectrum.lineNorm v :=
-  ConcreteSpectrum.lineNorm_nonneg v
-
 /-- Positive and negative energies on either nonzero branch each occur twice. -/
 theorem signed_multiplicity (v : Fin 3 → ℝ) (δ e : ℝ) (he : e ≠ 0)
     (hbranch : e^2=ConcreteSpectrum.lineNorm v+(DetuningGap.lightGap δ)^2 ∨
@@ -148,7 +145,7 @@ theorem signed_multiplicity (v : Fin 3 → ℝ) (δ e : ℝ) (he : e ≠ 0)
 theorem energy_order (v : Fin 3 → ℝ) (δ : ℝ) :
     0 ≤ lightEnergy v δ ∧ lightEnergy v δ < heavyEnergy v δ := by
   refine ⟨Real.sqrt_nonneg _, ?_⟩
-  exact Real.sqrt_lt_sqrt (add_nonneg (kinetic_nonneg v) (sq_nonneg _))
+  exact Real.sqrt_lt_sqrt (add_nonneg (E8Action.ConcreteSpectrum.lineNorm_nonneg v) (sq_nonneg _))
     (ConcreteSpectrum.branches_distinct _ _)
 
 /-- At the origin there are four zero roots, two +1 roots and two -1 roots. -/

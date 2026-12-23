@@ -8,7 +8,7 @@ import E8Action.Machine.RecordTransport
 refresh), and `ChainCouplings.mean_read_strong_factor` shows the mean read misses the strong ratio
 by `3/2`. Here the summed read follows from two facts.
 
-* `exact_refresh_needs_records`: by `RecordTransport.history_packet_bound`, a conservative linear
+* `RecordTransport.history_packet_bound`: a conservative linear
   refresh that exactly restores `r` independent reference states keeps at least `r` records. Each
   record is one read of one state. So a refresh reading one sampled state (one record) is not
   exact when `r ≥ 2` (`sampled_not_exact`).
@@ -27,18 +27,12 @@ noncomputable section
 namespace E8Action.ReadoutAdditivity
 open Matrix CommonResponse ReferenceSampling SummedReference
 
-/-- **Exact refresh of `r` states needs `r` records.** -/
-theorem exact_refresh_needs_records {n : Type*} [Fintype n] [Nonempty n] (r R : ℕ)
-    (P : ((Fin r → n → ℂ) × (Fin R → n → ℂ)) →ₗ[ℂ] ((Fin r → n → ℂ) × (Fin R → n → ℂ)))
-    (hP : Function.Injective P) (hreset : ∀ inputs, (P (inputs, 0)).1 = 0) : r ≤ R :=
-  RecordTransport.history_packet_bound r R P hP hreset
-
 /-- **A one-record (sampled) read cannot refresh two or more states exactly.** -/
 theorem sampled_not_exact {n : Type*} [Fintype n] [Nonempty n] (r : ℕ) (hr : 2 ≤ r)
     (P : ((Fin r → n → ℂ) × (Fin 1 → n → ℂ)) →ₗ[ℂ] ((Fin r → n → ℂ) × (Fin 1 → n → ℂ)))
     (hP : Function.Injective P) : ¬ ∀ inputs, (P (inputs, 0)).1 = 0 := by
   intro h
-  have := exact_refresh_needs_records r 1 P hP h
+  have := E8Action.RecordTransport.history_packet_bound r 1 P hP h
   omega
 
 /-- **Additive event pricing is the sum of single-state flags.** -/

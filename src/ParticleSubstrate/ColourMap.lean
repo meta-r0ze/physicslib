@@ -85,7 +85,7 @@ theorem no_signal_not_persistent {Signal : Type*} (r : ReferenceRecord E Signal 
  have hc (t : ℕ) : (r.model p).mapGain *
      (((r.model p).trace t).record - (r.model p).reference) = 0 := by
   rw [r.correction_eq, hs, r.correction_zero]
- obtain ⟨t, ht⟩ := Pillars.dissolution
+ obtain ⟨t, ht⟩ := PersistenceMechanics.Pillars.drift_unbounded
    (x := fun t => ((r.model p).trace t).record) (r.model p).drift_pos
    (fun t => by rw [(r.model p).record_step, hc]; ring)
    ((r.model p).reference + (r.model p).recordBound)
@@ -196,7 +196,7 @@ theorem vacuum_reference_not_persistent {Signal : Type*} (r : ReferenceRecord E 
 The substrate's gauge fluctuations rotate colour by arbitrarily small angles, and with no colour
 reference every orientation costs the same. An isolated record that holds one colour orientation
 (viable set `{c}` in the colour angle) is left by every such rotation: it has no Margin and does
-not persist (`held_colour_not_persists`, `PillarNecessity.point_viable_not_persists`). This uses no
+not persist (`PillarNecessity.point_viable_not_persists`, `PillarNecessity.point_viable_not_persists`). This uses no
 drift. `symmetric_move_free`: under an update that commutes with colour, a colour rotation keeps
 the energy, so every orientation costs the same; a singlet is the state every colour generator fixes
 (`E8Constants.ReferenceStabilizer.Fixes`), a non-singlet is moved. Its reading: a non-singlet's
@@ -204,11 +204,6 @@ record is its colour orientation. Without that reading: an uncorrected colour an
 irrational step per tick leaves any set of angles that misses an arc
 (`PersistenceMechanics.UncorrectedWander.uncorrected_angle_not_persists`); so either the record's
 viable set contains every orientation (its identity reads no colour) or it does not persist. -/
-
-/-- **An isolated record holding one colour orientation does not persist.** -/
-theorem held_colour_not_persists (m : PillarNecessity.Model ℝ P) (c : ℝ) (hv : m.viable = {c})
-    (h0 : (m.trace 0).position = c) : ¬ PillarNecessity.Persists m :=
-  PillarNecessity.point_viable_not_persists m c hv h0
 
 /-- **A symmetry move costs nothing**: for an update symmetric under a unitary `U` (colour is
 unbroken), the rotated state has the same energy. So with no colour reference every colour

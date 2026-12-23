@@ -22,7 +22,7 @@ Within one orientation convention
   is generation `g` on wall `false`.
 * `composite_shift_then_cross`: shift wall `true` from `g + 1` to `g − 1` (landing in generation
   `g + 1`), then cross class `g − 1`; again generation `g` on wall `false`.
-* `composite_carrier_is_label`: in both orders the carrier's class change is
+* `GenerationOrientation.type_label`: in both orders the carrier's class change is
   `e (g + 1) + e (g − 1) = e g`, the generation's own label, the insertion `E8Action.LabelInsertion`
   requires (`bilinear_gap`). The intermediate is another generation, so the composite is second
   order.
@@ -55,11 +55,6 @@ theorem composite_cross_then_shift : ∀ g : Fin 3,
 `g − 1` lands in generation `g`. -/
 theorem composite_shift_then_cross : ∀ g : Fin 3,
     omitted true (g - 1) = g + 1 ∧ g + 1 ≠ g ∧ omitted false (g - 1) = g := by decide
-
-/-- **The carrier's class is the generation's own label**, in either order. -/
-theorem composite_carrier_is_label : ∀ e : Fin 3 → E8Substrate.Glue, Good e → ∀ g : Fin 3,
-    e (g + 1) + e (g - 1) = e g := by
-  decide +kernel
 
 /-- **Single-wall class arithmetic**: on wall `true` the modes of generations `h` and `h + 1` have
 classes `e (h + 1)` and `e (h + 2)`; the move between them changes the class by `e h`. -/

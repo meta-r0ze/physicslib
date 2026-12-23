@@ -64,7 +64,7 @@ theorem population_preserved [Fintype X] (e : Equiv.Perm X) (L : X → Matrix n 
     (hL : ∀ x, L x ∈ unitary (Matrix n n ℂ)) (ψ : X → Packet n) :
     (∑ x, CommonResponse.nsq (transport e L ψ x)) = ∑ x, CommonResponse.nsq (ψ x) := by
   have h (x : X) : CommonResponse.nsq (transport e L ψ x) = CommonResponse.nsq (ψ (e x)) :=
-    congrArg Complex.re (CommonResponse.unitary_nsq _ (hL x) _)
+    congrArg Complex.re (PersistenceMechanics.UnitaryPillars.unitary_inner _ (hL x) _)
   simp_rw [h]
   exact Equiv.sum_comp e (fun x : X => CommonResponse.nsq (ψ x))
 

@@ -1,12 +1,13 @@
 import E8Constants.ReferenceEconomy
 import E8Constants.VacuumWeight
+import E8Action.FiniteRestorationBridge
 
 /-!
 # Closures by persistence
 
 Five questions left by the reference chain, each answered by asking what persists.
 
-**Exact restoration, from Finiteness (partial).** `finite_restorer_exact`: on a finite state space
+**Exact restoration, from Finiteness (partial).** `FiniteRestorationBridge.finite_convergence_exact`: on a finite state space
 with the discrete topology, a restorer under which every state converges to the reference state
 reaches it exactly, after one uniform number of updates. Such a map is not reversible
 (`reversible_cannot_collapse`): it needs records or an environment. The bridge to the
@@ -47,18 +48,6 @@ architecture inputs.
 noncomputable section
 namespace E8Constants.PersistenceClosures
 open Filter Topology
-
-/-- **On a finite substrate, a convergent restorer is exact.** -/
-theorem finite_restorer_exact {S : Type*} [Finite S] [TopologicalSpace S] [DiscreteTopology S]
-    (f : S → S) (p : S) (hconv : ∀ x, Tendsto (fun n => f^[n] x) atTop (𝓝 p)) :
-    ∃ N, ∀ n ≥ N, ∀ x, f^[n] x = p := by
-  have h : ∀ x, ∀ᶠ n in atTop, f^[n] x = p := fun x => by
-    have := hconv x
-    rw [nhds_discrete, tendsto_pure] at this
-    exact this
-  have hall : ∀ᶠ n in atTop, ∀ x, f^[n] x = p := eventually_all.mpr h
-  obtain ⟨N, hN⟩ := eventually_atTop.mp hall
-  exact ⟨N, hN⟩
 
 /-- **A phase-invariant pairing has opposite charges.** -/
 theorem invariant_iff (a b : ℝ) :
@@ -135,7 +124,7 @@ theorem abs_not_unique :
 /-- **A reversible closed update cannot restore every state to one.** If `f` is injective and
 some iterate sends every state to `p`, the state space has one element. Exact restoration of a
 displaced reference therefore needs records or an environment outside the restored subsystem;
-`finite_restorer_exact` applies to that open map; its link to the linear restorer is
+`FiniteRestorationBridge.finite_convergence_exact` applies to that open map; its link to the linear restorer is
 `E8Action.FiniteRestorationBridge.finite_restoration_gain_trace` (given the encoding law). -/
 theorem reversible_cannot_collapse {S : Type*} (f : S → S) (hf : Function.Injective f) (p : S)
     (N : ℕ) (hN : ∀ x, f^[N] x = p) (x y : S) : x = y :=

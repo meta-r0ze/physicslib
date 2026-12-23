@@ -21,7 +21,7 @@ from the actual Paper II/III constructions, not an invented toy.
   `2/3, -1/3, 0, -1`.
 * `protocols_attained` — all four base protocols and the sterile vacancy are
   realized.
-* `tier_ladder_exists` — four geometric tiers (point, 1D, 2D, 3D).
+* `ProtocolDynamics.tier_card` — four geometric tiers (point, 1D, 2D, 3D).
 
 This is an *existence* ledger: it does not assert that these are the physical
 particles. That identification is the paper's proposed correspondence.
@@ -95,10 +95,6 @@ theorem protocols_attained :
   · exact ⟨.inr (.inr (.inl (0 : Fin 2))), by decide⟩
   · exact ⟨.inr (.inr (.inr (0 : Fin 2))), by decide⟩
 
-/-- Four geometric tiers (point, 1D, 2D, 3D). -/
-theorem tier_ladder_exists : Fintype.card ProtocolDynamics.Tier = 4 :=
-  ProtocolDynamics.tier_card
-
 /-! ## The bundled ledger -/
 
 /-- **The substrate has every component Paper V identifies.** One conjunction
@@ -120,6 +116,6 @@ theorem substrate_has_components :
   ⟨chirality_exists, chiral_sector_dim_two, colour_axes_exist,
    colour_generator_exists, charge_values_attained.2.2.2,
    protocols_attained.1, protocols_attained.2.1, protocols_attained.2.2.1,
-   protocols_attained.2.2.2.1, protocols_attained.2.2.2.2, tier_ladder_exists⟩
+   protocols_attained.2.2.2.1, protocols_attained.2.2.2.2, ParticleAction.ProtocolDynamics.tier_card⟩
 
 end ParticleAction.SubstrateLedger

@@ -47,12 +47,6 @@ theorem interfaceFactor_sigma :
   rw [interfaceFactor_alpha, E8Substrate.E8Values.sigma_eq]
   ring
 
-/-- Exact repair supplies the linear, non-iterated form. -/
-theorem exact_repair_linear {Dsp T : Type*} [AddGroup Dsp] (prepare : Dsp → T) (run : T → T)
-    (observe : T → Dsp) (hexact : ∀ d, observe (run (prepare d)) = 0) :
-    (fun d => d - observe (run (prepare d))) = id :=
-  VevReadout.exact_net_is_identity prepare run observe hexact
-
 /-- Conditional correction under the one-repair-per-mode law. -/
 theorem substrate_deltaR_eq : InterfaceCorrection.deltaR (interfaceFactor E8Substrate.causalCoupling) =
     InterfaceWeightWindow.deltaRWeight 5 := by

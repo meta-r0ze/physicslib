@@ -9,7 +9,7 @@ noncomputable section
 namespace HadronConstants.CompositeMasses
 open ParticleAction E8Substrate E8Substrate.E8Values
 open HadronSubstrate HadronSubstrate.Units HadronAction.HadronForm CompositeTemplate
-export ParticleAction.SharedUnits (me hbarc pi_b a_b g_b)
+export ParticleAction.SharedUnits (me hbarc pi_b a_b)
 
 def proton : ℝ := row Composite.proton
 def neutron : ℝ := row Composite.neutron
@@ -39,21 +39,21 @@ theorem pion0_pos : 0 < pion0 := by
   reduce_mass
   simp only [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
     E8Substrate.E8Values.nu_eq]
-  have hg := g_b
+  have hg := E8Substrate.geometricIndex_bounds
   linarith
 
 theorem kaon0_pos : 0 < kaon0 := by
   reduce_mass
   simp only [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
     E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.D_eq]
-  have hg := g_b; have hp := pi_b
+  have hg := E8Substrate.geometricIndex_bounds; have hp := pi_b
   linarith
 
 theorem kaonPlus_pos : 0 < kaonPlus := by
   reduce_mass
   simp only [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
     E8Substrate.E8Values.D_eq]
-  have hg := g_b; have hp := pi_b; have ha := a_b
+  have hg := E8Substrate.geometricIndex_bounds; have hp := pi_b; have ha := a_b
   have hs : (0.7071067811 : ℝ) < 1 / Real.sqrt 2 ∧ 1 / Real.sqrt 2 < 0.7071067812 := by
     have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
     have hpos := Real.sqrt_pos.mpr (show (0 : ℝ) < 2 by norm_num)
@@ -77,7 +77,7 @@ theorem neutron_value : 1838.6836620 < neutron ∧ neutron < 1838.6836621 := by
   constructor <;> nlinarith [hp.1, hp.2]
 
 theorem kaonPlus_value : (966 : ℝ) < kaonPlus ∧ kaonPlus < (967 : ℝ) := by
-  have hg := g_b; have hp := pi_b; have ha := a_b
+  have hg := E8Substrate.geometricIndex_bounds; have hp := pi_b; have ha := a_b
   have hs : (0.7071067811 : ℝ) < 1 / Real.sqrt 2 ∧ 1 / Real.sqrt 2 < 0.7071067812 := by
     have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
     have hpos := Real.sqrt_pos.mpr (show (0 : ℝ) < 2 by norm_num)
@@ -91,7 +91,7 @@ theorem kaonPlus_value : (966 : ℝ) < kaonPlus ∧ kaonPlus < (967 : ℝ) := by
 
 /-- Direct two-sided enclosure of the neutral pion in `m_e` units. -/
 theorem pion0_value : (264.1 : ℝ) < pion0 ∧ pion0 < (264.2 : ℝ) := by
-  have hg := g_b; have ha := a_b
+  have hg := E8Substrate.geometricIndex_bounds; have ha := a_b
   reduce_mass
   simp only [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
     E8Substrate.E8Values.nu_eq]
@@ -104,7 +104,7 @@ pull against the measurement. -/
 
 /-- E8 neutral pion in MeV: `134.97701…`. -/
 theorem pion0_mev_value : (134.977014 : ℝ) < pion0 * me ∧ pion0 * me < 134.977015 := by
-  have hg := g_b
+  have hg := E8Substrate.geometricIndex_bounds
   unfold me E8Substrate.SIUnits.electronMassMeV
   reduce_mass
   simp only [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
@@ -113,7 +113,7 @@ theorem pion0_mev_value : (134.977014 : ℝ) < pion0 * me ∧ pion0 * me < 134.9
 
 /-- The charged pion in `m_e` units. -/
 theorem pionPlus_value : (273.1 : ℝ) < pionPlus ∧ pionPlus < 273.2 := by
-  have hg := g_b; have ha := a_b
+  have hg := E8Substrate.geometricIndex_bounds; have ha := a_b
   reduce_mass
   simp only [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
     E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.D_eq]
@@ -121,7 +121,7 @@ theorem pionPlus_value : (273.1 : ℝ) < pionPlus ∧ pionPlus < 273.2 := by
 
 /-- E8 charged pion in MeV: `139.5704112…`. -/
 theorem pionPlus_mev_value : (139.570411 : ℝ) < pionPlus * me ∧ pionPlus * me < 139.570412 := by
-  have hg := g_b; have ha := a_b
+  have hg := E8Substrate.geometricIndex_bounds; have ha := a_b
   unfold me E8Substrate.SIUnits.electronMassMeV
   reduce_mass
   simp only [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
@@ -130,7 +130,7 @@ theorem pionPlus_mev_value : (139.570411 : ℝ) < pionPlus * me ∧ pionPlus * m
 
 /-- E8 neutral kaon in MeV: `497.61241…`. -/
 theorem kaon0_mev_value : (497.612411 : ℝ) < kaon0 * me ∧ kaon0 * me < 497.612412 := by
-  have hg := g_b; have hp := pi_b
+  have hg := E8Substrate.geometricIndex_bounds; have hp := pi_b
   unfold me E8Substrate.SIUnits.electronMassMeV
   reduce_mass
   simp only [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.D_eq,
@@ -140,7 +140,7 @@ theorem kaon0_mev_value : (497.612411 : ℝ) < kaon0 * me ∧ kaon0 * me < 497.6
 /-- E8 charged kaon in MeV: `493.67624…`. -/
 theorem kaonPlus_mev_value :
     (493.676245 : ℝ) < kaonPlus * me ∧ kaonPlus * me < 493.676246 := by
-  have hg := g_b; have hp := pi_b; have ha := a_b
+  have hg := E8Substrate.geometricIndex_bounds; have hp := pi_b; have ha := a_b
   have hs : (0.7071067811 : ℝ) < 1 / Real.sqrt 2 ∧ 1 / Real.sqrt 2 < 0.7071067812 := by
     have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
     have hpos := Real.sqrt_pos.mpr (show (0 : ℝ) < 2 by norm_num)

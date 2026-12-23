@@ -34,16 +34,13 @@ noncomputable section
 namespace ParticleTransfer.WolfensteinOctant
 open E8Substrate.E8Values FlavorInvariants
 
-/-- The solar value is the in-cycle share `π/10`. -/
-theorem solar_value : PMNS.sineSquared 0 = Real.pi / 10 := FlavorInvariants.solar_eq
-
 /-- **Lower octant: the solar mixing is below maximal.** `sin²θ₁₂ < 1/2`. -/
 theorem solar_lt_half : PMNS.sineSquared 0 < 1 / 2 := by
-  rw [solar_value]; linarith [Real.pi_lt_d2]
+  rw [ParticleTransfer.FlavorInvariants.solar_eq]; linarith [Real.pi_lt_d2]
 
 /-- **Above the diagonal point:** `1/4 < sin²θ₁₂`, so the octant is the first. -/
 theorem solar_gt_quarter : 1 / 4 < PMNS.sineSquared 0 := by
-  rw [solar_value]; linarith [Real.pi_gt_three]
+  rw [ParticleTransfer.FlavorInvariants.solar_eq]; linarith [Real.pi_gt_three]
 
 /-- **The solar angle is in the first octant**: `1/4 < sin²θ₁₂ < 1/2`, i.e. `5/2 < π < 5`. -/
 theorem solar_first_octant : 1 / 4 < PMNS.sineSquared 0 ∧ PMNS.sineSquared 0 < 1 / 2 :=

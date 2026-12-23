@@ -9,8 +9,8 @@ zero-momentum-transfer limit of W exchange with the charged-current vertex `(g/�
 
 * `exchange_rate_input`: the spin-averaged squared W-exchange amplitude at `q = 0` is Paper V's
   input `64 G² (p·k̄)(pₑ·k)`, with `G = √2 g²/(8 m_W²)`, in `MuonRate`'s real momentum convention.
-* `exchange_rate_fermi`: with `m_W² = g²v²/4`, `G = 1/(√2 v²)`.
-* `bases_exist`: the orthonormal kernel bases that the amplitude theorem assumes exist for every
+* `WeakVertex.exchange_fermi`: with `m_W² = g²v²/4`, `G = 1/(√2 v²)`.
+* `WeakVertex.basis_exists`: the orthonormal kernel bases that the amplitude theorem assumes exist for every
   momentum (`WeakVertex.basis_exists`).
 
 Still inputs: on-shell external states and their identification with substrate carriers, and
@@ -43,13 +43,5 @@ theorem exchange_rate_input (gw mW m mb : ℝ) (hm : mW ≠ 0) (pk pp pe pb : Fi
     hk0 hp0 he0 hb0 hk hp he hb bk bp be bb
   rw [mdot_cast, mdot_cast] at h
   exact_mod_cast h
-
-theorem exchange_rate_fermi (gw v mW : ℝ) (hg : gw ≠ 0) (hv : v ≠ 0)
-    (hm : mW ^ 2 = gw ^ 2 * v ^ 2 / 4) : WeakVertex.fermiG gw mW = 1 / (Real.sqrt 2 * v ^ 2) :=
-  WeakVertex.exchange_fermi gw v mW hg hv hm
-
-theorem bases_exist (p : Fin 4 → ℝ) (m : ℝ) :
-    ∃ (k : ℕ) (e : Fin k → Fin 4 → ℂ), AmplitudeTrace.Basis p m e :=
-  WeakVertex.basis_exists p m
 
 end ParticleTransitions.WExchangeRate

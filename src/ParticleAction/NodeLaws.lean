@@ -57,9 +57,6 @@ theorem hermitian_response (H : Matrix (Fin 3) (Fin 3) ℂ) (h : H.IsHermitian)
       t^2 * CommonResponse.nsq (H *ᵥ v)| ≤ HermitianTransport.coefficient h v * t^4 :=
   (Main.hermitian_action_response h v hv t ht).2.2.2.2
 
-theorem born_rows (U : Matrix (Fin 3) (Fin 3) ℂ) (hu : U * Uᴴ = 1) (g : Fin 3) :
-    ∑ j, NodeRecord.branchWeight U g j = 1 := NodeRecord.branch_weights_sum U hu g
-
 theorem born_columns (U : Matrix (Fin 3) (Fin 3) ℂ) (hu : Uᴴ * U = 1) (g : Fin 3) :
     ∑ j, NodeRecord.branchWeight U j g = 1 := by
   have h := NodeRecord.branch_weights_sum Uᴴ (by simpa using hu) g
@@ -139,12 +136,6 @@ theorem robust_fixed_iff (U : Matrix (Fin 3) (Fin 3) ℂ) (u : Fin 3 → ℂ) :
   simpa only [Matrix.sub_mulVec, Matrix.one_mulVec, sub_eq_zero,
     Matrix.sub_apply, Matrix.one_apply] using
     (PersistenceSelections.robust_iff (U - 1) u)
-
-/-- The Margin implication is already on Fin 3. Applying it requires identifying the
-node's exchange and its independent-phase disturbance contract, not a change of dimension. -/
-theorem robust_exchange (X : Matrix (Fin 3) (Fin 3) ℂ) (u : Fin 3 → ℂ) :
-    (∀ φ : Fin 3 → ℂ, (∀ c, ‖φ c‖ = 1) → X *ᵥ (fun c => φ c * u c) = 0) ↔
-      ∀ b c, u c ≠ 0 → X b c = 0 := PersistenceSelections.robust_iff X u
 
 /-- A zero-leg transfer is a path fact, not zero total response. -/
 theorem zero_leg_class : NodeBoundary.legs 0 = 0 := NodeBoundary.legs_values.1

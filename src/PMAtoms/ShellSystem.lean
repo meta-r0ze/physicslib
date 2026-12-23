@@ -292,17 +292,6 @@ addresses, card 334). -/
 def shellEmissionOverlap {ι : Type*} [Fintype ι] (ψ φ : HadronTransitions.BoundStateOverlap.Wavefunction ι) : ℂ :=
   HadronTransitions.BoundStateOverlap.overlap ψ φ
 
-/-- **The shell emission boundary is the Toll**: weight `emissionWeight = tollTerm`. -/
-theorem shellEmissionWeight_eq :
-    HadronSubstrate.TollGovernor.emissionWeight = E8Substrate.tollTerm E8Substrate.baseline := rfl
-
-theorem shellEmissionWeight_pos : 0 < HadronSubstrate.TollGovernor.emissionWeight :=
-  HadronSubstrate.TollGovernor.emissionWeight_pos
-
-theorem shellEmissionBoundary_card :
-    Fintype.card HadronSubstrate.TollGovernor.EmissionBoundary = 334 :=
-  HadronSubstrate.TollGovernor.emissionBoundary_card
-
 /-- The shell emission width: `Toll × |overlap|² × phase` — a single-particle de-excitation. -/
 noncomputable def shellEmissionWidth {ι : Type*} [Fintype ι]
     (ψ φ : HadronTransitions.BoundStateOverlap.Wavefunction ι) (phase : ℝ) : ℝ :=
@@ -313,7 +302,7 @@ theorem shellEmissionWidth_nonneg {ι : Type*} [Fintype ι]
     0 ≤ shellEmissionWidth ψ φ phase := by
   unfold shellEmissionWidth shellEmissionOverlap
   exact mul_nonneg
-    (mul_nonneg shellEmissionWeight_pos.le (Complex.normSq_nonneg _)) hphase
+    (mul_nonneg HadronSubstrate.TollGovernor.emissionWeight_pos.le (Complex.normSq_nonneg _)) hphase
 
 /-- **The shell de-excitation is the general rate form** `|T|²·phase` with `T = √Toll · overlap`. -/
 theorem shellEmissionWidth_eq_partialWidth {ι : Type*} [Fintype ι]
@@ -323,7 +312,7 @@ theorem shellEmissionWidth_eq_partialWidth {ι : Type*} [Fintype ι]
         shellEmissionOverlap ψ φ) * phase := by
   unfold shellEmissionWidth
   rw [Complex.normSq_mul, Complex.normSq_ofReal,
-    Real.mul_self_sqrt shellEmissionWeight_pos.le]
+    Real.mul_self_sqrt HadronSubstrate.TollGovernor.emissionWeight_pos.le]
 
 /-- The shell transition gap between two orbitals, in oscillator units (`orbitalCostZ` is `× 172`). -/
 noncomputable def shellTransitionGap (hi lo : NuclearOrbital) : ℝ :=

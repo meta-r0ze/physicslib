@@ -13,8 +13,8 @@ new theorem about the actual gauge actions.
 
 Three checked steps.
 
-1. **Gauge repairs preserve every packet's channel type** (`weak_type`,
-   `colour_type`, `repairRun_type`). Proved from the actual definitions in
+1. **Gauge repairs preserve every packet's channel type** (`CarrierReadoutOrbits.type_weak`,
+   `ColourRouting.type_invariant`, `repairRun_type`). Proved from the actual definitions in
    Paper III's `CarrierActions`: the weak action negates the left-sector
    carriers and fixes the right, and the colour action exchanges colour axes
    only. Neither changes axis-`0` membership, and `leftType`/`rightType`
@@ -246,16 +246,6 @@ theorem axis_root_moves_lepton (R : V4) (hR : R ∈ roots) (h0 : R 0 ≠ 0)
 
 /-! ## Step 1: the gauge repairs preserve the channel type -/
 
-/-- **The weak action preserves every packet's channel type.** It negates the
-left-sector carriers (preserving axis membership and hence `leftType`) and
-fixes the right sector. -/
-theorem weak_type : ∀ v : Packet, channelType (weak v) = channelType v := by decide +kernel
-
-/-- **The colour action preserves every packet's channel type.** It exchanges
-colour axes `1, 2, 3` only, so the lepton coordinate and the sign are kept. -/
-theorem colour_type : ∀ (a b : Fin 3) (v : Packet),
-    channelType ((colour a b) v) = channelType v := by decide +kernel
-
 /-- One letter of the admissible gauge-repair alphabet on packets. -/
 inductive RepairGen
   | weakG
@@ -280,8 +270,8 @@ theorem repairRun_type : ∀ (L : List RepairGen) (v : Packet),
     intro v
     have hstep : channelType (gaugeAct g (repairRun L v)) = channelType (repairRun L v) := by
       cases g with
-      | weakG => exact weak_type _
-      | colourG a b => exact colour_type a b _
+      | weakG => exact E8Constants.CarrierReadoutOrbits.type_weak _
+      | colourG a b => exact E8Constants.ColourRouting.type_invariant a b _
     rw [show repairRun (g :: L) v = gaugeAct g (repairRun L v) from rfl, hstep, ih]
 
 /-! ## Step 3: no type-preserving repair undoes a type-changing event -/
@@ -646,16 +636,6 @@ theorem dirac_survival_active_majana_unreachable
   have hr' : bl (carried (E (Sum.inl w))) = bl w := event_bl_left E r hr0 hE w
   rw [hl', hl, hr', hr]
   norm_num
-
-/-- **Under the maintenance contract, the sterile Majorana pairing is unreachable.**
-`colour_pair_stays` proves two right-sector colour-axis carriers stay at `B − L` sum `2/3`.
-`Majorana_bl` gives the sterile Majorana sum as `−2`; these cannot match. -/
-theorem dirac_survival_sterile_unreachable
-    (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)
-    (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inr v))) = E8Substrate.ChannelSymmetry.refl r (vector v))
-    (v w : Carrier 0) (hv : onLepton v = false) (hw : onLepton w = false) :
-    bl (carried (E (Sum.inr v))) + bl (carried (E (Sum.inr w))) = 2 / 3 := by
-  exact colour_pair_stays E r hr0 hE v w hv hw
 
 /-- **The Dirac-survival theorem: under the reference-maintenance contract,
 only the Dirac neutrino mass term survives.**

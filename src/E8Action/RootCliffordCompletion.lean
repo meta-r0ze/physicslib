@@ -87,7 +87,7 @@ def gammaConjugator (c : Fin 3) (p : ℝ) :=
 lemma gamma_observed (c : Fin 3) (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2) :
     NativeObservation.Obs (embedding c) (gammaConjugator c p) gammaCoordinate := by
   have ht : RootTransferPhase.gap p * (7*RootTransferPhase.quarterTime p/2) = -Real.pi/4 + 2*Real.pi := by
-    linarith [quarter_angle p hp hp1]
+    linarith [E8Action.RootPulseEvents.quarter_angle p hp hp1]
   have he : NativeObservation.Obs (embedding c)
       (ClassBlindFlip.forwardPulse c p (7*RootTransferPhase.quarterTime p/2))
       (LocalUnitary.rotation ConcreteFermion.beta (-Real.pi/4)) := by

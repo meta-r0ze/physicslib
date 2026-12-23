@@ -49,7 +49,7 @@ lemma three_quarters (B : Matrix (Fin 4) (Fin 4) ℂ) (p : ℝ) (hp : 0 < p) (hp
     LocalUnitary.rotation B (RootTransferPhase.gap p*(3*RootTransferPhase.quarterTime p)) =
       -Complex.I • B := by
   have ht : RootTransferPhase.gap p*(3*RootTransferPhase.quarterTime p) = - (Real.pi/2) + 2*Real.pi := by
-    linarith [quarter_angle p hp hp1]
+    linarith [E8Action.RootPulseEvents.quarter_angle p hp hp1]
   simp [LocalUnitary.rotation, ht]
 
 /-- A fixed common program in every glue class. -/
@@ -93,7 +93,7 @@ theorem reflection_completed (c : Fin 3) (p : ℝ) (g : Generator)
     (hp : 0 < p) (hp1 : p < 1/2) :
     reflection c p g = IsometricDynamics.extend (embedding c) (coordinate g) := by
   rw [reflection, phase_completed c p hp hp1, IsometricDynamics.extend_star,
-    instruction_completed c p _ g hp hp1, quarter_angle p hp hp1,
+    instruction_completed c p _ g hp hp1, E8Action.RootPulseEvents.quarter_angle p hp hp1,
     ← IsometricDynamics.extend_mul _ (isometry c)]
   congr 1
   simp [LocalUnitary.rotation, smul_smul]

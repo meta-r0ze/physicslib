@@ -649,16 +649,9 @@ theorem d16_det_unit : IsUnit d16A.det := by
 lemma d16_good : GoodMat d16A := ⟨d16A_pos, d16_diag_even, d16_det_unit⟩
 lemma d16_geom : GeomMat d16A := geomMat_of_good d16_good (by simp)
 
-/-- `D₁₆⁺` is positive definite. -/
-lemma d16_posDef : (d16A.map (Int.castRingHom ℝ)).PosDef := d16A_pos
-
 /-- `D₁₆⁺` is even. -/
 lemma d16_even_quad (z : Fin 16 → ℤ) : Even (quad d16A z) :=
   even_of_good d16_good z
-
-/-- `D₁₆⁺` is unimodular. -/
-lemma d16_unimodular : IsUnit d16A.det := d16_det_unit
-
 
 /-! ### E8 powers and mixed lattices -/
 

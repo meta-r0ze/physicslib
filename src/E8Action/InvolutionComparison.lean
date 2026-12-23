@@ -1,5 +1,6 @@
 import E8Action.BranchMixerSynthesis
 import E8Action.Machine.RootTransferPhase
+import E8Action.Machine.CoherentRecordRestoration
 
 /-!
 # Comparison of root phases without a universal branch marker
@@ -154,13 +155,6 @@ theorem controlled_reconstruction (e : Equiv.Perm n) (he : Function.Involutive e
   rw [reconstructed _ (controlled_involutive e he), reconstructed e he]
   change phase (Equiv.Perm.permMatrix ℂ (Equiv.sumCongr (Equiv.refl n) e)) _ = _
   rw [← ctrl_permutation, phase_ctrl]
-
-omit [Fintype n] in
-theorem exchange_permutation :
-    exchange (n := n) = Equiv.Perm.permMatrix ℂ (Equiv.sumComm n n) := by
-  ext i j
-  rcases i with i | i <;> rcases j with j | j <;>
-    simp [exchange, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply, Matrix.one_apply, eq_comm]
 
 /-- Only the two native quarter-phase controls and the required controlled
 signal phase need admission. The inverse quarters follow from three forward

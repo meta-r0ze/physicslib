@@ -3,7 +3,7 @@ import ParticleConstants.CoefficientPremises
 /-!
 # The decay registry: every factor of a lepton width and what it rests on
 
-Decays are rebuilt on the Tier Ladder rows one at a time (ParticleConstants TODO, Decays). This registry lists
+Decays are rebuilt on the Tier Ladder rows one at a time. This registry lists
 each factor of the muon width and of the tau leptonic widths, its slot in the six-pillar channel
 (`MuonDecay.muonChannel`, one slot convention for every library), and the premises behind it in the four classes of `CoefficientPremises`. A Standard
 Model formula is never `mathematics`: it stays `model` until its substrate counterpart is derived
@@ -12,7 +12,7 @@ value of that integral is `mathematics`. The `model` premises form the decay wor
 
 | Factor | Slot (`PersistenceMechanics.Decay.DecayChannel`), subsystem | State |
 | --- | --- | --- |
-| Fermi coupling `G_F` | Protocol, C (link) | derived from the reference (`WeakMatching.fermi_from_reference`) |
+| Fermi coupling `G_F` | Protocol, C (link) | derived from the reference (`MatterRunning.fermi_from_reference`) |
 | parent and daughter masses | Capacity (rows) | `ParticleConstants.Values` |
 | survival law and rate | all pillars (cost ledger) | tick survival derived (`DecayLaw`); channel family named |
 | contact amplitude | Capacity (the spin sum is folded into the phase-space integral) | spin sum derived; external states named |
@@ -43,7 +43,7 @@ open PremiseClass in
 /-- Premises behind each factor, with their classes. -/
 def premisesOf : Factor → List Premise
  | .fermi =>
-   [⟨"G_F = 1/(sqrt 2 v^2)", upstream, "ParticleTransitions.WeakMatching.fermi_from_reference; E8Constants.Values.fermi"⟩,
+   [⟨"G_F = 1/(sqrt 2 v^2)", upstream, "E8Constants.MatterRunning.fermi_from_reference; E8Constants.Values.fermi"⟩,
     ⟨"contact limit and vertex factor g/(2 sqrt 2)", upstream,
       "E8Action.ContactMatching.contact_limit; E8Action.ChargedCurrent.vertex_coefficient"⟩]
  | .masses =>
