@@ -646,6 +646,8 @@ TypedModes separates spacetime spin from internal carrier coordinates. Physical 
 - **States, statistics and readout (B.1):** `ReadoutRule` (an additive, basis-invariant,
   monotone readout weight is `r²`: `born`), `ClassAdmission` (all three glue classes admitted),
   `CarrierStatistics` (exchange is a relative full turn, `−1`; antisymmetry and exclusion).
+  `Entanglement` (that sign makes two carriers in one mode a singlet, `shared_mode`; no signalling;
+  the pair reaches `2√2` where a shared record reaches at most `2`).
   `DistinctionEvents` (Pauli coincidence of identical carriers: electrons, `pairs_split`,
   `electronEvents_eq` (Hund); nucleon links and the orientation orbit read downstream in PMAtoms
   `IsospinLedger` and HadronAction `HadronForm`). `PairSpin` (a composite's spin pattern, pair by pair,
