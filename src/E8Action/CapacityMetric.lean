@@ -12,7 +12,7 @@ A persistent load `K` leaves the free capacity `ν - K` (Paper II, section 7). T
 fix the geometry around a single round load.
 
 1. Radial light moves at the free share, `(ν - K)/ν`.
-2. Clocks slow by the same factor by which radial lengths stretch (**premise: equal shares**).
+2. Clocks slow by the same factor by which radial lengths stretch (equal shares: `CountedEvents`).
 3. The deficit's flux is conserved. This is the lattice Gauss law (`CoulombKernel.dipole_cut`).
 
 Then:
@@ -29,8 +29,8 @@ Then:
 The Einstein tensor is not assumed. It is computed from the metric through its Christoffel symbols and
 Ricci tensor (`christoffel`, `ricci`, `einstein`), in coordinates `(t, r, u, φ)` with `u = cos θ`.
 
-Not covered: why the shares are equal, loads that are not round, moving loads and waves, and the size
-of `ρ` for a given mass. With equal shares dropped so that only clocks slow, the vacuum equations fail
+Equal shares hold exactly when a load leaves the count of events alone (`CountedEvents`). Not covered:
+loads that are not round, moving loads, and the size of `ρ` for a given mass. With equal shares dropped so that only clocks slow, the vacuum equations fail
 (symbolic check). The background has the size of Einstein's static universe and does not give the
 measured dark energy.
 -/

@@ -5,7 +5,7 @@ import Mathlib.Tactic
 # Small ripples of the lattice obey Einstein's linear equations
 
 A ripple is a symmetric array `h`. `p` is the vector of difference symbols. Relabelling the sites by
-`ξ` changes `h` by `p_i ξ_j + p_j ξ_i`. **Premise: relabelling the sites costs nothing.**
+`ξ` changes `h` by `p_i ξ_j + p_j ξ_i`. **Premise: this costs nothing** (weakened in `CountedEvents`).
 
 * `lattice_cost_eq`: every cost quadratic in `p` and in `h`, and unchanged by the lattice's axis
   permutations and flips, is a combination of nine. The list is proved complete, not assumed.
