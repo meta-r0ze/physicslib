@@ -41,8 +41,8 @@ so `ampereSource` and `euclidean_continuum_gauss_ampere_components` give
 `curl B + ∂₀E = J`, not the real-time `curl B − ∂₀E = J`. All results that do not
 assume an extra sign premise are therefore **Euclidean**. Real time requires the
 additional Lorentzian time-space sign premise `LorentzianWickSign` (documented in
-`SCOPE.md`), which is not derived from the Euclidean D₄ action, `one_time`, or
-reflection positivity. Conditional on it, `real_time_ampere_of_lorentzian_sign` gives the
+`SCOPE.md`). The D₄ action and `one_time` alone do not give it. `TimeSign.sign_of_persistence`
+derives it: only with this sign does every wave persist. Given it, `real_time_ampere_of_lorentzian_sign` gives the
 real-time Ampère law; the plane-wave test `lorentzian_plane_wave_light_speed` shows that
 nonzero real-frequency source-free modes have `ω² = |k|²` (light speed `1`), and
 `lorentzian_plane_wave_wave_equation` proves the actual d'Alembert wave equation for
@@ -207,8 +207,8 @@ def ampereSource (θ : Fin 4 → α → ℝ) (i : Fin 3) (x : α) : ℝ :=
 
 /-- Signed lattice Ampère expression `s ∂₀ E + curl B`.  `s = 1` is the
 Euclidean D₄ triangle-action result; `s = -1` is the real-time Lorentzian
-equation, whose sign is not supplied by the Euclidean action
-(see `LorentzianWickSign`). -/
+equation, whose sign is not supplied by the Euclidean action but by
+persistence (`TimeSign.sign_of_persistence`). -/
 def ampereSourceWithSign (s : ℝ) (θ : Fin 4 → α → ℝ) (i : Fin 3) (x : α) : ℝ :=
   s * dback (electric e θ i) (e 0) x + curlBback e θ i x
 
@@ -1425,7 +1425,7 @@ theorem continuum_sourced_maxwell_smooth
   · exact hsrc
 
 
-/-! ## Substrate action, time direction, and the missing Lorentzian sign
+/-! ## Substrate action, time direction, and the Lorentzian sign
 
 The gauge action used above for the variational identity is the continuum
 target of the substrate's D₄ triangle action, not an independent Wilson
@@ -1437,8 +1437,8 @@ for link phases; the action density is `substrateActionDensity`.
 the other three are `+1`.  That derives a *single time direction*, but it does
 not change the sign of the time-space term in the D₄ triangle action.  The
 latter is the Euclidean sign `+1`; real-time Maxwell requires the extra
-Lorentzian Wick/action-sign premise `LorentzianWickSign`.  All results proved
-without that premise are labelled Euclidean. -/
+sign `LorentzianWickSign`, derived from persistence in `TimeSign`.  All results
+proved without it are labelled Euclidean. -/
 
 /-- Continuum Maxwell action density `¼ ∑_{μν} F_{μν}²`, the continuum
 target of the D₄ triangle action (`GaugeContinuum.density`). -/
@@ -1473,10 +1473,10 @@ lemma one_time_signs {q : Fin 5} (h : E8Substrate.Derived.SignaturePostulate q) 
   have hq := E8Substrate.Derived.one_time h
   fin_cases q <;> simp_all [E8Substrate.Clifford.signs]
 
-/-- The missing Lorentzian datum: the time-space term of the gauge action
-must enter with the opposite sign (`-1`) from the Euclidean D₄ action (`+1`).
-No theorem in this repository derives it from the Euclidean D₄ action,
-reflection positivity, or `one_time`. -/
+/-- The real-time sign: the time-space term of the gauge action enters with
+the opposite sign (`-1`) from the Euclidean D₄ action (`+1`).  The action and
+`one_time` do not give it.  `TimeSign.sign_of_persistence` derives it from
+persistence, reading the field equation as the rule that moves time forward. -/
 def LorentzianWickSign (s : ℝ) : Prop := s = -1
 
 /-- Local finite-difference variation identity for `¼ ∑ F²` with a compact
@@ -1568,7 +1568,7 @@ lemma hasDerivAt_substrate_boundary {da : Fin 4 → V4 → V4 →L[ℝ] ℝ}
   rw [hfun] at hmul
   simpa [zero_smul, add_zero, mul_comm] using hmul
 
-/-- A real-time Ampère component conditional on the missing Lorentzian sign:
+/-- A real-time Ampère component given the Lorentzian sign:
 if the action sign is `s = -1`, then the conserved source is
 `curl B - ∂₀ E`. -/
 theorem real_time_ampere_of_lorentzian_sign
@@ -1903,8 +1903,8 @@ lemma euclideanWaveOperator_planeWave (ω : ℝ) (k : Fin 3 → ℝ) (A : ℂ) (
 
 /-- A source-free plane wave satisfying the Lorentzian dispersion relation
 `ω² = |k|²` obeys the actual d'Alembert wave equation `(∂₀² − Δ)u = 0` at
-the substrate light speed `1`.  The Lorentzian sign is the missing
-`LorentzianWickSign` premise; the Euclidean operator has the opposite sign. -/
+the substrate light speed `1`.  The sign `LorentzianWickSign` is
+derived in `TimeSign`; the Euclidean operator has the opposite sign. -/
 theorem lorentzian_plane_wave_wave_equation (ω : ℝ) (k : Fin 3 → ℝ) (A : ℂ)
     (hlight : ω ^ 2 = ∑ j : Fin 3, k j ^ 2) (x : V4) :
     waveOperator (fun y => A * planeWavePhase ω k y) x = 0 := by
