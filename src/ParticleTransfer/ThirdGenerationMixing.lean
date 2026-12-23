@@ -21,14 +21,13 @@ seesaw limit). The mixing matrix is the overlap of the two sectors' eigenvectors
   and is largest, `δ`, at `y = 0`; naming it the third generation assumes the zero mode is
   nondegenerate and the generation labels follow the mass order. Its row and column of the mixing matrix are `(1, 0, 0)`:
   `|V_tb| = 1`, `V_ub = V_cb = V_td = V_ts = 0`.
-* Contrast (numerical, outside Lean): a conserving down link against a diagonal up link gives a
-  democratic column, all entries `1/√3`, excluded by data.
+* In a coordinate basis against the normalized constant mode, all three
+  overlaps have modulus 1/√3. A diagonal sector need not conserve the constant
+  mode. The two network hypotheses give different predictions.
 
-So among the network readings, both sectors conserving is the one that matches the data's
-leading order (`|V_tb| ≈ 1`, small third-generation mixings), and in it picture B's
-`|V_ub| = 1/(2α⁻¹ + π)` cannot be an eigenvector overlap: it must be a first-order effect of
-whatever lifts the shared zero mode differently in the two sectors (a flux, `LinkFlux`, or a
-non-conserving leak). To first order such a term `P` mixes the zero mode `w` with mode `k` by
+A nonzero series jump cannot equal the vanishing overlap in the shared-mode
+case. Interpreting it as an overlap would require a lift of that mode.
+The route calculation does not select either network. To first order such a term `P` mixes the zero mode `w` with mode `k` by
 `⟨v_k, P w⟩ / λ_k`, so the gaps matter:
 
 * `in_cycle_spectrum`: for legs `a` on the vector (in-cycle) class and `b` on both node classes,

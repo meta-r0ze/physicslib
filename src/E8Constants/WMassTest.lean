@@ -11,9 +11,6 @@ interface factor `k`, no `α` and no VEV:
 * `mass_ratio_sq`: `m_W²/m_Z² = 6446/8295`, and `ratio_bounds`:
   `0.8815297 < m_W/m_Z < 0.8815298`.
 
-This module keeps only the scale-free ratio. The measured `m_Z` window and the
-labelled pulls (`w_window`, `pull_world`, `pull_cms`, `pull_cdf`, `pull_sm`) live
-in `tools/e8p/E8PConstants/E8Constants/WeakMassPulls.lean`.
 -/
 
 noncomputable section

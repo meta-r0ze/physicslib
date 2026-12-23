@@ -12,10 +12,10 @@ This is the most draft-stage paper, so the "risks" section is as important as th
 | Module | Checked result | Retained inputs |
 | --- | --- | --- |
 | `Scaling` | Exact ratios `L = 1491/1376`, tilt `31/32`, dark ratio `31/6`; conditional Hubble/clustering rescaling; local index bounds | The additive weights and the response rules |
-| `Tensions` | Certified propagated uncertainties `(1/2)L`, `(13/1000)/L` and the dark count `248/(48(1−2/43+α))` enclosure; dark-count `31/6` vs `25/6` (in `Scaling`) | Frozen inputs `0.5`, `0.013`, `5.36`; `α⁻¹` bounds |
+| `Tensions` | The dark count `248/(48(1−2/43+α))` enclosure; dark-count `31/6` vs `25/6` (in `Scaling`) | `α⁻¹` bounds |
 | `PersistenceSelection` | Reuses `PersistenceMechanics.Selection`: `higher_rate_vanishes`, `least_rate_takes_over`, `uniform_law_selected` — persistence selects the least-cost member of an explicit family; no re-proof | The option family and its cost |
 | `Hypotheses` | `CosmoModel` bundles the load/response/continuity premises and re-derives product invariance, `w`, vacuum-iff, and the headline `H_late` | The premises themselves |
-| `SubstrateLoad` | 172 coordinate slots, one-slot complement of the payload fraction, exact revised outputs and tight bounds, fixed-load error propagation, joint product constraint | The load's cosmological interpretation |
+| `SubstrateLoad` | 172 coordinate slots, one-slot complement of the payload fraction, parametric response, fixed-load error propagation, joint product constraint | The load's cosmological interpretation |
 | `InformationCapacity` | Saturated finite storage cannot injectively absorb a fresh label without extra capacity; recoverable initial states and input histories require at least C₀ bᵗ final states (m + t cells for m initial binary cells and one fresh bit per tick); independent-cell counts; conditional area law | No continuum metric/radiation process |
 | `Saturation` | Residual-capacity speed, zero at capacity, exact weak-load remainder, strict two-load mean-index inequality | The local capacity law (no metric/horizon) |
 | `Background` | Matter/radiation equality at `1+z = ρ_m/ρ_r`; conditional baryon fractions 6/37 in cold matter and 3/37 at equality; density derivative and `w = −1 − aL'/(3L)` under supplied continuity | Dilution laws, load=density, continuity |
@@ -29,15 +29,13 @@ This is the most draft-stage paper, so the "risks" section is as important as th
 
 The paper's conditional rescalings, with the load `L = 1491/1376`:
 
-- `SubstrateLoad.revised_numerical_outputs` — `67.4·L = 502467/6880` and
-  `0.832/L = 143104/186375` (paper: `73.032994186…`, `0.767828303…`).
-- `SubstrateLoad.revised_numerical_bounds` — tight enclosures
-  `73.03299 < H_late < 73.03300` and `0.7678283 < S8_late < 0.7678284`.
+- `SubstrateLoad.response` — `H·L` and `S₈/L` for arbitrary anchors. The input
+  and clustering error propagation theorems take arbitrary error bounds.
 - `SubstrateLoad.load_from_budget_terms` — `L = 1 + channelStress + boundaryStress +
   manifoldStress`; `Scaling.joint_rescaling_invariant` — the product `H·S8` is
   exactly invariant.
 
-These certify the **arithmetic** given the frozen inputs and the response rules.
+These certify the **arithmetic** for arbitrary inputs and the response rules.
 They do not derive the load, the response rules, or the inputs.
 
 ## Primordial CP input
@@ -71,7 +69,7 @@ persistence can rank anything.
 ## Draft-status risks / possible bugs
 
 - **Headline numbers are rescalings of frozen inputs**, not a derivation. `67.4`
-  and `0.832` are draft inputs; the response rules (`H·L`, `S8/L`) are
+  and `0.832` are comparison anchors supplied in `tools/e8p`; the response rules (`H·L`, `S8/L`) are
   constitutive. The exact product invariance means `H_late` and `S8_late` cannot be
   tuned independently — a constraint, not support.
 - **CP-to-baryon discrepancy.** The two candidate CP inputs give `5.95` vs

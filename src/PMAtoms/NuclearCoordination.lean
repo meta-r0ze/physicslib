@@ -16,8 +16,7 @@ So a proton has at most `3 pn` links plus `1 pp` link; a neutron has at most
 * one proton → at most 3 neutrons;
 * two protons → one `pp` link plus at most 6 neutrons.
 
-The light-nucleus data (H-2, H-3, He-3, He-4) sit inside these bounds and He-4 is
-the first to use 3 of the 4 channels on every nucleon.
+`he4_uses_three_channels` counts three channels per nucleon.
 -/
 
 namespace PMAtoms

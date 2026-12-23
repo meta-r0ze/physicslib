@@ -19,10 +19,7 @@ only on an interval where it does not run.
 * `colour_never_stationary`: for colour with any whole number of quark flavors and no coloured
   scalars, `b₀ = 11 − 2n_f/3 ≠ 0`. The gluons are massless and always active, so colour runs at
   every scale and has **no** scale-free value of its own. Its readout must be anchored to a scale
-  supplied by something else; the only scales available are the reference's, and among them the data
-  keep the `Z` (`ReadoutScales.at_Z`, `at_W`, `at_H`, `at_v`).
-* `pairing`: hence the photon side is read on its plateau and the colour side at the anchored
-  scale; the same-scale alternative misses the data (`ScalePairing.same_scale_excluded`).
+  supplied by something else. Stationarity alone leaves that anchor free.
 
 **Which reference scale anchors colour** (`anchor_is_Z`). Colour's readout is charge-blind: it
 commutes with `Q`. An anchor it can read must therefore be a direction that commutes with `Q`, and
@@ -30,8 +27,7 @@ to supply a scale at all it must be broken (move the reference). `ReadoutScales.
 says this is one real direction, the `Z`; its only intrinsic scale is its mass, the neutral form's
 nonzero eigenvalue `N²/4` (`NeutralCurrent.z_mass`; the photon direction is null,
 `photon_is_null`). The `W` carries charge, `m_H` is not a gauge direction, and `v` is not the mass
-of any direction, so they are excluded structurally; `ReadoutScales.at_W`, `at_H`, `at_v` become
-independent checks that agree.
+of any direction. These exclusions require the neutral broken gauge-direction rule.
 
 Premises: a persistent readout is read where it is scale-independent when such a region exists;
 otherwise at the intrinsic scale (mass) of the unique `Q`-neutral broken direction. One-loop running

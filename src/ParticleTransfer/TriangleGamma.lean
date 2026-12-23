@@ -3,8 +3,7 @@ import ParticleTransfer.CPPhases
 
 /-! The actual rephasing-invariant CKM triangle gamma, rather than the
 parametrization phase delta used as a proxy. All angle formulas remain inputs.
-No new premise from Papers I–III is needed. The measured gamma pull lives in
-`ParticleTransfer.ExperimentalPulls`. -/
+No new premise from Papers I–III is needed. -/
 noncomputable section
 namespace ParticleTransfer.TriangleGamma
 open Complex ComplexConjugate ParticleTransfer.CKM

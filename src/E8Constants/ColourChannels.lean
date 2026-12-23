@@ -13,9 +13,7 @@ SU(2) from the clock row. This module asks what colour links act on.
 * Rule (colour ledger). Colour links maintain the payload of the channels they act on, so the
   colour workload is that payload: `L₃ = 12η = 513/43` (`colour_ledger`). Using the bare count `12`
   would drop the reference overhead that the same footprint charges to every payload channel.
-* `strong_from_channels`: the readout is `0.11799 < α N_sys/(12η) < 0.11800`. The comparison with
-  the measured coupling, and the width of the window it sits in, are in
-  `tools/e8p/E8PConstants/E8Constants/StrongLedgerPulls.lean`.
+* `strong_from_channels`: the readout is `0.11799 < α N_sys/(12η) < 0.11800`.
 * `close_to_paper`: the paper's `(16η + 1/4)E8Substrate.causalCoupling` differs from the ledger value by less than
   `0.0001`, so the ledger form replaces it without moving the comparison.
 * `weak_not_per_channel`: the same per-channel rule for SU(2) (eight left-handed channels, `8η`)

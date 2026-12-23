@@ -1,24 +1,8 @@
 import E8Constants.ScaleConsistency
 
-/-!
-# What a derived interface factor must contain
-
-`ScaleConsistency` showed the W/Z readouts need one interface factor `1.0362 < k < 1.0365`
-on `α`. This module asks what kind of response can supply it.
-
-* `scale_homogeneous_log`: if a species' response to a probe scale is additive over scale
-  ratios (homogeneity in scale: each factor of scale contributes the same) and continuous,
-  it is `κ · log` of the scale ratio. One coefficient per species is the whole freedom.
-* `zpole_screening_overshoots`: the calculator's Z-pole coupling
-  `α⁻¹(1 − Δα) − η`, with the comparison input from e8p, gives `k > 1.07`.
-  Pure screening at the Z pole is therefore not the interface coupling.
-* `antiscreening_required`: writing `1/k = 1 − Δα + X`, the same inputs force
-  `0.0236 < X < 0.0242`. A positive term of opposite sign to screening is required.
-
-`Δα` is a labelled comparison input, not a derived number. Deriving the screening
-coefficient and the opposite-sign term from the substrate is the remaining obligation.
-
-The measured comparison proofs are in `tools/e8p/E8PConstants/E8Constants/ScaleComparisons.lean`.
+/-! Continuous scale homogeneity implies logarithmic response
+(`scale_homogeneous_log`). The coefficient and any additional response
+term require independent input.
 -/
 
 noncomputable section

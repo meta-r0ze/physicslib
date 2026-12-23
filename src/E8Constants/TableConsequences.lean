@@ -23,8 +23,7 @@ Inventory row.
 * `electric_partition`: the two sets are disjoint and their ledgers add to the footprint; with
   stiffness proportional to the ledger, `1/e² = 1/g² + 1/g'²` is the sum over that partition
   (`E8Action.EventCoupling.electric`).
-The measured `m_Z` W-mass comparison (`w_mass`) lives in
-`tools/e8p/E8PConstants/E8Constants/ReadoutPulls.lean`.
+
 -/
 
 noncomputable section

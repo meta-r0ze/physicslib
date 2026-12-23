@@ -6,7 +6,7 @@ import E8Constants.JointConstants
 
 `lambda_insensitive` bounds the gain for reflection charge rates
 `0 < c ≤ 10000`. `higgsSq` reads the scalar mass squared at a supplied
-Fermi coupling. The measured comparison is in `E8PConstants.ScalarAccounting`.
+Fermi coupling.
 -/
 
 noncomputable section

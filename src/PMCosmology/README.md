@@ -10,11 +10,10 @@ saturation, thermodynamic and primordial arguments. It builds on Papers I–V.
 
 - **Exact load.** `Scaling.exact_ratios`: the load is `L = 1491/1376`, the tilt
   `31/32`, the dark ratio `31/6` (all exact rationals).
-- **Certified headline numbers.** `SubstrateLoad.revised_numerical_outputs` and
-  `revised_numerical_bounds` give exact rationals and tight decimal enclosures for
-  the paper's conditional rescalings `H_late = 67.4·L` and `S8_late = 0.832/L`.
-- **Certified tensions.** `Tensions` certifies the propagated `0.5`/`0.013`
-  uncertainties and the dark count `248/(48(1−2/43+α))`; `Scaling.disjoint_dark_count_check`
+- **Conditional rescaling.** `SubstrateLoad.response` takes arbitrary anchors and
+  gives `H·L` and `S₈/L`. The error propagation lemmas take arbitrary input bounds.
+  `tools/e8p` supplies 67.4 and 0.832 and their uncertainties for comparison.
+- **Dark count.** `Tensions` bounds the dark count `248/(48(1−2/43+α))`; `Scaling.disjoint_dark_count_check`
   proves the `31/6` vs `25/6` distinction. `Hypotheses.CosmoModel` bundles the
   load/response/continuity premises in one structure.
 - **Readout + modes.** `Readout` defines the scale factor as the cube root of a
@@ -64,7 +63,7 @@ Run `./build.sh PMCosmology`. Permitted axioms `propext`, `Classical.choice`, `Q
 
 ## Draft status
 
-Observational inputs (`67.4`, `0.832`, `(6.12 ± 0.04)×10⁻¹⁰`, …) are **frozen
+The observational anchors in e8p are **frozen
 comparison data**, not an updated survey. The load-response rules, background
 laws and entropy/energy laws are **constitutive assumptions**. The headline
 `H_late`/`S8` values are conditional rescalings, not a derivation of expansion

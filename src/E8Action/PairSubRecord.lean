@@ -39,12 +39,8 @@ pair triplet projectors need not commute. A whole-held orientation is compatible
 `StateIdentity` theorem; its candidate state space and demand must be supplied. The canonical
 spin-alignment sum is `PairSpin.alignedPairs`, not a count of simultaneous classical pair records.
 
-No fitted input. Comparison (`tools/pair_spin_flip.py`; one line is `69.03` MeV, `r = m_l/m_s =
-0.6413` from HadronSubstrate' strange share): one baryon flip `207.1` MeV against spin-averaged
-`Σ_b − Λ_b` `206.5` (+0.3%), `Σ_c − Λ_c` `210.5` (−1.6%) and lattice bad − good `ud` `198(4)`;
-K* − K `398.4` against `398.0` (+0.1%); ρ − π `621.3` against `637.2` (−2.5%; the pion is the
-light pseudoscalar); Δ − N `310.6` against `293.1` Breit–Wigner (+6%); Σ − Λ `74.3` against `77.5`
-(−4%); Σ* − Σ `199.2` against `191.4` (+4%); Ξ* − Ξ `199.2` against `215.1` (−7%).
+The pair multiplicities constrain encoding capacity. A price per
+flip and its dependence on the two carrier scales are separate inputs.
 -/
 
 namespace E8Action.PairSubRecord

@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 /-!
-# A real update fixes θ, and also forbids the measured CP violation
+# A real update fixes θ, and constrains real mixing
 
 Paper II reconstructs the dynamics from a bijective update. Where that update is a permutation of
 configurations its matrix is real; this module asks what reality alone does to the two CP phases.
@@ -14,10 +14,9 @@ configurations its matrix is real; this module asks what reality alone does to t
   when `θ ∈ πℤ`; `real_weights_iff`: all winding weights `e^{inθ}` are real exactly then. A real
   update therefore leaves only `θ = 0` or `θ = π`.
 * The Jarlskog counterpart is `ParticleTransfer.CKM.jarlskog_real` and `cp_needs_complex_mixing`:
-  a real mixing matrix has `J = 0`, so the measured `J ≈ 3×10⁻⁵` needs a non-real amplitude.
+  a real mixing matrix has `J = 0`, so nonzero J requires complex mixing.
 
-So reality of the update cannot be the whole strong-CP mechanism: the same reality that forces
-`θ ∈ {0, π}` forces `J = 0`. What would persist with both observations is a split: complex
+A possible split keeps complex
 amplitudes confined to flavor mixing, with the topological-sector weights and the arg of the
 quark-mass determinant kept real (a Nelson–Barr-type structure). Deriving that confinement from
 the substrate is the open premise; it is not supplied here.

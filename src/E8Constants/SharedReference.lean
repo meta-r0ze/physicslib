@@ -16,13 +16,9 @@ reference type. It follows from the reserved cell that already fixes `η = 171/1
 * `reference_selected`: the E8 part of the selection — the shared reference responds to both
   refreshes, hence is `Q` or `L`, and `L` gives the manuscript `s = 1849/8295`.
 
-The comparison lives in
-`tools/e8p/E8PConstants/E8Constants/ReadoutPulls.lean` (`quark_w_window`, `quark_reference_excluded`,
-`reference_selected_wmass`). Colour invariance is not assumed.
-* `colour_not_reserved`: if the colour refresh also read against the single reserved reference,
-  that type would need colour response as well, which only `Q` has, and `Q` is excluded. So the
-  colour refresh's reference is not the reserved cell, consistent with its payload-weighted
-  ledger `12η`.
+`colour_not_reserved` identifies Q as the only type responding to all three
+refreshes. Requiring colour invariance instead forces L by
+`ReferenceCharge.shared_colourless_reference_iff`. The two-response test alone admits Q.
 
 Rests on the in-band reference and maximal payload of `ResourceSelection` (already used for
 `η`), one reserved cell per distinct reference type, and that the weak and hypercharge refreshes
@@ -70,16 +66,14 @@ theorem responsive_iff (t : Ty) :
 def quarkWMass (mZ : ℝ) : ℝ := mZ * Real.sqrt (1 - 16641 / 23087)
 
 /-- **The E8 part of the shared-reference selection.** Given a layout whose shared reference
-responds to both refreshes, it is `Q` or `L`, and `L` gives the manuscript mixing. The measured
-exclusion of `Q` is `tools/e8p/E8PConstants/E8Constants/ReadoutPulls.lean`. -/
+responds to both refreshes, it is `Q` or `L`, and `L` gives the manuscript mixing. -/
 theorem reference_selected (L : ReferenceLayout)
     (hresp : 0 < weakIndex (ref (L.refOf 0)) ∧ 0 < hyperIndex (ref (L.refOf 0))) :
     L.refOf 0 = L.refOf 1 ∧ (L.refOf 0 = .Q ∨ L.refOf 0 = .L) ∧
       refMixing (weakIndex (ref .L)) (hyperIndex (ref .L)) = clockRatio :=
   ⟨shared L, (responsive_iff _).mp hresp, lepton_reference_mixing⟩
 
-/-- **Colour cannot share the reserved reference.** A type responding to all three refreshes is
-`Q`, the excluded case. -/
+/-- Only Q responds to all three refreshes. -/
 theorem colour_not_reserved (t : Ty) :
     (0 < weakIndex (ref t) ∧ 0 < hyperIndex (ref t) ∧ 0 < colourIndex (ref t)) ↔ t = .Q := by
   cases t <;> norm_num [weakIndex, hyperIndex, colourIndex, ref]

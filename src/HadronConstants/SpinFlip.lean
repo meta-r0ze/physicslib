@@ -22,26 +22,9 @@ its spin price. The `σᵢ·σⱼ` totals by pair type (light–light, light–s
 Ξ `(0, −4, 1)`, Δ `(3, 0, 0)`, Σ* `(1, 2, 0)`, Ξ* `(0, 2, 1)`, Ω `(0, 0, 3)`; π `(−3, 0, 0)`,
 ρ `(1, 0, 0)`, K `(0, −3, 0)`, K* `(0, 1, 0)`, φ `(0, 0, 1)`.
 
-Comparison (`tools/pair_spin_flip.py`, MeV; from the nucleon and the pion, no fitted input):
-
-| Hadron | Predicted | Data | |
-| --- | --- | --- | --- |
-| Λ | `1114.0` | `1115.7` | −0.15% |
-| Σ | `1188.3` | `1193.2` | −0.41% |
-| Ξ | `1332.9` | `1318.3` | +1.11% |
-| Δ | `1249.6` | `1232` (BW) | +1.42% |
-| Σ* | `1387.5` | `1384.6` | +0.21% |
-| Ξ* | `1532.1` | `1533.4` | −0.09% |
-| Ω | `1683.3` | `1672.5` | +0.65% |
-| ρ | `759.3` | `775.3` | −2.1% |
-| K | `480.2` | `495.6` | −3.1% |
-| K* | `878.7` | `893.6` | −1.7% |
-| φ | `1018.0` | `1019.5` | −0.14% |
-
-Spin steps within one content (flips only): `Σ_Q − Λ_Q` 3 lines (`207.1`; `Σ_b − Λ_b` `206.5`,
-`Σ_c − Λ_c` `210.5`), Δ − N `9/2`, Σ − Λ `3(1 − r)`, Σ* − Σ and Ξ* − Ξ `(9/2) r`, K* − K `9 r`
-(`398.4`; `398.0`), ρ − π `9`. The pion is the light pseudoscalar and runs light, so the meson rows
-from it sit 2–3% low (from ρ instead, K* is `+0.1%`).
+In line units the assumed pair prices give Δ − N = 9/2 and
+Σ* − Σ = Ξ* − Ξ = (9/2) r. `environment_gap` isolates what would
+break that equality. The signed baseline still needs funding.
 -/
 
 noncomputable section

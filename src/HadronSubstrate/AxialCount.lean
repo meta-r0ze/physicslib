@@ -27,8 +27,7 @@ rational computation on the 64 three-carrier states:
 * vector `⟨p| Σ τ₊ |n⟩ / ⟨p|p⟩ = 1` (`vector_count`),
 * axial `⟨p| Σ σ_z τ₊ |n⟩ / ⟨p|p⟩ = 5/3` (`axial_count`, `axial_ratio`),
 
-and `5/3 = σ/(σ − χ)` (`axial_ratio_eq_invariants`). The measured `g_A = 1.2754` is `0.765`
-of this count; that factor is step 2.
+and `5/3 = σ/(σ − χ)` (`axial_ratio_eq_invariants`). The carrier spin fraction is a separate factor.
 -/
 
 namespace HadronSubstrate.AxialCount

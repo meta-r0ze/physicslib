@@ -18,8 +18,8 @@ restorer), a hop's deviation is the sum of its coordinates' deviations,
   displacement concentrated on it (`missing_label_fails`).
 * `label_count`: there are `ν + σ + χ = 23` labels.
 * `joint_count`: regulating joint configurations instead would need `16 · 5 · 2 = 160` labels.
-  Economy prefers the coordinates, since they already suffice. `joint_excluded`: `N = 160` is also
-  far outside the measured `λ` (`RegulatoryMaximin.count_unique` admits only `23`).
+  At equal positive cost per label and equal service, 23 costs less than 160.
+  The first-order model does not require independent triple errors.
 
 Together with `ReferenceRestoration.unique_decomposition` (only `ν + σ + χ` sums to 23), the count
 and its identification follow from the hop's coordinates. Premises: a hop is indexed by

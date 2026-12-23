@@ -2,7 +2,7 @@ import E8Constants.CertifiedConstants
 import E8Constants.Partition
 
 /-!
-# Only one integer strong ledger survives
+# Separation of integer strong ledgers
 
 `StiffnessIndices` puts the strong readout, in the channel-weighted units that give the weak
 mixing `s = Δ/N_sys`, at `α_s  = α N_sys / L₃`. The paper's own formula needs a non-integer
@@ -15,12 +15,7 @@ mixing `s = Δ/N_sys`, at `α_s  = α N_sys / L₃`. The paper's own formula nee
 
 The count itself is derived: colour links maintain the payload of the channels they act on, and
 exactly `12` of the sixteen channels carry colour, so `L₃ = 12η` (`ColourChannels.coloured_channels`,
-`colour_ledger`). This module only reads the integer ledger. The comparison with `α_s(M_Z)` is in
-`tools/e8p/E8PConstants/E8Constants/StrongLedgerPulls.lean`.
-
-Scope. One premise stays explicit: the scale at which a scale-free ledger equals the running
-coupling must be stated (with `ScaleResponse`'s log law, `α_s = 0.11731` corresponds to a scale
-about 4% above `M_Z` at one loop with five flavors).
+`colour_ledger`). This module only reads the integer ledger. See `StableReadout.anchor_is_Z` for the conditional scale selection.
 -/
 
 noncomputable section

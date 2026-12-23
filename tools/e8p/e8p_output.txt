@@ -147,27 +147,27 @@ E8Constants
     theorem = E8Constants.exact_partition_values
   footprint  —  F = DΔ + νη + σ
     value   = [192.906976744186046511, 192.906976744186046512] dimensionless  (exact 8295/43)
-    basis   = Representation content and inventory
+    basis   = Gauge storage and scale, representation inventory
     Lean    = ↑E8Substrate.E8Values.RM + ↑E8Substrate.E8Values.nu * overhead + ↑E8Substrate.E8Values.sigma
     theorem = E8Constants.exact_partition_values
   weak_fraction  —  sin²θW = Δ/F
     value   = [0.222905364677516576, 0.222905364677516577] dimensionless  (exact 1849/8295)
-    basis   = Representation content and inventory
+    basis   = Gauge storage and scale, representation inventory
     Lean    = ↑E8Substrate.E8Values.Delta / footprint
     theorem = E8Constants.exact_partition_values
   lambda  —  λ = (σ−χ−1/Δ)/(ν+σ+χ)
     value   = [0.129423660262891809, 0.129423660262891810] dimensionless  (exact 128/989)
-    basis   = Representation content and inventory
+    basis   = Scalar repair account
     Lean    = (↑E8Substrate.E8Values.sigma - ↑E8Substrate.E8Values.chi - 1 / ↑E8Substrate.E8Values.Delta) / (↑E8Substrate.E8Values.nu + ↑E8Substrate.E8Values.sigma + ↑E8Substrate.E8Values.chi)
     theorem = E8Constants.exact_partition_values
   scalar_toll  —  2λ
     value   = [0.258847320525783619, 0.258847320525783620] dimensionless  (exact 256/989)
-    basis   = Representation content and inventory
+    basis   = Scalar repair account
     Lean    = 2 * selfCoupling
     theorem = E8Constants.exact_partition_values
   electron_yukawa  —  yₑ = √2/(v/mₑ)
     value   = [0.000002935028450000, 0.000002935028470000] dimensionless
-    basis   = Reference sampling and VEV
+    basis   = Reference sampling and VEV, frame accounting
     Lean    = √2 / ElectroweakE8.vevRatio E8Substrate.causalCoupling
     theorem = E8Constants.Values.electron_bounds
     note    = closure value; repeats the vev comparison; no direct measurement of y_e exists
@@ -176,7 +176,7 @@ E8Constants
     σ    = +0.02
   alpha_s  —  αₛ = αF/(12η)
     value   = [0.117995203700000000, 0.117995203730000000] dimensionless
-    basis   = Representation content and inventory
+    basis   = Gauge storage and scale, representation inventory
     Lean    = E8Substrate.causalCoupling * footprint / ColourChannels.colourLedger
     theorem = E8Constants.Values.strong_bounds
     exp  = 0.117900000000 ± 0.000900000000  (navas_review_2024)
@@ -184,12 +184,12 @@ E8Constants
     σ    = +0.10
   vev_over_me  —  v/mₑ = (χΔ²−ν−DΔ)(1+α/d_eff)(1−y₀/Nc)/α
     value   = [481839.811650000000000000, 481839.811660000000000000] dimensionless
-    basis   = Reference sampling and VEV
+    basis   = Reference sampling and VEV, frame accounting
     Lean    = (↑E8Substrate.E8Values.chi * ↑E8Substrate.E8Values.Delta ^ 2 - (↑E8Substrate.E8Values.nu + ↑E8Substrate.E8Values.D * ↑E8Substrate.E8Values.Delta)) / Values.alpha * (1 + Values.alpha / ElectroweakE8.effectiveDimension) * (1 - ElectroweakE8.bareYukawa / (↑E8Substrate.E8Values.sigma - ↑E8Substrate.E8Values.chi))
     theorem = E8Constants.Values.vev_ratio_bounds
   alpha_G  —  αG = residual(α) α^(Δ/χ)
     value   = [0.000000000000000000, 0.000000000000000001] dimensionless
-    basis   = Gravity handoff interpretation
+    basis   = Gravity handoff interpretation and frame accounting
     Lean    = E8Constants.residual Values.alpha * Values.alpha ^ (↑E8Substrate.E8Values.Delta / ↑E8Substrate.E8Values.chi)
     theorem = E8Constants.Values.channels_as_frame
     exp  = 1.752000e-45 ± 1.000000e-48  (mohr_codata_2025)
@@ -202,7 +202,7 @@ E8Constants
     theorem = E8Constants.beta_positive_iff
   w_ratio  —  mW/mZ = √(1−Δ/F)
     value   = [0.881529700000000000, 0.881529800000000000] dimensionless
-    basis   = Representation content and inventory
+    basis   = Gauge storage and scale, representation inventory
     Lean    = √(1 - clockRatio)
     theorem = E8Constants.Values.ratio_bounds
     exp  = 0.881355000000 ± 0.000146000000  (pdg_2024)
@@ -210,33 +210,33 @@ E8Constants
     σ    = +1.19
   gauge_hyper  —  sum of hypercharge requirement weights
     value   = [149.906976744186046511, 149.906976744186046512] dimensionless  (exact 6446/43)
-    basis   = Representation content and inventory
+    basis   = Gauge storage and scale, representation inventory
     Lean    = ∑ r ∈ GaugeLedgers.reqY, GaugeLedgers.weight r
     theorem = E8Constants.Values.hyper_value
   gauge_colour  —  12η
     value   = [11.930232558139534883, 11.930232558139534884] dimensionless  (exact 513/43)
-    basis   = Representation content and inventory
+    basis   = Gauge storage and scale, representation inventory
     Lean    = 12 * overhead
     theorem = E8Constants.Values.colour_ledger
   g_weak  —  g = √(weak coupling²)
     value   = [0.641300000000000000, 0.641500000000000000] dimensionless
-    basis   = Representation content and inventory
+    basis   = Gauge storage and scale, representation inventory
     Lean    = √Values.weakSquared
     theorem = E8Constants.Values.coupling_bounds
   g_prime  —  g′ = √(hypercharge coupling²)
     value   = [0.343500000000000000, 0.343600000000000000] dimensionless
-    basis   = Representation content and inventory
+    basis   = Gauge storage and scale, representation inventory
     Lean    = √Values.hyperchargeSquared
     theorem = E8Constants.Values.coupling_bounds
   electron_closure  —  yₑ(v/mₑ)/√2
     value   = [0.999726870000000000, 0.999726890000000000] dimensionless
-    basis   = Reference sampling and VEV
+    basis   = Reference sampling and VEV, frame accounting
     Lean    = ElectroweakE8.electronYukawa E8Substrate.causalCoupling * ElectroweakE8.vevRatio E8Substrate.causalCoupling / √2
     theorem = E8Constants.Values.electron_closure_bounds
     note    = Standard Model tree relation m = y v/√2; scheme-dependent (running electron mass ≈ 7% between m_e and m_H), so a 2.7e-4 gap is not a test of either derivation
   b_res  —  ν−χ/Nc−α
     value   = [15.326035980700000000, 15.326035980800000000] dimensionless
-    basis   = Gravity handoff interpretation
+    basis   = Gravity handoff interpretation and frame accounting
     Lean    = ↑E8Substrate.E8Values.nu - ↑E8Substrate.E8Values.chi / (↑E8Substrate.E8Values.sigma - ↑E8Substrate.E8Values.chi) - Values.alpha
     theorem = E8Constants.Values.residual_tight_bounds
 
@@ -292,7 +292,7 @@ ParticleConstants
     σ    = +0.02
   top_ratio  —  mt/mₑ = link budget × 13/√172
     value   = [337725.000000000000000000, 337731.000000000000000000] dimensionless
-    basis   = Top coupling
+    basis   = Top read allocation
     Lean    = ParticleConstants.LinkBudget.linkBudget * 13 / √172
     theorem = ParticleConstants.Values.top_value
     note    = budget level v/sqrt2 times sqrt(169/172): the t reflects its three unfired colour-read cells (TopReserve); direct mass, pole ambiguity about 0.5 GeV
@@ -362,7 +362,7 @@ ParticleTransitions
 ParticleTransfer
   jarlskog  —  J = c₁₂s₁₂c₂₃s₂₃c₁₃²s₁₃ sin δ
     value   = [0.000029990000000000, 0.000030000000000000] dimensionless
-    basis   = Quark transfer bookings
+    basis   = Quark transfer bookings, bare removal
     Lean    = ParticleTransfer.CKM.c12 * ParticleTransfer.CKM.s12 * ParticleTransfer.CKM.c23 * ParticleTransfer.CKM.s23 * ParticleTransfer.CKM.c13 ^ 2 * ParticleTransfer.CKM.s13 * Real.sin ParticleTransfer.CKM.δ
     theorem = ParticleTransfer.Values.jarlskog_bounds
     exp  = 0.000031200000 ± 0.000001200000  (navas_review_2024)
@@ -386,7 +386,7 @@ ParticleTransfer
     σ    = -0.38
   wolf_rho  —  ρ̄ = Re(−Vud Vub*/(Vcd Vcb*))
     value   = [0.147800000000000000, 0.147900000000000000] dimensionless
-    basis   = Quark transfer bookings
+    basis   = Quark transfer bookings, bare removal
     Lean    = ParticleTransfer.CKM.c12 * ParticleTransfer.CKM.s13 * (ParticleTransfer.WolfensteinBar.P * Real.cos ParticleTransfer.CKM.δ + ParticleTransfer.WolfensteinBar.R) / (ParticleTransfer.CKM.s23 * ParticleTransfer.WolfensteinBar.apexDenominator)
     theorem = ParticleTransfer.Values.wolfRho_bounds
     exp  = 0.159100000000 ± 0.009500000000  (navas_review_2024)
@@ -394,7 +394,7 @@ ParticleTransfer
     σ    = -1.19
   wolf_eta  —  η̄ = Im(−Vud Vub*/(Vcd Vcb*))
     value   = [0.349400000000000000, 0.349500000000000000] dimensionless
-    basis   = Quark transfer bookings
+    basis   = Quark transfer bookings, bare removal
     Lean    = ParticleTransfer.CKM.c12 * ParticleTransfer.CKM.s13 * ParticleTransfer.WolfensteinBar.P * Real.sin ParticleTransfer.CKM.δ / (ParticleTransfer.CKM.s23 * ParticleTransfer.WolfensteinBar.apexDenominator)
     theorem = ParticleTransfer.Values.wolfEta_bounds
     exp  = 0.352300000000 ± 0.007100000000  (navas_review_2024)
@@ -690,7 +690,7 @@ PMCosmology
     σ    = +0.35
   baryon_pmJ  —  J/[νπΔ(Lintrinsic+χ/D)]
     value   = [0.000000000590000000, 0.000000000591000000] dimensionless
-    basis   = CKM J alternative
+    basis   = CKM J with bare removal booking
     Lean    = ParticleTransfer.Values.jarlskog / ↑E8Substrate.E8Values.nu / (Real.pi * ↑E8Substrate.E8Values.Delta * (↑E8Substrate.E8Values.intrinsicLoad + ↑E8Substrate.E8Values.chi / ↑E8Substrate.E8Values.D))
     theorem = PMCosmology.Primordial.baryon_windows
     note    = Paper IV J; disagrees with Paper III (papers_disagree); not scored, compare baryon_pm3J
@@ -844,7 +844,7 @@ E8Constants
     theorem = E8Constants.Values.electronGeV (supplied benchmark)
   vev  —  v = (v/mₑ)mₑ
     value   = [246.219638100000000000, 246.219638200000000000] GeV
-    basis   = Reference sampling and VEV
+    basis   = Reference sampling and VEV, frame accounting
     inputs  = mₑ=0.51099895069 MeV (CODATA 2022, SIUnits)
     Lean    = ElectroweakE8.vevRatio Values.alpha * Values.electronGeV
     theorem = E8Constants.Values.vev_bounds
@@ -853,7 +853,7 @@ E8Constants
     σ    = -0.20
   higgs_mass  —  mH = √(2λ)v
     value   = [125.269263800000000000, 125.269264000000000000] GeV
-    basis   = Reference sampling and VEV
+    basis   = Scalar repair account and VEV
     inputs  = mₑ=0.51099895069 MeV (CODATA 2022, SIUnits)
     Lean    = √(2 * selfCoupling) * ElectroweakE8.vev Values.alpha Values.electronGeV
     theorem = E8Constants.Values.higgs_bounds
@@ -862,7 +862,7 @@ E8Constants
     σ    = +0.62
   fermi_constant  —  GF = 1/(√2 v²)
     value   = [0.000011663780000000, 0.000011663800000000] GeV^-2
-    basis   = Reference sampling and VEV
+    basis   = Reference sampling and VEV, frame accounting
     inputs  = mₑ=0.51099895069 MeV (CODATA 2022, SIUnits)
     Lean    = 1 / (√2 * ElectroweakE8.vev Values.alpha Values.electronGeV ^ 2)
     theorem = E8Constants.Values.fermi_bounds
@@ -871,7 +871,7 @@ E8Constants
     σ    = +0.33
   planck_mass  —  mPl = mₑ/√αG
     value   = [12208935400000000000.000000000000000000, 12208935800000000000.000000000000000000] GeV
-    basis   = Gravity handoff interpretation
+    basis   = Gravity handoff interpretation and frame accounting
     inputs  = mₑ=0.51099895069 MeV (CODATA 2022, SIUnits)
     Lean    = E8Substrate.SIUnits.electronMassGeV / √(Depth.gravity E8Substrate.causalCoupling)
     theorem = E8Constants.Values.planckMass_bounds
@@ -880,7 +880,7 @@ E8Constants
     σ    = -1.65
   w_mass_uncorrected  —  mW = √(tree W mass²)
     value   = [78.960000000000000000, 78.970000000000000000] GeV
-    basis   = Reference sampling and VEV
+    basis   = Reference sampling and VEV, frame accounting
     inputs  = mₑ=0.51099895069 MeV (CODATA 2022, SIUnits)
     Lean    = √(GaugeSpectrum.wMassSquared Values.alpha Values.electronGeV)
     theorem = E8Constants.Values.w_mass_bounds
@@ -893,7 +893,7 @@ E8Constants
     σ[2]    = -156.23
   z_mass_uncorrected  —  mZ = √(tree Z mass²)
     value   = [89.570000000000000000, 89.580000000000000000] GeV
-    basis   = Reference sampling and VEV
+    basis   = Reference sampling and VEV, frame accounting
     inputs  = mₑ=0.51099895069 MeV (CODATA 2022, SIUnits)
     Lean    = √(GaugeSpectrum.zMassSquared Values.alpha Values.electronGeV)
     theorem = E8Constants.Values.z_mass_bounds
@@ -1664,6 +1664,7 @@ The H-3/He-3 mirror fixes w_nn - w_pp = 0.000820 u; He-4 needs the 4-body closur
 ==================== Shells (e8p --shells) ====================
 
 E8 Nilsson single-particle ladder (PMAtoms.nilssonE8CostQ: κ = 1/ν = 1/16, μ = χ/σ = 2/5)
+basis = Shell operator and filling (SCOPE.md#atoms). The channel spin–orbit law is assumed.
 cost = N + 3/2 − κ(2 l·s + μ(l(l+1) − N(N+3)/2)) in units of ħω(A) = χ·m_p/(Δ·A^{1/3})
 
 orbital    N  2j+1  fill   cost (ħω)   gap to next  

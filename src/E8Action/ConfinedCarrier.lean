@@ -36,8 +36,7 @@ by the site-diagonal wall hop `B = −(i α₄ + r β)/2`. The total Hamiltonian
   expectation value below one, not a conserved spin.
 
 **Status of `g_A` (recorded so it is not fitted later).** With every input fixed by Persistence
-Mechanics or geometry, the single free confined carrier gives `(5/3)⟨Σ_z⟩ = 1.377` against the
-measured `1.2754` (`+8%`):
+Mechanics or geometry, the single free confined carrier gives `(5/3)⟨Σ_z⟩ = 1.377`.
 
 | input | value | fixed by |
 |---|---|---|
@@ -64,8 +63,7 @@ emission space (`HadronTransitions.EmissionSpace`). This value is not used in th
 | `3³` in `5³` | `M_out = 10` | | 2 | 0.822 | 1.369 |
 | `3³` in `5³` | `M_out = 3` | | 2 | 0.802 | 1.337 |
 
-For comparison, the single-sector Wilson carrier at `r = 1` gives `0.893` (`g_A = 1.488`). The
-measured `g_A = 1.2754` needs `0.765`.
+For comparison, the single-sector Wilson carrier at `r = 1` gives `0.893` (`g_A = 1.488`).
 
 **The wall is hard, by persistence.** A phase persists only if each of its resources is
 refreshed (Paper III, `RequirementComplement`). The hadron's resources are the sites of its cube
@@ -79,7 +77,7 @@ Mechanics assigns none. The soft-wall rows are sensitivity checks only.
 **Result:** `⟨Σ_z⟩ = 0.826`, so `(5/3)⟨Σ_z⟩ = 1.377`. This is the **single free carrier's
 value**: the count `5/3` times one free confined carrier's spin fraction. It is **not the
 neutron's `g_A`**: the neutron rate uses the carrier dressed by its pion cloud
-(`HadronTransitions.PionCloud.gA`, `1.2842–1.2844`). Against the measured `1.2754` the bare value is `+8%`.
+(`HadronTransitions.PionCloud.gA`, `1.2842–1.2844`).
 
 **Cube size.** With a hard wall, `⟨Σ_z⟩` depends only on the number of sites per edge
 (`r = M = 1` are fixed by `DomainWall`; the lattice-to-energy unit does not enter):
@@ -89,11 +87,9 @@ neutron's `g_A`**: the neutron rate uses the carrier dressed by its pion cloud
 | `⟨Σ_z⟩` | 0.916 | 0.826 | 0.759 | 0.717 | 0.692 |
 | `(5/3)⟨Σ_z⟩` | 1.527 | 1.377 | 1.265 | 1.195 | 1.153 |
 
-`MinimalCube.cube_interior_iff` selects 3 (Economy: the smallest volume-persistent cube). Four
-sites would come close to the measurement, but nothing in Persistence Mechanics selects 4, so
-it is not used. With the geometry fixed, the remaining `+8%` is not in the single carrier. It
-lies in what this free-carrier model leaves out: the three carriers' mutual synchronization
-(gluon dressing) and the discrete-time walk.
+`MinimalCube.cube_interior_iff` selects 3 (Economy: the smallest volume-persistent cube). Larger cubes
+require a different provisioning criterion. The free-carrier calculation
+omits mutual synchronization and finite-tick corrections.
 
 **The walk version** (`tools/confined_walk.py`). The substrate update (`SplitUpdate`)
 is a coin times one rotation per axis. On the cube the truncated hop `N_t` covers

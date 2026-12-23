@@ -5,8 +5,7 @@ import ParticleTransfer.CKM
 
 `CKM` bounds `cos δ` and `sin δ` for the removal-corner phase `δ = arccos r`,
 `r = s₁₃/(s₁₂|V_cb|)` (`CKM.cornerRatio`, `EventTransfer.removal_corner`), but not the angle
-itself. This module certifies the angle. The fixed benchmark comparisons live in
-`ParticleTransfer.ExperimentalPulls`.
+itself. This module certifies the angle.
 
 * `arctan_lower`, `arctan_upper`: for `x ≥ 0`, the alternating series brackets `arctan x`
   (`x − x³/3 + x⁵/5 − x⁷/7 ≤ arctan x ≤ … + x⁹/9`), proved from the derivatives

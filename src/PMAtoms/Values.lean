@@ -53,7 +53,7 @@ export PMAtoms
 export PMAtoms
   (cmLo cmHi certifiedMass certifiedMass_bounds regimeOf deformedFrontier
     deformedFrontierB)
-export PMAtoms.Hund (groundMultiplicity configSpin2 observedMultiplicity)
+export PMAtoms.Hund (groundMultiplicity configSpin2)
 export PMAtoms
   (u238 cm244 cf252 fissionFullLifetime
     alphaFlux alphaFlux_eq alphaWorkload alphaWorkload_pos

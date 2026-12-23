@@ -7,22 +7,21 @@ import E8Constants.ChainCouplings
 `ChainCouplings.colour_limit` takes the colour generators' trace normalization
 `tr(TᵃTᵇ) = δᵃᵇ/2` as a hypothesis, and the α_s row lists "normalization: charge
 units, as for the weak sector" as open. The weak normalization is derived
-(`ReferenceCharge`: the shared lepton-doublet reference gives charge units; the W mass excludes
-the trace form, `GeneratorNormalization`). This module shows the colour value follows from either
+(`ReferenceCharge`: the shared lepton-doublet reference gives charge units; see `shared_colourless_reference_iff`). This module shows the colour value follows from either
 rule the library considers.
 
 * `colour_unit_iff`: on the packet, a colour generator's trace is `4×` its fundamental trace, as for
   a weak generator (`PacketTraceForm.colour_trace_product`, `weak_trace_product`: four triplets
   `Q, Q, u, d` and four doublets `Q×3, L`). So a colour unit with the weak unit's packet trace
   (the trace-form rule) has fundamental trace `1/2` exactly when the weak unit does.
-* `colour_root_cartan`: in charge units (the rule the W mass selects), a colour generator along
+* `colour_root_cartan`: in charge units, a colour generator along
   one root acts on the pair of colours it connects as a doublet, `T₃ = ±1/2`, and has fundamental
   trace `1/2`, the weak doublet's (`ReferenceStiffness.doublet_weak_trace`).
 * `colour_eighth`: the remaining diagonal direction, `√3·T₈ = diag(1/2, 1/2, −1)`, is the sum of two
   root Cartans and has trace `3/2`, i.e. `tr T₈² = 1/2`, orthogonal to `T₃`. So the root
   normalization fixes the whole colour basis.
 
-The two rules disagree only for hypercharge (abelian: `3/5`), which the W mass decides. For colour
+The two rules disagree only for hypercharge (abelian: `3/5`). For colour
 both give `1/2`, so `colour_limit`'s normalization hypothesis is not an open choice. Why roots
 share one normalization: primitive events are E8 root hops, all of norm 2 (`ThetaE8.e8_card_roots`
 counts the norm-2 vectors), priced at one toll (`PersistenceMechanics.EventCount`).

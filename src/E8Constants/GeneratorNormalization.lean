@@ -3,9 +3,7 @@ import E8Constants.ReadoutAccounting
 /-!
 # Which generator normalization the gauge ledgers price
 
-`ReadoutAccounting` showed that, under the selected preparation, the W mass reads the ledgers as
-effective stiffness. This module identifies what that reading means for the generators, and
-tests the natural internal candidate, the packet's own trace form.
+`ReadoutAccounting` distinguishes packet preparation from stiffness normalization.
 
 A refresh ledger `L` fixes the stiffness of a sector's **unit** generator `X`. If the
 conventional generator is `G = μ X`, its coupling is `g² = 1/(c L μ²)` (`gsq`). Two choices of
@@ -22,8 +20,6 @@ unit:
   `CarrierRepresentation.charges_from_carriers`), so `μ = 1`. This gives the manuscript value
   `1849/8295` (`charge_units_give_effective`).
 
-The normalization comparison is in tools/e8p/E8PConstants/E8Constants/ReadoutPulls.lean.
-
 The two normalizations also differ in how the conserved electric charge is assembled. On the
 packet `Q = T₃ + Y/2` (`electron_charge` gives the electron `−1`). It is the plain sum of the
 unit generators exactly in charge units (`plain_sum_iff`). In trace-form units it is not
@@ -33,8 +29,7 @@ unit contributes to the conserved charge with coefficient one, one currency for 
 That derivation is `ReferenceCharge`: a refresh's stiffness is the response of its reference
 carrier, not of the uniformly sampled packet; the shared electroweak reference that persists under
 colour is the lepton doublet (`shared_colourless_reference_iff`), whose weak and hypercharge indices
-are equal (`equal_response_iff`), which is the charge-unit result (`lepton_reference_mixing`). The
-W mass (`normalization_decided`, e8p) is then a check, not the selector.
+are equal (`equal_response_iff`), which is the charge-unit result (`lepton_reference_mixing`).
 -/
 
 noncomputable section

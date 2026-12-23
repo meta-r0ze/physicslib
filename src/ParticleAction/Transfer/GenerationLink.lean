@@ -36,7 +36,7 @@ of the finite pair classification alone.
 * `heavy_inaccessible`: below the heavy wall threshold only the light branch can be prepared.
 
 So the symmetric update selects the structure (one distinct generation unmixed with a degenerate
-pair). The observed light-sector mixing, the `V_cb`/`V_ub` entries and the light mass splitting all
+pair). Nonzero light-sector mixing, the `V_cb`/`V_ub` entries and the light mass splitting all
 require `S₃` breaking. The supplied CKM/PMNS formulas are not derived here.
 
 The historical heavy/light names in this model denote the distinguished

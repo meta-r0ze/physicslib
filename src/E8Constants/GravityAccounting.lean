@@ -5,9 +5,8 @@ import E8Constants.CertifiedConstants
 # Which channel count the gravitational coupling can persist with
 
 The residual capacity is `B_res = ν − χ/(σ − χ) − E8Substrate.causalCoupling = 16 − 2/3 − E8Substrate.causalCoupling` and `α_G = B_res E8Substrate.causalCoupling^{43/2}`
-(`Depth.gravity`, with the attenuation from `DepthEvents`). `VevAccounting` found that the VEV
-formula persists only when `ν` counts channels as frame (unit weight), not their payload content.
-The gravitational coupling, measured to about `2.2·10⁻⁵`, tests the same question independently.
+(`Depth.gravity`, with the attenuation from `DepthEvents`). `VevAccounting.frame_is_paper` identifies the frame subtraction.
+Using frame channels here too is a common accounting convention.
 
 * `attenuation_bounds`: `1.143021965·10⁻⁴⁶ < E8Substrate.causalCoupling^{43/2} < 1.143021969·10⁻⁴⁶`.
 * `channels_as_frame`: with `ν = 16`, `1.7517995·10⁻⁴⁵ < α_G < 1.7517996·10⁻⁴⁵`.

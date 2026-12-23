@@ -86,7 +86,7 @@ does not keep those routes: Toll books them as removed from its baseline, and re
 `|κ₀κ₂|²` for the baseline and `|κ₁|²` for the removed part, the net weight is
 `|V_td|² = |κ₀κ₂|² − |κ₁|²` (`removal_corner`), so `Re(κ₀κ₁κ₂) = |κ₁|²`
 (`removal_booking_iff`): `cos Φ = |κ₁|/|κ₀κ₂|`, the α = 90° triangle. Counting the conjugate as an
-added event instead gives `Re = 0`, `γ = 90°` (excluded by data). The conjugate event still pays
+added event instead gives `Re = 0`, `γ = 90°`. The conjugate event still pays
 its own toll (`RouteCount.eventCount`); the toll ledger and the transferred-weight ledger are
 separate. The weights (the hypotheses `hB`, `hA` of `removal_corner`) are the sector readout
 already used for every modulus, not a new reading: a colour event's probability is its route
@@ -95,12 +95,10 @@ the two-step's route amplitude is `κ₂κ₀` (`forward_two_step`), and Toll's 
 transitions (`PersistenceMechanics.EventCount.expected_count_linear`). The sign of `Φ` is the CP-orientation readout, not fixed here.
 `CKM.δ` is this corner.
 
-Routes ruled out before the removal corner (2026-12-10): a supplied `arctan(σ/χ)` (a guess);
-in-wall hops (`E8Transfer.WallHopPhase.quarter_turns_cancel`); counting the conjugate as an added
-event, wall orthogonality, or `V_us V_cb ⟂ V_ub` (all γ = 90°); carrier translations and the
-service schedule (`tools/cycle_carrier_phase.py`, `ParticleAction.MaximinRefresh`); an aperture
-`χ + iσ` (|V_cb| `+4.7%`); a reactive boundary `2Z + iπ` (`0.66°`); opposite-chirality legs
-(real); node-hop operators, loop flux and a period 21 (`NodeHopPhase`); covering holonomy (a sign).
+The added-event and removal bookings agree on the real part only at zero
+jump weight. `removal_corner` applies to a removed subset with the stipulated
+weights. The bare-event booking is a premise. In-wall quarter turns cancel
+(`E8Transfer.WallHopPhase.quarter_turns_cancel`).
 
 The amplitudes `κ c` are path conductances read by the sector readout (`ConductionRule.readout`:
 amplitude `G` for a coloured record, probability `G` for a lepton; the count of records an event

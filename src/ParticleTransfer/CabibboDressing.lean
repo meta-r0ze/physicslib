@@ -20,7 +20,7 @@ uniform four-axis share `1 − (1−η)/D = 687/688`, which needs the time compa
   genuine contraction.
 
 It does **not** justify *why the CKM first row inherits* the reference deficit; that is the
-remaining physical claim about the anomaly (see `E8PConstants.FlavorPulls.first_row_deficit_test`).
+remaining identification of the charged-current readout.
 -/
 
 noncomputable section

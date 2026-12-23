@@ -12,22 +12,13 @@ rows are treated as the address frame with weight `1` in these formulas.
 
 * `ledgers_share_weight`: hypercharge's payload is `16w` and colour's ledger `12w` with the same
   `w`. The colour fork of `4_B_capacity.tex` is the contract question, not an independent choice.
-* Two observables then test the single `w` jointly:
-  - `extensive_w_mass`, `extensive_strong`: `w = 1` gives `m_W` in `(80.3882, 80.3926)` GeV and
-    `α_s` in `(0.11736, 0.11737)`;
-  - the intensive values are `ColourChannels.strong_from_channels` (and the measured
-    `w_window`, now living in `tools/e8p/E8PConstants/E8Constants/ReadoutPulls.lean`).
-* The summed squared-pull comparison (`intensive_preferred`) lives in
-  `tools/e8p/E8PConstants/E8Constants/ReadoutPulls.lean`: using the direct W-mass average
-  and the strong-coupling comparison, the summed squared pulls are below `1.70` for `w = η` and above
-  `2.5` for `w = 1`. Both observables move the same way; the preference is mild (Δχ² ≈ 0.8).
+* `extensive_strong` evaluates the unit-weight branch.
 * `economy_selects_intensive` proves only the two numerical cost inequalities
   `16η < 16` and `12η < 12`. It does not prove that the contracts execute the same
   required work, or that either has a complete physically admissible schedule.
   Economy can select between them only after those obligations are established.
   The historical theorem name is retained for compatibility.
 
-The measured comparison proofs are in `tools/e8p/E8PConstants/E8Constants/ScaleComparisons.lean`.
 -/
 
 noncomputable section

@@ -101,11 +101,8 @@ all-orders product (`ckm_product_unitary`), extending the second-order
 `ckm` is the acting order class `0` → class `1` → class `2` (rightmost acts first).
 
 Forward composition (`EventTransfer.counted_event_corner`, `w = 0`) puts class `0` before class
-`2`. Three orders satisfy that. `tools/ckm_order_check.py` checks all six with the PM moduli: the
-three allowed orders agree with data (chi2 10–12), the three others put `|Vub|` near 0.011.
-
-Open: the place of class `1` among the allowed orders (it moves `J` by at most 2.5%). It is a node
-slot-order question (ParticleTransfer TODO, "Reference passage order").
+`2`. Three orders satisfy that. Requiring the isolated jump to pass
+unfiltered selects its position (`QuarkPaths.jump_paths`, `filtered`).
 -/
 
 /-- In-cycle transfer class 0; stationary reference class 2. See ParticleSubstrate `NodeLaws.one_class_node`

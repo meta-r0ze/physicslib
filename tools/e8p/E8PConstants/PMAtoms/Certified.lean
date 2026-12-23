@@ -1,3 +1,4 @@
+import PMAtoms.NuclearBinding
 import Batteries.Data.Float.Rat
 import PMAtoms.Values
 import E8PConstants.Format
@@ -24,6 +25,62 @@ Everything printed here is read from `src/`; this module only formats and compar
 -/
 
 namespace E8PConstants
+
+open PMAtoms.Hund
+
+/-- Observed ground-term multiplicities `2S+1`, `Z = 1–54` (comparison data). -/
+def observedMultiplicity : List ℕ :=
+  [2, 1, 2, 1, 2, 3, 4, 3, 2, 1,
+   2, 1, 2, 3, 4, 3, 2, 1,
+   2, 1, 2, 3, 4, 7, 6, 5, 4, 3, 2, 1, 2, 3, 4, 3, 2, 1,
+   2, 1, 2, 3, 6, 7, 6, 5, 4, 1, 2, 1, 2, 3, 4, 3, 2, 1]
+
+theorem observedMultiplicity_length : observedMultiplicity.length = 54 := by decide
+
+/-- The mismatches are exactly Cr, Nb, Mo, Pd. -/
+theorem aufbau_mismatches :
+    ((List.range 54).filter fun i =>
+        groundMultiplicity (i + 1) ≠ observedMultiplicity.getD i 0).map (· + 1) =
+      [24, 41, 42, 46] := by
+  decide +kernel
+
+/-- **Hund on the observed configurations of the Aufbau exceptions** (open subshells only):
+Cr `3d⁵4s¹` → 7, Nb `4d⁴5s¹` → 6, Mo `4d⁵5s¹` → 7, Pd `4d¹⁰` → 1; also Cu `3d¹⁰4s¹` → 2,
+Ru `4d⁷5s¹` → 5, Rh `4d⁸5s¹` → 4, Ag `4d¹⁰5s¹` → 2. -/
+theorem groundMultiplicity_exceptions :
+    configSpin2 [((3, 2), 5), ((4, 0), 1)] + 1 = 7 ∧
+    configSpin2 [((4, 2), 4), ((5, 0), 1)] + 1 = 6 ∧
+    configSpin2 [((4, 2), 5), ((5, 0), 1)] + 1 = 7 ∧
+    configSpin2 [((4, 2), 10)] + 1 = 1 ∧
+    configSpin2 [((3, 2), 10), ((4, 0), 1)] + 1 = 2 ∧
+    configSpin2 [((4, 2), 7), ((5, 0), 1)] + 1 = 5 ∧
+    configSpin2 [((4, 2), 8), ((5, 0), 1)] + 1 = 4 ∧
+    configSpin2 [((4, 2), 10), ((5, 0), 1)] + 1 = 2 := by
+  decide +kernel
+
+/-- Under the H-3 and He-3 pairwise equations, the He-4 pairwise prediction is
+`b_H3 + b_He3 = 0.017392 u`, not the measured `0.030377 u`. -/
+theorem he4_pairwise_shortfall (wpp wpn wnn : ℝ)
+    (hH3 : 2 * wpn + wnn = 0.009106)
+    (hHe3 : wpp + 2 * wpn = 0.008286) :
+    wpp + 4 * wpn + wnn = 0.017392 ∧
+      wpp + 4 * wpn + wnn < 0.030377 := by
+  constructor <;> linarith
+
+/-- The missing He-4 amount is the 4-body closure `≈0.012985 u`. -/
+theorem he4_closure_gap (wpp wpn wnn : ℝ)
+    (hH3 : 2 * wpn + wnn = 0.009106)
+    (hHe3 : wpp + 2 * wpn = 0.008286) :
+    0.030377 - (wpp + 4 * wpn + wnn) = 0.012985 := by
+  linarith
+
+/-- **Mirror relation.** `w_nn − w_pp` is exactly the H-3/He-3 mass displacement. -/
+theorem mirror_link_difference (wpp wpn wnn : ℝ)
+    (hH3 : 2 * wpn + wnn = 0.009106)
+    (hHe3 : wpp + 2 * wpn = 0.008286) :
+    wnn - wpp = 0.000820 := by
+  linarith
+
 open PMAtoms
 
 /-- Where the enclosure is printed: `A > 4` (the mean-field ledger; `A ≤ 4` uses the line
@@ -183,7 +240,7 @@ def certifiedNuclide (z n : Nat) : List String :=
 /-- `2S+1` from Hund's rule, with the observed term when it differs (`Z ≤ 54`). -/
 def multiplicityStr (z : Nat) : String :=
   let g := PMAtoms.Values.groundMultiplicity z
-  match PMAtoms.Values.observedMultiplicity[z - 1]? with
+  match observedMultiplicity[z - 1]? with
   | some o => if o == g then toString g else s!"{g}≠{o}"
   | none => toString g
 
@@ -191,7 +248,7 @@ def multiplicityStr (z : Nat) : String :=
 def multiplicityScore (maxZ : Nat) : Nat × Nat :=
   let zs := (List.range maxZ).map (· + 1)
   let cmp := zs.filterMap fun z =>
-    (PMAtoms.Values.observedMultiplicity[z - 1]?).map (· == PMAtoms.Values.groundMultiplicity z)
+    (observedMultiplicity[z - 1]?).map (· == PMAtoms.Values.groundMultiplicity z)
   (cmp.count true, cmp.length)
 
 def periodicTable (maxZ : Nat) : List String :=

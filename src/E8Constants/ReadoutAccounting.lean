@@ -3,7 +3,7 @@ import E8Constants.GaugePersistenceChoice
 import PersistenceMechanics.LawSelection
 
 /-!
-# The W mass decides how the gauge ledgers enter the coupling law
+# Raw and effective gauge ledgers
 
 `GaugeTraceNormalization` left an open choice. Under a uniform packet readout the trace
 indices are weak `2`, colour `2`, hypercharge `10/3`. If the ledgers `43` and `129 + 5 + 16η`
@@ -13,7 +13,7 @@ stiffness, the fraction is the manuscript's `1849/8295` (`effective_work_matchin
 `GaugePersistenceChoice` showed that raw floors plus maximum throughput select the raw
 reading, and that queue persistence alone does not decide.
 
-Two inputs now settle it.
+Preparation alone leaves this choice open.
 
 * **The preparation is the selected law.** The framework's Selection Principle
   (`PersistenceMechanics.LawSelection`) keeps the uniform law among candidate preparations of the 16
@@ -23,17 +23,12 @@ Two inputs now settle it.
   (`(6,3,6,3,2,2)/73`) is not the selected law.
 
 
-The measured W-mass comparison (`raw_w_window`, `raw_excluded`, `ledgers_are_effective`) lives in
-`tools/e8p/E8PConstants/E8Constants/ReadoutPulls.lean`; this module keeps the E8 selection and the raw mixing.
-The comparison shows the ledgers are effective stiffness: each already contains its sector's
-trace index, and multiplying by the index again is excluded. Consequently the raw-floor
-throughput criterion of `GaugePersistenceChoice` is not the operative selection: it picks the
-reading the W mass excludes. This is the same pattern as `VevAccounting`, `GravityAccounting`
-and `ScalarAccounting`, where an observable selects the accounting rule.
+With stiffness read on a common colour-invariant reference,
+`ReferenceCharge.shared_colourless_reference_iff` and `lepton_reference_mixing`
+give equal response indices. The event-priced route also yields the effective fraction
+(`RootRepairRule.repairs_least`, `rule_chain_mixing`). A common unweighted
+repair length misses the separate weak and colour repairs on Q.
 
-Remaining obligation: derive the effective ledgers as primitive work, i.e. show why the counted
-refreshes `43` and `129 + 5 + 16η` already carry the indices `2` and `10/3` (raw weights
-`43/2` and `(3/10)(129 + 5 + 16η)`, `GaugePersistenceChoice.effective_reading_factors`).
 The selection premises are those of `PersistenceMechanics.HazardForm`.
 
 `ReferenceCharge` gives the reason: stiffness is read on a reference carrier, not through the

@@ -26,15 +26,9 @@ label `m = b + c`).
 Names used below: `Y_gap` is the inter-wall link of `WallSeesaw`; `M_direct` a term joining the two
 light modes directly; `K_cc` the charged-current transfer network of the retired transfer-generator route (ParticleTransfer, git history).
 
-**The data fix which way the insertion acts** (ordering only, no fitted numbers). If the insertion
-enters the mass directly (larger amplitude, heavier), the label-`v` generation is the heaviest and
-weakly mixed: `|V_ub|, |V_cb|` node-suppressed and `|V_us|` in-cycle, as observed
-(`0.0037, 0.041 ≪ 0.225`). If it enters the inter-wall link `Y` and the masses are `δ²/σ(Y)`
-(`E8Action.WallSeesaw`, larger entry, lighter), the label-`v` generation is the lightest; then
-`|V_us|` and `|V_ub|` are node-suppressed and `|V_cb|` is in-cycle, the reverse of the data
-(`|V_us| = 0.225 > |V_cb| = 0.041`). So the diagonal mass is not an entry of `Y` read through the
-seesaw: either it is an in-wall (on-site) chirality flip, or `WallSeesaw`'s identification of the
-light masses with `δ²/σ(Y)` (stated there as an input) does not hold for it.
+**Placement matters.** Direct mass proportional to insertion strength makes the
+unsuppressed label heaviest. An inverse singular-value law reverses that order.
+The class calculation fixes the routes, leaving the mass operator unspecified.
 
 **On-site insertions through the seesaw fail too.** Put the insertions in the on-site slot
 (`D = diag(δ_m)` in place of `E8Action.WallExchange`'s flavor-blind `δ`) and keep the inter-wall

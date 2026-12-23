@@ -24,8 +24,7 @@ adds its length `π` (Barbier, `E8Substrate.Capacity.barbier`; the same boundary
 **Why the product reading fails.** The leg product `t₁t₂ = α` with a unit denominator misses the
 node's own conductance (`KronSeries.product_reading_wrong`).
 
-**`|V_cb|` stays open.** The other node crossing is not given by this path; the comparison with data is
-in `E8PConstants.CandidateTests.vcb_not_two_leg`.
+The reference-wall route has a different contract (`PromotionPath.vcb_eq`).
 
 **Which number this is.** The theorems here derive a path admittance; `vub_is_path` identifies it
 with the *defined* `CKM.s13`. Whether the measured `|V_ub|` is that admittance depends on the

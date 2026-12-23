@@ -1,0 +1,188 @@
+# Literal ratios by source declaration. Local arithmetic unless classified in numeric_inputs.py.
+# Review changes against the declaration and register external or assigned model inputs there.
+E8Action/CarrierFlip.hop 1/2
+E8Action/CarrierFlip.keep 1/2
+E8Action/ChargedCurrent.T1 1/2
+E8Action/ChargedCurrent.T3 -1/2 1/2
+E8Action/ChiralityConvention.proj 1/2
+E8Action/ClassBlindFlip.H 1/2
+E8Action/ClassBlindFlip.T 1/2
+E8Action/CoherentComparisonRepair.minus 1/2
+E8Action/CoherentComparisonRepair.plus 1/2
+E8Action/ContactRunning.contactCoefficient -1/2
+E8Action/ContactRunning.oppositeWeight 1/4
+E8Action/ContactRunning.sameWeight 1/4
+E8Action/ContinuumFields.quad2 1/2 1/4
+E8Action/ControllerHamiltonian.branchInverse 1/2
+E8Action/ControllerHamiltonian.lift -1/2 1/2
+E8Action/CoulombKernel.green2 1/3 2/3
+E8Action/CoulombKernel.green3 1/4 2/4 3/4 4/4
+E8Action/CoulombKernel.green4 1/5 2/5 3/5 4/5 6/5
+E8Action/CubicGreenTail.heatTailLimit 3/2
+E8Action/CubicGreenTail.heatTailMajorant 3/2
+E8Action/DetuningGap.lightGap 1/2 1/4
+E8Action/DomainWallSpectrum.minus 1/2
+E8Action/DomainWallSpectrum.plus 1/2
+E8Action/Execution/RestExecution.model -1/2 1/2
+E8Action/FiniteD4Reflection.halfWeight 1/2
+E8Action/GaugeFluctuation.action 1/2 1/4
+E8Action/GaugeFluctuation.basisV 1/2
+E8Action/GaugeFluctuation.cub 1/4
+E8Action/GaugeFluctuation.lin 1/4
+E8Action/GaugeFluctuation.quad 1/2 1/4
+E8Action/GaugeFluctuation.quart 1/4
+E8Action/GaugeTransport.eventDensity 1/12
+E8Action/GeneratorSelection.Feasible 1/2
+E8Action/HermitianTransport.coefficient 5/48
+E8Action/IntegratedScalarAction.scalarTarget 3/4
+E8Action/InvolutionSpectral.minus 1/2
+E8Action/InvolutionSpectral.plus 1/2
+E8Action/LatticeGreen3D.greenRows 11/315 2/315 4/315 58/315
+E8Action/LatticeSiteAction.basisInv -1/2 1/2
+E8Action/LocalUnitary.coefficient 1/2
+E8Action/Machine/ConfigurationControls.mid 1/4 3/4
+E8Action/Machine/InterferenceReadout.flagAmplitude 1/2
+E8Action/Machine/ReferenceSampling.refDensity 1/12
+E8Action/Machine/ReferenceSourceBoundary.uniformMixture 1/8
+E8Action/Machine/RegisterHamiltonian.generator 1/2
+E8Action/Machine/RegisterInteraction.interaction 1/2
+E8Action/Machine/SummedReference.sumDensity 1/12
+E8Action/MaxwellLattice.canonicalMaxwellDensity 1/4
+E8Action/MaxwellLattice.localWilsonDensity 1/2
+E8Action/MaxwellLattice.substrateActionDensity 1/4
+E8Action/PolarizationOrders.l2 2/3
+E8Action/PolarizationShellCubic.Ppoly 129024/1 13824/1 1420045120/9 1534612288/9 2166224768/9 2412121280/9 250529936/3 2606107172/9 325551104/9 3621440/1 38090240/3 798720/1 831049219/12
+E8Action/PolarizationSplit.legExp 2/3
+E8Action/RunningCoefficients.b0 1/2
+E8Action/RunningCoefficients.spinTerm 1/3
+E8Action/ScalarTransport.scalarDensity 1/4
+E8Action/TorusGreenTail.torusMidCoeff 256/9 8192/81
+E8Action/TorusWilson.bwd 1/2
+E8Action/TorusWilson.fwd 1/2
+E8Action/UniformGaugeAction.triangleTarget 1/2
+E8Action/WallChiralCurrent.projector 1/2
+E8Action/WallDispersion.signProj 1/2
+E8Action/WeakVertex.PL 1/2
+E8Constants/BetaUniversality.gaugeCoeff 11/3
+E8Constants/ChainCouplings.electromagneticCouplingSquared 1/2
+E8Constants/ColourGeometricLoad.biased 1/2 1/6
+E8Constants/ColourNormalization.colourT3 -1/2 1/2
+E8Constants/ColourNormalization.colourT8s 1/2
+E8Constants/ExclusionLawAudit.extensiveRequired 16/171
+E8Constants/GaugeGroupFactor.eventDensity 1/12
+E8Constants/GaugePersistenceChoice.work 10/3
+E8Constants/GaugeReadoutWeights.equalIndexWitness 2/73 3/73 6/73
+E8Constants/GaugeReadoutWeights.uniformWeights 1/16
+E8Constants/GaugeTraceNormalization.adjustedMixing 10/3
+E8Constants/GaugeTraceNormalization.rawMixing 10/3
+E8Constants/GeneratorNormalization.t3 -1/2 1/2
+E8Constants/Hypercharge.blAxis 1/3
+E8Constants/Hypercharge.standard -2/3 1/3 4/3
+E8Constants/Hypercharge.t3Sign -1/2 1/2
+E8Constants/LatticeOrbital.orbital 1/3
+E8Constants/LinkGapLaw.gapA 1/2 1/4
+E8Constants/LinkGapLaw.gapB 1/2 1/4
+E8Constants/MeanTraceResponse.coefficient 5/48
+E8Constants/PacketTraceForm.hyperGen 1/2
+E8Constants/PersistentGain.slack 1/43
+E8Constants/ReadoutAccounting.rawWMass 5547/37777
+E8Constants/ReadoutAccounting.selectedWeights 1/16
+E8Constants/ReferenceMasses.t1 1/2
+E8Constants/ReferenceStiffness.hyperT -1/2
+E8Constants/ReferenceStiffness.weakT -1/2 1/2
+E8Constants/ResourceSelection.witness 1/200 1/4 1/43
+E8Constants/ScalarNormalization.zPhi 3/4
+E8Constants/SharedReference.quarkWMass 16641/23087
+E8Constants/StiffnessIndices.strongIndex 1/2
+E8Constants/StiffnessIndices.weakIndex 1/2
+E8Constants/StrongRunning.invThreshold 4/3 5/3
+E8Constants/VevEntry.mPow 1/2 1/4
+E8Substrate/Readouts.speedOfLight 149896229/5000000
+E8Substrate/SIUnits.electronMassMeVRat 51099895069/10^11
+E8Substrate/SIUnits.electronMassU 548579909065/10^15
+E8Substrate/SIUnits.hbarcMeVFmRat 1973269804593024659/10^16
+E8Transfer/WallHopPhase.hop 1/2
+HadronAction/NucleonGross.book 1/43
+HadronAction/NucleonGross.update 1/43
+HadronAction/NucleonSpin.triplets 1/2
+HadronConstants/MagneticShare.lambdaCore 1/3
+HadronConstants/MagneticShare.magSigma -1/3 2/3
+HadronSubstrate/Composite.isospin3 -1/2 1/2
+HadronSubstrate/SpinFlavor.sumG2 1/16
+HadronTransitions/BetaCalibration.weakCurrent 1/3
+HadronTransitions/KaonSemileptonic.kaonL3Width 1/2
+HadronTransitions/NeutronPrediction.neutronCutoff 253/100
+HadronTransitions/PionCloud.nN 25/16
+HadronTransitions/PionCloud.vDD 25/54
+HadronTransitions/PionCloud.vND 10/27
+HadronTransitions/PionCloud.vNN 125/1728
+HadronTransitions/PionCloud.x0 5/12
+HadronTransitions/ShortDistanceRunning.chargeAverage -1/3 2/3
+PMAtoms/CertifiedEnclosure.cmHi 12/5 1836152673445/10^9 18386836621/10^7 314159265358979323847/10^20 43/4 5/16 6/25
+PMAtoms/CertifiedEnclosure.cmLo 12/5 1836152673444/10^9 18386836620/10^7 314159265358979323846/10^20 43/4 5/16 6/25
+PMAtoms/CertifiedEnclosure.shellCorrQ 3/4 43/6
+PMAtoms/FissionSurface.FissionSplit.coulombCost 1/3
+PMAtoms/IsospinLedger.occupancySymmetryCoeff 2/3 3/2
+PMAtoms/LatticeCharge.latticeChargeDifference 46/105
+PMAtoms/LatticeCharge.latticeChargeFactor 46/105
+PMAtoms/LatticeCharge.latticeNormalization 46/105
+PMAtoms/LatticeCharge3.latticeNormalization3 2591/5712
+PMAtoms/NuclearDeformation.deformationPairingFactor 1/2
+PMAtoms/NuclearFolding.foldedRadius 1/3
+PMAtoms/NuclearPacking3D.packingClosureRank 2/3
+PMAtoms/NuclearPacking3D.packingLinks 2/3
+PMAtoms/PersistenceComplex.packingCells 1/3 2/3
+PMAtoms/PersistenceComplex.packingFaces 1/3 2/3
+PMAtoms/ShellGaps.nilssonE8CostQ 1/16 2/5 3/2
+PMAtoms/ShellMass.shellUnitHi 1836152673445/10^9 2/43
+PMAtoms/ShellMass.shellUnitLo 1836152673444/10^9 2/43
+PMAtoms/ShellSystem.shellSide 1/3
+PMAtoms/ShellSystem.spinOrbitQ 3/4
+PMAtoms/SingleParticle.nilssonEnergy 3/2
+PMAtoms/SingleParticle.spinOrbit 3/4
+PMCosmology/Hypotheses.witness -4/3
+PMCosmology/Scaling.darkRatio 248/48
+PMCosmology/Scaling.loadFactor 1/172 1/32 2/43
+PMCosmology/Scaling.scalarIndex 1/32
+PMCosmology/Tensions.omegaRatio 2/43
+ParticleAction/ElectricFourPortRecord.bank 1/2
+ParticleAction/ElectricFourPortRecord.halfMix 2/2
+ParticleAction/ElectricHeavyRecord.sectorDifference 2/3
+ParticleAction/GluedExcursions.axisCoefficients -1/4 1/4
+ParticleAction/WireReferenceCost.factorizedWriterFlagCost 1/2
+ParticleConstants/LeptonScreening.deltaAlphaLept 5/3
+ParticleSubstrate/ClockedRootTrials.tickGenerator 1/2
+ParticleSubstrate/FixedWalk.fixedRates 1/12 2/12
+ParticleSubstrate/GenerationIndex.gapSlope 1/4
+ParticleSubstrate/RecordLabels.lightWallIsospin -1/2 1/2
+ParticleSubstrate/RecordLabels.spinGen -1/2 1/2
+ParticleSubstrate/RootFermion.etaBound 13/12
+ParticleSubstrate/RootFermion.noDoublerConst 1/3
+ParticleSubstrate/Values.balancedResetThreshold 3/2
+ParticleSubstrate/Values.longSerialR 12/32
+ParticleSubstrate/Values.shortSerialR 12/24
+ParticleSubstrate/WilsonRoots.cubicRates 1/4
+ParticleSubstrate/WilsonRoots.squaredSpeed 1/4
+ParticleTransfer/CKM.pm3J 171/172
+ParticleTransfer/CKMDressing.q2 515/516
+ParticleTransfer/LinkKronComparison.halfIncidence 1/2
+ParticleTransfer/NativeFlavorCurrent.spinProjector 1/2
+ParticleTransfer/SixHundredCell.pentagon 1/2
+ParticleTransitions/DaughterCorrection.shift 17/3 25/4
+ParticleTransitions/MuonDecay.loopCoeff 25/8
+ParticleTransitions/MuonDecay.oneLoopTerm 25/8
+ParticleTransitions/RadiativeDiagrams.electronSelfEnergy 1/2
+ParticleTransitions/RadiativeDispersion.electronLoop 1/6
+ParticleTransitions/RadiativeDispersion.runningElectronLoop 2/3 25/8
+ParticleTransitions/RadiativeFactor.Phi -2/3 -2/9 -41/6 -43/6 -5/2 -5/6 -5/8 3/2 41/12 43/6 5/18 5/2
+ParticleTransitions/TauLeptonic.tauCoeff 25/8
+ParticleTransitions/WPropagator.firstOrder 3/5
+PersistenceMechanics/PillarNecessity.witness 1/2
+classification/ELEM/Hypotheses.DivisibilityBound 79/18
+classification/ELEM/Hypotheses.Endpoint 25/24 25/96 3/2 7/3 79/18 9/16
+classification/ELEM/Hypotheses.LemmaTwoA 3/2 7/3
+classification/ELEM/Hypotheses.LemmaTwoB 2/3
+classification/ELEM/Hypotheses.LemmaTwoTheta 3/2
+classification/ELEM/Hypotheses.SizeBound 25/24 25/96 9/16
+classification/ELEM/Primes/SumLogDivSq.sumLogDivSqBound 2/4 3/9 5/25
+classification/ELEM/Size/Embedding.psi 1/2

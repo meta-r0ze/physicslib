@@ -1,7 +1,7 @@
 import E8Constants.PacketGaugeActions
 
 /-!
-# The sixteen channels are one observed generation, with no slot to spare
+# The sixteen channels are one packet generation, with no slot to spare
 
 Paper III's structural audit lists "no supersymmetric partners (`ν = 16`)" and says a proof needs
 the explicit map from channels to representations. The packet (`PacketGaugeActions`) supplies it:
@@ -14,9 +14,9 @@ colour on both `Q`s, and the hypercharge `hyperchargeOperator = 2Y` on the diago
   are exactly one generation with a right-handed neutrino: `(3,2,1)` six times, `(3,1,4)` and
   `(3,1,−2)` three times each, `(1,2,−3)` twice, `(1,1,−6)` and `(1,1,0)` once each, sixteen in
   all.
-* `no_spare_channel`: every channel is used by an observed state, so any further state, such as a
+* `no_spare_channel`: every channel is used by a packet state, so any further state, such as a
   superpartner, which carries the same gauge numbers but different spin, needs a channel beyond the
-  sixteen. No injective placement of the observed states plus `d > 0` extra states exists.
+  sixteen. No injective placement of the packet states plus `d > 0` extra states exists.
 
 Premise: one generation's states occupy one packet (Paper V's channel table) and each state needs
 its own channel. Whether superpartners could live in another structure (more packets, other

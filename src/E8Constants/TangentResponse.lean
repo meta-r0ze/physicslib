@@ -18,12 +18,10 @@ which count the response sees.
   total is `3/2`, three times one direction's response.
 * `complex_basis_total`: over the two complex coordinate modes of the live doublet the total is
   `1` (Paper II `basis_response_trace` at `n = Fin 2`): two units.
-* `count_by_lambda`: in units of one direction's response, the real family gives `3` and the
-  complex basis `2`; `(2 − 1/43)/23` lies outside the `λ` window, `(3 − 1/43)/23` inside.
 
-So under the common response, the budget's "one unit per restored direction" is "one direction's
-response per unit drift test", and the test family has to be the real drift directions (the
-electroweak drifts, `RepairBudget.drift_covers_neighborhood`), not the complex coordinates.
+The complex basis omits one independent real test if each test probes
+one real direction. `RepairBudget.drift_covers_neighborhood` covers the full
+real tangent. Counting complex coordinates instead changes the test family.
 Premises: that the maintained disturbance family is the real drift
 family, unit-normalized per test, and that the budget is this summed response in units of one
 test. This is a net-response readout; it is not a primitive event ledger

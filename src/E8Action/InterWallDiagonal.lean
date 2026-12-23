@@ -22,9 +22,7 @@ of `E8Action.GenerationWalls` (the native label is kept), and the inter-wall ter
   have masses within a factor `2`. The exact one-flavor mass `(√(σ² + 4δ₀²) − σ)/2` keeps the
   factor `2` (it is `2δ₀²/(√(σ² + 4δ₀²) + σ)`, and doubling `σ` at most halves it).
 * `no_measured_lepton_traceless`: if the two light masses are more than a factor `4`
-  apart, no such link gives them. The measured charged-lepton check is in e8p; the
-  library theorem takes the gap as a plain hypothesis. The same holds for every quark
-  sector (smallest ratio `m_s/m_d ≈ 20`).
+  apart, no such link gives them. The gap is a hypothesis.
 
 **Scope (audit).** The equal-class crossing is directional: class `c` sits in generation `c − 1` on
 wall 1 and in `c + 1` on wall 2, so the wall-2-to-wall-1 block has one entry per row, a weighted
@@ -33,10 +31,9 @@ cyclic shift. Its singular values are the three class amplitudes and can be anyt
 symmetry `Y_gap` is Hermitian, so it holds both directions, and the results below apply. (ii)
 Without it, the seesaw gives one Dirac pair per class with mass `δ²/|y_c|`; with the library's
 amplitudes (vector class in-cycle, order `1`; spinor classes through the node, order `α`) that is one
-light pair and two heavy ones, the reverse of the data. Case (ii) is excluded only through that
-amplitude assignment, not by this module's theorems.
+light pair and two heavy ones. The traceless argument cannot reject that case.
 
-**Result (case (i)).** With the gluing premise and a Hermitian `Y_gap`, the mass hierarchy
+**Result (case (i)).** With the gluing premise and a Hermitian `Y_gap`, a hierarchy outside the proved bound
 cannot come from the inter-wall link alone: it needs a generation-diagonal term. An equal-class
 crossing cannot supply one. A crossing that changes the class by the generation label (class `b` on
 one wall to class `c` on the other, `b ≠ c`) would, but it is not an E₈ vector, so it is a

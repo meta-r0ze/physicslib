@@ -18,21 +18,13 @@ repair, and shows they force the value.
   projectors and moves each onto the first by a frame change.
 * `budget_readout`: so every such readout of any `ExactRepair` is `3`, and the trace is one
   (`trace_is_readout`).
-* `single_unit_excluded`: a readout that counts the whole repair as one event (`B = 1`) is
-  excluded by the measured `λ` window: the additivity condition does real work.
+* Counting a complete repair once conflicts with `budget_readout` under the three
+  readout conditions above. A primitive swap count is a different observable.
 
-Record price (`renewal_per_direction_excluded`): the coherent record must keep every restored
-direction (`record_dimension_bound`, at least `3`). If renewing it is charged to the same budget at
-one unit per direction, spread over the 43 phases, the per-phase charge is at least `3/43`, and
-`(3 − 3/43)/23` falls below the window. So the `1/43` credit is **not** the per-direction renewal
-of the repair record. (Priced instead at the walk protocol's seed preparation, renewal shifts `λ`
-by less than its error; see `WalkTrials`.)
-
-**The clock credit with the same unit** (`ledger_from_readouts`). The clock phase is one real
-direction. Re-synchronizing it once per cycle costs one unit under the same readout, and a
-phase-invariant charge spread over the 43-phase cycle is `1/43` per phase
-(`RegulatoryBudget.clock_credit`). So both terms of `(3 − 1/43)/23` are now readouts in one unit:
-the reference repair's `3` and the clock's one direction per cycle.
+`record_at_least_three` bounds retained dimension. It imposes no renewal tariff.
+`RegulatoryBudget.clock_credit` spreads one synchronization uniformly over 43
+phases. Charging all retained directions once would instead cost at least 3/43
+per phase. Whether renewal shares this budget is a separate accounting choice.
 
 Premises, with where each comes from:
 * linear, frame-independent readout: additivity of independent repairs and Covariance;

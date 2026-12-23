@@ -19,8 +19,7 @@ admittances add, a unit admittance is one open channel; series impedances add).
 Reading: the slot's handoff is the node's impedance `α⁻¹` (one repair of the footprint over the
 full solid angle, `VevHandoff.handoff_is_footprint_repair`) followed by one repair, the
 electron's single event (`RootRepairRule.electron_one_event`), delivered through the `D` axes and
-the boundary in parallel. Series addition is exactly first order. The measured comparisons of correction
-forms are in `E8PConstants.VevFormPulls` and `E8PConstants.VevWindow`.
+the boundary in parallel. Series addition is exactly first order.
 
 The boundary admittance `χ/(Dπ)` is built in `VevBoundary` (`χ` closures in parallel around a
 width-`D` boundary). The margin factor's one-axis share is derived

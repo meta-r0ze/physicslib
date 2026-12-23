@@ -18,12 +18,7 @@ them is derived from a colour refresh rule here; `ColourChannels` derives the on
 * `link_triangles`: each D₄ link lies on 8 minimal triangles (Paper II's plaquettes).
   A per-plaquette refresh rule would give a multiple of 8, not 12.
 
-The measured window and which candidates sit in it are comparisons; they live in
-`tools/e8p/E8PConstants/E8Constants/StrongLedgerPulls.lean`.
-
-Which rule persists requires the colour refresh process itself: what is refreshed, how often,
-and at which scale the ledger equals the running coupling (the window is about ±5% in scale
-around `M_Z` at one loop, so every candidate places the matching scale at the link mass).
+The service rule and the readout scale must be specified independently.
 -/
 noncomputable section
 namespace E8Constants.ColourCount

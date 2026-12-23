@@ -52,6 +52,7 @@ def shellsTable : List String :=
     s!"{padR (orbitalLabel o) 9}{padL (toString (hoShell o)) 3}{padL (toString o.occupation) 6}" ++
       s!"{padL (toString fill) 6}{padL (ratDecimal (nilssonE8CostQ o) 4) 12}{padL gapStr 14}{mark}"
   ["E8 Nilsson single-particle ladder (PMAtoms.nilssonE8CostQ: κ = 1/ν = 1/16, μ = χ/σ = 2/5)",
+   "basis = Shell operator and filling (SCOPE.md#atoms). The channel spin–orbit law is assumed.",
    "cost = N + 3/2 − κ(2 l·s + μ(l(l+1) − N(N+3)/2)) in units of ħω(A) = χ·m_p/(Δ·A^{1/3})",
    "", header] ++ rows ++
   ["",

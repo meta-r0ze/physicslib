@@ -33,9 +33,8 @@ is **derived** from what is still a model input.
 the orbitals. In the form `2n+l − κ·l·s − κ₂·l(l+1)` (no shell-mean subtraction) that list is
 reproducible only with `κ₂ = κ/D` (`l2_ratio_forced`; the equal-`2n+l` ties `2s½ ≤ 1d₃/₂` and
 `1g₇/₂ ≤ 2d₅/₂`), and with `κ = χ/Δ`, `κ₂ = κ/D` the cost is nondecreasing down it
-(`e8OrbitalOrder`). Both are statements about that list. The list's near-degenerate pairs are not
-data, the standard Nilsson form reorders five of them, and the closures (gap sizes) favour
-`κ = 1/ν`, `μ = χ/σ` (`ShellGaps`). The energy scale is `ℏω(A) = χ·m_p/(Δ·A^{1/3})`
+(`e8OrbitalOrder`). Both are statements about that list. `ShellGaps` evaluates the different gap
+ordering at `κ = 1/ν`, `μ = χ/σ`. The energy scale is `ℏω(A) = χ·m_p/(Δ·A^{1/3})`
 (`shellQuantum`): the Governor budget over the packing-cube side.
 -/
 
@@ -119,8 +118,7 @@ theorem orbitalBudget_eq (o : NuclearOrbital) :
 /-- The Governor credit `χ/Δ`. It sets the shell spacing (`shellEnergyUnit`, `shellQuantum`).
 Used as the spin–orbit strength it reproduces the recorded order (`e8OrbitalOrder`) but makes the
 oscillator numbers `20, 40, 70` the closures instead of `28, 50, 82`
-(`ShellGaps.shellSystem_oscillator_closures_dominate`); the spin–orbit strength that gives the
-observed closures is `κ = 1/ν` with `μ = χ/σ` (`ShellGaps.nilssonE8_gaps`). -/
+(`ShellGaps.shellSystem_oscillator_closures_dominate`); the alternative spin–orbit law uses `κ = 1/ν` with `μ = χ/σ` (`ShellGaps.nilssonE8_gaps`). -/
 noncomputable def spinOrbitCoupling : ℝ := -(E8Substrate.governorTerm E8Substrate.baseline)
 
 theorem spinOrbitCoupling_eq : spinOrbitCoupling = 2 / 43 := by
@@ -205,12 +203,9 @@ cells along each axis, so
 
   `ℏω(A) = χ·m_p / (Δ·A^{1/3})`   (`shellQuantum`).
 
-Comparison (MeV; not an input): `A = 16, 40, 90, 208` give `17.3, 12.8, 9.7, 7.4`, against
-`41 A^{-1/3}` = `16.3, 12.0, 9.2, 6.9` (E8 about 6% high at every `A`). The two-term fit
-`45 A^{-1/3} − 25 A^{-2/3}` = `13.9, 11.0, 8.8, 6.9` is lower for light nuclei; that
-`A^{-2/3}` surface correction is not derived here. The other natural reading, the budget over the
-number of filled oscillator shells `(3A)^{1/3}`, gives `5.1` MeV at `A = 208` (26% low) and is not
-used. Nothing here is fitted: the coefficient is `χ·m_p/Δ` and the exponent is the cube side. -/
+The alternative denominator `(3A)^{1/3}` counts oscillator shells
+instead of a packing side. The choice of the length over which this
+budget is spread is a modelling premise. -/
 
 /-- Linear size of the packing cube, `A^{1/3}`. -/
 noncomputable def shellSide (a : Nat) : ℝ := (a : ℝ) ^ ((1 : ℝ) / 3)

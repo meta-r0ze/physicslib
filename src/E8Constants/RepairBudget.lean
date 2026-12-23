@@ -17,9 +17,8 @@ dimension. This module applies it to the reference's displacement space `D = ℝ
   configurations is not enough (`stable_finite_reset_counterexample`).
 * `repair_gain`: an exact repair of every small drift has total net-correction gain `3`, with no
   nilpotence premise and no per-tick linearity.
-* `budget_from_repair`: if the scalar budget `B` is the total restoring gain of one complete
-  repair, then `B = 3`, and with the clock credit and `23` labels the measured `λ` window holds
-  (`RegulatoryMaximin.count_unique` at `N = 23`).
+* `BudgetReadout.budget_readout` gives the same three units under an additive,
+  frame-independent readout normalized on a single real direction.
 
 Premises, stated separately:
 1. **Exact repair of every small drift** (the reference is maintained as an amplitude,

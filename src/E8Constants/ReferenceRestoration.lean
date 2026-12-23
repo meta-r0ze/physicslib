@@ -14,14 +14,14 @@ total gain.
 **The reference is read as an amplitude.** If the reference were read only as an occupation
 pattern (a diagonal density on the carriers, pure or mixed), both `T₃` and `Y/2` would commute with
 it (`diagonal_reading_keeps_both`), leaving two unbroken neutral directions. The vector reading of
-`ReferenceStabilizer` leaves exactly one, `Q`. So the single massive neutral boson requires the
-reference to carry phase: the regulator maintains an amplitude, not a population.
+`ReferenceStabilizer` leaves exactly one, `Q`. Hence a population alone cannot implement the amplitude stabilizer.
+The choice to maintain an amplitude is part of the reference contract.
 
 **`23 = ν + σ + χ` is the only decomposition.** Among sums of distinct architecture inputs
 `D = 4, Δ = 43, ν = 16, N = 32, σ = 5, χ = 2, R_M = 172, L_embed = 31` (Paper I), the only one equal to
-`23` is `ν + σ + χ` (`unique_decomposition`). With `RegulatoryMaximin.count_unique` the measured
-coupling fixes the count, and this fixes which labels it is, up to the premise that the labels are
-a set of distinct architecture inputs.
+`23` is `ν + σ + χ` (`unique_decomposition`). This is a conditional arithmetic uniqueness check.
+`RegulatoryLabels.restores_iff` supplies the independent coverage argument under
+the coordinate displacement law.
 -/
 
 noncomputable section

@@ -11,8 +11,7 @@ electroweak generators on it gives the quadratic mass form of the gauge fields.
 * `neutral_form`: the neutral mass form `[[g²/4, -gg'/4], [-gg'/4, g'²/4]]` has determinant `0` (a
   massless photon) and trace `(g² + g'²)/4` (so `m_Z² ∝ (g² + g'²)/4`), and its null vector is
   `(g', g)`, the photon combination.
-* `rho_one`: hence `m_W²/m_Z² = g²/(g² + g'²)`: tree-level `ρ = 1`, the relation the W-mass tests
-  use with the measured `m_Z`.
+* `rho_one`: hence `m_W²/m_Z² = g²/(g² + g'²)`: tree-level `ρ = 1`.
 * `rho_multiplet`: for a reference multiplet of isospin `T ≤ 3/2` with neutral component `T₃ ≠ 0`,
   `ρ = (T(T+1) - T₃²)/(2T₃²) = 1` only for `T = 1/2`. A larger reference multiplet would spoil
   `ρ = 1`.

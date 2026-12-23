@@ -1,34 +1,8 @@
 import E8Constants.ScaleResponse
 
-/-!
-# The opposite-sign interface term as custodial breaking of the link
-
-`ScaleResponse` showed that the interface factor `k` on `α` must contain, besides screening
-`Δα`, a positive term `X` of opposite sign: `1/k = 1 − Δα + X` with `0.0236 < X < 0.0242`.
-This module identifies the structure of that term with the inter-sector link of `LinkMass`.
-
-* `delta_r_window`: writing `1/k = 1 − Δr`, the Z-anchor requirement on `k` is
-  `0.0349 < Δr < 0.0353`. So `k` is the on-shell relation between `α`, the Fermi readout and
-  `m_W² s`, and `X = Δα − Δr`.
-* `rho_tree`: the link cost gives `m_W²/m_Z² = g²/(g² + g'²)` exactly, for every `v`. The single
-  doublet link is custodial at tree level (`ρ = 1`), so any deviation is a response effect.
-* `veltman_pos`: for a link doublet whose two components carry squared masses `a, b > 0`, the
-  custodial-breaking function
-  `F(a,b) = (a+b)/2 − ab/(a−b) · log(a/b)` is strictly positive exactly when `a ≠ b`
-  (`F(a,a) = 0`). A split doublet therefore contributes with one definite sign: the
-  opposite-sign term `ScaleResponse` requires has the sign of link-doublet splitting.
-* `leading_bounds`, `remainder_required`: with the one-loop normalization
-  `Δρ = 3 G_F F/(8√2π²)` for a coloured doublet with one light member (`F → m_t²`), the
-  leading term `(c²/s²)Δρ` with the paper's `s = 1849/8295`, Paper III's own `G_F`, and the
-  comparison input for the top mass in e8p lies in `(0.0324, 0.0327)`. It overshoots the
-  required `X`, so a remainder `R` with `X = (c²/s²)Δρ − R` must satisfy `0.0082 < R < 0.0091`.
-
-Premises, labelled: the one-loop normalization `3/(8√2π²)` and the top mass are imported
-comparison inputs, not substrate derivations, exactly as `Δα` is in `ScaleResponse`. What is
-derived here is the tree-level custodial relation, the sign of the splitting term, and the
-numerical size the non-leading remainder must have.
-
-The measured comparison proofs are in `tools/e8p/E8PConstants/E8Constants/ScaleComparisons.lean`.
+/-! `rho_tree` gives the tree-level link ratio. `veltman_pos` gives
+strict positivity for unequal positive squared masses. This sign result
+does not determine the normalization or size of a pole correction.
 -/
 
 noncomputable section

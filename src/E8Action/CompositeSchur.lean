@@ -23,8 +23,7 @@ crossing alone gives three equal seesaw masses. This module places the carrier i
 
 So the composite is a correction to `δ`, not a separate direct term: item (2) of E8Action's "Mass
 terms". `composite_diag` makes that exact: the two cyclic terms have no diagonal, so the diagonal
-mass is linear in `κ`, and the generation with the largest carrier amplitude is the heaviest. That
-agrees with the direction `LabelInsertion` says the data choose. `diag_class_independent`: for a
+mass is linear in `κ`, and the generation with the largest carrier amplitude is the heaviest. `diag_class_independent`: for a
 class-independent crossing (`DomainWall`'s one hop) the three diagonal masses differ only by their
 carrier amplitudes, so equal amplitudes give equal masses.
 
@@ -35,7 +34,7 @@ keeps chirality and gives no mass. What stays assumed is that the class carrier 
 **Test.** `M` is not generation-diagonal. With `|κ| ≫ |δ|` the masses are near `δ|κ_g|/|y|`, and the
 cyclic `δ²/y` term mixes the generations at relative size `δ/κ`. If the carrier amplitudes are
 derived, that mixing is a prediction for the CKM, not a parameter. If `|κ| ≲ |δ|` the masses are close
-to equal, which the data exclude.
+to equal in this approximation.
 -/
 
 noncomputable section

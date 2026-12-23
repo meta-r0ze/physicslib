@@ -13,8 +13,6 @@ The calculator multiplies every CKM amplitude by `q = √(1 − 1/516)`, `516 = 
 * `ckm_unitary_matrix`, `ckm_unitary_cols`: the undressed matrix satisfies `VV† = V†V = 1`.
 * `dressed_gram`, `dressed_gram_cols`: the dressed matrix `A = qV` has `AA† = A†A = (515/516)·1`.
   Every row and every column loses the same `1/516`; `first_row_sum` states it for the first row.
-* The fixed first-row benchmark test (CKM 2023 workshop) now lives in
-  `E8PConstants.FlavorPulls.first_row_deficit_test`; this module contains only the dressing algebra.
 * `dilation_needs_three`: if a dressed block `A` with `AA† = c·1`, `c ≠ 1`, is the
   upper-left `3×3` block of any unitary matrix of size `3 + m`, then `m ≥ 3`. The lost `1/516`
   cannot go into one extra outcome: Conservation requires at least three further channels
@@ -24,7 +22,7 @@ The calculator multiplies every CKM amplitude by `q = √(1 − 1/516)`, `516 = 
   Paper III's `φ²T_geo η` then exceeds it by more than 2% (`papers_disagree_dressed`).
 
 So the dressing and the paper's stated exact unitarity ("probability cannot be lost") cannot
-both hold for the three-generation matrix. The dressing is close to that fixed first-row benchmark; the three
+both hold for the three-generation matrix. The three
 channels that carry the `1/516` are named in `DressingChannels`.
 -/
 

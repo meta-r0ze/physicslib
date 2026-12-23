@@ -30,8 +30,7 @@ reference type's up to conjugation means `|Y_L| = 1`.
 **Exactness is load-bearing.** `asymptotic_trace_free`: a restorer that only returns displacements
 asymptotically, `K = k·1` with `0 < k < 2`, has `(1 - K)^n → 0` but total gain `3k`, any value in
 `(0, 6)`. Only exact (finite-time) restoration fixes the budget at `3`
-(`ReferenceRestoration.finite_restore_trace`), and the measured `λ` requires `3`
-(`ScalarBudget.budget_unique`).
+(`ReferenceRestoration.finite_restore_trace`).
 -/
 
 noncomputable section

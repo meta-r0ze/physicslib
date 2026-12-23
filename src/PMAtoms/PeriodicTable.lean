@@ -39,12 +39,10 @@ def periodLengths : List ℕ := periodSubshells.map blockCapacity
 /-- **Period lengths `2, 8, 8, 18, 18, 32, 32`.** -/
 theorem periodLengths_eq : periodLengths = [2, 8, 8, 18, 18, 32, 32] := by decide
 
-/-- The noble-gas atomic numbers (frozen chemistry comparison values). -/
-def nobleNumbers : List ℕ := [2, 10, 18, 36, 54, 86, 118]
+/-- Endpoints induced by the period lengths. -/
+def nobleNumbers : List ℕ := (List.scanl (· + ·) 0 periodLengths).tail
 
-/-- **The noble-gas numbers are the cumulative period lengths.** -/
-theorem nobleNumbers_eq :
-    nobleNumbers = (List.scanl (· + ·) 0 periodLengths).tail := by decide
+theorem nobleNumbers_eq : nobleNumbers = [2, 10, 18, 36, 54, 86, 118] := by decide
 
 /-- Valence electrons: those in the highest occupied principal quantum number `n`,
 read from the Aufbau configuration. -/

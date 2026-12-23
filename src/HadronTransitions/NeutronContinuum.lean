@@ -379,8 +379,7 @@ theorem neutronLifetimeContinuumSeconds_bounds :
   have hx2 := mul_lt_mul'' hna2 h2 (by nlinarith) (by linarith)
   exact seconds_bounds hx1 hx2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- **With the Fermi factor's leading term: `881.41–881.68 s`** (measured `878.4 s`; the electron's
-outer radiative correction, about `−1.5%`, is not included). -/
+/-- **With the Fermi factor's leading term: `881.41–881.68 s`**. The outer correction is omitted. -/
 theorem neutronLifetimeContinuumCoulombSeconds_bounds :
     (881.41 : ℝ) < neutronLifetimeContinuumCoulombSeconds ∧
       neutronLifetimeContinuumCoulombSeconds < 881.68 := by

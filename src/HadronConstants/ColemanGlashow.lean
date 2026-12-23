@@ -3,8 +3,7 @@ import Mathlib.Tactic
 /-!
 # Coleman–Glashow holds for every one-body plus pairwise rule
 
-The isospin test of HadronConstants TODO §1: `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` (data `6.85` against
-`6.79` MeV). Take any baryon mass that is a sum of one-body terms `a q` (content, self-energy)
+The isospin test of HadronConstants TODO §1: `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)`. Take any baryon mass that is a sum of one-body terms `a q` (content, self-energy)
 and pair terms `b q q'` (spin, electromagnetism, any pair price) over its three quarks, each listed
 in the order `u, d, s`. Then the relation holds exactly (`coleman_glashow`).
 

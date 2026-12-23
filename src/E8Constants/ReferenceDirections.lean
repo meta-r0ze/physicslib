@@ -15,8 +15,7 @@ carrier has components `a - b/2` (along the carrier) and `z` (into the electron 
 * `displacement_surjective`: the displacement `(a - b/2, z) ∈ ℝ × ℂ` takes every value.
 * `displacement_dim`: that space has real dimension `3`. Of the four real electroweak directions,
   one fixes the reference and three move it.
-* `budget_is_moved_count`: the scalar budget `B` that `ScalarBudget.budget_unique` singles out is
-  exactly this count.
+* `ScalarLedger.scalarBudget_eq_movedCount` relates this dimension to the ledger.
 
 Reading: under Conservation the scalar regulator must restore every independent direction in which
 the maintained reference can be displaced, and under Economy none in which it cannot (the same

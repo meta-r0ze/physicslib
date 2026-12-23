@@ -32,7 +32,7 @@ cloud (static source; HadronConstants OVERVIEW).
 integrals over the carrier mode; converged to `±0.1` MeV²). Readings: `r_p` is the dressed
 composite's charge radius about its centre of mass; first order in the cloud (probability `0.21`).
 
-**Result.** `gA_bounds`: `1.2842 < g_A < 1.2844` (measured `1.2754`, `+0.7%`).
+**Result.** `gA_bounds`: `1.2842 < g_A < 1.2844`.
 -/
 
 noncomputable section

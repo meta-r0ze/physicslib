@@ -9,9 +9,8 @@ import E8Substrate.E8Values
 
 `TransferGraph`: two generation transfers cross the reference node. The jump (class on the other
 wall) is `|V_ub|`, the admittance of two legs and a boundary (`VubSeriesPath`); the promotion
-(class on the reference's wall) is `|V_cb| = (π + χ)/(Z − Dπ)` (`CKM.vcb`), so far supplied. No
-series or parallel path of whole legs gives it, and no rule in `TransferAmplitude` does
-(`E8PConstants.CandidateTests.vcb_not_two_leg`, `promo_rules_excluded`).
+(class on the reference's wall) is `|V_cb| = (π + χ)/(Z − Dπ)` (`CKM.vcb`). See `TransferAmplitude.alternatives_ne_envelope`
+for the distinction from wall-blind, one-strip and probability rules.
 
 **Both numbers are envelopes.** Barbier's envelope of width `w` is `πw + χ` (`envelope`;
 `HalfTurnAperture`: a boundary of length `πw`, plus the map's `χ`). The node's impedance is its

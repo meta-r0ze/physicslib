@@ -41,8 +41,8 @@ light modes is the identification the formula proposes.
 (`WallTransfer`: the only term joining the walls). Whether its generation off-diagonal entries also
 carry the quark mixing is not settled here. Two results bear on it: the charged current's own
 generation move is a single-wall shift that keeps chirality (`E8Action.GenerationLabel`), and a
-conserving `Y` (a Laplacian of the generation–class incidence) carrying the CKM is excluded by the
-quark masses and mixing together (`ParticleTransfer.ThirdGenerationMixing`).
+conserving `Y` (a Laplacian of the generation–class incidence) in both sectors leaves their shared constant mode unmixed
+(`ParticleTransfer.ThirdGenerationMixing.zero_mode_unmixed`).
 A `Y` with independent diagonal entries is not excluded, but then this formula does not fix them;
 and if `Y` is the equal-class crossing the E₈ gluing allows (the flavor sector's `Y_gap`), its
 diagonal is zero. If it is also Hermitian (the exchange symmetry of `WallExchange`), it cannot carry

@@ -10,8 +10,9 @@ The scalar gain is written as
 ```
 
 with budget `B = σ−χ = 3`, clock credit `1/Δ`, and `ν+σ+χ = 23` labels.  The
-toll is `T = 2λ` and the mass term is `μ² = λ v²`.  The budget count is selected
-by the scalar window; which substrate reading supplies it remains a premise.
+toll is `T = 2λ` and the mass term is `μ² = λ v²`.  `BudgetReadout.budget_readout` gives three for a normalized real repair.
+`RegulatoryLabels.restores_iff` gives full coordinate coverage. Reading the
+scalar gain from these two accounts is the scalar repair premise.
 -/
 
 noncomputable section

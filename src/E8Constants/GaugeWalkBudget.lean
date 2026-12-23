@@ -15,7 +15,7 @@ modes, and `γ ⊗ 1` exchanges live and record without touching the payload.
 * `run_embedded`: `(γ ⊗ 1)` on the embedded state is the embedded swap (`exchange_intertwining`).
 * `gauge_repair`: preparing live = reference + tangent `d` and record = reference, applying
   `γ ⊗ 1` and reading the live channel returns every displacement exactly. This is an
-  `ExactRepair`, so `B = 3` (`gauge_budget`).
+  `ExactRepair`, so its net gain is three (`RepairBudget.repair_gain`).
 * `repair_covariant`: the update commutes with every payload matrix `1 ⊗ G`, so it commutes with
   the actual weak and hypercharge actions on the doublet.
 * `payload_faithful`: `G ↦ 1 ⊗ G` is injective, so weak acts faithfully on the payload index, unlike

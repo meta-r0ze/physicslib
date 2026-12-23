@@ -315,7 +315,7 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `WeakPair` | The weak action on the sign pair: its two moves (exchange, relative phase) close on the Pauli matrices, `su(2)` (`comm_is_third`); every Hermitian generator on the pair is `W·σ` plus a phase (`pair_generator`), so `LinkMass.thetaY`'s transport form is derived for any normalization (`transport_form`) |
 | `LinkCustodial` | The opposite-sign interface term as custodial breaking of the link |
 | `WMassTest` | The W mass as a parameter-free test of the clock ratio |
-| `StrongLedgerTest` | Only one integer strong ledger survives |
+| `StrongLedgerTest` | Separation of integer strong ledgers |
 | `RealUpdate` | A real update fixes θ ∈ πℤ; with `ParticleTransfer.CKM.jarlskog_real` it would also force J = 0 |
 | `UnitTransferWitness` | The unit-winding witness from inertia certificates: a strictly row-dominant `B = Qᴴ H Q` with `N` negative diagonal entries gives `det H ≠ 0` and `negCount H = N` (`witness_of_certificate`), so `theta_zero_of_certificates` is `SubstrateCharge.theta_zero_substrate` with its count hypotheses replaced by two certificates. External premise: `tools/unit_transfer_certificate.py` checks the certificates for the `L = 3` trivial and unit-flux Wilson kernels (`162`, `163`) in ball arithmetic. Correspondence: spin matrices and Hermiticity (`E8Action.TorusWilson`) and the constant flux (`E8Action.TorusFlux`) are proved; that the script assembles `wilsonH` from those links is a reviewed code statement (in the module docstring), and the site order does not matter (a permutation leaves the certificate's `B` unchanged). |
 | `HermitianMass` | Hermitian link masses: θ̄ = θ, with CP violation still allowed in mixing. Superseded for θ̄ by `ThetaBarSelection`; kept for `cp_with_hermitian` and its two remaining users |
@@ -375,7 +375,7 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `GaugeTraceNormalization` | Consequences of the actual packet trace indices for the ledger reading. |
 | `SelectedColourLoad` | Close the conditional selection-to-colour chain for an arbitrary positive |
 | `GaugePersistenceChoice` | What persistence selects once work has an operational meaning. |
-| `ReadoutAccounting` | The W mass decides how the gauge ledgers enter the coupling law |
+| `ReadoutAccounting` | Uniform preparation and the distinction between raw and effective gauge ledgers |
 | `GeneratorNormalization` | Which generator normalization the gauge ledgers price |
 | `ReferenceCharge` | The common reference carrier fixes the charge-unit normalization |
 | `SharedReference` | One reserved cell, one reference: the weak and hypercharge refreshes share it |
@@ -383,7 +383,7 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `ReferenceAnchor` | What the lepton-doublet reference supplies elsewhere |
 | `ReferenceStabilizer` | What the lepton-doublet reference leaves unbroken |
 | `ReferenceDirections` | How many directions the electroweak actions can move the reference |
-| `RegulatoryMaximin` | Equal regulatory gain from maximin, and the count 23 from the measured coupling |
+| `RegulatoryMaximin` | Maximin equalizes gain for a given count. Coordinate coverage supplies 23. |
 | `ReferenceRestoration` | Three closures for the scalar ledger |
 | `ReferenceLink` | The scalar link carries the reference's charge |
 | `ReferenceMasses` | What the reference gives the gauge bosons |
@@ -410,9 +410,9 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `GenerationOrientation` | `GenerationWalls`' generation `g` is the glue pair `(e (g + 1), e (g − 1))` with label `e g` (`type_label`), for every identification `e`; `side` picks one orientation per label (`orientation_split`); a whole-generation wall swap keeps the label and leaves the convention (`swap_keeps_label`, `swap_leaves_convention`); a single-component crossing changes the two walls by unequal amounts, not a move of `E8Action.GenerationSector` (`single_crossing_unequal`). |
 | `VevLedger` | factorised VEV ledger `slotCount · α⁻¹ · (1+α/D_eff) · (1−Y/(σ−χ)) · m_e`, `vevLedger_eq_vev`, `noiseDenominator_eq_orthogonal`, `boundaryDenominator`; formal inputs of this ledger: channels as frame, wires carry no boundary area, one-repair anchor, noise on the `D−1` reference-orthogonal axes, and the `m_e` unit. Several are discharged later in the composition (`VevClosure`: `slotCount_closed`, `noiseAxes_closed`, `boundary_closed`, `oneRepair_closed`; `RootRepairRule.electron_one_event`); what stays open after composition is listed in `VevClosure`'s row. |
 | `InterfaceResponseLaw` | `interfaceFactor = 1 + perMode·activeResponseModes`, `interfaceFactor_eq = 1+5·perMode`, `interfaceFactor_sigma`, `exact_repair_linear`; assembles the linear response from existing exact-repair/maximin facts. |
-| `InterfaceGeometry` | uses `E8Substrate.Derived.configDim` for the five modes, `activeResponseModes_eq_sigma`, `uniform_five_weights` from `PersistenceMaximin`, `geometric_weight_in_window`; no duplicate spatial/boundary definitions. |
-| `InterfaceWeightWindow` | `deltaRWeight`, `weight_window`: the Z-anchor window selects effective spectral weight `N=5`; `weight_four_low`, `weight_six_high`, `effective_weight_eq_sigma`. |
-| `InterfaceSpectralCandidate` | simplest isotropic D₄ root sum `Σ=24/(q²+2)`, `Ksub=1+αΣ`, `deltaRsub`; `simple_root_sum_excluded` shows `Δr(0)>0.08`, outside the Z-anchor window. |
+| `InterfaceGeometry` | uses `E8Substrate.Derived.configDim` for the five modes, `activeResponseModes_eq_sigma`, `uniform_five_weights` from `PersistenceMaximin`; no duplicate spatial/boundary definitions. |
+| `InterfaceWeightWindow` | `deltaRWeight` for an arbitrary count. `InterfaceResponseLaw.substrate_deltaR_eq` evaluates the five-mode contract. The empirical window lives in e8p. |
+| `InterfaceSpectralCandidate` | `root_sum_ne_five` separates the isotropic D₄ weight 12 from the five-mode contract at equal price. |
 | `InterfaceCorrection` | Defines the W/Z correction `deltaR = 1 − 1/k` and proves its decomposition. |
 | `ScalarVevLink` | `zPhiCalibrated`, `vsubOfVev`, `canonicalVev_vsubOfVev`, `w_mass_from_vev`, `z_mass_from_vev`; the substrate amplitude is recovered from the VEV once the scalar normalization is calibrated. |
 | `VevDownstream` | `vev_downstream`: positivity, `G_F=1/(√2v²)`, `m_H²=2λv²`, exact electron closure; `w_mass_from_canonical_vev` conditional on `vev = canonicalVev`. |
@@ -425,7 +425,7 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `RepairBudget` | The scalar budget from one exact repair of the reference |
 | `BudgetReadout` | What the scalar budget reads from a repair |
 | `CoherentBudget` | The scalar budget with the coherent restorer as the repair |
-| `TangentResponse` | The real drift family's response totals 3 |
+| `TangentResponse` | Three unit real drift tests give 3/2, or three single-test units |
 | `WalkTrials` | The finite walk protocol read against the scalar ledger |
 | `GaugeWalkBudget` | The scalar's repair with the weak doublet on its own payload index |
 | `NoiseShare` | Exact repair clears the reference axis, and symmetry shares the residual equally across the three spatial axes. |

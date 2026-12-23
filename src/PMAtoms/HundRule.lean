@@ -15,12 +15,8 @@ Within a subshell of `m = 2ℓ+1` orbitals, `k` electrons split into `up` and `d
 (`hund_maximizes`), and only that split and its mirror reach it (`hund_unique`). Its spin is
 `2S = min(k, 2m − k)` (`hundSpin2`). That is Hund's first rule, derived by counting.
 
-**Comparison.** Applied to the Aufbau configurations (the fill order is a supplied input,
-`Aufbau`), the ground-state multiplicity `2S+1` matches the observed ground term for `Z = 1–54`
-except Cr, Nb, Mo and Pd (`groundMultiplicity_aufbau`). Those four are exactly where the observed
-configuration differs from the Aufbau order (`3d⁵4s¹`, `4d⁴5s¹`, `4d⁵5s¹`, `4d¹⁰`); on the
-observed configurations the counting gives the observed multiplicity for them too
-(`groundMultiplicity_exceptions`). So the spin rule is derived; the fill order stays the input.
+The multiplicities are conditional on the supplied configurations.
+The spin rule does not select the fill order.
 -/
 
 namespace PMAtoms.Hund
@@ -64,44 +60,13 @@ def configSpin2 (c : List ((ℕ × ℕ) × ℕ)) : ℕ := (c.map fun p => hundSp
 /-- Ground-state multiplicity `2S+1` of the Aufbau configuration of `z` electrons. -/
 def groundMultiplicity (z : ℕ) : ℕ := configSpin2 (configuration z) + 1
 
-/-- Observed ground-term multiplicities `2S+1`, `Z = 1–54` (comparison data). -/
-def observedMultiplicity : List ℕ :=
-  [2, 1, 2, 1, 2, 3, 4, 3, 2, 1,
-   2, 1, 2, 3, 4, 3, 2, 1,
-   2, 1, 2, 3, 4, 7, 6, 5, 4, 3, 2, 1, 2, 3, 4, 3, 2, 1,
-   2, 1, 2, 3, 6, 7, 6, 5, 4, 1, 2, 1, 2, 3, 4, 3, 2, 1]
-
-theorem observedMultiplicity_length : observedMultiplicity.length = 54 := by decide
-
-/-- **Hund on the Aufbau configurations.** Predicted multiplicities for `Z = 1–54`; they differ
-from `observedMultiplicity` only at `Z = 24, 41, 42, 46` (Cr, Nb, Mo, Pd). -/
+/-- Predicted multiplicities from the supplied fill order. -/
 theorem groundMultiplicity_aufbau :
     (List.range 54).map (fun i => groundMultiplicity (i + 1)) =
       [2, 1, 2, 1, 2, 3, 4, 3, 2, 1,
        2, 1, 2, 3, 4, 3, 2, 1,
        2, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1, 2, 3, 4, 3, 2, 1,
        2, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1, 2, 3, 4, 3, 2, 1] := by
-  decide +kernel
-
-/-- The mismatches are exactly Cr, Nb, Mo, Pd. -/
-theorem aufbau_mismatches :
-    ((List.range 54).filter fun i =>
-        groundMultiplicity (i + 1) ≠ observedMultiplicity.getD i 0).map (· + 1) =
-      [24, 41, 42, 46] := by
-  decide +kernel
-
-/-- **Hund on the observed configurations of the Aufbau exceptions** (open subshells only):
-Cr `3d⁵4s¹` → 7, Nb `4d⁴5s¹` → 6, Mo `4d⁵5s¹` → 7, Pd `4d¹⁰` → 1; also Cu `3d¹⁰4s¹` → 2,
-Ru `4d⁷5s¹` → 5, Rh `4d⁸5s¹` → 4, Ag `4d¹⁰5s¹` → 2. -/
-theorem groundMultiplicity_exceptions :
-    configSpin2 [((3, 2), 5), ((4, 0), 1)] + 1 = 7 ∧
-    configSpin2 [((4, 2), 4), ((5, 0), 1)] + 1 = 6 ∧
-    configSpin2 [((4, 2), 5), ((5, 0), 1)] + 1 = 7 ∧
-    configSpin2 [((4, 2), 10)] + 1 = 1 ∧
-    configSpin2 [((3, 2), 10), ((4, 0), 1)] + 1 = 2 ∧
-    configSpin2 [((4, 2), 7), ((5, 0), 1)] + 1 = 5 ∧
-    configSpin2 [((4, 2), 8), ((5, 0), 1)] + 1 = 4 ∧
-    configSpin2 [((4, 2), 10), ((5, 0), 1)] + 1 = 2 := by
   decide +kernel
 
 end PMAtoms.Hund

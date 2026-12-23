@@ -14,21 +14,16 @@ hindrances all depend on gap sizes.
 
 **1. `κ = χ/Δ` makes the oscillator numbers the closures, not 28/50/82.**
 (`shellSystem_gaps`, in units of `1/172` of `ℏω`.) The gaps after `20, 40, 70` are
-`136, 112, 92`; after `28, 50, 82` they are only `28, 36, 44`. A Strutinsky check (outside
-Lean) gives a *positive* shell correction at `N = 28, 50, 82`: with this strength those are
-anti-magic. The ordering is right; the closures are the plain-oscillator ones `2, 8, 20, 40, 70`.
+`136, 112, 92`; after `28, 50, 82` they are only `28, 36, 44`.
 
-**2. The E8 Nilsson strengths already in `AlphaConfiguration` make the real closures.**
+**2. The E8 Nilsson strengths already in `AlphaConfiguration` give different gap maxima.**
 With `κ = 1/ν = 1/16`, `μ = χ/σ = 2/5` in the standard spherical Nilsson form
 
   `e = N + 3/2 − κ·(2 l·s + μ·(l(l+1) − ⟨l(l+1)⟩_N))`,  `⟨l(l+1)⟩_N = N(N+3)/2`
 
 (`nilssonE8CostQ`), the largest gaps through `N = 7` are at `2, 8, 20, 28, 50, 82, 126`
 (kernel-checked in `largestGapFills_eq`), for example `28: 3/8`, `50: 19/40`, `82: 23/40`, `126: 7/20` against
-`40: 3/10` (`nilssonE8_gaps`). A Strutinsky check gives `δE ≈ −1.1 ℏω` at both `Z = 82` and
-`N = 126`, about `−16` MeV for Pb-208 with `ℏω(208)`; standard microscopic values are
-`−12` to `−14` MeV. This form breaks five near-degenerate pairs of the recorded textbook order
-(for example `1g₇/₂`/`2d₅/₂`, `2d₃/₂`/`3s₁/₂`), which is where `l2_ratio_forced` got its ties.
+`40: 3/10` (`nilssonE8_gaps`).
 
 **3. With the Nilsson form the smooth reference is the plain oscillator.** Both corrections
 average to zero over a shell: `spinOrbit_trace_zero` (each `l` doublet) and
@@ -42,8 +37,7 @@ the shell `N`, gives `l(l+1)` a `+` sign and adds `−δ(2l − n)`. That formul
 (`N = 4`) above `2f₇/₂` (`N = 5`) (`nilssonEnergy_inverts_shells`). With the same E8
 strengths in the standard form, the parent–daughter gaps become `15/16` (U-235) and `53/80`
 (Pu-239) instead of `9/32` and `351/160` (`alpha_standard_gaps`), so the hindrance
-`σ/(gap + 1/χ)` is `3.48` and `4.30` instead of the fitted `6.4` and `1.86`: the order of the two
-is reversed. The observed hindrances match the first formula, not the second.
+`σ/(gap + 1/χ)` is `3.48` and `4.30` in the standard form. The two forms reverse the ordering.
 
 **5. Which substrate quantity sets the spin–orbit strength.** The two candidates read the
 substrate differently:
@@ -66,11 +60,7 @@ substrate differently:
 * `μ = χ/σ` is the same ratio as the bottom-quark latency leak
   (`nilssonMu_eq_latency`): boundary `χ` over embedding `σ`.
 
-So the substrate has a pillar for the spacing (Governor) and a channel count for spin–orbit, and
-the comparison picks the second for spin–orbit (§2). Measured comparison (outside Lean): the
-`d₅/₂–d₃/₂` splitting in O-17 is `5.08` MeV; `2κ(l+½)·ℏω(17)` gives `5.29` MeV with `κ = 1/ν` and
-`1.97` MeV with `χ/Δ` (as `ShellSystem` uses it, `κ(l+½)·ℏω`). The `p₁/₂–p₃/₂` splitting in N-15 is
-`6.32` MeV; the two give `3.32` and `1.23` MeV.
+The choice of a spin–orbit operator remains open.
 
 The gap sizes and the sorted ladder's seven largest-gap fills are checked in the kernel:
 `nilssonE8_gaps` gives the gaps and `largestGapFills_eq` gives the fills.
@@ -423,8 +413,7 @@ theorem largestGapFills_eq_Z (k : Nat) : largestGapFills k = largestGapFillsZ k 
     simpa [rowScale, List.map_map, Function.comp_def] using this
   exact congrArg (List.insertionSort (· ≤ ·)) htop_fst
 
-/-- The seven largest-gap fills of the sorted E8 Nilsson ladder are the measured magic
-numbers. -/
+/-- The seven largest-gap fills of the sorted E8 Nilsson ladder are computed from the gap ordering. -/
 theorem largestGapFills_eq : largestGapFills 7 = [2, 8, 20, 28, 50, 82, 126] := by
   rw [largestGapFills_eq_Z]
   decide

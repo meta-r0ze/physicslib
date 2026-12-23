@@ -11,8 +11,7 @@ phase `δ = arccos(s₁₃/(s₁₂|V_cb|))`).
   `s₁₂² s₂₃c₂₃ − c₁₂² c₂₃s₂₃ s₁₃² + c₁₂s₁₂s₁₃ cos δ (s₂₃² − c₂₃²)` and imaginary part
   `c₁₂s₁₂s₁₃ sin δ`. Since `V_cb* V_tb > 0`, `β = arg w`.
 * `sin_two_beta`: `sin 2β = 2 Re w Im w/|w|²` (`Complex.sin_arg`, `cos_arg`).
-* `sin2β_bounds`: `0.7019 < sin 2β < 0.7023` (`0.70208`; the retired supplied phase gave `0.70215`). The benchmark
-  pull is in `E8PConstants.ExperimentalPulls`.
+* `sin2β_bounds`: `0.7019 < sin 2β < 0.7023` (`0.70208`; the retired supplied phase gave `0.70215`).
 -/
 
 noncomputable section

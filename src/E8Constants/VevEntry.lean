@@ -21,8 +21,7 @@ spectrum (`WallDispersion`) decides it.
   (law A), not an amplitude; `κ > 0` follows.
 
 So the VEV enters through the detuning cost (law A), not its amplitude and not the inter-wall
-link. The measured `κ_τ` comparisons are in
-`tools/e8p/E8PConstants/E8Constants/FermionLawPulls.lean`.
+link.
 
 * `kappa_power`, `kappa_power_light`, `yukawa_selects_A`: for `δ² = c vᵠ`, a light fermion has
   `κ → q`. A mass linear in `v` gives `q = 1`, which is law A (`mPow_one`).

@@ -31,8 +31,7 @@ is one counted event (PM-1 Toll, `PersistenceMechanics.EventCount`), the time ax
 node, because the reference axis is the lepton axis (`E8Transfer.NodeElimination.one_leg`), at leg
 price `α = 1/Z_geo` (`ParticleSubstrate.SectorToll.calibrated_leg_price`). Admittances add
 (`ConductionRule.parallel_three`), giving `(D − 1)/Z_geo` (`reactor_event_outlets`). These are
-cited readings (SCOPE, Lepton 13). The comparison with data is in e8p
-(`E8PConstants.FlavorPulls.reactor_pull`).
+cited readings (SCOPE, Lepton 13).
 
 **Atmospheric construction.** `atmospheric_role_form` writes the value as a bisection times
 `1 + π/(ν+σ)`. Its derivation is `LeptonAction.conducted_offset` with `LeptonRoutes.atmospheric_wall`

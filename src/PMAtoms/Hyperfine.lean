@@ -22,11 +22,6 @@ levels; the only E8 content is `α`.]
 * `hydrogen_flip`: `(8/3) α⁴ μ (m₁/m₂) m₁ (m_red/m₁)³`, `μ` the nucleus's moment in its own
   magnetons. Muonium is the same with `μ = 1`.
 
-Comparison (`tools/hyperfine_contact.py`, leading order against the measured splittings):
-positronium `+0.5%`, hydrogen `−0.11%` with the measured `μ_p`, muonium `−0.21%` (the rest are the
-known `α⁵` and anomaly terms). With HadronSubstrate' `μ_p` (core `3`, with the pion cloud `2.716`,
-`MagneticShare`) the 21-cm line inherits that moment's `+7%` / `−3%`.
-
 **Why hadrons differ.** A hadron's binding lines are full (HadronConstants `MesonLines`), so the held
 orientation of an aligned pair needs whole lines, not a contact share of one: E8Action
 `PairSubRecord`. The atomic and nuclear (`pn` link) spin terms stay in this sub-line contact form.

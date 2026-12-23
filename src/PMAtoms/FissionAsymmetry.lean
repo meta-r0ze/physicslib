@@ -6,7 +6,7 @@ import Mathlib.Tactic
 
 # Asymmetric fission with an E8 magic fragment
 
-The observed asymmetric fission of actinides is represented by an `Sn-132`
+The asymmetric actinide channel assumes an `Sn-132`
 fragment (`Z=50`, `N=82`), the double E8 closure, plus its complement.
 -/
 

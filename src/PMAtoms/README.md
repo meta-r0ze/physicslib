@@ -43,7 +43,7 @@ PM specifies channels/persistence, not a per-channel time scale.
 | `E8AtomValues` | atom-specific closure identities: `delta_add_sigma`, `proton_closure=82`, `neutron_closure=126`, `deformed_proton_closure=96`, `upper_neutron_closure=184`, `deformed_neutron_closure=152`, `deformation_denominator=288`; proved inside PMAtoms |
 | `Invariants` | `Δ,ν,σ,χ,D`; `colour_axes = 3`, `reference_axes = 1`, `three_plus_one`, `homo_pair = 2`, `sphere_factor = 3/5`, `charge_coupling = πD/(2σ)` |
 | `NuclearCoordination` | 3 hetero + 1 homo channel split; `pnCapacity`, `homoCapacity`; H-3/He-3/He-4 within-capacity proofs; one proton ≤3 neutrons, two protons ≤6 |
-| `NuclearBinding` | `he4_pairwise_shortfall`, `he4_closure_gap`, `mirror_link_difference` |
+| `NuclearBinding` | `pairwise_binding` gives the four-body sum and mirror difference for arbitrary mirror inputs. The numeric tests live in e8p. |
 | `NuclearPacking` | `cliqueEdges`, `shared_vertices`/`shared_edges`/`union_edges`, `shared_closure_once` |
 | `NuclearSelection` | `GraphCandidate`, `exists_least_graph_cost`, `selectedGraph_min`, `GraphPersists`, `graphs4` enumeration |
 | `LinkModes` | `linkOverlap` spectrum `4,1,1`; `effectiveLinks A light = A + light/2`; `residual_eq_light` | the numeric light-mode occupation |

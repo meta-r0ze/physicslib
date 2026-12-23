@@ -8,8 +8,7 @@ import E8Constants.EventStiffness
 Under the event calibration `toll·m = 1/(4πα N_sys)`, the handoff reads
 `α⁻¹ = 4π · N_sys · (toll·m)`. Each interface slot costs one repair of the
 footprint over the full solid angle in units of the electron's one repair
-(`RootRepairRule.electron_one_event`). The wire-share comparison is in
-`E8PConstants.VevWindow`.
+(`RootRepairRule.electron_one_event`).
 -/
 
 noncomputable section

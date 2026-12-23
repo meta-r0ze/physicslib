@@ -31,8 +31,6 @@ selects the same law independently, from Economy: hypercharge balance forces an 
 doublet insertions and Economy admits exactly one, so the gap parameter is linear in `v`
 (`VevEntry.economy_law_A`).
 
-The measured check against `κ_τ` is a comparison and lives in
-`tools/e8p/E8PConstants/E8Constants/FermionLawPulls.lean`.
 -/
 
 noncomputable section

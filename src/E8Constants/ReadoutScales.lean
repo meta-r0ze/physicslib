@@ -18,15 +18,7 @@ must be a direction that reads the reference at all, i.e. a broken one.
   `a ≠ b/2`: one real direction, the `Z`. The other broken directions (`z ≠ 0`) carry charge (`W±`)
   and the unbroken one is `Q` (the photon).
 So the `Z` is the unique structural candidate for the payload comparison. That the matching scale
-is its mass is a premise; the test below supports it against the other reference-generated
-scales. Likewise the electric readout at zero momentum and the weak mixing on the `W/Z` shell are
-the readings this principle suggests, not derived matching rules.
-
-**Test against the alternatives.** If the colour formula `0.11799 < A < 0.11800`
-(`ColourReference.strong_from_payload`) is `α_s(μ)`, one-loop running with five flavors
-(`b₀ = 23/3`) gives the implied `α_s(M_Z) = 1/(1/A - (b₀/2π) log(μ/M_Z))` at one loop.
-
-The measured comparison proofs are in `tools/e8p/E8PConstants/E8Constants/ScaleComparisons.lean`.
+is its mass requires a rest-frequency readout (`OnShell`).
 -/
 
 noncomputable section

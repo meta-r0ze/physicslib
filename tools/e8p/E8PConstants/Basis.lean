@@ -148,16 +148,20 @@ def Key.basis : Key → String
   | .protocol | .margin | .toll => "derived given SCOPE.md#e8 · Joint event exposure (uniform eligible claims)"
   | .inverseAlpha | .alpha | .planckChargeAtt | .planckChargeRatio =>
     "derived given SCOPE.md#e8 · Joint event exposure and Vacuum readings (electric comparison needs receiver calibration)"
-  | .overhead | .footprint | .weakFraction | .scalar | .scalarToll | .strong | .weinbergGut | .gaugeHyper | .gaugeColour | .wRatio | .gWeak | .gPrime =>
+  | .scalar | .scalarToll => "derived given SCOPE.md#e8 · Scalar repair account"
+  | .higgsMass => "derived given SCOPE.md#e8 · Scalar repair account and VEV"
+  | .footprint | .weakFraction | .strong | .gaugeHyper | .gaugeColour | .wRatio | .gWeak | .gPrime =>
+    "derived given SCOPE.md#e8 · Gauge storage and scale, representation inventory"
+  | .overhead | .weinbergGut =>
     "derived given SCOPE.md#e8 · Representation content and inventory"
-  | .vevRatio | .electronYukawa | .vev | .higgsMass | .fermi | .wMassUnc | .zMassUnc | .electronClosure =>
-    "derived given SCOPE.md#e8 · Reference sampling and VEV"
+  | .vevRatio | .electronYukawa | .vev | .fermi | .wMassUnc | .zMassUnc | .electronClosure =>
+    "derived given SCOPE.md#e8 · Reference sampling and VEV, frame accounting"
   | .electronMassInput | .cLight =>
     "unit only · supplied input (SCOPE.md#outside-comparisons)"
   | .vonKlitzing =>
     "derived given SCOPE.md#e8 · Electric response calibration and SI readout"
   | .alphaG | .planckMass | .bRes =>
-    "derived given SCOPE.md#e8 · Gravity handoff interpretation"
+    "derived given SCOPE.md#e8 · Gravity handoff interpretation and frame accounting"
   | .zEq => "derived given SCOPE.md#cosmology · proposed equality redshift (Background)"
   | .load | .omegaRatio | .darkRaw =>
     "derived given SCOPE.md#cosmology · The cosmological load/response/continuity premises"
@@ -167,12 +171,14 @@ def Key.basis : Key → String
   | .baryonPm3J =>
     "derived given SCOPE.md#cosmology · geometric J proposal"
   | .baryonPmJ =>
-    "derived given SCOPE.md#cosmology · CKM J alternative"
+    "derived given SCOPE.md#cosmology · CKM J with bare removal booking"
   | .cabibbo =>
     "derived given SCOPE.md#cited-readings · Coherent return interface"
   | .ckmVcb =>
     "derived given SCOPE.md#cited-readings · Signed promotion return"
-  | .wolfLambda | .wolfA | .wolfRho | .wolfEta | .jarlskog | .ckmS13 | .ckmS23 | .vud | .vudDressed =>
+  | .wolfRho | .wolfEta | .jarlskog =>
+    "derived given SCOPE.md#particles · Quark transfer bookings, bare removal"
+  | .wolfLambda | .wolfA | .ckmS13 | .ckmS23 | .vud | .vudDressed =>
     "derived given SCOPE.md#particles · Quark transfer bookings"
   | .sin2Theta12 => "derived given SCOPE.md#particles · Lepton 12 — whole-jump conductance (one half-turn across ten channels)"
   | .pmnsJ | .pmnsE11 | .pmnsE12 | .pmnsE21 | .pmnsE22 | .pmnsE31 | .pmnsE32 =>
@@ -187,7 +193,7 @@ def Key.basis : Key → String
   | .msOverMd | .muOverMd | .msOverMud =>
     "derived given ParticleConstants.CoefficientPremises · holonomy and configuration"
   | .topRatio =>
-    "derived given SCOPE.md#cited-readings · Top coupling"
+    "derived given SCOPE.md#particles · Top read allocation"
   | .rydbergEV | .bohrRadius =>
     "derived given SCOPE.md#e8 · Electric response calibration"
   | .protonRatio | .neutronRatio | .lambdaMomentCore | .omegaMomentCore =>

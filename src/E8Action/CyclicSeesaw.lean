@@ -27,7 +27,7 @@ crossing amplitude `y h` per class.
   question.
 
 Falsification: if the composite diagonal term is shown to vanish or to be class-independent, then
-this sector predicts three degenerate charged masses per sector, which the data exclude.
+this sector predicts three degenerate charged masses per sector, incompatible with the distinct charged rows (`RowTemplate.muon_value`, `tau_value`).
 -/
 
 noncomputable section

@@ -32,7 +32,12 @@ the certificate's proof tree.
   comparison retains its original unit reference and source freeze.
 
 `E8PConstantsProof` checks every full formula and traces selected named
-ingredients through the definitions of each value. Run `python3 tools/numeric_inputs.py --list` at the project root for the input register. The CLI tests also check
+ingredients through the definitions of each value. Run `python3 tools/numeric_inputs.py --list` at the project root for the input register.
+The build checks literal ratios in definitions against `tools/numeric_ratios.txt`
+as well as decimal inputs. Review additions at their source declaration. Record
+model inputs and their sources in `tools/numeric_inputs.py`. Local arithmetic,
+such as a projector factor, stays in the ratio inventory. This is a lexical
+check and cannot detect a ratio assembled from separate named constants. The CLI tests also check
 the displayed decimal inputs against their source definitions. The short
 mathematical labels and interpretation of the premises are editorial.
 When adding a row, extend both exhaustive matches in

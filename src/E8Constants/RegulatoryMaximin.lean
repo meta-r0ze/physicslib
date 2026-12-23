@@ -2,7 +2,7 @@ import E8Constants.ReferenceDirections
 import E8Constants.RegulatoryBudget
 
 /-!
-# Equal regulatory gain from maximin, and the count 23 from the measured coupling
+# Equal regulatory gain from maximin at a given count
 
 `RegulatoryBudget` takes equal restoring gain on the regulatory labels as given and bounds it by
 `(B - 1/43)/23`. Two steps here.
@@ -24,8 +24,8 @@ is `3`. This is the same additive gain accounting as the label side `Σ g`. The 
 `ReferenceDirections` thus becomes: the scalar fully restores each displacement within one update,
 with total gain counted additively.
 
-What remains: identifying the 23 labels as `ν + σ + χ` (channels, wires, boundary units) rather
-than another sum equal to 23; `ScalarAccounting` already excludes counting the channels as payload.
+`RegulatoryLabels.restores_iff` and `label_count` count 23 for independent
+coordinate errors. Maximin alone is valid for any positive count.
 -/
 
 noncomputable section

@@ -1,7 +1,7 @@
 import E8Action.NodeAmplitude
 
 /-!
-# The other wall must be detuned
+# Degeneracy of the undetuned wall under swap symmetry
 
 The retired light-wire factorization: the light mass is `D_R (δ_O + cyc κ_O)`. If the other wall were also at the
 Wilson point (`δ_O = 0`, no departure from `r = 1`, `E8Action.ZeroModeCoupling`), it would be
@@ -20,9 +20,10 @@ Wilson point (`δ_O = 0`, no departure from `r = 1`, `E8Action.ZeroModeCoupling`
 (`undetuned_masses_matching`, with the shift `(κ_R(s), K, κ_R(c))`, belonged to a 2026-11 placement
 that mixed two state spaces; withdrawn, E8Action OVERVIEW.)
 
-So with `δ_O = 0` there are two equal heavy masses and one light: the reverse of the observed
-pattern (one heavy) in every charged sector. The other wall's detuning is therefore required, not
-optional. What fixes its size is open (`E8Action/TODO.md`).
+The first and third masses coincide. This cannot reproduce three distinct
+charged rows (`RowTemplate.row_e`, `muon_value`, `tau_value`). The obstruction
+is conditional on the factorization and symmetry. It does not force detuning
+over changing either assumption.
 -/
 
 noncomputable section

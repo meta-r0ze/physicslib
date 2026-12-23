@@ -24,11 +24,9 @@ fitted.
   amplitude `√α`. `promoC_sq`: `promoC² = α`; `promoC_ratio_sq`: `(promoC / jump)²` lies in
   `(560, 561)`.
 
-So the library's rules give `|promotion/jump| ∈ {1, ≈ 1.98, ≈ 23.7}`. Read out as `|V_cb|/|V_ub|`
-(e8p's naming, `TransferGraph`), the comparison with measurement is in
-`E8PConstants.CandidateTests` (`promo_rules_excluded`): all three are excluded. The wall must change
-the amplitude by a factor the existing rules do not produce. The older refresh-envelope interpretation was retired. A native current
-readout that separates the two node edges remains open (ParticleTransfer TODO).
+`alternatives_ne_envelope` separates all three from the one-cell covering
+credit (`PromotionPath.vcb_eq`). This tests consistency with the signed
+promotion reading. It cannot establish ownership of that service.
 -/
 
 noncomputable section
@@ -98,5 +96,20 @@ theorem promoC_ratio_sq : 560 < (promoC / jump) ^ 2 ∧ (promoC / jump) ^ 2 < 56
   constructor
   · rw [lt_div_iff₀ hpos]; nlinarith
   · rw [div_lt_iff₀ hpos]; nlinarith
+
+/-- None of the three rules gives the signed one-cell envelope at the
+substrate impedance. The interval here follows from the two route formulas. -/
+theorem alternatives_ne_envelope : promoA ≠ vcb ∧ promoB ≠ vcb ∧ promoC ≠ vcb := by
+  have hj : 0 < jump := by rw [jump_eq_s13]; linarith [s13_bounds.1]
+  have h : 2 < vcb / jump ∧ vcb / jump < 12 := by
+    rw [lt_div_iff₀ hj, div_lt_iff₀ hj, jump_eq_s13]
+    constructor <;> linarith [vcb_bounds.1, vcb_bounds.2, s13_bounds.1, s13_bounds.2]
+  refine ⟨fun ha => ?_, fun hb => ?_, fun hc => ?_⟩
+  · rw [← ha, promoA_ratio] at h
+    linarith [h.1]
+  · rw [← hb] at h
+    linarith [h.1, promoB_ratio.2]
+  · rw [← hc] at h
+    nlinarith [h.1, h.2, promoC_ratio_sq.1]
 
 end ParticleTransfer.TransferAmplitude

@@ -10,9 +10,7 @@ The five-mode count is already owned by `E8Substrate.Derived.configDim`:
 configDim D q = (D − q) + 2 = 3 spatial + 2 boundary = σ.
 ```
 
-This module only connects that existing count to the interface window.  The equal
-weight of the five modes is the maximin law of `E8Substrate.PersistenceMaximin`,
-not a new assumption.
+The maximin result is conditional on testing this mode family.
 -/
 
 noncomputable section
@@ -40,12 +38,5 @@ theorem uniform_five_weights (p : Fin 5 → ℝ)
   rw [E8Substrate.PersistenceMaximin.maximin_iff] at hp
   rw [hp i]
   norm_num
-
-/-- The geometrically identified five modes lie in the interface window. -/
-theorem geometric_weight_in_window :
-    0.0349 < InterfaceWeightWindow.deltaRWeight activeResponseModes ∧
-      InterfaceWeightWindow.deltaRWeight activeResponseModes < 0.0353 := by
-  rw [activeResponseModes_eq]
-  exact InterfaceWeightWindow.weight_five_in_window
 
 end E8Constants.InterfaceGeometry

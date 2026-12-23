@@ -15,17 +15,9 @@ priced. Three consequences for Paper III's ledger `(B − 1/43)/23`:
   trials (`ring_restores`); on trial `R+2` a non-reference old packet returns (`finite_horizon`).
   A closed finite region maintains a drifting reference for a bounded time; indefinite
   persistence needs an open supply of clean records.
-* `instruction_ledgers_excluded` (net readout against instruction counts): with a common unit
-  tariff, the protocol charges `4` named operations per trial (`step_price`) and `1` for the
-  coupling alone. Neither fits `λ` as the budget. The net readout's `3` does. *Caution:* the three
-  transport operations (hop, coin, phase) also number `3`, so `λ` cannot separate that count from
-  the net readout; the net-readout reading rests on `BudgetReadout`/`TangentResponse`, not on `λ`.
-* `preparation_renewal_allowed` (renewal at the preparation price): each renewal costs one seed
-  preparation, response `(1 − cos(π/4))/2` (`WalkReferenceCoupling.preparation_response`), that is
-  `1 − cos(π/4)` in units of one direction's response `1/2`. Charged once per cycle and spread over
-  the 43 phases, the ledger stays in the `λ` window. So `BudgetReadout.renewal_per_direction_excluded`
-  rules out only *per-direction* renewal pricing; at the protocol's actual preparation price `λ` cannot
-  tell whether renewal is charged to the budget.
+* `step_price` counts four named operations including one coupling.
+  `preparation_in_direction_units` evaluates a seed preparation in response
+  units. Neither determines which costs enter the net gain account.
 -/
 
 noncomputable section

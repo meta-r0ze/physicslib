@@ -11,12 +11,9 @@ the mode exchange. Its protocol is restated here in the same form and plugged in
 
 * `coherent_repair`: the exchange protocol is an `ExactRepair`: it returns every displacement,
   not only small ones, exactly to the reference.
-* `coherent_budget`: with it, `budget_from_repair` gives `B = 3` and the `λ` window at `N = 23`.
-
-So premise 1 of `RepairBudget` (every small drift is repaired exactly) has a concrete unitary
-witness on the actual displacement space. Still open (SCOPE, Interface transport realization): that the vacuum
-implements this record contract (record location, preparation, renewal of the occupied record and
-its price), and premise 2, that the budget is the total restoring gain of one complete repair.
+* Applying `RepairBudget.repair_gain` to this witness gives trace three.
+  The swap itself is one operation. Identifying the scalar account with
+  restored gain remains a readout condition.
 -/
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
