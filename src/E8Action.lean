@@ -327,6 +327,7 @@ import E8Action.ResponseLaw
 import E8Action.CoulombKernel
 import E8Action.NeutralInverse
 import E8Action.DipoleProbe
+import E8Action.MaxwellLattice
 import E8Action.CubicGreenTail
 import E8Action.TorusGreenTail
 import E8Action.FoundationInstances
