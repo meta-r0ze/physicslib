@@ -4,7 +4,7 @@ This repository contains Lean proofs for the Physics application of Persistence 
 
 Persistence Mechanics describes the basic mechanics for any complex system that persists. The paper on Persistence Mechanics can be found here: https://github.com/meta-r0ze/Persistence-Mechanics.
 
-This repository applies Persistence Mechanics to a vacuum structure to see what type of universe it creates. It does not insert the Standard Model constants, equations, any free parameters, or searching over combinations, it only satisfies the structural and informational constraints of Persistence Mechanics. This is done recursively using Lean. We then compare the output to the standard model and experimental physics values.
+This repository applies Persistence Mechanics to a vacuum structure to see what type of universe it creates. It does not insert experimental Standard Model constant values, equations, any free parameters, or searching over combinations, it only satisfies the structural and informational constraints of Persistence Mechanics. This is done recursively using Lean. We then compare the output to the standard model and experimental physics values.
 
 The result is a candidate information-theoretic dual to the Standard Model. It preserves EFT's working structure while deriving its unexplained constants and gaps from persistence alone. It is an open, falsifiable hypothesis rather than a replacement. Persistence Mechanics' primary addition to obtain this result is utilizing the presumption that the universe persists.
 
@@ -67,13 +67,10 @@ Every value has a Lean proof chain that can also be outputted:
 ./.lake/build/bin/e8p --derivation alpha_inv --depth 2
 ```
 
-Some other excellent examples (see complete list in the e8p output) include:
+Some other examples (see complete list in the e8p output) include:
  * E8Constants: fermi_constant or higgs_mass
  * ParticleConstants: muon_ratio
  * ParticleTransfer: cabibbo
- * Hadron: proton_ratio
- * HadronDecay: f_pi_mev
- * Cosmology: hubble_late and hubble_sigma
 
 ## Familiar Physics Counterparts
 
@@ -89,7 +86,6 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 * [Born rule](src/E8Action/ReadoutRule.lean#L149): probability is amplitude squared. It's the only readout that adds up, never decreases with amplitude, and doesn't change under rotation.
 * [A full turn flips the sign](src/E8Action/CarrierStatistics.lean#L40): rotating a carrier by 360° gives −1. It takes 720° to get back.
 * [Pauli exclusion](src/E8Action/CarrierStatistics.lean#L102): two identical carriers can't share a slot (given that swapping them flips the sign).
-* [Bell violation](src/E8Action/Entanglement.lean#L159): an entangled pair reaches 2√2, past the classical limit of 2.
 
 **Space, time and matter**
 * [One time dimension](src/E8Substrate/DerivedParameters.lean#L32): requiring a built-in complex phase leaves one time and three space directions, up to sign convention.
@@ -115,7 +111,6 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 * [Optical theorem](src/E8Action/InclusiveRate.lean#L97): what a state loses equals the total going into every final state.
 * [One Higgs-like link](src/E8Constants/SectorLinks.lean#L39): all four mass links carry one unit of charge, so one field can carry them all.
 * [Faraday's law](src/E8Action/MaxwellLattice.lean#L127) and [no magnetic charge](src/E8Action/MaxwellLattice.lean#L105): exact on the lattice for every field.
-* [Gauss and Ampère](src/E8Action/MaxwellLattice.lean#L646): the condition that the leading (quadratic) gauge action is stationary.
 
 **Particles**
 * [Standard Model charges](src/E8Constants/CarrierRepresentation.lean#L137): the hypercharge table, given a lepton charge of −1 and one unit of charge per link.
