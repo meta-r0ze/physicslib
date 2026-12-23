@@ -79,8 +79,8 @@ classifies every premise behind it.
 | mathematics | Standard mathematics, not proved here (no physics laws) | 4 |
 | model | Not forced. Open work (`CoefficientPremises.workList`) | 0 |
 
-No `model` premise remains. The t row's zero reserve (`y = 1`, 174.10 GeV) was excluded by the data
-and retired; its reserve is the three unfired colour-read cells (`TopReserve`).
+No row is classed `model`. The t row's reserve is the three unfired colour-read cells (`TopReserve`),
+given that the read is allocated cells it cannot fire on (SCOPE, Top read allocation).
 
 Settled by theorem: `CouplingReadout` (`MassInterface.coupling_from_response`),
 one reference cell (`ColourRecord.reference_cell_selected`), `CompleteLegActivation`

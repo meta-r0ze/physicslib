@@ -80,8 +80,8 @@ Extensions and verification beyond the finite statements:
 
 ### Particles
 
-Every premise behind the mass rows is classified in `ParticleConstants.CoefficientPremises`; none is an
-open `model` premise. The rows below are what remains.
+Every premise behind the mass rows is classified in `ParticleConstants.CoefficientPremises`, and none is
+classed `model`. The rows below are the readings that remain open.
 
 | Condition | Where it enters | What is needed | Limits |
 |---|---|---|---|
