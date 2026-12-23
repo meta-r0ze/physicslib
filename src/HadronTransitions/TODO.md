@@ -89,3 +89,5 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   transition and current. Replace supplied cloud integrals only with a controlled derivation.
 - Construct the hadron spectral current and its residues before using it for vacuum running,
   hadronic loop terms or strong dressing. A list of mass poles does not select current weights.
+  `tools/hadron_spectral_test.py` gives hadronic Δα = 0.0282 with measured pole residues; the vector
+  residues are the missing input, and E8Constants `WZOnShell` needs the result.

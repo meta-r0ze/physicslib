@@ -1,7 +1,7 @@
 import ParticleTransfer.CKM
 
 /-!
-# `sin 2β`, `|V_td|` and `|V_ts|` of the geometric CKM matrix, certified
+# `sin 2β` of the geometric CKM matrix, certified
 
 The calculator's unitarity-triangle values are now checked in Lean from the same inputs as
 `CKM.pmJ` (`s₁₂ = π/14`, `s₁₃ = 1/(2α⁻¹+π)`, `|V_cb| = (π+2)/(α⁻¹−4π)`, and the removal-corner

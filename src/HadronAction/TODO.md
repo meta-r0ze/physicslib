@@ -88,7 +88,7 @@ remaining shared object is the occupation/service word of the s̄ direction regi
   record occupies it. The largest allowed line phase does not prove saturation.
 - **Occupancy.** The persistence predicate and the cell-placement map behind the minimum room.
 
-These are services on the refresh; see ParticleSubstrate TODO "Service schedule ownership".
+These are services on the refresh; see ParticleSubstrate TODO "Registration step word".
 
 ## 5. Closure, reference and binding
 

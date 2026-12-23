@@ -10,6 +10,7 @@ the `V_ub` entry.
 * `exact_removal_iff`: the entry weighs the two-step less the removed path exactly when the removed path is
   orthogonal to what is kept.
 * `adds_up_iff`: that fixes the corner. It is `CKM.cornerRatio` and no other value.
+* `vtd_sq_bounds`, `vts_sq_bounds`: the third row, `|V_td| ≈ 0.00858` and `|V_ts| ≈ 0.0406`.
 * `right_angle_iff`, `alpha_right`: it is the unitarity triangle with `α = 90°` exactly.
 -/
 noncomputable section
@@ -113,5 +114,59 @@ theorem alpha_right :
     rw [Complex.normSq_mk]; nlinarith [Real.sin_sq_add_cos_sq δ]
   exact (right_angle_iff hu (by linarith [c13_bounds.1] : (0 : ℝ) < c13).ne').1
     ((adds_up_iff hu).2 cosδ_eq)
+
+/-- `CKM.δ`'s phase as a unit number. -/
+def phase : ℂ := ⟨Real.cos δ, Real.sin δ⟩
+
+theorem phase_unit : Complex.normSq phase = 1 := by
+  rw [phase, Complex.normSq_mk]; nlinarith [Real.sin_sq_add_cos_sq δ]
+
+/-- `|V_td|² ≈ 7.359·10⁻⁵`: the two-step less the removed jump. -/
+theorem vtd_sq_bounds :
+    (7.358e-5 : ℝ) < Complex.normSq (ckm c12 s12 c23 s23 c13 s13 phase 2 0) ∧
+      Complex.normSq (ckm c12 s12 c23 s23 c13 s13 phase 2 0) < 7.360e-5 := by
+  rw [(adds_up_iff phase_unit).2 cosδ_eq]
+  have p := mul_bounds (by norm_num) (by norm_num) s12_bounds s23_bounds
+  have q := mul_bounds (by norm_num) (by norm_num)
+    (mul_bounds (by norm_num) (by norm_num) c12_bounds c23_bounds) s13_tight
+  have pp := mul_bounds (by norm_num) (by norm_num) p p
+  have qq := mul_bounds (by norm_num) (by norm_num) q q
+  rw [sq, sq]
+  constructor
+  · norm_num at pp qq ⊢; linarith [pp.1, qq.2]
+  · norm_num at pp qq ⊢; linarith [pp.2, qq.1]
+
+/-- `|V_ts|² = |V_ub|² + |V_cb|² − |V_td|²`, from the unit third row. -/
+theorem vts_sq :
+    Complex.normSq (ckm c12 s12 c23 s23 c13 s13 phase 2 1) =
+      s13 ^ 2 + vcb ^ 2 - Complex.normSq (ckm c12 s12 c23 s23 c13 s13 phase 2 0) := by
+  have h12 : c12 ^ 2 + s12 ^ 2 = 1 := by
+    unfold c12; rw [Real.sq_sqrt (by nlinarith [s12_bounds.1, s12_bounds.2])]; ring
+  have h13 : c13 ^ 2 + s13 ^ 2 = 1 := by
+    unfold c13; rw [Real.sq_sqrt (by nlinarith [s13_bounds.1, s13_bounds.2])]; ring
+  have h23 : c23 ^ 2 + s23 ^ 2 = 1 := by
+    unfold c23; rw [Real.sq_sqrt (by nlinarith [s23_bounds.1, s23_bounds.2])]; ring
+  have hc : 0 < c13 := by linarith [c13_bounds.1]
+  have hv : vcb = s23 * c13 := by unfold s23; field_simp
+  have hu : phase * conj phase = 1 := by rw [Complex.mul_conj, phase_unit]; norm_num
+  have h := congrArg Complex.re (ckm_unitary h12 h23 h13 hu 2 2)
+  simp only [Fin.sum_univ_three, Complex.mul_conj, Complex.add_re, Complex.ofReal_re,
+    ite_true, Complex.one_re] at h
+  have h22 : Complex.normSq (ckm c12 s12 c23 s23 c13 s13 phase 2 2) = (c23 * c13) ^ 2 := by
+    have e : ckm c12 s12 c23 s23 c13 s13 phase 2 2 = ((c23 * c13 : ℝ) : ℂ) := by simp [ckm]
+    rw [e, Complex.normSq_ofReal]; ring
+  rw [h22] at h
+  rw [hv]
+  linear_combination h - c13 ^ 2 * h23 - h13
+
+/-- `|V_ts|² ≈ 1.6458·10⁻³`. -/
+theorem vts_sq_bounds :
+    (1.6457e-3 : ℝ) < Complex.normSq (ckm c12 s12 c23 s23 c13 s13 phase 2 1) ∧
+      Complex.normSq (ckm c12 s12 c23 s23 c13 s13 phase 2 1) < 1.6459e-3 := by
+  rw [vts_sq]
+  have h := vtd_sq_bounds
+  have a := mul_bounds (by norm_num) (by norm_num) s13_tight s13_tight
+  have b := mul_bounds (by norm_num) (by norm_num) vcb_tight vcb_tight
+  constructor <;> norm_num at a b h ⊢ <;> nlinarith [a.1, a.2, b.1, b.2, h.1, h.2]
 
 end ParticleTransfer.QuarkPaths

@@ -41,6 +41,9 @@ stable, `NuclearRegime`/`PersistenceSelection`) is a comparison, not a result.
 - Derive the residual offset left after whole alpha closures: `≈ −5 m_e` for `A < 70` and
   `≈ −12 m_e` for Sn–Pb. Candidates: the linear isospin suppression of alphas, and the
   identified weights. Derive, do not fit.
+- **Hydrogen readouts (after the hadrons).** `Hydrogen` takes the Rydberg energy, the Bohr radius and
+  `−R/n²` as definitions. Derive them from one electron record bound to a proton record on the lattice
+  (`HydrogenInterface`, E8Action `CoulombKernel`).
 - Derive screening and the electron fill order used by the atomic configurations.
 - Keep continuum comparisons until each E8 replacement has a numerical counterpart. Mark
   candidate modules experimental and keep the measured residuals in `OVERVIEW.md` §Comparison.

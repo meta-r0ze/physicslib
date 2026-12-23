@@ -10,6 +10,10 @@ Does the PM update admit independent inputs at successive ticks, and which later
 
 ## Physical inputs
 
+- **Matter–radiation equality.** `Background.z_eq_bounds` encloses `1075π`, but the multiplier 1075 is
+  assigned, not derived, and e8p scores the row. Derive it from the load counts and dilution laws, or
+  stop scoring it.
+
 1. Specify the expansion history, pressure and energy readout, the scalings of each sector and energy exchange between sectors. Derive how observers infer H₀ and S₈; absolute Hubble units require a clock.
 2. Specify the primordial source or initial state that fixes mode amplitudes and power. A spectral tilt needs a spectrum.
 3. Derive a baryon-changing event, its initialization and dilution. CP input: the matrix `J` is now fully derived (three path moduli and the removal-corner phase, `ParticleTransfer.CKM.pmJ`, `3.012–3.013e-5`); Paper III's `J_geo` (`pm3J`) is a separate formula (`ParticleTransfer.JarlskogReview`). Use the matrix `J`; `pm3J` and `baryon_pm3J` remain only as the comparison that the two differ.

@@ -35,8 +35,8 @@ enter the catalogue:
 - Paper 1: running `alpha(m_Z)` (needs the measured hadronic `Δα` input), and
   `alpha_s` at the tau (needs the Paper V flavor thresholds).
 - Paper 3: the scalar VEV step formulas.
-- Paper 4: the remaining CKM matrix entries `|V_td|`, `|V_ts|`, and the CP
-  invariants `ε_K`, `sin2β`.
+- Paper 4: the CP invariant `ε_K`. `|V_td|²`, `|V_ts|²` (`QuarkPaths.vtd_sq_bounds`,
+  `vts_sq_bounds`) and `sin2β` (`Values.sin2Beta_bounds`) are bounded and only need catalogue rows.
 
 
 ## Experimental comparison backlog
