@@ -100,6 +100,8 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 * [Black hole horizon](src/E8Action/CapacityMetric.lean#L436): outward light stops exactly where capacity is full.
 * [Symmetry gives conservation](src/E8Action/RestPhaseBridge.lean#L166): anything that commutes with the update keeps its value forever. [Energy](src/E8Action/RestPhaseBridge.lean#L177) is one case.
 * [A cosmological constant](src/E8Action/CapacityMetric.lean#L369): Einstein's equations with Λ. A closed lattice [has to balance its mass](src/E8Action/CapacityMetric.lean#L448), which makes that term positive.
+* [Ampère's law in real time](src/E8Action/TimeSign.lean#L320): time's minus sign, which gives light waves, is the only one where every wave persists (reading the field equation as the rule that moves time forward).
+* [Gravitational waves](src/E8Action/LinearGravity.lean#L821): exactly two, at light speed. [Einstein's linear equations](src/E8Action/LinearGravity.lean#L584) are the only quadratic cost left (given that relabelling the sites costs nothing).
 
 **Forces**
 * [Yang–Mills](src/E8Action/LatticeSiteAction.lean#L189): the D4 lattice action converges to the classical Yang–Mills action.
