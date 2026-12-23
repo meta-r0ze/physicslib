@@ -109,7 +109,7 @@ in-Lean conditional structure from cited physical readings and open realizations
 | Map | `reference`, `recordBound`, `mapGain`, `drift`, `record_step` | A joint held orientation is a candidate collective record. Encoding levels and `alignedPairs` give no whole restoration law, drift or tolerance. | In-Lean conditionally; cited orientation reading open |
 | Protocol | `w.model.protocol`; coherence in `w.Persists` | `binding : Q` has its own separately supplied coherence. It does not construct or identify the whole Protocol. | In-Lean conditionally; physical coupling open |
 | Toll | `w.model.tollFloor`, `AllowedDurations`; positive floor via `whole_pillars` | `ClockScale.recordTick` gives 1/Delta electron-time units for the calibrated record reading. A cell event fraction is neither this duration floor nor a calibrated operation price. | In-Lean conditional floor and clock theorem; whole transition/price open |
-| Governor | `gain`, `capped`, `feedbackBound`, `feedback_step` | `TollGovernor.governorPerSlot` is a uniform specified credit. No nucleon feedback observable or recurrence identifies it with Governor or caps reserve. | In-Lean conditionally; whole feedback open |
+| Governor | `gain`, `capped`, `feedbackBound`, `feedback_step` | `ImpedanceTerms.governor_baseline` is a uniform specified credit. No nucleon feedback observable or recurrence identifies it with Governor or caps reserve. | In-Lean conditionally; whole feedback open |
 
 The whole need not be a one-line record. On the mass/phase reading the nucleon phase is
 about 42.7 per tick, greater than pi; a principal-phase one-line model cannot carry this

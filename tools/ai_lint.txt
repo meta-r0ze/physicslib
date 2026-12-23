@@ -9,11 +9,12 @@ README.md, OVERVIEW.md and TODO.md first. Lean statements are the ground truth.
 Use AuditDependencies for the current import rules:
 
 - Foundation: PersistenceMechanics -> E8Substrate -> E8Action (including
-  E8Action.Machine and Machine.*) -> E8Constants.
+  E8Action.Machine and Machine.*) -> E8Constants -> E8Transfer.
 - Particles, in default order: ParticleSubstrate transport, ParticleAction,
   ParticleConstants, ParticleTransitions, ParticleTransfer. Back-edges require
   the audit's explicit allowance and a note in the importing OVERVIEW.
-- Composites: HadronSubstrate -> HadronTransitions -> PMAtoms -> PMCosmology.
+- Composites: HadronSubstrate -> HadronAction -> HadronConstants ->
+  HadronTransitions -> HadronTransfer -> PMAtoms -> PMCosmology.
 - src must not import the tools/e8p comparison modules.
 
 Scope and method

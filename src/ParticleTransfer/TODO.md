@@ -73,11 +73,3 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
   `FootprintNoGo.generation_preserved_iff`). Decay needs the bound before inferring long lifetimes.
 - Derive mu → e gamma suppression from the current, the transfers and a loop kernel
   (ParticleConstants `RowRecord.muonComposite`, `CompositeTransition`).
-
-## Ownership split (audit only)
-
-- Resolve the 12 partition boundary conflicts in tools/flavor_split_report.md (rerun 2026-12-18:
-  74 modules, 7 isolated-safe, 58 in 11 waves). Most are ParticleAction.Transfer modules that
-  would import ParticleTransitions.Transfer; two import ParticleConstants (`LeptonAction` →
-  `LeadingMultiplicity`, `PromotionPath` → `LightPair`). Rerun tools/flavor_split_audit.py before
-  the next move wave.

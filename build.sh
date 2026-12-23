@@ -96,6 +96,7 @@ run_e8p_tests() {
 
 if [[ "${1:-all}" != help && "${1:-all}" != --help && "${1:-all}" != -h ]]; then
   python3 tools/numeric_inputs.py
+  python3 tools/library_level_check.py
 fi
 
 case "${1:-all}" in

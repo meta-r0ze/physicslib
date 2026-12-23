@@ -15,5 +15,4 @@ Masses are the Tier Ladder rows of [ParticleConstants](../ParticleConstants/READ
 ParticleTransfer defines none. Experimental data stay in tools/e8p. Generation ownership and
 failure lookup are in the [Generation chain](OVERVIEW.md#generation-chain) table.
 
-Most modules are Action by content (tools/flavor_split_report.md: mixing, currents, node passages);
-some have moved to ParticleAction/Transfer and ParticleTransitions/Transfer.
+Related modules are in ParticleAction/Transfer and ParticleTransitions/Transfer.

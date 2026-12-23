@@ -490,14 +490,6 @@ companion's return) is in ParticleAction OVERVIEW, "Flavour transfer" and "Lesso
 modules `ScheduledCKM`, `QuarkAction`, `CurrentProbe` and `ProbeLimits` were retired then; git
 keeps them.
 
-The audit-only tools/flavor_split_report.md covers every ParticleTransfer Lean module and the
-root facade: 78 primary Action (mixing, current/amplitude and node-passage/work laws) and
-6 primary Transitions (population rates, admitted events, widths, flux/density, rate readouts).
-Each row includes a reason, proposed path and every project incoming/outgoing import edge.
-Fourteen modules can move individually under current import ranks, 70 in dependency-closed
-waves; the complete proposed split has nine boundary violations. Mixed work/rate helpers and
-facade exports need separation. No files or namespaces were moved.
-
 ## Tau comparisons
 
 Both first-row readings remain visible downstream. `HadronTransitions.TauHadronic` reports

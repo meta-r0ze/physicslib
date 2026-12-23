@@ -26,3 +26,4 @@ for m,imps in mods.items():
     if s is not None and s>r: bad[(r,s)]+=1; ex.setdefault((r,s),(m,i))
 print('upward edges:',sum(bad.values()))
 for k,v in bad.items(): print(names[k[0]],'->',names[k[1]],v,ex[k])
+if bad: raise SystemExit(1)
