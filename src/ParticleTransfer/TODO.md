@@ -21,6 +21,9 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 
 ## The channel: all nine transfers
 
+- **Removal read at the bare event or at the output.** `CKM.δ` books it at the bare event, while V_ub and
+  V_cb are read at the output. Only the output booking adds up (`QuarkPaths.bare_not_exact`,
+  `right_angle_iff`): cos δ = `exactCorner`, 67.73° instead of 67.10°, J = 3.013e-5. Switch once approved.
 - **Promotion read locally or at the output.** `CKM.ckm` sets b = p/H; a local reading gives
   V_cb = Hp (H = c13, a 10⁻⁵ effect). Named booking premise; settle only if a value needs it.
 

@@ -34,7 +34,8 @@ About 337728 electron masses, 172.578 GeV.
 
 Premises (cited): Closure's even load, Toll's events, Rule 3's ledger, and the event law for the
 time cell. `TopWidth.top_width_bound` supplies the width condition for `TopReading.top_unread` under the decay law. An unread
-cell reflects only if it was allocated to the read in the first place.
+cell reflects only if it was allocated to the read in the first place. `blind_allocation`: it was, if cells
+are allocated from what a record shows at that tick, its colour, and not from whether it will decay.
 -/
 
 namespace ParticleConstants.TopReserve
@@ -113,6 +114,29 @@ theorem top_reflects_three (t : Fin Delta) :
   have hl := ledger (spatialReadCells t) (firedCells false t)
   rw [hr] at hl
   linarith
+
+/-! ## Cells are allocated before the outcome is known -/
+
+/-- **A blind allocation reserves the t's read too.** `seen r` is what a record shows when its read is
+allocated. If the allocation uses only that, and the t then looks like a coloured row that is read, the
+t gets the same three cells and reflects them. -/
+theorem blind_allocation {Rec Seen : Type*} (seen : Rec → Seen) (alloc : Rec → Finset Grid)
+    (blind : ∀ r r', seen r = seen r' → alloc r = alloc r') {row t : Rec} (alike : seen row = seen t)
+    (tick : Fin Delta) (read : alloc row = spatialReadCells tick) :
+    reflected (alloc t) (firedCells false tick) = 3 / 172 ∧
+      transmitted (alloc t) (firedCells false tick) = 169 / 172 := by
+  rw [← blind row t alike, read]
+  exact top_reflects_three tick
+
+/-- **No reserve needs foresight.** To give the t no cells (`y = 1`), the allocation must tell it from a row
+that is read before either read has finished. -/
+theorem no_reserve_needs_foresight {Rec Seen : Type*} (seen : Rec → Seen) (alloc : Rec → Finset Grid)
+    (blind : ∀ r r', seen r = seen r' → alloc r = alloc r') {row t : Rec} (tick : Fin Delta)
+    (read : alloc row = spatialReadCells tick) (none : alloc t = ∅) : seen row ≠ seen t := by
+  intro h
+  have := spatialReadCells_card tick
+  rw [← read, blind row t h, none] at this
+  simp at this
 
 /-! ## The t row -/
 

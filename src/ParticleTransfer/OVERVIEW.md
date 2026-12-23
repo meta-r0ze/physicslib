@@ -87,7 +87,9 @@ bare event. Extending the same subtraction to the two actual td paths
 would require |t−du|² = t²−d². The difference is 2d(d−t Re u).
 In every row d < j and t ≥ ap since Hb = p and H ≤ 1. Hence
 the certified phase gives strictly less than the final-path subtraction
-(QuarkPaths.residual, strict_residual). This rules out imposing both
+(QuarkPaths.residual, strict_residual). Only the final-path booking adds up
+in the finished matrix (bare_not_exact, exactCorner_adds_up), and it is the
+triangle with α = 90° exactly (right_angle_iff). This rules out imposing both
 bookings simultaneously on these paths. It leaves the bare theorem intact.
 
 **Outlet test.** tools/quark_paths_test.py multiplies the local blocks for

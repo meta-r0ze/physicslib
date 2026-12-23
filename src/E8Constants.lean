@@ -62,6 +62,7 @@ import E8Constants.WZOnShell
 import E8Constants.RequirementTable
 import E8Constants.StrongLedgerBounds
 import E8Constants.ContentWeight
+import E8Constants.BlindSchedule
 import E8Constants.EventStiffness
 import E8Constants.GaugeGroupFactor
 import E8Constants.ReferenceStiffness

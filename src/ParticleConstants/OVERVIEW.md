@@ -80,7 +80,8 @@ classifies every premise behind it.
 | model | Not forced. Open work (`CoefficientPremises.workList`) | 0 |
 
 No row is classed `model`. The t row's reserve is the three unfired colour-read cells (`TopReserve`),
-given that the read is allocated cells it cannot fire on (SCOPE, Top read allocation).
+given that cells are allocated by colour before the outcome is known (`TopReserve.blind_allocation`; SCOPE,
+Top read allocation).
 
 Settled by theorem: `CouplingReadout` (`MassInterface.coupling_from_response`),
 one reference cell (`ColourRecord.reference_cell_selected`), `CompleteLegActivation`

@@ -328,6 +328,7 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `RequirementTable` | The requirement table from the representation and the forced charges |
 | `StrongLedgerBounds` | Certified enclosures for the colour-ledger strong coupling |
 | `ContentWeight` | Conditional comparison of common stored-content weights |
+| `BlindSchedule` | A schedule that does not know the reference's cell gives stored payload the weight 171/172. Weight 1 needs foresight. |
 | `EventStiffness` | Gauge stiffness from Paper II's event law |
 | `GaugeGroupFactor` | Gauge group factors from the event-priced D₄ action |
 | `ReferenceStiffness` | Reference stiffness from the event-priced D₄ continuum limit |

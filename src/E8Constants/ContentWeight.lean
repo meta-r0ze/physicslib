@@ -12,7 +12,7 @@ rows are treated as the address frame with weight `1` in these formulas.
 
 * `ledgers_share_weight`: hypercharge's payload is `16w` and colour's ledger `12w` with the same
   `w`. The colour fork of `4_B_capacity.tex` is the contract question, not an independent choice.
-* `extensive_strong` evaluates the unit-weight branch.
+* `extensive_strong` evaluates the unit-weight branch. `BlindSchedule` shows that it needs foresight.
 * `economy_selects_intensive` proves only the two numerical cost inequalities
   `16η < 16` and `12η < 12`. It does not prove that the contracts execute the same
   required work, or that either has a complete physically admissible schedule.
