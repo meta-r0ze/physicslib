@@ -1,19 +1,16 @@
 import ParticleTransfer.CKM
 
 /-!
-Forward-compatible placements of the jump and the scope of removal.
+Forward-compatible placements of the jump, and why the removal is read at the output.
 
-**Where the removal adds up.** `EventTransfer.removal_corner` takes the jump's removed weight at its bare
-size `j²`. In the finished matrix the jump reaches the `V_td` entry with amplitude `c₁₂c₂₃j`
-(`jump_paths`), and its bare size belongs to the `V_ub` entry.
-* `exact_removal_iff`: the entry's weight is the two-step's less the removed path's exactly when the
-  removed path is orthogonal to what is kept.
-* `right_angle_iff`: that is the unitarity triangle with `α = 90°` exactly.
-* `bare_not_exact`: the bare corner `CKM.cornerRatio` misses it. `exactCorner_bounds`, `exactJ_bounds`: the
-  exact corner has `cos δ ≈ 0.3789` (67.73° instead of 67.10°) and `J ≈ 3.013e-5` instead of `2.999e-5`.
+The conjugate event's jump is removed from the two-step (`EventTransfer.removal_corner`). In the finished
+matrix the jump reaches the `V_td` entry with amplitude `c₁₂c₂₃j` (`jump_paths`); its bare size belongs to
+the `V_ub` entry.
 * `added_counts_twice`: adding the jump instead of removing it counts its routes twice.
-
-`CKM.δ` still uses the bare corner.
+* `exact_removal_iff`: the entry weighs the two-step less the removed path exactly when the removed path is
+  orthogonal to what is kept.
+* `adds_up_iff`: that fixes the corner. It is `CKM.cornerRatio` and no other value.
+* `right_angle_iff`, `alpha_right`: it is the unitarity triangle with `α = 90°` exactly.
 -/
 noncomputable section
 namespace ParticleTransfer.QuarkPaths
@@ -45,21 +42,6 @@ theorem residual (t d : ℝ) (u : ℂ) (hu : Complex.normSq u = 1) :
     Complex.normSq ((t:ℂ) - d*u) - (t^2-d^2) = 2*d*(d-t*u.re) := by
   simp [Complex.normSq_apply] at hu ⊢
   linear_combination d^2 * hu
-
-/-- A filtered jump and an undiminished or larger two-step oversubtract
-in the coherent sum if the bare corner phase is retained. -/
-theorem strict_residual (t d : ℝ) (u : ℂ) (hu : Complex.normSq u = 1)
-    (hx : u.re = cornerRatio) (hd : 0 < d) (hf : d < s13)
-    (ht : s12 * vcb ≤ t) :
-    Complex.normSq ((t:ℂ) - d*u) < t^2-d^2 := by
-  apply sub_neg.mp
-  rw [residual t d u hu, hx]
-  have hp : 0 < s12 * vcb := mul_pos (by linarith [s12_bounds.1]) (by linarith [vcb_bounds.1])
-  have he : s12 * vcb * cornerRatio = s13 := by
-    unfold cornerRatio
-    rw [mul_comm, div_mul_cancel₀ _ hp.ne']
-  have hl := mul_le_mul_of_nonneg_right ht (show 0 ≤ cornerRatio by linarith [cornerRatio_bounds.1])
-  exact mul_neg_of_pos_of_neg (by positivity) (by linarith)
 
 /-! ## The removal on the actual paths -/
 
@@ -104,74 +86,32 @@ theorem right_angle_iff {A a B b H j : ℝ} {u : ℂ} (hu : Complex.normSq u = 1
   · intro k; rw [k, mul_zero]
   · intro k; exact (mul_eq_zero.mp k).resolve_left (by simpa using hH)
 
-/-- The corner that makes the removal exact in the finished matrix. -/
-def exactCorner : ℝ := c12 * c23 * s13 / (s12 * s23)
-
-theorem exactCorner_bounds : (0.3788 : ℝ) < exactCorner ∧ exactCorner < 0.3790 := by
-  have p1 := mul_bounds (by norm_num) (by norm_num) c12_bounds c23_bounds
-  have p2 := mul_bounds (by norm_num) (by norm_num) p1 s13_tight
-  have q := mul_bounds (by norm_num) (by norm_num) s12_bounds s23_bounds
-  have hq : 0 < s12 * s23 := by linarith [q.1]
-  unfold exactCorner
-  constructor
-  · rw [lt_div_iff₀ hq]; linarith [p2.1, q.2]
-  · rw [div_lt_iff₀ hq]; linarith [p2.2, q.1]
-
-/-- With that phase the `V_td` weight is exactly the two-step's less the removed path's. -/
-theorem exactCorner_adds_up {u : ℂ} (hu : Complex.normSq u = 1) (h : u.re = exactCorner) :
+/-- **The removal adds up at one corner only.** The `V_td` weight is the two-step's less the removed path's
+exactly when `cos δ` is `CKM.cornerRatio`. -/
+theorem adds_up_iff {u : ℂ} (hu : Complex.normSq u = 1) :
     Complex.normSq (ckm c12 s12 c23 s23 c13 s13 u 2 0) =
-      (s12 * s23) ^ 2 - (c12 * c23 * s13) ^ 2 := by
+      (s12 * s23) ^ 2 - (c12 * c23 * s13) ^ 2 ↔ u.re = cornerRatio := by
   have e : ckm c12 s12 c23 s23 c13 s13 u 2 0 =
       ((s12 * s23 : ℝ) : ℂ) - ((c12 * c23 * s13 : ℝ) : ℂ) * u := by simp [ckm]
   have hs : 0 < s12 * s23 := mul_pos (by linarith [s12_bounds.1]) (by linarith [s23_bounds.1])
+  have hd : 0 < c12 * c23 * s13 :=
+    mul_pos (mul_pos (by linarith [c12_bounds.1]) (by linarith [c23_bounds.1])) (by linarith [s13_bounds.1])
   have r := residual (s12 * s23) (c12 * c23 * s13) u hu
-  have k : s12 * s23 * u.re = c12 * c23 * s13 := by
-    rw [h, exactCorner]; exact mul_div_cancel₀ _ hs.ne'
-  rw [e]
-  rw [k] at r
-  linarith
-
-/-- **The bare corner does not add up**: with it the entry weighs strictly less. -/
-theorem bare_not_exact {u : ℂ} (hu : Complex.normSq u = 1) (h : u.re = cornerRatio) :
-    Complex.normSq (ckm c12 s12 c23 s23 c13 s13 u 2 0) <
-      (s12 * s23) ^ 2 - (c12 * c23 * s13) ^ 2 := by
-  have e : ckm c12 s12 c23 s23 c13 s13 u 2 0 =
-      ((s12 * s23 : ℝ) : ℂ) - ((c12 * c23 * s13 : ℝ) : ℂ) * u := by simp [ckm]
-  have p1 := mul_bounds (by norm_num) (by norm_num) c12_bounds c23_bounds
-  have p2 := mul_bounds (by norm_num) (by norm_num) p1 s13_tight
-  have hc : 0 < c13 := by linarith [c13_bounds.1]
-  have hv : vcb ≤ s23 := by
-    unfold s23
-    rw [le_div_iff₀ hc]
-    nlinarith [c13_bounds.2, vcb_bounds.1]
-  rw [e]
-  refine strict_residual _ _ u hu h (by linarith [p2.1]) ?_ ?_
-  · linarith [p2.2, s13_tight.1]
-  · exact mul_le_mul_of_nonneg_left hv (by linarith [s12_bounds.1])
-
-/-- The Jarlskog invariant with the exact corner. -/
-def exactJ : ℝ := c12 * s12 * c23 * s23 * c13 ^ 2 * s13 * Real.sqrt (1 - exactCorner ^ 2)
-
-theorem exactJ_bounds : (3.012e-5 : ℝ) < exactJ ∧ exactJ < 3.014e-5 := by
-  have hx := exactCorner_bounds
-  have hs : (0.92539 : ℝ) < Real.sqrt (1 - exactCorner ^ 2) ∧
-      Real.sqrt (1 - exactCorner ^ 2) < 0.92549 := by
-    constructor
-    · rw [Real.lt_sqrt (by norm_num)]; nlinarith [hx.1, hx.2]
-    · rw [Real.sqrt_lt' (by norm_num)]; nlinarith [hx.1, hx.2]
-  have c13' : (0.999993 : ℝ) < c13 ∧ c13 < 1.0000001 := ⟨c13_bounds.1, by linarith [c13_bounds.2]⟩
-  have p1 := mul_bounds (by norm_num) (by norm_num) c12_bounds s12_bounds
-  have p2 := mul_bounds (by norm_num) (by norm_num) p1 c23_bounds
-  have p3 := mul_bounds (by norm_num) (by norm_num) p2 s23_bounds
-  have q := mul_bounds (by norm_num) (by norm_num) c13' c13'
-  have p4 := mul_bounds (by norm_num) (by norm_num) p3 q
-  have p5 := mul_bounds (by norm_num) (by norm_num) p4 s13_tight
-  have p6 := mul_bounds (by norm_num) (by norm_num) p5 hs
-  have he : exactJ = c12*s12*c23*s23*(c13*c13)*s13*Real.sqrt (1 - exactCorner ^ 2) := by
-    unfold exactJ; ring
-  rw [he]
+  rw [e, cornerRatio, eq_div_iff hs.ne', ← sub_eq_zero, r]
   constructor
-  · refine lt_of_le_of_lt ?_ p6.1; norm_num
-  · refine lt_of_lt_of_le p6.2 ?_; norm_num
+  · intro h
+    have := (mul_eq_zero.mp h).resolve_left (by positivity)
+    linarith
+  · intro h
+    rw [show c12 * c23 * s13 - s12 * s23 * u.re = 0 by linarith, mul_zero]
+
+/-- **`α = 90°`** for the matrix with the phase `CKM.δ`: the number whose argument is `α` is imaginary. -/
+theorem alpha_right :
+    let V := ckm c12 s12 c23 s23 c13 s13 ⟨Real.cos δ, Real.sin δ⟩
+    (-(V 2 0 * conj (V 2 2)) * conj (V 0 0 * conj (V 0 2))).re = 0 := by
+  have hu : Complex.normSq ⟨Real.cos δ, Real.sin δ⟩ = 1 := by
+    rw [Complex.normSq_mk]; nlinarith [Real.sin_sq_add_cos_sq δ]
+  exact (right_angle_iff hu (by linarith [c13_bounds.1] : (0 : ℝ) < c13).ne').1
+    ((adds_up_iff hu).2 cosδ_eq)
 
 end ParticleTransfer.QuarkPaths

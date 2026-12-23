@@ -19,22 +19,23 @@ import Mathlib.Tactic
 
 The values: `s₁₂ = π/(ν−χ)`, `|V_cb| = (π+χ)/(α⁻¹ − Dπ)` with `s₂₃ = |V_cb|/c₁₃`,
 `s₁₃ = 1/(χα⁻¹ + π)`, with Paper I's certified `α⁻¹` (`FlavorInvariants` evaluates the
-numerals on the invariants). The phase is not supplied: `δ = arccos(s₁₃/(s₁₂|V_cb|))`, the
-removal corner `Re(κ₀κ₁κ₂) = |κ₁|²` (`EventTransfer.removal_corner`, with `κ₀ = s₁₂`,
-`κ₁ = s₁₃`, `κ₂ = |V_cb|`): the conjugate event's reverse jump removes a subset of the forward
-two-step's transitions. `arccos` takes the positive-sine branch. The sign is a naming convention:
+numerals on the invariants). The phase is not supplied: `δ = arccos(c₁₂c₂₃s₁₃/(s₁₂s₂₃))`, the
+removal corner (`EventTransfer.removal_corner`): the conjugate event's reverse jump removes a subset
+of the forward two-step's transitions. Both are read on the paths that reach `V_td`, the two-step at
+`s₁₂s₂₃` and the jump at `c₁₂c₂₃s₁₃`. This is the only corner whose removal adds up
+(`QuarkPaths.adds_up_iff`), and it makes the unitarity triangle right-angled (`QuarkPaths.alpha_right`). `arccos` takes the positive-sine branch. The sign is a naming convention:
 swapping the wall names gives `J → −J` (`LinkFlux.flux_swapped`) and swaps each event with its
 conjugate (matter with antimatter); the positive branch names the reference wall's forward events
 matter.
 
-* `cornerRatio_bounds`, `cosδ_eq`, `sinδ_eq`, `sinδ_bounds`: `cos δ = 0.389161…`,
-  `sin δ = 0.921170…` (`δ = 67.098°`, `CPPhases`).
+* `cornerRatio_bounds`, `cosδ_eq`, `sinδ_eq`, `sinδ_bounds`: `cos δ = 0.378910…`,
+  `sin δ = 0.925433…` (`δ = 67.734°`, `CPPhases`).
 * `pm_jarlskog_matrix`: these values in the unitary matrix give exactly `pmJ`.
-* `pmJ_bounds`: `2.999×10⁻⁵ < J < 3.000×10⁻⁵`.
+* `pmJ_bounds`: `3.012×10⁻⁵ < J < 3.013×10⁻⁵`.
 * `pm3J_bounds`: Paper III's separate proposal `J = φ² T_geo η`, with
   `T_geo = χ(R_M − σ)/(N³σR_M)`, `N = 32`, `R_M = 172`, lies in `(3.0848, 3.0850)×10⁻⁵`.
-* `papers_disagree`: the two proposals for the same invariant differ by more than 1.6%
-  (`1.016 · pmJ < pm3J`). Both lie inside the calculator's comparison value `(3.06 ± 0.20)×10⁻⁵`, but at most
+* `papers_disagree`: the two proposals for the same invariant differ by more than 2.3%
+  (`1.023 · pmJ < pm3J`). Both lie inside the calculator's comparison value `(3.06 ± 0.20)×10⁻⁵`, but at most
   one of them can be the derivation.
 -/
 
@@ -241,8 +242,8 @@ def c13 : ℝ := Real.sqrt (1 - s13^2)
 def vcb : ℝ := (Real.pi + 2) / (E8Substrate.geometricIndex - 4*Real.pi)
 def s23 : ℝ := vcb / c13
 def c23 : ℝ := Real.sqrt (1 - s23^2)
-/-- `|κ₁|/|κ₀κ₂| = s₁₃/(s₁₂|V_cb|)`, the cosine of the removal corner. -/
-def cornerRatio : ℝ := s13 / (s12 * vcb)
+/-- `c₁₂c₂₃s₁₃/(s₁₂s₂₃)`, the cosine of the removal corner: jump over two-step, both at `V_td`. -/
+def cornerRatio : ℝ := c12 * c23 * s13 / (s12 * s23)
 /-- The CKM phase from the removal corner (`EventTransfer.removal_corner`), positive-sine branch. -/
 def δ : ℝ := Real.arccos cornerRatio
 def pmJ : ℝ := c12*s12*c23*s23*c13^2*s13*Real.sin δ
@@ -320,16 +321,19 @@ lemma c23_bounds : (0.999146 : ℝ) < c23 ∧ c23 < 0.999147 := by
   · rw [Real.lt_sqrt (by norm_num)]; nlinarith [h.1, h.2]
   · rw [Real.sqrt_lt' (by norm_num)]; nlinarith [h.1, h.2]
 
-lemma cornerRatio_bounds : (0.389160 : ℝ) < cornerRatio ∧ cornerRatio < 0.3891617 := by
-  obtain ⟨a1, a2⟩ := s12_bounds; obtain ⟨b1, b2⟩ := s13_tight; obtain ⟨v1, v2⟩ := vcb_tight
-  have P1 : (0.2243994 : ℝ) * 0.041308 < s12 * vcb := mul_lt_mul'' a1 v1 (by norm_num) (by norm_num)
-  have P2 : s12 * vcb < (0.2243995 : ℝ) * 0.04130802 :=
-    mul_lt_mul'' a2 v2 (by linarith) (by linarith)
-  have hp : 0 < s12 * vcb := by linarith
+lemma mul_bounds {a b la ua lb ub : ℝ} (hla : 0 ≤ la) (hlb : 0 ≤ lb)
+    (ha : la < a ∧ a < ua) (hb : lb < b ∧ b < ub) : la*lb < a*b ∧ a*b < ua*ub :=
+  ⟨mul_lt_mul'' ha.1 hb.1 hla hlb, mul_lt_mul'' ha.2 hb.2 (by linarith [ha.1]) (by linarith [hb.1])⟩
+
+lemma cornerRatio_bounds : (0.378907 : ℝ) < cornerRatio ∧ cornerRatio < 0.378914 := by
+  have p := mul_bounds (by norm_num) (by norm_num)
+    (mul_bounds (by norm_num) (by norm_num) c12_bounds c23_bounds) s13_tight
+  have q := mul_bounds (by norm_num) (by norm_num) s12_bounds s23_bounds
+  have hq : 0 < s12 * s23 := by linarith [q.1]
   unfold cornerRatio
   constructor
-  · rw [lt_div_iff₀ hp]; nlinarith
-  · rw [div_lt_iff₀ hp]; nlinarith
+  · rw [lt_div_iff₀ hq]; linarith [p.1, q.2]
+  · rw [div_lt_iff₀ hq]; linarith [p.2, q.1]
 
 lemma cosδ_eq : Real.cos δ = cornerRatio := by
   have h := cornerRatio_bounds
@@ -340,29 +344,26 @@ lemma sinδ_eq : Real.sin δ = Real.sqrt (1 - cornerRatio ^ 2) := by
   unfold δ
   exact Real.sin_arccos cornerRatio
 
-lemma sinδ_bounds : (0.9211694 : ℝ) < Real.sin δ ∧ Real.sin δ < 0.9211702 := by
+lemma sinδ_bounds : (0.9254315 : ℝ) < Real.sin δ ∧ Real.sin δ < 0.9254351 := by
   have h := cornerRatio_bounds
-  have hr1 : (0.389160 : ℝ) ^ 2 < cornerRatio ^ 2 :=
+  have hr1 : (0.378907 : ℝ) ^ 2 < cornerRatio ^ 2 :=
     pow_lt_pow_left₀ h.1 (by norm_num) (by norm_num : (2:ℕ) ≠ 0)
-  have hr2 : cornerRatio ^ 2 < (0.3891617 : ℝ) ^ 2 :=
+  have hr2 : cornerRatio ^ 2 < (0.378914 : ℝ) ^ 2 :=
     pow_lt_pow_left₀ h.2 (by linarith [h.1]) (by norm_num : (2:ℕ) ≠ 0)
   rw [sinδ_eq]
   constructor
   · rw [Real.lt_sqrt (by norm_num)]; norm_num at hr2 ⊢; linarith
   · rw [Real.sqrt_lt' (by norm_num)]; norm_num at hr1 ⊢; linarith
 
-lemma mul_bounds {a b la ua lb ub : ℝ} (hla : 0 ≤ la) (hlb : 0 ≤ lb)
-    (ha : la < a ∧ a < ua) (hb : lb < b ∧ b < ub) : la*lb < a*b ∧ a*b < ua*ub :=
-  ⟨mul_lt_mul'' ha.1 hb.1 hla hlb, mul_lt_mul'' ha.2 hb.2 (by linarith [ha.1]) (by linarith [hb.1])⟩
-
-theorem pmJ_bounds : (2.999e-5 : ℝ) < pmJ ∧ pmJ < 3.000e-5 := by
-  have c13' : (0.999993 : ℝ) < c13 ∧ c13 < 1.0000001 := ⟨c13_bounds.1, by linarith [c13_bounds.2]⟩
+theorem pmJ_bounds : (3.012e-5 : ℝ) < pmJ ∧ pmJ < 3.013e-5 := by
+  have c13' : (0.999993 : ℝ) < c13 ∧ c13 < 0.999994 := ⟨c13_bounds.1, by
+    unfold c13; rw [Real.sqrt_lt' (by norm_num)]; nlinarith [s13_tight.1]⟩
   have p1 := mul_bounds (by norm_num) (by norm_num) c12_bounds s12_bounds
   have p2 := mul_bounds (by norm_num) (by norm_num) p1 c23_bounds
   have p3 := mul_bounds (by norm_num) (by norm_num) p2 s23_bounds
   have q := mul_bounds (by norm_num) (by norm_num) c13' c13'
   have p4 := mul_bounds (by norm_num) (by norm_num) p3 q
-  have p5 := mul_bounds (by norm_num) (by norm_num) p4 s13_bounds
+  have p5 := mul_bounds (by norm_num) (by norm_num) p4 s13_tight
   have p6 := mul_bounds (by norm_num) (by norm_num) p5 sinδ_bounds
   have he : pmJ = c12*s12*c23*s23*(c13*c13)*s13*Real.sin δ := by unfold pmJ; ring
   rw [he]
@@ -395,7 +396,7 @@ theorem pm3J_bounds : (3.0848e-5 : ℝ) < pm3J ∧ pm3J < 3.0850e-5 := by
   unfold pm3J ParticleAction.Transfer.FlavorConstants.φ
   constructor <;> nlinarith [h1, h2]
 
-theorem papers_disagree : 1.016 * pmJ < pm3J := by
+theorem papers_disagree : 1.023 * pmJ < pm3J := by
   have h1 := pmJ_bounds; have h2 := pm3J_bounds
   linarith [h1.2, h2.1]
 

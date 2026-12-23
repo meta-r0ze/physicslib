@@ -57,7 +57,7 @@ theorem R_bounds : (0.0001452 : ℝ) < R ∧ R < 0.0001453 := by
   have h2 := mul_bounds (by norm_num) (by norm_num) h1 s13_bounds
   unfold R; constructor <;> nlinarith [h2.1, h2.2]
 
-theorem apexDenominator_bounds : (0.0502941 : ℝ) < apexDenominator ∧ apexDenominator < 0.0502951 := by
+theorem apexDenominator_bounds : (0.0502934 : ℝ) < apexDenominator ∧ apexDenominator < 0.0502945 := by
   have hP := P_bounds; have hR := R_bounds
   have pp := mul_bounds (by norm_num) (by norm_num) hP hP
   have pr := mul_bounds (by norm_num) (by norm_num) hP hR
@@ -71,39 +71,39 @@ theorem den_bounds : (0.0020775 : ℝ) < s23 * apexDenominator ∧ s23 * apexDen
   constructor <;> nlinarith [h.1, h.2]
 
 theorem etaNum_bounds :
-    (0.00072602 : ℝ) < c12 * s13 * P * Real.sin δ ∧ c12 * s13 * P * Real.sin δ < (0.00072606 : ℝ) := by
+    (0.00072937 : ℝ) < c12 * s13 * P * Real.sin δ ∧ c12 * s13 * P * Real.sin δ < (0.00072942 : ℝ) := by
   have h1 := mul_bounds (by norm_num) (by norm_num) c12_bounds s13_bounds
   have h2 := mul_bounds (by norm_num) (by norm_num) h1 P_bounds
   have h3 := mul_bounds (by norm_num) (by norm_num) h2 sinδ_bounds
   constructor <;> nlinarith [h3.1, h3.2]
 
 theorem rhoNum_bounds :
-    (0.00030722 : ℝ) < c12 * s13 * (P * Real.cos δ + R) ∧
-      c12 * s13 * (P * Real.cos δ + R) < (0.00030725 : ℝ) := by
+    (0.00029913 : ℝ) < c12 * s13 * (P * Real.cos δ + R) ∧
+      c12 * s13 * (P * Real.cos δ + R) < (0.00029918 : ℝ) := by
   have h1 := mul_bounds (by norm_num) (by norm_num) P_bounds cosδ_bounds
   have h2 := add_bounds h1 R_bounds
   have h3 := mul_bounds (by norm_num) (by norm_num) c12_bounds s13_bounds
   have h4 := mul_bounds (by norm_num) (by norm_num) h3 h2
   constructor <;> nlinarith [h4.1, h4.2]
 
-/-- **`η̄ = 0.3494…`** -/
-theorem etaBar_bounds : (0.3494 : ℝ) < etaBar ∧ etaBar < 0.3495 := by
+/-- **`η̄ = 0.3510…`** -/
+theorem etaBar_bounds : (0.3510 : ℝ) < etaBar ∧ etaBar < 0.3512 := by
   have h := div_bounds (by norm_num) (by norm_num) etaNum_bounds den_bounds
   unfold etaBar
   constructor
-  · have : (0.3494 : ℝ) < 0.00072602 / 0.0020777 := by norm_num
+  · have : (0.3510 : ℝ) < 0.00072937 / 0.0020777 := by norm_num
     linarith [h.1]
-  · have : (0.00072606 : ℝ) / 0.0020775 < 0.3495 := by norm_num
+  · have : (0.00072942 : ℝ) / 0.0020775 < 0.3512 := by norm_num
     linarith [h.2]
 
-/-- **`ρ̄ = 0.1478…`** -/
-theorem rhoBar_bounds : (0.1478 : ℝ) < rhoBar ∧ rhoBar < 0.1479 := by
+/-- **`ρ̄ = 0.1440…`** -/
+theorem rhoBar_bounds : (0.1439 : ℝ) < rhoBar ∧ rhoBar < 0.1441 := by
   have h := div_bounds (by norm_num) (by norm_num) rhoNum_bounds den_bounds
   unfold rhoBar
   constructor
-  · have : (0.1478 : ℝ) < 0.00030722 / 0.0020777 := by norm_num
+  · have : (0.1439 : ℝ) < 0.00029913 / 0.0020777 := by norm_num
     linarith [h.1]
-  · have : (0.00030725 : ℝ) / 0.0020775 < 0.1479 := by norm_num
+  · have : (0.00029918 : ℝ) / 0.0020775 < 0.1441 := by norm_num
     linarith [h.2]
 
 /-- **`A = 0.8203…`**, narrower than `Wolfenstein.wA_bounds`. -/

@@ -206,7 +206,7 @@ every admitted update. They select no generator, mass, mixing angle or event ord
 The Flavor CKM factors `rot23`, `rot13`, `rot12` satisfy `one_class_node` with reference classes
 0, 1, 2 (ParticleTransfer `CKM`). The written product acts with references 2, 1, 0. Forward
 composition admits three reference orders; the data cannot separate them (J moves by at most
-2.5 %, `tools/ckm_order_check.py`). The order is a named premise.
+2.6 %, `tools/ckm_order_check.py`). The order is a named premise.
 
 ## Flavour transfer
 

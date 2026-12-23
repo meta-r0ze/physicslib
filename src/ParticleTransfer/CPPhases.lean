@@ -4,16 +4,16 @@ import ParticleTransfer.CKM
 # The two CP phases, certified
 
 `CKM` bounds `cos δ` and `sin δ` for the removal-corner phase `δ = arccos r`,
-`r = s₁₃/(s₁₂|V_cb|)` (`CKM.cornerRatio`, `EventTransfer.removal_corner`), but not the angle
+`r = c₁₂c₂₃s₁₃/(s₁₂s₂₃)` (`CKM.cornerRatio`, `EventTransfer.removal_corner`), but not the angle
 itself. This module certifies the angle.
 
 * `arctan_lower`, `arctan_upper`: for `x ≥ 0`, the alternating series brackets `arctan x`
   (`x − x³/3 + x⁵/5 − x⁷/7 ≤ arctan x ≤ … + x⁹/9`), proved from the derivatives
   `x⁸/(1+x²) ≥ 0` and `x¹⁰/(1+x²) ≥ 0`.
 * `δ_eq`: `δ = π/2 − arctan(r/√(1 − r²))` (arccos as `π/2 − arcsin`).
-* `slope_bounds`: `r/√(1 − r²) ∈ (0.4224626, 0.4224649)`.
-* `δ_bounds`: `δ ∈ (1.17106, 1.17112)` rad.
-* `δ_degrees`: `67.097° < δ < 67.101°`.
+* `slope_bounds`: `r/√(1 − r²) ∈ (0.409436, 0.409447)`.
+* `δ_bounds`: `δ ∈ (1.18216, 1.18222)` rad.
+* `δ_degrees`: `67.733° < δ < 67.737°`.
 -/
 
 noncomputable section
@@ -67,8 +67,8 @@ theorem δ_eq : CKM.δ = π / 2 - arctan (CKM.cornerRatio / √(1 - CKM.cornerRa
   rw [Real.arccos_eq_pi_div_two_sub_arcsin, Real.arcsin_eq_arctan hm]
 
 /-- The tangent slope `r/√(1 − r²) = cos δ / sin δ`, bracketed. -/
-theorem slope_bounds : (0.4224626 : ℝ) < CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2) ∧
-    CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2) < 0.4224649 := by
+theorem slope_bounds : (0.409436 : ℝ) < CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2) ∧
+    CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2) < 0.409447 := by
   have h := CKM.cornerRatio_bounds
   have hs := CKM.sinδ_bounds
   rw [CKM.sinδ_eq] at hs
@@ -79,20 +79,20 @@ theorem slope_bounds : (0.4224626 : ℝ) < CKM.cornerRatio / √(1 - CKM.cornerR
 
 /-- `arctan` of the slope, bracketed by the alternating series. -/
 theorem arctan_slope_bounds :
-    (0.399677 : ℝ) < arctan (CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2)) ∧
-      arctan (CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2)) < 0.399728 := by
+    (0.388578 : ℝ) < arctan (CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2)) ∧
+      arctan (CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2)) < 0.388630 := by
   have hu := slope_bounds
-  have l := arctan_lower 0.4224626 (by norm_num)
-  have u := arctan_upper 0.4224649 (by norm_num)
+  have l := arctan_lower 0.409436 (by norm_num)
+  have u := arctan_upper 0.409447 (by norm_num)
   have m1 := arctan_strictMono hu.1
   have m2 := arctan_strictMono hu.2
-  have c1 : (0.399677 : ℝ) <
-      0.4224626 - 0.4224626^3/3 + 0.4224626^5/5 - 0.4224626^7/7 := by norm_num
-  have c2 : (0.4224649 : ℝ) - 0.4224649^3/3 + 0.4224649^5/5 - 0.4224649^7/7 +
-      0.4224649^9/9 < 0.399728 := by norm_num
+  have c1 : (0.388578 : ℝ) <
+      0.409436 - 0.409436^3/3 + 0.409436^5/5 - 0.409436^7/7 := by norm_num
+  have c2 : (0.409447 : ℝ) - 0.409447^3/3 + 0.409447^5/5 - 0.409447^7/7 +
+      0.409447^9/9 < 0.388630 := by norm_num
   constructor <;> linarith
 
-theorem δ_bounds : (1.17106 : ℝ) < CKM.δ ∧ CKM.δ < 1.17112 := by
+theorem δ_bounds : (1.18216 : ℝ) < CKM.δ ∧ CKM.δ < 1.18222 := by
   rw [δ_eq]
   have h := arctan_slope_bounds
   have p1 := pi_gt_d6; have p2 := pi_lt_d6
@@ -101,7 +101,7 @@ theorem δ_bounds : (1.17106 : ℝ) < CKM.δ ∧ CKM.δ < 1.17112 := by
 /-- The phase in degrees. -/
 def δdeg : ℝ := CKM.δ * 180 / π
 
-theorem δ_degrees : (67.097 : ℝ) < δdeg ∧ δdeg < 67.101 := by
+theorem δ_degrees : (67.733 : ℝ) < δdeg ∧ δdeg < 67.737 := by
   unfold δdeg
   rw [δ_eq]
   have h := arctan_slope_bounds
@@ -111,10 +111,10 @@ theorem δ_degrees : (67.097 : ℝ) < δdeg ∧ δdeg < 67.101 := by
     intro a; field_simp; ring
   rw [e]
   constructor
-  · have : arctan (CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2)) * 180 / π < 22.903 := by
+  · have : arctan (CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2)) * 180 / π < 22.267 := by
       rw [div_lt_iff₀ hp]; nlinarith [h.2]
     linarith
-  · have : 22.899 < arctan (CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2)) * 180 / π := by
+  · have : 22.263 < arctan (CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2)) * 180 / π := by
       rw [lt_div_iff₀ hp]; nlinarith [h.1]
     linarith
 

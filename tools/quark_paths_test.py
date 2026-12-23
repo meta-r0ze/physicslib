@@ -12,7 +12,7 @@ d = 1/(2*z+pi)
 h = sqrt(1-d*d)
 p = (pi+2)/(z-4*pi)
 r = p/h
-k = d/(s*p)
+k = sqrt((1-s*s)*(1-r*r))*d/(s*r)  # CKM.cornerRatio
 values = dict(zip((a,b,j,A,B,H,x,y), (s,r,d,sqrt(1-s*s),sqrt(1-r*r),h,k,sqrt(1-k*k))))
 
 def reduce_norm(expr):
@@ -41,9 +41,11 @@ for order in permutations("CPJ"):
     excess = reduce_norm(v[2,0]*v[2,0].conjugate()-t*t+(f*j)**2)
     # Subtract before reducing squares, then check the actual booked phase.
     assert reduce_norm(excess - 2*f*j*(f*j-t*x)) == 0
-    assert excess.subs(values).evalf(20) < 0
+    # The corner is exact for the written word only (QuarkPaths.adds_up_iff).
+    residual = excess.subs(values)
+    assert simplify(residual) == 0 if word == "CJP" else residual.evalf(20) > 0
     assert (simplify(v[0,2]-j*u.conjugate()) == 0) == (word == "CJP")
-    print(word, "removal residual", excess.subs(values).evalf(9))
+    print(word, "removal residual", 0 if word == "CJP" else residual.evalf(9))
     print(v.applyfunc(expand))
     print(v.subs(values).evalf(7))
 

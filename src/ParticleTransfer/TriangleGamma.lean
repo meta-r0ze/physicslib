@@ -117,7 +117,7 @@ theorem gamma_lt_delta : value<CKM.δ := by
 
 /-- Inverse tangent slope, enclosed without substituting floating-point values. -/
 theorem inverse_slope_bounds :
-    0.4231651 < direction.re/direction.im ∧ direction.re/direction.im < 0.4231686 := by
+    0.410135 < direction.re/direction.im ∧ direction.re/direction.im < 0.410149 := by
   have hP := mul_bounds (by norm_num) (by norm_num) s12_bounds c23_bounds
   have hR := mul_bounds (by norm_num) (by norm_num)
     (mul_bounds (by norm_num) (by norm_num) c12_bounds s23_bounds) s13_bounds
@@ -140,9 +140,9 @@ theorem complementary_arctan :
 
 /-- A certified angle window for the actual matrix triangle. -/
 theorem gamma_degrees :
-    67.063 < value*180/Real.pi ∧ value*180/Real.pi < 67.067 := by
-  have hL := CPPhases.arctan_lower 0.4231651 (by norm_num)
-  have hU := CPPhases.arctan_upper 0.4231686 (by norm_num)
+    67.698 < value*180/Real.pi ∧ value*180/Real.pi < 67.702 := by
+  have hL := CPPhases.arctan_lower 0.410135 (by norm_num)
+  have hU := CPPhases.arctan_upper 0.410149 (by norm_num)
   have h1 := Real.arctan_strictMono inverse_slope_bounds.1
   have h2 := Real.arctan_strictMono inverse_slope_bounds.2
   have hp1 := Real.pi_gt_d6
@@ -156,8 +156,8 @@ theorem gamma_degrees :
 
 /-- The proxy delta differs by a small, nonzero amount in this ansatz. -/
 theorem delta_minus_gamma_degrees :
-    0.028 < CPPhases.δdeg-value*180/Real.pi ∧
-    CPPhases.δdeg-value*180/Real.pi < 0.041 := by
+    0.031 < CPPhases.δdeg-value*180/Real.pi ∧
+    CPPhases.δdeg-value*180/Real.pi < 0.039 := by
   have h1 := CPPhases.δ_degrees
   have h2 := gamma_degrees
   constructor <;> linarith

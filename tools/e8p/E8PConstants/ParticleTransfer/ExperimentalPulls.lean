@@ -19,8 +19,8 @@ noncomputable section
 namespace E8PConstants.ExperimentalPulls
 open ParticleTransfer.Values
 
-theorem δ_vs_gamma : 0.891 < (ckmDeltaDeg - 64.6) / 2.8 ∧ (ckmDeltaDeg - 64.6) / 2.8 < 0.894 ∧
-    |ckmDeltaDeg - 68| / 5 < 0.19 := by
+theorem δ_vs_gamma : 1.118 < (ckmDeltaDeg - 64.6) / 2.8 ∧ (ckmDeltaDeg - 64.6) / 2.8 < 1.121 ∧
+    |ckmDeltaDeg - 68| / 5 < 0.06 := by
   have h := ckmDeltaDeg_bounds
   refine ⟨by rw [lt_div_iff₀ (by norm_num)]; linarith,
     by rw [div_lt_iff₀ (by norm_num)]; linarith, ?_⟩
@@ -34,7 +34,7 @@ theorem sin2β_pull : -0.65 < (sin2Beta - 0.709) / 0.011 ∧
   · rw [div_lt_iff₀ (by norm_num)]; linarith
 
 theorem gamma_pull :
-    0.879 < (gammaDeg - 64.6) / 2.8 ∧ (gammaDeg - 64.6) / 2.8 < 0.882 := by
+    1.106 < (gammaDeg - 64.6) / 2.8 ∧ (gammaDeg - 64.6) / 2.8 < 1.108 := by
   have h := gammaDeg_bounds
   constructor
   · apply (lt_div_iff₀ (by norm_num : 0 < (2.8 : ℝ))).mpr

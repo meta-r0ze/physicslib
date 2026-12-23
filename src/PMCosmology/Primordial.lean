@@ -58,8 +58,8 @@ theorem cp_input_changes_prediction :
 
 /-- Frozen rational windows, not a likelihood analysis or new measurements. -/
 theorem baryon_windows :
-    5.90e-10 < baryonRatio ParticleTransfer.Values.jarlskog ∧
-    baryonRatio ParticleTransfer.Values.jarlskog < 5.91e-10 ∧
+    5.92e-10 < baryonRatio ParticleTransfer.Values.jarlskog ∧
+    baryonRatio ParticleTransfer.Values.jarlskog < 5.94e-10 ∧
     6.07e-10 < baryonRatio ParticleTransfer.Values.jarlskogGeo ∧
     baryonRatio ParticleTransfer.Values.jarlskogGeo < 6.08e-10 := by
   have h1 := ParticleTransfer.Values.jarlskog_bounds

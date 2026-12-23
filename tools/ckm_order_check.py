@@ -10,7 +10,7 @@ Result: the three orders in which class 0 acts before class 2 (the forward-compo
 ParticleTransfer.EventTransfer.counted_event_corner, w = 0) agree with data (chi2 10-12); the three with
 class 2 before class 0 put |Vub| near 0.011 (+36 sigma). |Vub| = s13 exactly only when class 0
 acts first (0 -> 1 -> 2 is CKM.ckm). Within the allowed orders the place of class 1 moves J by at
-most 2.5% (2.999e-5, 2.997e-5, 2.923e-5).
+most 2.6% (3.013e-5, 3.010e-5, 2.936e-5).
 Reference values are comparison only, not inputs.
 """
 import itertools
@@ -25,7 +25,7 @@ s13 = 1 / (2 * Z + pi)
 vcb = (pi + 2) / (Z - 4 * pi)
 c13 = math.sqrt(1 - s13 ** 2)
 s23 = vcb / c13
-delta = math.acos(s13 / (s12 * vcb))
+delta = math.acos(math.sqrt((1 - s12 ** 2) * (1 - s23 ** 2)) * s13 / (s12 * s23))
 
 
 def rot(i, j, s, phase=0.0):

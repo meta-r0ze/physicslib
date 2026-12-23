@@ -101,7 +101,7 @@ theorem arg_dressing_invariant {q : ℝ} (hq : 0 < q) (z : ℂ) : ((q:ℂ) * z).
   Complex.arg_real_mul z hq
 
 theorem jarlskog_dressed :
-    (2.987e-5 : ℝ) < q2^2 * pmJ ∧ q2^2 * pmJ < 2.989e-5 := by
+    (3.000e-5 : ℝ) < q2^2 * pmJ ∧ q2^2 * pmJ < 3.002e-5 := by
   have h := pmJ_bounds
   unfold q2
   constructor <;> nlinarith [h.1, h.2]

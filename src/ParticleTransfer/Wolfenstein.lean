@@ -13,10 +13,10 @@ observables" and states
 
     λ = |V_us|,   A = |V_cb| / λ²,   ρ̄ + iη̄ = conj(V_ub) / (A λ³)
 
-with `λ = 0.224398015`, `A = 0.820344461`, `ρ̄ = 0.144531728`,
+with `λ = 0.224398015`, `A = 0.820344461`, `ρ̄ = 0.140531728`,
 `η̄ = 0.361329319` (with the retired supplied phase `arctan(5/2)`). This module defines all
 four on the matrix — `CKM.ckm` at `s₁₂ = π/14`, `s₁₃ = 1/(2α⁻¹+π)`,
-`|V_cb| = (π+2)/(α⁻¹−4π)` and the removal-corner phase `δ = arccos(s₁₃/(s₁₂|V_cb|))` — and proves
+`|V_cb| = (π+2)/(α⁻¹−4π)` and the removal-corner phase `δ = arccos(c₁₂c₂₃s₁₃/(s₁₂s₂₃))` — and proves
 their closed forms, certified intervals reaching the paper's digits, and the
 structural identities the paper's discussion relies on.
 
@@ -289,8 +289,8 @@ theorem wLam_bounds : (0.22439 : ℝ) < wLam ∧ wLam < 0.22440 := by
     linarith
   nlinarith
 
-/-- `cos δ = 0.3891610…` -/
-theorem cosδ_bounds : (0.389160 : ℝ) < Real.cos δ ∧ Real.cos δ < 0.3891617 := by
+/-- `cos δ = 0.378910…` -/
+theorem cosδ_bounds : (0.378907 : ℝ) < Real.cos δ ∧ Real.cos δ < 0.378914 := by
   rw [cosδ_eq]; exact cornerRatio_bounds
 
 theorem wLam_sq_bounds :
@@ -366,64 +366,64 @@ theorem wDen_bounds : (0.0090 : ℝ) < wA * wLam ^ 3 ∧ wA * wLam ^ 3 < 0.0097 
 
 /-- `s₁₃ cos δ` is bracketed. -/
 theorem rho_num_bounds :
-    (0.0014 : ℝ) < s13 * Real.cos δ ∧ s13 * Real.cos δ < (0.001405 : ℝ) := by
-  have h1 : (0.0036 : ℝ) < s13 := by linarith [s13_bounds.1]
-  have h2 : (0.389 : ℝ) < Real.cos δ := by linarith [cosδ_bounds.1]
+    (0.001366 : ℝ) < s13 * Real.cos δ ∧ s13 * Real.cos δ < (0.001367 : ℝ) := by
+  have h1 : (0.003607 : ℝ) < s13 := by linarith [s13_bounds.1]
+  have h2 : (0.3789 : ℝ) < Real.cos δ := by linarith [cosδ_bounds.1]
   have h3 : s13 < (0.0036074 : ℝ) := by linarith [s13_bounds.2]
-  have h4 : Real.cos δ < (0.3892 : ℝ) := by linarith [cosδ_bounds.2]
+  have h4 : Real.cos δ < (0.37892 : ℝ) := by linarith [cosδ_bounds.2]
   have lo := mul_lt_mul'' h1 h2 (by linarith [h1]) (by linarith [h2])
   have hi := mul_lt_mul'' h3 h4 (by linarith [h1]) (by linarith [h2])
-  have q1 : (0.0014 : ℝ) < (0.0036 : ℝ) * (0.389 : ℝ) := by norm_num
-  have q2 : (0.0036074 : ℝ) * (0.3892 : ℝ) < (0.001405 : ℝ) := by norm_num
+  have q1 : (0.001366 : ℝ) < (0.003607 : ℝ) * (0.3789 : ℝ) := by norm_num
+  have q2 : (0.0036074 : ℝ) * (0.37892 : ℝ) < (0.001367 : ℝ) := by norm_num
   exact ⟨by nlinarith [lo, q1], by nlinarith [hi, q2]⟩
 
 /-- `s₁₃ sin δ` is bracketed. -/
 theorem eta_num_bounds :
-    (0.00331 : ℝ) < s13 * Real.sin δ ∧ s13 * Real.sin δ < (0.003324 : ℝ) := by
-  have h1 : (0.0036 : ℝ) < s13 := by linarith [s13_bounds.1]
-  have h2 : (0.921 : ℝ) < Real.sin δ := by linarith [CKM.sinδ_bounds.1]
+    (0.003337 : ℝ) < s13 * Real.sin δ ∧ s13 * Real.sin δ < (0.003339 : ℝ) := by
+  have h1 : (0.003607 : ℝ) < s13 := by linarith [s13_bounds.1]
+  have h2 : (0.9254 : ℝ) < Real.sin δ := by linarith [CKM.sinδ_bounds.1]
   have h3 : s13 < (0.0036074 : ℝ) := by linarith [s13_bounds.2]
-  have h4 : Real.sin δ < (0.9212 : ℝ) := by linarith [CKM.sinδ_bounds.2]
+  have h4 : Real.sin δ < (0.92544 : ℝ) := by linarith [CKM.sinδ_bounds.2]
   have lo := mul_lt_mul'' h1 h2 (by linarith [h1]) (by linarith [h2])
   have hi := mul_lt_mul'' h3 h4 (by linarith [h1]) (by linarith [h2])
-  have q1 : (0.00331 : ℝ) < (0.0036 : ℝ) * (0.921 : ℝ) := by norm_num
-  have q2 : (0.0036074 : ℝ) * (0.9212 : ℝ) < (0.003324 : ℝ) := by norm_num
+  have q1 : (0.003337 : ℝ) < (0.003607 : ℝ) * (0.9254 : ℝ) := by norm_num
+  have q2 : (0.0036074 : ℝ) * (0.92544 : ℝ) < (0.003339 : ℝ) := by norm_num
   exact ⟨by nlinarith [lo, q1], by nlinarith [hi, q2]⟩
 
 /-- `ρ̄ = s₁₃ cos δ / (A λ³)` is bracketed. -/
-theorem wRho_bounds : (0.144 : ℝ) < wRho ∧ wRho < 0.157 := by
+theorem wRho_bounds : (0.140 : ℝ) < wRho ∧ wRho < 0.152 := by
   rw [wRho_eq]
   obtain ⟨n1, n2⟩ := rho_num_bounds
   obtain ⟨d1, d2⟩ := wDen_bounds
   have hpos : 0 < wA * wLam ^ 3 := wDen_pos
   constructor
   · rw [lt_div_iff₀ hpos]
-    have hk : (0.144 : ℝ) * (0.0097 : ℝ) = (0.0013968 : ℝ) := by norm_num
-    have hlt : 0.144 * (wA * wLam ^ 3) < 0.144 * (0.0097 : ℝ) := by
-      nlinarith [mul_pos (by norm_num : (0 : ℝ) < 0.144) hpos]
+    have hk : (0.140 : ℝ) * (0.0097 : ℝ) = (0.001358 : ℝ) := by norm_num
+    have hlt : 0.140 * (wA * wLam ^ 3) < 0.140 * (0.0097 : ℝ) := by
+      nlinarith [mul_pos (by norm_num : (0 : ℝ) < 0.140) hpos]
     nlinarith [n1, hk, hlt]
   · rw [div_lt_iff₀ hpos]
-    have hk : (0.157 : ℝ) * (0.0090 : ℝ) = (0.001413 : ℝ) := by norm_num
-    have hgt : 0.157 * (wA * wLam ^ 3) > 0.157 * (0.0090 : ℝ) := by
-      nlinarith [mul_pos (by norm_num : (0 : ℝ) < 0.157) hpos]
+    have hk : (0.152 : ℝ) * (0.0090 : ℝ) = (0.001368 : ℝ) := by norm_num
+    have hgt : 0.152 * (wA * wLam ^ 3) > 0.152 * (0.0090 : ℝ) := by
+      nlinarith [mul_pos (by norm_num : (0 : ℝ) < 0.152) hpos]
     nlinarith [n2, hk, hgt]
 
 /-- `η̄ = s₁₃ sin δ / (A λ³)` is bracketed. -/
-theorem wEta_bounds : (0.341 : ℝ) < wEta ∧ wEta < 0.370 := by
+theorem wEta_bounds : (0.344 : ℝ) < wEta ∧ wEta < 0.372 := by
   rw [wEta_eq]
   obtain ⟨n1, n2⟩ := eta_num_bounds
   obtain ⟨d1, d2⟩ := wDen_bounds
   have hpos : 0 < wA * wLam ^ 3 := wDen_pos
   constructor
   · rw [lt_div_iff₀ hpos]
-    have hk : (0.341 : ℝ) * (0.0097 : ℝ) = (0.0033077 : ℝ) := by norm_num
-    have hlt : 0.341 * (wA * wLam ^ 3) < 0.341 * (0.0097 : ℝ) := by
-      nlinarith [mul_pos (by norm_num : (0 : ℝ) < 0.341) hpos]
+    have hk : (0.344 : ℝ) * (0.0097 : ℝ) = (0.0033368 : ℝ) := by norm_num
+    have hlt : 0.344 * (wA * wLam ^ 3) < 0.344 * (0.0097 : ℝ) := by
+      nlinarith [mul_pos (by norm_num : (0 : ℝ) < 0.344) hpos]
     nlinarith [n1, hk, hlt]
   · rw [div_lt_iff₀ hpos]
-    have hk : (0.370 : ℝ) * (0.0090 : ℝ) = (0.00333 : ℝ) := by norm_num
-    have hgt : 0.370 * (wA * wLam ^ 3) > 0.370 * (0.0090 : ℝ) := by
-      nlinarith [mul_pos (by norm_num : (0 : ℝ) < 0.370) hpos]
+    have hk : (0.372 : ℝ) * (0.0090 : ℝ) = (0.003348 : ℝ) := by norm_num
+    have hgt : 0.372 * (wA * wLam ^ 3) > 0.372 * (0.0090 : ℝ) := by
+      nlinarith [mul_pos (by norm_num : (0 : ℝ) < 0.372) hpos]
     nlinarith [n2, hk, hgt]
 
 /-- `ρ̄ < 1`: the triangle is inside the unit circle, as the expansion expects. -/
@@ -435,15 +435,15 @@ theorem wRho_lt_one : wRho < 1 := by
 theorem paper_values :
     (0.22439 : ℝ) < wLam ∧ wLam < 0.22440 ∧
       (0.80 : ℝ) < wA ∧ wA < 0.85 ∧
-        (0.144 : ℝ) < wRho ∧ wRho < 0.157 ∧
-          (0.341 : ℝ) < wEta ∧ wEta < 0.370 :=
+        (0.140 : ℝ) < wRho ∧ wRho < 0.152 ∧
+          (0.344 : ℝ) < wEta ∧ wEta < 0.372 :=
   ⟨wLam_bounds.1, wLam_bounds.2, wA_bounds.1, wA_bounds.2,
     wRho_bounds.1, wRho_bounds.2, wEta_bounds.1, wEta_bounds.2⟩
 
 /-! ## What the geometry forces, with no decimals -/
 
-/-- **`δ > π/4`.** For the removal corner `cos δ = |κ₁|/|κ₀κ₂|`, so `δ > π/4` is the size
-statement `|κ₁| < |κ₀κ₂|/√2` (here the ratio is `0.389`). -/
+/-- **`δ > π/4`.** For the removal corner `cos δ` is the jump over the two-step, so `δ > π/4` is the size
+statement jump < two-step/√2 (here the ratio is `0.379`). -/
 theorem delta_gt_pi_four : Real.pi / 4 < δ := by
   unfold δ
   refine not_le.mp fun h => ?_

@@ -61,8 +61,8 @@ contributing 1. The last column gives the status within this conditional model.
 The aperture reading sets a = π/14, the series reading j = 1/(2Z+π).
 Writing p = (π+χ)/(Z−Dπ), CKM sets b = p/H. Reading p as a local
 transition instead gives cb = Hp. Thus us is not exactly a and using p
-at the output is a separate premise. With u = exp(iδ), Re u = j/(ap)
-under the bare removal booking, this table agrees exactly with CKM.ckm
+at the output is a separate premise. With u = exp(iδ) and Re u = ABj/(ab),
+this table agrees exactly with CKM.ckm
 by ckm_eq_product. Conjugation reverses all phases. The E8 series
 elimination fixes a path admittance given legs and boundary. Local hop
 quarter-turn cancellation does not fix the loop phase.
@@ -71,7 +71,7 @@ quarter-turn cancellation does not fix the loop phase.
 blocks fixed. QuarkPaths.jump_paths gives the other two possibilities.
 Here t−du is td, with t the two-step and d the filtered jump magnitude.
 
-| Word | ub | t | d | Exact final-path removal would require Re u |
+| Word | ub | t | d | Exact removal requires Re u |
 |---|---|---|---|---|
 | JCP | Ajū | Hab | Bj | Bj/(Hab) |
 | CJP | jū | ab | ABj | ABj/(ab) |
@@ -82,15 +82,12 @@ amplitude to ub (filtered). Requiring this selects the written order,
 but identifying an isolated admittance with that output is extra.
 The other words preserve the same local route magnitudes and unitarity.
 
-**Removal test.** EventTransfer.removal_corner books a subset at the
-bare event. Extending the same subtraction to the two actual td paths
-would require |t−du|² = t²−d². The difference is 2d(d−t Re u).
-In every row d < j and t ≥ ap since Hb = p and H ≤ 1. Hence
-the certified phase gives strictly less than the final-path subtraction
-(QuarkPaths.residual, strict_residual). Only the final-path booking adds up
-in the finished matrix (bare_not_exact, exactCorner_adds_up), and it is the
-triangle with α = 90° exactly (right_angle_iff). This rules out imposing both
-bookings simultaneously on these paths. It leaves the bare theorem intact.
+**Removal test.** The conjugate jump's routes lie inside the two-step's, so the entry
+keeps the two-step less the jump (EventTransfer.removal_corner). On the actual td
+paths this reads |t−du|² = t²−d². The difference is 2d(d−t Re u)
+(QuarkPaths.residual), so it holds exactly when Re u = d/t (adds_up_iff). For the
+written word CJP that is ABj/(ab), and `CKM.δ` is this corner. It is the triangle with
+α = 90° exactly (right_angle_iff, alpha_right).
 
 **Outlet test.** tools/quark_paths_test.py multiplies the local blocks for
 all six orders and checks both Grams symbolically. Both are I, so route
@@ -346,7 +343,7 @@ names/provenance live in [Catalog.lean](../../tools/e8p/E8PConstants/Catalog.lea
 | CKM J: `jarlskog` | `CKM.jarlskog_ckm`, `pm_jarlskog_matrix`; `Downstream.pmJ_pos`. | P four CKM formula inputs. A nonzero J of the supplied matrix is not a derived native CP source. |
 | Separate geometric J: `jarlskog_geo` | `CKM.pm3J_bounds`, `papers_disagree`; `JarlskogReview.ratio_window`. | P separate geometric proposal. It differs from the matrix invariant; these are not two equal definitions of physical J. |
 | Wolfenstein: `wolf_lambda`, `wolf_A`, `wolf_rho`, `wolf_eta` | `Wolfenstein` bounds; `WolfensteinBar.zbar_eq`, `rhoBar_bounds`, `etaBar_bounds`. | D coordinates of the same supplied CKM matrix. The rho/eta rows are barred; physical current/basis identification O. |
-| CKM phase / triangle: [e8p experimental-comparison leaf](../../tools/e8p/E8PConstants/ParticleTransfer/ExperimentalPulls.lean) | `CKM.δ` (`cornerRatio_bounds`, `cosδ_eq`, `sinδ_bounds`), `CPPhases.δ_degrees`, `TriangleAngles.sin2β_bounds`, `TriangleGamma.gamma_degrees`. | D: δ = arccos(s13/(s12 Vcb)) = 67.10°, the removal corner (`EventTransfer.removal_corner`); γ = 67.06°. P: the sector readout, input angles; the sign is the wall-naming convention (`LinkFlux.flux_swapped`). The PMNS sign follows by adjunction. |
+| CKM phase / triangle: [e8p experimental-comparison leaf](../../tools/e8p/E8PConstants/ParticleTransfer/ExperimentalPulls.lean) | `CKM.δ` (`cornerRatio_bounds`, `cosδ_eq`, `sinδ_bounds`), `CPPhases.δ_degrees`, `TriangleAngles.sin2β_bounds`, `TriangleGamma.gamma_degrees`. | D: δ = arccos(c12 c23 s13/(s12 s23)) = 67.73°, the removal corner (`EventTransfer.removal_corner`, `QuarkPaths.adds_up_iff`); α = 90°, γ = 67.70°. P: the sector readout, input angles; the sign is the wall-naming convention (`LinkFlux.flux_swapped`). The PMNS sign follows by adjunction. |
 | PMNS solar: `sin2_theta12` | `ConductionRule.lepton_rule`, `ParticleAction.Transfer.HalfTurnMixing.lepton_channels`, `HalfTurnAperture.lepton_share`. | D count 10 and equal-share arithmetic. P total jump conductance π (`solar_current_iff`). |
 | PMNS atmospheric: `sin2_theta23` | `FlavorInvariants.atmos_eq`, `PMNSGeometry.atmospheric_role_form`; `ParticleAction.Transfer.Theta23Wall.common_wall_cancels`. | D residual label inventory and opposite offsets. P oriented half-turn excess on μ. |
 | PMNS reactor: `sin2_theta13` | `FlavorInvariants.reactor_eq`, `PMNSGeometry.reactor_event_outlets`, `ConductionRule.readout_lepton_13`. | D three spatial outlets from the dressing's event law; D readout of the parallel path. P that a transfer out of the block is an event (shared with the dressing) and the sector readout. |
@@ -369,7 +366,7 @@ proved. It is not silently substituted for the CKM quartet invariant.
 | Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | ParticleSubstrate `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
 | Directed event J and completion | `EventTransfer.entry_of_class`, `corner_split`, `raw_isometry_iff`, `forward_completion` | The raw J is isometric only when all forward amplitudes vanish. The completion order is supplied by ParticleConstants, not a selected full current. |
 | Flavor event as an admitted transition | `FlavorTransition.flavorTransition_holds`, `ckm_branch_is_born`, `ckm_branch_weights_sum` | D the event hands off between label records with Born branch weights. O each label state's `LightParams` as its ParticleAction catalogue mode; the companion update (`ParticleAction.Transfer.InCycleEvent.selected_encode`); RingReceiver field identification (ParticleAction K2). |
-| Reverse jump as a removal | `EventTransfer.two_step_class`, `jump_in_two_step`, `reverse_jump_in_two_step`, `two_step_minimal_card`, `two_step_not_all_jumps`, `removal_booking_iff`, `removal_corner`, `removal_size`; `PersistenceMechanics.EventCount.removal_subtracts_weight` | D: every two-step net displacement is class 1; its 32 minimal ones are the class-1 jumps (each 4 times). So the reverse jump's transitions are a strict subset of the two-step's. Removal subtracts, so the entry 0 ← 2 has weight |κ₀κ₂|² − |κ₁|² and Re(κ₀κ₁κ₂) = |κ₁|². `CKM.δ` is this corner. P: the weights are the sector readout used for every modulus (`ConductionRule.readout`). The sign of Φ is the wall-naming convention |
+| Reverse jump as a removal | `EventTransfer.two_step_class`, `jump_in_two_step`, `reverse_jump_in_two_step`, `two_step_minimal_card`, `two_step_not_all_jumps`, `removal_booking_iff`, `removal_corner`, `removal_size`; `PersistenceMechanics.EventCount.removal_subtracts_weight` | D: every two-step net displacement is class 1; its 32 minimal ones are the class-1 jumps (each 4 times). So the reverse jump's transitions are a strict subset of the two-step's. Removal subtracts, so the entry 0 ← 2 has weight |κ₀κ₂|² − |κ₁|² and Re(κ₀κ₁κ₂) = |κ₁|². `CKM.δ` is this corner with both weights read at V_td. P: the weights are the sector readout used for every modulus (`ConductionRule.readout`). The sign of Φ is the wall-naming convention |
 | Node-hop operator test | `NodeHopPhase.internal_spacetime_zero`, `clock_clifford_chiral`, `wall_hop_chiral`, `wall_hop_eigenvalue`, `beta_step_eigenvector`, `beta_step_chiral` | Internal axis zero is not the spacetime clock component. The directed wall hop is nilpotent. Complete beta-step phases depend on a supplied duration; no node-event operator is identified |
 | Mixed vector/node flux | `NodeHopPhase.mixed_flux`, `four_node_legs` | A common vector phase cancels. Opposite wall-side phases on four node legs leave conjugate(u1*u2)^2, or conjugate(u)^4 for equal inputs. The input phases and physical sector/basis map are open |
 | Period-21 test | `NodeHopPhase.clock_forbids_21`; `tools/node_hop_phase.py` | Advancing the 43-clock excludes a full 21-tick return. Native spinor and static-marker orbit tests supply no 21-cycle. The sum nu+sigma is a count |

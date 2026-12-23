@@ -171,13 +171,13 @@ def Key.basis : Key → String
   | .baryonPm3J =>
     "derived given SCOPE.md#cosmology · geometric J proposal"
   | .baryonPmJ =>
-    "derived given SCOPE.md#cosmology · CKM J with bare removal booking"
+    "derived given SCOPE.md#cosmology · CKM J with the removal corner"
   | .cabibbo =>
     "derived given SCOPE.md#cited-readings · Coherent return interface"
   | .ckmVcb =>
     "derived given SCOPE.md#cited-readings · Signed promotion return"
   | .wolfRho | .wolfEta | .jarlskog =>
-    "derived given SCOPE.md#particles · Quark transfer bookings, bare removal"
+    "derived given SCOPE.md#particles · Quark transfer bookings, removal corner"
   | .wolfLambda | .wolfA | .ckmS13 | .ckmS23 | .vud | .vudDressed =>
     "derived given SCOPE.md#particles · Quark transfer bookings"
   | .sin2Theta12 => "derived given SCOPE.md#particles · Lepton 12 — whole-jump conductance (one half-turn across ten channels)"

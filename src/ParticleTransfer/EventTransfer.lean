@@ -93,11 +93,12 @@ already used for every modulus, not a new reading: a colour event's probability 
 amplitude squared (`ConductionRule.readout`, `passages`; `HadronAction.EventPassages.event_probability`),
 the two-step's route amplitude is `κ₂κ₀` (`forward_two_step`), and Toll's expected counts add over
 transitions (`PersistenceMechanics.EventCount.expected_count_linear`). The sign of `Φ` is the CP-orientation readout, not fixed here.
-`CKM.δ` is this corner.
+`CKM.δ` is this corner with both weights read at the output: the two-step reaches `V_td` at `s₁₂s₂₃`
+and the jump at `c₁₂c₂₃s₁₃` (`QuarkPaths.jump_paths`).
 
 The added-event and removal bookings agree on the real part only at zero
 jump weight. `removal_corner` applies to a removed subset with the stipulated
-weights. The bare-event booking is a premise. In-wall quarter turns cancel
+weights. In-wall quarter turns cancel
 (`E8Transfer.WallHopPhase.quarter_turns_cancel`).
 
 The amplitudes `κ c` are path conductances read by the sector readout (`ConductionRule.readout`:

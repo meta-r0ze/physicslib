@@ -41,10 +41,10 @@ They do not derive the load, the response rules, or the inputs.
 ## Primordial CP input
 
 `Primordial.baryon_ratio_reduced` fixes the conversion `η_B(J) = J/(16168π)`.
-Paper IV's unitary CKM invariant `pmJ ≈ 3.000×10⁻⁵` (removal-corner phase) gives `5.90–5.91×10⁻¹⁰`; the
+Paper IV's unitary CKM invariant `pmJ ≈ 3.013×10⁻⁵` (removal-corner phase) gives `5.93×10⁻¹⁰`; the
 older geometric `pm3J ≈ 3.08490×10⁻⁵` gives `6.073…×10⁻¹⁰`
 (`baryon_windows`). The draft reference is `(6.12 ± 0.04)×10⁻¹⁰`; the matrix
-input is ≈5.4 quoted errors away. A CP invariant alone is not an asymmetry
+input is ≈4.7 quoted errors away. A CP invariant alone is not an asymmetry
 (`conserved_baryon`).
 
 ## Persistence selection (reused from `PersistenceMechanics`)
@@ -72,8 +72,8 @@ persistence can rank anything.
   and `0.832` are comparison anchors supplied in `tools/e8p`; the response rules (`H·L`, `S8/L`) are
   constitutive. The exact product invariance means `H_late` and `S8_late` cannot be
   tuned independently — a constraint, not support.
-- **CP-to-baryon discrepancy.** The two candidate CP inputs give `5.95` vs
-  `6.07` ×10⁻¹⁰, both below the draft `6.12`; the matrix input is ≈4.22σ away.
+- **CP-to-baryon discrepancy.** The two candidate CP inputs give `5.93` vs
+  `6.07` ×10⁻¹⁰, both below the draft `6.12`; the matrix input is ≈4.7σ away.
   Selecting the closer number is not a resolution.
 - **Dark-ratio ambiguity.** `Scaling.darkRatio = 31/6`, but the draft also refers
   to a `25/6` count; which count (total vs inactive) is `Ω_DM/Ω_b` is unresolved.
