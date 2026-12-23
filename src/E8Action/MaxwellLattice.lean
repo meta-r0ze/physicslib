@@ -3,12 +3,14 @@ import E8Action.ConnectionRegularity
 import E8Action.GaugeContinuum
 import E8Action.ResponseLaw
 import E8Action.TorusFlux
+import E8Substrate.DerivedParameters
+import E8Substrate.CliffordSignature
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 /-!
 # Maxwell's equations on the lattice and their continuum form
 
-For `U(1)` link phases `θ_μ(x)` on a lattice, the plaquette phase
+For `U(1)` link phases `θ_μ(x)` on a lattice chart, the plaquette phase
 `F_{μν}(x) = θ_μ(x) + θ_ν(x+e_μ) − θ_μ(x+e_ν) − θ_ν(x)` satisfies, for every
 configuration of link phases:
 
@@ -18,32 +20,51 @@ configuration of link phases:
 * `no_magnetic_charge` — the exact lattice divergence of the plaquette magnetic flux
   vanishes.
 
-The sourced pair is the Euler–Lagrange condition of the lattice gauge action. For the
-Wilson action `½ Σ_{xμν}(1 − cos F_{μν})` and the quadratic small-field action
-`¼ Σ_{xμν} F_{μν}²`, `hasDerivAt_wilson`, `hasDerivAt_quadratic`, and
-`stationary_quadratic_gauss_ampere` prove that stationarity under arbitrary small link
-changes with source coupling is exactly the lattice Gauss–Ampère equation
-`Gauss/Ampère = source` (the Wilson action uses `sin F`; the quadratic action uses `F`).
-`source_conserved_of_divF`, `source_conserved_of_divSin`, and
-`sum_source_zero_of_divF` derive exact lattice current conservation and total source
-neutrality from the antisymmetric flux; `static_gauss_neutral_via_ResponseLaw` records the
-same static neutrality through `ResponseLaw.response_source_neutral`.
+The gauge action is the substrate's **D₄ triangle action**, not a separate generic
+Wilson action on a four-direction grid: `d4_triangle_density_limit` reuses
+`GaugeContinuum.maxwell_limit` (built on `D4Gauge.tri`) and proves convergence to
+`substrateActionDensity` / `canonicalMaxwellDensity`; `ClassicalYangMills` and
+`LatticeSiteAction` contain the non-Abelian D₄ triangle-action limits. The exact
+finite-difference variation identity is `substrate_variation_identity`, with source
+coupling in `substrate_sourced_variation_identity`; the Euler–Lagrange coefficient is
+`continuumDivergence − J` plus an exact boundary derivative
+(`hasDerivAt_substrate_boundary`). Exact lattice current conservation and total source
+neutrality follow from antisymmetry (`source_conserved_of_divF`, `source_conserved_of_divSin`,
+`sum_source_zero_of_divF`), and `static_gauss_neutral_via_ResponseLaw` records the static
+neutrality through `ResponseLaw.response_source_neutral`.
+
+**Time direction and Euclidean label.** `one_time_signs` derives from
+`E8Substrate.Derived.one_time` that exactly one Clifford direction has sign `-1` and the
+three spatial directions `+1`. That fixes a single time axis, but the D₄ triangle action
+is positive (Euclidean): its time-space term has the same sign as the spatial term,
+so `ampereSource` and `euclidean_continuum_gauss_ampere_components` give
+`curl B + ∂₀E = J`, not the real-time `curl B − ∂₀E = J`. All results that do not
+assume an extra sign premise are therefore **Euclidean**. Real time requires the
+additional Lorentzian time-space sign premise `LorentzianWickSign` (documented in
+`SCOPE.md`), which is not derived from the Euclidean D₄ action, `one_time`, or
+reflection positivity. Conditional on it, `real_time_ampere_of_lorentzian_sign` gives the
+real-time Ampère law; the plane-wave test `lorentzian_plane_wave_light_speed` shows that
+nonzero real-frequency source-free modes have `ω² = |k|²` (light speed `1`), and
+`lorentzian_plane_wave_wave_equation` proves the actual d'Alembert wave equation for
+plane waves at that speed. By contrast `euclidean_plane_wave_no_propagation` shows that
+the Euclidean sign has no propagating real-frequency source-free mode.
 
 For smooth continuum fields, `continuum_field_eq_fieldStrength` identifies the continuum
-field with `VaryingFields.fieldStrength` (the `ClassicalYangMills` curvature convention),
-`continuum_bianchi'` and `continuum_no_magnetic_charge` give the usual continuum
-Bianchi/Faraday/no-magnetic-charge equations, and `continuum_gauss_ampere_components`
-gives the continuum Gauss and Ampère equations from the div–curl equation.
-`continuum_wilson_density_limit` uses `GaugeContinuum.scaled_error` to propagate
-convergence of scaled plaquette phases to the canonical Maxwell density.
+field with `VaryingFields.fieldStrength` (`ClassicalYangMills` curvature convention),
+`continuum_bianchi'` and `continuum_no_magnetic_charge` give the continuum
+Bianchi/Faraday/no-magnetic-charge equations, and
+`euclidean_continuum_gauss_ampere_components` gives the Euclidean continuum Gauss and
+Ampère equations. `continuum_wilson_density_limit` uses `GaugeContinuum.scaled_error` for
+the normalized finite-spacing plaquette-density bridge.
 
 **Sourced continuum equation.** Using uniform second-order Taylor bounds for the scalar
 potential components (derived from `C³` smoothness via `ConnectionRegularity.c2_data`),
-`divSin_smooth_limit` and `divSin_smooth_limit_c3` prove
+`divSin_smooth_limit` and `divSin_smooth_limit_c3` prove the coordinate-chart sine
+divergence limit
 `∀ μ, Tendsto (fun h => divSin unitSite (smoothPhase h a) μ 0 / h^3) (𝓝[≠] 0)
   (𝓝 (continuumDivergence da dda 0 μ))`.
-Consequently `continuum_sourced_maxwell_smooth` gives the sourced continuum equation
-without any separate scaled-divergence hypothesis, using
+Consequently `continuum_sourced_maxwell_smooth` gives the (Euclidean) sourced continuum
+equation without a separate scaled-divergence hypothesis, via
 `continuum_sourced_of_lattice_limits`. The cubic substrate geometry and unit spacing
 remain hypotheses; no measured constants are used.
 -/
@@ -141,146 +162,6 @@ end Lattice
 section Action
 variable {α : Type*} [AddCommGroup α] [Fintype α] (e : Fin 4 → α)
 
-/-- The Wilson lattice gauge action for `U(1)` link phases on a finite torus:
-`½ ∑_{x,μ,ν} (1 − cos F_{μν}(x))`.  The ordered sum counts each plane twice, so this is
-one cosine term per unoriented plaquette. -/
-def wilsonAction (θ : Fin 4 → α → ℝ) : ℝ :=
-  (1 / 2 : ℝ) * ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-    (1 - Real.cos (plaquette e θ μ ν x))
-
-/-- The quadratic (small-field) gauge action `¼ ∑_{x,μ,ν} F_{μν}(x)^2`. -/
-def quadraticAction (θ : Fin 4 → α → ℝ) : ℝ :=
-  (1 / 2 : ℝ) * ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-    ((plaquette e θ μ ν x) ^ 2 / 2)
-
-/-- Coupling of the link phases to a fixed lattice source (4-current) `j`. -/
-def sourceCoupling (j : Fin 4 → α → ℝ) (θ : Fin 4 → α → ℝ) : ℝ :=
-  - ∑ x : α, ∑ μ : Fin 4, j μ x * θ μ x
-
-def totalAction (j : Fin 4 → α → ℝ) (θ : Fin 4 → α → ℝ) : ℝ :=
-  wilsonAction e θ + sourceCoupling j θ
-
-def perturb (θ η : Fin 4 → α → ℝ) (t : ℝ) : Fin 4 → α → ℝ :=
-  fun μ x => θ μ x + t * η μ x
-
-lemma plaquette_perturb (θ η : Fin 4 → α → ℝ) (t : ℝ) (μ ν : Fin 4) (x : α) :
-    plaquette e (perturb θ η t) μ ν x =
-      plaquette e θ μ ν x +
-        t * (η μ x + η ν (x + e μ) - η μ (x + e ν) - η ν x) := by
-  unfold plaquette perturb
-  ring
-
-def dPlaquette (η : Fin 4 → α → ℝ) (μ ν : Fin 4) (x : α) : ℝ :=
-  η μ x + η ν (x + e μ) - η μ (x + e ν) - η ν x
-
-def dWilson (θ η : Fin 4 → α → ℝ) : ℝ :=
-  (1 / 2 : ℝ) * ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-    Real.sin (plaquette e θ μ ν x) * dPlaquette e η μ ν x
-
-def dQuadratic (θ η : Fin 4 → α → ℝ) : ℝ :=
-  (1 / 2 : ℝ) * ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-    plaquette e θ μ ν x * dPlaquette e η μ ν x
-
-def dSource (j η : Fin 4 → α → ℝ) : ℝ :=
-  - ∑ x : α, ∑ μ : Fin 4, j μ x * η μ x
-
-lemma hasDerivAt_one_sub_cos_affine (F d : ℝ) :
-    HasDerivAt (fun t : ℝ => 1 - Real.cos (F + t * d)) (Real.sin F * d) 0 := by
-  have h1 : HasDerivAt (fun t : ℝ => t * d) d 0 := by
-    simpa using (hasDerivAt_id (0 : ℝ)).mul_const d
-  have hlin : HasDerivAt (fun t : ℝ => F + t * d) d 0 :=
-    h1.const_add F
-  have hcos := hlin.cos
-  have hneg := HasDerivAt.const_sub (1 : ℝ) hcos
-  have hval : -(-Real.sin (F + (0 : ℝ) * d) * d) = Real.sin F * d := by
-    simp
-  rw [hval] at hneg
-  exact hneg
-
-lemma hasDerivAt_wilson (θ η : Fin 4 → α → ℝ) :
-    HasDerivAt (fun t : ℝ => wilsonAction e (perturb θ η t)) (dWilson e θ η) 0 := by
-  unfold wilsonAction dWilson
-  have hsum : HasDerivAt
-      (fun t : ℝ => ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-        (1 - Real.cos (plaquette e (perturb θ η t) μ ν x)))
-      (∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-        Real.sin (plaquette e θ μ ν x) * dPlaquette e η μ ν x) 0 := by
-    apply HasDerivAt.fun_sum
-    intro x hx
-    apply HasDerivAt.fun_sum
-    intro μ hμ
-    apply HasDerivAt.fun_sum
-    intro ν hν
-    have hfun : (fun t : ℝ => 1 - Real.cos (plaquette e (perturb θ η t) μ ν x)) =
-        fun t : ℝ => 1 - Real.cos (plaquette e θ μ ν x +
-          t * dPlaquette e η μ ν x) := by
-      funext t
-      simp [plaquette_perturb, dPlaquette]
-    rw [hfun]
-    exact hasDerivAt_one_sub_cos_affine (plaquette e θ μ ν x) (dPlaquette e η μ ν x)
-  have h := hsum.const_mul (1 / 2 : ℝ)
-  convert h using 1
-
-lemma hasDerivAt_quadratic (θ η : Fin 4 → α → ℝ) :
-    HasDerivAt (fun t : ℝ => quadraticAction e (perturb θ η t)) (dQuadratic e θ η) 0 := by
-  unfold quadraticAction dQuadratic
-  have hsum : HasDerivAt
-      (fun t : ℝ => ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-        (((plaquette e (perturb θ η t) μ ν x) ^ 2) / 2))
-      (∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-        plaquette e θ μ ν x * dPlaquette e η μ ν x) 0 := by
-    apply HasDerivAt.fun_sum
-    intro x hx
-    apply HasDerivAt.fun_sum
-    intro μ hμ
-    apply HasDerivAt.fun_sum
-    intro ν hν
-    have hfun : (fun t : ℝ =>
-        (((plaquette e (perturb θ η t) μ ν x) ^ 2) / 2)) =
-        fun t : ℝ => ((plaquette e θ μ ν x +
-          t * dPlaquette e η μ ν x) ^ 2) / 2 := by
-      funext t
-      simp [plaquette_perturb, dPlaquette]
-    rw [hfun]
-    have h1 : HasDerivAt (fun t : ℝ => t * dPlaquette e η μ ν x)
-        (dPlaquette e η μ ν x) 0 := by
-      simpa using (hasDerivAt_id (0 : ℝ)).mul_const (dPlaquette e η μ ν x)
-    have hlin : HasDerivAt
-        (fun t : ℝ => plaquette e θ μ ν x + t * dPlaquette e η μ ν x)
-        (dPlaquette e η μ ν x) 0 := h1.const_add (plaquette e θ μ ν x)
-    have hpow : HasDerivAt
-        (fun t : ℝ => (plaquette e θ μ ν x + t * dPlaquette e η μ ν x) ^ 2)
-        (2 * plaquette e θ μ ν x * dPlaquette e η μ ν x) 0 := by
-      have h0 := hlin.pow 2
-      convert h0 using 1
-      norm_num
-    have hdiv := hpow.div_const 2
-    have hval : (2 * plaquette e θ μ ν x * dPlaquette e η μ ν x) / 2 =
-        plaquette e θ μ ν x * dPlaquette e η μ ν x := by ring
-    rw [hval] at hdiv
-    exact hdiv
-  have h := hsum.const_mul (1 / 2 : ℝ)
-  convert h using 1
-
-lemma hasDerivAt_sourceCoupling (j θ η : Fin 4 → α → ℝ) :
-    HasDerivAt (fun t : ℝ => sourceCoupling j (perturb θ η t))
-      (dSource j η) 0 := by
-  unfold sourceCoupling dSource perturb
-  have hsum : HasDerivAt
-      (fun t : ℝ => ∑ x : α, ∑ μ : Fin 4, j μ x * (θ μ x + t * η μ x))
-      (∑ x : α, ∑ μ : Fin 4, j μ x * η μ x) 0 := by
-    apply HasDerivAt.fun_sum
-    intro x hx
-    apply HasDerivAt.fun_sum
-    intro μ hμ
-    have h1 : HasDerivAt (fun t : ℝ => t * η μ x) (η μ x) 0 := by
-      simpa using (hasDerivAt_id (0 : ℝ)).mul_const (η μ x)
-    have hlin : HasDerivAt (fun t : ℝ => θ μ x + t * η μ x) (η μ x) 0 :=
-      h1.const_add (θ μ x)
-    exact hlin.const_mul (j μ x)
-  have h := hsum.neg
-  convert h using 1
-
 lemma sum_shift (f : α → ℝ) (a : α) :
     (∑ x : α, f (x + a)) = ∑ x : α, f x := by
   simpa [Equiv.addRight] using (Equiv.sum_comp (Equiv.addRight a) f)
@@ -292,114 +173,6 @@ lemma sum_shift_left (f : α → ℝ) (a : α) :
 def divOf (S : Fin 4 → Fin 4 → α → ℝ) (μ : Fin 4) (x : α) : ℝ :=
   ∑ ν : Fin 4, (S μ ν x - S μ ν (x - e ν))
 
-lemma sum_fin4_swap (f : Fin 4 → Fin 4 → ℝ) :
-    (∑ μ : Fin 4, ∑ ν : Fin 4, f μ ν) =
-      ∑ μ : Fin 4, ∑ ν : Fin 4, f ν μ := by
-  rw [Finset.sum_comm]
-
-lemma linear_divergence (S : Fin 4 → Fin 4 → α → ℝ)
-    (hS : ∀ μ ν x, S ν μ x = - S μ ν x) (η : Fin 4 → α → ℝ) :
-    (1 / 2 : ℝ) * ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-      S μ ν x * dPlaquette e η μ ν x =
-    ∑ x : α, ∑ μ : Fin 4, η μ x * divOf e S μ x := by
-  let A : ℝ := ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4, η μ x * S μ ν x
-  let B : ℝ := ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4, η μ (x + e ν) * S μ ν x
-  let C : ℝ := ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4, η ν (x + e μ) * S μ ν x
-  let D : ℝ := ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4, η ν x * S μ ν x
-  have hL0 : (∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-      S μ ν x * dPlaquette e η μ ν x) = A + C - B - D := by
-    dsimp [A, B, C, D]
-    calc
-      (∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-          S μ ν x * dPlaquette e η μ ν x) =
-          ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-            (η μ x * S μ ν x + η ν (x + e μ) * S μ ν x -
-              η μ (x + e ν) * S μ ν x - η ν x * S μ ν x) := by
-        apply Finset.sum_congr rfl; intro x hx
-        apply Finset.sum_congr rfl; intro μ hμ
-        apply Finset.sum_congr rfl; intro ν hν
-        unfold dPlaquette
-        ring
-      _ = _ := by
-        simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib]
-  have hL : (1 / 2 : ℝ) * ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-      S μ ν x * dPlaquette e η μ ν x = (1 / 2 : ℝ) * (A + C - B - D) := by
-    rw [hL0]
-  have hR : (∑ x : α, ∑ μ : Fin 4, η μ x * divOf e S μ x) = A - B := by
-    dsimp [A, B]
-    unfold divOf
-    have h1 : (∑ x : α, ∑ μ : Fin 4, η μ x *
-        ∑ ν : Fin 4, (S μ ν x - S μ ν (x - e ν))) =
-        (∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4, η μ x * S μ ν x) -
-        (∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4, η μ x * S μ ν (x - e ν)) := by
-      simp_rw [Finset.mul_sum, mul_sub, Finset.sum_sub_distrib]
-    rw [h1]
-    have hshift : (∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-        η μ x * S μ ν (x - e ν)) =
-        ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-          η μ (x + e ν) * S μ ν x := by
-      calc
-        (∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-            η μ x * S μ ν (x - e ν)) =
-            ∑ μ : Fin 4, ∑ x : α, ∑ ν : Fin 4,
-              η μ x * S μ ν (x - e ν) := by rw [Finset.sum_comm]
-        _ = ∑ μ : Fin 4, ∑ ν : Fin 4, ∑ x : α,
-              η μ x * S μ ν (x - e ν) := by
-          apply Finset.sum_congr rfl; intro μ hμ
-          rw [Finset.sum_comm]
-        _ = ∑ μ : Fin 4, ∑ ν : Fin 4, ∑ x : α,
-              η μ (x + e ν) * S μ ν x := by
-          apply Finset.sum_congr rfl; intro μ hμ
-          apply Finset.sum_congr rfl; intro ν hν
-          have h := sum_shift (fun y : α => η μ (y + e ν) * S μ ν y) (- e ν)
-          simpa [sub_eq_add_neg] using h
-        _ = ∑ μ : Fin 4, ∑ x : α, ∑ ν : Fin 4,
-              η μ (x + e ν) * S μ ν x := by
-          apply Finset.sum_congr rfl; intro μ hμ
-          rw [Finset.sum_comm]
-        _ = ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-              η μ (x + e ν) * S μ ν x := by rw [Finset.sum_comm]
-    rw [hshift]
-  have hC : C = -B := by
-    dsimp [C, B]
-    calc
-      (∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4, η ν (x + e μ) * S μ ν x) =
-          ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4, η μ (x + e ν) * S ν μ x := by
-        apply Finset.sum_congr rfl; intro x hx
-        exact sum_fin4_swap (fun μ ν => η ν (x + e μ) * S μ ν x)
-      _ = ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-          -(η μ (x + e ν) * S μ ν x) := by
-        apply Finset.sum_congr rfl; intro x hx
-        apply Finset.sum_congr rfl; intro μ hμ
-        apply Finset.sum_congr rfl; intro ν hν
-        rw [hS μ ν x]
-        ring
-      _ = - (∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-          η μ (x + e ν) * S μ ν x) := by
-        simp_rw [Finset.sum_neg_distrib]
-  have hD : D = -A := by
-    dsimp [D, A]
-    calc
-      (∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4, η ν x * S μ ν x) =
-          ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4, η μ x * S ν μ x := by
-        apply Finset.sum_congr rfl; intro x hx
-        exact sum_fin4_swap (fun μ ν => η ν x * S μ ν x)
-      _ = ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-          -(η μ x * S μ ν x) := by
-        apply Finset.sum_congr rfl; intro x hx
-        apply Finset.sum_congr rfl; intro μ hμ
-        apply Finset.sum_congr rfl; intro ν hν
-        rw [hS μ ν x]
-        ring
-      _ = - (∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-          η μ x * S μ ν x) := by
-        simp_rw [Finset.sum_neg_distrib]
-  calc
-    (1 / 2 : ℝ) * ∑ x : α, ∑ μ : Fin 4, ∑ ν : Fin 4,
-        S μ ν x * dPlaquette e η μ ν x = (1 / 2 : ℝ) * (A + C - B - D) := hL
-    _ = A - B := by rw [hC, hD]; ring
-    _ = ∑ x : α, ∑ μ : Fin 4, η μ x * divOf e S μ x := hR.symm
-
 lemma plaquette_antisymm_sin (θ : Fin 4 → α → ℝ) (μ ν : Fin 4) (x : α) :
     Real.sin (plaquette e θ ν μ x) = - Real.sin (plaquette e θ μ ν x) := by
   rw [plaquette_antisymm, Real.sin_neg]
@@ -409,124 +182,6 @@ def divSin (θ : Fin 4 → α → ℝ) (μ : Fin 4) (x : α) : ℝ :=
 
 def divF (θ : Fin 4 → α → ℝ) (μ : Fin 4) (x : α) : ℝ :=
   divOf e (fun μ ν x => plaquette e θ μ ν x) μ x
-
-lemma dWilson_eq_divSin (θ η : Fin 4 → α → ℝ) :
-    dWilson e θ η = ∑ x : α, ∑ μ : Fin 4, η μ x * divSin e θ μ x := by
-  unfold dWilson
-  exact linear_divergence e (fun μ ν x => Real.sin (plaquette e θ μ ν x))
-    (fun μ ν x => plaquette_antisymm_sin e θ μ ν x) η
-
-lemma dQuadratic_eq_divF (θ η : Fin 4 → α → ℝ) :
-    dQuadratic e θ η = ∑ x : α, ∑ μ : Fin 4, η μ x * divF e θ μ x := by
-  unfold dQuadratic
-  exact linear_divergence e (fun μ ν x => plaquette e θ μ ν x)
-    (fun μ ν x => plaquette_antisymm e θ μ ν x) η
-
-lemma sourceTerm_eq (j η : Fin 4 → α → ℝ) :
-    dSource j η = - ∑ x : α, ∑ μ : Fin 4, η μ x * j μ x := by
-  unfold dSource
-  congr 1
-  apply Finset.sum_congr rfl; intro x hx
-  apply Finset.sum_congr rfl; intro μ hμ
-  ring
-
-lemma totalVariation_eq (θ j : Fin 4 → α → ℝ) (η : Fin 4 → α → ℝ) :
-    dWilson e θ η + dSource j η =
-      ∑ x : α, ∑ μ : Fin 4, η μ x * (divSin e θ μ x - j μ x) := by
-  rw [dWilson_eq_divSin, sourceTerm_eq]
-  have hsub : (∑ x : α, ∑ μ : Fin 4, η μ x * (divSin e θ μ x - j μ x)) =
-      (∑ x : α, ∑ μ : Fin 4, η μ x * divSin e θ μ x) -
-      (∑ x : α, ∑ μ : Fin 4, η μ x * j μ x) := by
-    simp_rw [mul_sub, Finset.sum_sub_distrib]
-  rw [hsub]
-  ring
-
-lemma totalVariation_quadratic_eq (θ j : Fin 4 → α → ℝ) (η : Fin 4 → α → ℝ) :
-    dQuadratic e θ η + dSource j η =
-      ∑ x : α, ∑ μ : Fin 4, η μ x * (divF e θ μ x - j μ x) := by
-  rw [dQuadratic_eq_divF, sourceTerm_eq]
-  have hsub : (∑ x : α, ∑ μ : Fin 4, η μ x * (divF e θ μ x - j μ x)) =
-      (∑ x : α, ∑ μ : Fin 4, η μ x * divF e θ μ x) -
-      (∑ x : α, ∑ μ : Fin 4, η μ x * j μ x) := by
-    simp_rw [mul_sub, Finset.sum_sub_distrib]
-  rw [hsub]
-  ring
-
-lemma hasDerivAt_totalAction (j θ η : Fin 4 → α → ℝ) :
-    HasDerivAt (fun t : ℝ => totalAction e j (perturb θ η t))
-      (dWilson e θ η + dSource j η) 0 := by
-  unfold totalAction
-  exact (hasDerivAt_wilson e θ η).add (hasDerivAt_sourceCoupling j θ η)
-
-lemma total_variation_zero_iff_divSin (θ j : Fin 4 → α → ℝ) :
-    (∀ η : Fin 4 → α → ℝ, dWilson e θ η + dSource j η = 0) ↔
-      ∀ x : α, ∀ μ : Fin 4, divSin e θ μ x = j μ x := by
-  constructor
-  · intro h x μ
-    classical
-    let η : Fin 4 → α → ℝ := fun ν y => if ν = μ ∧ y = x then 1 else 0
-    have hη := h η
-    rw [totalVariation_eq] at hη
-    have hsum : (∑ y : α, ∑ ν : Fin 4,
-        η ν y * (divSin e θ ν y - j ν y)) =
-        divSin e θ μ x - j μ x := by
-      dsimp [η]
-      rw [Finset.sum_eq_single x]
-      · rw [Finset.sum_eq_single μ]
-        · simp
-        · intro ν hν hνne
-          simp [hνne]
-        · intro hμnot
-          exfalso; exact hμnot (Finset.mem_univ μ)
-      · intro y hy hyne
-        apply Finset.sum_eq_zero
-        intro ν hν
-        simp [hyne]
-      · intro hxnot
-        exfalso; exact hxnot (Finset.mem_univ x)
-    rw [hsum] at hη
-    exact sub_eq_zero.mp hη
-  · intro hloc η
-    rw [totalVariation_eq]
-    apply Finset.sum_eq_zero; intro x hx
-    apply Finset.sum_eq_zero; intro μ hμ
-    rw [hloc x μ]
-    ring
-
-lemma total_variation_zero_iff_divF (θ j : Fin 4 → α → ℝ) :
-    (∀ η : Fin 4 → α → ℝ, dQuadratic e θ η + dSource j η = 0) ↔
-      ∀ x : α, ∀ μ : Fin 4, divF e θ μ x = j μ x := by
-  constructor
-  · intro h x μ
-    classical
-    let η : Fin 4 → α → ℝ := fun ν y => if ν = μ ∧ y = x then 1 else 0
-    have hη := h η
-    rw [totalVariation_quadratic_eq] at hη
-    have hsum : (∑ y : α, ∑ ν : Fin 4,
-        η ν y * (divF e θ ν y - j ν y)) =
-        divF e θ μ x - j μ x := by
-      dsimp [η]
-      rw [Finset.sum_eq_single x]
-      · rw [Finset.sum_eq_single μ]
-        · simp
-        · intro ν hν hνne
-          simp [hνne]
-        · intro hμnot
-          exfalso; exact hμnot (Finset.mem_univ μ)
-      · intro y hy hyne
-        apply Finset.sum_eq_zero
-        intro ν hν
-        simp [hyne]
-      · intro hxnot
-        exfalso; exact hxnot (Finset.mem_univ x)
-    rw [hsum] at hη
-    exact sub_eq_zero.mp hη
-  · intro hloc η
-    rw [totalVariation_quadratic_eq]
-    apply Finset.sum_eq_zero; intro x hx
-    apply Finset.sum_eq_zero; intro μ hμ
-    rw [hloc x μ]
-    ring
 
 /-- Backward lattice difference. -/
 def dback (f : α → ℝ) (v : α) (x : α) : ℝ := f x - f (x - v)
@@ -544,9 +199,23 @@ def curlBback (θ : Fin 4 → α → ℝ) : Fin 3 → α → ℝ
 def gaussSource (θ : Fin 4 → α → ℝ) (x : α) : ℝ :=
   - ∑ i : Fin 3, dback (electric e θ i) (e (sp i)) x
 
-/-- Lattice Ampère displacement-plus-curl expression for the spatial current. -/
+/-- Lattice Ampère expression in the **Euclidean** convention (all four
+directions enter with the same sign, so time acts as a fourth spatial
+direction): `∂₀ E + curl B`. -/
 def ampereSource (θ : Fin 4 → α → ℝ) (i : Fin 3) (x : α) : ℝ :=
   dback (electric e θ i) (e 0) x + curlBback e θ i x
+
+/-- Signed lattice Ampère expression `s ∂₀ E + curl B`.  `s = 1` is the
+Euclidean D₄ triangle-action result; `s = -1` is the real-time Lorentzian
+equation, whose sign is not supplied by the Euclidean action
+(see `LorentzianWickSign`). -/
+def ampereSourceWithSign (s : ℝ) (θ : Fin 4 → α → ℝ) (i : Fin 3) (x : α) : ℝ :=
+  s * dback (electric e θ i) (e 0) x + curlBback e θ i x
+
+lemma ampereSource_eq_sign_one (θ : Fin 4 → α → ℝ) (i : Fin 3) (x : α) :
+    ampereSource e θ i x = ampereSourceWithSign e 1 θ i x := by
+  unfold ampereSource ampereSourceWithSign
+  ring
 
 lemma divF_zero (θ : Fin 4 → α → ℝ) (x : α) :
     divF e θ 0 x = gaussSource e θ x := by
@@ -638,43 +307,6 @@ lemma divF_spatial_two (θ : Fin 4 → α → ℝ) (x : α) :
     ring
   rw [h0, h1, h2, h3]
   ring
-
-theorem stationary_quadratic_gauss_ampere (θ j : Fin 4 → α → ℝ) :
-    (∀ η : Fin 4 → α → ℝ, dQuadratic e θ η + dSource j η = 0) ↔
-      (gaussSource e θ = j 0 ∧
-        ampereSource e θ 0 = j 1 ∧
-        ampereSource e θ 1 = j 2 ∧
-        ampereSource e θ 2 = j 3) := by
-  rw [total_variation_zero_iff_divF]
-  constructor
-  · intro h
-    refine ⟨?_, ?_, ?_, ?_⟩
-    · funext x
-      rw [← divF_zero e θ x]
-      exact h x 0
-    · funext x
-      rw [← divF_spatial_zero e θ x]
-      exact h x 1
-    · funext x
-      rw [← divF_spatial_one e θ x]
-      exact h x 2
-    · funext x
-      rw [← divF_spatial_two e θ x]
-      exact h x 3
-  · rintro ⟨hgauss, hamp0, hamp1, hamp2⟩ x μ
-    fin_cases μ
-    · change divF e θ 0 x = j 0 x
-      rw [divF_zero]
-      exact congrFun hgauss x
-    · change divF e θ 1 x = j 1 x
-      rw [divF_spatial_zero]
-      exact congrFun hamp0 x
-    · change divF e θ 2 x = j 2 x
-      rw [divF_spatial_one]
-      exact congrFun hamp1 x
-    · change divF e θ 3 x = j 3 x
-      rw [divF_spatial_two]
-      exact congrFun hamp2 x
 
 /-- Total lattice source over a closed finite torus vanishes for every component. -/
 lemma sum_divOf_eq_zero (S : Fin 4 → Fin 4 → α → ℝ) (μ : Fin 4) :
@@ -964,6 +596,14 @@ def contCurlB (da : Fin 4 → V4 → V4 →L[ℝ] ℝ)
   | 1 => contFieldDeriv da dda x 2 3 3 - contFieldDeriv da dda x 1 2 1
   | 2 => contFieldDeriv da dda x 3 1 1 - contFieldDeriv da dda x 2 3 2
 
+/-- Signed continuum Ampère expression `s ∂₀ E + curl B`; `s = 1` is
+Euclidean and `s = -1` is the real-time Lorentzian sign. -/
+def contAmpereWithSign (s : ℝ)
+    (da : Fin 4 → V4 → V4 →L[ℝ] ℝ)
+    (dda : Fin 4 → V4 → (V4 →L[ℝ] (V4 →L[ℝ] ℝ)))
+    (x : V4) (k : Fin 3) : ℝ :=
+  s * contFieldDeriv da dda x (sp k) 0 0 + contCurlB da dda x k
+
 lemma continuum_divergence_zero_eq_gauss
     (da : Fin 4 → V4 → V4 →L[ℝ] ℝ)
     (dda : Fin 4 → V4 → (V4 →L[ℝ] (V4 →L[ℝ] ℝ))) (x : V4) :
@@ -1005,9 +645,10 @@ lemma continuum_divergence_sp2_eq_ampere
   rw [Fin.sum_univ_four]
   ring
 
-/-- The 3+1 component form of the continuum sourced Maxwell equations:
-Gauss's law and Ampère's law, with `E_i = −F_{0i}` and `B = (F₂₃,F₃₁,F₁₂)`. -/
-theorem continuum_gauss_ampere_components
+/-- The 3+1 component form of the **Euclidean** continuum sourced Maxwell
+equations: Gauss's law and Euclidean Ampère's law `∂₀E + curl B = J`, with
+`E_i = −F_{0i}` and `B = (F₂₃,F₃₁,F₁₂)`.  Time has the same sign as space here. -/
+theorem euclidean_continuum_gauss_ampere_components
     (da : Fin 4 → V4 → V4 →L[ℝ] ℝ)
     (dda : Fin 4 → V4 → (V4 →L[ℝ] (V4 →L[ℝ] ℝ)))
     (x : V4) (J : Fin 4 → ℝ)
@@ -1092,14 +733,16 @@ lemma scaled_wilson_seq_tendsto (h a : ℕ → ℝ) (F : ℝ)
   filter_upwards with n
   ring
 
-/-- Local Wilson density at a lattice point from scaled plaquette phases. -/
+/-- Euclidean normalized local plaquette density at a lattice point (the
+coordinate-chart cosine bridge; not a separate lattice action). -/
 def localWilsonDensity (h : ℝ) (θ : Fin 4 → Site → ℝ) : ℝ :=
   (1 / h ^ 4) * ((1 / 2 : ℝ) * ∑ μ : Fin 4, ∑ ν : Fin 4,
     (1 - Real.cos (plaquette unitSite θ μ ν 0)))
 
-/-- If the scaled lattice plaquette phases tend to a continuum field `F`, the local
-Wilson density tends to the canonical Maxwell density `½ ∑_{μν} F_{μν}²`. This uses
-`GaugeContinuum.scaled_error`; it is the normalized finite-spacing bridge. -/
+/-- Euclidean finite-spacing bridge: if the scaled lattice plaquette phases tend to
+a continuum field `F`, the local normalized cosine density tends to the canonical
+Maxwell density `¼ ∑_{μν} F_{μν}²`. This uses `GaugeContinuum.scaled_error`; the
+action itself is the D₄ triangle action (`d4_triangle_density_limit`). -/
 theorem continuum_wilson_density_limit (h : ℕ → ℝ) (θs : ℕ → Fin 4 → Site → ℝ)
     (F : Fin 4 → Fin 4 → ℝ)
     (hh : Tendsto h atTop (𝓝 0)) (hhne : ∀ n, h n ≠ 0)
@@ -1757,6 +1400,10 @@ theorem divSin_smooth_limit_c3
   obtain ⟨L, hL0, hLip⟩ := lipschitz_dda_of_contDiff3 ha hda hcd
   exact divSin_smooth_limit a da dda ha hda hL0 hLip μ
 
+/-- **Euclidean sourced continuum equation** from the coordinate-chart sine
+divergence limit.  It is labelled Euclidean: the time direction is fixed by
+`one_time_signs`, but the sign of the time-space term is the positive D₄ action
+sign; real time requires `LorentzianWickSign` (see `SCOPE.md`). -/
 theorem continuum_sourced_maxwell_smooth
     (a : Fin 4 → V4 → ℝ)
     (da : Fin 4 → V4 → V4 →L[ℝ] ℝ)
@@ -1777,4 +1424,494 @@ theorem continuum_sourced_maxwell_smooth
     exact (divSin_smooth_limit_c3 a da dda ha hda hcd μ).comp hh
   · exact hsrc
 
+
+/-! ## Substrate action, time direction, and the missing Lorentzian sign
+
+The gauge action used above for the variational identity is the continuum
+target of the substrate's D₄ triangle action, not an independent Wilson
+action on a generic four-direction grid.  The exact lattice identities
+(`bianchi`, `faraday`, `no_magnetic_charge`) are coordinate-chart identities
+for link phases; the action density is `substrateActionDensity`.
+
+`E8Substrate.Derived.one_time` forces `q = 1`: one Clifford sign is `-1` and
+the other three are `+1`.  That derives a *single time direction*, but it does
+not change the sign of the time-space term in the D₄ triangle action.  The
+latter is the Euclidean sign `+1`; real-time Maxwell requires the extra
+Lorentzian Wick/action-sign premise `LorentzianWickSign`.  All results proved
+without that premise are labelled Euclidean. -/
+
+/-- Continuum Maxwell action density `¼ ∑_{μν} F_{μν}²`, the continuum
+target of the D₄ triangle action (`GaugeContinuum.density`). -/
+def substrateActionDensity (da : Fin 4 → V4 → V4 →L[ℝ] ℝ) (x : V4) : ℝ :=
+  (1 / 4 : ℝ) * ∑ μ : Fin 4, ∑ ν : Fin 4, (continuumField da x μ ν) ^ 2
+
+/-- Canonical quadratic density of an antisymmetric field matrix. -/
+def canonicalMaxwellDensity (F : Fin 4 → Fin 4 → ℝ) : ℝ :=
+  (1 / 4 : ℝ) * ∑ μ : Fin 4, ∑ ν : Fin 4, F μ ν ^ 2
+
+lemma substrateActionDensity_eq_canonical (da) (x) :
+    substrateActionDensity da x =
+      canonicalMaxwellDensity (continuumField da x) := rfl
+
+/-- The continuum limit of the actual Abelian D₄ triangle action
+(`GaugeContinuum.maxwell_limit`, built on `D4Gauge.tri`) is the substrate
+Maxwell density.  This replaces the duplicate generic Wilson action. -/
+theorem d4_triangle_density_limit (F : Fin 4 → Fin 4 → ℝ)
+    (hF : ∀ μ ν, F μ ν = - F ν μ) :
+    Tendsto (fun h : ℝ => GaugeContinuum.density h 1 (1 / 2) F)
+      (𝓝[≠] 0) (𝓝 (canonicalMaxwellDensity F)) := by
+  simpa [canonicalMaxwellDensity] using
+    GaugeContinuum.maxwell_limit 1 (by norm_num) F hF
+
+/-- From `E8Substrate.Derived.one_time`, with the Clifford sign convention:
+one time direction has sign `-1`, the three spatial directions have sign `+1`. -/
+lemma one_time_signs {q : Fin 5} (h : E8Substrate.Derived.SignaturePostulate q) :
+    E8Substrate.Clifford.signs q 0 = -1 ∧
+      E8Substrate.Clifford.signs q 1 = 1 ∧
+      E8Substrate.Clifford.signs q 2 = 1 ∧
+      E8Substrate.Clifford.signs q 3 = 1 := by
+  have hq := E8Substrate.Derived.one_time h
+  fin_cases q <;> simp_all [E8Substrate.Clifford.signs]
+
+/-- The missing Lorentzian datum: the time-space term of the gauge action
+must enter with the opposite sign (`-1`) from the Euclidean D₄ action (`+1`).
+No theorem in this repository derives it from the Euclidean D₄ action,
+reflection positivity, or `one_time`. -/
+def LorentzianWickSign (s : ℝ) : Prop := s = -1
+
+/-- Local finite-difference variation identity for `¼ ∑ F²` with a compact
+probe `η`.  It is the substrate-action replacement for differentiating the
+deleted generic Wilson action. -/
+lemma substrate_variation_identity (da : Fin 4 → V4 → V4 →L[ℝ] ℝ)
+    (dda : Fin 4 → V4 → (V4 →L[ℝ] (V4 →L[ℝ] ℝ)))
+    (η : Fin 4 → V4 → ℝ) (dη : Fin 4 → V4 → V4 →L[ℝ] ℝ) (x : V4) :
+    (1 / 2 : ℝ) * ∑ μ : Fin 4, ∑ ν : Fin 4,
+        continuumField da x μ ν *
+          (dη ν x (basisV μ) - dη μ x (basisV ν)) =
+      (∑ ν : Fin 4, continuumDivergence da dda x ν * η ν x) +
+        ∑ μ : Fin 4, ∑ ν : Fin 4,
+          (contFieldDeriv da dda x μ ν μ * η ν x +
+            continuumField da x μ ν * dη ν x (basisV μ)) := by
+  simp only [Fin.sum_univ_four, continuumField, contFieldDeriv, continuumDivergence]
+  ring
+
+/-- The same variation with a source `−∑ J_ν η_ν`; the Euler–Lagrange
+coefficient is `divergence − J` plus a total boundary derivative. -/
+lemma substrate_sourced_variation_identity
+    (da : Fin 4 → V4 → V4 →L[ℝ] ℝ)
+    (dda : Fin 4 → V4 → (V4 →L[ℝ] (V4 →L[ℝ] ℝ)))
+    (η : Fin 4 → V4 → ℝ) (dη : Fin 4 → V4 → V4 →L[ℝ] ℝ)
+    (J : Fin 4 → V4 → ℝ) (x : V4) :
+    (1 / 2 : ℝ) * ∑ μ : Fin 4, ∑ ν : Fin 4,
+        continuumField da x μ ν *
+          (dη ν x (basisV μ) - dη μ x (basisV ν)) -
+      ∑ ν : Fin 4, J ν x * η ν x =
+      (∑ ν : Fin 4,
+          (continuumDivergence da dda x ν - J ν x) * η ν x) +
+        ∑ μ : Fin 4, ∑ ν : Fin 4,
+          (contFieldDeriv da dda x μ ν μ * η ν x +
+            continuumField da x μ ν * dη ν x (basisV μ)) := by
+  rw [substrate_variation_identity]
+  simp_rw [sub_mul, Finset.sum_sub_distrib]
+  ring
+
+lemma hasDerivAt_da_eval_line {da : V4 → V4 →L[ℝ] ℝ}
+    {dda : V4 →L[ℝ] (V4 →L[ℝ] ℝ)} {x : V4}
+    (hda : HasFDerivAt da dda x) (w v : V4) :
+    HasDerivAt (fun t : ℝ => da (x + t • w) v) ((dda w) v) 0 := by
+  have hl : HasDerivAt (fun t : ℝ => x + t • w) w 0 := by
+    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const w).const_add x
+  have hda' : HasFDerivAt da dda (x + (0 : ℝ) • w) := by simpa using hda
+  have h1 : HasDerivAt (fun t : ℝ => da (x + t • w)) (dda w) 0 :=
+    hda'.comp_hasDerivAt 0 hl
+  have hconst : HasDerivAt (fun _ : ℝ => v) (0 : V4) 0 := hasDerivAt_const 0 v
+  simpa using h1.clm_apply hconst
+
+/-- Boundary term in the substrate variation is an exact line derivative. -/
+lemma hasDerivAt_substrate_boundary {da : Fin 4 → V4 → V4 →L[ℝ] ℝ}
+    {dda : Fin 4 → V4 → (V4 →L[ℝ] (V4 →L[ℝ] ℝ))}
+    {η : Fin 4 → V4 → ℝ} {dη : Fin 4 → V4 → V4 →L[ℝ] ℝ}
+    (hda : ∀ μ y, HasFDerivAt (da μ) (dda μ y) y)
+    (hη : ∀ ν y, HasFDerivAt (η ν) (dη ν y) y)
+    (μ ν : Fin 4) (x : V4) :
+    HasDerivAt (fun t : ℝ =>
+      continuumField da (x + t • basisV μ) μ ν * η ν (x + t • basisV μ))
+      (contFieldDeriv da dda x μ ν μ * η ν x +
+        continuumField da x μ ν * dη ν x (basisV μ)) 0 := by
+  have hline : HasDerivAt (fun t : ℝ => x + t • basisV μ) (basisV μ) 0 := by
+    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (basisV μ)).const_add x
+  have hn : HasDerivAt (fun t : ℝ => da ν (x + t • basisV μ) (basisV μ))
+      (((dda ν x) (basisV μ)) (basisV μ)) 0 :=
+    hasDerivAt_da_eval_line (hda ν x) (basisV μ) (basisV μ)
+  have hm : HasDerivAt (fun t : ℝ => da μ (x + t • basisV μ) (basisV ν))
+      (((dda μ x) (basisV μ)) (basisV ν)) 0 :=
+    hasDerivAt_da_eval_line (hda μ x) (basisV μ) (basisV ν)
+  have hF : HasDerivAt (fun t : ℝ => continuumField da (x + t • basisV μ) μ ν)
+      (contFieldDeriv da dda x μ ν μ) 0 := by
+    have hsub := hn.sub hm
+    have hfun : (fun t : ℝ => da ν (x + t • basisV μ) (basisV μ)) -
+        (fun t : ℝ => da μ (x + t • basisV μ) (basisV ν)) =
+        fun t : ℝ => continuumField da (x + t • basisV μ) μ ν := by
+      funext t; simp [continuumField]
+    rw [hfun] at hsub
+    convert hsub using 1
+    simp [contFieldDeriv]
+  have heta : HasDerivAt (fun t : ℝ => η ν (x + t • basisV μ))
+      (dη ν x (basisV μ)) 0 :=
+    hasDerivAt_along_line (η ν) (dη ν) (hη ν x) (w := basisV μ)
+  have hmul := hF.mul heta
+  have hfun : ((fun t : ℝ => continuumField da (x + t • basisV μ) μ ν) *
+      fun t : ℝ => η ν (x + t • basisV μ)) =
+      fun t : ℝ => η ν (x + t • basisV μ) *
+        continuumField da (x + t • basisV μ) μ ν := by
+    funext t; simp [Pi.mul_apply, mul_comm]
+  rw [hfun] at hmul
+  simpa [zero_smul, add_zero, mul_comm] using hmul
+
+/-- A real-time Ampère component conditional on the missing Lorentzian sign:
+if the action sign is `s = -1`, then the conserved source is
+`curl B - ∂₀ E`. -/
+theorem real_time_ampere_of_lorentzian_sign
+    (s : ℝ) (hWick : LorentzianWickSign s)
+    (da : Fin 4 → V4 → V4 →L[ℝ] ℝ)
+    (dda : Fin 4 → V4 → (V4 →L[ℝ] (V4 →L[ℝ] ℝ)))
+    (x : V4) (J : Fin 4 → ℝ)
+    (hamp : ∀ k : Fin 3, J (sp k) = contAmpereWithSign s da dda x k) :
+    ∀ k : Fin 3,
+      J (sp k) = contCurlB da dda x k -
+        contFieldDeriv da dda x (sp k) 0 0 := by
+  intro k
+  have hs : s = -1 := hWick
+  have h := hamp k
+  rw [hs] at h
+  unfold contAmpereWithSign at h
+  calc J (sp k) = -1 * contFieldDeriv da dda x (sp k) 0 0 +
+        contCurlB da dda x k := h
+    _ = contCurlB da dda x k -
+        contFieldDeriv da dda x (sp k) 0 0 := by ring
+
+/-! ### Plane-wave test of the sign
+
+For a plane-wave mode with frequency `ω` and spatial wavevector `k`, write
+`E, B : Fin 3 → ℂ`.  Faraday's law is `k × E = ω B`; the Ampère law with sign
+`ε` is `k × B = ε ω E`.  For `ε = 1` (Euclidean) the dispersion relation is
+`ω² + |k|² = 0`, which has no nonzero real-frequency mode.  For `ε = -1`
+(real time) it is `ω² = |k|²`: the substrate light speed is `1`. -/
+
+def cross3 (a b : Fin 3 → ℂ) : Fin 3 → ℂ
+  | 0 => a 1 * b 2 - a 2 * b 1
+  | 1 => a 2 * b 0 - a 0 * b 2
+  | 2 => a 0 * b 1 - a 1 * b 0
+
+def dot3 (a b : Fin 3 → ℂ) : ℂ := ∑ i : Fin 3, a i * b i
+
+lemma cross3_add (a b c : Fin 3 → ℂ) :
+    cross3 a (fun i => b i + c i) = fun i => cross3 a b i + cross3 a c i := by
+  funext i; fin_cases i <;> simp [cross3] <;> ring
+
+lemma cross3_smul (a : Fin 3 → ℂ) (c : ℂ) (b : Fin 3 → ℂ) :
+    cross3 a (fun i => c * b i) = fun i => c * cross3 a b i := by
+  funext i; fin_cases i <;> simp [cross3] <;> ring
+
+lemma cross3_cross3 (k v : Fin 3 → ℂ) (hv : dot3 k v = 0) :
+    cross3 k (cross3 k v) = fun i => -dot3 k k * v i := by
+  funext i
+  fin_cases i
+  · simp [cross3, dot3, Fin.sum_univ_three] at hv ⊢
+    linear_combination (k 0) * hv
+  · simp [cross3, dot3, Fin.sum_univ_three] at hv ⊢
+    linear_combination (k 1) * hv
+  · simp [cross3, dot3, Fin.sum_univ_three] at hv ⊢
+    linear_combination (k 2) * hv
+
+/-- Source-free plane-wave dispersion for a general Ampère sign `ε`. -/
+lemma source_free_plane_wave_dispersion (ε ω : ℂ) (k E B : Fin 3 → ℂ)
+    (hdivE : dot3 k E = 0) (hdivB : dot3 k B = 0)
+    (hFar : ∀ i : Fin 3, cross3 k E i - ω * B i = 0)
+    (hAmp : ∀ i : Fin 3, cross3 k B i - ε * ω * E i = 0) :
+    (∀ i : Fin 3, (ε * ω ^ 2 + dot3 k k) * E i = 0) ∧
+      (∀ i : Fin 3, (ε * ω ^ 2 + dot3 k k) * B i = 0) := by
+  have hFar' : cross3 k E = fun i => ω * B i := by
+    funext i; linear_combination hFar i
+  have hAmp' : cross3 k B = fun i => ε * ω * E i := by
+    funext i; linear_combination hAmp i
+  have hEcc := cross3_cross3 k E hdivE
+  have hBcc := cross3_cross3 k B hdivB
+  have hEwave : cross3 k (cross3 k E) = fun i => ε * ω ^ 2 * E i := by
+    rw [hFar']
+    rw [show (fun i : Fin 3 => ω * B i) = fun i => ω * B i from rfl]
+    rw [show cross3 k (fun i => ω * B i) = fun i => ω * cross3 k B i by
+      simpa using cross3_smul k ω B]
+    rw [hAmp']
+    funext i; ring
+  have hBwave : cross3 k (cross3 k B) = fun i => ε * ω ^ 2 * B i := by
+    rw [hAmp']
+    rw [show cross3 k (fun i => ε * ω * E i) = fun i => (ε * ω) * cross3 k E i by
+      have := cross3_smul k (ε * ω) E
+      simpa using this]
+    rw [hFar']
+    funext i; ring
+  constructor
+  · intro i
+    have h1 := congrFun hEcc i
+    have h2 := congrFun hEwave i
+    have he : -dot3 k k * E i = ε * ω ^ 2 * E i := h1.symm.trans h2
+    linear_combination -he
+  · intro i
+    have h1 := congrFun hBcc i
+    have h2 := congrFun hBwave i
+    have he : -dot3 k k * B i = ε * ω ^ 2 * B i := h1.symm.trans h2
+    linear_combination -he
+
+lemma dot3_cast_eq (k : Fin 3 → ℝ) :
+    dot3 (fun i => (k i : ℂ)) (fun i => (k i : ℂ)) =
+      ((∑ i : Fin 3, k i ^ 2 : ℝ) : ℂ) := by
+  simp [dot3, Fin.sum_univ_three]
+  ring
+
+/-- **Real-time source-free plane wave test.**  With the Lorentzian sign
+`ε = -1` (the `LorentzianWickSign` premise), a nonzero source-free plane wave
+has `ω² = |k|²`: it obeys the wave equation at the substrate light speed `1`.
+The Euclidean sign has no nonzero real-frequency source-free mode. -/
+theorem lorentzian_plane_wave_light_speed (ω : ℝ) (k : Fin 3 → ℝ)
+    (E B : Fin 3 → ℂ)
+    (hdivE : dot3 (fun i => (k i : ℂ)) E = 0)
+    (hdivB : dot3 (fun i => (k i : ℂ)) B = 0)
+    (hFar : ∀ i : Fin 3,
+      cross3 (fun j => (k j : ℂ)) E i - (ω : ℂ) * B i = 0)
+    (hAmp : ∀ i : Fin 3,
+      cross3 (fun j => (k j : ℂ)) B i - (-1 : ℂ) * (ω : ℂ) * E i = 0)
+    (hE : ∃ i : Fin 3, E i ≠ 0 ∨ B i ≠ 0) :
+    ω ^ 2 = ∑ i : Fin 3, k i ^ 2 := by
+  obtain ⟨dispE, dispB⟩ := source_free_plane_wave_dispersion (-1 : ℂ) (ω : ℂ)
+    (fun i => (k i : ℂ)) E B hdivE hdivB hFar hAmp
+  have hfac : ∀ (X : Fin 3 → ℂ), (∀ i, ((-1 : ℂ) * (ω : ℂ) ^ 2 +
+      dot3 (fun j => (k j : ℂ)) (fun j => (k j : ℂ))) * X i = 0) →
+      ∀ i, X i ≠ 0 → (ω ^ 2 = ∑ i : Fin 3, k i ^ 2) := by
+    intro X hX i hi
+    have h0 := hX i
+    have h0' : (dot3 (fun j => (k j : ℂ)) (fun j => (k j : ℂ)) - (ω : ℂ) ^ 2) *
+        X i = 0 := by
+      have he : ((-1 : ℂ) * (ω : ℂ) ^ 2 +
+          dot3 (fun j => (k j : ℂ)) (fun j => (k j : ℂ))) =
+          dot3 (fun j => (k j : ℂ)) (fun j => (k j : ℂ)) - (ω : ℂ) ^ 2 := by ring
+      rwa [he] at h0
+    have hf : dot3 (fun j => (k j : ℂ)) (fun j => (k j : ℂ)) - (ω : ℂ) ^ 2 = 0 := by
+      rcases mul_eq_zero.mp h0' with h | h
+      · exact h
+      · exact absurd h hi
+    rw [dot3_cast_eq] at hf
+    have hfr : (∑ j : Fin 3, k j ^ 2 : ℝ) - ω ^ 2 = 0 := by
+      exact_mod_cast hf
+    linarith
+  obtain ⟨i, hi⟩ := hE
+  rcases hi with hi | hi
+  · exact hfac E dispE i hi
+  · exact hfac B dispB i hi
+
+
+
+/-- **Euclidean source-free plane-wave dispersion.**  For the Euclidean sign
+`ε = 1`, a nonzero real-frequency source-free plane wave has `ω = 0` and
+`k = 0`; there is no propagating mode.  This is the signature test for the
+Euclidean action. -/
+theorem euclidean_plane_wave_no_propagation (ω : ℝ) (k : Fin 3 → ℝ)
+    (E B : Fin 3 → ℂ)
+    (hdivE : dot3 (fun i => (k i : ℂ)) E = 0)
+    (hdivB : dot3 (fun i => (k i : ℂ)) B = 0)
+    (hFar : ∀ i : Fin 3,
+      cross3 (fun j => (k j : ℂ)) E i - (ω : ℂ) * B i = 0)
+    (hAmp : ∀ i : Fin 3,
+      cross3 (fun j => (k j : ℂ)) B i - (1 : ℂ) * (ω : ℂ) * E i = 0)
+    (hE : ∃ i : Fin 3, E i ≠ 0 ∨ B i ≠ 0) :
+    ω = 0 ∧ ∀ i : Fin 3, k i = 0 := by
+  obtain ⟨dispE, dispB⟩ := source_free_plane_wave_dispersion (1 : ℂ) (ω : ℂ)
+    (fun i => (k i : ℂ)) E B hdivE hdivB hFar hAmp
+  have factor_zero : ∀ X : Fin 3 → ℂ,
+      (∀ i, ((1 : ℂ) * (ω : ℂ) ^ 2 +
+        dot3 (fun j => (k j : ℂ)) (fun j => (k j : ℂ))) * X i = 0) →
+      ∀ i, X i ≠ 0 → (ω = 0 ∧ ∀ j : Fin 3, k j = 0) := by
+    intro X hX i hi
+    have h0 := hX i
+    have h0' : (((ω ^ 2 + ∑ j : Fin 3, k j ^ 2 : ℝ) : ℂ)) * X i = 0 := by
+      rw [dot3_cast_eq] at h0
+      have he : ((1 : ℂ) * (ω : ℂ) ^ 2 +
+          ((∑ j : Fin 3, k j ^ 2 : ℝ) : ℂ)) =
+          (((ω ^ 2 + ∑ j : Fin 3, k j ^ 2 : ℝ) : ℂ)) := by push_cast; ring
+      rwa [he] at h0
+    have hR : ((ω ^ 2 + ∑ j : Fin 3, k j ^ 2 : ℝ) : ℂ) = 0 := by
+      rcases mul_eq_zero.mp h0' with h | h
+      · exact h
+      · exact absurd h hi
+    have hR' : ω ^ 2 + ∑ j : Fin 3, k j ^ 2 = 0 := by exact_mod_cast hR
+    have hsum_nonneg : 0 ≤ ∑ j : Fin 3, k j ^ 2 := by positivity
+    have hω2 : ω ^ 2 = 0 := by nlinarith [sq_nonneg ω]
+    have hsum0 : ∑ j : Fin 3, k j ^ 2 = 0 := by nlinarith
+    have hω : ω = 0 := by nlinarith [sq_nonneg ω]
+    refine ⟨hω, ?_⟩
+    intro j
+    have hk2 : k j ^ 2 = 0 := by
+      have hnonneg : ∀ j ∈ Finset.univ, 0 ≤ k j ^ 2 := fun j _ => sq_nonneg _
+      exact (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp hsum0 j (Finset.mem_univ _)
+    nlinarith [sq_nonneg (k j)]
+  obtain ⟨i, hi⟩ := hE
+  rcases hi with hi | hi
+  · exact factor_zero E dispE i hi
+  · exact factor_zero B dispB i hi
+
+/-- A real-time plane-wave phase `exp(i(k·x − ω t))`. -/
+def planeWavePhase (ω : ℝ) (k : Fin 3 → ℝ) (x : V4) : ℂ :=
+  Complex.exp (Complex.I * ((∑ j : Fin 3, (k j : ℂ) * (x (sp j) : ℂ)) -
+    (ω : ℂ) * (x 0 : ℂ)))
+
+/-- Momentum factor of `planeWavePhase` in direction `μ`. -/
+def phaseFactor (ω : ℝ) (k : Fin 3 → ℝ) : Fin 4 → ℂ
+  | 0 => -Complex.I * (ω : ℂ)
+  | 1 => Complex.I * (k 0 : ℂ)
+  | 2 => Complex.I * (k 1 : ℂ)
+  | 3 => Complex.I * (k 2 : ℂ)
+
+lemma phase_affine (ω : ℝ) (k : Fin 3 → ℝ) (μ : Fin 4) (x : V4) (t : ℝ) :
+    Complex.I * ((∑ j : Fin 3, (k j : ℂ) * ((x + t • basisV μ) (sp j) : ℂ)) -
+      (ω : ℂ) * ((x + t • basisV μ) 0 : ℂ)) =
+    Complex.I * ((∑ j : Fin 3, (k j : ℂ) * (x (sp j) : ℂ)) -
+      (ω : ℂ) * (x 0 : ℂ)) + (t : ℂ) * phaseFactor ω k μ := by
+  fin_cases μ <;> simp [phaseFactor, basisV, sp, Fin.sum_univ_three] <;> ring
+
+lemma hasDerivAt_planeWavePhase (ω : ℝ) (k : Fin 3 → ℝ) (μ : Fin 4) (x : V4) :
+    HasDerivAt (fun t : ℝ => planeWavePhase ω k (x + t • basisV μ))
+      (phaseFactor ω k μ * planeWavePhase ω k x) 0 := by
+  have hfun : (fun t : ℝ => planeWavePhase ω k (x + t • basisV μ)) =
+      fun t : ℝ => Complex.exp (Complex.I *
+        ((∑ j : Fin 3, (k j : ℂ) * (x (sp j) : ℂ)) -
+          (ω : ℂ) * (x 0 : ℂ)) + (t : ℂ) * phaseFactor ω k μ) := by
+    funext t; unfold planeWavePhase; rw [phase_affine]
+  rw [hfun]
+  have hlin : HasDerivAt (fun t : ℝ =>
+      Complex.I * ((∑ j : Fin 3, (k j : ℂ) * (x (sp j) : ℂ)) -
+        (ω : ℂ) * (x 0 : ℂ)) + (t : ℂ) * phaseFactor ω k μ)
+      (phaseFactor ω k μ) 0 := by
+    have ht : HasDerivAt (fun t : ℝ => (t : ℂ)) (1 : ℂ) 0 := by
+      change HasDerivAt (⇑Complex.ofRealCLM) (1 : ℂ) 0
+      exact Complex.ofRealCLM.hasDerivAt
+    have h1 : HasDerivAt (fun t : ℝ => (t : ℂ) * phaseFactor ω k μ)
+        (phaseFactor ω k μ) 0 := by
+      have := ht.mul_const (phaseFactor ω k μ)
+      simpa using this
+    exact h1.const_add _
+  have h := hlin.cexp
+  have hval : Complex.exp (Complex.I *
+      ((∑ j : Fin 3, (k j : ℂ) * (x (sp j) : ℂ)) -
+        (ω : ℂ) * (x 0 : ℂ)) + (0 : ℂ) * phaseFactor ω k μ) *
+        phaseFactor ω k μ =
+      phaseFactor ω k μ * planeWavePhase ω k x := by
+    unfold planeWavePhase
+    rw [show (0 : ℂ) * phaseFactor ω k μ = 0 by ring, add_zero, mul_comm]
+  simpa using h.congr_deriv hval
+
+/-- Directional derivative of a complex function along the `μ` coordinate. -/
+def dirDeriv (μ : Fin 4) (f : V4 → ℂ) (x : V4) : ℂ :=
+  deriv (fun t : ℝ => f (x + t • basisV μ)) 0
+
+lemma dirDeriv_planeWaveField (ω : ℝ) (k : Fin 3 → ℝ) (μ : Fin 4)
+    (A : ℂ) (x : V4) :
+    dirDeriv μ (fun y => A * planeWavePhase ω k y) x =
+      phaseFactor ω k μ * (A * planeWavePhase ω k x) := by
+  unfold dirDeriv
+  have h := (hasDerivAt_planeWavePhase ω k μ x).const_mul A
+  rw [h.deriv]
+  ring
+
+lemma dirDeriv2_planeWaveField (ω : ℝ) (k : Fin 3 → ℝ) (μ : Fin 4)
+    (A : ℂ) (x : V4) :
+    dirDeriv μ (dirDeriv μ (fun y => A * planeWavePhase ω k y)) x =
+      phaseFactor ω k μ ^ 2 * (A * planeWavePhase ω k x) := by
+  have hdir : dirDeriv μ (fun y => A * planeWavePhase ω k y) =
+      fun y => phaseFactor ω k μ * (A * planeWavePhase ω k y) := by
+    funext y
+    exact dirDeriv_planeWaveField ω k μ A y
+  rw [hdir]
+  have hfun : (fun y => phaseFactor ω k μ * (A * planeWavePhase ω k y)) =
+      fun y => (phaseFactor ω k μ * A) * planeWavePhase ω k y := by
+    funext y; ring
+  rw [hfun]
+  rw [dirDeriv_planeWaveField ω k μ (phaseFactor ω k μ * A) x]
+  ring
+
+/-- D'Alembert wave operator `∂₀² − ∑ᵢ ∂ᵢ²`. -/
+def waveOperator (f : V4 → ℂ) (x : V4) : ℂ :=
+  dirDeriv 0 (dirDeriv 0 f) x -
+    ∑ j : Fin 3, dirDeriv (sp j) (dirDeriv (sp j) f) x
+
+/-- Euclidean operator `∂₀² + ∑ᵢ ∂ᵢ²` (all four directions same sign). -/
+def euclideanWaveOperator (f : V4 → ℂ) (x : V4) : ℂ :=
+  dirDeriv 0 (dirDeriv 0 f) x +
+    ∑ j : Fin 3, dirDeriv (sp j) (dirDeriv (sp j) f) x
+
+lemma phaseFactor_sq_sp (ω : ℝ) (k : Fin 3 → ℝ) :
+    phaseFactor ω k 0 ^ 2 = -(ω : ℂ) ^ 2 ∧
+    phaseFactor ω k 1 ^ 2 = -(k 0 : ℂ) ^ 2 ∧
+    phaseFactor ω k 2 ^ 2 = -(k 1 : ℂ) ^ 2 ∧
+    phaseFactor ω k 3 ^ 2 = -(k 2 : ℂ) ^ 2 := by
+  have hI2 : Complex.I ^ 2 = -1 := by rw [sq, Complex.I_mul_I]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    simp [phaseFactor, mul_pow, hI2]
+
+lemma waveOperator_planeWave (ω : ℝ) (k : Fin 3 → ℝ) (A : ℂ) (x : V4) :
+    waveOperator (fun y => A * planeWavePhase ω k y) x =
+      (-(ω : ℂ) ^ 2 + ∑ j : Fin 3, (k j : ℂ) ^ 2) *
+        (A * planeWavePhase ω k x) := by
+  unfold waveOperator
+  rw [dirDeriv2_planeWaveField ω k 0 A x]
+  have hsum : (∑ j : Fin 3, dirDeriv (sp j)
+      (dirDeriv (sp j) (fun y => A * planeWavePhase ω k y)) x) =
+      ∑ j : Fin 3, (phaseFactor ω k (sp j) ^ 2 *
+        (A * planeWavePhase ω k x)) := by
+    apply Finset.sum_congr rfl
+    intro j _
+    exact dirDeriv2_planeWaveField ω k (sp j) A x
+  rw [hsum]
+  rw [show (∑ j : Fin 3, (phaseFactor ω k (sp j) ^ 2 *
+      (A * planeWavePhase ω k x))) =
+      (∑ j : Fin 3, phaseFactor ω k (sp j) ^ 2) *
+        (A * planeWavePhase ω k x) by rw [Finset.sum_mul]]
+  obtain ⟨h0, h1, h2, h3⟩ := phaseFactor_sq_sp ω k
+  simp only [Fin.sum_univ_three, sp, h0, h1, h2, h3]
+  ring
+
+lemma euclideanWaveOperator_planeWave (ω : ℝ) (k : Fin 3 → ℝ) (A : ℂ) (x : V4) :
+    euclideanWaveOperator (fun y => A * planeWavePhase ω k y) x =
+      (-(ω : ℂ) ^ 2 - ∑ j : Fin 3, (k j : ℂ) ^ 2) *
+        (A * planeWavePhase ω k x) := by
+  unfold euclideanWaveOperator
+  rw [dirDeriv2_planeWaveField ω k 0 A x]
+  have hsum : (∑ j : Fin 3, dirDeriv (sp j)
+      (dirDeriv (sp j) (fun y => A * planeWavePhase ω k y)) x) =
+      ∑ j : Fin 3, (phaseFactor ω k (sp j) ^ 2 *
+        (A * planeWavePhase ω k x)) := by
+    apply Finset.sum_congr rfl
+    intro j _
+    exact dirDeriv2_planeWaveField ω k (sp j) A x
+  rw [hsum]
+  rw [show (∑ j : Fin 3, (phaseFactor ω k (sp j) ^ 2 *
+      (A * planeWavePhase ω k x))) =
+      (∑ j : Fin 3, phaseFactor ω k (sp j) ^ 2) *
+        (A * planeWavePhase ω k x) by rw [Finset.sum_mul]]
+  obtain ⟨h0, h1, h2, h3⟩ := phaseFactor_sq_sp ω k
+  simp only [Fin.sum_univ_three, sp, h0, h1, h2, h3]
+  ring
+
+/-- A source-free plane wave satisfying the Lorentzian dispersion relation
+`ω² = |k|²` obeys the actual d'Alembert wave equation `(∂₀² − Δ)u = 0` at
+the substrate light speed `1`.  The Lorentzian sign is the missing
+`LorentzianWickSign` premise; the Euclidean operator has the opposite sign. -/
+theorem lorentzian_plane_wave_wave_equation (ω : ℝ) (k : Fin 3 → ℝ) (A : ℂ)
+    (hlight : ω ^ 2 = ∑ j : Fin 3, k j ^ 2) (x : V4) :
+    waveOperator (fun y => A * planeWavePhase ω k y) x = 0 := by
+  rw [waveOperator_planeWave]
+  have hcast : (ω : ℂ) ^ 2 = ∑ j : Fin 3, (k j : ℂ) ^ 2 := by
+    have h := congrArg (fun r : ℝ => (r : ℂ)) hlight
+    simpa [Complex.ofReal_pow, Complex.ofReal_sum, Fin.sum_univ_three] using h
+  rw [hcast]
+  ring
 end E8Action.MaxwellLattice
