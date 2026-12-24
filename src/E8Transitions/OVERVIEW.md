@@ -48,15 +48,25 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | Alike vacuum | `Alike.pattern_returns` | A state that repeats in space repeats in time, on a lattice without end. |
 | No growth without a record | `Alike.return_stops` | If the length factor returns with the state, a constant rate is zero. |
 | Exact repair forever | `Record.sites_used` | Repair against every disturbance uses one new site each tick: `t` sites after `t` ticks. |
-| Full lattice | `Record.no_free_site` | If every site holds a record, the next record needs a new site. |
 | Steady record | `Record.steady_rate_iff` | Each event leaves the same new volume `c` exactly when `H = c/3`. That is a constant `Λ = c²/3`. |
 | Full register | `Capacity.no_fresh_label_at_saturation`, `new_input_needs_extra_capacity` | A full register cannot take a new independent input and stay reversible. |
 | Kept history | `Capacity.retained_history_capacity`, `retained_binary_history_cells` | `m` starting bits and one new bit per tick for `t` ticks need at least `m + t` cells. |
 | Information adds | `Capacity.information_adds` | Independent cells add their information. |
 
+## A region of the world
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| Full site | `Region.full_stops` | A full site has no clock. It is a horizon. The vacuum has all its capacity free. |
+| Fixed number of sites | `Region.fixed_no_decay` | On a fixed lattice that is alike on some scale, nothing is lost for good. |
+| Decay adds sites | `Region.decay_adds_sites` | If one thing is lost for good, the number of sites in a region passes every bound. |
+| Least growth | `Region.ticks_bound` | `t` ticks without a repeat need about `log t` sites. |
+| Sign of `Λ` | `Region.lambda_nonneg` | Size without bound needs `Λ ≥ 0`. |
+
 The update never takes in anything new. An alike vacuum repeats exactly. A world in which one thing decays
 for good grows without bound. So growth of the record comes from differences between places and not from the
-vacuum alone. This is growth of cost. That it is growth of volume is the premise below.
+vacuum alone. If the world is alike on some large scale, a region cannot send its record away. The record then
+needs new sites, and space grows.
 
 ## Differences between places
 
@@ -68,7 +78,9 @@ vacuum alone. This is growth of cost. That it is growth of volume is the premise
 
 ## Premises
 
-- The start is the same at every site.
+- The start is the same at every site, or repeats on some large scale (`Region`).
+- A site has finitely many states.
+- Something decays for good.
 - Volume counts events (SCOPE, Events are counted, not named).
 - The rule at a site is linear in second differences. `E8Action.FreeFall` shows that a strong field at a site
   is then a ripple in falling names.

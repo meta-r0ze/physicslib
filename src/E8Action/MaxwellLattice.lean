@@ -173,6 +173,7 @@ lemma sum_shift_left (f : α → ℝ) (a : α) :
 def divOf (S : Fin 4 → Fin 4 → α → ℝ) (μ : Fin 4) (x : α) : ℝ :=
   ∑ ν : Fin 4, (S μ ν x - S μ ν (x - e ν))
 
+omit [Fintype α] in
 lemma plaquette_antisymm_sin (θ : Fin 4 → α → ℝ) (μ ν : Fin 4) (x : α) :
     Real.sin (plaquette e θ ν μ x) = - Real.sin (plaquette e θ μ ν x) := by
   rw [plaquette_antisymm, Real.sin_neg]
@@ -212,11 +213,13 @@ persistence (`TimeSign.sign_of_persistence`). -/
 def ampereSourceWithSign (s : ℝ) (θ : Fin 4 → α → ℝ) (i : Fin 3) (x : α) : ℝ :=
   s * dback (electric e θ i) (e 0) x + curlBback e θ i x
 
+omit [Fintype α] in
 lemma ampereSource_eq_sign_one (θ : Fin 4 → α → ℝ) (i : Fin 3) (x : α) :
     ampereSource e θ i x = ampereSourceWithSign e 1 θ i x := by
   unfold ampereSource ampereSourceWithSign
   ring
 
+omit [Fintype α] in
 lemma divF_zero (θ : Fin 4 → α → ℝ) (x : α) :
     divF e θ 0 x = gaussSource e θ x := by
   unfold divF divOf gaussSource dback
@@ -239,6 +242,7 @@ lemma divF_zero (θ : Fin 4 → α → ℝ) (x : α) :
   rw [h0, h1, h2, h3]
   ring
 
+omit [Fintype α] in
 /-- The spatial components of the lattice divergence are the Ampère expressions. -/
 lemma divF_spatial (θ : Fin 4 → α → ℝ) (i : Fin 3) (x : α) :
     divF e θ (sp i) x = ampereSource e θ i x := by
@@ -275,6 +279,7 @@ lemma sum_source_zero_of_divSin (θ j : Fin 4 → α → ℝ)
   rw [h]
   exact sum_divOf_eq_zero e (fun μ ν x => Real.sin (plaquette e θ μ ν x)) μ
 
+omit [Fintype α] in
 lemma divOf_backward_antisymm (S : Fin 4 → Fin 4 → α → ℝ)
     (hS : ∀ μ ν x, S ν μ x = - S μ ν x) (x : α) :
     (∑ μ : Fin 4, (divOf e S μ x - divOf e S μ (x - e μ))) = 0 := by
@@ -313,6 +318,7 @@ lemma divOf_backward_antisymm (S : Fin 4 → Fin 4 → α → ℝ)
         simp_rw [Finset.sum_neg_distrib]
   linarith
 
+omit [Fintype α] in
 lemma source_conserved_of_divF (θ j : Fin 4 → α → ℝ)
     (hloc : ∀ x μ, divF e θ μ x = j μ x) (x : α) :
     (∑ μ : Fin 4, (j μ x - j μ (x - e μ))) = 0 := by
@@ -324,6 +330,7 @@ lemma source_conserved_of_divF (θ j : Fin 4 → α → ℝ)
   exact divOf_backward_antisymm e (fun μ ν x => plaquette e θ μ ν x)
     (fun μ ν x => plaquette_antisymm e θ μ ν x) x
 
+omit [Fintype α] in
 lemma source_conserved_of_divSin (θ j : Fin 4 → α → ℝ)
     (hloc : ∀ x μ, divSin e θ μ x = j μ x) (x : α) :
     (∑ μ : Fin 4, (j μ x - j μ (x - e μ))) = 0 := by
@@ -385,7 +392,7 @@ def siteStep (e : Fin 4 → Site) (μ : Fin 4) (n : Site) : Site := n + e μ
 lemma siteCoord_add_unit (n : Site) (μ : Fin 4) :
     siteCoord (n + unitSite μ) = siteCoord n + basisV μ := by
   ext i
-  simp [siteCoord, unitSite, basisV, Pi.single_apply, add_comm]
+  simp [siteCoord, unitSite, basisV, Pi.single_apply]
 
 theorem smooth_plaquette_limit (a : Fin 4 → V4 → ℝ)
     (da : Fin 4 → V4 → V4 →L[ℝ] ℝ)
@@ -424,16 +431,6 @@ lemma hasDerivAt_along_line_gen {F : Type*} [NormedAddCommGroup F] [NormedSpace 
   have hf' : HasFDerivAt f (df x) (x + (0 : ℝ) • w) := by simpa using hf
   exact hf'.comp_hasDerivAt (0 : ℝ) hl
 
-lemma hasDerivAt_da_eval_along {a : V4 → ℝ}
-    {da : V4 → V4 →L[ℝ] ℝ} {dda : V4 →L[ℝ] (V4 →L[ℝ] ℝ)}
-    {x : V4} (ha : HasFDerivAt a (da x) x) (hda : HasFDerivAt da dda x)
-    (w v : V4) :
-    HasDerivAt (fun t : ℝ => da (x + t • w) v) (((dda w) v)) 0 := by
-  have hgen := hasDerivAt_along_line_gen da (fun _ => dda) hda (x := x) (w := w)
-  have hconst : HasDerivAt (fun _ : ℝ => v) (0 : V4) 0 := hasDerivAt_const 0 v
-  have hval := hgen.clm_apply hconst
-  simpa using hval
-
 def continuumPotential (a : Fin 4 → V4 → ℝ) (x : V4) : V4 →L[ℝ] ℝ :=
   ∑ ρ : Fin 4, (ContinuousLinearMap.proj ρ).smulRight (a ρ x)
 
@@ -464,7 +461,7 @@ lemma continuum_field_eq_fieldStrength (da : Fin 4 → V4 → V4 →L[ℝ] ℝ) 
     · simp
     · intro i hi hne; simp [hne]
     · intro h; exact absurd (Finset.mem_univ μ) h
-  simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smulRight_apply,
+  simp only [sum_apply, ContinuousLinearMap.smulRight_apply,
     ContinuousLinearMap.proj_apply]
   simp [hs1, hs2]
 
@@ -489,7 +486,7 @@ lemma continuum_bianchi (a : Fin 4 → V4 → ℝ)
   linarith
 
 /-- Directional derivative of the continuum field `F_{μν}` along a coordinate direction. -/
-def contFieldDeriv (da : Fin 4 → V4 → V4 →L[ℝ] ℝ)
+def contFieldDeriv (_da : Fin 4 → V4 → V4 →L[ℝ] ℝ)
     (dda : Fin 4 → V4 → (V4 →L[ℝ] (V4 →L[ℝ] ℝ)))
     (x : V4) (μ ν dir : Fin 4) : ℝ :=
   ((dda ν x) (basisV dir)) (basisV μ) - ((dda μ x) (basisV dir)) (basisV ν)
@@ -703,9 +700,9 @@ theorem continuum_wilson_density_limit (h : ℕ → ℝ) (θs : ℕ → Fin 4 �
         (1 - Real.cos ((h n) ^ 2 *
           (plaquette unitSite (θs n) μ ν 0 / (h n) ^ 2))) / (h n) ^ 4)
       atTop (𝓝 (∑ μ : Fin 4, ∑ ν : Fin 4, (F μ ν) ^ 2 / 2)) := by
-    apply tendsto_finset_sum
+    apply tendsto_finsetSum
     intro μ hμ
-    apply tendsto_finset_sum
+    apply tendsto_finsetSum
     intro ν hν
     exact hterm μ ν
   have hhalf := hsum.const_mul (1 / 2 : ℝ)
@@ -743,7 +740,7 @@ theorem continuum_wilson_density_limit (h : ℕ → ℝ) (θs : ℕ → Fin 4 �
     apply Finset.sum_congr rfl; intro ν hν
     ring
   rw [hlim_eq]
-  ring
+  ring_nf
 
 /-- Continuum specialization of the spatial Bianchi identity:
 `∂₁F₂₃ + ∂₂F₃₁ + ∂₃F₁₂ = 0` (no magnetic charge). -/
@@ -797,44 +794,6 @@ lemma taylor_line_gen {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   calc _ ≤ L * ‖w‖ ^ 2 * t * (t - 0) := this
     _ = _ := by ring
 
-lemma taylor_line_gen_abs {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (f : V4 → F) (df : V4 → V4 →L[ℝ] F) {x w : V4} {L t : ℝ}
-    (hf : ∀ y, HasFDerivAt f (df y) y) (hL0 : 0 ≤ L)
-    (hL : ∀ y, ‖y - x‖ ≤ |t| * ‖w‖ → ‖df y - df x‖ ≤ L * ‖y - x‖)
-    (ht : |t| ≤ 1) :
-    ‖f (x + t • w) - f x - t • df x w‖ ≤ L * ‖w‖ ^ 2 * |t| ^ 2 := by
-  let w' : V4 := if 0 ≤ t then w else -w
-  have hL' : ∀ y, ‖y - x‖ ≤ |t| * ‖w'‖ → ‖df y - df x‖ ≤ L * ‖y - x‖ := by
-    intro y hy
-    apply hL y
-    by_cases hsign : 0 ≤ t
-    · have hw : w' = w := by simp only [w', hsign, if_true]
-      simpa [hw] using hy
-    · have hw : w' = -w := by simp only [w', hsign, if_false]
-      simpa [hw, norm_neg] using hy
-  have hbound := taylor_line_gen f df hf hL0
-    (x := x) (w := w') hL' (t := |t|) (by linarith [abs_nonneg t])
-  by_cases hsign : 0 ≤ t
-  · have ht_eq : |t| = t := abs_of_nonneg hsign
-    have hw : w' = w := by simp only [w', hsign, if_true]
-    have hR : L * ‖w‖ ^ 2 * |t| ^ 2 = L * ‖w‖ ^ 2 * t ^ 2 := by rw [ht_eq]
-    rw [hw, ht_eq] at hbound
-    rw [hR]
-    exact hbound
-  · have hneg : t < 0 := lt_of_not_ge hsign
-    have hw : w' = -w := by simp only [w', hsign, if_false]
-    have ht_eq : |t| = -t := abs_of_neg hneg
-    rw [hw] at hbound
-    have h_eq : f (x + t • w) - f x - t • df x w =
-        f (x + |t| • (-w)) - f x - |t| • df x (-w) := by
-      rw [ht_eq]
-      simp only [neg_smul, map_neg, smul_neg]
-      abel
-    rw [h_eq]
-    have hb : ‖f (x + |t| • (-w)) - f x - |t| • df x (-w)‖ ≤
-        L * ‖-w‖ ^ 2 * |t| ^ 2 := hbound
-    simpa [norm_neg] using hb
-
 lemma second_taylor_line_nonneg {f : V4 → ℝ} {df : V4 → V4 →L[ℝ] ℝ}
     {ddf : V4 → V4 →L[ℝ] (V4 →L[ℝ] ℝ)}
     {x w : V4} {L t : ℝ}
@@ -842,7 +801,7 @@ lemma second_taylor_line_nonneg {f : V4 → ℝ} {df : V4 → V4 →L[ℝ] ℝ}
     (hdf : ∀ y, HasFDerivAt df (ddf y) y)
     (hL0 : 0 ≤ L)
     (hL : ∀ y, ‖y - x‖ ≤ t * ‖w‖ → ‖ddf y - ddf x‖ ≤ L * ‖y - x‖)
-    (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    (ht0 : 0 ≤ t) :
     |f (x + t • w) - f x - t * df x w - (t ^ 2 / 2) * ((ddf x w) w)| ≤
       L * ‖w‖ ^ 3 * t ^ 3 := by
   let C : ℝ := (ddf x w) w
@@ -914,8 +873,7 @@ lemma second_taylor_line {f : V4 → ℝ} {df : V4 → V4 →L[ℝ] ℝ}
     (hf : ∀ y, HasFDerivAt f (df y) y)
     (hdf : ∀ y, HasFDerivAt df (ddf y) y)
     (hL0 : 0 ≤ L)
-    (hL : ∀ y, ‖y - x‖ ≤ |t| * ‖w‖ → ‖ddf y - ddf x‖ ≤ L * ‖y - x‖)
-    (ht : |t| ≤ 1) :
+    (hL : ∀ y, ‖y - x‖ ≤ |t| * ‖w‖ → ‖ddf y - ddf x‖ ≤ L * ‖y - x‖) :
     |f (x + t • w) - f x - t * df x w - (t ^ 2 / 2) * ((ddf x w) w)| ≤
       L * ‖w‖ ^ 3 * |t| ^ 3 := by
   let w' : V4 := if 0 ≤ t then w else -w
@@ -923,20 +881,20 @@ lemma second_taylor_line {f : V4 → ℝ} {df : V4 → V4 →L[ℝ] ℝ}
     intro y hy
     apply hL y
     by_cases hsign : 0 ≤ t
-    · have hw : w' = w := by simp only [w', hsign, if_true]
+    · have hw : w' = w := by simp only [w', hsign, ite_true]
       simpa [hw] using hy
-    · have hw : w' = -w := by simp only [w', hsign, if_false]
+    · have hw : w' = -w := by simp only [w', hsign, ite_false]
       simpa [hw, norm_neg] using hy
-  have hb := second_taylor_line_nonneg hf hdf hL0 hL' (abs_nonneg t) ht (x := x) (w := w')
+  have hb := second_taylor_line_nonneg hf hdf hL0 hL' (abs_nonneg t) (x := x) (w := w')
   by_cases hsign : 0 ≤ t
   · have ht_eq : |t| = t := abs_of_nonneg hsign
-    have hw : w' = w := by simp only [w', hsign, if_true]
+    have hw : w' = w := by simp only [w', hsign, ite_true]
     have hR : L * ‖w‖ ^ 3 * |t| ^ 3 = L * ‖w‖ ^ 3 * t ^ 3 := by rw [ht_eq]
     rw [hw, ht_eq] at hb
     rw [hR]
     exact hb
   · have hneg : t < 0 := lt_of_not_ge hsign
-    have hw : w' = -w := by simp only [w', hsign, if_false]
+    have hw : w' = -w := by simp only [w', hsign, ite_false]
     have ht_eq : |t| = -t := abs_of_neg hneg
     rw [hw] at hb
     have h_eq : f (x + t • w) - f x - t * df x w - (t ^ 2 / 2) * ((ddf x w) w) =
@@ -991,7 +949,7 @@ lemma abs_taylorRem_le {a : Fin 4 → V4 → ℝ} {da : Fin 4 → V4 → V4 →L
     simpa using hLip ρ y hy2
   have hres := second_taylor_line (f := a ρ) (df := da ρ) (ddf := dda ρ)
     (x := 0) (w := w) (L := L) (t := h)
-    (fun y => ha ρ y) (fun y => hda ρ y) hL0 hL hh
+    (fun y => ha ρ y) (fun y => hda ρ y) hL0 hL
   simpa [taylorRem, zero_add] using hres
 
 lemma plaquette_zero_difference (a : Fin 4 → V4 → ℝ)
@@ -1011,11 +969,10 @@ lemma plaquette_zero_difference (a : Fin 4 → V4 → ℝ)
   have hsym := second_derivative_symmetric (f := a ν) (f' := da ν) (f'' := dda ν 0)
     (fun y => ha ν y) (hda ν 0) (basisV μ) (basisV ν)
   unfold plaquette smoothPhase
-  simp only [siteCoord_zero, siteCoord_unit, siteCoord_add_unit, siteCoord_neg_unit]
-  simp only [smul_zero, smul_add, smul_sub, smul_neg, zero_add]
+  simp only [siteCoord_zero, siteCoord_add_unit, siteCoord_neg_unit]
+  simp only [smul_zero, smul_add, smul_neg, zero_add]
   simp only [taylorRem, contFieldDeriv]
-  simp only [smul_neg, smul_sub, smul_add, map_neg, map_sub,
-    ContinuousLinearMap.sub_apply, ContinuousLinearMap.neg_apply]
+  simp only [smul_neg, smul_sub, map_neg, map_sub, sub_apply, neg_apply]
   ring_nf
   rw [hsym]
   ring

@@ -2,11 +2,13 @@
 
 Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
 
-1. **Is growth of the record growth of volume?** PM settles when the record grows: never for an alike vacuum
-   (`Alike.pattern_returns`), always once a part decays for good (`PersistenceMechanics.Growth.decay_grows`).
-   A lattice without end already has room for the record. Show whether the filled lattice places new records
-   on free sites, or has none free and adds sites (`Record.no_free_site`).
-2. **The size of `Λ`.** A price per cell cannot set it (`Growth.vacuum_price_drops`). If the length factor is
+1. **How fast must space grow?** `Region.decay_adds_sites` forces growth without bound, but only as `log t`
+   (`Region.ticks_bound`). Count what a region must keep. A full history needs new storage every tick
+   (`Capacity.retained_binary_history_cells`), and a lasting decay hands one new slot per tick to its products
+   (`E8Action.Execution.HandoffUpdate`). Show how much of this the products carry, and how much needs new sites.
+   Also derive that something decays for good.
+2. **The size of `Λ`.** Its sign is settled: `Λ ≥ 0` (`Region.lambda_nonneg`). A price per cell cannot set it
+   (`Growth.vacuum_price_drops`). If the length factor is
    part of the vacuum state, an alike vacuum has `Λ = 0` (`Alike.return_stops`). Records left by matter thin
    out as matter does, so they give no constant. What is left is a vacuum that is not exactly alike: derive
    the new volume per event `c`, with `Λ = c²/3` (`Record.steady_rate_iff`). A lead: an average over `N`

@@ -5,6 +5,7 @@ import E8Transitions.Waves
 import E8Transitions.Shares
 import E8Transitions.Capacity
 import E8Transitions.Record
+import E8Transitions.Region
 import E8Transitions.Differences
 
 /-! E8Transitions: how the substrate as a whole changes. Particles and hadrons decay. The vacuum has

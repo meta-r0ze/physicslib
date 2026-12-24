@@ -10,7 +10,6 @@ growth costs on a lattice.
 
 * `sites_used`: a site kept exact forever against every disturbance uses one site never used before, every
   tick. After `t` ticks it has used exactly `t`.
-* `no_free_site`: if every site already holds a record, the next record needs a new site.
 * `steady_rate_iff`: if each event leaves the volume `c`, then `H = c/3` for all time, and conversely.
 
 **Premise:** volume counts events (SCOPE), so `n` new sites are `n` units of new volume.
@@ -34,12 +33,6 @@ theorem sites_used {X A : Type*} [DecidableEq X] (o : X) (e : Equiv.Perm X) (r d
   · exact (key m n hl he).elim
   · exact hl
   · exact (key n m hl he.symm).elim
-
-/-- **A full lattice has no free site.** `C` kept records and one more do not fit in `C` sites. -/
-theorem no_free_site {C sites : ℕ} (place : Fin (C + 1) → Fin sites)
-    (keep : Function.Injective place) : C < sites := by
-  have := Fintype.card_le_of_injective place keep
-  simpa using this
 
 /-- **A steady record is a steady rate.** Volume counts events, so a volume `a³` holds `a³` events in a unit
 of time. Each event leaves the volume `c` exactly when `a'/a = c/3`. -/
