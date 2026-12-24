@@ -12,6 +12,7 @@ import E8Transitions.Insert
 import E8Transitions.Protocol
 import E8Transitions.Shift
 import E8Transitions.Hole
+import E8Transitions.EmptyStates
 import E8Transitions.NewSite
 
 /-! E8Transitions: how the substrate as a whole changes. Particles and hadrons decay. The vacuum has

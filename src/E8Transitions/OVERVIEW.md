@@ -154,6 +154,17 @@ Light on the reference walk (`E8Action.LightShare`): directions move and a load 
 So a hole is a difference from the reference, as a load is. New nodes are read only as a greater distance between loads.
 In empty space the state before and after is the same state, so there is no event to pay for.
 
+## The states of an empty site
+
+Empty space favours a new site only if an empty site has more than one state (`PersistenceMechanics.Room.one_more_site`).
+
+| Part | Theorem | States for each further site |
+| --- | --- | --- |
+| Reference | `EmptyStates.reference_shared` | None. A connected region shares one value. |
+| Clock | `E8Action.ClockRing.clockReading` | None. The reading is a function of the address. |
+| Idle carriers | `EmptyStates.still_count`, `one_more`, `idle_unread` | `|A|⁴`. The reference update moves four of eight carriers and cannot read the other four. |
+| Refresh pattern | `EmptyStates.gap_words`, `gap_word_read` | Open. 11 idle slots among 32 services give 129024480 patterns. They can be read. No update law is known. |
+
 ## Differences between places
 
 | Result | Theorem | Meaning |

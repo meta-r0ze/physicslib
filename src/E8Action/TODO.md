@@ -1,5 +1,9 @@
 # E8Action — open work
 
+- **Idle carriers of the reference update.** `NativeCarrierProtocol.lookup` moves the carriers of two axes and fixes those of the other two by
+  definition. Closure names no axis. Find the update that serves all four axes alike. Test whether the two idle axes carry the two transverse
+  directions of the next item.
+
 - **Loaded transverse mode.** Derive a refresh on gauge links whose field readout transports both transverse polarizations. Test a local occupied service against the unloaded dispersion and identify any hold, exchange or transmission.
 
 - **Real-time Maxwell.** `TimeSign` derives the sign of time, given that the field equation is the rule that moves the field forward. Derive that reading from the substrate's update (lead: `D4Dispersion`, which gets real-time energies from the D₄ symbol). Connect the lattice-continuum equations (`divSin_smooth_limit_c3`, `continuum_sourced_maxwell_smooth`, `substrate_sourced_variation_identity`) to timed receiver operations and the electric normalization in E8Constants.
