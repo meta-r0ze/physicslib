@@ -6,8 +6,9 @@ import E8Transitions.Relative
 Two nodes take the steps `r` and `s` of the least cost, and meet. The sum of the steps is kept.
 
 **They stay two.**
-* `kept_overlap`, `kept_rate`: if two steps of the least cost come out, they overlap as much as before. So the two nodes part as fast as
-  before. Only the direction can change.
+* `kept_overlap`, `kept_rate`: if two steps of the least cost come out, they overlap as much as before. So the relative step has the same norm
+  in E8. Its direction can change. In space the same holds if ticks go in and come out (`Space.rate_kept`), but not for every forward
+  message (`Space.rate_can_change`).
 * `never_in_step`: so two nodes that are out of step never fall in step by themselves.
 * `in_step_price`: if they do fall in step, a third message carries the difference away, and at least one more minimum is paid. A record is
   this event: `TickRecord.the_record`.
@@ -18,8 +19,9 @@ Two nodes take the steps `r` and `s` of the least cost, and meet. The sum of the
 * `spacetime_never_fuses`: two ticks in spacetime never overlap by `-1`.
 * `fuse_needs_bridge`: if two ticks join, at least one of them is a step across both D₄s.
 
-So nodes that step in spacetime alone and are out of step go on parting, whatever they meet among themselves. A step across both D₄s can
-join two nodes, and then they stay together.
+So two nodes that step in spacetime alone never join, and a meeting leaves their relative step as large as it was. This does not say that their
+distance goes on growing: a turn can bring them back (`Space.swing_returns`). A step across both D₄s can join two nodes. To part them again
+costs at least one minimum.
 
 **Premises:** those of `Relative`. A meeting keeps the sum of the steps. Two nodes that join count as one.
 **Not derived:** which nodes meet, and that nodes which can join do.

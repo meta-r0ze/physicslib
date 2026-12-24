@@ -11,9 +11,11 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | What does growth do to space? | `3H² = ρ + Λ`, with one constant `Λ` | `Growth.expansion_law` |
 | What wins as it grows? | The part that thins slowest | `Shares.slowest_wins` |
 | What is E8? | The pattern that the differences between persisting nodes follow. It is fixed. It is not a thing that nodes sit on | `E8Substrate.Main.persistence_selects`, `Relative` |
-| What grows? | The difference between nodes that take different steps | `Relative.apart`, `scaling` |
+| What grows? | In E8, the difference between nodes that take different steps and keep them | `Relative.apart`, `scaling` |
+| What grows in space? | The distance between nodes whose steps differ in space, while they keep them. Some differences grow in E8 only | `Space.scaling_in_space`, `hidden_growth` |
+| How fast can space grow? | By at most two hops for each tick. So never faster than in proportion to time for good | `Space.spread`, `no_faster` |
 | Who pays? | Nobody. The steps cost the same at every tick | `Relative.ticks_part` |
-| Can a meeting stop it? | Not if the nodes stay two. They part as fast as before | `Meeting.kept_rate`, `never_in_step` |
+| Can a meeting stop it? | A meeting of two ticks keeps the size of the relative step. It can turn it, so the distance can shrink | `Meeting.kept_rate`, `Space.rate_kept`, `swing_returns` |
 | Can two nodes stay together? | Yes, if they join. This gives back one minimum and needs a step across both D₄s | `Meeting.fuse_iff`, `fuse_needs_bridge` |
 | Can exact, alike empty space pick a place to act? | No | `Alike.no_single_place` |
 | How large is `Λ`? | Open. `Λ ≥ 0` | `Region.lambda_nonneg` |
@@ -29,10 +31,34 @@ is their difference.
 | In step | `Relative.together` | The state repeats at every tick. |
 | Out of step | `Relative.apart`, `ticks_part` | The difference never comes back and grows without bound. The steps cost the same at every tick. |
 | At rest | `Relative.rest_parts` | The two halves of rest part to opposite sides in space. |
-| Hubble's law | `Relative.scaling`, `distance` | Nodes that start together and keep their steps part in proportion to their distance. The rate falls as `1/n`. |
+| All alike | `Relative.scaling`, `distance` | Nodes that start together and keep their steps part in proportion to their difference. The rate falls as `1/n`. |
 
 This growth adds no node, and no step pays for it. The cost that grows is the cost of the configuration. The cost of the messages is kept.
 These are two different costs (SCOPE, Growth inventory and balance).
+
+## In three directions
+
+The norm in E8 is not the distance in space. Space is what the twelve slice roots see.
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| Three directions | `Space.axis_right`, `axis_ticks`, `space_points` | The slice roots span three directions. One hop is the step of a spacetime tick. The places are the points whose three numbers are all even or all odd. |
+| No root preferred | `Space.slice_metric` | The squares of the twelve overlaps add up to the squared distance, eight times over. |
+| Invisible | `Space.invisible_iff`, `clock_invisible` | Both clock vectors, the tick count and the internal D₄ do not show in space. |
+| Never more than E8 | `Space.far_le` | The distance in space is at most the distance in E8. |
+| Hidden pairs | `Space.hidden_pair`, `hidden_growth` | The 22 ticks give 11 steps in space. Two ticks with one step differ by the clock vector `cu`. Such nodes part without bound in E8 and never in space. |
+| Hubble's law | `Space.scaling_in_space` | Nodes that start together and keep their steps part in space in proportion to their distance. |
+| Kept in a meeting | `Space.charge`, `rate_kept` | One address reads the squared step in space of each tick, so its sum is kept. Ticks in and ticks out keep the rate of parting in space. |
+| Not kept for others | `Space.rate_can_change` | Other forward messages of the least cost can change it. |
+| Kept rate, bounded distance | `Space.swing_returns` | Two nodes that exchange steps at each tick return after two. This obeys PM. |
+| Met once | `Space.contact_once` | Nodes that part from one place and keep their steps do not meet there again. |
+| Speed limit | `Space.one_hop`, `reach`, `rate_limit` | A forward message of the least cost moves at most one hop. |
+| Spread | `Space.spread`, `spread_reached`, `no_faster` | After `n` ticks a finite collection is at most `D + 2n` hops wide, whatever turns and meetings there are. Two opposite ticks reach this. |
+| Jumps | `Space.jump` | The rate can go from nothing to the most in one tick. The limit is on the distance and the rate, not on the change of the rate. |
+
+Growth faster than in proportion to time, for good, needs one of these to fail: the collection is finite and fixed, each step is one forward
+message of the least cost for each tick (`tickless_faster`), the clock is shared, and the measure of space does not change. `Growth.expansion_law`
+changes the last one.
 
 ## Meetings
 
@@ -47,12 +73,13 @@ Two nodes take the steps `r` and `s` and meet. The sum of the steps is kept.
 
 | Result | Theorem | Meaning |
 | --- | --- | --- |
-| Nothing slows them | `Meeting.kept_overlap`, `kept_rate` | If two come out, they part as fast as before. |
+| The relative step keeps its size | `Meeting.kept_overlap`, `kept_rate` | If two come out, their relative step has the same norm in E8. It can turn. |
 | Not in step by themselves | `Meeting.never_in_step`, `in_step_price` | To fall in step, a third message has to carry the difference away, and at least one minimum is paid. |
 | Who can join | `Meeting.spacetime_never_fuses`, `fuse_needs_bridge` | Steps in spacetime alone never join. One of the two has to be a step across both D₄s. |
 | Joined nodes stay joined | `Splitting.minimum_whole` | The joined step has the least cost, so it costs at least one minimum to part them. |
 
-So nodes that step in spacetime alone go on parting. Nodes with a step across both D₄s can join and stay together.
+So nodes that step in spacetime alone never join. Whether their distance goes on growing depends on how meetings turn their steps. Nodes with a
+step across both D₄s can join and stay together.
 
 ## The six pillars
 
@@ -229,6 +256,7 @@ The two-minimum equal-input meeting has only the original two minimum outputs.
 
 ## Premises
 
+- The distance in space is what the slice roots of the clock-aligned D₄ see (`Space`).
 - Only differences are states. A step costs its norm. Nodes keep their steps between meetings (`Relative`).
 - A meeting keeps the sum of the steps. Two nodes that join count as one (`Meeting`).
 - A third message that meets a split falls in step with the end it overlaps (`SplitRecord`).

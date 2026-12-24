@@ -15,6 +15,7 @@ import E8Transitions.TickRecord
 import E8Transitions.RestTicks
 import E8Transitions.Relative
 import E8Transitions.Meeting
+import E8Transitions.Space
 
 /-! E8Transitions: how the substrate as a whole changes. Particles and hadrons decay. The vacuum has
 nothing cheaper to decay to, so its transition is growth. -/

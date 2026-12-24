@@ -19,9 +19,13 @@ Let one node take the step `r` each tick and the other the step `s`.
   So what grows is not time, and no step pays for it.
 * `rest_parts`: the two halves of a node at rest part in this way, to opposite sides in space.
 * `scaling`: let any number of nodes start together and keep their steps. After `n` ticks every difference is `n` times the difference of
-  the steps. So all distances grow by the same factor, and the farther two nodes are, the faster they part. This is Hubble's law.
+  the steps. So all differences grow by the same factor, and the farther two nodes are, the faster they part. `Space.scaling_in_space` reads
+  this in space, where it is Hubble's law.
 
 Here nothing is added to E8, no node is added, and nobody has to pay for growth. The rate falls as `1/n`. It is not a constant rate.
+
+**The cost of a difference is its norm in E8. It is not the distance in space.** Two different ticks can part without bound in E8 and stay at
+the same place in space (`Space.hidden_growth`).
 
 **Premise:** nodes keep their steps. **Not derived:** that they start together, which steps they take, and what a meeting does.
 -/
