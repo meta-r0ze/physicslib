@@ -24,7 +24,7 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | Must anything grow? | No. Two nodes at one place can exchange their labels for ever, and all rules hold | `Still.still_world`, `still_persists` |
 | What is the weakest start for growth? | Two nodes that differ in one step in space. PM permits it and does not force it | `Still.lasting_iff` |
 | Which start prefers no direction? | One that stands still, or one that opens in three dimensions. The least such frame is the tetrahedron | `Still.still_or_open`, `Seed.least_frame` |
-| Can one message open space? | Its parts can. The sum alone fixes the tetrahedron. Only a seed of cost `20` can open without a choice. The routing that does it is not derived | `Seed.seed_opens`, `Opening.needs_dear`, `dear_opens` |
+| Can one message open space? | Its parts can. The sum alone fixes the tetrahedron. Only a seed of cost `20` can open without a choice. The routing is forced if the differences of the four are the whole state | `Seed.seed_opens`, `Opening.needs_dear`, `OwnRoute.forced_iff` |
 | Can the growth speed up? | The mean length can bend up. It never beats proportion to time for good | `Quadratic.bend`, `length_bound` |
 | Can one node become two? | Not from one tick, and not by the known updates. A stored tick can be used up for it, once | `Birth.one_stays_one`, `native_cannot_copy`, `free_birth` |
 | Does PM force more nodes? | No. A finite closed world with enough Margin lasts for ever | `Birth.closed_world` |
@@ -274,7 +274,34 @@ The kept number is the number of occupied **cells** (a site and a label). The nu
 | Three ticks with root events between | Four, at any four places with the sum zero | `four_places`, `tetrahedron_reached` |
 | A packet hop | One | `packet_together` |
 
-The four ticks of a seed of cost `20` are four carriers of one spinor class, at right angles (`Opening.channel`, `one_register`). The label-dependent routing of the machine is for the vector class. **Open:** the routing by which each spinor carrier goes along its own place (`Opening.own_step`), or a derived program for the vector class. And what makes a parted channel a record that lasts.
+The four ticks of a seed of cost `20` are four carriers of one spinor class, at right angles (`Opening.channel`, `one_register`). The label-dependent routing of the machine is for the vector class.
+
+### Where does a spinor carrier go?
+
+| Question | Answer | Theorem |
+| --- | --- | --- |
+| Which forward ticks do the symmetries of a carrier keep? | Those that stand still and those along its own place. The opposite way is not forward | `OwnRoute.own_or_still`, `never_back` |
+| Which rules prefer no corner? | All four stand still, or all four go their own way, each with one of two labels | `rules`, `both_rules` |
+| Does a forward clock mean a step in space? | No | `stay_facts` |
+| When is the step forced? | If the differences of the four are the whole state. To stand still changes none of them, and Causality fails | `forced_iff`, `still_in_step` |
+| Does triality give the routing? | No. Programs of the vector class send opposites to one site, and no relabelling keeps the clock | `not_relabelled`, `relabel_breaks_clock` |
+| What does the step do? | One site becomes four, and the start site is empty. The inverse brings them back | `opens`, `opens_back` |
+
+### All six frames at once
+
+| Question | Answer | Theorem |
+| --- | --- | --- |
+| Is there a state that prefers none of the six? | Yes, with one tick at each corner in each of them | `CoherentOpening.normal`, `kept`, `one_each` |
+| What keeps the six apart? | The labels of the ticks. Six levels at least, and three labels hold them | `six_levels`, `three_labels` |
+| Can the known events make it from one frame? | No gate that permutes the six can | `cannot_reach` |
+| Can space tell them apart? | No. The cost of a difference in E8 can | `space_blind`, `cost_sees` |
+
+| Seed | Needs | Does not need |
+| --- | --- | --- |
+| Cost `12` | An entangled state of the labels at the start, or a coherent opening. It has to be kept | A label |
+| Cost `20` | One label, which is one bit | Coherence |
+
+**Open:** why the four channels of a seed are at one site at the start, and what makes a parted channel a record that lasts.
 
 ## What the spreading law says by itself
 

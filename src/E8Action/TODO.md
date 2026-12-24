@@ -1,7 +1,7 @@
 # E8Action — open work
 
 - **Idle carriers of the reference update.** `NativeCarrierProtocol.lookup` moves the carriers of two axes and fixes those of the other two by
-  definition. Closure names no axis. Find the update that serves all four axes alike. Test whether the two idle axes carry the two transverse
+  definition. Closure names no axis. One candidate: each carrier goes along its own place (`E8Transitions.OwnRoute.vector_own`). It serves the three axes of space alike and leaves the axis of rest. Find the update that serves all four axes alike. Test whether the two idle axes carry the two transverse
   directions of the next item.
 
 - **The update of a link.** The machine moves carriers through links and keeps the links as controls. Two tries to get the update of the links did not close it.

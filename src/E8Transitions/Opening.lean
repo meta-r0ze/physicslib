@@ -40,7 +40,7 @@ A seed prefers no direction (`Seed.keeps_direction`). Closure asks for an update
 **The four channels.** `channel`: the part of a corner tick in the spacetime D₄ is a carrier of the machine, a minimal vector of a spinor class. Its four numbers are the place and the overlap with `rest`.
 * `one_register`: the two labels are the two spinor classes. The four ticks of one label are four carriers of one class, at right angles to each other. So a seed of cost `20` fits in one register of eight cells. `two_registers`: one of cost `12` needs two.
 * All four have the same internal part (`same_inside`). So they differ by the spacetime carrier alone.
-* **The routing that is missing**: `own_step`. Each spinor carrier goes along its own place. It is a permutation of the cells, it copies nothing, and it brings four channels at one site to four sites in one tick. The machine has a label-dependent routing for the vector class only (`SiteSeparation`), and there it needs a supplied program.
+* **The routing**: `own_step`. `E8Transitions.OwnRoute` says when it is forced. Each spinor carrier goes along its own place. It is a permutation of the cells, it copies nothing, and it brings four channels at one site to four sites in one tick. The machine has a label-dependent routing for the vector class only (`SiteSeparation`), and there it needs a supplied program.
 -/
 
 noncomputable section
@@ -281,7 +281,7 @@ theorem two_registers : ∀ L ∈ frames, L.sum = seed → plus L = 2 := by deci
 /-- **The internal part is the same** for ticks of one label: they do not differ for any root of the internal D₄. -/
 theorem same_inside : ∀ r ∈ Volume.four, ∀ s ∈ Volume.four, ∀ d ∈ internalRoots, pairing r d = pairing s d := by decide +kernel
 
-/-- **The routing that is missing.** Each carrier goes along its own place. -/
+/-- **The routing.** Each carrier goes along its own place. -/
 def own_step {X : Type*} [AddCommGroup X] (c : Fin 3) (go : (Fin 4 → ℤ) → X) : Equiv.Perm (X × CarrierEvents.Carrier c) where
   toFun p := (p.1 + go (CarrierEvents.vector p.2), p.2)
   invFun p := (p.1 - go (CarrierEvents.vector p.2), p.2)

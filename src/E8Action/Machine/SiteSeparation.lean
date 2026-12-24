@@ -16,6 +16,7 @@ A **cell** is a site with a carrier label. A **site** is occupied if one of its 
 
 **With root events between the ticks the groups open.** The simple roots of `CarrierWeyl` permute the labels at each site. Together they exchange the four axes.
 * `four_places`: let four channels at one site lie on the four axes. Three ticks and six root events bring them to four sites, displaced by any four vectors with the sum zero. The corners of a tetrahedron are such vectors (`tetrahedron_reached`). **So the machine can separate four channels, and it copies nothing.**
+* `opposite_together`: a label and its opposite (`2e` and `-2e`) always go to one site, for each program. So the machine never sends opposite carriers opposite ways.
 * The neighbour permutation of each tick and the order of the events are a supplied program. The reference protocol has one neighbour permutation and no such program.
 
 **Other classes.** `packet_together`: in a packet hop (`NativePacketRouting`) all eight labels of a site go to one site. So it keeps the number of occupied sites. Label-dependent routing is there for the vector class only.
@@ -246,6 +247,27 @@ theorem four_places [AddCommGroup X] (o x : X) (v : Fin 4 → X) (z : ∑ k, v k
     rw [t2, a2, b2, t1 _ _ h3, c1, b1, a2, b2, t1 _ _ (by rw [e2]; exact h4), e2]
   · simp only [Fin.reduceFinMk, n, m]
     rw [t3, a3, b3, t3, c3, b2, a1, b0, t0 _ _ h5]
+
+/-- **Opposite labels stay together**, for each program. Ticks do not tell a label from its opposite, and root events keep opposites opposite. -/
+theorem opposite_together (w : List (Step X)) (x : X) (c : C) : play w (x, CarrierParity.antipode 0 c) = ((play w (x, c)).1, CarrierParity.antipode 0 (play w (x, c)).2) := by
+  have lab : (∀ i : Fin 2, CarrierParity.antipode 0 (ActualRootRepair.label (.inl i)) = ActualRootRepair.label (.inl (1 - i))) ∧ ∀ i : Fin 2, CarrierParity.antipode 0 (ActualRootRepair.label (.inr i)) = ActualRootRepair.label (.inr (1 - i)) := by decide +kernel
+  have idle : ∀ c : C, (∀ j, ActualRootRepair.label j ≠ c) → ∀ j, ActualRootRepair.label j ≠ CarrierParity.antipode 0 c := by decide +kernel
+  have rt : ∀ (j : Fin 4) (c : C), CarrierWeyl.simple 0 j (CarrierParity.antipode 0 c) = CarrierParity.antipode 0 (CarrierWeyl.simple 0 j c) := by decide +kernel
+  have one (t : Step X) (p : X × C) : act t (p.1, CarrierParity.antipode 0 p.2) = ((act t p).1, CarrierParity.antipode 0 (act t p).2) := by
+    obtain ⟨x, c⟩ := p
+    cases t with
+    | root j => exact Prod.ext rfl (rt j c)
+    | tick o e =>
+      change goes o e (x, CarrierParity.antipode 0 c) = ((goes o e (x, c)).1, CarrierParity.antipode 0 (goes o e (x, c)).2)
+      rcases kinds c with ⟨i, rfl, -⟩ | ⟨i, rfl, -⟩ | ⟨h, -⟩
+      · rw [lab.1, live_goes, live_goes]; by_cases z : e x = o <;> simp only [z, ite_true, ite_false, lab.1, lab.2]
+      · rw [lab.2, record_goes, record_goes]; by_cases z : e⁻¹ x = o <;> simp only [z, ite_true, ite_false, lab.1, lab.2]
+      · rw [idle_stays o e x c h, idle_stays o e x _ fun ⟨j, hj⟩ => idle c (fun j hj => h ⟨j, hj⟩) j hj]
+  induction w generalizing x c with
+  | nil => rfl
+  | cons t w ih =>
+    change play w (act t (x, CarrierParity.antipode 0 c)) = _
+    rw [one t (x, c)]; exact ih _ _
 
 /-- The corners of a tetrahedron in a periodic cubic box. -/
 def corners : Fin 4 → Fin 3 → ZMod 7 := ![![-1, -1, -1], ![-1, 1, 1], ![1, -1, 1], ![1, 1, -1]]

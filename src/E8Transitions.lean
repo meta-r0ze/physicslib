@@ -29,6 +29,8 @@ import E8Transitions.Quadratic
 import E8Transitions.Still
 import E8Transitions.Release
 import E8Transitions.Opening
+import E8Transitions.OwnRoute
+import E8Transitions.CoherentOpening
 
 /-! E8Transitions: how the substrate as a whole changes. Particles and hadrons decay. The vacuum has
 nothing cheaper to decay to, so its transition is growth. -/
