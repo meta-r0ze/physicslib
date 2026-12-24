@@ -13,9 +13,9 @@ Six of the forward ticks lie in spacetime. No symmetry that keeps the clock pref
 * `rest_tips`: `rest` costs twice the least cost. So a node that stays where it is has, every two ticks, a free split into two nodes that
   go to opposite sides.
 
-`record_unpaid` counts one isolated copy. `pool_short` excludes even pooled payment
-from rest alone. `wide_funds` exhibits a balanced alternative with additional forward
-inputs. Neither determines the available inputs of the vacuum.
+**To fall in step with a tick costs one minimum** (`Meeting.in_step_price`).
+* `pool_short`: nodes at rest cannot pay it among themselves, however many they are.
+* `wide_funds`: two further ticks that join can pay it. Which steps are present is not derived.
 -/
 
 noncomputable section
@@ -50,16 +50,6 @@ theorem rest_still : (∀ d ∈ sliceRoots, pairing rest d = 0) ∧ pairing rest
 /-- **Rest is at the tipping point.** -/
 theorem rest_tips : pairing rest rest = 4 ∧ Nat.card {c // Half gram rest c} = 14 :=
   ⟨by decide +kernel, halves_card hyp_gram (by decide +kernel : B gram rest rest = 4)⟩
-
-/-- **Isolated shortfall.** A node at rest splits into `r` and `s` for exactly its own cost. A neighbour `p` that records `r` then
-costs one minimum more than it had. -/
-theorem record_unpaid {p r s : V} (hr : r ∈ spacetimeTicks) (hs : s ∈ spacetimeTicks) (hp : Tick p)
-    (h : B gram p r = 1) :
-    pairing r r + pairing s s + (pairing (p - r) (p - r) + pairing r r) = pairing rest rest + pairing p p + 2 := by
-  have tr := six.2 r hr
-  have ts := six.2 s hs
-  rw [(the_record hp tr h).2.1, rootList_roots r tr.1, rootList_roots s ts.1, rootList_roots p hp.1, rest_tips.1]
-  norm_num
 
 /-- Each message costs at least its projection against rest. The two exceptional
 points are the endpoints of the diameter from zero to rest. -/

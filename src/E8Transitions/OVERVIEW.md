@@ -10,43 +10,13 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | Can a growing world obey PM? | Yes, with one direction bit | `PersistenceMechanics.Turning` |
 | What does growth do to space? | `3H² = ρ + Λ`, with one constant `Λ` | `Growth.expansion_law` |
 | What wins as it grows? | The part that thins slowest | `Shares.slowest_wins` |
-| What grows? | Proposed observable on fixed E8, the number of occupied addresses | `Split` |
-| How does an address come into use? | A message of twice the least cost splits into two, for free, in 7 ways that are alike | `E8Substrate.Splitting.halves_card`, `alike` |
-| When are the two nodes definite? | Selecting the first end gives a product. An unordered record can leave entanglement | `Split.split_entangled`, `recorded_plain` |
-| Does free splitting go on? | A cost `E` bounds simultaneous nonzero messages by `E/2` | `Split.nodes_le` |
+| What is E8? | The pattern that the differences between persisting nodes follow. It is fixed. It is not a thing that nodes sit on | `E8Substrate.Main.persistence_selects`, `Relative` |
+| What grows? | The difference between nodes that take different steps | `Relative.apart`, `scaling` |
+| Who pays? | Nobody. The steps cost the same at every tick | `Relative.ticks_part` |
+| Can a meeting stop it? | Not if the nodes stay two. They part as fast as before | `Meeting.kept_rate`, `never_in_step` |
+| Can two nodes stay together? | Yes, if they join. This gives back one minimum and needs a step across both D₄s | `Meeting.fuse_iff`, `fuse_needs_bridge` |
 | Can exact, alike empty space pick a place to act? | No | `Alike.no_single_place` |
 | How large is `Λ`? | Open. `Λ ≥ 0` | `Region.lambda_nonneg` |
-
-## The six pillars: two systems
-
-The growing whole is one system. One split of a message is another: a transition, with its own six pillars
-(`PersistenceMechanics.DecayChannel`).
-
-The assignments below are candidate readings. `Turning.six_roles` gives abstract safeguards assuming strict size increase. It does not identify these operations.
-
-**The growing whole** persists and has the six roles, if its region may grow with it (`Turning.persists`, `six_roles`).
-
-| Requirement | Pillar | In the whole | Status |
-| --- | --- | --- | --- |
-| Finiteness | Capacity | The number of addresses in use. Unbounded size follows from strict increase (`Turning.leaves`) | Conditional on a size law |
-| Finiteness | Margin | With no disturbance no reserve is needed (`MinimumMargin.optimalGain`) | Requires zero disturbance |
-| Conservation | Map | E8 is fixed. A node keeps its address | By the reading |
-| Conservation | Protocol | Steps sum to the original displacement | Algebra only |
-| Causality | Governor | One direction bit lifts an injection (`Turning.turn`) | No bound on local amplification shown |
-| Causality | Toll | One event for each tick | As in PM |
-
-**One split.**
-
-| Requirement | Pillar | In the split | Status |
-| --- | --- | --- | --- |
-| Finiteness | Capacity | The room it opens. Two carriers that share a mode have one spin state (`E8Action.Entanglement.shared_mode`). More states favour the split (`Room.more_room_wins`) | Rule proved. The count for a split is open |
-| Finiteness | Margin | Repeating the reflections restores the probe (`SplitRecord.meet_twice`) | Copy erasure and resistance to disturbance open |
-| Conservation | Map | For a fixed sum, orthogonality characterizes equal cost (`Splitting.free_iff`) | No restoration law shown |
-| Conservation | Protocol | The two ends stay entangled under moves of each end by itself (`Split.local_moves_keep`). A reflected probe can retain an unordered distinction | No coupled correction law yet |
-| Causality | Governor | A split can start only from twice the least cost on (`Threshold.can_split`). One tick has none (`TickCount.one_tick_whole`). The specified rest vector has one (`RestTicks.rest_tips`) | Threshold only |
-| Causality | Toll | One event by Closure. Its price on E8 is one minimum, the copy (`SplitRecord.record_price`). An isolated rest packet and probe fall short (`RestTicks.record_unpaid`) | Cost identity only |
-
-The barrier `S` in `NewSite` is the channel's `action`. It is not a pillar.
 
 ## Growth as differences
 
@@ -63,6 +33,39 @@ is their difference.
 
 This growth adds no node, and no step pays for it. The cost that grows is the cost of the configuration. The cost of the messages is kept.
 These are two different costs (SCOPE, Growth inventory and balance).
+
+## Meetings
+
+Two nodes take the steps `r` and `s` and meet. The sum of the steps is kept.
+
+| Overlap `r · s` | What can come out | Theorem |
+| --- | --- | --- |
+| `2` | They are in step and stay so | `TickRecord.in_step_blind` |
+| `1` | The same two steps | `Threshold.narrow` |
+| `0` | Two steps at a right angle, in 7 ways | `Threshold.right_angle` |
+| `-1` | Two steps with the same overlap, or one step for both. To join gives back one minimum | `Threshold.wide`, `Meeting.fuse_iff` |
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| Nothing slows them | `Meeting.kept_overlap`, `kept_rate` | If two come out, they part as fast as before. |
+| Not in step by themselves | `Meeting.never_in_step`, `in_step_price` | To fall in step, a third message has to carry the difference away, and at least one minimum is paid. |
+| Who can join | `Meeting.spacetime_never_fuses`, `fuse_needs_bridge` | Steps in spacetime alone never join. One of the two has to be a step across both D₄s. |
+| Joined nodes stay joined | `Splitting.minimum_whole` | The joined step has the least cost, so it costs at least one minimum to part them. |
+
+So nodes that step in spacetime alone go on parting. Nodes with a step across both D₄s can join and stay together.
+
+## The six pillars
+
+These are candidate readings. The system is a set of nodes, and its state is their differences. A meeting is a transition of it.
+
+| Requirement | Pillar | Between meetings | In a meeting |
+| --- | --- | --- | --- |
+| Finiteness | Capacity | Only finitely many differences cost less than a bound (`Relative.pair`) | The least cost is 2 (`Splitting.least`), so a sum has finitely many outcomes |
+| Finiteness | Margin | No reserve is needed with no disturbance (`MinimumMargin.optimalGain`) | Joined nodes are one minimum away from parting (`Splitting.minimum_whole`) |
+| Conservation | Map | Each node keeps its step (premise) | The sum of the steps is kept (premise) |
+| Conservation | Protocol | Different steps drift apart, which is `Pillars.decoherence` | The overlap is kept (`Meeting.kept_overlap`). To fall in step needs a third |
+| Causality | Governor | A tick is a forward step (`TickCount.forward_one`) | Only an overlap of `-1` lets two join (`Meeting.fuse_iff`) |
+| Causality | Toll | One event for each tick | Falling in step costs at least one minimum (`Meeting.in_step_price`) |
 
 ## Alike at every site
 
@@ -171,10 +174,8 @@ Light on the reference walk (`E8Action.LightShare`): directions move and a load 
 | Undoing it | `SplitRecord.meet_twice` | The probe alone returns after two meetings. |
 | Empty space | `SplitRecord.empty_records_nothing` | A zero probe stays zero. |
 | The end | `Split.nodes_le` | A total cost `E` allows at most `E/2` simultaneous nonzero messages. |
-| If a split is offered at a cost | `NewSite.share_eq`, `prior_shifts_cost`, `no_offer`, `rate_small` | The share that splits is `1/(1 + eˢ)`, and then `0 < Λ ≤ e⁻²ˢ/3`. The offer, its interval and `S` are not derived. |
-| Growth that lasts | `NewSite.undoing_must_thin`, `matter_undoing_stops`, `light_undoing_grows` | If records can undo the splits, records that thin like matter stop all growth. Records that thin like light leave a quarter of it. |
 
-A split increases message count. Occupied addresses require a placement rule.
+A split increases the number of messages. It is a meeting read backward.
 
 ## Ticks as address steps
 
@@ -191,7 +192,7 @@ A tick is a step of the least cost that moves the clock reading by one. The read
 | The untouched message | `TickCount.still_right_angle`, `still_internal`, `still_tips` | One internal minimum, with its opposite, is at a right angle to every forward tick. With any tick it is at the tipping point. |
 | One tick, one node | `TickCount.one_tick_whole` | A message of one tick has no split into two forward parts. |
 | Two ticks | `TickCount.two_ticks` | Two ticks at a right angle are one message at the tipping point. One node takes them one after the other. Two nodes take them side by side, apart in space. |
-| Time limits parts | `TickCount.forward_parts` | There is at most one forward part for each tick. So a new node is paid for with a tick. |
+| Time limits parts | `TickCount.forward_parts` | There is at most one forward part for each tick. |
 
 ## One node or two
 
@@ -203,7 +204,7 @@ Two ticks at a right angle are one node that takes both, or two nodes that take 
 | Meeting one | `TickRecord.one_tells` | A message that meets only one can tell, unless it is at a right angle to both. |
 | In step | `TickRecord.in_step_blind` | A neighbour with the same tick records nothing. |
 | Who records | `TickRecord.who_records` | Exactly a neighbour whose tick is one minimum out of step. |
-| The record | `TickRecord.the_record`, `every_silent_root` | The probe retains the difference and emits a copy of the encountered tick. These are the 22 roots that leave the clock alone. |
+| The record | `TickRecord.the_record`, `every_silent_root` | The neighbour falls in step and gives off the difference. These are the 22 roots that leave the clock alone. |
 
 The two-minimum equal-input meeting has only the original two minimum outputs.
 
@@ -215,20 +216,8 @@ The two-minimum equal-input meeting has only the original two minimum outputs.
 | Rest takes two ticks | `RestTicks.rest_ways`, `rest_still` | Among the six, two opposite spatial hops cancel. Outside them even one tick can be spatially still (`internal_still_tick`). There are three ways, one for each axis. |
 | At the tipping point | `RestTicks.rest_tips` | Rest costs twice the least cost. So it always has a free split into two nodes that go to opposite sides. |
 | Neighbours | `RestTicks.overlaps` | Of the six ticks, four are one minimum out of step with a given one. So neighbours that can record are common. |
-| Not paid for | `RestTicks.record_unpaid` | The record costs one minimum more than the node and its neighbour have. This counts the isolated outputs only. |
 
-`RestTicks.pool_short` rules out the silent residue of a spacetime copy from any closed rest pool. `wide_funds` balances it with extra forward inputs. `fair_backwards` excludes full nonzero fairness under forward support. `TickRecord.unordered_entangled` tests the unordered record on both live orders.
-
-## The states of an empty site
-
-Empty space favours one more address in use only if an empty site has more than one state (`PersistenceMechanics.Room.one_more_site`).
-
-| Part | Theorem | States for each further site |
-| --- | --- | --- |
-| Reference | `EmptyStates.reference_shared` | None. A connected region shares one value. |
-| Clock | `E8Action.ClockRing.clockReading` | None. The reading is a function of the address. |
-| Idle carriers | `EmptyStates.still_count`, `one_more`, `idle_unread` | `|A|⁴`. The reference update moves four of eight carriers and cannot read the other four. |
-| Refresh pattern | `EmptyStates.gap_words`, `gap_word_read` | Open. 11 idle slots among 32 services give 129024480 patterns. They can be read. No update law is known. |
+`RestTicks.pool_short`: nodes at rest cannot pay among themselves for one to fall in step. `wide_funds`: two further ticks that join can. `fair_backwards` excludes full nonzero fairness under forward support. `TickRecord.unordered_entangled` tests the unordered record on both live orders.
 
 ## Differences between places
 
@@ -240,10 +229,11 @@ Empty space favours one more address in use only if an empty site has more than 
 
 ## Premises
 
-- A node is an address in use. Its message costs the norm of the address step.
-- A message that meets the ends of a split gives off a copy of the end it overlaps (`SplitRecord`).
+- Only differences are states. A step costs its norm. Nodes keep their steps between meetings (`Relative`).
+- A meeting keeps the sum of the steps. Two nodes that join count as one (`Meeting`).
+- A third message that meets a split falls in step with the end it overlaps (`SplitRecord`).
 - The start is the same at every site, or repeats on some large scale (`Region`).
-- A site has finitely many states.
+- A site has finitely many states (`Region`).
 - Volume counts events (SCOPE, Events are counted, not named).
 - The rule at a site is linear in second differences. `E8Action.FreeFall` shows that a strong field at a site
   is then a ripple in falling names.
