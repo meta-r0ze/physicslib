@@ -1,5 +1,5 @@
 import E8Substrate.Threshold
-import E8Action.Machine.ClockRing
+import E8Action.ClockAlignment
 
 /-!
 # E8 counts its own ticks
@@ -17,11 +17,22 @@ are 22). The reading starts again after 43 ticks. The address does not.
 
 **Does a refresh lift a message to the tipping point?**
 * `symmetry_keeps`: no word of E8 reflections changes a cost. So a refresh that acts by them supplies nothing.
-* `still_right_angle`, `still_tips`: one message of the least cost, with its opposite, is at a right angle to every forward tick. With any
-  tick it makes a message at the tipping point, which splits for free in 7 ways.
-* `forward_parts`: if every part of a message goes forward, then the number of parts is at most its number of ticks.
+* `still_right_angle`, `still_internal`, `still_tips`: one message of the least cost, with its opposite, is at a right angle to every forward
+  tick. It is internal, with no part in space or time. With any tick it is at the tipping point.
+* `one_tick_whole`: but a message of one tick has no split into two forward parts. So a tick by itself gives no second node.
 
-**Reading:** a tick is a forward step of the least cost (`ClockRing`). What pays for the ticks is not derived.
+**What pays for a tick?**
+* `in_step`: two nodes that take the same tick keep their difference. A step that all share is no distinction, and only distinctions cost
+  (`E8Substrate.Distinctions.only_distinctions_cost`).
+* `out_of_step`: two nodes that take different ticks differ by at least one minimum, and by no tick.
+
+**What pays for a second node?**
+* `two_ticks`: two ticks at a right angle make one message at the tipping point. One node can take them one after the other. Two nodes can
+  take them side by side, and then they are apart in space. The steps and the costs are the same.
+* `forward_parts`: in general there is at most one forward part for each tick. So a new node is paid for with a tick.
+
+**Reading:** a tick is a forward step of the least cost (`ClockRing`), and a node goes forward (Causality). What makes a node take two ticks
+side by side, and how often, is not derived.
 -/
 
 noncomputable section
@@ -141,5 +152,38 @@ theorem forward_parts {ι : Type*} (s : Finset ι) (p : ι → V) (hp : ∀ i �
   have e : pairing (∑ i ∈ s, p i) count = ∑ i ∈ s, pairing (p i) count := by simp only [pairing, sum_dotProduct]
   rw [e]
   simpa using Finset.card_nsmul_le_sum s (fun i => pairing (p i) count) 1 hp
+
+/-- **One tick stays one node.** -/
+theorem one_tick_whole {a b : V} (h : pairing (a + b) count = 1) : ¬ (1 ≤ pairing a count ∧ 1 ≤ pairing b count) := by
+  rw [pair_add_left] at h
+  omega
+
+/-- The untouched message is internal. -/
+theorem still_internal : still ∈ E8Action.ClockAlignment.internalRoots := by decide +kernel
+
+/-- **In step.** Nodes that take the same steps keep their difference. -/
+theorem in_step (x y : V) (steps : List V) : (y + steps.sum) - (x + steps.sum) = y - x := by abel
+
+/-- **Out of step.** Two different ticks differ by at least one minimum. The difference counts no tick and moves no clock. -/
+theorem out_of_step {r s : V} (hr : r ∈ rootList ∧ clockReading r = 1) (hs : s ∈ rootList ∧ clockReading s = 1) (ne : r ≠ s) :
+    2 ≤ pairing (r - s) (r - s) ∧ pairing (r - s) count = 0 ∧ clockReading (r - s) = 0 := by
+  refine ⟨least hyp_gram (sub_ne_zero.2 ne), ?_, ?_⟩
+  · rw [sub_eq_add_neg, pair_add_left, pair_neg_left, forward_one r hr.1 hr.2, forward_one s hs.1 hs.2]; rfl
+  · rw [sub_eq_add_neg, clockReading_add, clockReading_neg, hr.2, hs.2]; rfl
+
+/-- Two ticks at a right angle always differ in space. -/
+theorem apart : ∀ r ∈ rootList, clockReading r = 1 → ∀ s ∈ rootList, clockReading s = 1 → pairing r s = 0 →
+    ∃ d ∈ E8Action.ClockAlignment.sliceRoots, pairing (r - s) d ≠ 0 := by decide +kernel
+
+/-- **Two ticks, one after the other or side by side.** -/
+theorem two_ticks {r s : V} (hr : r ∈ rootList ∧ clockReading r = 1) (hs : s ∈ rootList ∧ clockReading s = 1)
+    (right : pairing r s = 0) :
+    pairing (r + s) (r + s) = 4 ∧ pairing (r + s) count = 2 ∧ Half gram (r + s) r ∧ Half gram (r + s) s ∧
+      ∃ d ∈ E8Action.ClockAlignment.sliceRoots, pairing (r - s) d ≠ 0 := by
+  have h := Threshold.right_angle hyp_gram (a := r) (p := s) (rootList_roots r hr.1) (rootList_roots s hs.1) right
+  refine ⟨h.1, ?_, h.2.1, ?_, apart r hr.1 hr.2 s hs.1 hs.2 right⟩
+  · rw [pair_add_left, forward_one r hr.1 hr.2, forward_one s hs.1 hs.2]; rfl
+  · have := h.2.1.rest
+    rwa [add_sub_cancel_left] at this
 
 end E8Transitions.TickCount

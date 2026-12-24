@@ -169,8 +169,11 @@ A tick is a step of the least cost that moves the clock reading by one. The read
 | Distance | `TickCount.cost_grows` | `n` ticks away costs at least `n²/14`. |
 | One refresh | `TickCount.refresh_cost`, `refresh_reached` | One message across a refresh costs at least 134, and 134 is reached. The 43 ticks cost 86. |
 | Nothing is supplied | `TickCount.symmetry_keeps` | Reflections of E8 keep every cost. |
-| The untouched message | `TickCount.still_right_angle`, `still_tips` | One minimum, with its opposite, is at a right angle to every forward tick. With any tick it is at the tipping point. |
-| Time limits parts | `TickCount.forward_parts` | If every part of a message goes forward, there is at most one part for each of its ticks. |
+| In step | `TickCount.in_step`, `out_of_step` | Nodes that take the same tick keep their difference, so the tick is no distinction. Two different ticks differ by at least one minimum and by no tick. |
+| The untouched message | `TickCount.still_right_angle`, `still_internal`, `still_tips` | One internal minimum, with its opposite, is at a right angle to every forward tick. With any tick it is at the tipping point. |
+| One tick, one node | `TickCount.one_tick_whole` | A message of one tick has no split into two forward parts. |
+| Two ticks | `TickCount.two_ticks` | Two ticks at a right angle are one message at the tipping point. One node takes them one after the other. Two nodes take them side by side, apart in space. |
+| Time limits parts | `TickCount.forward_parts` | There is at most one forward part for each tick. So a new node is paid for with a tick. |
 
 ## The states of an empty site
 
@@ -200,5 +203,5 @@ Empty space favours one more address in use only if an empty site has more than 
 - Volume counts events (SCOPE, Events are counted, not named).
 - The rule at a site is linear in second differences. `E8Action.FreeFall` shows that a strong field at a site
   is then a ripple in falling names.
-- A tick is a forward step of the least cost (`E8Action.ClockRing`).
+- A tick is a forward step of the least cost (`E8Action.ClockRing`), and a node goes forward (Causality).
 - Energy is phase per unit time.
