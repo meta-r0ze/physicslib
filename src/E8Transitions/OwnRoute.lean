@@ -14,16 +14,16 @@ import E8Action.Machine.CarrierTriality
 
 **A forward clock does not mean a step in space.** `stay_facts`: the internal tick `label0` moves the clock by one, keeps the place, and keeps the sector key of the address. The own root changes the sector key at each tick, and it is back after two. So each rule is legal for one node.
 
-**The differences decide.** Let the four carriers be all there is, and read the state by its differences (SCOPE, Only differences are states).
-* `still_in_step`: if all four stand still, they take one common tick. Then no difference changes, so the state is the same as before. Causality fails.
-* `forced`: **if the state changes at each tick, all four go to their own corners at each tick.** `forced_iff`: and this is enough.
-* This does not hold if something else changes: a fifth node out of step, a held reference, or a register that is part of the state. Then the four can wait. `Still.still_world` is such a case with two labels.
+**When the differences of place change.** The state is more than these differences: the rule reads which carrier it moves (`ClosedStart.zero_stays`).
+* `still_in_step`: if all four stand still, they take one common tick. Then no difference of place changes.
+* `forced`: **if some difference changes at each tick, all four go to their own corners at each tick.** `forced_iff`: and this is enough.
+* PM does not ask that differences of place change. It asks that the whole is not static (`PersistenceMechanics.CausalityReadings`). Carriers can change too, so some worlds can wait (`ClosedStart.small_world`, `mixed_waits`). Four carriers of one label cannot, if they stay forward roots and their sum is kept (`ClosedStart.uniform_must_open`).
 
 | The conclusion | Comes from |
 | --- | --- |
 | Still, or its own way. Never back | E8: the forward ticks and the slice symmetries |
 | All four do the same | Closure: no preferred corner |
-| Not still | PM Causality, on the premise that only the differences of the four are the state |
+| Not still | The paper's "not static", for one label, with a kept sum of forward roots (`ClosedStart.uniform_must_open`) |
 | Four cells of one register | Representation (`Opening.channel`, `one_register`) |
 | Four carriers of one label at one site | The start. Not derived |
 | The label of the step, `r` or `r − cu` | Open. It does not show in space |
@@ -107,7 +107,7 @@ theorem stay_facts : Still.label0 ∈ ticks ∧ place Still.label0 = 0 ∧ clock
 /-- **If all stand still, no difference changes.** -/
 theorem still_in_step {T : V → V} {c : V} (h : ∀ i, T (own i) = c) (x : Fin 4 → V) (i j : Fin 4) : (x i + T (own i)) - (x j + T (own j)) = x i - x j := by rw [h, h]; abel
 
-/-- **If the state changes at each tick, each carrier goes to its own corner at each tick.** The rule may be another one at each tick. -/
+/-- **If a difference of place changes at each tick, each carrier goes to its own corner at each tick.** The rule may be another one at each tick. -/
 theorem forced (T : ℕ → V → V) (h : ∀ n, Same (T n)) (x : ℕ → Fin 4 → V) (move : ∀ n i, x (n + 1) i = x n i + T n (own i)) (change : ∀ n, ∃ i j, x (n + 1) i - x (n + 1) j ≠ x n i - x n j) (n : ℕ) :
     (∀ i, place (T n (own i)) = corner i) ∧ ((∀ i, T n (own i) = own i) ∨ ∀ i, T n (own i) = own i - ClockPlane.cu) := by
   have low : ∀ i, place (own i - ClockPlane.cu) = corner i := by decide +kernel

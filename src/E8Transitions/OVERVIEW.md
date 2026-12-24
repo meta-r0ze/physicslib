@@ -21,10 +21,10 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | And if nodes meet only where they are together? | Then the mean distance grows in proportion to time, whatever turns there are | `Spread.spread_law`, `ticks_spread` |
 | Do the steps settle? | Yes. After a finite time no step in space changes. From one place, none changes after the start | `Spread.settles`, `never_again` |
 | Does volume need more nodes? | No. Four nodes are enough, and their volume grows as `n³` | `Volume.volume_law` |
-| Must anything grow? | No. Two nodes at one place can exchange their labels for ever, and all rules hold | `Still.still_world`, `still_persists` |
+| Must anything grow? | No. Two carriers at one site, under one symmetric rule, are a closed world of two states. It is smaller than each start that grows | `ClosedStart.small_world`, `small_symmetric`; `Still.still_world` |
 | What is the weakest start for growth? | Two nodes that differ in one step in space. PM permits it and does not force it | `Still.lasting_iff` |
 | Which start prefers no direction? | One that stands still, or one that opens in three dimensions. The least such frame is the tetrahedron | `Still.still_or_open`, `Seed.least_frame` |
-| Can one message open space? | Its parts can. The sum alone fixes the tetrahedron. Only a seed of cost `20` can open without a choice. The routing is forced if the differences of the four are the whole state | `Seed.seed_opens`, `Opening.needs_dear`, `OwnRoute.forced_iff` |
+| Can one message open space? | Its parts can. The sum alone fixes the tetrahedron. Only a seed of cost `20` can open without a choice. That seed cannot wait, if the world is closed | `Seed.seed_opens`, `Opening.needs_dear`, `ClosedStart.uniform_must_open` |
 | Can the growth speed up? | The mean length can bend up. It never beats proportion to time for good | `Quadratic.bend`, `length_bound` |
 | Can one node become two? | Not from one tick, and not by the known updates. A stored tick can be used up for it, once | `Birth.one_stays_one`, `native_cannot_copy`, `free_birth` |
 | Does PM force more nodes? | No. A finite closed world with enough Margin lasts for ever | `Birth.closed_world` |
@@ -216,7 +216,7 @@ Nodes can measure distance, and from it volume, with messages. They cannot count
 | --- | --- | --- |
 | No relative step in space | `Still.still_iff` | All nodes take one tick, up to the label `cu`. |
 | What it keeps | `Still.still_keeps`, `label` | Each difference in E8, up to a multiple of `cu`. The label shows in the sector key only. |
-| All in step | `Still.in_step_fails` | The differences do not change, so Causality fails. |
+| All in step | `Still.in_step_fails` | The differences do not change. As a closed world it is static. |
 | Labels exchanged | `Still.still_world`, `still_persists` | It persists in two states and has the six roles. Nothing grows, in space or in E8. |
 | Weakest start for growth | `Still.lasting_iff` | One relative step in space. All ticks have it or none has it. |
 | Cost | `Still.cost_blind` | A difference in label and a difference in space both cost one minimum at least. |
@@ -283,7 +283,7 @@ The four ticks of a seed of cost `20` are four carriers of one spinor class, at 
 | Which forward ticks do the symmetries of a carrier keep? | Those that stand still and those along its own place. The opposite way is not forward | `OwnRoute.own_or_still`, `never_back` |
 | Which rules prefer no corner? | All four stand still, or all four go their own way, each with one of two labels | `rules`, `both_rules` |
 | Does a forward clock mean a step in space? | No | `stay_facts` |
-| When is the step forced? | If the differences of the four are the whole state. To stand still changes none of them, and Causality fails | `forced_iff`, `still_in_step` |
+| When is the step forced? | If a difference of place has to change. For four carriers of one label this follows if the world is closed and not static, and the carriers stay forward roots with a kept sum | `forced_iff`, `ClosedStart.uniform_must_open` |
 | Does triality give the routing? | No. Programs of the vector class send opposites to one site, and no relabelling keeps the clock | `not_relabelled`, `relabel_breaks_clock` |
 | What does the step do? | One site becomes four, and the start site is empty. The inverse brings them back | `opens`, `opens_back` |
 
@@ -302,6 +302,29 @@ The four ticks of a seed of cost `20` are four carriers of one spinor class, at 
 | Cost `20` | One label, which is one bit | Coherence |
 
 **Open:** why the four channels of a seed are at one site at the start, and what makes a parted channel a record that lasts.
+
+## Does a closed world have to grow?
+
+**No. PM on E8 admits both.**
+
+| Question | Answer | Theorem |
+| --- | --- | --- |
+| What does the paper ask? | That the system is not static. For a closed system that merges no states, one change means a change at each tick. For a part it does not | `CausalityReadings.once_is_always`, `part_can_wait` |
+| Is the state the differences of place? | No. At one site they are all zero and they stay zero. The carriers are part of the state | `ClosedStart.zero_stays` |
+| Does the rule need a program from outside? | No. Each node takes its carrier as its step | `move`, `move_injective` |
+| What is the smallest closed world found? | Two carriers that stand still in space, with the two labels. Two states in turn. State and rule prefer no direction | `small_world`, `small_symmetric`, `small_changes` |
+| Can one carrier do it? | Not if the sum is kept | `one_is_static` |
+| Which starts to four corners can wait? | Those with labels of both kinds | `labels_can`, `mixed_waits`, `odd_hides` |
+| Which cannot? | Those with one label, the seeds of cost `20` | `uniform_must_open`, `uniform_grows` |
+
+| The growing world needs | Source |
+| --- | --- |
+| Something changes | The paper: not static |
+| No corner is preferred by the rule | Closure |
+| Forward roots with a kept sum | The premise of a meeting. PM does not give it |
+| Four carriers of one label at one site | The start. **Not derived, and cost does not prefer it** |
+
+**Not shown:** that an event of the machine turns the labels. The reflection in `cu` exchanges the two spinor classes, and the machine's events inside one D₄ keep the class.
 
 ## What the spreading law says by itself
 

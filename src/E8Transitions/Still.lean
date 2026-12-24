@@ -13,7 +13,7 @@ import PersistenceMechanics.Distinguishability
 
 | System with no relative step in space | Does it last? | Theorem |
 | --- | --- | --- |
-| All nodes in step, read by their differences | No. The state is the same at each tick, so Causality fails | `in_step_fails` |
+| All nodes in step, read by their differences | No, as a closed world. The state is the same at each tick, so it is static (`PersistenceMechanics.CausalityReadings`) | `in_step_fails` |
 | Two nodes that keep different labels | Yes, if its region may grow. It grows in E8 and not in space | `Space.hidden_growth` |
 | Two nodes that exchange their labels at each tick | Yes, in a region of two states. Nothing grows | `still_world`, `still_persists` |
 | One record at its site, held to a reference | Yes, with all six pillars | `E8Action.Execution.RestProtocol.restRecord_six_pillars` |

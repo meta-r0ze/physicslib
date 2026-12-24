@@ -5,8 +5,8 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 1. **Which nodes meet, and whether those that can join do.** Two steps can join if they overlap by `-1` (`Meeting.fuse_iff`). Derive from the E8
    machine when two nodes meet, and which of the allowed outcomes happens. No update that joins or splits messages is known
    (`SplitRecord.only_moves`).
-2. **The seed.** Lasting growth needs one relative step in space at the start (`Still.lasting_iff`). PM permits a world without it (`Still.still_world`). With no preferred direction the least growing start is the tetrahedron (`Seed.least_frame`). If its four carriers are all there is, each goes to its own corner (`OwnRoute.forced_iff`). What is left is the start:
-   why four channels are at one site, and with one label (cost `20`, one bit) or in the entangled state of six frames (cost `12`, `CoherentOpening`). Also derive that the four are all there is, or name what else changes while they wait.
+2. **The start is free.** PM on E8 admits closed worlds that grow and closed worlds that do not (`ClosedStart`). Four carriers of one label at one site cannot wait. That a world starts so is a start condition, and no more geometry of E8 is expected to give it. Two things can still narrow it: derive the kept sum for a closed world, and find if an event of the machine
+   turns the labels (`ClosedStart.turn`). If none does, the small world is not an execution.
 3. **Meetings at one place.** If nodes change their steps only where they are together, they spread for good and their steps settle (`Spread.ticks_spread`, `settles`). A range of one relative step is enough to hold two nodes (`Space.swing_returns`). Derive from the E8 machine whether a meeting needs one
    place. A lasting bound state needs a range, a join or another message than a tick.
 4. **The value of `Λ`.** Nothing here gives a constant rate, and a finite collection cannot (`Space.no_faster`). It needs more nodes or a measure of
