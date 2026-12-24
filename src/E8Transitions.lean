@@ -15,6 +15,7 @@ import E8Transitions.Zipper
 import E8Transitions.ZipperToll
 import E8Transitions.Gap
 import E8Transitions.GapToll
+import E8Transitions.GapVacuum
 import E8Transitions.NewSite
 import E8Transitions.Knit
 import E8Transitions.Stretch

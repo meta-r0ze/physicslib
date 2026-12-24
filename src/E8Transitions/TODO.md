@@ -18,15 +18,11 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 - **Protocol formalization.** Formalize the cube extension and triangle transport argument in
   `Protocol` to discharge the frame hypotheses directly from induced unlabelled links.
-- **The Toll of a new node.** `Gap.fill` is an atomic two-state swap (`GapToll.fill_start_unique`, `fill_involutive`,
-  `fill_cycle_two`, `fill_event_count_one`), so it is not a chain of independent handoffs and carries no weight or clock
-  length; its own reversible cycle has period two, not the clock period `43`. Open premises:
-  (1) what must be handed over for a new node to be a working site (the `Gap` alphabet `A` is arbitrary and has no
-  link/clock coordinate; `Protocol.no_bounded_addition`/`one_on_ray` concern lattice insertion, not `Gap.fill`);
-  (2) whether a local fill is one `E8Constants.DepthEvents` handoff, and hence whether its weight is the admittance
-  (`DepthEvents.crossProb` has no parameter in `Gap.fill`);
-  (3) which lattice direction/ray starts a fill at a site (`Gap.fill` has one local directed start, `fill_start_unique`;
-  `Protocol.one_on_ray` only exhibits one ray, not a count).
-  Once these are supplied, derive the share `c` of sites that open and fill a gap per tick. Data may not choose it.
+- **Toll of a fill / working vacuum cell.** Open after `GapToll` and `GapVacuum`:
+  (1) identify which parts of the concrete working cell (`VacuumCell`, `VacuumCellService`, `BalancedAvailability`) are already present at an empty site, which are made locally, and which (if any) must be handed over by a neighbour; in particular relate the cell's `lines` to vacant-site capacity and settle whether the sixteen channel labels/lines exist before a fill.
+  (2) A fill bundles the whole local reference content and one trace in one atomic event (`GapToll.fill_event_count_one`); splitting it into independent part-handoffs is not derived and would be a new update.
+  (3) Identify any local fill/handoff with a two-stream node of `HandoffAdmittance`; otherwise its through weight is open (`through_eq_conductance` needs the `leftOutflow w` current relation and node admittance, `handoff_from_conductance` gives `w = α` only under that premise).
+  (4) No handoff deadline within one refresh is proved: `Gap.fill` is one tick, while `Protocol.one_on_ray`/`Zipper.zip_run` can take `n` ticks; a one-refresh completion rule is an extra premise.
+  Then derive the share `c` of sites that open and fill a gap per tick. Data may not choose it.
 - **What the trace is.** It must thin faster than matter for growth to last (`Gap.matter_trace_stops`). Find whether it is the
   light of `E8Action.MaxwellLattice`, and what it does to the load. Then see whether a decay leaves a gap.
