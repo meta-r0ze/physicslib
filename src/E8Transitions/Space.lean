@@ -19,6 +19,7 @@ difference of two opposite ticks (`axis_ticks`).
 vector `cu`. `hidden_growth`: two such nodes part without bound in E8, and their distance in space is always zero.
 
 **Meetings.** `charge`: one address `hop` overlaps each tick by exactly the square of its step in space.
+  `StepCharge` says what it counts: ticks of three kinds.
 * `rate_kept`: so if two ticks go in and two ticks come out with the same sum, the nodes part in space as fast as before.
 * `rate_can_change`: this fails for other forward messages of the least cost.
 * `swing_returns`: a kept rate does not mean a growing distance. Two nodes that exchange steps at every tick stay near each other. This is

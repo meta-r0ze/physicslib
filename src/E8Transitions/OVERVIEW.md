@@ -18,6 +18,7 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | Is that the growth of the expansion law? | No. One is motion in a space that does not grow. The other is a change of the measure of space | `TwoAccounts.one_event`, `curvature_differs` |
 | What does a signal between two such nodes show? | For long waves, a ratio of clocks that depends on their relative motion only, and does not change with time. For one root each, `1/2`, `1` or `2` | `Redshift.relative_only`, `no_drift`, `TickSpeeds.single_ratios` |
 | Can a meeting stop it? | A meeting of two ticks keeps the size of the relative step. It can turn it, so the distance can shrink | `Meeting.kept_rate`, `Space.rate_kept`, `swing_returns` |
+| Why is the squared step kept? | The sum of the steps is kept in E8, and an address can count each of the three kinds of tick | `StepCharge.kinds`, `kinds_kept` |
 | Can two nodes stay together? | Yes, if they join. This gives back one minimum and needs a step across both D₄s | `Meeting.fuse_iff`, `fuse_needs_bridge` |
 | Can exact, alike empty space pick a place to act? | No | `Alike.no_single_place` |
 | How large is `Λ`? | Open. `Λ ≥ 0` | `Region.lambda_nonneg` |
@@ -77,6 +78,23 @@ They are two systems.
 | Two spaces | `TwoAccounts.relative_is_still`, `curvature_differs` | The space of `Relative` has no curvature. The factor `C t` on flat slices has `−3/t²`. |
 | Own clocks | `TwoAccounts.own_clocks` | With a light-cone clock for each node, the motion reads as a factor `τ` with no load, on slices that are not flat. |
 | What the law rests on | `TwoAccounts.carriers_expand` | For kept carriers the law of the load follows. The trace-free equation stays a premise. |
+
+## The kept square of the step
+
+`hop` overlaps each tick by the square of its step in space.
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| What it counts | `StepCharge.kinds`, `hop_from_kinds` | Ticks are still, go `√3/2` of a hop, or go one hop. Each kind has an address that counts it. `hop` is `3` times the second and `4` times the third, up to `still`. |
+| What is kept | `StepCharge.kinds_kept` | If ticks go in and ticks come out with one sum, the number of each kind is kept. |
+| The freedom | `StepCharge.freedom`, `cost`, `least` | The addresses are `hop + n still`, at the cost `98 + 2n²`. Only `hop` has the least cost. |
+| Its parts | `StepCharge.parts` | None in space, `2 rest` in the spacetime D₄, cost `82` in the internal D₄, trivial glue key. |
+| Where it fails | `StepCharge.spacetime_only_forward`, `few_roots` | It works for 38 of the 240 roots. On the spacetime D₄ it is the clock step. |
+| Paths | `StepCharge.charge_sum`, `repeat_step` | It reads the sum of squares from the end of the path. The square of the sum is `n²` against `n`. |
+| Cross terms | `StepCharge.parting`, `parting_kept`, `square_le` | `n` times the charge less the square of the sum is the total rate of parting over all pairs. A meeting of any number of ticks keeps it. |
+| Blind to speed | `StepCharge.blind` | `4` for each spacetime tick, at rest and at every speed. |
+| Motion and inside | `StepCharge.same_motion`, `split_cost` | One motion can go with two internal parts. |
+| No ledger | `StepCharge.grows`, `pairs_cancel` | It grows as the ticks along a path, but over all differences it adds up to zero. |
 
 ## The shift of a signal
 

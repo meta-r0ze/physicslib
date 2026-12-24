@@ -124,6 +124,7 @@ Two Hamiltonians are in use. The admitted moving record is a mode of `RecordLabe
 | What it counts | `RecordMotion.execution_clock` | Exact. The phase turns at the rate `E`, least at rest |
 | Clock at a moving place | `RecordMotion.own_rate` | `m²/E` up to `κ⁴/2m`, long waves |
 | Place | `RecordMotion.wave_everywhere`, `kept_is_one_wave` | Exact. A mode has no place, and a packet is not kept |
+| Motion and exchange | `RecordMotion.one_amplitude`, `record_shares`, `speed_is_lean` | `(ε/E)² + (m/E)² = 1` is the norm of one amplitude on two walls. The speed is the lean to one wall, up to `cos κ` |
 | Speed on the root walk | `RecordMotion.walk_speed`, `walk_speed_massless` | `c² < 1` for each coin below the Wilson point |
 | The electron's coin | `RecordMotion.electron_speed`, `electron_not_lowest`, `electron_clock` | `c² = (1 − 2√2)/9 < 0`. The state at rest is not the lowest |
 | One tick for all | `RecordMotion.one_tick`, `record_tick` | Light at one hop and `1/43` of phase for each tick need the gap `1/43`, not the coin `1` |

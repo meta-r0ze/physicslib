@@ -20,6 +20,11 @@ sites by `RecordLabels.moving_record_on_sites`). Its energy is `√(sin² κ + m
 * `wave_everywhere`: one mode has the same size everywhere. It has no place. `kept_is_one_wave`: a sum of modes that has a place is not kept.
   So **no execution here has both a kept state and a place to read a clock at.**
 
+**Motion and exchange.** `one_amplitude`: a state on the two walls has three shares, and their squares add up to one, because there is one amplitude and its
+norm is kept. `record_shares`: in the kept record these are `ε/E`, `m/E` and `0`. `speed_is_lean`: the first is the speed, up to `cos κ`. So `(ε/E)² + (m/E)² = 1` has
+one source: the norm. It is a sum of squares of overlaps. It is not `PersistenceMechanics.CapacityPartitioning`, where the parts add up themselves and may be
+less than the whole. The execution still counts `E`. No theorem says that `m/E` is its clock. The kept square of `E8Transitions.StepCharge` does not enter: it is the same at each speed.
+
 **The root walk.** The electron's coin (`ElectronCoin`) is a state of `WilsonRoots.hamiltonian`, not of the Hamiltonian above. There the gap changes with the momentum.
 * `walk_speed`: for long waves `E² = gap² + c² k²`, and `c² < 1` for each record with a coin below the Wilson point. `walk_speed_massless`: `c² = 1` with no gap.
 * `electron_speed`: at coin `1`, `c² = (1 − 2√2)/9`. It is negative. `electron_not_lowest`: a slow wave has less energy than the state at rest.
@@ -154,6 +159,52 @@ theorem kept_is_one_wave {n : Type*} (κ : n → ℝ) (m : ℝ) (v : n → ℂ) 
   have x : energy (κ i) m = energy (κ j) m := (hE i hi).trans (hE j hj).symm
   rw [x] at a
   exact (sq_eq_sq_iff_abs_eq_abs _ _).1 (by linarith)
+
+/-! ## Motion and exchange share one amplitude -/
+
+/-- The part of the amplitude on the first wall less the part on the second. -/
+def lean (v : Fin 2 → ℂ) : ℝ := (Complex.normSq (v 0) - Complex.normSq (v 1)) / CommonResponse.nsq v
+
+/-- The two overlaps of the walls: in step, and a quarter turn apart. -/
+def joint (v : Fin 2 → ℂ) : ℝ := 2 * (star (v 0) * v 1).re / CommonResponse.nsq v
+def turned (v : Fin 2 → ℂ) : ℝ := 2 * (star (v 0) * v 1).im / CommonResponse.nsq v
+
+/-- **One amplitude, three shares.** Their squares add up to one, for every state of the pair. -/
+theorem one_amplitude {v : Fin 2 → ℂ} (hv : 0 < CommonResponse.nsq v) : lean v ^ 2 + joint v ^ 2 + turned v ^ 2 = 1 := by
+  have n := Execution.ModeRecord.nsq_eq v
+  rw [Fin.sum_univ_two] at n
+  unfold lean joint turned
+  rw [div_pow, div_pow, div_pow, ← add_div, ← add_div, div_eq_one_iff_eq (pow_ne_zero 2 hv.ne'), n]
+  simp only [Complex.normSq_apply, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+  ring
+
+/-- **The kept record.** The lean is `ε/E`, the overlap is `m/E`, and the walls are in step. The energy is the sum of `ε` times the one and `m` times the other. -/
+theorem record_shares (ε : ℝ) {m : ℝ} (hm : m ≠ 0) : lean (lightMode ε m) = ε / lightEnergy ε m ∧
+    joint (lightMode ε m) = m / lightEnergy ε m ∧ turned (lightMode ε m) = 0 ∧
+    lightEnergy ε m = ε * lean (lightMode ε m) + m * joint (lightMode ε m) := by
+  have e := lightEnergy_pos ε m hm
+  have q := lightEnergy_sq ε m
+  have n := Execution.ModeRecord.nsq_eq (lightMode ε m)
+  have p := lightMode_nsq_pos ε m hm
+  have a : Complex.normSq (lightMode ε m 0) = m ^ 2 := by simp [lightMode, sq]
+  have b : Complex.normSq (lightMode ε m 1) = (lightEnergy ε m - ε) ^ 2 := by
+    rw [show lightMode ε m 1 = ((lightEnergy ε m - ε : ℝ) : ℂ) by simp [lightMode], Complex.normSq_ofReal]; ring
+  have c : star (lightMode ε m 0) * lightMode ε m 1 = ((m * (lightEnergy ε m - ε) : ℝ) : ℂ) := by simp [lightMode]
+  rw [Fin.sum_univ_two, a, b] at n
+  have l : lean (lightMode ε m) = ε / lightEnergy ε m := by
+    unfold lean
+    rw [a, b, div_eq_div_iff p.ne' e.ne', n]
+    linear_combination (-(lightEnergy ε m - ε)) * q
+  have j : joint (lightMode ε m) = m / lightEnergy ε m := by
+    unfold joint
+    rw [c, Complex.ofReal_re, div_eq_div_iff p.ne' e.ne', n]
+    linear_combination m * q
+  refine ⟨l, j, by unfold turned; rw [c, Complex.ofReal_im]; simp, ?_⟩
+  rw [l, j]; field_simp; linarith
+
+/-- **The speed is the lean**, up to `cos κ`. -/
+theorem speed_is_lean (κ : ℝ) {m : ℝ} (hm : m ≠ 0) : speed κ m = Real.cos κ * lean (lightMode (Real.sin κ) m) := by
+  rw [(record_shares _ hm).1]; unfold speed energy; ring
 
 /-! ## The limit of a fine lattice -/
 

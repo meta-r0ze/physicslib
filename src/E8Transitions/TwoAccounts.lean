@@ -19,6 +19,7 @@ import E8Transitions.Waves
   (`arrangement_work`). New nodes that fill the volume, at one price for each, have `k = 3`.
 * `no_carrier`: a kept count of carriers has no pressure below zero.
 * The number of ticks so far has `k = 1`. It is a sum over the past. Nothing here says that a node still holds it, or that its size is `3 C³`.
+  An address such as `count` or `hop` reads such a number from the end of a path. Over the differences of a collection it adds up to zero (`StepCharge.pairs_cancel`).
 
 **Where they part: volume counts events.** `CountedEvents` takes this as a premise. In `Relative` distance is read from the difference of two
 nodes, and there need be no event between them.
