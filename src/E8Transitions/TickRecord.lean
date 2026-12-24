@@ -7,18 +7,17 @@ import E8Transitions.SplitRecord
 Two ticks `r` and `s` at a right angle are one message at the tipping point (`TickCount.two_ticks`). One node can take them one after the
 other, in either order. Two nodes can take them side by side. Can E8 tell which?
 
-* `both_blind`: a third message that meets both ticks comes out the same in every case. So it cannot tell.
+* `both_blind`: a third message that meets both ticks is blind to their order. It can still distinguish different unordered pairs.
 * `one_tells`: a message that meets only one of the ticks can tell, unless it is at a right angle to both.
 
 **Who can be that message?** Let a neighbour take the forward tick `p` and meet the tick `r`. It gives off a copy of `r` for each unit of
 overlap (`SplitRecord.record_price`). Nothing may go backward.
 * `in_step_blind`: a neighbour in step has `p = r`. Two equal messages have one way out, so nothing is recorded.
 * `who_records`: a neighbour records exactly if `p · r = 1`. Its tick is then one minimum out of step with `r`.
-* `the_record`: it falls in step with `r` and gives off the difference `p - r`. This message costs one minimum, counts no tick and moves
+* `the_record`: the reflected probe is `p - r` and the emitted copy is `r`. This message costs one minimum, counts no tick and moves
   no clock. `every_silent_root`: these messages are exactly the 22 roots that leave the clock alone (`ClockRing.silent_roots`).
 
-So where all nodes are in step, "one node, two ticks" and "two nodes, one tick" are never told apart, and nothing grows. A second node is
-recorded only by a neighbour that is out of step by exactly one minimum.
+The equal-input test concerns two minimum outputs only.
 
 **Premises:** those of `SplitRecord` and `TickCount`. No part of a meeting goes backward (Causality).
 -/
@@ -81,5 +80,25 @@ theorem the_record {p r : V} (hp : Tick p) (hr : Tick r) (h : B gram p r = 1) :
 gives the converse.) -/
 theorem every_silent_root : ∀ d ∈ rootList, clockReading d = 0 →
     ∃ p ∈ rootList, clockReading p = 1 ∧ ∃ r ∈ rootList, clockReading r = 1 ∧ p - r = d := by decide +kernel
+
+
+open Classical in
+/-- An unordered reflection record retains both orders. Filtering by that
+record cannot factor the amplitude when both orders were live. -/
+theorem unordered_entangled {r s : V} (right : B gram r s = 0)
+    (p : V) (M : V → V → ℂ) (hr : M r r = 0)
+    (a : M r s ≠ 0) (b : M s r ≠ 0) :
+    ¬ ∃ u v : V → ℂ, ∀ i j,
+      (if meet gram i j p = meet gram r s p then M i j else 0) = u i * v j := by
+  rintro ⟨u,v,e⟩
+  have h := e r r
+  have f := e r s
+  have g := e s r
+  simp only [hr, ite_self] at h
+  simp only [↓reduceIte] at f
+  simp only [both_blind right p, ↓reduceIte] at g
+  rcases mul_eq_zero.mp h.symm with w | w
+  · exact a (by rw [f, w, zero_mul])
+  · exact b (by rw [g, w, mul_zero])
 
 end E8Transitions.TickRecord

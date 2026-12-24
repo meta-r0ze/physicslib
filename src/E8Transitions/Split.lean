@@ -13,10 +13,10 @@ A message of twice the least cost splits into two minima for free, in 7 ways tha
 * `even_split`: if nothing prefers one of the ways, every half has the same amplitude.
 * `split_entangled`: then the two ends are entangled. No amplitude for one end and amplitude for the other end give it.
 * `local_moves_keep`: a reversible move of each end by itself cannot end that.
-* `recorded_plain`: with the way recorded, what is left is one plain pair: two nodes at definite addresses.
+* `recorded_plain`: with the first end specified, what is left is one plain pair: two nodes at definite addresses.
 
 **The limit.** `nodes_le`: with a total cost `E` there are at most `E/2` messages. So free splitting ends.
-**The place.** `Splitting.midpoint`: a new address is halfway along the message.
+**The place.** `Splitting.midpoint`: the projection along the message is halfway. The half need not lie on its line.
 
 **Readings:** a node is an address in use. Its message costs the norm of the address step.
 **Not derived:** how often a split is recorded (`SplitRecord` shows what can do it), and what pays for growth after the free splits are used up.

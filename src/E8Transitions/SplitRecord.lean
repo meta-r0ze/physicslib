@@ -13,11 +13,11 @@ changes, so it makes no second copy. (`E8Action.ReadoutGateBoundary` shows the s
 own address step. That is the root event of `E8Action.SubstrateReflection`, with the root taken from the message that is met.
 * `meet_eq`: `p` loses its part along each end. Its cost does not change and the ends do not change.
 * `odd_records`: if `p · x` is odd, `p` comes out different for each of the 7 ways. So it holds a full record.
-* `one_way_each`: then for each outcome of `p` one split is left, with two nodes at definite addresses.
+* `one_way_each`: then for each outcome of `p` one split is left, up to interchanging the two ends. Unreachable outcomes have empty support.
 * `record_price`: the step that `p` loses is one end of the split. So `p` gives off a copy of that end. This keeps the sum of the
   steps and costs exactly one minimum. The record is this copy.
-* `meet_twice`: a second meeting undoes the record. So the record lasts only if `p` does not come back.
-* `empty_records_nothing`: an empty site has no message, and a meeting leaves it empty. So empty space records nothing.
+* `meet_twice`: a second meeting restores the probe. This does not erase a separately emitted copy.
+* `empty_records_nothing`: an empty site has no message, and a meeting leaves it empty. This tests the zero vector alone.
 
 **Premise:** a message that meets the ends gives off a copy of the end it overlaps, and so is reflected in that step.
 **A free meeting is not enough.** `E8Substrate.Threshold.narrow`, `right_angle`: if two minima meet and keep both the sum of the steps and

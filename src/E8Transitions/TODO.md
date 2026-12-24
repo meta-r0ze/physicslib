@@ -4,11 +4,8 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 1. **The copying rule.** A third message records a split if it gives off a copy of the end it overlaps. This keeps the sum of the steps and
    costs one minimum (`SplitRecord.record_price`). Derive from the E8 machine that such a meeting copies.
-2. **Who pays for a record in empty space.** A node at rest is always at the tipping point (`RestTicks.rest_tips`) and neighbours that can
-   record are common (`RestTicks.overlaps`). But a record costs one minimum that nobody has (`RestTicks.record_unpaid`). If costs are kept
-   exactly, empty space never grows in this way. Find whether anything in E8 lends or supplies that minimum.
-3. **Distance from addresses in use.** The new address is halfway along the message (`Splitting.midpoint`). Show how the distance
-   in three directions follows from the nodes in use, and when it grows in proportion to distance.
+2. **Vacuum inventory.** Determine which simultaneous messages a stationary site can supply and whether a fused two-tick root can continue. Distinguish a closed rest pool from additional forward inputs. Give the reversible update, forward branch weights and readout that distinguishes orders if needed.
+3. **Distance from addresses in use.** Specify simultaneous occupancy, adjacency and a three-dimensional readout. Derive when its distances grow proportionally.
 4. **The states of an empty site.** The reference and the clock give none (`EmptyStates`). Two parts are left: the refresh pattern
    (E8Substrate TODO) and the idle carriers (E8Action TODO). A constant push needs one of them
    (`PersistenceMechanics.Room.one_more_site`).

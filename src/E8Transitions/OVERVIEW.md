@@ -10,10 +10,10 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | Can a growing world obey PM? | Yes, with one direction bit | `PersistenceMechanics.Turning` |
 | What does growth do to space? | `3H² = ρ + Λ`, with one constant `Λ` | `Growth.expansion_law` |
 | What wins as it grows? | The part that thins slowest | `Shares.slowest_wins` |
-| What grows? | The number of addresses in use. E8 is the set of addresses and is fixed | `Split` |
+| What grows? | Proposed observable on fixed E8, the number of occupied addresses | `Split` |
 | How does an address come into use? | A message of twice the least cost splits into two, for free, in 7 ways that are alike | `E8Substrate.Splitting.halves_card`, `alike` |
-| When are the two nodes definite? | When the way is recorded. Until then the two ends are entangled | `Split.split_entangled`, `recorded_plain` |
-| Does free splitting go on? | No. A cost `E` gives at most `E/2` nodes | `Split.nodes_le` |
+| When are the two nodes definite? | Selecting the first end gives a product. An unordered record can leave entanglement | `Split.split_entangled`, `recorded_plain` |
+| Does free splitting go on? | A cost `E` bounds simultaneous nonzero messages by `E/2` | `Split.nodes_le` |
 | Can exact, alike empty space pick a place to act? | No | `Alike.no_single_place` |
 | How large is `Λ`? | Open. `Λ ≥ 0` | `Region.lambda_nonneg` |
 
@@ -22,15 +22,17 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 The growing whole is one system. One split of a message is another: a transition, with its own six pillars
 (`PersistenceMechanics.DecayChannel`).
 
+The assignments below are candidate readings. `Turning.six_roles` gives abstract safeguards assuming strict size increase. It does not identify these operations.
+
 **The growing whole** persists and has the six roles, if its region may grow with it (`Turning.persists`, `six_roles`).
 
 | Requirement | Pillar | In the whole | Status |
 | --- | --- | --- | --- |
-| Finiteness | Capacity | The number of addresses in use. Every fixed region is left (`Turning.leaves`) | Proved |
-| Finiteness | Margin | With no disturbance no reserve is needed (`MinimumMargin.optimalGain`) | Done for empty space |
+| Finiteness | Capacity | The number of addresses in use. Unbounded size follows from strict increase (`Turning.leaves`) | Conditional on a size law |
+| Finiteness | Margin | With no disturbance no reserve is needed (`MinimumMargin.optimalGain`) | Requires zero disturbance |
 | Conservation | Map | E8 is fixed. A node keeps its address | By the reading |
-| Conservation | Protocol | The parts of a message add up to its address (`E8Substrate.Splitting`) | Proved |
-| Causality | Governor | One direction bit orders the ticks (`Turning.turn`) | Proved |
+| Conservation | Protocol | Steps sum to the original displacement | Algebra only |
+| Causality | Governor | One direction bit lifts an injection (`Turning.turn`) | No bound on local amplification shown |
 | Causality | Toll | One event for each tick | As in PM |
 
 **One split.**
@@ -38,11 +40,11 @@ The growing whole is one system. One split of a message is another: a transition
 | Requirement | Pillar | In the split | Status |
 | --- | --- | --- | --- |
 | Finiteness | Capacity | The room it opens. Two carriers that share a mode have one spin state (`E8Action.Entanglement.shared_mode`). More states favour the split (`Room.more_room_wins`) | Rule proved. The count for a split is open |
-| Finiteness | Margin | A second meeting with the same message undoes the record (`SplitRecord.meet_twice`). It lasts if that message does not come back | Proved, given the copying rule |
-| Conservation | Map | Address and cost are kept, exactly when the parts are at right angles (`Splitting.free_iff`) | Proved |
-| Conservation | Protocol | The two ends stay entangled under moves of each end by itself (`Split.local_moves_keep`). A neighbour records the way if it is one minimum out of step, and it falls in step (`TickRecord.the_record`). Out of step is PM's `Pillars.decoherence`. To fall in step is `protocol_coheres` | Proved, given the copying rule |
-| Causality | Governor | A split can start only from twice the least cost on (`Threshold.can_split`). One tick has none (`TickCount.one_tick_whole`). Rest always has one (`RestTicks.rest_tips`) | Proved |
-| Causality | Toll | One event by Closure. Its price on E8 is one minimum, the copy (`SplitRecord.record_price`). At rest nobody has it (`RestTicks.record_unpaid`) | Proved, given the copying rule |
+| Finiteness | Margin | Repeating the reflections restores the probe (`SplitRecord.meet_twice`) | Copy erasure and resistance to disturbance open |
+| Conservation | Map | For a fixed sum, orthogonality characterizes equal cost (`Splitting.free_iff`) | No restoration law shown |
+| Conservation | Protocol | The two ends stay entangled under moves of each end by itself (`Split.local_moves_keep`). A reflected probe can retain an unordered distinction | No coupled correction law yet |
+| Causality | Governor | A split can start only from twice the least cost on (`Threshold.can_split`). One tick has none (`TickCount.one_tick_whole`). The specified rest vector has one (`RestTicks.rest_tips`) | Threshold only |
+| Causality | Toll | One event by Closure. Its price on E8 is one minimum, the copy (`SplitRecord.record_price`). An isolated rest packet and probe fall short (`RestTicks.record_unpaid`) | Cost identity only |
 
 The barrier `S` in `NewSite` is the channel's `action`. It is not a pillar.
 
@@ -138,25 +140,25 @@ Light on the reference walk (`E8Action.LightShare`): directions move and a load 
 | Free | `Splitting.free_iff` | A split costs nothing exactly when the parts are at right angles. |
 | The minimum | `Splitting.minimum_whole` | A message of the least cost does not split for free. It costs at least one more minimum. |
 | Seven ways | `Splitting.class_card`, `halves_card` | Every message of twice the least cost has 14 halves, so 7 free splits. |
-| The tipping point | `Threshold.can_split`, `releases`, `releases_minimum` | Below twice the least cost a message cannot split. At it splitting is free. Above it splitting releases at least one minimum. |
+| The tipping point | `Threshold.can_split`, `releases`, `releases_minimum` | A non-increasing split exists from cost four. Above four some split releases at least two. |
 | The reason | `Threshold.full` | Read a message modulo 2. Costs `0`, `2` and `4` reach all `1 + 120 + 135 = 256` patterns. |
 | To the end | `Threshold.to_minima` | Every message comes apart into minima that together cost no more. |
 | Meetings | `Threshold.narrow`, `right_angle`, `wide` | At less than a right angle nothing changes. At a right angle two minima join and split again, in 7 ways. At more, the sum costs less. |
-| In between | `Splitting.midpoint` | The new address is halfway along the message. |
+| In between | `Splitting.midpoint` | The longitudinal projection is halfway. |
 | Alike | `Splitting.alike`, `Split.even_split` | Reflections of E8 exchange the ways. If nothing prefers one, all have the same amplitude. |
 | Entangled | `Split.split_entangled`, `local_moves_keep` | The two ends are then entangled, and moves of each end by itself keep that. |
-| Recorded | `Split.recorded_plain` | With the way recorded, two nodes are left at definite addresses. |
-| Not the reference update | `SplitRecord.only_moves` | It moves values between cells and makes no copy, so it records nothing. |
+| Recorded | `Split.recorded_plain` | Selecting an ordered first end gives a product. |
+| Not the reference update | `SplitRecord.only_moves` | A permutation preserves value multiplicities. |
 | A meeting | `SplitRecord.meet_eq`, `meet_cost` | A third message that meets both ends is reflected in their steps. |
 | The record | `SplitRecord.odd_records`, `one_way_each` | If `p · x` is odd, the third message comes out different for each of the 7 ways. |
 | Its price | `SplitRecord.record_price` | The third message gives off a copy of one end. The sum of the steps is kept. The cost is exactly one minimum. |
-| Undoing it | `SplitRecord.meet_twice` | A second meeting undoes the record. |
-| Empty space | `SplitRecord.empty_records_nothing` | It has no message, so it records nothing. |
-| The end | `Split.nodes_le` | A total cost `E` gives at most `E/2` nodes. |
+| Undoing it | `SplitRecord.meet_twice` | The probe alone returns after two meetings. |
+| Empty space | `SplitRecord.empty_records_nothing` | A zero probe stays zero. |
+| The end | `Split.nodes_le` | A total cost `E` allows at most `E/2` simultaneous nonzero messages. |
 | If a split is offered at a cost | `NewSite.share_eq`, `prior_shifts_cost`, `no_offer`, `rate_small` | The share that splits is `1/(1 + eˢ)`, and then `0 < Λ ≤ e⁻²ˢ/3`. The offer, its interval and `S` are not derived. |
 | Growth that lasts | `NewSite.undoing_must_thin`, `matter_undoing_stops`, `light_undoing_grows` | If records can undo the splits, records that thin like matter stop all growth. Records that thin like light leave a quarter of it. |
 
-The number of nodes goes up at the split. The record makes them definite.
+A split increases message count. Occupied addresses require a placement rule.
 
 ## Ticks as address steps
 
@@ -165,7 +167,7 @@ A tick is a step of the least cost that moves the clock reading by one. The read
 | Result | Theorem | Meaning |
 | --- | --- | --- |
 | E8 counts ticks | `TickCount.forward_one`, `ticks`, `count_least` | One address of cost 14 overlaps every forward tick by 1. Its overlap is the number of ticks, without end. |
-| No way home | `TickCount.never_home`, `new_address` | A forward history never comes back to an address. Each tick puts a new one into use. |
+| No way home | `TickCount.never_home`, `new_address` | A forward history never comes back to an address. This compares a single history with its own past. |
 | Distance | `TickCount.cost_grows` | `n` ticks away costs at least `n²/14`. |
 | One refresh | `TickCount.refresh_cost`, `refresh_reached` | One message across a refresh costs at least 134, and 134 is reached. The 43 ticks cost 86. |
 | Nothing is supplied | `TickCount.symmetry_keeps` | Reflections of E8 keep every cost. |
@@ -181,25 +183,25 @@ Two ticks at a right angle are one node that takes both, or two nodes that take 
 
 | Result | Theorem | Meaning |
 | --- | --- | --- |
-| Meeting both | `TickRecord.both_blind` | A message that meets both ticks comes out the same in every case. It cannot tell. |
+| Meeting both | `TickRecord.both_blind` | Exchanging the order of a fixed pair leaves the probe unchanged. |
 | Meeting one | `TickRecord.one_tells` | A message that meets only one can tell, unless it is at a right angle to both. |
 | In step | `TickRecord.in_step_blind` | A neighbour with the same tick records nothing. |
 | Who records | `TickRecord.who_records` | Exactly a neighbour whose tick is one minimum out of step. |
-| The record | `TickRecord.the_record`, `every_silent_root` | The neighbour falls in step and gives off the difference. These are the 22 roots that leave the clock alone. |
+| The record | `TickRecord.the_record`, `every_silent_root` | The probe retains the difference and emits a copy of the encountered tick. These are the 22 roots that leave the clock alone. |
 
-So nothing grows where all nodes are in step.
+The two-minimum equal-input meeting has only the original two minimum outputs.
 
 ## A node at rest
 
 | Result | Theorem | Meaning |
 | --- | --- | --- |
 | Every tick hops | `RestTicks.every_tick_hops` | Each of the six spacetime ticks also moves one step in space. |
-| Rest takes two ticks | `RestTicks.rest_ways`, `rest_still` | Two opposite ticks together do not move in space. There are three ways, one for each axis. |
+| Rest takes two ticks | `RestTicks.rest_ways`, `rest_still` | Among the six, two opposite spatial hops cancel. Outside them even one tick can be spatially still (`internal_still_tick`). There are three ways, one for each axis. |
 | At the tipping point | `RestTicks.rest_tips` | Rest costs twice the least cost. So it always has a free split into two nodes that go to opposite sides. |
 | Neighbours | `RestTicks.overlaps` | Of the six ticks, four are one minimum out of step with a given one. So neighbours that can record are common. |
-| Not paid for | `RestTicks.record_unpaid` | The record costs one minimum more than the node and its neighbour have. Only a message above the tipping point has that to spare. |
+| Not paid for | `RestTicks.record_unpaid` | The record costs one minimum more than the node and its neighbour have. This counts the isolated outputs only. |
 
-So empty space is always ready to split. What stops it is the price of the record.
+`RestTicks.pool_short` rules out the silent residue of a spacetime copy from any closed rest pool. `wide_funds` balances it with extra forward inputs. `fair_backwards` excludes full nonzero fairness under forward support. `TickRecord.unordered_entangled` tests the unordered record on both live orders.
 
 ## The states of an empty site
 
@@ -229,5 +231,5 @@ Empty space favours one more address in use only if an empty site has more than 
 - Volume counts events (SCOPE, Events are counted, not named).
 - The rule at a site is linear in second differences. `E8Action.FreeFall` shows that a strong field at a site
   is then a ripple in falling names.
-- A tick is a forward step of the least cost (`E8Action.ClockRing`), and a node goes forward (Causality).
+- Forward support is a separate reading (SCOPE, Forward split support).
 - Energy is phase per unit time.
