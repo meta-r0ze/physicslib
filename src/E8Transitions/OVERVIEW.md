@@ -48,6 +48,22 @@ The assignments below are candidate readings. `Turning.six_roles` gives abstract
 
 The barrier `S` in `NewSite` is the channel's `action`. It is not a pillar.
 
+## Growth as differences
+
+E8 need not be a thing that nodes sit on. It is the pattern that the differences between persisting nodes follow. Here the state of two nodes
+is their difference.
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| PM holds | `Relative.pair` | The difference obeys the three requirements, whatever steps the nodes take. |
+| In step | `Relative.together` | The state repeats at every tick. |
+| Out of step | `Relative.apart`, `ticks_part` | The difference never comes back and grows without bound. The steps cost the same at every tick. |
+| At rest | `Relative.rest_parts` | The two halves of rest part to opposite sides in space. |
+| Hubble's law | `Relative.scaling`, `distance` | Nodes that start together and keep their steps part in proportion to their distance. The rate falls as `1/n`. |
+
+This growth adds no node, and no step pays for it. The cost that grows is the cost of the configuration. The cost of the messages is kept.
+These are two different costs (SCOPE, Growth inventory and balance).
+
 ## Alike at every site
 
 | Result | Theorem | Meaning |
