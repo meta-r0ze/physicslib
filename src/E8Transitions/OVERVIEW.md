@@ -21,14 +21,23 @@ A growing system persists and has the six roles, if its region may grow with it 
 | Requirement | Pillar | In a growing substrate | Status |
 | --- | --- | --- | --- |
 | Finiteness | Capacity | The number of sites. It must grow: every fixed region is left (`Turning.leaves`) | Proved |
-| Finiteness | Margin | The free room a site must keep before a new one is due | Open |
+| Finiteness | Margin | A reserve `R` against disturbances `W` needs the rate `W/R`. In empty space `W = 0`, so it adds no sites (`NewSite.empty_margin`) | Done for empty space. Under load `W` and `R` are open |
 | Conservation | Map | Old sites keep their state. A new site starts at the reference (`Insert.old_sites_keep`) | Proved. The reference start is a reading |
 | Conservation | Protocol | All places insert in the same tick, so neighbours still agree | Assumed. A local form is open |
 | Causality | Governor | The direction bit: undo only what can be undone, then turn (`Turning.turn`) | Proved |
-| Causality | Toll | What a new site costs | Open |
+| Causality | Toll | A site that costs `S` events is added in the share `1/(1 + eˢ)` of ticks (`NewSite.share_eq`) | Form done. The count `S` is open |
 
-Toll and Margin are the two that carry a size. They are what a rate needs, so the open rate and the open `Λ` are the
-same gap as these two rows.
+## The rate of empty space
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| Never forbidden | `NewSite.share_pos` | A finite cost makes a new site rare. It does not forbid it. |
+| Constant rate | `NewSite.toll_gives_rate` | Every site adds the same share, so volume grows in proportion to itself: `H = share/3`, and `Λ = share²/3 > 0` at zero load. |
+| Small | `NewSite.rate_small` | `Λ ≤ e⁻²ˢ/3`. A moderate cost gives a tiny `Λ`. |
+| Cost from share | `NewSite.toll_of_share` | The share fixes `S`. |
+
+So `Λ` is reduced to one count: how many events it takes to write the Map onto a fresh site. The direction bit matters
+here. If sites could be removed as easily as added, the two would balance and nothing would grow.
 
 ## Alike at every site
 
