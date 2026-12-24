@@ -22,6 +22,8 @@ import E8Transitions.TickSpeeds
 import E8Transitions.StepCharge
 import E8Transitions.Spread
 import E8Transitions.Birth
+import E8Transitions.Volume
+import E8Transitions.Reproduction
 
 /-! E8Transitions: how the substrate as a whole changes. Particles and hadrons decay. The vacuum has
 nothing cheaper to decay to, so its transition is growth. -/

@@ -14,6 +14,7 @@ differences, one node alone has one state only (`PersistenceMechanics.Replicatio
 **The number of nodes.** Let a node that persists have its own clock: each tick it takes one forward tick.
 * `number_kept`: if ticks go in and ticks come out with the same sum, their number is kept. So one node does not become two.
 * `clocks_le`: messages with the sum `x` give at most `count · x` nodes with a clock. This number is kept, so there is no growth without end from one message.
+  Both rest on a kept sum. It is the premise of `Meeting`, for nodes that meet. PM does not ask for it when the number of nodes changes (`Reproduction.more_nodes_obey`).
 * `free_birth`: the message `rest` counts two ticks. It can become two nodes with one tick each, at no cost. This is the one way to more nodes that is open, and it uses up a stored tick.
 
 **The copy that E8 allows.** `copy_by_meeting`: a node with the tick `r` meets a node with the tick `p`, and they overlap by `1`. Out come two nodes with the tick `r` and a remainder `p − r`. The sum is kept. The remainder takes no tick, and with it the old step `p` can be read back. It costs one minimum.

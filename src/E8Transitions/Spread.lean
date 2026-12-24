@@ -15,6 +15,13 @@ nodes turn.
 
 **On E8** (`tick_meets`, `ticks_spread`). If each node takes a tick and each meeting keeps the sum of the ticks in E8, both conditions hold. The squares are kept by `StepCharge.charge_fin`.
 
+**The steps settle.** `lag` compares each relative position with `n` times the relative step.
+* `lag_kept`: it is `size₀` at all times, with the steps taken before the meeting or after it.
+* `from_one_place`: if all start together, each relative position is exactly `n` times the relative step. `never_again`: then no step in space changes after the start.
+* `meet_bound`: two nodes that are together at tick `n` have `2 n² |vᵢ − vⱼ|² ≤ size₀`. On E8 two different steps in space differ by at least `√3/2` of a hop (`least_gap`). So after a finite time nodes that meet have the same step in space.
+* `settles`: **so on E8 each history has its last change of a step in space at a tick `n` with `3 n² ≤ 2 size₀`.** After it all relative positions grow in proportion (`late_separation`). Only the internal labels can still go from one node to the other (`labels_swap`).
+* No start stays bounded if two steps in space differ (`ticks_spread`). If all are alike, all distances stay.
+
 **Where it stops.**
 * Meetings at a distance: `apart_changes` gives the change of `trend`. It is not zero, and `Space.swing_returns` uses it to hold two nodes. One relative step of range is enough for that.
 * Two become one: the collection is not fixed. A joined pair has the rate zero (`one_has_no_rate`). `Meeting.fuse_iff` says which pairs can.
@@ -171,5 +178,134 @@ theorem ticks_spread (x : ℕ → ι → EuclideanSpace ℝ (Fin 3)) (r : ℕ �
     linarith
   refine p.trans_le ((single_le_sum (f := fun j => ‖point (r 0 i) - point (r 0 j)‖ ^ 2) (fun j _ => by positivity) (mem_univ j)).trans ?_)
   exact single_le_sum (f := fun i => ∑ j, ‖point (r 0 i) - point (r 0 j)‖ ^ 2) (fun i _ => sum_nonneg fun j _ => by positivity) (mem_univ i)
+
+/-! ## The steps settle -/
+
+/-- How far the relative positions are from `n` times the relative steps. -/
+def lag (x v : ι → W) (n : ℕ) : ℝ := size fun i => x i - (n : ℝ) • v i
+
+theorem lag_eq (x v : ι → W) (n : ℕ) : lag x v n = size x - 2 * n * trend x v + n ^ 2 * rate v := by
+  simp only [lag, size, trend, rate, mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
+  refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
+  rw [show x i - (n : ℝ) • v i - (x j - (n : ℝ) • v j) = (x i - x j) - (n : ℝ) • (v i - v j) by rw [smul_sub]; abel, norm_sub_sq_real, inner_smul_right, norm_smul, Real.norm_natCast]
+  ring
+
+/-- **The lag is kept.** The second part takes the steps before the meeting at tick `n + 1`. -/
+theorem lag_kept {x v : ℕ → ι → W} (h : History x v) (n : ℕ) : lag (x n) (v n) n = size (x 0) ∧ lag (x (n + 1)) (v n) (n + 1) = size (x 0) := by
+  have a (n : ℕ) : lag (x n) (v n) n = size (x 0) := by
+    obtain ⟨a, b, c⟩ := spread_law h n
+    rw [lag_eq, a, b, c]; ring
+  refine ⟨a n, ?_⟩
+  have k := meeting_keeps (h.meet n)
+  rw [lag_eq, k.1, k.2, ← lag_eq]
+  exact a (n + 1)
+
+omit [InnerProductSpace ℝ W] in
+theorem pair_le (x : ι → W) (i j : ι) : 2 * ‖x i - x j‖ ^ 2 ≤ size x := by
+  classical
+  by_cases e : i = j
+  · subst e; simp only [sub_self, norm_zero]; norm_num; exact sum_nonneg fun i _ => sum_nonneg fun j _ => by positivity
+  have p (k : ι) : 0 ≤ ∑ j, ‖x k - x j‖ ^ 2 := sum_nonneg fun j _ => by positivity
+  have a : ‖x i - x j‖ ^ 2 ≤ ∑ l, ‖x i - x l‖ ^ 2 := single_le_sum (f := fun l => ‖x i - x l‖ ^ 2) (fun l _ => by positivity) (mem_univ j)
+  have b : ‖x j - x i‖ ^ 2 ≤ ∑ l, ‖x j - x l‖ ^ 2 := single_le_sum (f := fun l => ‖x j - x l‖ ^ 2) (fun l _ => by positivity) (mem_univ i)
+  have c : ∑ k ∈ {i, j}, ∑ l, ‖x k - x l‖ ^ 2 ≤ size x := sum_le_sum_of_subset_of_nonneg (subset_univ _) fun k _ _ => p k
+  rw [sum_pair e] at c
+  rw [norm_sub_rev (x j)] at b
+  linarith
+
+/-- **From one place, each relative position is `n` times the relative step.** -/
+theorem from_one_place {x v : ℕ → ι → W} (h : History x v) (start : ∀ i j, x 0 i = x 0 j) (n : ℕ) (i j : ι) : x n i - x n j = (n : ℝ) • (v n i - v n j) := by
+  have z : size (x 0) = 0 := by simp [size, start _ i]
+  have p := pair_le (fun i => x n i - (n : ℝ) • v n i) i j
+  change _ ≤ lag (x n) (v n) n at p
+  rw [(lag_kept h n).1, z] at p
+  have q : ‖x n i - (n : ℝ) • v n i - (x n j - (n : ℝ) • v n j)‖ = 0 := by nlinarith [norm_nonneg (x n i - (n : ℝ) • v n i - (x n j - (n : ℝ) • v n j))]
+  rw [norm_eq_zero, sub_sub_sub_comm, sub_eq_zero] at q
+  rw [smul_sub]; exact q
+
+/-- **Two nodes that meet late have nearly the same step.** The steps are those before the meeting at tick `n + 1`, or after it. -/
+theorem meet_bound {x v : ℕ → ι → W} (h : History x v) (n : ℕ) {i j : ι} (e : x (n + 1) i = x (n + 1) j) :
+    2 * ((n : ℝ) + 1) ^ 2 * ‖v n i - v n j‖ ^ 2 ≤ size (x 0) ∧ 2 * ((n : ℝ) + 1) ^ 2 * ‖v (n + 1) i - v (n + 1) j‖ ^ 2 ≤ size (x 0) := by
+  have k (u : ι → W) (hu : lag (x (n + 1)) u (n + 1) = size (x 0)) : 2 * ((n : ℝ) + 1) ^ 2 * ‖u i - u j‖ ^ 2 ≤ size (x 0) := by
+    have p := pair_le (fun i => x (n + 1) i - ((n + 1 : ℕ) : ℝ) • u i) i j
+    change _ ≤ lag (x (n + 1)) u (n + 1) at p
+    rw [hu, show x (n + 1) i - ((n + 1 : ℕ) : ℝ) • u i - (x (n + 1) j - ((n + 1 : ℕ) : ℝ) • u j) = -(((n + 1 : ℕ) : ℝ) • (u i - u j)) by rw [e, smul_sub]; abel, norm_neg, norm_smul, Real.norm_natCast, mul_pow] at p
+    push_cast at p
+    linarith
+  exact ⟨k _ (lag_kept h n).2, k _ (lag_kept h (n + 1)).1⟩
+
+open Classical in
+/-- If the nodes at each place have one step before a meeting and one after it, no step changes. -/
+theorem same_stays {x v w : ι → W} (h : Meets x v w) (a : ∀ i j, x i = x j → v i = v j) (b : ∀ i j, x i = x j → w i = w j) : v = w := by
+  funext i
+  have p := h.place (x i)
+  rw [sum_congr rfl fun j hj => a j i (mem_filter.1 hj).2, sum_congr rfl fun j hj => b j i (mem_filter.1 hj).2, sum_const, sum_const, ← Nat.cast_smul_eq_nsmul ℝ, ← Nat.cast_smul_eq_nsmul ℝ] at p
+  have c : ((univ.filter fun j => x j = x i).card : ℝ) ≠ 0 := by
+    have : 0 < (univ.filter fun j => x j = x i).card := card_pos.2 ⟨i, by simp⟩
+    exact_mod_cast this.ne'
+  exact smul_right_injective _ c p
+
+/-- **From one place, no step changes after the start.** -/
+theorem never_again {x v : ℕ → ι → W} (h : History x v) (start : ∀ i j, x 0 i = x 0 j) (n : ℕ) : v n = v 0 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [← ih]
+    symm
+    have z (i : ι) : size (x 0) = 0 := by simp [size, start _ i]
+    have k (i j : ι) (e : x (n + 1) i = x (n + 1) j) : v n i = v n j ∧ v (n + 1) i = v (n + 1) j := by
+      have m := meet_bound h n e
+      rw [z i] at m
+      have q : 0 < 2 * ((n : ℝ) + 1) ^ 2 := by positivity
+      have f (y : W) (hy : 2 * ((n : ℝ) + 1) ^ 2 * ‖y‖ ^ 2 ≤ 0) : y = 0 := by
+        have : ‖y‖ ^ 2 ≤ 0 := by by_contra c; rw [not_le] at c; nlinarith [mul_pos q c]
+        exact norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm this (sq_nonneg _)))
+      exact ⟨sub_eq_zero.1 (f _ m.1), sub_eq_zero.1 (f _ m.2)⟩
+    exact same_stays (h.meet n) (fun i j e => (k i j e).1) fun i j e => (k i j e).2
+
+/-- **The least gap** between two different steps in space is `√3/2` of a hop. -/
+theorem least_gap : ∀ r ∈ ticks, ∀ s ∈ ticks, place r ≠ place s → 3 ≤ far (r - s) := by decide +kernel
+
+theorem gap_point {r s : V} (hr : r ∈ ticks) (hs : s ∈ ticks) (ne : point r ≠ point s) : 3 / 4 ≤ ‖point r - point s‖ ^ 2 := by
+  have g : 3 ≤ far (r - s) := least_gap r hr s hs fun e => ne (by ext i; simp [point, e])
+  rw [← point_sub, point_far]
+  have : (3 : ℝ) ≤ far (r - s) := by exact_mod_cast g
+  linarith
+
+open Classical in
+/-- **On E8 the steps in space settle.** After the last tick with `3 n² ≤ 2 size₀` none changes. -/
+theorem settles (x : ℕ → ι → EuclideanSpace ℝ (Fin 3)) (r : ℕ → ι → V) (hr : ∀ n i, r n i ∈ ticks) (move : ∀ n i, x (n + 1) i = x n i + point (r n i))
+    (meet : ∀ n p, ∑ i ∈ univ.filter (fun i => x (n + 1) i = p), r n i = ∑ i ∈ univ.filter (fun i => x (n + 1) i = p), r (n + 1) i) {N : ℕ} (late : 2 * size (x 0) < 3 * ((N : ℝ) + 1) ^ 2) {n : ℕ} (hn : N ≤ n) (i : ι) :
+    point (r n i) = point (r N i) := by
+  have h : History x (fun n i => point (r n i)) := ⟨fun n => funext (move n), fun n => tick_meets _ _ _ (hr n) (hr (n + 1)) (meet n)⟩
+  induction n, hn using Nat.le_induction with
+  | base => rfl
+  | succ n hn ih =>
+    rw [← ih]
+    have big : 2 * size (x 0) < 3 * ((n : ℝ) + 1) ^ 2 := by
+      have : (N : ℝ) ≤ n := by exact_mod_cast hn
+      nlinarith [Nat.cast_nonneg (α := ℝ) N]
+    have k (i j : ι) (e : x (n + 1) i = x (n + 1) j) : point (r n i) = point (r n j) ∧ point (r (n + 1) i) = point (r (n + 1) j) := by
+      have m := meet_bound h n e
+      have q : 0 < ((n : ℝ) + 1) ^ 2 := by positivity
+      constructor
+      · by_contra c; have g := gap_point (hr n i) (hr n j) c; nlinarith [m.1, mul_le_mul_of_nonneg_left g q.le]
+      · by_contra c; have g := gap_point (hr (n + 1) i) (hr (n + 1) j) c; nlinarith [m.2, mul_le_mul_of_nonneg_left g q.le]
+    exact (congrFun (same_stays (h.meet n) (fun i j e => (k i j e).1) fun i j e => (k i j e).2) i).symm
+
+open Classical in
+/-- **Then distances grow in proportion.** -/
+theorem late_separation (x : ℕ → ι → EuclideanSpace ℝ (Fin 3)) (r : ℕ → ι → V) (hr : ∀ n i, r n i ∈ ticks) (move : ∀ n i, x (n + 1) i = x n i + point (r n i))
+    (meet : ∀ n p, ∑ i ∈ univ.filter (fun i => x (n + 1) i = p), r n i = ∑ i ∈ univ.filter (fun i => x (n + 1) i = p), r (n + 1) i) {N : ℕ} (late : 2 * size (x 0) < 3 * ((N : ℝ) + 1) ^ 2) (m : ℕ) (i j : ι) :
+    x (N + m) i - x (N + m) j = (x N i - x N j) + (m : ℝ) • (point (r N i) - point (r N j)) := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [← add_assoc, move, move, settles x r hr move meet late (Nat.le_add_right N m), settles x r hr move meet late (Nat.le_add_right N m)]
+    push_cast
+    rw [add_smul, one_smul, ← add_assoc, ← ih]; abel
+
+/-- **What a late meeting can still do**: two nodes with one step in space exchange their labels, or nothing happens. -/
+theorem labels_swap : ∀ r ∈ ticks, ∀ s ∈ ticks, place r = place s → ∀ c ∈ ticks, place c = place r → r + s - c ∈ ticks → c = r ∨ c = s := by decide +kernel
 
 end E8Transitions.Spread

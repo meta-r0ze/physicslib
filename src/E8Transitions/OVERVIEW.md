@@ -19,6 +19,8 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | What does a signal between two such nodes show? | For long waves, a ratio of clocks that depends on their relative motion only, and does not change with time. For one root each, `1/2`, `1` or `2` | `Redshift.relative_only`, `no_drift`, `TickSpeeds.single_ratios` |
 | Can a meeting stop it? | A meeting of two ticks keeps the size of the relative step. It can turn it, so the distance can shrink | `Meeting.kept_rate`, `Space.rate_kept`, `swing_returns` |
 | And if nodes meet only where they are together? | Then the mean distance grows in proportion to time, whatever turns there are | `Spread.spread_law`, `ticks_spread` |
+| Do the steps settle? | Yes. After a finite time no step in space changes. From one place, none changes after the start | `Spread.settles`, `never_again` |
+| Does volume need more nodes? | No. Four nodes are enough, and their volume grows as `n³` | `Volume.volume_law` |
 | Can one node become two? | Not from one tick, and not by the known updates. A stored tick can be used up for it, once | `Birth.one_stays_one`, `native_cannot_copy`, `free_birth` |
 | Does PM force more nodes? | No. A finite closed world with enough Margin lasts for ever | `Birth.closed_world` |
 | Why is the squared step kept? | The sum of the steps is kept in E8, and an address can count each of the three kinds of tick | `StepCharge.kinds`, `kinds_kept` |
@@ -166,6 +168,12 @@ A fixed finite collection. Only nodes at one place can change their steps. The s
 | For good | `Spread.not_bounded`, `linear` | With a relative step it passes every bound, and `size / n²` tends to `rate`. |
 | On E8 | `Spread.tick_meets`, `ticks_spread` | Ticks that keep their E8 sum at each place meet both conditions. |
 
+| Lag | `Spread.lag_kept` | The squared difference between the relative positions and `n` times the relative steps, over all pairs, is `size₀` at all times. |
+| From one place | `Spread.from_one_place`, `never_again` | Each relative position is `n` times the relative step, and no step in space changes after the start. |
+| Late meetings | `Spread.meet_bound`, `least_gap` | Nodes together at tick `n` have `2n² (relative step)² ≤ size₀`. Two different steps differ by at least `√3/2` of a hop. |
+| They settle | `Spread.settles`, `late_separation` | No step in space changes at a tick `n` with `3n² > 2 size₀`. From then on all distances grow in proportion. |
+| What stays free | `Spread.labels_swap` | Two nodes with one step in space can exchange their labels. |
+
 | If this changes | What fails | Theorem |
 | --- | --- | --- |
 | Meetings act at a distance | `trend` is not kept, and two nodes can hold each other | `Spread.apart_changes`, `Space.swing_returns` |
@@ -173,7 +181,29 @@ A fixed finite collection. Only nodes at one place can change their steps. The s
 | Motion goes inside, by other forward messages | `rate` is not kept | `Space.rate_can_change` |
 | The measure of space changes | The rule for a tick | `Growth.expansion_law` |
 
+So the steps are a result and not a premise, after a finite time. The first steps are still a premise. No start stays bounded if two steps differ in space.
+
 This is elastic spreading in a space that does not grow. It says nothing on `Λ` or on the number of nodes. That nodes meet at one place only is a premise.
+
+## Volume between nodes
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| Smallest frame | `Volume.four_even`, `frames_open` | Four ticks to the corners of a tetrahedron: no total step, no preferred direction, a volume. |
+| Six ticks | `Volume.six_even`, `six_one_orbit` | The six spacetime ticks have the same properties. |
+| Allowed, not forced | `Volume.not_forced` | The slice reflections take a frame to itself. A collection of ticks that stay has the symmetry too, and no extent. |
+| Growth | `Volume.vol_grows`, `volume_law` | `n³` from a common start, with the number of nodes fixed. |
+| From inside | `Volume.from_distances` | The six distances fix it. |
+| Between them | `Volume.empty_inside`, `address_there` | Addresses with no node. Nothing needs a record there. |
+| Events | `Volume.events_thin` | `N n` events against a spacetime measure of order `n⁴`. |
+
+| "Volume counts events", read as | Fixed nodes that part |
+| --- | --- |
+| Addresses in a cell of spacetime, which are possible events | Agree. The measure stays one for each cell |
+| Events that take place | Disagree. They get ever thinner |
+| Sites of a filled lattice, over time (Paper II, `CountedEvents`) | Asks for a population that E8 does not supply |
+
+Nodes can measure distance, and from it volume, with messages. They cannot count events where no node is. So the relational account is the one that can be read from inside. `Growth` changes the measure of a cell, and needs a premise beyond differences of nodes.
 
 ## Can one node become two?
 
@@ -200,6 +230,11 @@ E8 is selected by a form on differences (`Vacuum.Substrate` has a rank and a mat
 | Price of a difference | `Birth.birth_price` | At least one minimum. |
 | What is the clean supply? | `Birth.supply_is_map` | A store of copies of the reference. It is not empty capacity. |
 | Is it needed? | `Birth.closed_world` | For exact repair at each tick, yes. To last within the Margin, no. |
+
+| Can the root event copy? | `Reproduction.root_writes` | Yes, one coordinate into another of the same address, at no cost. It makes no second address. |
+| Onto a second address? | `Reproduction.copy_has_price` | Not at a kept total cost. |
+| Is a copy needed for a new node? | `Reproduction.known_setup` | Not for what is common to all nodes. The form of E8 has no free bit. |
+| Does PM keep the number of nodes? | `Reproduction.more_nodes_obey` | No. `number_kept` rests on the premise that a meeting keeps the sum. |
 
 | Growth | Status |
 | --- | --- |

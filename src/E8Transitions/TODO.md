@@ -5,16 +5,14 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 1. **Which nodes meet, and whether those that can join do.** Two steps can join if they overlap by `-1` (`Meeting.fuse_iff`). Derive from the E8
    machine when two nodes meet, and which of the allowed outcomes happens. No update that joins or splits messages is known
    (`SplitRecord.only_moves`).
-2. **The steps at the start.** Growth needs nodes that are out of step (`Relative.apart`). Derive which steps they take. No symmetry of the clock
-   prefers one of the six ticks in spacetime.
-3. **What brings two nodes to one place.** If nodes change their steps only where they are together, they spread for good (`Spread.ticks_spread`). A range of one relative step is enough to hold two nodes (`Space.swing_returns`). Derive from the E8 machine
-   whether a meeting needs one place, and which operation makes two nodes come to one.
+2. **The steps at the start.** Growth needs nodes that are out of step (`Relative.apart`). Later meetings do not make steps for long: they settle (`Spread.settles`). So the first steps decide. Symmetry allows a frame of four or six ticks and does not force it (`Volume.not_forced`). Derive the first steps.
+3. **Meetings at one place.** If nodes change their steps only where they are together, they spread for good and their steps settle (`Spread.ticks_spread`, `settles`). A range of one relative step is enough to hold two nodes (`Space.swing_returns`). Derive from the E8 machine whether a meeting needs one
+   place. A lasting bound state needs a range, a join or another message than a tick.
 4. **The value of `Λ`.** Nothing here gives a constant rate, and a finite collection cannot (`Space.no_faster`). It needs more nodes or a measure of
    space that changes. `Growth.expansion_law` leaves `Λ` as one constant, like a starting value. Data may not
    choose it.
-5. **Which account is the substrate's.** `Relative` and `Growth` are two systems (`TwoAccounts`). They part at "volume counts events". Derive from
-   E8 either that premise, or that distance is there without events. If volume counts events, find what makes new ones: fixed nodes make none
-   to spare (`one_event`), and a kept sum allows no more nodes than its ticks (`Birth.clocks_le`). No execution on E8 supplies the trace-free equation or a smooth `a`.
+5. **What `Growth` measures.** Distance and volume between nodes grow with no new node and no event between them (`Volume.volume_law`, `events_thin`). `Growth` changes the measure of a cell, on the premise that volume counts the sites of a filled lattice. E8 as a set of differences does not supply that population and does not change. Either
+   derive a population from the nodes, or read the measure for addresses, which gives the factor `1`. Then the expansion law has no carrier here.
 6. **Light on a loaded refresh.** Find the update of the transverse field and its speed with one service in use
    (`LightShare.block_speed`).
 7. **The smallest state.** Find whether the clock stops there (`Smallest.stopped_turn`).
@@ -27,5 +25,5 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 11. **A record with a place.** `Redshift` reads a clock at the place of a record. A kept mode has no place, and a packet is not kept
     (`ParticleSubstrate.RecordMotion.wave_everywhere`, `kept_is_one_wave`). Find a kept state of two or more nodes in which their difference is
     definite, or show how long a packet lasts.
-12. **The write.** No known update copies a value (`Birth.native_cannot_copy`). The least one that does has a cell that reads two. The meeting of `SplitRecord` is of this kind and is a premise. Derive it from the root event, and say who pays its one minimum.
-13. **A second node that keeps itself.** `Birth` counts messages and clocks. It does not build two admitted executions from one. Show how a node with a stored tick (`free_birth`) gives each part its own reference, or prove that it cannot.
+12. **An event on two addresses.** The root event copies inside one address (`Reproduction.root_writes`). The meeting of `SplitRecord` acts on two and is a premise. Derive an event of E8 on two nodes, and who pays its one minimum. Growth of distance and volume does not need it.
+13. **A second node that keeps itself.** `Birth` and `Reproduction` count messages, clocks and costs. They do not build two admitted executions from one. What the new node needs is an address, a tick of its own and a relation to a reference. Derive whether a birth keeps the sum of the ticks. PM does not ask for it.
