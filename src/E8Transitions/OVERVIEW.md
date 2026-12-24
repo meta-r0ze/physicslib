@@ -24,20 +24,27 @@ A growing system persists and has the six roles, if its region may grow with it 
 | Finiteness | Margin | A reserve `R` against disturbances `W` needs the rate `W/R`. In empty space `W = 0`, so it adds no sites (`NewSite.empty_margin`) | Done for empty space. Under load `W` and `R` are open |
 | Conservation | Map | Old sites keep their state. A new site starts at the reference (`Insert.old_sites_keep`) | Proved. The reference start is a reading |
 | Conservation | Protocol | All places insert in the same tick, so neighbours still agree | Assumed. A local form is open |
-| Causality | Governor | The direction bit: undo only what can be undone, then turn (`Turning.turn`) | Proved |
-| Causality | Toll | A site that costs `S` events is added in the share `1/(1 + eˢ)` of ticks (`NewSite.share_eq`) | Form done. The count `S` is open |
+| Causality | Governor | `Turning.turn` supplies one sufficient direction register | `Insert.bare_escape` also permits direction encoded in size |
+| Causality | Toll | `NewSite.share_eq` gives a conditional survivor share under equal priors and unit hazard | Trial process, volume yield and cost open |
 
-## The rate of empty space
+## From survival to a growth rate
 
-| Result | Theorem | Meaning |
-| --- | --- | --- |
-| Never forbidden | `NewSite.share_pos` | A finite cost makes a new site rare. It does not forbid it. |
-| Constant rate | `NewSite.toll_gives_rate` | Every site adds the same share, so volume grows in proportion to itself: `H = share/3`, and `Λ = share²/3 > 0` at zero load. |
-| Small | `NewSite.rate_small` | `Λ ≤ e⁻²ˢ/3`. A moderate cost gives a tiny `Λ`. |
-| Cost from share | `NewSite.toll_of_share` | The share fixes `S`. |
-
-So `Λ` is reduced to one count: how many events it takes to write the Map onto a fresh site. The direction bit matters
-here. If sites could be removed as easily as added, the two would balance and nothing would grow.
+- `HazardForm` obtains exponential survival under common cost and multiplicative exposure.
+  `TollAmplitude.unflagged_scale` calibrates the branch with no registered comparison.
+  `DecayChannel` also needs channel factors. A successful write needs its own outcome law.
+- `NewSite.share_iff_equal_prior` gives exactly when the two-history survivor share is
+  1/(1+exp S). `share_pos` is conditional on offering both alternatives. `toll_of_share`
+  inverts only that model. A survivor distribution alone supplies no repeated trials.
+- `NewSite.exposure_gap` distinguishes one trial per root update from one per refresh.
+  `Insert.side_insert` doubles every side together. In three dimensions the volume
+  multiplier is eight, so its yield differs from a single local addition.
+- `NewSite.discrete_gap` separates fractional growth over one interval from instantaneous
+  growth. `toll_gives_rate` assumes the volume derivative. If it holds throughout,
+  `rate_small` bounds Λ at zero load.
+- `Insert.bare_involutive` forces recurrence within two steps on the exact bare
+  stay/insert/undo graph. `bare_escape` gives a reversible trajectory of empty boxes
+  growing forever using side parity on a different graph. Neither proof assumes
+  probabilistic detailed balance.
 
 ## Alike at every site
 

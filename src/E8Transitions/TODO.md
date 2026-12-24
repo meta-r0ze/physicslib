@@ -5,10 +5,9 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 1. **Light on the loaded refresh.** Identify the transverse field's clocked update and compute its
    long-wave speed with one occupied service. Check the mean-step obstruction (`LightShare.block_speed`)
    before using the free-share law.
-2. **The Toll of a new site.** `NewSite` reduces the rate of empty space, and `Λ`, to one count `S`: the events needed to
-   write the Map onto a fresh site. Derive `S` from the E8 modules. Data may not choose it. Then check the reading that
-   a new site is weighed once per site and tick, and what stops the removal of sites (the direction bit).
-   Protocol is still open: a rule and a turn that act locally and not on a whole box.
+2. **Site-write trials.** Derive the local opportunity and its clock, prior weights, surviving
+   outcome and net volume yield including undo. Establish the continuous rate law before
+   inferring Λ from a write cost. Price the owned registrations of that execution once identified.
 3. **Minimum state.** Connect discrete cost to size and determine whether a clock remains regular through a minimum.
 4. **Vacuum rate.** Bound the recoverable alternatives of `HandoffUpdate` on the actual lattice and derive net creation
    after export and reuse. Relate that rate to the smooth clock and Λ.

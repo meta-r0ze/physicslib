@@ -1,33 +1,28 @@
 import E8Transitions.Record
+import E8Substrate.ClockScale
 import PersistenceMechanics.Gibbs
 import PersistenceMechanics.MinimumMargin
 
 /-!
-# The Toll and the Margin of a new site
+# Conditional survival share of a site write
 
-PM calls the step replication: write the Map onto fresh Capacity. At each site and tick there are two options, stay
-(cost `0`) or add a site (cost `S` events, the Toll).
+`share` compares two histories of equal prior weight at unit hazard scale.
+`share_iff_equal_prior` isolates the prior. `exposure_gap` separates the
+trial clocks. `discrete_gap` separates one finite update from a continuous
+intensity. Neither PM hazard composition nor a reversible insertion
+supplies a stochastic transition kernel.
 
-**Toll.** Selection weighs the options by cost (`Gibbs.probability`).
-* `share_eq`: the share that adds a site is `1/(1 + eˢ)`.
-* `share_pos`: a finite cost never forbids it. `share_le`: the share is at most `e⁻ˢ`.
-* `toll_gives_rate`: the same share at every site makes the volume grow in proportion to itself. That is a constant
-  rate, with `Λ = share²/3 > 0` at zero load. `rate_small`: `Λ ≤ e⁻²ˢ/3`. So a moderate cost gives a tiny `Λ`.
-* `toll_of_share`: the share fixes the cost.
-
-**Margin.** A reserve of size `R` against disturbances of size `W` per tick needs correction at the rate `W/R` and no
-more (`MinimumMargin.minimum_iff`). Where nothing disturbs, no rate is asked for (`empty_margin`). So in empty space
-Margin adds no sites, and only the Toll sets the rate.
-
-**Readings:** a new site is weighed by the same survival law as a decay (`HazardForm`), once per site and tick, with one
-event as the unit (`TollAmplitude`). The value of `S` is open.
+`toll_gives_rate` assumes the differential volume law at the point in
+question. Only with this law throughout an interval and zero load does
+`rate_small` bound the corresponding cosmological constant.
+`empty_margin` reports zero required gain at zero disturbance.
 -/
 
 noncomputable section
 namespace E8Transitions.NewSite
 open Real PersistenceMechanics
 
-/-- The share of ticks in which a site adds a site at the cost `S`. -/
+/-- Conditional survivor share of the add history at excess cost `S`. -/
 def share (S : ℝ) : ℝ := Gibbs.probability 1 ![0, S] 1
 
 theorem share_eq (S : ℝ) : share S = 1 / (1 + exp S) := by
@@ -37,7 +32,7 @@ theorem share_eq (S : ℝ) : share S = 1 / (1 + exp S) := by
   rw [div_eq_div_iff (by positivity) (by positivity)]
   linear_combination h
 
-/-- **A finite cost never forbids a new site.** -/
+/-- Both histories have positive weight in this ensemble. -/
 theorem share_pos (S : ℝ) : 0 < share S := by rw [share_eq]; positivity
 
 theorem share_le (S : ℝ) : share S ≤ exp (-S) := by
@@ -53,8 +48,46 @@ theorem share_anti : StrictAnti share := fun a b h => by
 theorem toll_of_share (S : ℝ) : S = log (1 / share S - 1) := by
   rw [share_eq, one_div_one_div, add_sub_cancel_left, log_exp]
 
-/-- **The Toll gives a constant rate and a positive `Λ`.** Every site adds the same share per tick, so the volume `a³`
-grows by `share · a³`. At zero load `Λ = 3H²`. -/
+/-- Even with the hazard and unit calibration granted, the logistic
+share requires equal prior weights on the two alternatives. -/
+theorem share_iff_equal_prior (S : ℝ) (p : Fin 2 → ℝ) (hp : ∀ i, 0 < p i) :
+    Selection.survivor p 1 ![0, S] 1 = share S ↔ p 0 = p 1 := by
+  rw [share_eq]
+  simp only [Selection.survivor, Fin.sum_univ_two, Matrix.cons_val_zero,
+    Matrix.cons_val_one, neg_mul, one_mul, exp_zero, exp_neg]
+  have h0 := hp 0
+  have h1 := hp 1
+  rw [div_eq_div_iff (by positivity) (by positivity)]
+  have h := exp_pos S
+  constructor
+  · intro e
+    field_simp at e
+    apply mul_right_cancel₀ h.ne'
+    linear_combination -e
+  · intro e
+    rw [e]
+    field_simp
+    ring
+
+/-- The clock converts a supplied trial frequency. One expected yield
+per tick and the same yield per refresh are different rates. -/
+theorem exposure_gap (S : ℝ) :
+    E8Substrate.ClockScale.perElectronTime E8Substrate.ClockScale.recordTick
+      (share S) E8Substrate.E8Values.Delta <
+    E8Substrate.ClockScale.perElectronTime E8Substrate.ClockScale.recordTick
+      (share S) 1 := by
+  norm_num [E8Substrate.ClockScale.perElectronTime, E8Substrate.ClockScale.recordTick]
+  linarith [share_pos S]
+
+/-- If an interval produces an expected extra fraction p, matching
+one interval by exponential growth requires log(1+p), strictly below p.
+The continuous intensity assumption is stronger than a discrete share. -/
+theorem discrete_gap (S : ℝ) : log (1 + share S) < share S := by
+  have p := share_pos S
+  rw [log_lt_iff_lt_exp (by positivity)]
+  simpa [add_comm] using add_one_lt_exp p.ne'
+
+/-- Consequence of the supplied volume derivative. At zero load `Λ = 3H²`. -/
 theorem toll_gives_rate {a : ℝ → ℝ} {a₁ t S : ℝ} (ha : HasDerivAt a a₁ t) (h0 : a t ≠ 0)
     (adds : HasDerivAt (fun s => a s ^ 3) (share S * a t ^ 3) t) :
     a₁ / a t = share S / 3 ∧ 3 * (a₁ / a t) ^ 2 = share S ^ 2 / 3 ∧ 0 < 3 * (a₁ / a t) ^ 2 := by

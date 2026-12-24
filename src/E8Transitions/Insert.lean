@@ -95,4 +95,86 @@ theorem empty_turns_iff (r : A) (n : ℕ) : (¬ ∃ s, insert r s = empty d r n)
     rw [empty_grows]
     congr 1; omega
 
+/- On bare boxes, allowing only stay, this insertion and its exact
+undo leaves only fixed points and swaps. The proof uses the unique
+larger neighbour and descent, with no probabilistic balance assumption. -/
+private theorem bare_up (r : A) (step : Equiv.Perm (Box d A))
+    (edges : ∀ x, step x = x ∨ step x = insert r x ∨ insert r (step x) = x) :
+    ∀ x, step x = insert r x → step (step x) = x := by
+    intro x go
+    induction h : side x using Nat.strong_induction_on generalizing x with
+    | h n ih =>
+      obtain ⟨y, hy⟩ := step.surjective x
+      rcases edges y with stay | grow | shrink
+      · rw [← hy, stay, stay, stay]
+      · have lt : side y < n := by
+          rw [← h, ← hy, grow, side_insert]
+          unfold side
+          omega
+        have back := ih (side y) lt y grow rfl
+        rw [hy] at back
+        rw [back, hy]
+      · rw [hy] at shrink
+        rw [go, shrink, hy]
+
+/-- Without auxiliary state the exact insert/undo graph supports only
+stays and two-cycles. This restriction on edges is essential. -/
+theorem bare_involutive (r : A) (step : Equiv.Perm (Box d A))
+    (edges : ∀ x, step x = x ∨ step x = insert r x ∨ insert r (step x) = x) :
+    Function.Involutive step := by
+  intro x
+  rcases edges x with stay | grow | shrink
+  · rw [stay, stay]
+  · exact bare_up r step edges x grow
+  · have rev (y : Box d A) : step.symm y = y ∨ step.symm y = insert r y ∨
+        insert r (step.symm y) = y := by
+      have h := edges (step.symm y)
+      rw [step.apply_symm_apply] at h
+      rcases h with a | a | a
+      · exact .inl a.symm
+      · exact .inr (.inr a.symm)
+      · exact .inr (.inl a.symm)
+    have h := bare_up r step.symm rev (step x) (by rw [step.symm_apply_apply, shrink])
+    rw [step.symm_apply_apply] at h
+    exact (congrArg step h.symm).trans (step.apply_symm_apply x)
+
+/-- No extra register is required in general. On empty boxes, even
+side lengths descend by two, side two goes to one and odd sides ascend
+by two. Direction is recoverable from size. -/
+theorem bare_escape (d : ℕ) :
+    ∃ step : Equiv.Perm (Box d Unit), ∀ n : ℕ,
+      side (step^[n] (empty d () 0)) = 2*n+1 := by
+  let f (n : ℕ) := if n % 2 = 0 then n + 2 else n - 2
+  let g (n : ℕ) := if n = 0 then 1 else if n % 2 = 1 then n + 2 else n - 2
+  let step : Equiv.Perm (Box d Unit) := {
+    toFun := fun x => empty d () (f x.1)
+    invFun := fun x => empty d () (g x.1)
+    left_inv := by
+      rintro ⟨n,u⟩
+      have h : g (f n) = n := by
+        match n with
+        | 0 | 1 => norm_num [g, f]
+        | n+2 => simp only [g, f, Nat.add_mod_right, Nat.add_sub_cancel]; split_ifs <;> first | contradiction | omega
+      change empty d () (g (f n)) = _
+      rw [h]
+      exact congrArg (Sigma.mk n) (Subsingleton.elim _ _)
+    right_inv := by
+      rintro ⟨n,u⟩
+      have h : f (g n) = n := by
+        match n with
+        | 0 | 1 => norm_num [g, f]
+        | n+2 => simp only [f, g, Nat.add_mod_right, Nat.add_sub_cancel]; split_ifs <;> first | contradiction | omega
+      change empty d () (f (g n)) = _
+      rw [h]
+      exact congrArg (Sigma.mk n) (Subsingleton.elim _ _) }
+  refine ⟨step, fun n => ?_⟩
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [Function.iterate_succ_apply']
+    unfold side at ih ⊢
+    change f _ + 1 = _
+    unfold f
+    split <;> omega
+
 end E8Transitions.Insert
