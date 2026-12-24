@@ -221,7 +221,7 @@ E8 is selected by a form on differences (`Vacuum.Substrate` has a rank and a mat
 | Question | Theorem | Answer |
 | --- | --- | --- |
 | One node alone? | `Replication.alone` (PersistenceMechanics) | With differences as states it has one state only. |
-| Can the machine copy? | `Birth.native_cannot_copy` | No. Each cell reads one cell. A write needs a cell that reads two. |
+| Can the machine copy from one cell to another? | `Birth.native_cannot_copy` | No. Each cell reads one cell. A write needs a cell that reads two. Inside one address the root event does this (`Reproduction.root_writes`). |
 | One tick into two? | `Birth.one_stays_one`, `number_kept` | No, if the sum is kept. |
 | How many at most? | `Birth.clocks_le` | As many as the ticks that the sum counts. |
 | A way to two? | `Birth.free_birth` | `rest` counts two ticks and becomes two nodes, at no cost. They are not copies of one another. |
