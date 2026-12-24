@@ -10,7 +10,7 @@ import E8Transitions.Fill
 import E8Transitions.Stretch
 import E8Transitions.Insert
 import E8Transitions.Protocol
-import E8Transitions.Zipper
+import E8Transitions.Shift
 import E8Transitions.Hole
 import E8Transitions.NewSite
 

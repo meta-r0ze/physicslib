@@ -11,22 +11,38 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | What does growth do to space? | `3H² = ρ + Λ`, with one constant `Λ` | `Growth.expansion_law` |
 | What wins as it grows? | The part that thins slowest | `Shares.slowest_wins` |
 | How does empty space grow? | By new sites. It does not stretch | `Fill.empty_unit` |
-| How can a site be added? | By a flaw that moves. No finite repair can do it | `Protocol.no_bounded_addition`, `Zipper` |
+| How can a site be added? | No finite repair can do it. Moving an endless ray can | `Protocol.no_bounded_addition`, `one_on_ray` |
 | Does empty space add sites by itself? | Not at one place. An exact rule adds everywhere or nowhere | `Hole.empty_opens_none` |
 | How large is `Λ`? | Open. `Λ ≥ 0` | `Region.lambda_nonneg` |
 
-## The six pillars of growth
+## The six pillars: two systems
 
-A growing system persists and has the six roles, if its region may grow with it (`Turning.persists`, `six_roles`).
+The growing whole is one system. One addition of a site is another: a transition, with its own six pillars
+(`PersistenceMechanics.DecayChannel`).
 
-| Requirement | Pillar | In a growing substrate | Status |
+**The growing whole** persists and has the six roles, if its region may grow with it (`Turning.persists`, `six_roles`).
+
+| Requirement | Pillar | In the whole | Status |
 | --- | --- | --- | --- |
 | Finiteness | Capacity | The number of sites. Every fixed region is left (`Turning.leaves`) | Proved |
-| Finiteness | Margin | A reserve `R` against disturbances `W` needs the rate `W/R`. In empty space `W = 0`, so it adds no sites (`MinimumMargin.optimalGain`) | Done for empty space |
-| Conservation | Map | Old sites keep their state (`Insert.old_sites_keep`). A new site starts in the reference state | The start is a reading |
-| Conservation | Protocol | A new node starts a zipper: one flaw that moves one site per tick (`Zipper.zip_run`) | Proved from the frame hypotheses |
-| Causality | Governor | One direction bit is enough (`Turning.turn`). The size can also hold it (`Insert.bare_escape`) | Proved |
-| Causality | Toll | Running is free in empty space (`Zipper.free_in_empty`). Adding an empty node to empty space is no event (`Hole.add_seen_iff`). Beside loads the cost is open | Open beside loads |
+| Finiteness | Margin | With no disturbance no reserve is needed (`MinimumMargin.optimalGain`) | Done for empty space |
+| Conservation | Map | Old sites keep their state (`Insert.old_sites_keep`) | Proved |
+| Conservation | Protocol | Neighbours agree on every triangle (`Protocol.triangle_commute`) | Proved from the frame hypotheses |
+| Causality | Governor | One direction bit orders the ticks (`Turning.turn`). The size can also hold it (`Insert.bare_escape`) | Proved |
+| Causality | Toll | One event for each tick | As in PM |
+
+**One addition of a site.**
+
+| Requirement | Pillar | In the addition | Status |
+| --- | --- | --- | --- |
+| Finiteness | Capacity | The states the new site opens. Growth is favoured only if the site is used (`Room.one_more_site`, `unused_site`) | Rule proved. The number of states is open |
+| Finiteness | Margin | What undoes it (`NewSite.undoing_must_thin`) | Conditional |
+| Conservation | Map | The new site starts in the reference state | A reading |
+| Conservation | Protocol | How it joins its neighbours. No finite repair does it (`Protocol.no_bounded_addition`) | The way to join is open |
+| Causality | Governor | Where it may start. In exact alike empty space, at no single place (`Hole.empty_opens_none`) | Proved for empty space. Open beside loads |
+| Causality | Toll | One event | Closure |
+
+The barrier `S` in `NewSite` is the channel's `action`. It is not a pillar.
 
 ## Alike at every site
 
@@ -119,14 +135,10 @@ Light on the reference walk (`E8Action.LightShare`): directions move and a load 
 | --- | --- | --- |
 | No finite repair | `Protocol.triangle_commute`, `local_obstruction`, `no_bounded_addition` | If every triangle of neighbours agrees and the outside is unchanged, no node was added. |
 | An endless shift works | `Protocol.one_on_ray` | Moving one ray up by one link adds one node, and the lattice is whole again. |
-| The local step | `Zipper.zip`, `zip_bijective`, `zip_run` | One node is in hand. Each tick it takes the place of the next. The row behind is whole. |
-| Free to run | `Zipper.writes_iff`, `free_in_empty` | It writes only where two nodes differ. In empty space it never does. |
-| Hubble's law | `Zipper.moved` | With one new node in each `m` places, the node at the distance `k` moves by `k/m`. |
-| At a hole | `Zipper.zip_hole`, `no_quiet_heal` | It fills the hole. It cannot then vanish without a trace. |
-| Start and healing | `Zipper.back_is_forward` | A start is a healing seen backward. |
-| No nodes from nothing | `Zipper.keeps`, `pair` | A zipper that starts from nothing leaves a hole behind. |
-| A gap | `Zipper.opens`, `no_silent_fill`, `fill_gap`, `fill_undone` | That hole can be filled only with a trace. A trace that comes back opens it again. |
-| Growth that lasts | `Zipper.trace_must_thin`, `matter_trace_stops`, `light_trace_grows` | On average, a trace that thins like matter stops all growth. One that thins like light leaves a quarter of it. |
+| In local steps | `Shift.shift_run`, `shift_bijective`, `keeps` | The ray can be moved one site per tick. Nothing is lost. This is an example, not a claim. |
+| What it writes | `Shift.writes_iff`, `free_in_empty` | Only the places where two nodes differ. In empty space it writes nothing. |
+| Hubble's law | `Shift.moved` | With one new node in each `m` places, the node at the distance `k` moves by `k/m`. |
+| Growth that lasts | `NewSite.undoing_must_thin`, `matter_undoing_stops`, `light_undoing_grows` | If records of the additions can undo them, records that thin like matter stop all growth. Records that thin like light leave a quarter of it. |
 | If a site is offered at a cost | `NewSite.share_eq`, `prior_shifts_cost`, `no_offer`, `rate_small` | The share that adds is `1/(1 + eˢ)`, and then `0 < Λ ≤ e⁻²ˢ/3`. The offer, its interval and `S` are not derived. |
 
 ## A hole and an empty node
@@ -136,6 +148,7 @@ Light on the reference walk (`E8Action.LightShare`): directions move and a load 
 | A hole shows | `Hole.shows`, `through` | A signal that heads into a hole is out after one tick. In a node it is still inside. What cannot be read is not a hole. |
 | It has an edge | `Hole.has_edge` | Some site beside a hole has a step that leads nowhere. |
 | Empty space opens none | `Hole.empty_opens_none` | A rule that is the same at every site opens holes everywhere or nowhere. |
+| Filling a hole | `Hole.fill_needs_record` | It needs a record of the hole somewhere else. |
 | A new empty node | `Hole.add_seen_iff` | It changes nothing, unless something loaded lies beyond it. |
 
 So a hole is a difference from the reference, as a load is. New nodes are read only as a greater distance between loads.

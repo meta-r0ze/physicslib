@@ -4,12 +4,16 @@ import PersistenceMechanics.Gibbs
 /-!
 # If a new site is offered at a cost
 
-Suppose a site may, once per interval, stay (cost `0`) or add a site (cost `S` events), and that selection weighs the two.
+Suppose a site may, once per interval, stay (cost `0`) or add a site (barrier `S`), and that selection weighs the two.
 
 * `share_eq`: the share that adds is `1/(1 + eˢ)`. `share_pos`, `share_le`: it is positive and at most `e⁻ˢ`.
 * `prior_shifts_cost`: if adding is offered more or less often than staying, that only shifts `S`.
 * `no_offer`: if it is never offered, it never happens at any cost.
-* `toll_gives_rate`, `rate_small`: if every site adds this share, then `H = share/3` and `0 < Λ ≤ e⁻²ˢ/3` at zero load.
+* `share_gives_rate`, `rate_small`: if every site adds this share, then `H = share/3` and `0 < Λ ≤ e⁻²ˢ/3` at zero load.
+* `undoing_must_thin`, `matter_undoing_stops`, `light_undoing_grows`: if records of the additions can undo them, growth lasts only if
+  the records thin faster than matter. This is an average over many sites.
+
+`S` is a barrier, the `action` of `PersistenceMechanics.DecayChannel`. It is not the Toll, which is one event.
 
 **Not derived:** that the offer exists, its interval (a tick or a refresh), and `S`. So this gives no value of `Λ`. It says what
 a value would rest on.
@@ -54,7 +58,7 @@ theorem no_offer (S : ℝ) (p : Fin 2 → ℝ) (h : p 1 = 0) : Selection.survivo
   simp [Selection.survivor, h]
 
 /-- Consequence of the supplied volume derivative. At zero load `Λ = 3H²`. -/
-theorem toll_gives_rate {a : ℝ → ℝ} {a₁ t S : ℝ} (ha : HasDerivAt a a₁ t) (h0 : a t ≠ 0)
+theorem share_gives_rate {a : ℝ → ℝ} {a₁ t S : ℝ} (ha : HasDerivAt a a₁ t) (h0 : a t ≠ 0)
     (adds : HasDerivAt (fun s => a s ^ 3) (share S * a t ^ 3) t) :
     a₁ / a t = share S / 3 ∧ 3 * (a₁ / a t) ^ 2 = share S ^ 2 / 3 ∧ 0 < 3 * (a₁ / a t) ^ 2 := by
   have h := (Growth.steady_rate_iff ha h0).mp adds
@@ -68,5 +72,28 @@ theorem rate_small (S : ℝ) : share S ^ 2 / 3 ≤ exp (-(2 * S)) / 3 := by
   have e : ((2 : ℕ) : ℝ) * -S = -(2 * S) := by push_cast; ring
   rw [e] at h
   linarith
+
+/-- **The steady state.** Sites are added at the rate `c` and undone at the rate `c τ`. The records `τ` that undo them are made at the net rate
+and thin as `a⁻ʷ`. -/
+theorem undoing_must_thin {c H τ w : ℝ} (hw : 0 < w) (hH : H ≠ 0) (grow : 3 * H = c * (1 - τ))
+    (steady : c * (1 - τ) = w * H * τ) : τ = 3 / w ∧ 3 * H = c * (1 - 3 / w) := by
+  have : τ = 3 / w := by
+    rw [eq_div_iff hw.ne']
+    apply mul_left_cancel₀ hH
+    linear_combination -steady - grow
+  exact ⟨this, by rw [← this]; exact grow⟩
+
+/-- **A record that thins like matter stops the growth.** No steady rate but zero is left. -/
+theorem matter_undoing_stops {c H τ : ℝ} (grow : 3 * H = c * (1 - τ)) (steady : c * (1 - τ) = 3 * H * τ) : H = 0 := by
+  by_contra hH
+  have h := (undoing_must_thin (by norm_num) hH grow steady).2
+  norm_num at h
+  exact hH h
+
+/-- **A record that thins like light leaves a quarter of it.** -/
+theorem light_undoing_grows {c H τ : ℝ} (hH : H ≠ 0) (grow : 3 * H = c * (1 - τ))
+    (steady : c * (1 - τ) = 4 * H * τ) : 3 * H = c / 4 := by
+  have h := (undoing_must_thin (by norm_num) hH grow steady).2
+  linear_combination h
 
 end E8Transitions.NewSite

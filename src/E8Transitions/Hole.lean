@@ -1,5 +1,6 @@
 import E8Transitions.Alike
-import E8Transitions.Zipper
+import Mathlib.Tactic
+import Mathlib.Algebra.Group.Subgroup.Lattice
 
 /-!
 # A hole and an empty node
@@ -12,6 +13,7 @@ An empty node is a site in the reference state. A hole is a place with no site. 
 * `has_edge`: a set of sites with a hole has a site with a step that leads out of the set.
 * `empty_opens_none`: empty space cannot open a hole at one place. A rule that is the same at every site opens a hole
   everywhere or nowhere.
+* `fill_needs_record`: a hole cannot become an empty node unless a record of it goes somewhere.
 * `add_seen_iff`: an empty node put into a row changes nothing, unless something loaded lies beyond it. In empty space the
   state before and the state after are the same state, so no event took place and there is nothing to pay for.
 
@@ -87,6 +89,11 @@ theorem empty_opens_none {A : Type*} (step : (G → Option A) → (G → Option 
   · exact .inr fun x => (all x).symm ▸ h
 
 end Signal
+
+/-- **A hole cannot be filled without a record.** If a hole becomes an empty node and an empty node stays one, two states merge. -/
+theorem fill_needs_record {A : Type*} (step : Option A → Option A) (r : A) (filled : step none = some r)
+    (keep : step (some r) = some r) : ¬ Function.Injective step := fun h =>
+  Option.some_ne_none r (h (keep.trans filled.symm))
 
 /-- Put a node `r` at the place `0`. Every node from there on moves up by one. -/
 def add {A : Type*} (r : A) (row : ℤ → A) (k : ℤ) : A := if k < 0 then row k else if k = 0 then r else row (k - 1)
