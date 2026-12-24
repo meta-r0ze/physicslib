@@ -125,6 +125,10 @@ Two Hamiltonians are in use. The admitted moving record is a mode of `RecordLabe
 | Clock at a moving place | `RecordMotion.own_rate` | `m²/E` up to `κ⁴/2m`, long waves |
 | Place | `RecordMotion.wave_everywhere`, `kept_is_one_wave` | Exact. A mode has no place, and a packet is not kept |
 | Motion and exchange | `RecordMotion.one_amplitude`, `record_shares`, `speed_is_lean` | `(ε/E)² + (m/E)² = 1` is the norm of one amplitude on two walls. The speed is the lean to one wall, up to `cos κ` |
+| Spread of the velocity | `RecordWays.velocity_is_slope`, `record_spread` | Exact on the pair: the spread is `cos² κ · (m/E)²` |
+| A wall is not a direction | `RecordWays.wall_hops_both` | Each wall hops to both sides |
+| Current, count, phase | `RecordWays.wall_current`, `crossing_eq`, `crossing_blind`, `own_split`, `overlap_kept_iff` | The current is zero, a count of exchanges does not run slow, and the overlap can be read without disturbance only at rest |
+| The pair in the walk | `RecordWays.walk_holds_record`, `lift_rest`, `walk_square`, `walk_mean`, `walk_differs` | Exact at a fixed detuning. In motion the detuning changes, and the spread is not the exchange |
 | Speed on the root walk | `RecordMotion.walk_speed`, `walk_speed_massless` | `c² < 1` for each coin below the Wilson point |
 | The electron's coin | `RecordMotion.electron_speed`, `electron_not_lowest`, `electron_clock` | `c² = (1 − 2√2)/9 < 0`. The state at rest is not the lowest |
 | One tick for all | `RecordMotion.one_tick`, `record_tick` | Light at one hop and `1/43` of phase for each tick need the gap `1/43`, not the coin `1` |

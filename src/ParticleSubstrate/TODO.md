@@ -67,6 +67,7 @@ premises of records that run on the automaton, not open pillars of the automaton
 - **One Hamiltonian for rest, motion and clock.** The coin `1` gives the electron's phase with the tick `1/43`, but a negative coefficient of motion
   (`RecordMotion.electron_speed`) and a hop that is 43 times too slow for light (`record_tick`). The gap `1/43` agrees with light in one tick (`one_tick`) but is
   not the coin. Derive which one the record has, or a coin that changes with the momentum so that `c² = 1` with a gap.
+  `RecordWays.walk_holds_record` shows what such a coin has to do: keep the detuning fixed as the momentum changes. Then the walk is the two-wall record.
 - **A record with a place.** See E8Transitions TODO.
 
 ## Named premises (not worked unless a value needs them)
