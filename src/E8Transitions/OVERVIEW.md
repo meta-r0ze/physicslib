@@ -23,7 +23,7 @@ A growing system persists and has the six roles, if its region may grow with it 
 | Finiteness | Capacity | The number of sites. It must grow: every fixed region is left (`Turning.leaves`) | Proved |
 | Finiteness | Margin | A reserve `R` against disturbances `W` needs the rate `W/R`. In empty space `W = 0`, so it adds no sites (`NewSite.empty_margin`) | Done for empty space. Under load `W` and `R` are open |
 | Conservation | Map | Old sites keep their state. A new site starts at the reference (`Insert.old_sites_keep`) | Proved. The reference start is a reading |
-| Conservation | Protocol | Full D₄ links on one connected lattice exclude bounded insertion. A ray shift can add one site. | `Protocol.local_obstruction`, `one_on_ray`. The geometric reduction from unlabelled links is in the module header. |
+| Conservation | Protocol | Each site knows only itself. A new node starts a zipper: a flaw that moves one site per tick and leaves whole lattice behind it. No bounded repair can remove it | `Protocol.local_obstruction`, `one_on_ray`, `Zipper.zip_run`. The reduction from unlabelled links is in the module header |
 | Causality | Governor | `Turning.turn` supplies one sufficient direction register | `Insert.bare_escape` also permits direction encoded in size |
 | Causality | Toll | `NewSite.share_eq` gives a conditional survivor share under equal priors and unit hazard | Trial process, volume yield and cost open |
 
@@ -218,6 +218,17 @@ old sites remain distinct, and a bounded edit preserves the exterior links.
   One is minimal in new vertices if such an unbounded edit is allowed.
 - This addresses final neighbour agreement. It does not require all sites to act
   simultaneously, or select a ray. The box construction below is a separate example.
+
+### The zipper
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| The step | `Zipper.zip`, `zip_bijective` | One displaced node is in hand. Each tick it swaps with the next site. The step reads one site and loses nothing. |
+| Whole behind | `Zipper.zip_run` | The sites passed are whole again. There is always one flaw, and it moves. |
+| At a hole | `Zipper.zip_hole` | The new node has filled the hole. The hand is empty. |
+| No quiet healing | `Zipper.no_quiet_heal` | The zipper cannot then vanish without a trace, or two histories would merge. |
+
+So an added node and a hole left by a decay are opposite flaws. A perfect lattice is not required while flaws move.
 
 ## A step that adds sites
 

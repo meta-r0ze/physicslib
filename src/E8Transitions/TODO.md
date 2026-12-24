@@ -18,3 +18,6 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 - **Protocol formalization.** Formalize the cube extension and triangle transport argument in
   `Protocol` to discharge the frame hypotheses directly from induced unlabelled links.
+- **What starts a zipper, and what is left when one meets a hole.** `Zipper` allows both and forces neither. Find whether a
+  decay leaves a hole in the sense of `Zipper.State`, and what carries the trace that `no_quiet_heal` asks for. Net new
+  sites are nodes added less holes filled.

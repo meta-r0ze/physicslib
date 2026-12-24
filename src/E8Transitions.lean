@@ -11,6 +11,7 @@ import E8Transitions.Smallest
 import E8Transitions.Fill
 import E8Transitions.Insert
 import E8Transitions.Protocol
+import E8Transitions.Zipper
 import E8Transitions.NewSite
 import E8Transitions.Knit
 import E8Transitions.Stretch
