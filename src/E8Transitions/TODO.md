@@ -18,9 +18,15 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 - **Protocol formalization.** Formalize the cube extension and triangle transport argument in
   `Protocol` to discharge the frame hypotheses directly from induced unlabelled links.
-- **The Toll of a new node.** A new node is a gap that opens (free in empty space but for the gap) and a fill that leaves one
-  trace (`Gap`). Derive the share `c` of sites that open and fill a gap per tick, from the handoffs one fill needs. The
-  repo prices a chain of independent handoffs by a power of the admittance (`E8Constants.DepthEvents`); find whether
-  a fill is such a chain, and its length. Data may not choose it.
+- **The Toll of a new node.** `Gap.fill` is an atomic two-state swap (`GapToll.fill_start_unique`, `fill_involutive`,
+  `fill_cycle_two`, `fill_event_count_one`), so it is not a chain of independent handoffs and carries no weight or clock
+  length; its own reversible cycle has period two, not the clock period `43`. Open premises:
+  (1) what must be handed over for a new node to be a working site (the `Gap` alphabet `A` is arbitrary and has no
+  link/clock coordinate; `Protocol.no_bounded_addition`/`one_on_ray` concern lattice insertion, not `Gap.fill`);
+  (2) whether a local fill is one `E8Constants.DepthEvents` handoff, and hence whether its weight is the admittance
+  (`DepthEvents.crossProb` has no parameter in `Gap.fill`);
+  (3) which lattice direction/ray starts a fill at a site (`Gap.fill` has one local directed start, `fill_start_unique`;
+  `Protocol.one_on_ray` only exhibits one ray, not a count).
+  Once these are supplied, derive the share `c` of sites that open and fill a gap per tick. Data may not choose it.
 - **What the trace is.** It must thin faster than matter for growth to last (`Gap.matter_trace_stops`). Find whether it is the
   light of `E8Action.MaxwellLattice`, and what it does to the load. Then see whether a decay leaves a gap.
