@@ -9,7 +9,7 @@ An audit. It changes no coin, no rate and no value.
 * `ElectronCoin` reads the gap as the electron's mass: `gap = 1`. Its hop is one step in one electron unit of time.
 * `RootFermion` reads a gap `a μ` as the mass `μ` on a lattice of the step `a`. `coin_is_unit_step`: for `μ = 1` the coin `1` is the step `a = 1`.
 * `ClockAxis`: one tick is one step along time, so the tick is `a`. `ClockScale.recordTick`: the tick is `1/43`. `tick_is_not_step`: **these two disagree. This is the first place.**
-  The gap and the tick are used with `a = 1`, and the path of light with `a = 1/43`.
+  The gap and the tick are used with `a = 1`, and the path of light with `a = 1/43`. `Timeline` finds the source: how long a pass takes.
 * A speed of the walk against the speed of its own massless state has no unit. So `RecordMotion.electron_speed` does not come from a mix of units. `RecordMotion.record_tick` compares with one hop for each
   tick, and that is the mix above.
 

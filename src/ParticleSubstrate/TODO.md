@@ -64,10 +64,13 @@ premises of records that run on the automaton, not open pillars of the automaton
 
 ## The motion of a record
 
+- **Are the factors of a pass registered?** `Timeline`: if they are, there is one pass in a refresh, and the electron's level at the coin `1` is `0.8612` and not `1`. If they are not, a pass at each tick is one coherent step, and the
+  count of 25 in `TollBooking.ordered_count` is not its Toll. Decide from PM which one the walk is. Both readings stay as they are until then.
 - **Units of the electron's walk.** `ElectronAudit`: the coin `1` reads the lattice step as one electron unit, and `ClockAxis` with `recordTick` reads it as `1/43`. Derive the step of the lattice in
   electron units. No value depends on it: the row `1` comes from `RowTemplate.row_e`, and `RowRecord.serial_unit_iff` fixes only the phase for each tick. On the ordered tick
   (`tools/serial_curvature.py`) the negative coefficient stays, and at the gap `1/43` with a tick of one hop the rest level is `0.318`. The coins found there with the phase `1/43` have `c²` below `0.2`.
-- **A clock of two states.** `RelativeClock`: derive that a record with the light and the heavy state of one momentum is prepared, and that the weight of one wall is read once in each refresh.
+- **A clock of two states.** `RelativeClock`: derive that a record with the light and the heavy state is prepared, and what restores it after a reading. No passive reading exists
+  (`ClockParts.no_passive_beat`). It would change the electron's bill from `1` to `1 + q` (ParticleConstants `UnitSources`).
 - **One Hamiltonian for rest, motion and clock.** The coin `1` gives the electron's phase with the tick `1/43`, but a negative coefficient of motion
   (`RecordMotion.electron_speed`) and a hop that is 43 times too slow for light (`record_tick`). The gap `1/43` agrees with light in one tick (`one_tick`) but is
   not the coin. Derive which one the record has, or a coin that changes with the momentum so that `c² = 1` with a gap.

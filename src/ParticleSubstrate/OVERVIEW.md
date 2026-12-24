@@ -142,6 +142,35 @@ Two Hamiltonians are in use. The admitted moving record is a mode of `RecordLabe
 | One tick for all | `RecordMotion.one_tick`, `record_tick` | Light at one hop and `1/43` of phase for each tick need the gap `1/43`, not the coin `1` |
 | Fine lattice | `RecordMotion.speed_tendsto` | The speed of `√(p² + μ²)` in the limit |
 
+## One timeline
+
+| Result | Lean | Scope |
+| --- | --- | --- |
+| Slots and passes | `Timeline.passes_fit`, `passes_fit_with_reference`, `too_many` | If each root and the coin is registered, a refresh has room for one pass. A pass at each tick asks for 1075 of 43 |
+| Pass and update | `PersistenceMechanics` `CompletedWord.round_word` | The clock goes 43 slots and the walk one update |
+| Reach | `Timeline.pass_reach` | A pass moves at most 12 steps along an axis |
+| Light and heavy | `Timeline.pair_on_tick`, `beat_per_refresh` | Exact on the ordered product: they differ by the argument, one radian for each refresh, for each coin |
+
+Two readings of the pass are in the repo, and they are two operators. Numbers from `tools/serial_curvature.py`, at the coin `1`:
+
+| | 43 passes, argument `1/43` (`RefreshCost`) | one pass, argument `1` (`TollBooking.ordered_count`) |
+| --- | --- | --- |
+| Registrations, if each factor is one | 1075 | 25 |
+| Rest phase for each refresh | `0.9999` | `0.8612` |
+| Light and heavy, for each refresh | `1` | `1` |
+| `c²` on the axes | `−0.203` | `−0.54` to `−0.59` |
+| Massless state | coin near `1 + √2`, `c²` near `0.999` | coin near `1.89` or `2.87`, `c²` near `0.1`, not the same in all directions |
+
+## The parts of the light and heavy clock
+
+| Result | Lean | Scope |
+| --- | --- | --- |
+| Bounded distance | `ClockParts.near_forces_speed` | Free parts with a place need one speed |
+| Common speeds | `ClockParts.common_range`, `two_momenta` | Exactly up to the limit of the heavy part, with two values of `sin² κ` for each |
+| At one speed | `ClockParts.long_wave_clock` | `√(1 − v²)` for long waves. On the lattice it is less by about `7 v⁴/6` at gaps 1 and 2. On the walk at the electron's coin it starts as `1 − 1.75 v²` (numerical) |
+| At one momentum | `ClockParts.common_momentum` | `1 − p²/(2g(g+1))` near rest, on the walk too: the detuning drops out |
+| The reading | `ClockParts.no_passive_beat`, `wall_disturbs` | No reading that leaves the energy alone sees the clock |
+
 ## Typed modes and charge
 
 Spin and walls act on spacetime Sites. Type and charge act on an independent

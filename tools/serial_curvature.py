@@ -81,7 +81,10 @@ def curvature(m0, n, tau, exact=True, h=0.05):
 def main():
     tau = 1 / 43
     print("exact c^2 at coin 1, Hamiltonian: (1 - 2 sqrt 2)/9 =", (1 - 2 * R2) / 9)
-    for name, m0, t in (("coin 1, tick 1/43", 1.0, tau), ("Wilson coin 1 + sqrt 2, tick 1/43", W, tau),
+    one, many = tick(1.0, np.zeros(3), 1.0), np.linalg.matrix_power(tick(1.0, np.zeros(3), tau), 43)
+    phase = lambda u: np.sort(abs(np.angle(np.linalg.eigvals(u))))[::4]
+    print("one refresh at coin 1, light and heavy phase: one pass with argument 1", phase(one), " 43 passes with argument 1/43", phase(many))
+    for name, m0, t in (("coin 1, tick 1/43", 1.0, tau), ("coin 1, one pass with argument 1", 1.0, 1.0), ("Wilson coin 1 + sqrt 2, tick 1/43", W, tau),
                         ("gap 1/43, tick 1 (hop units)", W - np.sqrt(44) / 43, 1.0)):
         print(name, " rest levels", light(m0, np.zeros(3), t), " Hamiltonian", light(m0, np.zeros(3), t, False))
         for n in ((1, 0, 0), (0, 0, 1), (1, 1, 0), (1, 1, 1)):

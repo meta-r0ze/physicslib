@@ -57,5 +57,6 @@ import PersistenceMechanics.Execution.InducedWhole
 import PersistenceMechanics.Execution.Link
 import PersistenceMechanics.Execution.LinkExample
 import PersistenceMechanics.Execution.LocalSchedule
+import PersistenceMechanics.Execution.CompletedWord
 import PersistenceMechanics.Execution.RecordLaws
 import PersistenceMechanics.LockedChannel

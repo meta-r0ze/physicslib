@@ -53,6 +53,8 @@ import ParticleSubstrate.RecordMotion
 import ParticleSubstrate.RecordWays
 import ParticleSubstrate.RelativeClock
 import ParticleSubstrate.ElectronAudit
+import ParticleSubstrate.Timeline
+import ParticleSubstrate.ClockParts
 import ParticleSubstrate.AutomatonRequirements
 import ParticleSubstrate.ReservedRecord
 import ParticleSubstrate.VertexTicks
