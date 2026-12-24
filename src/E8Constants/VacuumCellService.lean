@@ -1,4 +1,5 @@
 import E8Constants.GaugeLedgers
+import E8Constants.BalancedAvailability
 import E8Action.Execution.VacuumCell
 
 /-!
@@ -16,6 +17,7 @@ that is a phase per tick of
 
 * `vacuum_cell_gauge_service`: on two lines (intake `2 pi`) the cell serving it persists.
 * `gauge_service_needs_two_lines`: on one line it does not (`4.76 > pi`).
+* `working_cell_serves`: the sixteen payload lines can carry the gauge service too.
 * `gauge_lines_least`: the cell persists on `n` lines exactly when `n ≥ 2`, so Economy gives two.
 
 The payload is different: a line keeps its internal label (KA `RecordLabels.species_conserved`,
@@ -74,5 +76,16 @@ theorem gauge_lines_least (n : ℕ) :
   · intro hn
     have h2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
     nlinarith [Real.pi_gt_three]
+
+/-- **Sixteen lines carry both jobs.** The balanced payload and the gauge service together take about `20.7` per tick, and
+sixteen lines take in `16 π`. So the gauge service needs no lines of its own. -/
+theorem working_cell_serves (tgt : Fin 16 → General.ReferenceCapacity.Grid)
+    (hb : BalancedAvailability.Balanced tgt) (o : General.ReferenceCapacity.Grid) :
+    PersistenceMechanics.StationaryNecessity.Persists (E8Action.Execution.VacuumCell.model 16 (gaugeService +
+      (∑ k : Fin E8Substrate.E8Values.Delta,
+        BalancedAvailability.executed tgt (General.ReferenceCapacity.gridTick^[k.val] o)) / 43)) := by
+  rw [BalancedAvailability.balanced_payload_mean tgt hb o, E8Action.Execution.VacuumCell.persists_iff, gaugeService_eq]
+  norm_num [E8Constants.overhead]
+  nlinarith [Real.pi_gt_three]
 
 end E8Constants.VacuumCellService

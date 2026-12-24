@@ -1,5 +1,6 @@
 import E8Transitions.Alike
 import E8Action.CapacityMetric
+import E8Action.Machine.HomogeneousRouting
 import PersistenceMechanics.Growth
 
 /-!
@@ -15,6 +16,10 @@ region has to hold its own records.
 * `decay_adds_sites`: so if one thing does decay for good, the number of sites in a region passes every bound.
 * `ticks_bound`: the least it can do. A region of at most `n` sites, with `q` values each, has fewer than
   `Σ qᵏ` ticks before it repeats. The forced growth is only logarithmic in time.
+* `counter_orbit`, `logarithmic_loss`: that bound is reached, and every faster growth is allowed too.
+* `retention_iff`: `H` histories can be kept on `n` sites exactly when `H ≤ qⁿ E`, with `E` states sent out. A closed update
+  never raises `H`, so records alone force no more than that.
+* `sites_used`: exact repair forever visits a different site each tick. These sites may already exist.
 * `lambda_nonneg`: size without bound needs `Λ ≥ 0`. This is the sign of dark energy.
 
 **Premises:** the world is alike on some large scale, so a region can be followed by itself; a site has
@@ -129,21 +134,20 @@ theorem retention_iff (H A E : Type*) [Fintype H] [Fintype A] [Fintype E] (sites
   rw [Function.Embedding.nonempty_iff_card_le]
   simp
 
-/-- A temporary extra site can be given back on the very next tick. -/
-theorem insertion_can_return (s t : State Bool) (larger : s.1 < t.1) :
-    ∃ step : Equiv.Perm (State Bool), s.1 < (step s).1 ∧ step (step s) = s := by
-  classical
-  exact ⟨Equiv.swap s t, by simpa, by simp⟩
-
-/-- If every occupied site must keep one independent bit in addition to its
-old bit, with no export, storage doubles. A fixed number of fresh bits
-instead gives an additive increment. Independence is an input here. -/
-theorem bit_budget (old fresh sites exported : ℕ) :
-    Nonempty ((Fin old → Bool) × (Fin fresh → Bool) ↪
-      ((Fin sites → Bool) × (Fin exported → Bool))) ↔
-    old + fresh ≤ sites + exported := by
-  rw [retention_iff ((Fin old → Bool) × (Fin fresh → Bool)) Bool (Fin exported → Bool)]
-  simp only [Fintype.card_prod, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin, ← pow_add]
-  exact (pow_right_strictMono₀ (by decide : 1 < (2 : ℕ))).le_iff_le
+open E8Action.HomogeneousRouting E8Action.RecordSupply in
+/-- **Exact repair forever uses one distinct address each tick.** After `t` ticks it has used `t` sites. -/
+theorem sites_used {X A : Type*} [DecidableEq X] (o : X) (e : Equiv.Perm X) (r d : A) (hd : d ≠ r)
+    (h : ∀ s : X → A × A, (∀ x, (s x).2 = r) → ∀ t, 1 ≤ t → (run o e t s o).1 = r) (t : ℕ) :
+    ((Finset.range t).image fun m => (e ^ m) o).card = t := by
+  have hopen := (forever_iff_open o e r d hd).mp h
+  rw [Finset.card_image_of_injective, Finset.card_range]
+  have key : ∀ m n, m < n → (e ^ m) o ≠ (e ^ n) o := fun m n hmn he => by
+    refine hopen (n - m) (by omega) ((e ^ m).injective ?_)
+    rw [← Equiv.Perm.mul_apply, ← pow_add, show m + (n - m) = n by omega, he]
+  intro m n he
+  rcases lt_trichotomy m n with hl | hl | hl
+  · exact (key m n hl he).elim
+  · exact hl
+  · exact (key n m hl he.symm).elim
 
 end E8Transitions.Region

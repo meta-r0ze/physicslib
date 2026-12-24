@@ -5,18 +5,19 @@ import PersistenceMechanics.Service
 import E8Action.Machine.OpenReferenceFlow
 
 /-!
-# Conditional capacity bounds in a homogeneous region
+# Empty space does not stretch
 
-Count fixes N b³ = 1. The isotropic null cone fixes speed N/b in lattice
-coordinates. Identifying that speed with unused bandwidth is an extra
-transport law: `E8Action.LightShare` proves it for the mode spread equally over a
-sector. Even the static `CountedEvents.metric_of_count` takes light as a hypothesis. PM-2 §7 reads K as expected structural complexity of the load.
+A region where every site is alike has one clock factor `N` and one length factor `b`.
 
-If K is the load alone, empty space does not stretch (`empty_unit`), and
-volume is the number of sites up to the load (`load_sets_length`).
-`continuous_budget` allows arbitrary stretch. `stretch_limit` needs a
-minimum free bandwidth. `events_are_volume` is a rate identity at fixed
-volume and supplies no update between configurations.
+* `clock_and_length`: the count fixes `N b³ = 1`. If light also moves at the free share `f`, then `b⁴ f = 1` and
+  `N⁴ = f³`. `null_speed`: `N = v b` is the light cone for the speed `v`.
+* `empty_unit`: with no load `N = b = 1`. So empty space grows by new sites and not by a stretch.
+* `load_sets_length`: a loaded site has a volume between `1` and `1 + 2K/ν`, up to half load.
+* `events_are_volume`: a region has `V` events per unit of its own time, however it is divided into sites.
+
+**Does light move at the free share?** Open. `sector_share`: the free share is the share of service that is left.
+`speed_iff`: a signal that uses all sixteen services of a sector moves at the free share exactly when every spare
+service advances it. `tagged_crossing`: a signal with a channel of its own is not slowed. `empty_unit` needs only the unloaded speed.
 -/
 
 noncomputable section
@@ -75,66 +76,6 @@ theorem empty_unit {N b ν : ℝ} (hν : ν ≠ 0) (hb : 0 < b) (count : N * b ^
   have : b = 1 := (pow_eq_one_iff_of_nonneg hb.le (by norm_num)).mp this
   exact ⟨light.trans this, this⟩
 
-/-- Effective deficit if propagation reads the free share. -/
-theorem stretch_fills {ν K b : ℝ} (hν : 0 < ν) (hb : 0 < b) (h : b ^ 4 * clockSpeed ν K = 1) :
-    K = ν * (1 - 1 / b ^ 4) := by
-  unfold clockSpeed at h
-  field_simp at h ⊢
-  linear_combination -h
-
-/-- **One doubling uses all channels but one.** -/
-theorem one_doubling {K : ℝ} (h : (2 : ℝ) ^ 4 * clockSpeed (E8Substrate.E8Values.nu : ℝ) K = 1) : K = 15 := by
-  rw [stretch_fills (by norm_num [E8Substrate.E8Values.nu]) two_pos h]
-  norm_num [E8Substrate.E8Values.nu]
-
-/-- Every stretch at least one fits a positive real free share. -/
-theorem continuous_budget {b : ℝ} (hb : 1 ≤ b) :
-    ∃ K : ℝ, 0 ≤ K ∧ K < 16 ∧ b ^ 4 * clockSpeed 16 K = 1 := by
-  have hp : 1 ≤ b ^ 4 := one_le_pow₀ hb
-  have h : 0 < b ^ 4 := by linarith
-  refine ⟨16 - 16 / b ^ 4, sub_nonneg.mpr ((div_le_iff₀ h).mpr (by linarith)),
-    sub_lt_self _ (by positivity), ?_⟩
-  unfold clockSpeed
-  field_simp
-  ring
-
-/-- If matter reserves M separately from the deficit K read by light,
-one further free unit requires b⁴(1+M) ≤ 16. -/
-theorem separate_reserve {b K M : ℝ} (budget : K + M + 1 ≤ 16)
-    (h : b ^ 4 * clockSpeed 16 K = 1) : b ^ 4 * (1 + M) ≤ 16 := by
-  unfold clockSpeed at h
-  have e : b ^ 4 * (16 - K) = 16 := by linarith
-  exact (mul_le_mul_of_nonneg_left (by linarith : 1 + M ≤ 16 - K)
-    (show 0 ≤ b ^ 4 by positivity)).trans e.le
-
-/-- A running clock alone gives strict positivity. A free unit gives the bound. -/
-theorem stretch_limit {K b : ℝ} (hb : 0 < b) (h0 : 0 ≤ K) (hK : K ≤ 15)
-    (h : b ^ 4 * clockSpeed (E8Substrate.E8Values.nu : ℝ) K = 1) : 1 ≤ b ∧ b ≤ 2 := by
-  have e : b ^ 4 * (16 - K) = 16 := by
-    have : clockSpeed (E8Substrate.E8Values.nu : ℝ) K = (16 - K) / 16 := by
-      norm_num [clockSpeed, E8Substrate.E8Values.nu]
-    rw [this] at h; linarith
-  have p : 0 < b ^ 4 := by positivity
-  constructor
-  · by_contra hc
-    push Not at hc
-    have : b ^ 4 < 1 := pow_lt_one₀ hb.le hc (by norm_num)
-    nlinarith
-  · by_contra hc
-    push Not at hc
-    have : (2 : ℝ) ^ 4 < b ^ 4 := pow_lt_pow_left₀ hc (by norm_num) (by norm_num)
-    nlinarith
-
-/-- **Sites follow volume.** A region of `n` sites has volume `V = n b³`. -/
-theorem sites_follow_volume {K b n : ℝ} (hb : 0 < b) (hn : 0 ≤ n)
-    (h0 : 0 ≤ K) (free : K ≤ 15)
-    (h : b ^ 4 * clockSpeed (E8Substrate.E8Values.nu : ℝ) K = 1) :
-    n * b ^ 3 / 8 ≤ n ∧ n ≤ n * b ^ 3 := by
-  obtain ⟨h1, h2⟩ := stretch_limit hb h0 free h
-  have a1 : 1 ≤ b ^ 3 := one_le_pow₀ h1
-  have a2 : b ^ 3 ≤ 2 ^ 3 := pow_le_pow_left₀ hb.le h2 3
-  constructor <;> nlinarith
-
 /-- **Events are volume.** `n` sites tick `1/N` times each in a unit of their own time. That is `V` events, for
 every division of the region into sites. -/
 theorem events_are_volume {N b : ℝ} (hN : N ≠ 0) (count : N * b ^ 3 = 1) (n : ℝ) : n / N = n * b ^ 3 := by
@@ -142,14 +83,6 @@ theorem events_are_volume {N b : ℝ} (hN : N ≠ 0) (count : N * b ^ 3 = 1) (n 
 
 section Transport
 open E8Substrate E8Substrate.ChannelSymmetry Finset
-
-/-- The two D₄ sectors fit the clock with one visit per label.
-The equivalence leaves their order free. -/
-theorem labelled_clock :
-    ∃ active : Finset (Fin E8Values.Delta),
-      NoAdjacentIdle (finRotate E8Values.Delta) active ∧ Nonempty (↥channels ≃ ↥active) := by
-  obtain ⟨a, ha, gap⟩ := baseline_schedule_exists
-  exact ⟨a, gap, ⟨Fintype.equivOfCardEq (by simp [channels_card, ha])⟩⟩
 
 /-- Unloaded weights invariant under the lattice generators give the free
 fraction of one sector. This is the share of service, before identifying any
@@ -201,23 +134,6 @@ theorem speed_iff {q : ℕ → Fin (E8Values.Delta + 1) → ℝ}
   exact ⟨by linarith, (show v = (16 - K) / 16 ↔ v * 16 = 16 - K from
     eq_div_iff (by norm_num)).trans eq⟩
 
-/-- A positive integral number of advancing services in each refresh
-forces the free-unit condition even if the load is fractional. -/
-theorem service_floor {K : ℝ} {moves : ℕ} (runs : 0 < moves)
-    (fit : (moves : ℝ) + K ≤ E8Values.nu) : K ≤ 15 := by
-  have h : (1 : ℝ) ≤ moves := by exact_mod_cast runs
-  norm_num at fit
-  linarith
-
-/-- The one-unit lower bound on progress alone suffices for doubling
-as an upper bound. It need not exhaust the available services. -/
-theorem progress_limit {b v : ℝ} (count_light : b ^ 4 * v = 1)
-    (moves : 1 ≤ (E8Values.nu : ℝ) * v) : b ≤ 2 := by
-  norm_num at moves
-  by_contra! h
-  have more : (2 : ℝ)^4 < b^4 := pow_lt_pow_left₀ h (by norm_num) (by norm_num)
-  nlinarith [mul_lt_mul_of_pos_right more (show 0 < v by linarith)]
-
 open E8Action.OpenReferenceFlow
 
 /-- A competing execution on any labelled refresh. A tagged channel shifts
@@ -245,22 +161,6 @@ theorem tagged_crossing {active : Finset (Fin E8Values.Delta)}
   · intro x
     simp only [Fin.val_last, j.isLt, ↓reduceIte]
     rfl
-
-/-- Whole services and bounded debt permit one registration every m refreshes.
-The residual phase stays below one service. The longer cycle requires a
-retained phase label, so this tests balance alone. -/
-theorem sparse_service (m : ℕ) (hm : 1 < m) :
-    (0 : ℝ) < 1 / (m : ℝ) ∧ 1 / (m : ℝ) < 1 ∧
-    ∀ n : ℕ, (n : ℝ) / m - (↑(n / m) : ℝ) ∈ Set.Ico (0 : ℝ) 1 := by
-  have big : (1 : ℝ) < m := by exact_mod_cast hm
-  have pos : (0 : ℝ) < m := by linarith
-  refine ⟨by positivity, (div_lt_iff₀ pos).mpr (by linarith), fun n => ?_⟩
-  have ident : (↑(n % m) : ℝ) + (m : ℝ) * (↑(n / m) : ℝ) = n := by
-    exact_mod_cast Nat.mod_add_div n m
-  have small : (↑(n % m) : ℝ) < m := by exact_mod_cast Nat.mod_lt n (by omega : 0 < m)
-  have lo : (0 : ℝ) ≤ ↑(n % m) := by positivity
-  exact ⟨sub_nonneg.mpr ((le_div_iff₀ pos).mpr (by linarith)),
-    sub_lt_iff_lt_add.mpr ((div_lt_iff₀ pos).mpr (by linarith))⟩
 
 end Transport
 

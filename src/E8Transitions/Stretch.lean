@@ -10,6 +10,8 @@ import Mathlib.Tactic
   everything but merges `0` with `1/2`. It keeps Causality and breaks Conservation.
 * `no_even_stretch`: a lattice map that merges nothing and reaches everything has determinant `±1`. If it
   stretches the three space directions alike by `s` and the tick by `u`, then `s = ±1`.
+* `whole_rate`: a reversible linear rule with whole coefficients for the number of sites, `n_next = m n_now - n_last`, does not
+  grow by a factor, or grows by more than `5/2` per tick. A small steady rate cannot come from it.
 
 So even growth of space is not one repeated lattice map. New nodes have to come in locally.
 -/
@@ -105,5 +107,20 @@ theorem no_even_stretch (M : Matrix (Fin 4) (Fin 4) ℤ) (s u : ℝ) (hdet : M.d
   have : IsUnit z := isUnit_of_dvd_unit ⟨_, root.symm⟩ (by decide : IsUnit (-1 : ℤ))
   rw [← hy, ← hz]
   rcases Int.isUnit_iff.mp this with rfl | rfl <;> simp
+
+/-- **Whole rules grow fast or not at all.** The reversible linear rule `n_next = m n_now - n_last` with whole `m`
+has growth factor `s` with `s + 1/s = m`. Then `s = 1` or `s > 5/2`. -/
+theorem whole_rate {s : ℝ} (hs : 1 ≤ s) (m : ℤ) (h : s + 1 / s = m) : s = 1 ∨ 5 / 2 < s := by
+  have hp : 0 < s := by linarith
+  have e : s ^ 2 + 1 = m * s := by rw [← h]; field_simp
+  rcases le_or_gt m 2 with hm | hm
+  · left
+    have : (m : ℝ) ≤ 2 := by exact_mod_cast hm
+    nlinarith [sq_nonneg (s - 1)]
+  · right
+    have : (3 : ℝ) ≤ m := by exact_mod_cast hm
+    by_contra hc
+    push Not at hc
+    nlinarith [mul_nonneg (sub_nonneg.2 hs) (sub_nonneg.2 hc)]
 
 end E8Transitions.Stretch

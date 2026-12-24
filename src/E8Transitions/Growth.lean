@@ -15,8 +15,7 @@ gives gravity's rule: events are counted, not named. This module applies it to `
 * `speeds_up_iff`, `balanced_iff`: growth speeds up once `Λ` holds more than a third of the budget,
   and coasts at exactly a third.
 * `count_kept_iff`: a cell keeps its number of events only if a tick is worth `1/a³` as much time.
-* `volume_per_tick`, `steady_record`: in those ticks each tick adds the volume `3H`. So a record that grows by
-  the same amount every tick is exactly a constant `Λ`.
+* `steady_rate_iff`: if every event leaves the same new volume `c`, the rate is `c/3` for all time, and conversely.
 
 Units `8πG = 1`. **Premises:** the start is alike at every site (`Alike` gives the metric below); the rule at a site
 is linear in second differences (`E8Action.FreeFall`). The value of `Λ` is open (TODO).
@@ -205,28 +204,20 @@ theorem balanced_iff {H ρ Λ : ℝ} (h : 3 * H ^ 2 = ρ + Λ) (hp : 0 < ρ + Λ
     H ^ 2 + -ρ / 2 = 0 ↔ Λ / (ρ + Λ) = 1 / 3 := by
   rw [div_eq_iff hp.ne']; constructor <;> intro _ <;> linarith
 
-/-- **Volume added per tick.** Count ticks so that a cell keeps its events (`count_kept_iff`: a tick is worth
-`1/a³`). Then each tick adds the volume `3H`. -/
-theorem volume_per_tick {a τ : ℝ → ℝ} {a₁ n : ℝ} (ha : HasDerivAt a a₁ (τ n))
-    (hτ : HasDerivAt τ (1 / a (τ n) ^ 3) n) (h0 : a (τ n) ≠ 0) :
-    HasDerivAt (fun m => a (τ m) ^ 3) (3 * (a₁ / a (τ n))) n := by
-  refine ((ha.comp n hτ).fun_pow 3).congr_deriv ?_
-  simp only [Function.comp]
-  field_simp
-  push_cast
-  ring
-
-/-- **A record that grows by the same amount each tick is a constant part.** If volume is `V₀ + c n` after `n`
-ticks, the rate is `c/3` at every time, as in an empty substrate with `Λ = c²/3`. -/
-theorem steady_record {a τ : ℝ → ℝ} {a₁ n V₀ c : ℝ} (ha : HasDerivAt a a₁ (τ n))
-    (hτ : HasDerivAt τ (1 / a (τ n) ^ 3) n) (h0 : a (τ n) ≠ 0)
-    (hV : ∀ m, a (τ m) ^ 3 = V₀ + c * m) :
-    a₁ / a (τ n) = c / 3 ∧ 3 * (a₁ / a (τ n)) ^ 2 = c ^ 2 / 3 := by
-  have h := volume_per_tick ha hτ h0
-  simp only [hV] at h
-  have h2 := h.unique (((hasDerivAt_id' n).const_mul c).const_add V₀)
-  have h3 : a₁ / a (τ n) = c / 3 := by linarith
-  refine ⟨h3, ?_⟩
-  rw [h3]; ring
+/-- **A steady record is a steady rate.** Volume counts events, so a volume `a³` holds `a³` events in a unit
+of time. Each event leaves the volume `c` exactly when `a'/a = c/3`. -/
+theorem steady_rate_iff {a : ℝ → ℝ} {a₁ t c : ℝ} (ha : HasDerivAt a a₁ t) (h0 : a t ≠ 0) :
+    HasDerivAt (fun s => a s ^ 3) (c * a t ^ 3) t ↔ a₁ / a t = c / 3 := by
+  have h : HasDerivAt (fun s => a s ^ 3) (3 * a t ^ 2 * a₁) t := by simpa using ha.fun_pow 3
+  constructor
+  · intro H
+    have := h.unique H
+    field_simp
+    apply mul_left_cancel₀ (pow_ne_zero 2 h0)
+    linear_combination this
+  · intro H
+    refine h.congr_deriv ?_
+    have : a₁ = c / 3 * a t := by rw [← H]; field_simp
+    rw [this]; ring
 
 end E8Transitions.Growth
