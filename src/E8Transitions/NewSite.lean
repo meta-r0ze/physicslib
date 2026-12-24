@@ -77,9 +77,10 @@ theorem prior_shifts_cost (S : ℝ) (p : Fin 2 → ℝ) (hp : ∀ i, 0 < p i) :
   have h1 := hp 1
   rw [share_eq, exp_sub, exp_log (div_pos h1 h0)]
   simp only [Selection.survivor, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, neg_mul, one_mul,
-    neg_zero, exp_zero, exp_neg]
+    exp_zero, exp_neg]
   have := exp_pos S
   field_simp
+  ring
 
 /-- Adding that is never offered never happens, at any cost. -/
 theorem no_offer (S : ℝ) (p : Fin 2 → ℝ) (h : p 1 = 0) : Selection.survivor p 1 ![0, S] 1 = 0 := by
