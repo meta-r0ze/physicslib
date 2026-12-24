@@ -98,7 +98,7 @@ def Rule (w : ℝ) (θ : Site → Site → ℝ) : Prop :=
 
 /-- The shape of the field that runs away. -/
 def shape (z : ℝ) (r : Site) : ℝ :=
-  if r 1 = 0 then (r 2 + r 3) * (if r 0 = 1 then (z + 1) / 8 else if r 0 = 0 then 1 / 2 else (z + 1) / (8 * z)) else 0
+  if r 1 = 0 then (r 2 + r 3) * (if r 0 = 1 then z + 1 else if r 0 = 0 then 4 else (z + 1) / z) else 0
 
 /-- It changes sign from site to site along one axis, and by the factor `z` at each tick. -/
 def field (z : ℝ) (x r : Site) : ℝ := (-1) ^ x 1 * z ^ x 0 * shape z r
@@ -115,99 +115,99 @@ theorem shape_rule {z w : ℝ} (hz : z < 0) (h : w * (z ^ 2 - 6 * z + 1) = -8 * 
   · rw [show near ![1, 1, 0, 0] = [![1, 0, 1, 0], ![1, 0, -1, 0], ![1, 0, 0, 1], ![1, 0, 0, -1], ![0, 1, 1, 0], ![0, 1, -1, 0], ![0, 1, 0, 1], ![0, 1, 0, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![1, -1, 0, 0] = [![1, 0, 1, 0], ![1, 0, -1, 0], ![1, 0, 0, 1], ![1, 0, 0, -1], ![0, -1, 1, 0], ![0, -1, -1, 0], ![0, -1, 0, 1], ![0, -1, 0, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![-1, 1, 0, 0] = [![-1, 0, 1, 0], ![-1, 0, -1, 0], ![-1, 0, 0, 1], ![-1, 0, 0, -1], ![0, 1, 1, 0], ![0, 1, -1, 0], ![0, 1, 0, 1], ![0, 1, 0, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![-1, -1, 0, 0] = [![-1, 0, 1, 0], ![-1, 0, -1, 0], ![-1, 0, 0, 1], ![-1, 0, 0, -1], ![0, -1, 1, 0], ![0, -1, -1, 0], ![0, -1, 0, 1], ![0, -1, 0, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![1, 0, 1, 0] = [![1, 1, 0, 0], ![1, -1, 0, 0], ![1, 0, 0, 1], ![1, 0, 0, -1], ![0, 1, 1, 0], ![0, -1, 1, 0], ![0, 0, 1, 1], ![0, 0, 1, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![1, 0, -1, 0] = [![1, 1, 0, 0], ![1, -1, 0, 0], ![1, 0, 0, 1], ![1, 0, 0, -1], ![0, 1, -1, 0], ![0, -1, -1, 0], ![0, 0, -1, 1], ![0, 0, -1, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![-1, 0, 1, 0] = [![-1, 1, 0, 0], ![-1, -1, 0, 0], ![-1, 0, 0, 1], ![-1, 0, 0, -1], ![0, 1, 1, 0], ![0, -1, 1, 0], ![0, 0, 1, 1], ![0, 0, 1, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![-1, 0, -1, 0] = [![-1, 1, 0, 0], ![-1, -1, 0, 0], ![-1, 0, 0, 1], ![-1, 0, 0, -1], ![0, 1, -1, 0], ![0, -1, -1, 0], ![0, 0, -1, 1], ![0, 0, -1, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![1, 0, 0, 1] = [![1, 1, 0, 0], ![1, -1, 0, 0], ![1, 0, 1, 0], ![1, 0, -1, 0], ![0, 1, 0, 1], ![0, -1, 0, 1], ![0, 0, 1, 1], ![0, 0, -1, 1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![1, 0, 0, -1] = [![1, 1, 0, 0], ![1, -1, 0, 0], ![1, 0, 1, 0], ![1, 0, -1, 0], ![0, 1, 0, -1], ![0, -1, 0, -1], ![0, 0, 1, -1], ![0, 0, -1, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![-1, 0, 0, 1] = [![-1, 1, 0, 0], ![-1, -1, 0, 0], ![-1, 0, 1, 0], ![-1, 0, -1, 0], ![0, 1, 0, 1], ![0, -1, 0, 1], ![0, 0, 1, 1], ![0, 0, -1, 1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![-1, 0, 0, -1] = [![-1, 1, 0, 0], ![-1, -1, 0, 0], ![-1, 0, 1, 0], ![-1, 0, -1, 0], ![0, 1, 0, -1], ![0, -1, 0, -1], ![0, 0, 1, -1], ![0, 0, -1, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![0, 1, 1, 0] = [![1, 1, 0, 0], ![-1, 1, 0, 0], ![1, 0, 1, 0], ![-1, 0, 1, 0], ![0, 1, 0, 1], ![0, 1, 0, -1], ![0, 0, 1, 1], ![0, 0, 1, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![0, 1, -1, 0] = [![1, 1, 0, 0], ![-1, 1, 0, 0], ![1, 0, -1, 0], ![-1, 0, -1, 0], ![0, 1, 0, 1], ![0, 1, 0, -1], ![0, 0, -1, 1], ![0, 0, -1, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![0, -1, 1, 0] = [![1, -1, 0, 0], ![-1, -1, 0, 0], ![1, 0, 1, 0], ![-1, 0, 1, 0], ![0, -1, 0, 1], ![0, -1, 0, -1], ![0, 0, 1, 1], ![0, 0, 1, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![0, -1, -1, 0] = [![1, -1, 0, 0], ![-1, -1, 0, 0], ![1, 0, -1, 0], ![-1, 0, -1, 0], ![0, -1, 0, 1], ![0, -1, 0, -1], ![0, 0, -1, 1], ![0, 0, -1, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![0, 1, 0, 1] = [![1, 1, 0, 0], ![-1, 1, 0, 0], ![1, 0, 0, 1], ![-1, 0, 0, 1], ![0, 1, 1, 0], ![0, 1, -1, 0], ![0, 0, 1, 1], ![0, 0, -1, 1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![0, 1, 0, -1] = [![1, 1, 0, 0], ![-1, 1, 0, 0], ![1, 0, 0, -1], ![-1, 0, 0, -1], ![0, 1, 1, 0], ![0, 1, -1, 0], ![0, 0, 1, -1], ![0, 0, -1, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![0, -1, 0, 1] = [![1, -1, 0, 0], ![-1, -1, 0, 0], ![1, 0, 0, 1], ![-1, 0, 0, 1], ![0, -1, 1, 0], ![0, -1, -1, 0], ![0, 0, 1, 1], ![0, 0, -1, 1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![0, -1, 0, -1] = [![1, -1, 0, 0], ![-1, -1, 0, 0], ![1, 0, 0, -1], ![-1, 0, 0, -1], ![0, -1, 1, 0], ![0, -1, -1, 0], ![0, 0, 1, -1], ![0, 0, -1, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![0, 0, 1, 1] = [![1, 0, 1, 0], ![-1, 0, 1, 0], ![1, 0, 0, 1], ![-1, 0, 0, 1], ![0, 1, 1, 0], ![0, -1, 1, 0], ![0, 1, 0, 1], ![0, -1, 0, 1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    linear_combination 8 * h
+    linear_combination 4 * h
   · rw [show near ![0, 0, 1, -1] = [![1, 0, 1, 0], ![-1, 0, 1, 0], ![1, 0, 0, -1], ![-1, 0, 0, -1], ![0, 1, 1, 0], ![0, -1, 1, 0], ![0, 1, 0, -1], ![0, -1, 0, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![0, 0, -1, 1] = [![1, 0, -1, 0], ![-1, 0, -1, 0], ![1, 0, 0, 1], ![-1, 0, 0, 1], ![0, 1, -1, 0], ![0, -1, -1, 0], ![0, 1, 0, 1], ![0, -1, 0, 1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    try linear_combination (0) * h
+    try linear_combination (8 * (0)) * h
   · rw [show near ![0, 0, -1, -1] = [![1, 0, -1, 0], ![-1, 0, -1, 0], ![1, 0, 0, -1], ![-1, 0, 0, -1], ![0, 1, -1, 0], ![0, -1, -1, 0], ![0, 1, 0, -1], ![0, -1, 0, -1]] by decide +kernel]
     simp [Still, shape]
     try field_simp
-    linear_combination (-8) * h
+    linear_combination (-4) * h
 
 theorem field_rule {z w : ℝ} (hz : z < 0) (h : w * (z ^ 2 - 6 * z + 1) = -8 * z) : Rule w (field z) := by
   have z0 : z ≠ 0 := hz.ne
@@ -248,7 +248,7 @@ theorem runs_away {w : ℝ} (h0 : 0 < w) (h1 : w < 1) : ∃ θ, Rule w θ ∧ �
   refine ⟨field z, field_rule (by linarith) ?_, ![1, 0, 1, 0], by decide +kernel, ![0, 0, 1, 1], by decide +kernel, fun M => ?_⟩
   · have : w * s = 8 - 6 * w := by rw [hs]; field_simp
     linear_combination w * rel - z * this
-  · have f (n : ℕ) : around (field z) ![2 * n, 0, 0, 0] ![1, 0, 1, 0] ![0, 0, 1, 1] = (z ^ 2) ^ n * ((z + 1) / 4 - 1) := by
+  · have f (n : ℕ) : around (field z) ![2 * n, 0, 0, 0] ![1, 0, 1, 0] ![0, 0, 1, 1] = (z ^ 2) ^ n * (2 * (z + 1) - 8) := by
       have z0 : z ≠ 0 := by linarith
       unfold around
       rw [field_shift z0]
