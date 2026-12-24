@@ -10,9 +10,25 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | Can a growing world obey PM? | Yes, with one direction bit | `PersistenceMechanics.Turning` | The three requirements only |
 | Who wins as it grows? | The part that thins slowest | `PersistenceMechanics.Selection`, `Shares.slowest_wins` | PM selection, and three space directions |
 | What does growth do to space? | The expansion law | `E8Action.CountedEvents`, `Growth.expansion_law` | Closure, and four directions |
-| How does space grow? | By new sites. Empty space does not stretch | `E8Action.LightShare`, `Fill.empty_unit`, `Insert` | 16 channels, and the light rule |
+| How does space grow? | By new sites. Empty space does not stretch | `Fill.empty_unit`, `Insert` | The count, and unit speed for unloaded light |
 
 PM is the root. It says that growth is possible and what it must respect. The lattice says what growth looks like.
+
+## The six pillars of growth
+
+A growing system persists and has the six roles, if its region may grow with it (`Turning.persists`, `six_roles`).
+
+| Requirement | Pillar | In a growing substrate | Status |
+| --- | --- | --- | --- |
+| Finiteness | Capacity | The number of sites. It must grow: every fixed region is left (`Turning.leaves`) | Proved |
+| Finiteness | Margin | The free room a site must keep before a new one is due | Open |
+| Conservation | Map | Old sites keep their state. A new site starts at the reference (`Insert.old_sites_keep`) | Proved. The reference start is a reading |
+| Conservation | Protocol | All places insert in the same tick, so neighbours still agree | Assumed. A local form is open |
+| Causality | Governor | The direction bit: undo only what can be undone, then turn (`Turning.turn`) | Proved |
+| Causality | Toll | What a new site costs | Open |
+
+Toll and Margin are the two that carry a size. They are what a rate needs, so the open rate and the open `Λ` are the
+same gap as these two rows.
 
 ## Alike at every site
 

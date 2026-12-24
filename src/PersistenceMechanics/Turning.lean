@@ -13,6 +13,8 @@ nothing left to undo it turns to forward.
 * `flip_turn`: flipping the bit runs the update backward. The bit is the direction of time.
 * `turns_in_time`, `stays_forward`: if `g` always adds size, every history turns once and grows ever after.
 * `grows`: so its size passes every bound. No start has to be given from outside.
+* `persists`, `six_roles`: it persists and has the six roles, if its region may grow. `leaves`: it leaves every fixed
+  region, so its Capacity has to grow with it.
 
 PM allows this for every `g`. It does not choose `g`, so it does not set a rate.
 -/
@@ -104,5 +106,45 @@ theorem grows (hg : Function.Injective g) (size : S → ℕ) (more : ∀ x, size
     refine (tendsto_add_atTop_iff_nat m).mp ((forward y).congr fun n => ?_)
     rw [Function.iterate_add_apply, hy]
   · exact forward x
+
+/-! ## The six roles of a growing system -/
+
+/-- A growing system never stands still. -/
+theorem moves (hg : Function.Injective g) (size : S → ℕ) (more : ∀ x, size x < size (g x)) (x : S × Bool) :
+    turn g x ≠ x := by
+  have ne (y : S) : g y ≠ y := fun h => by have := more y; rw [h] at this; exact this.false
+  obtain ⟨x, b⟩ := x
+  cases b
+  · by_cases h : ∃ y, g y = x
+    · obtain ⟨y, rfl⟩ := h
+      rw [turn_back hg]
+      exact fun h => ne y (congrArg Prod.fst h).symm
+    · rw [turn_here h]; simp
+  · rw [turn_forward]
+    exact fun h => ne x (congrArg Prod.fst h)
+
+/-- **It persists**, if its region may grow with it: it can always be told from every other start and from its last
+state (`Distinguishability.Persists`). -/
+theorem persists (hg : Function.Injective g) (size : S → ℕ) (more : ∀ x, size x < size (g x)) (x : S × Bool) :
+    Distinguishability.Persists (fun _ => True) (turn g) x := by
+  intro b _ hb c y hy
+  obtain ⟨t, rfl⟩ := (Distinguishability.reached_iff _ _ _ _).mp hy
+  cases c
+  · trivial
+  · exact fun h => hb (((turn_bijective hg).1.iterate t) h).symm
+  · exact moves hg size more _
+
+/-- **It has the six roles** of every persisting system, two for each requirement. -/
+theorem six_roles (hg : Function.Injective g) (size : S → ℕ) (more : ∀ x, size x < size (g x)) (x b : S × Bool)
+    (hb : b ≠ x) : ∃ safe : Completeness.Constraint → (S × Bool) × (S × Bool) → Prop,
+      (∀ c, Completeness.Provides (Distinguishability.twin (turn g) x b)
+        (Distinguishability.Apart (fun _ => True) (turn g) c) (safe c)) ∧
+      ∀ c, Completeness.Defends (Distinguishability.twin (turn g) x b) (safe c) :=
+  (Distinguishability.persists_iff_six _ _ _).mp (persists hg size more x) b trivial hb
+
+/-- **It leaves every fixed region.** So its Capacity has to grow too. -/
+theorem leaves (hg : Function.Injective g) (size : S → ℕ) (more : ∀ x, size x < size (g x)) (x : S × Bool)
+    (c : ℕ) : ∃ n, c < size ((turn g)^[n] x).1 :=
+  ((grows hg size more x).eventually_gt_atTop c).exists
 
 end PersistenceMechanics.Turning
