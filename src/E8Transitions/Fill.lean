@@ -11,7 +11,7 @@ A region where every site is alike has one clock factor `N` and one length facto
 
 * `clock_and_length`: the count fixes `N b³ = 1`. If light also moves at the free share `f`, then `b⁴ f = 1` and
   `N⁴ = f³`. `null_speed`: `N = v b` is the light cone for the speed `v`.
-* `empty_unit`: with no load `N = b = 1`. So empty space grows by new sites and not by a stretch.
+* `empty_unit`: with no load `N = b = 1`. So empty space grows as more addresses come into use, and not by a stretch.
 * `load_sets_length`: a loaded site has a volume between `1` and `1 + 2K/ν`, up to half load.
 * `events_are_volume`: a region has `V` events per unit of its own time, however it is divided into sites.
 

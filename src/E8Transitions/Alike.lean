@@ -11,6 +11,7 @@ If the start is the same at every site, two things follow without a further choi
 * `alike_form`: its metric has one clock factor and one length factor, both the same everywhere, and nothing
   off the diagonal. The slices are flat because lattice steps commute.
 
+* `no_single_place`: so an exact update of an alike world does the same thing at every site. It cannot pick one place to act.
 * `pattern_returns`: a state that repeats in space, with finitely many values per site, repeats in time. This
   holds on a lattice without end. So an alike vacuum does not grow a record.
 * `return_stops`: if the length factor is part of what returns, a constant rate is zero. An alike vacuum then
@@ -29,6 +30,14 @@ theorem alike_stays {S : Type*} (step move : S → S) (h : ∀ s, step (move s) 
   induction n with
   | zero => simpa
   | succ n ih => rw [Function.iterate_succ_apply', ← h, ih]
+
+/-- **No single place.** Start with the same value at every site and use an update that is the same at every site. After any
+number of ticks all sites still have one value. -/
+theorem no_single_place {G A : Type*} [AddGroup G] (step : (G → A) → (G → A))
+    (same : ∀ s w, step (fun x => s (x + w)) = fun x => step s (x + w)) (r : A) (n : ℕ) (x : G) :
+    step^[n] (fun _ => r) x = step^[n] (fun _ => r) 0 := by
+  have h := congrFun (alike_stays step (fun s y => s (y + x)) (fun s => same s x) (s := fun _ => r) rfl n) 0
+  simpa only [zero_add] using h
 
 /-- **One clock and one length.** A metric on the lattice that is unchanged by every step in space, every flip
 of a space axis and every swap of space axes has one time entry and one space entry, which depend on the

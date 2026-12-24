@@ -10,36 +10,38 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | Can a growing world obey PM? | Yes, with one direction bit | `PersistenceMechanics.Turning` |
 | What does growth do to space? | `3H² = ρ + Λ`, with one constant `Λ` | `Growth.expansion_law` |
 | What wins as it grows? | The part that thins slowest | `Shares.slowest_wins` |
-| How does empty space grow? | By new sites. It does not stretch | `Fill.empty_unit` |
-| How can a site be added? | No finite repair can do it. Moving an endless ray can | `Protocol.no_bounded_addition`, `one_on_ray` |
-| Does empty space add sites by itself? | Not at one place. An exact rule adds everywhere or nowhere | `Hole.empty_opens_none` |
+| What grows? | The number of addresses in use. E8 is the set of addresses and is fixed | `Split` |
+| How does an address come into use? | A message of twice the least cost splits into two, for free, in 7 ways that are alike | `E8Substrate.Splitting.halves_card`, `alike` |
+| When are the two nodes definite? | When the way is recorded. Until then the two ends are entangled | `Split.split_entangled`, `recorded_plain` |
+| Does free splitting go on? | No. A cost `E` gives at most `E/2` nodes | `Split.nodes_le` |
+| Can exact, alike empty space pick a place to act? | No | `Alike.no_single_place` |
 | How large is `Λ`? | Open. `Λ ≥ 0` | `Region.lambda_nonneg` |
 
 ## The six pillars: two systems
 
-The growing whole is one system. One addition of a site is another: a transition, with its own six pillars
+The growing whole is one system. One split of a message is another: a transition, with its own six pillars
 (`PersistenceMechanics.DecayChannel`).
 
 **The growing whole** persists and has the six roles, if its region may grow with it (`Turning.persists`, `six_roles`).
 
 | Requirement | Pillar | In the whole | Status |
 | --- | --- | --- | --- |
-| Finiteness | Capacity | The number of sites. Every fixed region is left (`Turning.leaves`) | Proved |
+| Finiteness | Capacity | The number of addresses in use. Every fixed region is left (`Turning.leaves`) | Proved |
 | Finiteness | Margin | With no disturbance no reserve is needed (`MinimumMargin.optimalGain`) | Done for empty space |
-| Conservation | Map | Old sites keep their state (`Insert.old_sites_keep`) | Proved |
-| Conservation | Protocol | Neighbours agree on every triangle (`Protocol.triangle_commute`) | Proved from the frame hypotheses |
-| Causality | Governor | One direction bit orders the ticks (`Turning.turn`). The size can also hold it (`Insert.bare_escape`) | Proved |
+| Conservation | Map | E8 is fixed. A node keeps its address | By the reading |
+| Conservation | Protocol | The parts of a message add up to its address (`E8Substrate.Splitting`) | Proved |
+| Causality | Governor | One direction bit orders the ticks (`Turning.turn`) | Proved |
 | Causality | Toll | One event for each tick | As in PM |
 
-**One addition of a site.**
+**One split.**
 
-| Requirement | Pillar | In the addition | Status |
+| Requirement | Pillar | In the split | Status |
 | --- | --- | --- | --- |
-| Finiteness | Capacity | The states the new site opens. `N` free things on `n` sites favour it by `((n + 1)/n)^N` (`Room.free_movers`). In empty space it is not favoured (`unused_site`) | Proved for free things. It is a pressure and thins with them |
-| Finiteness | Margin | What undoes it (`NewSite.undoing_must_thin`) | Conditional |
-| Conservation | Map | The new site starts in the reference state | A reading |
-| Conservation | Protocol | How it joins its neighbours. No finite repair does it (`Protocol.no_bounded_addition`) | The way to join is open |
-| Causality | Governor | Where it may start. In exact alike empty space, at no single place (`Hole.empty_opens_none`) | Proved for empty space. A decay does not need one either: it needs empty states, not new sites (`DecayRoom`). Open for other loads |
+| Finiteness | Capacity | The room it opens. Two carriers that share a mode have one spin state (`E8Action.Entanglement.shared_mode`). More states favour the split (`Room.more_room_wins`) | Rule proved. The count for a split is open |
+| Finiteness | Margin | What undoes the record (`NewSite.undoing_must_thin`) | Conditional |
+| Conservation | Map | Address and cost are kept, exactly when the parts are at right angles (`Splitting.free_iff`) | Proved |
+| Conservation | Protocol | The two ends stay entangled under moves of each end by itself (`Split.local_moves_keep`) | Proved |
+| Causality | Governor | A record picks the way (`Split.recorded_plain`). Exact, alike empty space picks no place (`Alike.no_single_place`) | What makes the record is open |
 | Causality | Toll | One event | Closure |
 
 The barrier `S` in `NewSite` is the channel's `action`. It is not a pillar.
@@ -51,6 +53,7 @@ The barrier `S` in `NewSite` is the channel's `action`. It is not a pillar.
 | Alike stays alike | `Alike.alike_stays` | An update that is the same everywhere keeps a state that is the same everywhere. |
 | One clock, one length | `Alike.alike_form` | Lattice steps, flips and swaps leave one clock factor and one length factor. |
 | Alike vacuum | `Alike.pattern_returns` | On a fixed lattice, a state that repeats in space repeats in time. |
+| No single place | `Alike.no_single_place` | An exact update that is the same everywhere cannot act at one place. |
 | No growth without a record | `Alike.return_stops` | If the length factor returns with the state, a constant rate is zero. |
 
 ## The expansion law
@@ -119,7 +122,7 @@ keeping records does not force a steady rate.
 Light on the reference walk (`E8Action.LightShare`): directions move and a load on one class does not slow the whole
 (`packet_cancels`, `port_arrival`, `class_constants`). So the free share is still a premise for light.
 
-## Steps that do not add one site
+## E8 itself does not grow
 
 | Result | Theorem | Meaning |
 | --- | --- | --- |
@@ -127,36 +130,27 @@ Light on the reference walk (`E8Action.LightShare`): directions move and a load 
 | Doubling the circle | `Stretch.doubling_torus` | It merges two phases. It breaks Conservation. |
 | No even stretch | `Stretch.no_even_stretch` | A lattice map of determinant 1 that stretches space alike has stretch `±1`. |
 | Whole linear rules | `Stretch.whole_rate` | The number of sites does not grow by a factor, or it grows by more than 5/2 per tick. |
-| Doubling a box | `Insert.insert`, `system`, `history_grows` | A site goes between each two neighbours. PM allows it. It doubles the side everywhere at once. |
 
-## Adding one site
-
-| Result | Theorem | Meaning |
-| --- | --- | --- |
-| No finite repair | `Protocol.triangle_commute`, `local_obstruction`, `no_bounded_addition` | If every triangle of neighbours agrees and the outside is unchanged, no node was added. |
-| An endless shift works | `Protocol.one_on_ray` | Moving one ray up by one link adds one node, and the lattice is whole again. |
-| In local steps | `Shift.shift_run`, `shift_bijective`, `keeps` | The ray can be moved one site per tick. Nothing is lost. This is an example, not a claim. |
-| What it writes | `Shift.writes_iff`, `free_in_empty` | Only the places where two nodes differ. In empty space it writes nothing. |
-| Hubble's law | `Shift.moved` | With one new node in each `m` places, the node at the distance `k` moves by `k/m`. |
-| Growth that lasts | `NewSite.undoing_must_thin`, `matter_undoing_stops`, `light_undoing_grows` | If records of the additions can undo them, records that thin like matter stop all growth. Records that thin like light leave a quarter of it. |
-| If a site is offered at a cost | `NewSite.share_eq`, `prior_shifts_cost`, `no_offer`, `rate_small` | The share that adds is `1/(1 + eˢ)`, and then `0 < Λ ≤ e⁻²ˢ/3`. The offer, its interval and `S` are not derived. |
-
-## A hole and an empty node
+## Splitting a message
 
 | Result | Theorem | Meaning |
 | --- | --- | --- |
-| A hole shows | `Hole.shows`, `through` | A signal that heads into a hole is out after one tick. In a node it is still inside. What cannot be read is not a hole. |
-| It has an edge | `Hole.has_edge` | Some site beside a hole has a step that leads nowhere. |
-| Empty space opens none | `Hole.empty_opens_none` | A rule that is the same at every site opens holes everywhere or nowhere. |
-| Filling a hole | `Hole.fill_needs_record` | It needs a record of the hole somewhere else. |
-| A new empty node | `Hole.add_seen_iff` | It changes nothing, unless something loaded lies beyond it. |
+| Free | `Splitting.free_iff` | A split costs nothing exactly when the parts are at right angles. |
+| The minimum | `Splitting.minimum_whole` | A message of the least cost does not split for free. It costs at least one more minimum. |
+| Seven ways | `Splitting.class_card`, `halves_card` | Every message of twice the least cost has 14 halves, so 7 free splits. |
+| In between | `Splitting.midpoint` | The new address is halfway along the message. |
+| Alike | `Splitting.alike`, `Split.even_split` | Reflections of E8 exchange the ways. If nothing prefers one, all have the same amplitude. |
+| Entangled | `Split.split_entangled`, `local_moves_keep` | The two ends are then entangled, and moves of each end by itself keep that. |
+| Recorded | `Split.recorded_plain` | With the way recorded, two nodes are left at definite addresses. |
+| The end | `Split.nodes_le` | A total cost `E` gives at most `E/2` nodes. |
+| If a split is offered at a cost | `NewSite.share_eq`, `prior_shifts_cost`, `no_offer`, `rate_small` | The share that splits is `1/(1 + eˢ)`, and then `0 < Λ ≤ e⁻²ˢ/3`. The offer, its interval and `S` are not derived. |
+| Growth that lasts | `NewSite.undoing_must_thin`, `matter_undoing_stops`, `light_undoing_grows` | If records can undo the splits, records that thin like matter stop all growth. Records that thin like light leave a quarter of it. |
 
-So a hole is a difference from the reference, as a load is. New nodes are read only as a greater distance between loads.
-In empty space the state before and after is the same state, so there is no event to pay for.
+The number of nodes goes up at the split. The record makes them definite.
 
 ## The states of an empty site
 
-Empty space favours a new site only if an empty site has more than one state (`PersistenceMechanics.Room.one_more_site`).
+Empty space favours one more address in use only if an empty site has more than one state (`PersistenceMechanics.Room.one_more_site`).
 
 | Part | Theorem | States for each further site |
 | --- | --- | --- |
@@ -175,6 +169,7 @@ Empty space favours a new site only if an empty site has more than one state (`P
 
 ## Premises
 
+- A node is an address in use. Its message costs the norm of the address step.
 - The start is the same at every site, or repeats on some large scale (`Region`).
 - A site has finitely many states.
 - Volume counts events (SCOPE, Events are counted, not named).
