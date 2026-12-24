@@ -16,6 +16,7 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | How fast can space grow? | By at most two hops for each tick. So never faster than in proportion to time for good | `Space.spread`, `no_faster` |
 | Who pays? | Nobody. The steps cost the same at every tick | `Relative.ticks_part` |
 | Is that the growth of the expansion law? | No. One is motion in a space that does not grow. The other is a change of the measure of space | `TwoAccounts.one_event`, `curvature_differs` |
+| What does a signal between two such nodes show? | A ratio of clocks that depends on their relative motion only, and does not change with time | `Redshift.relative_only`, `no_drift` |
 | Can a meeting stop it? | A meeting of two ticks keeps the size of the relative step. It can turn it, so the distance can shrink | `Meeting.kept_rate`, `Space.rate_kept`, `swing_returns` |
 | Can two nodes stay together? | Yes, if they join. This gives back one minimum and needs a step across both D₄s | `Meeting.fuse_iff`, `fuse_needs_bridge` |
 | Can exact, alike empty space pick a place to act? | No | `Alike.no_single_place` |
@@ -76,6 +77,24 @@ They are two systems.
 | Two spaces | `TwoAccounts.relative_is_still`, `curvature_differs` | The space of `Relative` has no curvature. The factor `C t` on flat slices has `−3/t²`. |
 | Own clocks | `TwoAccounts.own_clocks` | With a light-cone clock for each node, the motion reads as a factor `τ` with no load, on slices that are not flat. |
 | What the law rests on | `TwoAccounts.carriers_expand` | For kept carriers the law of the load follows. The trace-free equation stays a premise. |
+
+## The shift of a signal
+
+Two records keep their steps. One sends fronts at equal steps of its own clock. The other counts them with its own clock. `K` is the ratio of the
+time between arrivals to the time between emissions.
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| Own clock | `Redshift.packet_speed`, `phase_at_place`, `own_slow` | The phase read at the place of a record turns at `m²/E` for each tick. A moving record counts less. |
+| Two fronts | `Redshift.front`, `arrivals` | The ticks between arrivals are `(1 − u)/(1 − v)` times those between emissions. |
+| On E8 | `Redshift.tick_arrivals` | The same, exact, with a tick as the message. |
+| Measured ratio | `Redshift.relative_only` | `K² = (1 + w)/(1 − w)`. Only the relative speed `w` counts. |
+| Tick counts as clocks | `Redshift.tick_clock_sees_rest` | The ratio then depends on who rests: `4/3` or `3/2` for one relative step. |
+| Shift alone | `Redshift.in_step_none` | Records in step have no shift at any distance. |
+| One start | `Redshift.family`, `no_drift`, `intervals` | Each pair has one `K` for all time, and every duration is stretched by it. |
+| Shift and distance | `Redshift.echo_law` | Distance by echo is `(1 − 1/K²)/2` of the receiver's time. |
+| The rival law | `Redshift.tick_law` | With tick counts as clocks and the receiver at rest it is `1 − 1/K`, and `K < 2`. |
+| Motion or stretch | `Redshift.as_stretch` | `Waves` gives the same `K` if the factor is own time. The shift does not tell them apart. |
 
 ## Meetings
 
@@ -274,6 +293,8 @@ The two-minimum equal-input meeting has only the original two minimum outputs.
 ## Premises
 
 - The distance in space is what the slice roots of the clock-aligned D₄ see (`Space`).
+- A record is where its phase is stationary, its fixed step is that speed, and a spectral line follows its phase (`Redshift`).
+- The field equation is the rule that moves a wave (`Redshift.front`; `E8Action.TimeSign`).
 - Only differences are states. A step costs its norm. Nodes keep their steps between meetings (`Relative`).
 - A meeting keeps the sum of the steps. Two nodes that join count as one (`Meeting`).
 - A third message that meets a split falls in step with the end it overlaps (`SplitRecord`).

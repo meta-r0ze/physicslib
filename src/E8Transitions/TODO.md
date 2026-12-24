@@ -21,3 +21,5 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 8. **The rule at a site is linear in second differences.** This is what remains of the strong-field premise after
    `E8Action.FreeFall`.
 9. **What sets the first differences.** `Alike.alike_stays` shows an exact update cannot make them. Derive their size.
+10. **The flux of a signal.** `Redshift.echo_law` gives the distance by echo. Brightness also needs the area of a front and the count of carriers in it.
+    Derive both from the update that moves the wave. That update of the links is open in `E8Action`.
