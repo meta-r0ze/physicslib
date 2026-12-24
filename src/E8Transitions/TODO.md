@@ -6,7 +6,8 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
    machine when two nodes meet, and which of the allowed outcomes happens. No update that joins or splits messages is known
    (`SplitRecord.only_moves`).
 2. **The seed.** Lasting growth needs one relative step in space at the start (`Still.lasting_iff`). PM permits a world without it (`Still.still_world`). With no preferred direction the least growing start is the tetrahedron (`Seed.least_frame`), and the sum of its ticks fixes it (`Seed.seed_opens`). So the question is one message and not four steps. Derive
-   whether such a message is admitted on one node, which event puts its parts on four addresses, and what holds the cost that is given off (at least two minima).
+   whether such a message is admitted on one node, and which event of E8 takes one occupied address to four whose steps add up to the seed (the opening, `Release`). The cost `12 − 8` is no bill, so it need not be paid to anybody. If the opening leaves
+   a rest with no clock, or a part that is not a root, the tetrahedron is not forced (`Release.line_tree`).
 3. **Meetings at one place.** If nodes change their steps only where they are together, they spread for good and their steps settle (`Spread.ticks_spread`, `settles`). A range of one relative step is enough to hold two nodes (`Space.swing_returns`). Derive from the E8 machine whether a meeting needs one
    place. A lasting bound state needs a range, a join or another message than a tick.
 4. **The value of `Λ`.** Nothing here gives a constant rate, and a finite collection cannot (`Space.no_faster`). It needs more nodes or a measure of

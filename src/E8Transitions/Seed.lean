@@ -7,12 +7,12 @@ import E8Substrate.Threshold
 A seed is one message whose parts are the first ticks of a collection. Four ticks to the corners of a tetrahedron are a frame (`Volume.four`). Their sum is a seed.
 
 **The total step fixes the picture.** `wall` is an address that overlaps each forward root by at least `0`, and by `0` exactly the eight ticks that go to a corner.
-* `forced`: **take a message with no overlap with `wall` and no part in space. However it comes apart into forward roots, equally many go to each corner.** The parts need not be ticks. No other rule is used, only that the sum is kept.
+* `forced`: **take a message with no overlap with `wall` and no part in space. However it comes apart into forward roots, equally many go to each corner.** The parts need not be ticks. No other rule is used, only that the sum is kept. **All parts have to go forward.** With parts that count no tick the picture is not fixed (`E8Transitions.Release`).
 * `seed_opens`: with a tick count of `4` there are four parts, one for each corner. So this message cannot open flat, on a line, or not at all.
 * `one_way`: the sum of `four` comes apart in one way only. No choice is left, not even of labels.
 
 **The seeds.** Each corner has two ticks, which differ by the label `cu`. So there are sixteen frames.
-* `sixteen`: the sums cost `12`, `14` or `20`. The four ticks together cost `8`. So each seed gives off cost, at least two minima.
+* `sixteen`: the sums cost `12`, `14` or `20`. The four ticks together cost `8`. So the sum costs at least two minima more than its parts. This is their overlap and not a bill (`Release.cross_terms`).
 * The cost of the frame (the six differences) is `32` less the cost of its sum. **So the cheapest seed gives the dearest frame.** `four` has the least frame cost, `12`: its six differences are single roots.
 * `no_stage_pays`: whichever way it splits, two and two and then one and one, no stage has to be paid.
 * `inner_seed`: a seed of cost `12` has no part in the spacetime D₄. It is an internal message, and its parts open space.
@@ -36,7 +36,7 @@ A seed is one message whose parts are the first ticks of a collection. Four tick
 * The machine that is known moves values and does not split one (`SplitRecord.only_moves`, `Birth.native_cannot_copy`). The operation needed: one address becomes four, or two and then two each.
 * A meeting cannot make the frame from other ticks. It keeps the number that goes to each corner, by `forced`. So the seed is made before, or at the start.
 * One node can take the four ticks one after the other. Then the sum is the end of its path, and there is no frame.
-* A message with a tick count of `4` that is held and has not split is a node with more than one tick for each tick. That such a node is admitted, and what holds the cost that is given off, is not derived.
+* A message with a tick count of `4` that is held and has not split is a node with more than one tick for each tick. That such a node is admitted is not derived. No bill shows a cost that is given off (`Release.same_bill`).
 -/
 
 noncomputable section

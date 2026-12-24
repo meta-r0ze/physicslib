@@ -27,6 +27,7 @@ import E8Transitions.Reproduction
 import E8Transitions.Seed
 import E8Transitions.Quadratic
 import E8Transitions.Still
+import E8Transitions.Release
 
 /-! E8Transitions: how the substrate as a whole changes. Particles and hadrons decay. The vacuum has
 nothing cheaper to decay to, so its transition is growth. -/

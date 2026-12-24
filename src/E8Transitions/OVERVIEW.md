@@ -236,7 +236,23 @@ Nodes can measure distance, and from it volume, with messages. They cannot count
 | Volume only | `Seed.cheap_volume` | With no demand on direction, a sum of cost `8` is enough. |
 | Rate | `Seed.sum_decides` | The sum and the number of ticks decide if they part. |
 
-**Open:** the event that puts the parts on four addresses, and what holds the cost it gives off.
+### Where the cost of a seed goes
+
+The seed `X = (0,1,0,2,3,0,0,0)` costs `12`. Its four ticks cost `8`.
+
+| Question | Answer | Theorem |
+| --- | --- | --- |
+| Can silent roots carry the `4`? | Yes. Two of them, with a right angle at each split | `Release.trees`, `Tree.square_keeps` |
+| Is the picture then still fixed? | No. The tetrahedron, a line, a plane and other volumes all occur | `tetra_tree`, `line_tree`, `plane_tree`, `other_tree` |
+| Can the ticks all stay together? | No | `never_flat` |
+| When is it the tetrahedron? | If the silent roots together do not move in space. A zero sum is enough | `resting_opens`, `closed_opens` |
+| Does PM force this? | No. PM, the kept sum and the kept cost permit all four | `pm_permits_all` |
+| What does force it? | The premise that all that carries a part of the sum is a node that takes one forward root. A clock alone is not enough | `residue_no_node`, `all_clocks_open`, `clock_not_enough` |
+| Is the `4` work? | No. It is the overlap of the ticks. One node in turn and four nodes side by side pay the same bill | `cross_terms`, `same_bill` |
+| Are silent operations needed? | Only if the quadratic cost is kept exactly. PM does not ask for it | `balance_needs_silent`, `pm_permits_loss` |
+| Does a known update open the seed? | No | `stays_whole`, `seed_kept` |
+
+**Open:** the opening. One occupied address before, four after, and the steps add up to the seed.
 
 ## What the spreading law says by itself
 
