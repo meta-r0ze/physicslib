@@ -66,8 +66,12 @@ premises of records that run on the automaton, not open pillars of the automaton
 
 - **One pass of the walk.** With one hop for each tick, a pass at each tick is excluded (`PassReach`). A refresh has at most three passes, and one if each factor is registered. Open: which count, and what argument each pass has. The readings
   that use 43 passes (`RefreshCost`, `ReservedRecord`, ParticleConstants `RowRecord` and `ElectronBilling`) stay until then.
-- **The order of the roots is supplied** (`RootOrder`). No order keeps the symmetry of space, so with few passes the light speed depends on the order and the direction. Look for a step that acts on all neighbours at once, is unitary, has reach one and
-  has the rates of `FixedWalk`. `PassReach.one_hop_law` is the first test for it. An order chosen by hand is not an answer.
+- **Which walk is the electron's.** `ForwardStep` is a unitary one-hop step with no order and no Wilson term. The certified rows read the Wilson walk. Four premises are left:
+  1. the fermion's tick is one of the six forward ticks and keeps the sector key;
+  2. the bridge between a sector and its mirror. Derive it from a wall or carrier operation. The wall hop of the coin has only one half of it (`P₊` one way and `P₋` the other);
+  3. its angle `μ`. One radian for each refresh would be `μ = 1/43` for each tick. That is a reading and not a derivation;
+  4. the speed: `1/√3` of a hop for each tick. `FixedWalk` asks for `1`. Light must have the same speed (E8Action TODO, the update of a link).
+  Then compare the gap, the light and heavy clock and the generation index. Stop before a value changes.
 - **Units of the electron's walk.** `ElectronAudit`: the coin `1` reads the lattice step as one electron unit, and `ClockAxis` with `recordTick` reads it as `1/43`. Derive the step of the lattice in
   electron units. No value depends on it: the row `1` comes from `RowTemplate.row_e`, and `RowRecord.serial_unit_iff` fixes only the phase for each tick. On the ordered tick
   (`tools/serial_curvature.py`) the negative coefficient stays, and at the gap `1/43` with a tick of one hop the rest level is `0.318`. The coins found there with the phase `1/43` have `c²` below `0.2`.

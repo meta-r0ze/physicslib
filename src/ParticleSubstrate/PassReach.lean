@@ -1,9 +1,10 @@
 import ParticleSubstrate.Timeline
+import E8Action.OneHop
 
 /-!
 # How far one pass reaches
 
-A pass is the ordered product of the 24 root factors and the coin. A map has **reach one along an axis** (`OneHop`) if it moves an amplitude by at most one step along the axis: its matrix at the momentum `t` is `e^{it} A + B + e^{-it} C`.
+A pass is the ordered product of the 24 root factors and the coin. A map has **reach one along an axis** (`E8Action.OneHop.Reach`) if it moves an amplitude by at most one step along the axis: its matrix at the momentum `t` is `e^{it} A + B + e^{-it} C`.
 
 * `one_hop_law`: for unitary products this is a strong demand. If a list of root factors has reach one, then `sin² Φ = Σ |wᵢ|²`. `Φ` is the total angle of the factors with a step along the axis. `w` is the first change of the amplitude with the momentum.
 * `no_order_one_hop`: **no order of the 24 roots has reach one, along any axis**, for each argument `0 < τ ≤ 1/2` and each coin. The angles along an axis add up to `(1 + 2√2)/3` for each unit of `τ`, and the amplitude can only move at the
@@ -20,7 +21,7 @@ Paper II says the bound for the fermion amplitude itself: nearest neighbours for
 noncomputable section
 open Matrix
 namespace ParticleSubstrate.PassReach
-open AlignedRootWalk WilsonRoots E8Action E8Action.ConcreteFermion FixedWalk CommonResponse
+open AlignedRootWalk WilsonRoots E8Action E8Action.ConcreteFermion FixedWalk CommonResponse E8Action.OneHop
 
 /-! ## One factor on a line of momenta -/
 
@@ -197,22 +198,22 @@ theorem pass_deriv (l : List Step) (x : Sites) : HasDerivAt (fun t => (pass l t 
 
 /-! ## The law -/
 
-/-- Reach one along a line of momenta. -/
-def OneHop (U : ℝ → Matrix Sites Sites ℂ) : Prop := ∃ A B C : Matrix Sites Sites ℂ, ∀ t : ℝ, U t = Complex.exp (Complex.I * t) • A + B + Complex.exp (-(Complex.I * t)) • C
-
 /-- An on-site unitary at the end changes no reach. -/
-theorem coin_no_reach {U : ℝ → Matrix Sites Sites ℂ} (Q R : Matrix Sites Sites ℂ) (h : Q * R = 1) (hU : OneHop fun t => U t * Q) : OneHop U := by
+theorem coin_no_reach {U : ℝ → Matrix Sites Sites ℂ} (Q R : Matrix Sites Sites ℂ) (h : Q * R = 1) (hU : Reach fun t => U t * Q) : Reach U := by
   obtain ⟨A, B, C, e⟩ := hU
+  simp only [E8Action.OneHop.line] at e
   refine ⟨A * R, B * R, C * R, fun t => ?_⟩
   have := congrArg (· * R) (e t)
+  unfold E8Action.OneHop.line
   simpa only [mul_assoc, h, mul_one, add_mul, smul_mul_assoc] using this
 
 /-- The angle of the factors with a step along the axis. -/
 def moving (l : List Step) : ℝ := (l.map fun q => if q.2.2 = 0 then 0 else q.1).sum
 
 /-- **The law of reach one.** -/
-theorem one_hop_law (l : List Step) (h : Good l) (hU : OneHop (pass l)) : Real.sin (moving l) ^ 2 = ∑ i, ‖change l i‖ ^ 2 := by
+theorem one_hop_law (l : List Step) (h : Good l) (hU : Reach (pass l)) : Real.sin (moving l) ^ 2 = ∑ i, ‖change l i‖ ^ 2 := by
   obtain ⟨A, B, C, e⟩ := hU
+  simp only [E8Action.OneHop.line] at e
   set a := A *ᵥ probe
   set b := B *ᵥ probe
   set c := C *ᵥ probe
@@ -337,7 +338,7 @@ theorem speed_sum (j i : Fin 3) {τ : ℝ} (hτ : 0 ≤ τ) {l : List AlignedRoo
 
 /-- **No order of the roots has reach one.** -/
 theorem no_order_one_hop (l : List AlignedRootWalk.Root) (h : l.Perm order) (j : Fin 3) {τ : ℝ} (h0 : 0 < τ) (h1 : τ ≤ 1 / 2) (Q R : Matrix Sites Sites ℂ) (hQ : Q * R = 1) :
-    ¬ OneHop fun t => (l.map (RootTick.factor fixedRates (Pi.single j t) (2 * τ))).prod * Q := by
+    ¬ Reach fun t => (l.map (RootTick.factor fixedRates (Pi.single j t) (2 * τ))).prod * Q := by
   intro H
   have H' := coin_no_reach Q R hQ H
   have e : (fun t => (l.map (RootTick.factor fixedRates (Pi.single j t) (2 * τ))).prod) = pass (l.map (stepOf j τ)) := by
@@ -363,7 +364,7 @@ theorem no_order_one_hop (l : List AlignedRootWalk.Root) (h : l.Perm order) (j :
   nlinarith [mul_pos h0 h0]
 
 /-- **The exact pass at the record tick reaches further than one hop.** -/
-theorem tick_not_one_hop (m0 : ℝ) (j : Fin 3) : ¬ OneHop fun t => RefreshCost.serialTick m0 (Pi.single j t) E8Substrate.ClockScale.recordTick.electronUnits := by
+theorem tick_not_one_hop (m0 : ℝ) (j : Fin 3) : ¬ Reach fun t => RefreshCost.serialTick m0 (Pi.single j t) E8Substrate.ClockScale.recordTick.electronUnits := by
   have e : (0 : ℝ) < E8Substrate.ClockScale.recordTick.electronUnits ∧ E8Substrate.ClockScale.recordTick.electronUnits ≤ 1 / 2 := by
     have p := E8Substrate.ClockScale.recordTick.positive
     have q := Timeline.beat_per_refresh

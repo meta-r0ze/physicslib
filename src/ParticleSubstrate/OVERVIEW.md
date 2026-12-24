@@ -187,6 +187,28 @@ The order is supplied. It is the order of the table of roots. Over 200 random or
 | 2 | `0.9608` | `−0.49` to `−0.21` | `2.093` | `0.47` to `0.79` |
 | 1 | `0.8612` | `−0.83` to `−0.29` | `1.894` | `0.02` to `0.48` |
 
+## The step of the forward ticks
+
+| Result | Lean | Scope |
+| --- | --- | --- |
+| One sheet | `ForwardTicks.roots_even`, `one_twin_only` | Tick plus place is even on the root lattice. The wave with `π` in time and in each direction is the same wave. No other corner is |
+| Stay | `ForwardTicks.off_the_sheet` | The clock vector ticks and stays. It changes the sector key |
+| Six neighbours | `ForwardTicks.six_ticks` | The forward roots, once each |
+| Wilson walk | `ForwardTicks.axis_line`, `end_not_null`, `no_family` | Its Hamiltonian is not the generator of a family of one-hop unitary steps from the identity |
+
+| | Wilson walk (`WilsonRoots`, `FixedWalk`) | Forward step (E8Action `ForwardStep`) |
+| --- | --- | --- |
+| Roots in a tick | 24 and the stay | 6 forward |
+| Unitary with one hop | no family | exact |
+| Order of the roots | supplied | none |
+| Wilson term | supplied, strength `(1 + 2√2)/3` | none supplied. The `β` part is fixed by unitarity |
+| Massless waves | one, at a tuned coin | one, with no coin |
+| Speed in hops for each tick | `1` asked | `1/√3` found |
+| Electron curvature | negative at the coin `1` | positive for `0 < μ < π/2` |
+| Mass | detuning of the coin, `1` | bridge angle `μ`, not derived |
+
+The forward step does not replace the Wilson walk yet. No certified value reads it.
+
 ## The parts of the light and heavy clock
 
 | Result | Lean | Scope |
