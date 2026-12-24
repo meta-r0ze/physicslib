@@ -100,6 +100,30 @@ letters. They give no frequency of permanent vacuum records.
 | Way out by a first state | `Requirements.PMRequirements.causality` | Every state has a predecessor. A first state would be a boundary condition from outside, which Closure forbids. |
 | What is left | `Smallest.room`, `Region.full_stops` | A load needs at least `N/ν` sites. Equality would saturate every site. The bound need never be attained. `Smallest.stopped_turn` permits a minimum under the cleared equation where the clock stops. |
 
+## A signal on the refresh
+
+1. PM serialization requires distinct slots (`Scheduling.lean`, `serialization_bound`).
+   Under the sector and directional readings, `Channels.e8_two_d4_sectors`, `minimal_class_card`
+   and `channel_total` give two sectors of 8+8 addresses. Clock uniqueness and Economy
+   give the period (`Clock.least_unique_clock`). `Fill.labelled_clock` places all 32 labels
+   in a 43-slot schedule. Eleven idle slots do not represent unused payload bandwidth.
+2. `Fill.sector_share` applies `ChannelSymmetry.invariant_uniform` to unloaded weights
+   before masking services. Removing K whole labels in one sector leaves the fraction
+   (16−K)/16 there. The stabilizer of a loaded, clock-oriented state may be smaller.
+3. `Fill.tagged_crossing` gates `OpenReferenceFlow.shiftEquiv` at a single assigned slot.
+   An incoming bit moves one site per refresh irrespective of other labels on separate
+   registers. This is a reversible transport example. `DiscreteCausal.causal_one_tick`
+   bounds stencil reach, and `MaxwellLattice.lorentzian_plane_wave_light_speed` concerns
+   continuum waves. Neither identifies that tagged bit with the light mode.
+4. Alternatively suppose a signal pools 16 service units per hop. In units of unloaded
+   hops per refresh, `Fill.speed_iff` uses PM `Service.persistent_cycle_service` to give
+   16(f−v) = Σ(spare−served). Equality v = f requires every residual slot to serve the
+   same stream. The time ordering can vary. The conversion to metric speed needs the
+   same unit distance and time for the unloaded signal and the coordinate clock.
+5. `Fill.service_floor` needs a positive whole service every refresh. `sparse_service`
+   gives bounded debt with a registration every m refreshes if the phase can be retained.
+   `progress_limit` needs only 16v ≥ 1 and the counted null cone, even with slack.
+
 ## Conditional stretch bounds
 
 | Result | Theorem | Meaning |

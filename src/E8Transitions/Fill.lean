@@ -1,5 +1,8 @@
 import E8Transitions.Growth
-import E8Substrate.Impedance
+import E8Substrate.ChannelSymmetry
+import E8Substrate.Selection
+import PersistenceMechanics.Service
+import E8Action.Machine.OpenReferenceFlow
 
 /-!
 # Conditional capacity bounds in a homogeneous region
@@ -105,5 +108,129 @@ theorem sites_follow_volume {K b n : ℝ} (hb : 0 < b) (hn : 0 ≤ n)
 every division of the region into sites. -/
 theorem events_are_volume {N b : ℝ} (hN : N ≠ 0) (count : N * b ^ 3 = 1) (n : ℝ) : n / N = n * b ^ 3 := by
   rw [div_eq_iff hN]; linear_combination -n * count
+
+section Transport
+open E8Substrate E8Substrate.ChannelSymmetry Finset
+
+/-- The two D₄ sectors fit the clock with one visit per label.
+The equivalence leaves their order free. -/
+theorem labelled_clock :
+    ∃ active : Finset (Fin E8Values.Delta),
+      NoAdjacentIdle (finRotate E8Values.Delta) active ∧ Nonempty (↥channels ≃ ↥active) := by
+  obtain ⟨a, ha, gap⟩ := baseline_schedule_exists
+  exact ⟨a, gap, ⟨Fintype.equivOfCardEq (by simp [channels_card, ha])⟩⟩
+
+/-- Unloaded weights invariant under the lattice generators give the free
+fraction of one sector. This is the share of service, before identifying any
+signal velocity. The mask need not be symmetric. -/
+theorem sector_share (p : Bool × V4 → ℝ)
+    (symm : ∀ i, ∀ x ∈ channels, p (gen i x) = p x)
+    (unit : ∑ x ∈ channels, p x = 1) (side : Bool)
+    (used : Finset V4) (fits : used ⊆ carriers 1 ∪ carriers 2) :
+    2 * (∑ x ∈ (carriers 1 ∪ carriers 2) \ used, p (side, x)) =
+      clockSpeed E8Values.nu used.card := by
+  have size : (carriers 1 ∪ carriers 2).card = 16 := by
+    have := channels_card
+    rw [channels, card_product, card_univ, Fintype.card_bool] at this
+    omega
+  have bound := card_le_card fits
+  rw [sum_congr rfl (g := fun _ => (1 : ℝ) / 32)
+    (fun x hx => invariant_uniform p symm unit (side, x)
+      (by simpa [channels] using (mem_sdiff.mp hx).1)),
+    sum_const, nsmul_eq_mul, card_sdiff_of_subset fits, Nat.cast_sub bound, size]
+  norm_num [clockSpeed]
+  ring
+
+/-- If one hop demands a sector's work, bounded debt forces its rate.
+The free share is attained exactly when every residual service advances
+that same stream. Nonnegative slack includes stalls and unrelated traffic. -/
+theorem speed_iff {q : ℕ → Fin (E8Values.Delta + 1) → ℝ}
+    {demand served spare : Fin E8Values.Delta → ℝ} {v B K : ℝ}
+    (advance : ∀ n t, q n t.succ = q n t.castSucc + v*demand t - served t)
+    (link : ∀ n, q (n+1) 0 = q n (Fin.last _))
+    (bounded : ∀ n, 0 ≤ q n 0 ∧ q n 0 ≤ B)
+    (hop : ∑ t, demand t = (E8Values.nu : ℝ))
+    (budget : ∑ t, spare t = (E8Values.nu : ℝ) - K)
+    (fit : ∀ t, served t ≤ spare t) :
+    (E8Values.nu : ℝ) * (clockSpeed E8Values.nu K - v) =
+      ∑ t, (spare t - served t) ∧
+    v ≤ clockSpeed E8Values.nu K ∧
+      (v = clockSpeed E8Values.nu K ↔ ∀ t, served t = spare t) := by
+  have h := PersistenceMechanics.Service.persistent_cycle_service q demand served v B
+    advance link bounded
+  rw [hop] at h
+  refine ⟨?_, ?_⟩
+  · rw [sum_sub_distrib, budget, h]
+    norm_num [clockSpeed]
+    ring
+  have le := sum_le_sum (s := univ) (fun t _ => fit t)
+  have eq := sum_eq_sum_iff_of_le (s := univ) (fun t _ => fit t)
+  simp only [mem_univ, forall_const, h, budget, E8Values.nu_eq] at le eq
+  norm_num [clockSpeed] at le eq ⊢
+  exact ⟨by linarith, (show v = (16 - K) / 16 ↔ v * 16 = 16 - K from
+    eq_div_iff (by norm_num)).trans eq⟩
+
+/-- A positive integral number of advancing services in each refresh
+forces the free-unit condition even if the load is fractional. -/
+theorem service_floor {K : ℝ} {moves : ℕ} (runs : 0 < moves)
+    (fit : (moves : ℝ) + K ≤ E8Values.nu) : K ≤ 15 := by
+  have h : (1 : ℝ) ≤ moves := by exact_mod_cast runs
+  norm_num at fit
+  linarith
+
+/-- The one-unit lower bound on progress alone suffices for doubling
+as an upper bound. It need not exhaust the available services. -/
+theorem progress_limit {b v : ℝ} (count_light : b ^ 4 * v = 1)
+    (moves : 1 ≤ (E8Values.nu : ℝ) * v) : b ≤ 2 := by
+  norm_num at moves
+  by_contra! h
+  have more : (2 : ℝ)^4 < b^4 := pow_lt_pow_left₀ h (by norm_num) (by norm_num)
+  nlinarith [mul_lt_mul_of_pos_right more (show 0 < v by linarith)]
+
+open E8Action.OpenReferenceFlow
+
+/-- A competing execution on any labelled refresh. A tagged channel shifts
+its two streams at its own slot. Other labels have separate registers.
+The shift is reversible and agrees with the unexchanged walk stencil. -/
+theorem tagged_crossing {active : Finset (Fin E8Values.Delta)}
+    (label : ↥channels ≃ ↥active) (tag : ↥channels) {V : Type*}
+    (s : State ℤ V) :
+    let gate := fun t : Fin E8Values.Delta =>
+      if t = (label tag).val then shiftEquiv (V := V) line else Equiv.refl _
+    ∃ out : Fin (E8Values.Delta + 1) → State ℤ V,
+      out 0 = s ∧ (∀ t, out t.succ = gate t (out t.castSucc)) ∧
+      ∀ x : ℤ, (out (Fin.last _) x).2 = (s (x+1)).2 := by
+  intro gate
+  let j := (label tag).val
+  refine ⟨fun i => if j.val < i.val then streamShift line s else s, by simp, ?_, ?_⟩
+  · intro t
+    by_cases h : t = j
+    · subst t
+      simp [gate, j, shiftEquiv]
+    · have ne := mt Fin.ext h
+      have same : j.val < t.val + 1 ↔ j.val < t.val := by omega
+      simp only [gate, show (label tag).val = j from rfl, h, ↓reduceIte,
+        Equiv.refl_apply, Fin.val_succ, Fin.val_castSucc, same]
+  · intro x
+    simp only [Fin.val_last, j.isLt, ↓reduceIte]
+    rfl
+
+/-- Whole services and bounded debt permit one registration every m refreshes.
+The residual phase stays below one service. The longer cycle requires a
+retained phase label, so this tests balance alone. -/
+theorem sparse_service (m : ℕ) (hm : 1 < m) :
+    (0 : ℝ) < 1 / (m : ℝ) ∧ 1 / (m : ℝ) < 1 ∧
+    ∀ n : ℕ, (n : ℝ) / m - (↑(n / m) : ℝ) ∈ Set.Ico (0 : ℝ) 1 := by
+  have big : (1 : ℝ) < m := by exact_mod_cast hm
+  have pos : (0 : ℝ) < m := by linarith
+  refine ⟨by positivity, (div_lt_iff₀ pos).mpr (by linarith), fun n => ?_⟩
+  have ident : (↑(n % m) : ℝ) + (m : ℝ) * (↑(n / m) : ℝ) = n := by
+    exact_mod_cast Nat.mod_add_div n m
+  have small : (↑(n % m) : ℝ) < m := by exact_mod_cast Nat.mod_lt n (by omega : 0 < m)
+  have lo : (0 : ℝ) ≤ ↑(n % m) := by positivity
+  exact ⟨sub_nonneg.mpr ((le_div_iff₀ pos).mpr (by linarith)),
+    sub_lt_iff_lt_add.mpr ((div_lt_iff₀ pos).mpr (by linarith))⟩
+
+end Transport
 
 end E8Transitions.Fill
