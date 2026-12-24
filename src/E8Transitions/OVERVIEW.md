@@ -23,7 +23,7 @@ A growing system persists and has the six roles, if its region may grow with it 
 | Finiteness | Capacity | The number of sites. It must grow: every fixed region is left (`Turning.leaves`) | Proved |
 | Finiteness | Margin | A reserve `R` against disturbances `W` needs the rate `W/R`. In empty space `W = 0`, so it adds no sites (`NewSite.empty_margin`) | Done for empty space. Under load `W` and `R` are open |
 | Conservation | Map | Old sites keep their state. A new site starts at the reference (`Insert.old_sites_keep`) | Proved. The reference start is a reading |
-| Conservation | Protocol | All places insert in the same tick, so neighbours still agree | Assumed. A local form is open |
+| Conservation | Protocol | Full D₄ links on one connected lattice exclude bounded insertion. A ray shift can add one site. | `Protocol.local_obstruction`, `one_on_ray`. The geometric reduction from unlabelled links is in the module header. |
 | Causality | Governor | `Turning.turn` supplies one sufficient direction register | `Insert.bare_escape` also permits direction encoded in size |
 | Causality | Toll | `NewSite.share_eq` gives a conditional survivor share under equal priors and unit hazard | Trial process, volume yield and cost open |
 
@@ -199,6 +199,25 @@ letters. They give no frequency of permanent vacuum records.
 | --- | --- | --- |
 | Knitting | `Knit.knit_bijective`, `knit_run` | A reversible integer recurrence. Positive k and equal positive starting counts give a minimum. Arbitrary integer pairs need not describe sites. |
 | Whole linear rules | `Knit.whole_rate` | They do not grow by a factor, or they grow by more than 5/2 per tick. |
+
+## Protocol for adding sites
+
+The neighbourhood includes the links among all 24 neighbours. Merely counting 24
+incident edges would lose the triangle constraints. The graph remains connected,
+old sites remain distinct, and a bounded edit preserves the exterior links.
+
+- `Protocol.triangle_commute` uses the central simple root to commute steps even
+  between two leaves. `local_obstruction` converts reversible triangle agreement
+  into a translation action on frames. `no_bounded_addition` follows a frame from
+  outside the edit. All exterior coordinates are fixed by detours around the box.
+  The finite box must cover every old interior vertex, exhausting its addresses.
+- `Protocol.one_on_ray` places one new record at the origin and moves the old
+  records on a positive simple-root ray ahead by one link. Pull back adjacency
+  through the placement. The resulting graph is exactly D₄. The changed links
+  extend arbitrarily far along the ray, including links to its immediate neighbours.
+  One is minimal in new vertices if such an unbounded edit is allowed.
+- This addresses final neighbour agreement. It does not require all sites to act
+  simultaneously, or select a ray. The box construction below is a separate example.
 
 ## A step that adds sites
 

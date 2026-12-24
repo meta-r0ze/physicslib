@@ -15,3 +15,6 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
    after `E8Action.FreeFall`.
 6. **What sets the first differences.** `Alike.alike_stays` shows an exact update cannot make them. They are
    in the start, or in which outcome is registered. Derive their size.
+
+- **Protocol formalization.** Formalize the cube extension and triangle transport argument in
+  `Protocol` to discharge the frame hypotheses directly from induced unlabelled links.
