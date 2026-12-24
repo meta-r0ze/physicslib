@@ -4,9 +4,9 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 1. **The copying rule.** A third message records a split if it gives off a copy of the end it overlaps. This keeps the sum of the steps and
    costs one minimum (`SplitRecord.record_price`). Derive from the E8 machine that such a meeting copies.
-2. **How often a neighbour is out of step.** A shared tick costs nothing (`TickCount.in_step`). A second node is paid for with a tick
-   (`TickCount.two_ticks`), and it is recorded only by a neighbour that is one minimum out of step (`TickRecord.who_records`). Find what
-   puts empty space out of step. The refresh pattern has no update law yet (E8Substrate TODO), and it is the first place to look.
+2. **Who pays for a record in empty space.** A node at rest is always at the tipping point (`RestTicks.rest_tips`) and neighbours that can
+   record are common (`RestTicks.overlaps`). But a record costs one minimum that nobody has (`RestTicks.record_unpaid`). If costs are kept
+   exactly, empty space never grows in this way. Find whether anything in E8 lends or supplies that minimum.
 3. **Distance from addresses in use.** The new address is halfway along the message (`Splitting.midpoint`). Show how the distance
    in three directions follows from the nodes in use, and when it grows in proportion to distance.
 4. **The states of an empty site.** The reference and the clock give none (`EmptyStates`). Two parts are left: the refresh pattern

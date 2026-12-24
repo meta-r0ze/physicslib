@@ -38,11 +38,11 @@ The growing whole is one system. One split of a message is another: a transition
 | Requirement | Pillar | In the split | Status |
 | --- | --- | --- | --- |
 | Finiteness | Capacity | The room it opens. Two carriers that share a mode have one spin state (`E8Action.Entanglement.shared_mode`). More states favour the split (`Room.more_room_wins`) | Rule proved. The count for a split is open |
-| Finiteness | Margin | A second meeting with the same message undoes the record (`SplitRecord.meet_twice`). It lasts if that message does not come back | Proved, given the meeting rule |
+| Finiteness | Margin | A second meeting with the same message undoes the record (`SplitRecord.meet_twice`). It lasts if that message does not come back | Proved, given the copying rule |
 | Conservation | Map | Address and cost are kept, exactly when the parts are at right angles (`Splitting.free_iff`) | Proved |
-| Conservation | Protocol | The two ends stay entangled under moves of each end by itself (`Split.local_moves_keep`) | Proved |
-| Causality | Governor | A third message with `p · x` odd records the way (`SplitRecord.odd_records`). Empty space records nothing (`empty_records_nothing`) | Proved, given the meeting rule |
-| Causality | Toll | One event | Closure |
+| Conservation | Protocol | The two ends stay entangled under moves of each end by itself (`Split.local_moves_keep`). A neighbour records the way if it is one minimum out of step, and it falls in step (`TickRecord.the_record`). Out of step is PM's `Pillars.decoherence`. To fall in step is `protocol_coheres` | Proved, given the copying rule |
+| Causality | Governor | A split can start only from twice the least cost on (`Threshold.can_split`). One tick has none (`TickCount.one_tick_whole`). Rest always has one (`RestTicks.rest_tips`) | Proved |
+| Causality | Toll | One event by Closure. Its price on E8 is one minimum, the copy (`SplitRecord.record_price`). At rest nobody has it (`RestTicks.record_unpaid`) | Proved, given the copying rule |
 
 The barrier `S` in `NewSite` is the channel's `action`. It is not a pillar.
 
@@ -188,6 +188,18 @@ Two ticks at a right angle are one node that takes both, or two nodes that take 
 | The record | `TickRecord.the_record`, `every_silent_root` | The neighbour falls in step and gives off the difference. These are the 22 roots that leave the clock alone. |
 
 So nothing grows where all nodes are in step.
+
+## A node at rest
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| Every tick hops | `RestTicks.every_tick_hops` | Each of the six spacetime ticks also moves one step in space. |
+| Rest takes two ticks | `RestTicks.rest_ways`, `rest_still` | Two opposite ticks together do not move in space. There are three ways, one for each axis. |
+| At the tipping point | `RestTicks.rest_tips` | Rest costs twice the least cost. So it always has a free split into two nodes that go to opposite sides. |
+| Neighbours | `RestTicks.overlaps` | Of the six ticks, four are one minimum out of step with a given one. So neighbours that can record are common. |
+| Not paid for | `RestTicks.record_unpaid` | The record costs one minimum more than the node and its neighbour have. Only a message above the tipping point has that to spare. |
+
+So empty space is always ready to split. What stops it is the price of the record.
 
 ## The states of an empty site
 
