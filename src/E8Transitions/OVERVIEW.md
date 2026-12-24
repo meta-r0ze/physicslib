@@ -235,7 +235,7 @@ old sites remain distinct, and a bounded edit preserves the exterior links.
 | Filling it | `Gap.no_silent_fill`, `fill_gap` | The gap cannot be filled in silence. With one trace it can, and the rule is reversible. |
 | The trace must go | `Gap.fill_undone` | A trace that comes back opens the gap again. |
 | Growth that lasts | `Gap.trace_must_thin`, `matter_trace_stops`, `light_trace_grows` | On average, a trace that thins like matter stops all growth. One that thins like light leaves a quarter of it. |
-| Toll of one fill | `GapToll.fill_start_unique`, `fill_involutive`, `fill_cycle_two`, `fill_one_event` | On a fixed site exactly one directed state starts a fill, `(none,false)`. `Gap.fill` is a two-state involution (period two, not the clock period `43`) and registers one local event under `TickRegistration`; it is not a chain of independent handoffs and has no layer, weight or clock coordinate. | A working-site criterion, a `DepthEvents` handoff identification/weight, and the lattice ray/start direction are open (SCOPE). |
+| Toll of one fill | `GapToll.fill_start_unique`, `fill_involutive`, `fill_cycle_two`, `fill_one_event` | On a fixed site exactly one directed state starts a fill, `(none,false)`. `Gap.fill` is a two-state involution (period two, not the clock period `43`) and registers one local event under `TickRegistration`; it is not a chain of independent handoffs and has no layer, weight or clock coordinate. Open: a working-site criterion, a `DepthEvents` handoff identification/weight, and the lattice ray/start direction are open (SCOPE). |
 
 So an added node and a hole left by a decay are opposite flaws. A perfect lattice is not required while flaws move.
 
