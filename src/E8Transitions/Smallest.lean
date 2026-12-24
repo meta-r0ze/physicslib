@@ -4,26 +4,20 @@ import E8Transitions.Differences
 /-!
 # The smallest state
 
-A history that never returns is unbounded in both directions of time and has a smallest state
-(`PersistenceMechanics.Growth.both_ends`, `orbit_minimum`). The smooth law has no such state.
+A least discrete cost (`PersistenceMechanics.Growth.orbit_minimum`) need
+not give a smooth minimum of size. `no_turn` assumes a positive differentiable
+size on the real line diverging at both ends and the quotient law everywhere.
+At a stopped clock the quotient has no operational meaning. `stopped_turn`
+shows why clearing denominators there changes the conclusion.
 
-* `no_turn`: with some load and unbounded size in both directions, the flat law `3H² = N/a³ + Λ` cannot hold
-  at every time, whatever a tick is worth.
-* `turn_needs_bend`: with a bend term `-3k/a²` a turn needs `3k/a² = ρ + Λ`, so `k > 0`. `Alike.alike_form`
-  gives flat slices, so an alike world has `k = 0`.
-* `turn_needs_lambda`: even then the turn is a smallest size only if `ρ ≤ 2Λ`. Such a world was never dense.
-* `room`: a load `N` on sites that hold at most `ν` each needs `N/ν` sites. So a region has a least size, and
-  it is reached with every site full. There the clock stops (`Region.full_stops`).
-
-So the smooth law fails before the smallest state. Slow clocks do not help: `no_turn` holds for every clock. What the
-lattice does there is open (TODO).
+`room` bounds load. It implies saturation only if equality is attained.
 -/
 
 noncomputable section
 namespace E8Transitions.Smallest
 open Filter Topology
 
-/-- **The flat law has no smallest state, on any clock.** `clock t` is what a tick is worth at `t`. -/
+/-- The everywhere-defined flat quotient law excludes a smooth minimum under these hypotheses. `clock t` is what a tick is worth at `t`. -/
 theorem no_turn {a a₁ : ℝ → ℝ} {N Λ : ℝ} (hN : 0 < N) (pos : ∀ t, 0 < a t)
     (ha : ∀ t, HasDerivAt a (a₁ t) t) (future : Tendsto a atTop atTop) (past : Tendsto a atBot atTop)
     {clock : ℝ → ℝ} (law : ∀ t, 3 * (a₁ t / (clock t * a t)) ^ 2 = N / a t ^ 3 + Λ) : False := by
@@ -37,6 +31,21 @@ theorem no_turn {a a₁ : ℝ → ℝ} {N Λ : ℝ} (hN : 0 < N) (pos : ∀ t, 0
   have hp : 0 < N / a t ^ 3 := div_pos hN (pow_pos (pos t) 3)
   rw [h0, zero_div, zero_pow two_ne_zero, mul_zero] at this
   linarith
+
+/-- Size 1+t² turns at zero. With load 3 and Λ zero, the cleared
+equation holds even there because the clock |2t|√a stops. -/
+theorem stopped_turn (t : ℝ) :
+    let a := 1 + t^2
+    let clock := |2*t| * Real.sqrt a
+    HasDerivAt (fun x : ℝ => 1 + x^2) (2*t) t ∧
+      (clock = 0 ↔ t = 0) ∧ 3 * (2*t)^2 = (3 / a^3) * (clock * a)^2 := by
+  dsimp
+  refine ⟨by simpa using ((hasDerivAt_id' t).pow 2).const_add 1, ?_, ?_⟩
+  · have h : 0 < Real.sqrt (1 + t^2) := by positivity
+    simp [mul_eq_zero, h.ne']
+  · rw [mul_pow, mul_pow, mul_pow, sq_abs, Real.sq_sqrt (by positivity)]
+    have h : 0 < 1 + t^2 := by positivity
+    field_simp
 
 /-- **A turn needs a bend.** Where `H = 0` the bend carries the whole budget. -/
 theorem turn_needs_bend {a ρ Λ k : ℝ} (ha : 0 < a) (hρ : 0 < ρ) (hΛ : 0 ≤ Λ)

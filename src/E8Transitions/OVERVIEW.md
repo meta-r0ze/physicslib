@@ -95,29 +95,27 @@ letters. They give no frequency of permanent vacuum records.
 
 | Result | Theorem | Meaning |
 | --- | --- | --- |
-| Clash | `Smallest.no_turn` | The flat law cannot hold for all time if size is unbounded in both directions and there is any load. |
+| Clash | `Smallest.no_turn` | Positive differentiable size tending to infinity at both ends contradicts the flat quotient law everywhere with positive conserved dust. |
 | Way out by bending | `Smallest.turn_needs_bend`, `turn_needs_lambda` | A turn needs bent slices, and then `ρ ≤ 2Λ` there. An alike world is flat (`Alike.alike_form`). |
 | Way out by a first state | `Requirements.PMRequirements.causality` | Every state has a predecessor. A first state would be a boundary condition from outside, which Closure forbids. |
-| What is left | `Smallest.room`, `Region.full_stops` | A load needs at least `N/ν` sites. At that size every site is full and has no clock. The smooth law fails before it, on any clock. |
+| What is left | `Smallest.room`, `Region.full_stops` | A load needs at least `N/ν` sites. Equality would saturate every site. The bound need never be attained. `Smallest.stopped_turn` permits a minimum under the cleared equation where the clock stops. |
 
-## When new sites are needed
-
-An alike region has one clock factor `N` and one length factor `b`. The count (`N b³ = 1`) and the light rule
-(`N = f b`, with `f = 1 − K/ν` the free share) fix both.
+## Conditional stretch bounds
 
 | Result | Theorem | Meaning |
 | --- | --- | --- |
-| Clock and length | `Fill.clock_and_length` | `b⁴ f = 1` and `N⁴ = f³`. The clock is `f^(3/4)`. A round load has `√f`, because it stretches one direction only. |
-| A stretch uses capacity | `Fill.stretch_fills` | `K/ν = 1 − 1/b⁴`. No matter is needed. |
-| One doubling | `Fill.one_doubling`, `stretch_limit` | A stretch by two uses 15 of 16 channels. A site cannot stretch more and keep its clock. |
-| Sites follow volume | `Fill.sites_follow_volume` | A region of volume `V` has between `V/8` and `V` sites. Growth without bound needs new sites. |
-| Events are volume | `Fill.events_are_volume` | A region has `V` events per unit of its own time, for every number of sites. New sites add no events. |
+| Geometry | `Fill.null_speed`, `Growth.count_kept_iff` | The isotropic null cone gives coordinate speed N/b. Unit count gives N = b⁻³. |
+| Transport | `Fill.clock_and_length`, `stretch_fills` | Assuming speed equals free share f gives b⁴f = 1 and N⁴ = f³. The implied K is an effective deficit. PM-2 §7 uses expected structural complexity of the active payload. At K = 0 these rules require b = 1. |
+| Free bandwidth | `Fill.one_doubling`, `continuous_budget` | At b = 2 the deficit is 15. Allowing any positive free share admits every b ≥ 1. |
+| Site bounds | `Fill.stretch_limit`, `sites_follow_volume` | With at least one free unit, 1 ≤ b ≤ 2 and V/8 ≤ n ≤ V. Integer occupancy is sufficient. |
+| Matter | `Fill.separate_reserve` | If K includes matter, the total cap is unchanged. Reserving M separately requires b⁴(1+M) ≤ 16. Counting both needs disjoint services. |
+| Rate | `Fill.events_are_volume` | n/N = nb³ at a given volume. This does not construct an insertion or identify its time. |
 
 ## Whole-number rules
 
 | Result | Theorem | Meaning |
 | --- | --- | --- |
-| Knitting | `Knit.knit_bijective`, `knit_run` | Each tick adds `k` more sites than the last. It is reversible and turns at a smallest size. Allowed, not derived. |
+| Knitting | `Knit.knit_bijective`, `knit_run` | A reversible integer recurrence. Positive k and equal positive starting counts give a minimum. Arbitrary integer pairs need not describe sites. |
 | Whole linear rules | `Knit.whole_rate` | They do not grow by a factor, or they grow by more than 5/2 per tick. |
 
 ## Even stretching
