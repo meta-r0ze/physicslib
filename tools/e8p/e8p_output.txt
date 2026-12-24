@@ -647,44 +647,11 @@ HadronTransitions
     σ    = -8.43
 
 PMCosmology
-  load  —  L = 1 + 1/32 + 2/43 + 1/172
-    value   = [1.083575581395348837, 1.083575581395348838] dimensionless  (exact 1491/1376)
-    basis   = The cosmological load/response/continuity premises
-    Lean    = 1 + 1 / 32 + 2 / 43 + 1 / 172
-    theorem = PMCosmology.Scaling.exact_ratios
-  clustering_late  —  S₈,late = S₈/L
-    value   = [0.767828303152246814, 0.767828303152246815] dimensionless  (exact 143104/186375)
-    basis   = supplied input scaled by model load (SCOPE.md#cosmology)
-    inputs  = S₈=0.832 (e8p, CMB anchor)
-    Lean    = 832 / 1000 / PMCosmology.loadFactor
-    theorem = PMCosmology.SubstrateLoad.response
-    note    = late-universe value; the CMB reference shows the S8 tension and is not scored
-    exp[1]  = 0.776000000000 ± 0.017000000000  (abbott_des_2022)
-    diff[1] = -0.008171696848
-    σ[1]    = -0.49
-    exp[2]  = 0.832000000000 ± 0.013000000000  (planck_2018)
-    diff[2] = -0.064171696848
-    σ[2]    = -4.94
-    exp[3]  = 0.759000000000 ± 0.024000000000  (kids_1000_2021)
-    diff[3] = 0.008828303152
-    σ[3]    = +0.36
-  hubble_sigma  —  σ(Hlate) = σ(H₀)L
-    value   = [0.541787790697674418, 0.541787790697674419] dimensionless  (exact 1491/2752)
-    basis   = supplied input scaled by model load (SCOPE.md#cosmology)
-    inputs  = σH=0.5 km/s/Mpc (e8p, CMB anchor)
-    Lean    = 1 / 2 * PMCosmology.loadFactor
-    theorem = PMCosmology.SubstrateLoad.response
-  s8_sigma  —  σ(S₈,late) = σ(S₈)/L
-    value   = [0.011997317236753856, 0.011997317236753857] dimensionless  (exact 2236/186375)
-    basis   = supplied input scaled by model load (SCOPE.md#cosmology)
-    inputs  = σS=0.013 (e8p, CMB anchor)
-    Lean    = 13 / 1000 / PMCosmology.loadFactor
-    theorem = PMCosmology.SubstrateLoad.response
   omega_ratio  —  Ωdark/Ωb = (248/48)/(1−2/43+α)
     value   = [5.377500000000000000, 5.377600000000000000] dimensionless
-    basis   = The cosmological load/response/continuity premises
+    basis   = Counts read as amounts of matter
     Lean    = 248 / (48 * (1 - 2 / 43 + 1 / E8Substrate.geometricIndex))
-    theorem = PMCosmology.Tensions.omegaRatio_bounds
+    theorem = PMCosmology.Composition.omegaRatio_bounds
     exp  = 5.360000000000 ± 0.050000000000  (planck2018)
     diff = 0.017550000000
     σ    = +0.35
@@ -707,18 +674,19 @@ PMCosmology
     σ    = -1.13
   z_eq  —  zeq = 1075π
     value   = [3377.212100000000000000, 3377.212200000000000000] dimensionless
-    basis   = proposed equality redshift (Background)
-    inputs  = multiplier=1075 (Background.z_eq_bounds, proposed)
+    basis   = proposed equality redshift (Composition)
+    inputs  = multiplier=1075 (Composition.z_eq_bounds, proposed)
     Lean    = 1075 * Real.pi
-    theorem = PMCosmology.Background.z_eq_bounds
+    theorem = PMCosmology.Composition.z_eq_bounds
+    note    = the multiplier 1075 is assigned; not scored
     exp  = 3387.000000000000 ± 21.000000000000  (planck_2018)
     diff = -9.787850000000
     σ    = -0.47
   dark_raw  —  248/48
     value   = [5.166666666666666666, 5.166666666666666667] dimensionless  (exact 31/6)
-    basis   = The cosmological load/response/continuity premises
+    basis   = Counts read as amounts of matter
     Lean    = 248 / 48
-    theorem = PMCosmology.Scaling.exact_ratios
+    theorem = PMCosmology.Composition.darkRatio_eq
     note    = raw ratio before correction; not scored, compare omega_ratio
     exp  = 5.360000000000 ± 0.050000000000  (planck2018)
     diff = -0.193333333334
@@ -1120,24 +1088,6 @@ PMAtoms
     diff = 1.389500e-10
     σ    = +0.77
 
-PMCosmology
-  hubble_late  —  Hlate = H₀ L
-    value   = [73.032994186046511627, 73.032994186046511628] km/s/Mpc  (exact 502467/6880)
-    basis   = supplied input scaled by model load (SCOPE.md#cosmology)
-    inputs  = H₀=67.4 km/s/Mpc (e8p, CMB anchor)
-    Lean    = 674 / 10 * PMCosmology.loadFactor
-    theorem = PMCosmology.SubstrateLoad.response
-    note    = late-universe value; the CMB and BBN-calibrated DES references show the Hubble tension and are not scored
-    exp[1]  = 73.000000000000 ± 1.000000000000  (riess_sh0es_2022)
-    diff[1] = 0.032994186046
-    σ[1]    = +0.03
-    exp[2]  = 67.400000000000 ± 0.500000000000  (planck_2018)
-    diff[2] = 5.632994186046
-    σ[2]    = +11.26
-    exp[3]  = 67.400000000000 ± 1.200000000000  (abbott_des_y1_2018)
-    diff[3] = 5.632994186046
-    σ[3]    = +4.69
-
 
 ==================== Audit (e8p --audit) ====================
 
@@ -1412,24 +1362,6 @@ PMAtoms
       note: atoms comparison; unit-sensitive
 
 PMCosmology
-  ✓ hubble_late: model [73.032994186046511627, 73.032994186046511628] km/s/Mpc
-      exp 73.000000000000 ± 1.000000000000 (riess_sh0es_2022); diff 0.032994186046; σ +0.03
-      note: late-universe value; the CMB and BBN-calibrated DES references show the Hubble tension and are not scored
-  · hubble_late: model [73.032994186046511627, 73.032994186046511628] km/s/Mpc
-      exp 67.400000000000 ± 0.500000000000 (planck_2018); diff 5.632994186046; σ +11.26
-      note: late-universe value; the CMB and BBN-calibrated DES references show the Hubble tension and are not scored
-  · hubble_late: model [73.032994186046511627, 73.032994186046511628] km/s/Mpc
-      exp 67.400000000000 ± 1.200000000000 (abbott_des_y1_2018); diff 5.632994186046; σ +4.69
-      note: late-universe value; the CMB and BBN-calibrated DES references show the Hubble tension and are not scored
-  ✓ clustering_late: model [0.767828303152246814, 0.767828303152246815] dimensionless
-      exp 0.776000000000 ± 0.017000000000 (abbott_des_2022); diff -0.008171696848; σ -0.49
-      note: late-universe value; the CMB reference shows the S8 tension and is not scored
-  · clustering_late: model [0.767828303152246814, 0.767828303152246815] dimensionless
-      exp 0.832000000000 ± 0.013000000000 (planck_2018); diff -0.064171696848; σ -4.94
-      note: late-universe value; the CMB reference shows the S8 tension and is not scored
-  ✓ clustering_late: model [0.767828303152246814, 0.767828303152246815] dimensionless
-      exp 0.759000000000 ± 0.024000000000 (kids_1000_2021); diff 0.008828303152; σ +0.36
-      note: late-universe value; the CMB reference shows the S8 tension and is not scored
   ✓ omega_ratio: model [5.377500000000000000, 5.377600000000000000] dimensionless
       exp 5.360000000000 ± 0.050000000000 (planck2018); diff 0.017550000000; σ +0.35
   · baryon_pmJ: model [0.000000000592000000, 0.000000000594000000] dimensionless
@@ -1437,16 +1369,17 @@ PMCosmology
       note: Paper IV J; disagrees with Paper III (papers_disagree); not scored, compare baryon_pm3J
   ~ baryon_pm3J: model [0.000000000607000000, 0.000000000608000000] dimensionless
       exp 6.120000e-10 ± 4.000000e-12 (planck_2018); diff -4.500000e-12; σ -1.13
-  ✓ z_eq: model [3377.212100000000000000, 3377.212200000000000000] dimensionless
+  · z_eq: model [3377.212100000000000000, 3377.212200000000000000] dimensionless
       exp 3387.000000000000 ± 21.000000000000 (planck_2018); diff -9.787850000000; σ -0.47
+      note: the multiplier 1075 is assigned; not scored
   · dark_raw: model [5.166666666666666666, 5.166666666666666667] dimensionless
       exp 5.360000000000 ± 0.050000000000 (planck2018); diff -0.193333333334; σ -3.87
       note: raw ratio before correction; not scored, compare omega_ratio
 
-84 comparisons over 75 values:
-  |σ| ≤ 1: 53   |σ| ≤ 2: 72   |σ| ≤ 3: 74
-  12 context references not scored (·): uncorrected intermediates, the superseded Jarlskog proposal, CMB references for late-universe values.
-  58 values have no experimental reference (proved intervals only).
+80 comparisons over 73 values:
+  |σ| ≤ 1: 49   |σ| ≤ 2: 68   |σ| ≤ 3: 70
+  10 context references not scored (·): uncorrected intermediates, the superseded Jarlskog proposal, the assigned `z_eq`.
+  55 values have no experimental reference (proved intervals only).
 
 χ² diagnostic by owning module (scored references only):
   χ² = Σ(pull²); reduced χ² = χ²/N; nominal dof = N, with no fitted parameters subtracted.
@@ -1459,8 +1392,8 @@ PMCosmology
   HadronConstants: N = 10; χ² = 135013.490; reduced χ² = 13501.349
   HadronTransitions: N = 15; χ² = 1181.367; reduced χ² = 78.757
   PMAtoms: N = 2; χ² = 3.353; reduced χ² = 1.676
-  PMCosmology: N = 6; χ² = 1.973; reduced χ² = 0.328
-  All selected: N = 84; χ² = 136332.506; reduced χ² = 1623.006
+  PMCosmology: N = 2; χ² = 1.388; reduced χ² = 0.694
+  All selected: N = 80; χ² = 136331.921; reduced χ² = 1704.149
 
 ==================== Summary (e8p --summary) ====================
 
@@ -1476,9 +1409,9 @@ Use `e8p --only=ID` for the formula, named assumptions, supplied calculations an
 
 ## Scoreboard
 
-- 133 values with proved enclosures; 75 have a measured reference.
-- 84 scored comparisons: |σ| ≤ 1: **53**, |σ| ≤ 2: **72**, |σ| ≤ 3: **74**.
-- 12 references shown for context and not scored (see below).
+- 128 values with proved enclosures; 73 have a measured reference.
+- 80 scored comparisons: |σ| ≤ 1: **49**, |σ| ≤ 2: **68**, |σ| ≤ 3: **70**.
+- 10 references shown for context and not scored (see below).
 - Nuclear masses (`--masses`): 31 nuclei, |z| ≤ 1: 11, ≤ 2: 23, ≤ 3: 29 in units of the ledger's stable-line scatter (5.0 m_e).
 - Nuclear shell closures (`--shells`): [2, 8, 20, 28, 50, 82, 126]; measured magic numbers [2, 8, 20, 28, 50, 82, 126].
 - Atomic ground-state multiplicity, Hund's first rule (`--periodic-table`): 50 of 54 match.
@@ -1515,7 +1448,6 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `muon_lifetime_s` | 2.1969774e-6 | 2.1969811e-6 ± 2.2e-12 | s | 5 | -1.66 | supplied calculation | arxiv_2607_02657 | `ParticleTransitions.Values.muonLifetimeSeconds_bounds` |
 | `top_ratio` | 337728.0 | 337711.0 ± 568 | dimensionless | 4 | +0.02 | conditional | pdg_2024 | `ParticleConstants.Values.top_value` |
 | `planck_mass` | 1.220893e19 | 1.220910e19 ± 1.0e14 | GeV | 4 | -1.65 | conditional | mohr_codata_2025 | `E8Constants.Values.planckMass_bounds` |
-| `hubble_late` | 73.0329 | 73.0000 ± 1.0 | km/s/Mpc | 3 | +0.03 | h0_anchor | riess_sh0es_2022 | `PMCosmology.SubstrateLoad.response` |
 | `ms_over_mud` | 27.2200 | 27.2270 ± 0.081 | dimensionless | 3 | -0.09 | conditional | flag_2024 | `ParticleConstants.Values.sOverMud_value` |
 | `f_pi_mev` | 130.275 | 130.200 ± 0.80 | MeV | 3 | +0.09 | conditional | flag_2024 | `HadronTransitions.PionWidth.pionDecayConstantMeV_bounds` |
 | `wolf_lambda` | 0.224395 | 0.224310 ± 8.5e-4 | dimensionless | 3 | +0.10 | conditional | navas_review_2024 | `ParticleTransfer.Values.wolfLambda_bounds` |
@@ -1535,11 +1467,10 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `wolf_eta` | 0.35110 | 0.35230 ± 0.0071 | dimensionless | 2 | -0.17 | conditional | navas_review_2024 | `ParticleTransfer.Values.wolfEta_bounds` |
 | `ckm_vcb` | 0.041308 | 0.041100 ± 0.0012 | dimensionless | 2 | +0.17 | conditional | pdg_2024 | `ParticleTransfer.Values.vcb_bounds` |
 | `ckm_s23` | 0.041308 | 0.041100 ± 0.0012 | dimensionless | 2 | +0.17 | conditional | pdg_2024 | `ParticleTransfer.Values.ckmS23_bounds` |
-| `omega_ratio` | 5.3775 | 5.3600 ± 0.050 | dimensionless | 2 | +0.35 | conditional | planck2018 | `PMCosmology.Tensions.omegaRatio_bounds` |
+| `omega_ratio` | 5.3775 | 5.3600 ± 0.050 | dimensionless | 2 | +0.35 | conditional | planck2018 | `PMCosmology.Composition.omegaRatio_bounds` |
 | `wolf_A` | 0.82035 | 0.82600 ± 0.015 | dimensionless | 2 | -0.38 | conditional | navas_review_2024 | `ParticleTransfer.Values.wolfA_bounds` |
 | `r_tau_undressed` | 3.6350 | 3.6400 ± 0.012 | dimensionless | 2 | -0.42 | supplied calculation | pdg_2024 | `HadronTransitions.TauHadronic.RtauUndressed_bounds` |
 | `mb_over_mc` | 4.5805 | 4.5860 ± 0.012 | dimensionless | 2 | -0.46 | conditional | hpqcd_2021 | `ParticleConstants.Values.bOverC_value` |
-| `z_eq` | 3377.2 | 3387.0 ± 21 | dimensionless | 2 | -0.47 | conditional | planck_2018 | `PMCosmology.Background.z_eq_bounds` |
 | `light_generations` | 3.0000 | 2.9963 ± 0.0074 | generations | 2 | +0.50 | derived | janot_jadach_2020 | `E8Substrate.Generation.card` |
 | `neutral_pion_finite_lifetime_s` | 8.4600e-17 | 8.5304e-17 ± 1.3e-18 | s | 2 | -0.54 | supplied calculation | pdg_2024_pi0_gamma_gamma_partial | `HadronTransitions.neutralPionFiniteLifetimeSeconds_bounds` |
 | `tau_be_dressed` | 0.17845 | 0.17820 ± 4.0e-4 | dimensionless | 2 | +0.62 | supplied calculation | pdg_2024 | `HadronTransitions.TauHadronic.be_dressed_bounds` |
@@ -1559,9 +1490,7 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `pion_lifetime_predicted_s` | 2.6159e-8 | 2.6036e-8 ± 5.0e-12 | s | 2 | +24.69 | supplied calculation | pdg_2024_pi_mu2_inclusive_partial | `HadronTransitions.ChargedCurrentRate.pionMuLifetimeSeconds_bounds` |
 | `lambda0_mev` | 1113.4 | 1115.6 ± 0.0060 | MeV | 2 | -367.37 | conditional | pdg_2024 | `HadronConstants.HadronTemplate.lambda0_template_mev` |
 | `jarlskog_geo` | 3.084e-5 | 3.120e-5 ± 1.2e-6 | dimensionless | 1 | -0.30 | conditional | navas_review_2024 | `ParticleTransfer.Values.jarlskogGeo_bounds` |
-| `clustering_late` | 0.7678 | 0.7590 ± 0.024 | dimensionless | 1 | +0.36 | s8_anchor | kids_1000_2021 | `PMCosmology.SubstrateLoad.response` |
 | `sin2_theta13` | 0.02189 | 0.02215 ± 5.8e-4 | dimensionless | 1 | -0.45 | conditional | esteban_nufit-60_2024_no_ic24_sk | `ParticleTransfer.Values.pmnsSin2_bounds` |
-| `clustering_late` | 0.7678 | 0.7760 ± 0.017 | dimensionless | 1 | -0.49 | s8_anchor | abbott_des_2022 | `PMCosmology.SubstrateLoad.response` |
 | `sin2_theta12` | 0.3141 | 0.3080 ± 0.012 | dimensionless | 1 | +0.51 | conditional | esteban_nufit-60_2024_no_ic24_sk | `ParticleTransfer.Values.pmnsSin2_bounds` |
 | `sin2_theta12` | 0.3141 | 0.3092 ± 0.0087 | dimensionless | 1 | +0.57 | conditional | juno_first_2026 | `ParticleTransfer.Values.pmnsSin2_bounds` |
 | `sin2_theta12` | 0.3141 | 0.3070 ± 0.012 | dimensionless | 1 | +0.59 | conditional | esteban_nufit-60_2024_no_ic19 | `ParticleTransfer.Values.pmnsSin2_bounds` |
@@ -1627,11 +1556,9 @@ Unknown correlations and omitted physical corrections are not supplied as fitted
 | quantity | model midpoint | reference | why not scored |
 |---|---:|---|---|
 | `electron_yukawa` | 2.9350284e-6 | 2.9350000e-6 ± 1.0e-9 (navas_review_2024) | closure value; repeats the vev comparison; no direct measurement of y_e exists |
-| `hubble_late` | 73.032994 | 67.400000 ± 0.50 (planck_2018) | late-universe value; the CMB and BBN-calibrated DES references show the Hubble tension and are not scored |
-| `hubble_late` | 73.032994 | 67.400000 ± 1.2 (abbott_des_y1_2018) | late-universe value; the CMB and BBN-calibrated DES references show the Hubble tension and are not scored |
-| `clustering_late` | 0.76782830 | 0.83200000 ± 0.013 (planck_2018) | late-universe value; the CMB reference shows the S8 tension and is not scored |
 | `ms_over_md` | 19.965000 | 19.893617 ± 0.48 (pdg_2024_msbar_2gev_propagated_90pct_inputs) | colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair) |
 | `baryon_pmJ` | 5.9300000e-10 | 6.1200000e-10 ± 4.0e-12 (planck_2018) | Paper IV J; disagrees with Paper III (papers_disagree); not scored, compare baryon_pm3J |
+| `z_eq` | 3377.2121 | 3387.0000 ± 21 (planck_2018) | the multiplier 1075 is assigned; not scored |
 | `dark_raw` | 5.1666666 | 5.3600000 ± 0.050 (planck2018) | raw ratio before correction; not scored, compare omega_ratio |
 | `w_mass_uncorrected` | 78.965000 | 80.369200 ± 0.013 (pdg_2024_world) | uncorrected (tree-level); not scored, compare w_ratio |
 | `w_mass_uncorrected` | 78.965000 | 80.433500 ± 0.0094 (cdf_2022) | uncorrected (tree-level); not scored, compare w_ratio |
@@ -1639,7 +1566,7 @@ Unknown correlations and omitted physical corrections are not supplied as fitted
 | `kaon_muonic_partial_lifetime_s` | 1.9969600e-8 | 1.9477658e-8 ± 4.6e-11 (pdg_2024_k_mu2_inclusive_partial) | Shares comparison inputs with the scored K/π width ratio. |
 | `kaon_finite_lifetime_s` | 2.0500000e-8 | 1.9477658e-8 ± 4.6e-11 (pdg_2024_k_mu2_inclusive_partial) | raw muonic partial channel, not total K lifetime; tree-level intermediate for kaon_muonic_partial_lifetime_s |
 
-58 further values have proved enclosures and no measured reference (`e8p` lists them).
+55 further values have proved enclosures and no measured reference (`e8p` lists them).
 
 ==================== Nuclear graph (e8p --nuclear) ====================
 

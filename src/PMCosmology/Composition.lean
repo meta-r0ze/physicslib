@@ -1,11 +1,49 @@
-import PMCosmology.Scaling
-import Mathlib.Analysis.Calculus.Deriv.Mul
+import E8Substrate.Impedance
+import Mathlib.Analysis.Real.Pi.Bounds
 
-/-! Conditional homogeneous-background consistency. Density dilution laws,
-scale factor, continuity equation and the identification of load with density
-are premises. Neither Friedmann dynamics nor those premises are derived here. -/
+/-!
+# What the universe is made of: counts and their readings
+
+The counts are exact. Reading them as amounts of matter is a premise (SCOPE, Cosmology).
+
+* `darkRatio`: `248/48 = 31/6`, all E8 directions per active label. `dark_count_check`: leaving the active
+  labels out gives `25/6` instead.
+* `omegaRatio_bounds`: the corrected count, `5.3775–5.3776`.
+* `equality_redshift`: matter overtakes light at `1 + z = ρ_m/ρ_r`. The value `1075π` is assigned.
+-/
+
 noncomputable section
-namespace PMCosmology.Background
+namespace PMCosmology.Composition
+
+def darkRatio : ℝ := 248/48
+
+theorem darkRatio_eq : darkRatio = 31/6 := by norm_num [darkRatio]
+
+/-- If the active modes are part of the total, the inactive/active count is one less. -/
+theorem dark_count_check : ((248 : ℝ)-48)/48 = 25/6 ∧ darkRatio = 1+25/6 := by
+  norm_num [darkRatio]
+
+/-- The corrected dark count `248/(3ν(1−χ/Δ+α))` with `α = 1/α⁻¹`. -/
+def omegaRatio : ℝ := 248 / (48 * (1 - 2 / 43 + 1 / E8Substrate.geometricIndex))
+
+/-- Certified enclosure `5.3775 < OmegaRatio < 5.3776`. -/
+theorem omegaRatio_bounds : (5.3775 : ℝ) < omegaRatio ∧ omegaRatio < 5.3776 := by
+  have hs : (137.0359992 : ℝ) < E8Substrate.geometricIndex ∧
+      E8Substrate.geometricIndex < 137.0359993 := by
+    have h := E8Substrate.geometricIndex_bounds; constructor <;> linarith [h.1, h.2]
+  have hs0 : (0 : ℝ) < E8Substrate.geometricIndex := by linarith [hs.1]
+  have hu : 1 / E8Substrate.geometricIndex < 1 / 137.0359992 :=
+    one_div_lt_one_div_of_lt (by norm_num) hs.1
+  have hl : 1 / 137.0359993 < 1 / E8Substrate.geometricIndex :=
+    one_div_lt_one_div_of_lt hs0 hs.2
+  have hx0 : (0 : ℝ) < 1 / E8Substrate.geometricIndex := by positivity
+  have hD : (0 : ℝ) < 48 * (1 - 2 / 43 + 1 / E8Substrate.geometricIndex) := by nlinarith
+  unfold omegaRatio
+  constructor
+  · rw [lt_div_iff₀ hD]
+    nlinarith [hu, hl, hx0]
+  · rw [div_lt_iff₀ hD]
+    nlinarith [hu, hl, hx0]
 
 /-- Supplied pressureless-matter and radiation dilution, in terms of redshift. -/
 def matter (ρm z : ℝ) : ℝ := ρm*(1+z)^3
@@ -48,7 +86,7 @@ theorem geometric_equality_requires_ratio (ρm ρr : ℝ) (hr : 0 < ρr) :
 6/37 of baryon-plus-cold-dark-matter density. -/
 theorem baryon_fraction_of_cold_matter (b : ℝ) (hb : 0 < b) :
     b / (b + darkRatio * b) = 6 / 37 := by
-  rw [exact_ratios.2.2]
+  rw [darkRatio_eq]
   field_simp [show b + 31 / 6 * b ≠ 0 by positivity]
   ring
 
@@ -57,43 +95,9 @@ supply 3/37 of the combined matter and radiation density. -/
 theorem baryon_fraction_at_equality (b r : ℝ) (hb : 0 < b)
     (heq : b + darkRatio * b = r) :
     b / (b + darkRatio * b + r) = 3 / 37 := by
-  rw [← heq, exact_ratios.2.2]
+  rw [← heq, darkRatio_eq]
   apply (div_eq_iff (by positivity)).2
   ring
-
-/-- If the vacuum density is postulated to track load, its derivative tracks it. -/
-theorem density_derivative (ρ0 a Ldot : ℝ) (L : ℝ → ℝ)
-    (hL : HasDerivAt L Ldot a) :
-    HasDerivAt (fun x => ρ0*L x) (ρ0*Ldot) a := hL.const_mul ρ0
-
-/-- From a ρ'(a)=-3(1+w)ρ(a), load-proportional density has this equation of state.
-A variable load alone does not supply this conservation equation. -/
-theorem equation_of_state (a ρ0 L Ldot w : ℝ) (hρ : ρ0 ≠ 0) (hL : L ≠ 0) :
-    a*(ρ0*Ldot) = -3*(1+w)*(ρ0*L) ↔ w = -1-a*Ldot/(3*L) := by
-  constructor
-  · intro h
-    have hz : ρ0*(a*Ldot+3*(1+w)*L) = 0 := by nlinarith only [h]
-    have he := (mul_eq_zero.mp hz).resolve_left hρ
-    field_simp [hL]
-    nlinarith only [he]
-  · intro h
-    rw [h]
-    field_simp [hL]
-    ring
-
-/-- Under that same contract, w=-1 iff load is instantaneously constant. -/
-theorem vacuum_equation_iff (a L Ldot : ℝ) (ha : 0 < a) (hL : L ≠ 0) :
-    -1-a*Ldot/(3*L) = -1 ↔ Ldot = 0 := by
-  have hd : 3*L ≠ 0 := mul_ne_zero (by norm_num) hL
-  constructor
-  · intro h
-    have hz : a*Ldot/(3*L)=0 := by linarith
-    have hm := (div_eq_zero_iff).mp hz
-    rcases hm with hm | hm
-    · exact (mul_eq_zero.mp hm).resolve_left ha.ne'
-    · exact False.elim (hd hm)
-  · intro h; simp [h]
-
 
 /-- Assigned multiplier 1075. The proposed geometric equality redshift `z_eq = 1075π`, with a rational enclosure. -/
 theorem z_eq_bounds : (3377.2121 : ℝ) < 1075*Real.pi ∧ 1075*Real.pi < 3377.2122 := by
@@ -101,4 +105,4 @@ theorem z_eq_bounds : (3377.2121 : ℝ) < 1075*Real.pi ∧ 1075*Real.pi < 3377.2
   have hp2 := Real.pi_lt_d20
   constructor <;> nlinarith
 
-end PMCosmology.Background
+end PMCosmology.Composition

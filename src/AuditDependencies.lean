@@ -2,6 +2,7 @@ import PersistenceMechanics
 import E8Substrate
 import E8Action
 import E8Constants
+import E8Transitions
 import E8Transfer
 import ParticleSubstrate
 import ParticleAction
@@ -21,8 +22,8 @@ import Lean
 /-! Top-level dependency audit.
 
 Three groups. **Foundation**: PersistenceMechanics, E8Substrate, E8Action (with
-`E8Action.Machine`), E8Constants, E8Transfer, strictly in that order; it imports nothing from the later
-groups. **Particles**: ParticleSubstrate transport, ParticleAction, ParticleConstants,
+`E8Action.Machine`), E8Constants, E8Transitions, E8Transfer, strictly in that order; it imports nothing
+from the later groups. **Particles**: ParticleSubstrate transport, ParticleAction, ParticleConstants,
 ParticleTransitions, ParticleTransfer. They read the Foundation and each other. The default
 direction is that order; an import against it (a back-edge) must be listed in `backEdges` below.
 **Composites**: HadronSubstrate, HadronAction, HadronConstants, HadronTransitions, HadronTransfer, PMAtoms, PMCosmology, strictly in
@@ -50,7 +51,7 @@ run_cmd do
   let particle (n : Name) : Bool := (particleRank n).isSome
   -- Modules that make up the checked paper tree (the `src` libraries).
   let paperMod (n : Name) : Bool :=
-    anyPrefix [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `E8Transfer, `ParticleSubstrate, `ParticleTransfer,
+    anyPrefix [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `E8Transitions, `E8Transfer, `ParticleSubstrate, `ParticleTransfer,
       `ParticleAction, `ParticleConstants, `ParticleTransitions, `HadronSubstrate, `HadronAction, `HadronConstants, `HadronTransitions, `HadronTransfer, `PMAtoms, `PMCosmology] n
   -- The `tools/e8p` value tool; it may import `src`, but `src` must not import it.
   let toolsMod (n : Name) : Bool :=
@@ -60,12 +61,14 @@ run_cmd do
     if paperMod mod && toolsMod dep then
       true
     else if (`PersistenceMechanics).isPrefixOf mod then
-      anyPrefix [`E8Substrate, `E8Action, `E8Constants, `E8Transfer, `ParticleSubstrate] dep || later dep
+      anyPrefix [`E8Substrate, `E8Action, `E8Constants, `E8Transitions, `E8Transfer, `ParticleSubstrate] dep || later dep
     else if (`E8Substrate).isPrefixOf mod then
-      anyPrefix [`E8Action, `E8Constants, `E8Transfer, `ParticleSubstrate] dep || later dep
+      anyPrefix [`E8Action, `E8Constants, `E8Transitions, `E8Transfer, `ParticleSubstrate] dep || later dep
     else if (`E8Action).isPrefixOf mod then
-      anyPrefix [`E8Constants, `E8Transfer] dep || later dep
+      anyPrefix [`E8Constants, `E8Transitions, `E8Transfer] dep || later dep
     else if (`E8Constants).isPrefixOf mod then
+      anyPrefix [`E8Transitions, `E8Transfer] dep || later dep
+    else if (`E8Transitions).isPrefixOf mod then
       (`E8Transfer).isPrefixOf dep || later dep
     else if (`E8Transfer).isPrefixOf mod then
       later dep
@@ -87,7 +90,7 @@ run_cmd do
     else if (`PMAtoms).isPrefixOf mod then
       (`PMCosmology).isPrefixOf dep
     else if (`Classification).isPrefixOf mod || (`CN1).isPrefixOf mod || (`ELEM).isPrefixOf mod then
-      anyPrefix [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `E8Transfer, `ParticleSubstrate, `ParticleTransfer,
+      anyPrefix [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `E8Transitions, `E8Transfer, `ParticleSubstrate, `ParticleTransfer,
         `ParticleAction, `ParticleConstants, `ParticleTransitions, `HadronSubstrate, `HadronAction, `HadronConstants, `HadronTransitions, `HadronTransfer, `PMAtoms, `PMCosmology] dep
     else
       false

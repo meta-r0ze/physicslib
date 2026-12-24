@@ -18,7 +18,8 @@ then compared with data by `tools/e8p`.
 | Lorentz invariance | `E8Action.D4Isotropy` (`quartic_isotropic`, `hypercubic_not_isotropic`) | Isotropic through degree 4, so the leading correction is O(a⁴). Open: the full gauge-action correction and O(4) restoration in the continuum. |
 | Quantum Yang–Mills | `LatticeGibbs`, `GeometricGauge.gibbs_preserving`, `ReciprocalReflection.reflection_positive`, `Reconstruction`, `MassGap.SlabGap.slab_gap_explicit`, `CubicBox.box_transfer_gap` | Built at finite volume, with a volume-uniform gap for the distinction substrate (flip-even sector). Infinite volume, the continuum and the gauge-layer gap are out of scope (AGENTS). |
 | `α⁻¹(0) = Z_geo` | `ResponseMatching`, `CoulombKernel` | α is defined as the substrate's admittance. The dipole test is conditional: see Electric response calibration and Infrared Green tail. |
-| Cosmological constant, dark sector, primordial spectrum | `PMCosmology.Hypotheses`, `Scaling.darkRatio`, `Primordial` | Model inputs. Conditional relations and counts only. |
+| Expansion and dark energy | `E8Transitions.Growth` (`expansion_law`, `speeds_up_iff`), `E8Transitions.Shares` (`share_logistic`, `slowest_wins`, `life`) | Derived given that events are counted and not named, and that every site is alike: `3H² = ρ + Λ` with one constant `Λ`. Open: the value of `Λ`, and where new events come from. |
+| Dark matter, baryon excess, primordial spectrum | `PMCosmology.Composition`, `PMCosmology.Primordial` | Counts with adopted readings. The spectrum is not addressed. |
 | Gravity | `E8Action.CapacityMetric` (`einstein_of_load`, `schwarzschild`, `light_stops_iff`); `E8Action.LinearGravity` (`quadraticVariation_eq`, `null_waves`, `sign_of_ripples`); `E8Action.CountedEvents` (`counted_cost_unique`, `round_load`) | Derived given that events are counted and not named. One round static load: exact Schwarzschild, with the horizon at full capacity, and `Λ` as a constant of integration. Small ripples: the linear Einstein equations are the only quadratic cost, with exactly two waves at light speed. Open: the premise row below, general and moving loads, the D₄ stencil, the size of `ρ` and `Λ`. |
 | CPT | `ParticleSubstrate.Inversion` (`total_inversion`, `reversed_evolution`, `four_roots`) | Proved for one fermion line in any gauge field, with couplings on one wall allowed. Open: the gauge action, and the ordered tick beyond its order reversal. |
 | Electroweak hierarchy, grand unification | — | Not addressed beyond values. |
@@ -117,8 +118,11 @@ classed `model`. The rows below are the readings that remain open.
 
 | Condition | Where it enters | What is needed | Limits |
 |---|---|---|---|
-| Matter–radiation equality multiplier | `Background.z_eq_bounds` | Derive 1075 in `z_eq = 1075π`. | Assigned. A match to data does not support it. |
-| The cosmological load/response/continuity premises | `PMCosmology.Hypotheses.CosmoModel` | `H_late`, `S8_late`, background and composition comparisons | Outside the light-spectrum account. |
+| Matter–radiation equality multiplier | `Composition.z_eq_bounds` | Derive 1075 in `z_eq = 1075π`. | Assigned. A match to data does not support it. |
+| Every site is alike | `E8Transitions.Growth.growing` | Derive that a filled substrate has one clock and flat slices with one length factor | Differences between places are not covered. |
+| How each part thins | `E8Transitions.Continuity` | Derive on the lattice that a kept count thins as `1/a³` and light as `1/a⁴` | Conservation gives the first. The extra factor for light is a reading. |
+| Counts read as amounts of matter | `Composition.darkRatio`, `Composition.omegaRatio` | Derive that the 248 directions and 48 active labels weigh as dark and ordinary matter | A match to data does not support it. |
+| CP invariant to baryon excess | `Primordial.baryonRatio` | Derive an event that changes the baryon count, and the dilution `16168π` | Adopted formula. |
 
 ## Cited readings
 

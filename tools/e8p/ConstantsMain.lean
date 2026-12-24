@@ -167,7 +167,7 @@ private def printAudit (ks : List Key) (o : Opts) : IO Unit := do
   let within (t : Rat) := (sigs.filter (fun s => absRat s ≤ t)).length
   out.putStrLn s!"{n} comparisons over {withRef.length} values:"
   out.putStrLn s!"  |σ| ≤ 1: {within 1}   |σ| ≤ 2: {within 2}   |σ| ≤ 3: {within 3}"
-  out.putStrLn s!"  {context} context references not scored (·): uncorrected intermediates, the superseded Jarlskog proposal, CMB references for late-universe values."
+  out.putStrLn s!"  {context} context references not scored (·): uncorrected intermediates, the superseded Jarlskog proposal, the assigned `z_eq`."
   let noRef := ks.filter (fun k => (expRefs k).isEmpty)
   if !noRef.isEmpty then
     out.putStrLn s!"  {noRef.length} values have no experimental reference (proved intervals only)."

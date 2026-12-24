@@ -47,19 +47,15 @@ register("HadronTransitions/NeutronContinuum", "deltaRV", "published maths", "Su
 register("HadronTransitions/NeutronContinuum", "neutronRadiativeIntegral", "script output", "tools/neutron_rc_certificate.py")
 register("HadronConstants/CompositeTemplate", "proposed", "chosen using data", "Nucleon (legs, divisor) = (5,2), (3,1), CompositeMassPulls")
 register("HadronTransitions/KaonWidth", "kaonDecayConstantE8", "assigned", "Assigned 1593 = Δ²−ν², EmissionSpace alternatives")
-register("PMCosmology/Background", "z_eq_bounds", "assigned", "Assigned 1075π, Background equality proposal")
+register("PMCosmology/Composition", "z_eq_bounds", "assigned", "Assigned 1075π, Composition equality proposal")
 
 register("HadronTransitions/NeutronPrediction", "neutronCutoff neutronCube", "assigned", "Assigned finite diagnostic, side 3 and cutoff 253/100")
 register("HadronTransitions/MesonFiniteChannels", "mesonFiniteCube", "assigned", "Assigned finite diagnostic, side 3")
 
-register("PMCosmology/Scaling", "loadFactor", "assigned",
-         "SubstrateLoad.load_from_budget_terms, additive cosmological load in SCOPE")
-register("PMCosmology/Scaling", "darkRatio", "assigned",
-         "Scaling.disjoint_dark_count_check, inclusive 248 versus disjoint 200")
-register("PMCosmology/Scaling", "scalarIndex", "assigned",
-         "Scaling.exact_ratios, one channel deficit as tilt")
-register("PMCosmology/Tensions", "omegaRatio", "assigned",
-         "Tensions.omegaRatio_bounds, corrected dark-count prescription")
+register("PMCosmology/Composition", "darkRatio", "assigned",
+         "Composition.dark_count_check, inclusive 248 versus disjoint 200")
+register("PMCosmology/Composition", "omegaRatio", "assigned",
+         "Composition.omegaRatio_bounds, corrected dark-count prescription")
 register("PMAtoms/ShellGaps", "nilssonE8CostQ", "assigned",
          "SCOPE Shell operator and filling, sector weight and latency ratio")
 register("ParticleTransfer/CKM", "pm3J", "assigned", "Paper III geometric CP proposal")

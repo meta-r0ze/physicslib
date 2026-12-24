@@ -18,7 +18,7 @@ the certificate's proof tree.
   The [upstream conditions](../../SCOPE.md#named-premises) still apply.
 - **Uses supplied calculations** includes integral evaluations, radiative
   corrections and perturbative coefficients. **Supplied input** includes
-  rescaled observational anchors. **Unit only** identifies conversion inputs.
+  unit and benchmark values. **Unit only** identifies conversion inputs.
   The electron mass sets the unit. Dimensionless comparisons involving
   dimensionful external integrals still show the conversion to common units.
 - Inputs exclude the comparison column. A row with no numerical inputs can

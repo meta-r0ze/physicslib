@@ -1,7 +1,7 @@
 # E8Transfer — how information crosses between nodes of the E8 substrate
 
 E8Transfer is the Transfer slot of the E8 level (E8Substrate → E8Action → E8Constants →
-E8Transfer). The three transfer modes are substrate-free in
+E8Transitions → E8Transfer). The three transfer modes are substrate-free in
 `PersistenceMechanics.InformationTransfer`: Boundary Conduction, Capacity Promotion and
 Coordinate Jump. This library is their E8 instance.
 

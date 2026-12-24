@@ -319,7 +319,6 @@ import E8Action.InvolutionComparison
 import E8Action.RayPersistence
 import E8Action.SpatialComparison
 import E8Action.TensorObservation
-import E8Action.Continuity
 import E8Action.WeakField
 import E8Action.CapacityMetric
 import E8Action.TimeSign

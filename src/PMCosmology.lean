@@ -1,14 +1,4 @@
-import PMCosmology.Scaling
-
-import PMCosmology.SubstrateLoad
-import PMCosmology.Tensions
-import PMCosmology.Hypotheses
-import PMCosmology.PersistenceSelection
-import PMCosmology.Readout
-import PMCosmology.Modes
-import PMCosmology.InformationCapacity
-
-import PMCosmology.Saturation
-import PMCosmology.Background
+import PMCosmology.Composition
 import PMCosmology.Primordial
-import PMCosmology.Thermodynamics
+
+/-! PMCosmology: what fills the growing substrate. The growth itself is E8Transitions. -/

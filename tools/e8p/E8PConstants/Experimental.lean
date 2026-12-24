@@ -105,14 +105,6 @@ def expRefs : Key → List ExpRef
   | .vev => [⟨246.21965, 0.00006, "navas_review_2024"⟩]
   | .electronYukawa => [⟨0.000002935, 0.000000001, "navas_review_2024"⟩]
   | .jarlskog => [⟨0.0000312, 0.0000012, "navas_review_2024"⟩]
-  | .hubbleLate => [
-      ⟨73.0, 1.0, "riess_sh0es_2022"⟩,
-      ⟨67.4, 0.5, "planck_2018"⟩,
-      ⟨67.4, 1.2, "abbott_des_y1_2018"⟩]
-  | .clusteringLate => [
-      ⟨0.776, 0.017, "abbott_des_2022"⟩,
-      ⟨0.832, 0.013, "planck_2018"⟩,
-      ⟨0.759, 0.024, "kids_1000_2021"⟩]
   | .protonRatio => [⟨1836.152673426, 0.000000032, "mohr_codata_2025"⟩]
   | .neutronRatio => [⟨1838.68366200, 0.00000074, "mohr_codata_2025"⟩]
   | .muonRatio => [⟨206.7682827, 0.0000046, "mohr_codata_2025"⟩,
@@ -217,21 +209,18 @@ context, with `·` instead of a glyph:
   `w_mass_uncorrected`, `z_mass_uncorrected` (→ `w_ratio`), `dark_raw` (→ `omega_ratio`);
 * `baryon_pmJ`, the Paper IV Jarlskog proposal that `ParticleTransfer.CKM.papers_disagree` sets against
   Paper III's `baryon_pm3J` (the scored candidate);
-* early-universe (CMB) references against late-universe values (`hubble_late`, `clustering_late`):
-  that gap is the Hubble / `S₈` tension, not a model miss (DES Y1 + BAO + BBN is calibrated by the
-  BBN sound horizon, so it is grouped with the early-universe references);
+* `z_eq`: its multiplier 1075 is assigned;
 * `neutron_lifetime_unified_s`: the `3³` spectral template, kept as a comparison; the scored E8
   neutron is `neutron_lifetime_predicted_s` (continuum route);
 * `kaon_finite_lifetime_s`: raw muonic partial channel;
 * `kaon_muonic_partial_lifetime_s`: normalized partial channel, sharing
   comparison inputs with the scored kaon/pion width ratio.
 -/
-def scoredRef (k : Key) (r : ExpRef) : Bool :=
+def scoredRef (k : Key) (_r : ExpRef) : Bool :=
   match k with
   | .msOverMd | .electronYukawa | .electronClosure
-  | .wMassUnc | .zMassUnc | .darkRaw | .baryonPmJ
+  | .wMassUnc | .zMassUnc | .darkRaw | .baryonPmJ | .zEq
   | .kaonMuLifetimeSeconds | .kaonFiniteLifetimeSeconds => false
-  | .hubbleLate | .clusteringLate => r.citation != "planck_2018" && r.citation != "abbott_des_y1_2018"
   | _ => true
 
 /-- Primary experimental reference for display compatibility (first recorded). -/

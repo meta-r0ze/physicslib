@@ -1,70 +1,16 @@
-# PMCosmology — Paper VI cosmology library
+# PMCosmology — what fills the growing substrate
 
-Lean 4 proofs for *Persistence Mechanics of the Quantum Vacuum VI*, the
-**cosmological application** of the persistence framework. This is the most
-draft-stage paper of the series: it proposes how a substrate **load** rescales
-cosmological readouts, and checks the accompanying bookkeeping, capacity,
-saturation, thermodynamic and primordial arguments. It builds on Papers I–V.
+The growth itself (expansion law, dark energy, eras) needs no particles and is in
+[E8Transitions](../E8Transitions/README.md). PMCosmology holds the parts that depend on what the universe
+is made of: the ratio of dark to ordinary matter, the point where matter overtakes light, and the
+matter/antimatter excess.
 
-## Main results
+| Start here | Purpose |
+| --- | --- |
+| [OVERVIEW](OVERVIEW.md) | What each module proves, and what is assigned |
+| [TODO](TODO.md) | Open work |
 
-- **Exact load.** `Scaling.exact_ratios`: the load is `L = 1491/1376`, the tilt
-  `31/32`, the dark ratio `31/6` (all exact rationals).
-- **Conditional rescaling.** `SubstrateLoad.response` takes arbitrary anchors and
-  gives `H·L` and `S₈/L`. The error propagation lemmas take arbitrary input bounds.
-  `tools/e8p` supplies 67.4 and 0.832 and their uncertainties for comparison.
-- **Dark count.** `Tensions` bounds the dark count `248/(48(1−2/43+α))`; `Scaling.disjoint_dark_count_check`
-  proves the `31/6` vs `25/6` distinction. `Hypotheses.CosmoModel` bundles the
-  load/response/continuity premises in one structure.
-- **Readout + modes.** `Readout` defines the scale factor as the cube root of a
-  comoving cell's volume and ties its density to PM-2 `Continuity` (matter `w=0`);
-  `Modes` shows a source-free mode's amplitude/power is free, so the primordial
-  spectrum needs initial data.
-- **Persistence selection (reused).** `PersistenceSelection` states the cosmology-
-  facing corollaries of `PersistenceMechanics.Selection`
-  (`higher_rate_vanishes`, `least_rate_takes_over`, `LawSelection.selected_uniform_average`):
-  among an explicit option family, the least-cost/persistent member survives.
-- **Finite capacity.** `InformationCapacity`: a saturated finite register cannot
-  injectively encode a fresh independent label without extra capacity.
-- **Saturation.** `Saturation`: residual-capacity speed, its zero at saturation,
-  and exact weak-load remainder identities (local, not a metric).
-- **Background / thermodynamics.** `Background`, `Thermodynamics`: conditional
-  dilution/continuity and first-law identities (geometry, entropy law are inputs).
-- **Primordial.** `Primordial`: the 32→16 relabeling obstruction, a retained
-  binary record, two CP-to-baryon estimates with certified windows, and
-  baryon-label conservation under iteration (CP alone gives no asymmetry).
+The cosmology paper is a draft. Its formulas are guesses to replace, not targets.
 
-## Where to look
-
-- **[OVERVIEW.md](OVERVIEW.md)** — the module map, the certified numbers, and the
-  **draft-status risks / possible bugs** (frozen inputs, CP discrepancy, dark-ratio
-  ambiguity). **Start here.**
-- **[TODO.md](TODO.md)** — the remaining work, split into
-  Lean-checkable arithmetic and physical model inputs.
-- **[PREDICTIONS.md](PREDICTIONS.md)** — the map from the general cosmology questions
-  to PM's answers (predictions vs conditional rescalings vs not defined).
-
-## Build and audit
-
-Lean 4.34.1; the whole tree is one Lake package with `E8Substrate` through
-`ParticleAction` already in this repository (see `AGENTS.md`). Then:
-
-```sh
-source ~/.elan/env
-./build.sh PMCosmology
-```
-
-`build.sh PMCosmology` builds `PMCosmology` and strictly audits declarations
-against `propext`, `Classical.choice`, `Quot.sound`.
-
-## Verification
-
-Run `./build.sh PMCosmology`. Permitted axioms `propext`, `Classical.choice`, `Quot.sound`.
-
-## Draft status
-
-The observational anchors in e8p are **frozen
-comparison data**, not an updated survey. The load-response rules, background
-laws and entropy/energy laws are **constitutive assumptions**. The headline
-`H_late`/`S8` values are conditional rescalings, not a derivation of expansion
-history or a likelihood result. See OVERVIEW for the specific tensions.
+Build and audit: `./build.sh PMCosmology`. Permitted axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Experimental values are in e8p only.

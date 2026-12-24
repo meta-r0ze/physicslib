@@ -19,14 +19,9 @@ def Key.shortFormula : Key → String
   | .higgsMass => "mH = √(2λ)v"
   | .fermi => "GF = 1/(√2 v²)"
   | .jarlskog => "J = c₁₂s₁₂c₂₃s₂₃c₁₃²s₁₃ sin δ"
-  | .load => "L = 1 + 1/32 + 2/43 + 1/172"
-  | .hubbleLate => "Hlate = H₀ L"
-  | .clusteringLate => "S₈,late = S₈/L"
   | .protonRatio => "mₚ/mₑ = Δ²−πD−1/D+5T−Margin/2−α(D+1/D)"
   | .neutronRatio => "mₙ/mₑ = Δ²−πD−1/D+σ/2+3T−Margin"
   | .muonRatio => "mμ/mₑ = σΔ−χ−2π + 7α/(1−α) + rowMargin(1+σΔ)"
-  | .hubbleSigma => "σ(Hlate) = σ(H₀)L"
-  | .s8Sigma => "σ(S₈,late) = σ(S₈)/L"
   | .omegaRatio => "Ωdark/Ωb = (248/48)/(1−2/43+α)"
   | .wolfLambda => "λ = |Vus|"
   | .wolfA => "A = |Vcb|/λ²"
@@ -162,11 +157,9 @@ def Key.basis : Key → String
     "derived given SCOPE.md#e8 · Electric response calibration and SI readout"
   | .alphaG | .planckMass | .bRes =>
     "derived given SCOPE.md#e8 · Gravity handoff interpretation and frame accounting"
-  | .zEq => "derived given SCOPE.md#cosmology · proposed equality redshift (Background)"
-  | .load | .omegaRatio | .darkRaw =>
-    "derived given SCOPE.md#cosmology · The cosmological load/response/continuity premises"
-  | .hubbleLate | .clusteringLate | .hubbleSigma | .s8Sigma =>
-    "supplied input scaled by model load (SCOPE.md#cosmology)"
+  | .zEq => "derived given SCOPE.md#cosmology · proposed equality redshift (Composition)"
+  | .omegaRatio | .darkRaw =>
+    "derived given SCOPE.md#cosmology · Counts read as amounts of matter"
   | .pm3J => "derived given ParticleTransfer.CKM.pm3J · proposed geometric alternative to CKM J"
   | .baryonPm3J =>
     "derived given SCOPE.md#cosmology · geometric J proposal"
@@ -257,11 +250,7 @@ def Key.inputDetails (k : Key) : List String := Id.run do
   if [.neutralPionFiniteWidth,.neutralPionFiniteLifetime,.neutralPionFiniteLifetimeSeconds].contains k then
     xs := xs ++ ["triangle and phase space=1/(32π³) (NeutralPionWidth)"]
   return xs ++ match k with
-    | .zEq => ["multiplier=1075 (Background.z_eq_bounds, proposed)"]
-    | .hubbleLate => ["H₀=67.4 km/s/Mpc (e8p, CMB anchor)"]
-    | .clusteringLate => ["S₈=0.832 (e8p, CMB anchor)"]
-    | .hubbleSigma => ["σH=0.5 km/s/Mpc (e8p, CMB anchor)"]
-    | .s8Sigma => ["σS=0.013 (e8p, CMB anchor)"]
+    | .zEq => ["multiplier=1075 (Composition.z_eq_bounds, proposed)"]
     | .neutronSpectralFraction => ["cube side=3, cutoff=253/100 (NeutronPrediction)"]
     | .pionFiniteWidth | .pionFiniteLifetime | .pionFiniteLifetimeSeconds
     | .kaonFiniteWidth | .kaonFiniteLifetime | .kaonFiniteLifetimeSeconds

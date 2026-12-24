@@ -1,7 +1,7 @@
 name = "physicslib"
 version = "0.1.0"
 defaultTargets = [
-  "PersistenceMechanics", "E8Substrate", "E8Action", "E8Constants", "E8Transfer",
+  "PersistenceMechanics", "E8Substrate", "E8Action", "E8Constants", "E8Transitions", "E8Transfer",
   "ParticleSubstrate", "ParticleAction", "ParticleConstants", "ParticleTransitions", "ParticleTransfer", "HadronSubstrate", "HadronAction", "HadronConstants", "HadronTransitions", "HadronTransfer", "PMAtoms", "PMCosmology",
   "CN1", "ELEM", "Classification"
 ]
@@ -31,6 +31,11 @@ globs = ["E8Action", "E8Action.+", "E8Action.Machine", "E8Action.Machine.+"]
 name = "E8Constants"
 srcDir = "src"
 globs = ["E8Constants", "E8Constants.+"]
+
+[[lean_lib]]
+name = "E8Transitions"
+srcDir = "src"
+globs = ["E8Transitions", "E8Transitions.+"]
 
 [[lean_lib]]
 name = "E8Transfer"

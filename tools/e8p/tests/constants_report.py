@@ -50,7 +50,6 @@ EXPECTED = {
     "tau_be_undressed", "tau_be_dressed", "r_tau_undressed", "r_tau_dressed",
     "tau_lifetime_s_undressed", "tau_lifetime_s_dressed",
     "rydberg_ev", "bohr_radius", "shell_capacity_n4",
-    "load", "hubble_late", "clustering_late", "hubble_sigma", "s8_sigma",
     "omega_ratio", "baryon_pmJ", "baryon_pm3J", "z_eq", "dark_raw",
 }
 
@@ -208,9 +207,7 @@ def main():
     assert by_id["rydberg_ev"]["module"] == "PMAtoms"
     assert by_id["alpha_inv"]["module"] == "E8Substrate"
     assert by_id["wolf_rho"]["module"] == "ParticleTransfer"
-    assert by_id["hubble_late"]["module"] == "PMCosmology"
-    assert by_id["hubble_late"]["inputs"] == ["h0_anchor"]
-    assert by_id["clustering_late"]["inputs"] == ["s8_anchor"]
+    assert by_id["omega_ratio"]["module"] == "PMCosmology"
 
     check_disclosures(rows)
     human = run(binary, "--values").stdout

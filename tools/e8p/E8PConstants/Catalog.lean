@@ -8,8 +8,8 @@ namespace E8PConstants
 inductive Key where
   | inverseAlpha | alpha | overhead | footprint | weakFraction | scalar | scalarToll
   | electronYukawa | strong | vevRatio | electronMassInput | vev | higgsMass | fermi
-  | jarlskog | load | hubbleLate | clusteringLate
-  | protonRatio | neutronRatio | muonRatio | hubbleSigma | s8Sigma | omegaRatio
+  | jarlskog
+  | protonRatio | neutronRatio | muonRatio | omegaRatio
   | wolfLambda | wolfA | wolfRho | wolfEta | sin2Theta12 | sin2Theta23 | sin2Theta13 | pmnsJ
   | delta | nu | sigma | chi | dimD | cap | mapT | protocol | governor | toll | margin
   | lIntrinsic | lEmbed | lSubstrate | nSites | rm | pm3J | cabibbo | msOverMd | msOverMud | muOverMd | nc | weinbergGut | alphaG | boundaryStorage | beta0
@@ -37,8 +37,8 @@ inductive Key where
 
 def keys : List Key := [.inverseAlpha, .alpha, .overhead, .footprint, .weakFraction,
   .scalar, .scalarToll, .electronYukawa, .strong, .vevRatio, .electronMassInput,
-  .vev, .higgsMass, .fermi, .jarlskog, .load, .hubbleLate, .clusteringLate,
-  .protonRatio, .neutronRatio, .muonRatio, .hubbleSigma, .s8Sigma, .omegaRatio,
+  .vev, .higgsMass, .fermi, .jarlskog,
+  .protonRatio, .neutronRatio, .muonRatio, .omegaRatio,
   .wolfLambda, .wolfA, .wolfRho, .wolfEta, .sin2Theta12, .sin2Theta23, .sin2Theta13, .pmnsJ,
   .delta, .nu, .sigma, .chi, .dimD, .cap, .mapT, .protocol, .governor, .toll, .margin,
   .lIntrinsic, .lEmbed, .lSubstrate, .nSites, .rm, .pm3J, .cabibbo, .msOverMd, .msOverMud, .muOverMd, .nc, .weinbergGut, .alphaG, .boundaryStorage, .beta0,
@@ -67,11 +67,10 @@ def Key.id : Key → String
   | .scalarToll => "scalar_toll" | .electronYukawa => "electron_yukawa"
   | .strong => "alpha_s" | .vevRatio => "vev_over_me" | .electronMassInput => "electron_mass_input"
   | .vev => "vev" | .higgsMass => "higgs_mass" | .fermi => "fermi_constant"
-  | .jarlskog => "jarlskog" | .load => "load"
-  | .hubbleLate => "hubble_late" | .clusteringLate => "clustering_late"
+  | .jarlskog => "jarlskog"
   | .protonRatio => "proton_ratio" | .neutronRatio => "neutron_ratio"
   | .muonRatio => "muon_ratio"
-  | .hubbleSigma => "hubble_sigma" | .s8Sigma => "s8_sigma" | .omegaRatio => "omega_ratio"
+  | .omegaRatio => "omega_ratio"
   | .wolfLambda => "wolf_lambda" | .wolfA => "wolf_A" | .wolfRho => "wolf_rho" | .wolfEta => "wolf_eta"
   | .sin2Theta12 => "sin2_theta12" | .sin2Theta23 => "sin2_theta23" | .sin2Theta13 => "sin2_theta13"
   | .pmnsJ => "pmns_jarlskog"
@@ -175,14 +174,9 @@ def bounds : Key → Rat × Rat
   | .higgsMass => (125.2692638, 125.2692640)
   | .fermi => (0.00001166378, 0.00001166380)
   | .jarlskog => (0.00003012, 0.00003013)
-  | .load => (1491/1376, 1491/1376)
-  | .hubbleLate => (502467/6880, 502467/6880)
-  | .clusteringLate => (143104/186375, 143104/186375)
   | .protonRatio => (1836.152673444, 1836.152673445)
   | .muonRatio => (206.7682722, 206.7682723)
   | .neutronRatio => (1838.6836620, 1838.6836621)
-  | .hubbleSigma => (1491/2752, 1491/2752)
-  | .s8Sigma => (2236/186375, 2236/186375)
   | .omegaRatio => (5.3775, 5.3776)
   | .wolfLambda => (0.22439, 0.22440)
   | .wolfA => (0.8200, 0.8207)
@@ -297,7 +291,6 @@ def Key.unit : Key → String
   | .neutralPionFiniteLifetimeSeconds => "s"
   | .pionFiniteWidth | .kaonFiniteWidth | .neutralPionFiniteWidth => "m_e"
   | .pionFiniteLifetime | .kaonFiniteLifetime | .neutralPionFiniteLifetime => "m_e^-1"
-  | .hubbleLate => "km/s/Mpc"
   | .rydbergEV => "eV" | .bohrRadius => "Å" | .shell4 => "states"
   | .generations => "generations"
   | .fermi => "GeV^-2"
@@ -313,10 +306,6 @@ def Key.inputs : Key → List String
   | .protonRadius => ["electron_mass_input"]
   | .kaonMuLifetimeSeconds => ["electron_mass_input", "delta_K"]
   | .vonKlitzing => ["c_light"]
-  | .hubbleLate => ["h0_anchor"]
-  | .clusteringLate => ["s8_anchor"]
-  | .hubbleSigma => ["h0_sigma_anchor"]
-  | .s8Sigma => ["s8_sigma_anchor"]
   | _ => []
 
 def Key.role : Key → String
@@ -335,14 +324,10 @@ def Key.theoremName : Key → String
   | .higgsMass => "E8Constants.Values.higgs_bounds"
   | .fermi => "E8Constants.Values.fermi_bounds"
   | .jarlskog => "ParticleTransfer.Values.jarlskog_bounds"
-  | .load => "PMCosmology.Scaling.exact_ratios"
-  | .hubbleLate | .clusteringLate => "PMCosmology.SubstrateLoad.response"
   | .protonRatio => "HadronConstants.CompositeMasses.proton_value"
   | .muonRatio => "ParticleConstants.Values.muon_value"
   | .neutronRatio => "HadronConstants.CompositeMasses.neutron_value"
-  | .hubbleSigma => "PMCosmology.SubstrateLoad.response"
-  | .s8Sigma => "PMCosmology.SubstrateLoad.response"
-  | .omegaRatio => "PMCosmology.Tensions.omegaRatio_bounds"
+  | .omegaRatio => "PMCosmology.Composition.omegaRatio_bounds"
   | .wolfLambda => "ParticleTransfer.Values.wolfLambda_bounds"
   | .wolfA => "ParticleTransfer.Values.wolfA_bounds"
   | .wolfRho => "ParticleTransfer.Values.wolfRho_bounds"
@@ -399,8 +384,8 @@ def Key.theoremName : Key → String
   | .wRatio => "E8Constants.Values.ratio_bounds"
   | .gaugeHyper => "E8Constants.Values.hyper_value"
   | .gaugeColour => "E8Constants.Values.colour_ledger"
-  | .zEq => "PMCosmology.Background.z_eq_bounds"
-  | .darkRaw => "PMCosmology.Scaling.exact_ratios"
+  | .zEq => "PMCosmology.Composition.z_eq_bounds"
+  | .darkRaw => "PMCosmology.Composition.darkRatio_eq"
   | .cLight => "E8Substrate.speedOfLight_value"
   | .vonKlitzing => "E8Substrate.vonKlitzing_bounds"
   | .planckChargeAtt => "E8Substrate.planckChargeAttenuation_bounds"
@@ -442,7 +427,7 @@ def Key.moduleName (k : Key) : String := (k.theoremName.splitOn ".").headD "Unkn
 
 /-- Library-tower display order; new owners are still included by the reporter. -/
 def moduleOrder : List String :=
-  ["PersistenceMechanics", "E8Substrate", "E8Action", "E8Constants", "E8Transfer", "ParticleSubstrate",
+  ["PersistenceMechanics", "E8Substrate", "E8Action", "E8Constants", "E8Transitions", "E8Transfer", "ParticleSubstrate",
    "ParticleAction", "ParticleConstants", "ParticleTransitions", "ParticleTransfer",
    "HadronSubstrate", "HadronAction", "HadronConstants", "HadronTransitions", "HadronTransfer", "PMAtoms", "PMCosmology"]
 
@@ -470,7 +455,6 @@ def Key.formula : Key → String
   | .vev => "(v/m_e)m_e"
   | .higgsMass => "\\sqrt{2\\lambda}\\,v"
   | .jarlskog => "c_{12}s_{12}c_{23}s_{23}c_{13}^2s_{13}\\sin\\delta"
-  | .load => "1+\\frac{1}{2\\nu}+\\frac{\\chi}{\\Delta}+\\frac{1}{D\\Delta}"
   | .muonRatio => "\\Delta\\sigma-\\chi-2\\pi+\\frac{\\alpha(\\chi+\\sigma)}{1-\\alpha}+M_{\\mu}"
   | .protonRatio => "\\Delta^2-\\pi D-\\frac{1}{D}+5Z_{TOL}-\\frac{Z_{MAR}}{\\chi}-\\alpha(D+\\frac1D)"
   | .neutronRatio => "\\Delta^2-\\pi D-\\frac1D+\\frac{\\sigma}{2}+3Z_{TOL}-Z_{MAR}"
@@ -560,10 +544,6 @@ def Key.formula : Key → String
   | .neutronLifetimePredicted => "HadronTransitions.NeutronContinuum.neutronLifetimeContinuumCompleteSeconds"
   | .muonLifetimeSeconds => "\\tau_\\mu=192\\pi^3/(G_F^2 m_\\mu^5(f(r)+\\Delta q)(1+\\frac{3}{5}m_\\mu^2/M_W^2)),\\ \\Delta q=\\sum_{i=1}^3\\Delta q^{(i)}"
   | .fermi => "G_F=\\frac{1}{\\sqrt2\\,v^2}"
-  | .hubbleLate => "H_0^{\\rm late}=67.4\\,\\mathcal L"
-  | .clusteringLate => "S_8^{\\rm late}=0.832/\\mathcal L"
-  | .hubbleSigma => "\\sigma_{H_0}=0.5\\,\\mathcal L"
-  | .s8Sigma => "\\sigma_{S_8}=0.013/\\mathcal L"
   | .pionFiniteWidth => "HadronTransitions.pionFiniteWidth"
   | .pionFiniteLifetime => "HadronTransitions.pionFiniteLifetime"
   | .kaonFiniteWidth => "HadronTransitions.kaonFiniteWidth"
@@ -630,8 +610,7 @@ def Key.caveat : Key → String
   | .electronClosure => "Standard Model tree relation m = y v/√2; scheme-dependent (running electron mass ≈ 7% between m_e and m_H), so a 2.7e-4 gap is not a test of either derivation"
   | .darkRaw => "raw ratio before correction; not scored, compare omega_ratio"
   | .baryonPmJ => "Paper IV J; disagrees with Paper III (papers_disagree); not scored, compare baryon_pm3J"
-  | .hubbleLate => "late-universe value; the CMB and BBN-calibrated DES references show the Hubble tension and are not scored"
-  | .clusteringLate => "late-universe value; the CMB reference shows the S8 tension and is not scored"
+  | .zEq => "the multiplier 1075 is assigned; not scored"
   | .vud => "undressed; compare vud_dressed"
   | .muonRatio => "canonical row (RowTemplate); -2.3 sigma against CODATA (HFS with bound-state QED theory error, disputed), -0.2 sigma against the direct moment-ratio route (FC TODO)"
   | .tauRatio => "canonical row (RowTemplate), carried legs included"
@@ -686,14 +665,9 @@ def Key.leanFormula : Key → String
   | .higgsMass => "√(2 * selfCoupling) * ElectroweakE8.vev Values.alpha Values.electronGeV"
   | .fermi => "1 / (√2 * ElectroweakE8.vev Values.alpha Values.electronGeV ^ 2)"
   | .jarlskog => "ParticleTransfer.CKM.c12 * ParticleTransfer.CKM.s12 * ParticleTransfer.CKM.c23 * ParticleTransfer.CKM.s23 * ParticleTransfer.CKM.c13 ^ 2 * ParticleTransfer.CKM.s13 * Real.sin ParticleTransfer.CKM.δ"
-  | .load => "1 + 1 / 32 + 2 / 43 + 1 / 172"
-  | .hubbleLate => "674 / 10 * PMCosmology.loadFactor"
-  | .clusteringLate => "832 / 1000 / PMCosmology.loadFactor"
   | .protonRatio => "have base := (HadronConstants.CompositeTemplate.template HadronSubstrate.Composite.proton + if HadronAction.HadronForm.Closes HadronSubstrate.Composite.proton then 0 else HadronConstants.CompositeTemplate.lineCost HadronSubstrate.Composite.proton) + HadronConstants.CompositeTemplate.rest HadronSubstrate.Composite.proton (HadronConstants.CompositeTemplate.proposed HadronSubstrate.Composite.proton); match none with | none => base | some s => HadronConstants.CompositeTemplate.withSpin base (decide (HadronAction.HadronForm.Closes HadronSubstrate.Composite.proton)) s"
   | .neutronRatio => "have base := (HadronConstants.CompositeTemplate.template HadronSubstrate.Composite.neutron + if HadronAction.HadronForm.Closes HadronSubstrate.Composite.neutron then 0 else HadronConstants.CompositeTemplate.lineCost HadronSubstrate.Composite.neutron) + HadronConstants.CompositeTemplate.rest HadronSubstrate.Composite.neutron (HadronConstants.CompositeTemplate.proposed HadronSubstrate.Composite.neutron); match none with | none => base | some s => HadronConstants.CompositeTemplate.withSpin base (decide (HadronAction.HadronForm.Closes HadronSubstrate.Composite.neutron)) s"
   | .muonRatio => "ParticleConstants.RowTemplate.leptonRowValue ParticleConstants.RowTemplate.LeptonRow.mu"
-  | .hubbleSigma => "1 / 2 * PMCosmology.loadFactor"
-  | .s8Sigma => "13 / 1000 / PMCosmology.loadFactor"
   | .omegaRatio => "248 / (48 * (1 - 2 / 43 + 1 / E8Substrate.geometricIndex))"
   | .wolfLambda => "√(Complex.normSq (ParticleTransfer.Wolfenstein.matrix 0 1))"
   | .wolfA => "ParticleTransfer.Wolfenstein.mag ParticleTransfer.Wolfenstein.matrix 1 2 / ParticleTransfer.Wolfenstein.wLam ^ 2"

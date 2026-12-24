@@ -1,0 +1,47 @@
+# E8Transitions — overview
+
+Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n = ln a`.
+
+## Growth
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| Curvature of growth | `Growth.einstein_growing` | A flat space stretched by `a` has `G⁰₀ = −3H²` and `Gⁱᵢ = −(2a''/a + H²)`. |
+| Rule for the rate | `Growth.traceFree_growing` | Counted events fix only the change of the rate: `H' = −(ρ + p)/2`. |
+| Expansion law | `Growth.expansion_law` | With a conserved load, `3H² = ρ + Λ`. `Λ` is one constant for all time. |
+| Empty substrate | `Growth.empty_rate` | With no load the rate does not change. |
+| Speeding up | `Growth.speeds_up_iff`, `Growth.balanced_iff` | Growth speeds up when `Λ` holds more than 1/3 of the budget. It coasts at exactly 1/3. |
+| Count in a cell | `Growth.count_kept_iff` | A cell keeps its number of events only if a tick is worth `1/a³` as much time. |
+| Volume per tick | `Growth.volume_per_tick` | In ticks that keep each cell's count, one tick adds the volume `3H`. |
+| Steady record | `Growth.steady_record` | A volume that grows by the same amount `c` each tick is exactly `Λ = c²/3`. |
+
+## The parts of the budget
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| Conservation | `Continuity.matter_continuity` | A kept count has density `N/a³` and obeys `aρ' + 3ρ = 0`. |
+| Pressure | `Continuity.matter_w`, `radiation_w`, `vacuum_w` | Matter, light and a constant part have `w = 0`, `1/3`, `−1`. |
+| Thinning rates | `Shares.matter_thins`, `light_thins` | Matter thins as `e^{−3n}`. Light thins as `e^{−4n}`. |
+| Logistic law | `Shares.share_logistic` | A share obeys `x' = (n₂ − n₁) x (1 − x)`. The rates are whole numbers. |
+| One doubling | `Shares.doubling` | A constant part goes from share `x` to `8x/(1 + 7x)`. There is no chaos. |
+| Eras | `Shares.slowest_wins` | The slowest-thinning part takes over. This is PM's selection principle. |
+| Life of the substrate | `Shares.life` | Matter with a constant part gives the share `tanh²(3ht/2)`. |
+
+## Storage
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| Full register | `Capacity.no_fresh_label_at_saturation`, `new_input_needs_extra_capacity` | A full register cannot take a new independent input and stay reversible. |
+| Kept history | `Capacity.retained_history_capacity`, `retained_binary_history_cells` | `m` starting bits and one new bit per tick for `t` ticks need at least `m + t` cells. |
+| Information adds | `Capacity.information_adds` | Independent cells add their information. |
+
+## Premises
+
+The [SCOPE](../../SCOPE.md#named-premises) rows are:
+
+- Events are counted, not named (gravity). It is used here in a strong field.
+- Every site is alike.
+- How each part thins.
+
+`Λ` has no derived value. `steady_record` shows what a steady record would do. No module proves that the
+substrate keeps one; that is the first open item in the [TODO](TODO.md).

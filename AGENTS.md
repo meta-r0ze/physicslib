@@ -25,6 +25,7 @@ src/PersistenceMechanics.lean + src/PersistenceMechanics/
 src/E8Substrate.lean         + src/E8Substrate/
 src/E8Action.lean            + src/E8Action/
 src/E8Constants.lean         + src/E8Constants/
+src/E8Transitions.lean       + src/E8Transitions/
 src/E8Transfer.lean          + src/E8Transfer/
 src/ParticleSubstrate.lean         + src/ParticleSubstrate/
 src/ParticleAction.lean + src/ParticleAction/
@@ -107,7 +108,7 @@ Three groups (`src/AuditDependencies.lean` enforces them):
 
 | Group | Libraries, in default order | May import |
 | --- | --- | --- |
-| Foundation | PersistenceMechanics, E8Substrate, E8Action with `E8Action.Machine`, E8Constants, E8Transfer | Only earlier Foundation libraries |
+| Foundation | PersistenceMechanics, E8Substrate, E8Action with `E8Action.Machine`, E8Constants, E8Transitions, E8Transfer | Only earlier Foundation libraries |
 | Particles | the rest of ParticleSubstrate (transport), ParticleAction, ParticleConstants, ParticleTransitions, ParticleTransfer | Foundation and each other. An import against the default order is a back-edge: list it in the audit's `backEdges` and in the importing library's OVERVIEW |
 | Composites | HadronSubstrate, HadronAction, HadronConstants, HadronTransitions, HadronTransfer, PMAtoms, PMCosmology | Everything earlier, one way |
 
@@ -139,7 +140,8 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Hadron decays (species ledger, channel class, neutron, pion, kaon widths and lifetimes) | HadronTransitions | `Particle.mass`, `ChannelClass`, `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
 | Transfer between hadrons (none yet) | HadronTransfer | — |
 | Nuclei, atoms, system ladder | PMAtoms | `System`, `SystemTower`, `Values` |
-| Cosmology readouts | PMCosmology | `Scaling`, `Thermodynamics` |
+| Growth of the substrate: expansion law, `Λ`, dilution, shares and eras, storage | E8Transitions | `Growth`, `Continuity`, `Shares`, `Capacity` |
+| What fills the universe: dark count, equality, baryon excess | PMCosmology | `Composition`, `Primordial` |
 | Experimental values and comparisons | `tools/e8p` | never in `src/` |
 
 Names reused with a different meaning in another library are local helpers, not competing

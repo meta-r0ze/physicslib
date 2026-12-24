@@ -3,9 +3,7 @@ import HadronConstants.Values
 import HadronTransitions.Values
 import E8Substrate.Values
 import ParticleTransfer.Values
-import PMCosmology.Scaling
-import PMCosmology.SubstrateLoad
-import PMCosmology.Tensions
+import PMCosmology.Composition
 import PMCosmology.Primordial
 import E8PConstants.ParticleAction.LeptonMassPulls
 import E8PConstants.E8Constants.WeakMassPulls
@@ -19,7 +17,6 @@ import HadronTransitions.KaonPionRatio
 import ParticleAction.Values
 import ParticleConstants.Values
 import ParticleTransitions.Values
-import PMCosmology.Background
 import E8PConstants.E8Substrate.ExperimentalComparison
 import E8PConstants.ParticleTransfer.ExperimentalPulls
 import E8PConstants.E8Constants.ScalarAccounting
@@ -53,15 +50,10 @@ def value : Key → ℝ
   | .higgsMass => E8Constants.Values.higgsMass E8Constants.Values.electronGeV
   | .fermi => E8Constants.Values.fermi E8Constants.Values.electronGeV
   | .jarlskog => ParticleTransfer.Values.jarlskog
-  | .load => PMCosmology.loadFactor
-  | .hubbleLate => (674 : ℝ) / 10 * PMCosmology.loadFactor
-  | .clusteringLate => (832 : ℝ) / 1000 / PMCosmology.loadFactor
   | .protonRatio => HadronConstants.Values.proton
   | .neutronRatio => HadronConstants.Values.neutron
   | .muonRatio => ParticleConstants.Values.muon
-  | .hubbleSigma => (1 / 2 : ℝ) * PMCosmology.loadFactor
-  | .s8Sigma => ((13 : ℝ) / 1000) / PMCosmology.loadFactor
-  | .omegaRatio => PMCosmology.Tensions.omegaRatio
+  | .omegaRatio => PMCosmology.Composition.omegaRatio
   | .wolfLambda => ParticleTransfer.Values.wolfLambda
   | .wolfA => ParticleTransfer.Values.wolfA
   | .wolfRho => ParticleTransfer.Values.wolfRho
@@ -139,7 +131,7 @@ def value : Key → ℝ
   | .gaugeHyper => E8Constants.Values.ledger E8Constants.Values.reqY
   | .gaugeColour => E8Constants.Values.colourLedger
   | .zEq => 1075 * Real.pi
-  | .darkRaw => PMCosmology.darkRatio
+  | .darkRaw => PMCosmology.Composition.darkRatio
   | .cLight => E8Substrate.speedOfLight
   | .vonKlitzing => E8Substrate.vonKlitzing
   | .planckChargeAtt => E8Substrate.planckChargeAttenuation
@@ -228,7 +220,7 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | omegaRatio =>
-    have h := PMCosmology.Tensions.omegaRatio_bounds
+    have h := PMCosmology.Composition.omegaRatio_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | wolfLambda =>
@@ -489,11 +481,11 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
   | gaugeColour =>
     simp [bounds, value, E8Constants.Values.colour_ledger]
   | zEq =>
-    have h := PMCosmology.Background.z_eq_bounds
+    have h := PMCosmology.Composition.z_eq_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | darkRaw =>
-    norm_num [bounds, value, PMCosmology.darkRatio]
+    norm_num [bounds, value, PMCosmology.Composition.darkRatio]
   | pionPlusMeV =>
     have h := HadronConstants.Values.pionPlus_mev_value
     norm_num [bounds, value, HadronConstants.Values.pionPlus,
@@ -611,11 +603,6 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     have h := E8Constants.Values.channels_as_frame
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
-  | hubbleSigma => norm_num [bounds, value, PMCosmology.exact_ratios.2.1]
-  | s8Sigma => norm_num [bounds, value, PMCosmology.exact_ratios.2.1]
-  | load => norm_num [bounds, value, PMCosmology.loadFactor]
-  | hubbleLate => norm_num [bounds, value, PMCosmology.exact_ratios.2.1]
-  | clusteringLate => norm_num [bounds, value, PMCosmology.exact_ratios.2.1]
   | overhead | footprint | weakFraction | scalar | scalarToll | electronMassInput =>
     norm_num [bounds, value, E8Constants.Values.weakFraction, E8Constants.Values.scalar,
       overhead, footprint, clockRatio, selfCoupling, scalarStiffnessCost, E8Constants.Values.electronGeV_eq, E8Substrate.Values.electronMassGeV]
@@ -669,7 +656,7 @@ def formulaHeads : List Name :=
 def ownRoots : List Name :=
   [`E8Substrate, `E8Constants, `ParticleTransfer, `HadronSubstrate, `HadronAction, `HadronConstants, `HadronTransitions, `ParticleAction,
    `ParticleTransitions, `ParticleConstants, `PMCosmology, `PMAtoms, `E8Action,
-   `ParticleSubstrate, `PersistenceMechanics, `E8Transfer, `E8PConstants]
+   `ParticleSubstrate, `PersistenceMechanics, `E8Transitions, `E8Transfer, `E8PConstants]
 
 /-- Compiler-generated matcher names (`foo.match_1`). -/
 def isMatcherName (n : Name) : Bool := (n.toString.splitOn "match_").length > 1

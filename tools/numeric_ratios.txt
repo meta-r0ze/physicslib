@@ -140,11 +140,8 @@ PMAtoms/ShellSystem.shellSide 1/3
 PMAtoms/ShellSystem.spinOrbitQ 3/4
 PMAtoms/SingleParticle.nilssonEnergy 3/2
 PMAtoms/SingleParticle.spinOrbit 3/4
-PMCosmology/Hypotheses.witness -4/3
-PMCosmology/Scaling.darkRatio 248/48
-PMCosmology/Scaling.loadFactor 1/172 1/32 2/43
-PMCosmology/Scaling.scalarIndex 1/32
-PMCosmology/Tensions.omegaRatio 2/43
+PMCosmology/Composition.darkRatio 248/48
+PMCosmology/Composition.omegaRatio 2/43
 ParticleAction/ElectricFourPortRecord.bank 1/2
 ParticleAction/ElectricFourPortRecord.halfMix 2/2
 ParticleAction/ElectricHeavyRecord.sectorDifference 2/3

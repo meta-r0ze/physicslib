@@ -25,8 +25,7 @@ with the squared displacement equal to `t²‖Hφ‖²` up to an explicitly boun
 fourth-order remainder. These results do **not** select a physical generator, gauge
 representation, state/readout contract or primitive implementation.
 
-Shared results also include the **conservation → continuity** derivation
-(`Continuity`) and the **gravitational weak-field reconstruction** from the
+Shared results also include the **gravitational weak-field reconstruction** from the
 capacity ledger (`WeakField`, with `ν = E8Substrate.E8Values.nu = 16`): `g_00 = −(1+2Φ)` for
 both the paper's linearized pair and the exact clock-squared pair, with
 `Φ = −K/ν + K²/(2ν²)`. The **discrete causal structure** (`DiscreteCausal`) and the

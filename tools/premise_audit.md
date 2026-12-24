@@ -40,8 +40,6 @@ An empty structure is not always a defect. Ask what its emptiness says before ch
 | `ParticleConstants.Corrections.ChannelIsIdentity` | `channelIsIdentityWitness` (channel-indexed hop, coupling-label template) |
 | `E8Constants.LinkPreparation.QuarkHops` | `quarkHops_transfer_one` (`transfer (fun _ => 1)`) |
 | `E8Action.Admission.Admitted` | `admitted_identity` (identity matrix supported on diagonal relation) |
-| `PMCosmology.Hypotheses.CosmoModel` | `witness` (`load = 1`, `L = id`, `a = 1`, `w = -4/3`) |
-| `PMCosmology.Readout.HomogeneousReadout` | `witness` (`N = V = a = 1`) |
 | `ParticleAction.WireSchedule.Premises` | `Premises.witness` (zero-tick, always-admitting Boolean) |
 
 Six of these are arbitrary or degenerate and show consistency only: `ChannelIsIdentity`, `Admitted`,

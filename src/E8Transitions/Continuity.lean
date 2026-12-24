@@ -8,8 +8,8 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 homogeneous register cell's total occupation — and each payload bit — is
 **conserved** by coherent substrate evolution. This module carries one conserved
 comoving charge `N` through the coarse-graining to a density and derives the
-continuity equation, so Paper VI's equation of state is a consequence of
-conservation plus one per-particle scaling rather than a separate axiom.
+continuity equation. The equation of state then follows from conservation and one
+per-particle scaling.
 
 The coarse-graining bridge is explicit: a conserved charge `N` spread over
 comoving physical volume `a³` has density `homogeneousDensity N a = N / a³`.
@@ -22,15 +22,12 @@ continuity law.
 * `radiation_w` — for a conserved `ρ·a⁴`, `w = 1/3`.
 * `vacuum_w` — for a constant density, `w = −1`.
 
-These match Paper VI's `PMCosmology.Background.equation_of_state`,
-`w = −1 − a ρ'/(3ρ)`. What remains a physical input is *which* per-particle
-scaling holds (matter / radiation / vacuum) and the expansion `a` itself; the
-continuity relation is no longer assumed.
+Which scaling holds for a given part is a reading. The growth `a` itself is `Growth`.
 -/
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-namespace E8Action.Continuity
+namespace E8Transitions.Continuity
 
 /-- Density of a conserved comoving charge `N` over physical volume `a³`. -/
 def homogeneousDensity (N a : ℝ) : ℝ := N / a ^ 3
@@ -100,4 +97,4 @@ theorem vacuum_w (Λ a : ℝ) :
     -1 - a * deriv (fun _ : ℝ => Λ) a / (3 * Λ) = -1 := by
   simp
 
-end E8Action.Continuity
+end E8Transitions.Continuity
