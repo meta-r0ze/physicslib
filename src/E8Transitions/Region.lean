@@ -79,4 +79,71 @@ theorem lambda_nonneg {a H : ℝ → ℝ} {N Λ : ℝ} (grow : Tendsto a atTop a
   rw [zero_add] at h
   exact ge_of_tendsto h (law.mono fun t e => by rw [← e]; positivity)
 
+/-- A regional countermodel. Any site budget large enough for a binary counter
+can support lasting loss. The step may inspect the entire region. -/
+theorem counter_orbit (b : ℕ → ℕ) (room : ∀ n, 2*n+1 < 2 ^ b n) :
+    ∃ (step : Equiv.Perm (State Bool)) (s : State Bool),
+      (∀ t : ℕ, (step^[t] s).1 = b t) ∧
+      (∀ t : ℕ, 0 < t → step^[t] s ≠ s) := by
+  classical
+  let code (z : ℤ) := if z < 0 then 2*z.natAbs+1 else 2*z.natAbs
+  let bits (k : ℕ) : Fin (2^k) ≃ (Fin k → Bool) := Fintype.equivOfCardEq (by simp)
+  let pack (z : ℤ) : State Bool :=
+    ⟨b z.natAbs, bits _ ⟨code z, by have := room z.natAbs; unfold code; split <;> omega⟩⟩
+  let read (s : State Bool) := ((bits s.1).symm s.2).val
+  have back (z : ℤ) : read (pack z) = code z := by simp [read, pack]
+  have inj : Function.Injective pack := by
+    intro x y h
+    have eq := congrArg read h
+    rw [back, back] at eq
+    unfold code at eq
+    split_ifs at eq <;> omega
+  let f := Equiv.ofInjective pack inj
+  let step := (Equiv.addRight (1 : ℤ)).extendDomain f
+  have next (z : ℤ) : step (pack z) = pack (z+1) :=
+    Equiv.Perm.extendDomain_apply_image _ f z
+  have run (t : ℕ) : step^[t] (pack 0) = pack t := by
+    induction t with
+    | zero => rfl
+    | succ t ih => rw [Function.iterate_succ_apply', ih, next, Nat.cast_succ]
+  refine ⟨step, pack 0, fun t => ?_, fun t ht he => ?_⟩
+  · rw [run]; simp [pack]
+  · rw [run] at he
+    have := inj he
+    omega
+
+/-- The logarithmic order in `ticks_bound` is attainable even with a predecessor
+for every state. The lost predicate is equality with the initial record. -/
+theorem logarithmic_loss :
+    ∃ (step : Equiv.Perm (State Bool)) (s : State Bool),
+      (∀ t : ℕ, (step^[t] s).1 = Nat.log 2 (2*t+1) + 1) ∧
+      (∀ t : ℕ, 0 < t → step^[t] s ≠ s) :=
+  counter_orbit _ fun _ => Nat.lt_pow_succ_log_self (by decide) _
+
+/-- Exact local storage test. Count only jointly possible histories that must
+remain distinguishable. The second output includes all export and scratch space.
+Sufficiency concerns coding alone, with unrestricted local rearrangement. -/
+theorem retention_iff (H A E : Type*) [Fintype H] [Fintype A] [Fintype E] (sites : ℕ) :
+    Nonempty (H ↪ ((Fin sites → A) × E)) ↔
+      Fintype.card H ≤ Fintype.card A ^ sites * Fintype.card E := by
+  rw [Function.Embedding.nonempty_iff_card_le]
+  simp
+
+/-- A temporary extra site can be given back on the very next tick. -/
+theorem insertion_can_return (s t : State Bool) (larger : s.1 < t.1) :
+    ∃ step : Equiv.Perm (State Bool), s.1 < (step s).1 ∧ step (step s) = s := by
+  classical
+  exact ⟨Equiv.swap s t, by simpa, by simp⟩
+
+/-- If every occupied site must keep one independent bit in addition to its
+old bit, with no export, storage doubles. A fixed number of fresh bits
+instead gives an additive increment. Independence is an input here. -/
+theorem bit_budget (old fresh sites exported : ℕ) :
+    Nonempty ((Fin old → Bool) × (Fin fresh → Bool) ↪
+      ((Fin sites → Bool) × (Fin exported → Bool))) ↔
+    old + fresh ≤ sites + exported := by
+  rw [retention_iff ((Fin old → Bool) × (Fin fresh → Bool)) Bool (Fin exported → Bool)]
+  simp only [Fintype.card_prod, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin, ← pow_add]
+  exact (pow_right_strictMono₀ (by decide : 1 < (2 : ℕ))).le_iff_le
+
 end E8Transitions.Region

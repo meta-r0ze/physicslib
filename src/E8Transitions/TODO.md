@@ -2,18 +2,11 @@
 
 Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
 
-1. **How fast must space grow?** `Region.decay_adds_sites` forces growth without bound, but only as `log t`
-   (`Region.ticks_bound`). Count what a region must keep. A full history needs new storage every tick
-   (`Capacity.retained_binary_history_cells`), and a lasting decay hands one new slot per tick to its products
-   (`E8Action.Execution.HandoffUpdate`). Show how much of this the products carry, and how much needs new sites.
-   Also derive that something decays for good.
-2. **The size of `Λ`.** Its sign is settled: `Λ ≥ 0` (`Region.lambda_nonneg`). A price per cell cannot set it
-   (`Growth.vacuum_price_drops`). If the length factor is
-   part of the vacuum state, an alike vacuum has `Λ = 0` (`Alike.return_stops`). Records left by matter thin
-   out as matter does, so they give no constant. What is left is a vacuum that is not exactly alike: derive
-   the new volume per event `c`, with `Λ = c²/3` (`Record.steady_rate_iff`). A lead: an average over `N`
-   independent events has the size `1/√N`. It needs independent events, and it lets `Λ` drift, which
-   `Growth.expansion_law` does not allow.
+1. **Local E8 retention.** Exhibit an observable lost for good in a specified E8 history. Count the jointly
+   recoverable alternatives after a local handoff, including slack, product transport and export. Apply
+   `Region.retention_iff` and determine whether local gates can attain its coding bound.
+2. **Vacuum rate.** Derive the net new volume per event from that retention law. Relate discrete updates
+   to the time variable in `Record.steady_rate_iff` and check the empty-load condition before inferring Λ.
 3. **The rule at a site is linear in second differences.** This is what remains of the strong-field premise
    after `E8Action.FreeFall`.
 4. **What sets the first differences.** `Alike.alike_stays` shows an exact update cannot make them. They are

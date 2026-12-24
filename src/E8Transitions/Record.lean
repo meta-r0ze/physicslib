@@ -8,9 +8,9 @@ import E8Transitions.Continuity
 `PersistenceMechanics.Growth.repeat_or_grow` leaves two histories: exact return, or growth. Here is what
 growth costs on a lattice.
 
-* `sites_used`: a site kept exact forever against every disturbance uses one site never used before, every
-  tick. After `t` ticks it has used exactly `t`.
-* `steady_rate_iff`: if each event leaves the volume `c`, then `H = c/3` for all time, and conversely.
+* `sites_used`: a site kept exact forever against every disturbance uses distinct supply addresses.
+  After `t` ticks it has visited exactly `t`. These addresses may already exist.
+* `steady_rate_iff`: the local volume derivative per unit volume is `c` iff `H = c/3`.
 
 **Premise:** volume counts events (SCOPE), so `n` new sites are `n` units of new volume.
 -/
@@ -19,7 +19,7 @@ noncomputable section
 namespace E8Transitions.Record
 open E8Action.HomogeneousRouting E8Action.RecordSupply
 
-/-- **Exact repair forever uses one new site each tick.** After `t` ticks it has used `t` sites. -/
+/-- **Exact repair forever uses one distinct address each tick.** After `t` ticks it has used `t` sites. -/
 theorem sites_used {X A : Type*} [DecidableEq X] (o : X) (e : Equiv.Perm X) (r d : A) (hd : d ≠ r)
     (h : ∀ s : X → A × A, (∀ x, (s x).2 = r) → ∀ t, 1 ≤ t → (run o e t s o).1 = r) (t : ℕ) :
     ((Finset.range t).image fun m => (e ^ m) o).card = t := by

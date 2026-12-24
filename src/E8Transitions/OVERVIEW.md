@@ -21,7 +21,7 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | Speeding up | `Growth.speeds_up_iff`, `Growth.balanced_iff` | Growth speeds up when `Λ` holds more than 1/3 of the budget. It coasts at exactly 1/3. |
 | Count in a cell | `Growth.count_kept_iff` | A cell keeps its number of events only if a tick is worth `1/a³` as much time. |
 | Volume per tick | `Growth.volume_per_tick` | In ticks that keep each cell's count, one tick adds the volume `3H`. |
-| Steady record | `Growth.steady_record` | A volume that grows by the same amount `c` each tick is exactly `Λ = c²/3`. |
+| Steady record | `Growth.steady_record` | A volume that grows by the same amount `c` each tick gives `3H² = c²/3`, hence `Λ = c²/3` at zero load. |
 
 ## The parts of the budget
 
@@ -47,8 +47,8 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | Decay forces growth | `PersistenceMechanics.Growth.decay_grows` | If one part is lost for good, the whole grows without bound. |
 | Alike vacuum | `Alike.pattern_returns` | A state that repeats in space repeats in time, on a lattice without end. |
 | No growth without a record | `Alike.return_stops` | If the length factor returns with the state, a constant rate is zero. |
-| Exact repair forever | `Record.sites_used` | Repair against every disturbance uses one new site each tick: `t` sites after `t` ticks. |
-| Steady record | `Record.steady_rate_iff` | Each event leaves the same new volume `c` exactly when `H = c/3`. That is a constant `Λ = c²/3`. |
+| Exact repair forever | `Record.sites_used` | Exact repair for all allowed disturbances visits t distinct supply addresses in t ticks. They can already exist. |
+| Steady record | `Record.steady_rate_iff` | Each event leaves the same new volume `c` exactly when `H = c/3`. At zero load this gives `Λ = c²/3`. |
 | Full register | `Capacity.no_fresh_label_at_saturation`, `new_input_needs_extra_capacity` | A full register cannot take a new independent input and stay reversible. |
 | Kept history | `Capacity.retained_history_capacity`, `retained_binary_history_cells` | `m` starting bits and one new bit per tick for `t` ticks need at least `m + t` cells. |
 | Information adds | `Capacity.information_adds` | Independent cells add their information. |
@@ -63,10 +63,33 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | Least growth | `Region.ticks_bound` | `t` ticks without a repeat need about `log t` sites. |
 | Sign of `Λ` | `Region.lambda_nonneg` | Size without bound needs `Λ ≥ 0`. |
 
-The update never takes in anything new. An alike vacuum repeats exactly. A world in which one thing decays
-for good grows without bound. So growth of the record comes from differences between places and not from the
-vacuum alone. If the world is alike on some large scale, a region cannot send its record away. The record then
-needs new sites, and space grows.
+## When a site is needed
+
+PM Causality supplies a predecessor (`Requirements.PMRequirements.causality`). Conservation makes it
+unique. `Growth.reverse` in PersistenceMechanics satisfies the same requirements. By `both_ends` and
+`orbit_minimum`, a nonreturning history escapes in both directions and attains a minimum, possibly
+more than once. `nonshrinking_returns` excludes a globally nonshrinking closed growth rule.
+Forward recurrence versus escape uses only injection and finite sublevels.
+
+`Region.retention_iff` tests local storage. With q letters per site, n old sites and E distinguishable
+outgoing or auxiliary states, at most qⁿ E histories can be kept. Above that, keeping every distinction
+requires extra sites if export and alphabet are fixed. Below it an encoding exists, though the local
+gate may restrict it further. `bit_budget` gives the exact binary tradeoff. Independent retained bits
+per tick give additive storage pressure. Independent bits per site per tick give proportional pressure.
+A deterministic closed update cannot multiply its initial alternatives by independent choices.
+
+`TickRegistration.return_free` and `ReturnCoordination.no_new_events_iff` concern registration.
+`HandoffUpdate` separates product slots. `Record.sites_used` counts distinct addresses on an open orbit.
+None counts independent retained inputs. `Region.insertion_can_return` even allows an insertion followed
+by immediate reversal. Lasting loss requires more than a local increase.
+
+`Region.counter_orbit` shifts a signed counter and fixes unused configurations. `logarithmic_loss`
+loses the initial state forever with just ⌊log₂(2t+1)⌋+1 binary sites. This makes `ticks_bound` sharp
+in order for regional permutations. The code may rearrange a whole region. It supplies neither an E8
+local rule nor the smooth expansion law. Identity on the same state space loses nothing.
+Spatial recurrence assumes fixed geometry, finite letters and translation equivariance. A returning
+length forces zero constant H, hence zero Λ in empty space. The requirements allow unequal initial
+letters. They give no frequency of permanent vacuum records.
 
 ## Differences between places
 
@@ -80,7 +103,7 @@ needs new sites, and space grows.
 
 - The start is the same at every site, or repeats on some large scale (`Region`).
 - A site has finitely many states.
-- Something decays for good.
+- Lasting loss is assumed only for the escape implication. Identifying regional site count with volume requires a fixed volume per site.
 - Volume counts events (SCOPE, Events are counted, not named).
 - The rule at a site is linear in second differences. `E8Action.FreeFall` shows that a strong field at a site
   is then a ripple in falling names.

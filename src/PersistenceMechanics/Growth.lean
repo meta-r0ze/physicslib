@@ -81,6 +81,50 @@ theorem age_grows (age : S → ℕ) (h : ∀ n, age (r.step^[n] s) = n) :
     Tendsto (fun n => r.cost (r.step^[n] s)) atTop atTop :=
   decay_grows r s (fun x => age x = 0) (h 0) 1 fun n hn => by rw [h]; omega
 
+/-- Reverse the closed update with exactly the same cost and finite sublevels. -/
+def reverse : PMRequirements S :=
+  let e := (Equiv.ofBijective r.step r.bijective).symm
+  ⟨e, r.cost, r.finiteness, e.injective, e.surjective⟩
+
+/-- A nonreturning orbit escapes every cost bound in both time directions. -/
+theorem both_ends (h : ¬ ∃ n, 0 < n ∧ r.step^[n] s = s) :
+    Tendsto (fun n => r.cost (r.step^[n] s)) atTop atTop ∧
+    Tendsto (fun n => r.cost ((reverse r).step^[n] s)) atTop atTop := by
+  refine ⟨(repeat_or_grow r s).resolve_left h, (repeat_or_grow (reverse r) s).resolve_left ?_⟩
+  rintro ⟨n, hn, he⟩
+  have inv : Function.LeftInverse r.step (reverse r).step :=
+    (Equiv.ofBijective r.step r.bijective).right_inv
+  exact h ⟨n, hn, by simpa only [he] using inv.iterate n s⟩
+
+/-- Every two-sided orbit has a least-cost state. Ties are allowed. -/
+theorem orbit_minimum :
+    let orbit := Set.range (fun n : ℕ => r.step^[n] s) ∪
+      Set.range (fun n : ℕ => (reverse r).step^[n] s)
+    ∃ x ∈ orbit, ∀ y ∈ orbit, r.cost x ≤ r.cost y := by
+  intro orbit
+  have hs : s ∈ orbit := Or.inl ⟨0, rfl⟩
+  obtain ⟨x, hx, low⟩ := Set.exists_min_image (orbit ∩ {y | r.cost y ≤ r.cost s})
+    r.cost ((r.finiteness _).subset Set.inter_subset_right) ⟨s, hs, le_refl (r.cost s)⟩
+  refine ⟨x, hx.1, fun y hy => ?_⟩
+  rcases le_total (r.cost y) (r.cost s) with h | h
+  · exact low y ⟨hy, h⟩
+  · exact le_trans (show r.cost x ≤ r.cost s from hx.2) h
+
+/-- Even allowing idle ticks, a globally nonshrinking closed rule can only cycle. -/
+theorem nonshrinking_returns (mono : ∀ x, r.cost x ≤ r.cost (r.step x)) :
+    ∃ n, 0 < n ∧ r.step^[n] s = s := by
+  by_contra h
+  obtain ⟨n, hn⟩ := ((both_ends r s h).2.eventually (eventually_gt_atTop (r.cost s))).exists
+  refine hn.not_ge ?_
+  clear hn
+  induction n with
+  | zero => exact le_rfl
+  | succ n ih =>
+    rw [Function.iterate_succ_apply']
+    have inv : Function.LeftInverse r.step (reverse r).step :=
+      (Equiv.ofBijective r.step r.bijective).right_inv
+    exact le_trans (by simpa only [inv _] using mono ((reverse r).step ((reverse r).step^[n] s))) ih
+
 end Whole
 
 /-! ## Growth against a limit -/
