@@ -30,7 +30,7 @@ less than the whole. The execution still counts `E`. No theorem says that `m/E` 
 * `electron_speed`: at coin `1`, `c² = (1 − 2√2)/9`. It is negative. `electron_not_lowest`: a slow wave has less energy than the state at rest.
   `electron_clock`: at `π/2` it goes against its momentum, and its own phase turns faster than at rest.
 * `one_tick`: a tick in which light goes one hop and the electron turns `1/43` needs the gap `1/43`, not the coin `1`. `record_tick`: with the coin `1` and the
-  tick `1/43`, a massless record goes `1/43` of a hop for each tick.
+  tick `1/43`, a massless record goes `1/43` of a hop for each tick. Both are about the Hamiltonian. `ElectronAudit` finds where the units part, and what the ordered tick does.
 
 **The fine lattice.** `speed_tendsto`: if the gap for each hop goes to zero, the speeds become those of `Redshift`. `RootFermion.charged_energy_uniform` gives the
 same for the energy of the walk. So `Redshift.relative_only` is a statement about this limit.

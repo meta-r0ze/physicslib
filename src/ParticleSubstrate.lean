@@ -51,6 +51,8 @@ import ParticleSubstrate.RefreshCost
 import ParticleSubstrate.ElectronCoin
 import ParticleSubstrate.RecordMotion
 import ParticleSubstrate.RecordWays
+import ParticleSubstrate.RelativeClock
+import ParticleSubstrate.ElectronAudit
 import ParticleSubstrate.AutomatonRequirements
 import ParticleSubstrate.ReservedRecord
 import ParticleSubstrate.VertexTicks

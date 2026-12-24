@@ -129,6 +129,14 @@ Two Hamiltonians are in use. The admitted moving record is a mode of `RecordLabe
 | A wall is not a direction | `RecordWays.wall_hops_both` | Each wall hops to both sides |
 | Current, count, phase | `RecordWays.wall_current`, `crossing_eq`, `crossing_blind`, `own_split`, `overlap_kept_iff` | The current is zero, a count of exchanges does not run slow, and the overlap can be read without disturbance only at rest |
 | The pair in the walk | `RecordWays.walk_holds_record`, `lift_rest`, `walk_square`, `walk_mean`, `walk_differs` | Exact at a fixed detuning. In motion the detuning changes, and the spread is not the exchange |
+| One state is no clock | `RelativeClock.phase_unseen`, `one_state_still` | No reading sees the phase of a whole state |
+| Two masses, one momentum | `RelativeClock.mass_slope`, `mass_reading`, `mass_difference`, `near_masses` | `∂E/∂m = m/E`, the mean exchange. For two masses `(m + m')/(E + E')`, exact |
+| No place needed | `RelativeClock.same_everywhere`, `compare_beats` | The phase between them is the same everywhere, and the comparison flag turns with it |
+| Its cost | `RelativeClock.not_kept`, `drift`, `common_speed` | Two energies are not kept on one ray, and the two parts have two speeds |
+| The pair of the walk | `RelativeClock.heavy_holds_record`, `pair_at_rest`, `pair_rate`, `pair_slow`, `pair_hidden`, `wall_shows`, `walk_rate` | Light and heavy differ by `1` at rest for each coin, less in motion. The weight of a wall shows it |
+| Units of the coin | `ElectronAudit.coin_is_unit_step`, `tick_is_not_step` | Coin `1` is the lattice step `1`, and the tick as a step is `1/43` |
+| Rest is safe against light | `ElectronAudit.no_light_decay` | The energy set free is less than the momentum |
+| Fixed detuning | `ElectronAudit.flat_restores_doublers`, `speed_matches_iff`, `speed_needs_mass` | It brings back the wave at `π`. The speed of light asks for less, but not with the fixed rates |
 | Speed on the root walk | `RecordMotion.walk_speed`, `walk_speed_massless` | `c² < 1` for each coin below the Wilson point |
 | The electron's coin | `RecordMotion.electron_speed`, `electron_not_lowest`, `electron_clock` | `c² = (1 − 2√2)/9 < 0`. The state at rest is not the lowest |
 | One tick for all | `RecordMotion.one_tick`, `record_tick` | Light at one hop and `1/43` of phase for each tick need the gap `1/43`, not the coin `1` |
