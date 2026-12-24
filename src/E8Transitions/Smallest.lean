@@ -15,7 +15,8 @@ A history that never returns is unbounded in both directions of time and has a s
 * `room`: a load `N` on sites that hold at most `ν` each needs `N/ν` sites. So a region has a least size, and
   it is reached with every site full. There the clock stops (`Region.full_stops`).
 
-So the smooth law fails before the smallest state. What the lattice does there is open (TODO).
+So the smooth law, read in lattice ticks, fails before the smallest state. `Turn` reads it on the clock of a
+loaded site instead.
 -/
 
 noncomputable section

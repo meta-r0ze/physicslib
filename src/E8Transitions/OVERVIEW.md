@@ -98,7 +98,21 @@ letters. They give no frequency of permanent vacuum records.
 | Clash | `Smallest.no_turn` | The flat law cannot hold for all time if size is unbounded in both directions and there is any load. |
 | Way out by bending | `Smallest.turn_needs_bend`, `turn_needs_lambda` | A turn needs bent slices, and then `ρ ≤ 2Λ` there. An alike world is flat (`Alike.alike_form`). |
 | Way out by a first state | `Requirements.PMRequirements.causality` | Every state has a predecessor. A first state would be a boundary condition from outside, which Closure forbids. |
-| What is left | `Smallest.room`, `Region.full_stops` | A load needs at least `N/ν` sites. At that size every site is full and has no clock. The smooth law fails before it. |
+| What is left | `Smallest.room`, `Region.full_stops` | A load needs at least `N/ν` sites. At that size every site is full and has no clock. The smooth law, read in ticks, fails before it. |
+
+## The turn
+
+A site's clock runs at `√(1 − K/ν)` of a free one. The smooth law holds on the site's own clock. These rows read it
+in lattice ticks. `v` is the size, with `v = 1` when every site is full. `ρ_c` is the density there.
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| Law in ticks | `Turn.tick_rate` | `3H² = (ρ + Λ)(1 − K/ν)`. The rate is zero at the full state. |
+| Smooth law returns | `Turn.thin` | At low load the factor goes to 1. |
+| Turn without `Λ` | `Turn.turn_dust` | `v = 1 + (3/4) ρ_c t²` at every tick. |
+| Turn with `Λ` | `Turn.turn` | `v` is a `cosh`. It has a smallest size and is the same in both directions of time. |
+| Whole-number rule | `Turn.knit_bijective`, `knit_run` | Each tick adds `k` more sites than the last. This is `turn_dust` in whole numbers, and it is reversible. |
+| Whole linear rules | `Turn.whole_rate` | They do not grow by a factor, or they grow by more than 5/2 per tick. A small `Λ` cannot come from one. |
 
 ## Even stretching
 
