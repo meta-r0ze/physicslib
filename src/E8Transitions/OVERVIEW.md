@@ -18,6 +18,9 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | Is that the growth of the expansion law? | No. One is motion in a space that does not grow. The other is a change of the measure of space | `TwoAccounts.one_event`, `curvature_differs` |
 | What does a signal between two such nodes show? | For long waves, a ratio of clocks that depends on their relative motion only, and does not change with time. For one root each, `1/2`, `1` or `2` | `Redshift.relative_only`, `no_drift`, `TickSpeeds.single_ratios` |
 | Can a meeting stop it? | A meeting of two ticks keeps the size of the relative step. It can turn it, so the distance can shrink | `Meeting.kept_rate`, `Space.rate_kept`, `swing_returns` |
+| And if nodes meet only where they are together? | Then the mean distance grows in proportion to time, whatever turns there are | `Spread.spread_law`, `ticks_spread` |
+| Can one node become two? | Not from one tick, and not by the known updates. A stored tick can be used up for it, once | `Birth.one_stays_one`, `native_cannot_copy`, `free_birth` |
+| Does PM force more nodes? | No. A finite closed world with enough Margin lasts for ever | `Birth.closed_world` |
 | Why is the squared step kept? | The sum of the steps is kept in E8, and an address can count each of the three kinds of tick | `StepCharge.kinds`, `kinds_kept` |
 | Can two nodes stay together? | Yes, if they join. This gives back one minimum and needs a step across both D₄s | `Meeting.fuse_iff`, `fuse_needs_bridge` |
 | Can exact, alike empty space pick a place to act? | No | `Alike.no_single_place` |
@@ -150,6 +153,60 @@ Two nodes take the steps `r` and `s` and meet. The sum of the steps is kept.
 
 So nodes that step in spacetime alone never join. Whether their distance goes on growing depends on how meetings turn their steps. Nodes with a
 step across both D₄s can join and stay together.
+
+### Meetings at one place
+
+A fixed finite collection. Only nodes at one place can change their steps. The sum of the ticks at each place is kept. Sums go over all pairs.
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| A tick | `Spread.moves` | `size' = size + 2 trend + rate`, `trend' = trend + rate`. |
+| A meeting | `Spread.meeting_keeps` | It keeps `trend` and `rate`, for any number of nodes and any number of meetings at once. |
+| The law | `Spread.spread_law` | `sizeₙ = size₀ + 2n trend₀ + n² rate`. |
+| For good | `Spread.not_bounded`, `linear` | With a relative step it passes every bound, and `size / n²` tends to `rate`. |
+| On E8 | `Spread.tick_meets`, `ticks_spread` | Ticks that keep their E8 sum at each place meet both conditions. |
+
+| If this changes | What fails | Theorem |
+| --- | --- | --- |
+| Meetings act at a distance | `trend` is not kept, and two nodes can hold each other | `Spread.apart_changes`, `Space.swing_returns` |
+| Two become one | The collection is not fixed. One node has no rate | `Spread.one_has_no_rate`, `Meeting.fuse_iff` |
+| Motion goes inside, by other forward messages | `rate` is not kept | `Space.rate_can_change` |
+| The measure of space changes | The rule for a tick | `Growth.expansion_law` |
+
+This is elastic spreading in a space that does not grow. It says nothing on `Λ` or on the number of nodes. That nodes meet at one place only is a premise.
+
+## Can one node become two?
+
+| Word | What it is here |
+| --- | --- |
+| Address | A vector of E8. Nothing has to be there |
+| Root message | A step of the least cost |
+| Channel, cell | One register `X × C` of the reference machine |
+| Occupied cell | A cell that holds a value. The machine keeps their number (`NativeCarrierState.occupation_preserved`) |
+| Held record | An `AdmittedExecution`: a state, an update and a reading with six pillars. `restRecord` is one |
+| Persisting node | A held record with its reference. It is a relation already: without the hop to the reference its Protocol fails |
+
+E8 is selected by a form on differences (`Vacuum.Substrate` has a rank and a matrix, and no population). So the selection needs no filled lattice. The reference machine does: its state gives a value to each cell.
+
+| Question | Theorem | Answer |
+| --- | --- | --- |
+| One node alone? | `Replication.alone` (PersistenceMechanics) | With differences as states it has one state only. |
+| Can the machine copy? | `Birth.native_cannot_copy` | No. Each cell reads one cell. A write needs a cell that reads two. |
+| One tick into two? | `Birth.one_stays_one`, `number_kept` | No, if the sum is kept. |
+| How many at most? | `Birth.clocks_le` | As many as the ticks that the sum counts. |
+| A way to two? | `Birth.free_birth` | `rest` counts two ticks and becomes two nodes, at no cost. They are not copies of one another. |
+| A copy? | `Birth.copy_by_meeting` | Onto a node that is there. Two before, two after, one more message without a tick, and one minimum to pay. |
+| Onto nothing? | `Birth.blank_stays` | No. |
+| Price of a difference | `Birth.birth_price` | At least one minimum. |
+| What is the clean supply? | `Birth.supply_is_map` | A store of copies of the reference. It is not empty capacity. |
+| Is it needed? | `Birth.closed_world` | For exact repair at each tick, yes. To last within the Margin, no. |
+
+| Growth | Status |
+| --- | --- |
+| Possible | More nodes, up to the kept tick count. More distance, for each relative step |
+| Forced by PM | A history that does not return needs states of ever greater cost (`Growth.repeat_or_grow` in PersistenceMechanics). It does not have to be more nodes. A finite closed world returns |
+| Selected by Economy | Not more nodes: a free birth costs the same and a copy costs one minimum more. This compares message costs only |
+| Differences alone | Yes, with no new node and no payment (`Relative.apart`, `Spread.ticks_spread`) |
 
 ## The six pillars
 

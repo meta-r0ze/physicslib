@@ -14,6 +14,7 @@ import PersistenceMechanics.SelectionSymmetry
 import PersistenceMechanics.Requirements
 import PersistenceMechanics.ImpedanceMatching
 import PersistenceMechanics.ReversibleEncoding
+import PersistenceMechanics.Replication
 import PersistenceMechanics.CapacityPartitioning
 import PersistenceMechanics.Accounting
 import PersistenceMechanics.BranchPricing

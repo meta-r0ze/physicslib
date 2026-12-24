@@ -71,6 +71,7 @@ clock-ring instance is `ParticleAction.CapacityLedger`. (Compiled.)
 | --- | --- | --- |
 | CapacityPartitioning | Finite tasks/workers, work, capacities, overhead, nonnegative complete service | `feasible_iff` relates structure and conjunction forms; `no_allocation_under_overload`; `feasible_family`; `feasible_with_idle_capacity`; `capacity_of_levels`, `occupied_le_reserved`. |
 | ReversibleEncoding | A coarse description and retained metadata | `encode_injective_iff_decoder`; `fiber_card_eq` equates subtype and Finset fibre counts; `remainder_capacity`; `metadata_relabel`; `relativeEquiv` and its explicit inverse. |
+| Replication | What a second system needs | `routed_cannot_copy`: no update in which each cell reads one cell makes a copy. `write_blank`: one two-cell update does. `unknown_state`: amplitudes are copied only if equal or at a right angle. `shift_keeps_number`: a kept sum with no preferred common step keeps the number. `alone`, `born_alike` |
 | ImpedanceMatching | A specified positive-real source/load law, incident load and reserve | `reflected`, `transmitted`, `Admissible`; `transmission_formula`, `transmission_bounds`, `zero_reserve_iff`, `mismatch_within_budget`. |
 
 These are the only general definitions of these rules. E8Constants retains
