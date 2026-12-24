@@ -21,6 +21,11 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | And if nodes meet only where they are together? | Then the mean distance grows in proportion to time, whatever turns there are | `Spread.spread_law`, `ticks_spread` |
 | Do the steps settle? | Yes. After a finite time no step in space changes. From one place, none changes after the start | `Spread.settles`, `never_again` |
 | Does volume need more nodes? | No. Four nodes are enough, and their volume grows as `n³` | `Volume.volume_law` |
+| Must anything grow? | No. Two nodes at one place can exchange their labels for ever, and all rules hold | `Still.still_world`, `still_persists` |
+| What is the weakest start for growth? | Two nodes that differ in one step in space. PM permits it and does not force it | `Still.lasting_iff` |
+| Which start prefers no direction? | One that stands still, or one that opens in three dimensions. The least such frame is the tetrahedron | `Still.still_or_open`, `Seed.least_frame` |
+| Can one message open space? | Its parts can. The sum alone fixes the tetrahedron. The event that splits it is not known | `Seed.seed_opens`, `one_way` |
+| Can the growth speed up? | The mean length can bend up. It never beats proportion to time for good | `Quadratic.bend`, `length_bound` |
 | Can one node become two? | Not from one tick, and not by the known updates. A stored tick can be used up for it, once | `Birth.one_stays_one`, `native_cannot_copy`, `free_birth` |
 | Does PM force more nodes? | No. A finite closed world with enough Margin lasts for ever | `Birth.closed_world` |
 | Why is the squared step kept? | The sum of the steps is kept in E8, and an address can count each of the three kinds of tick | `StepCharge.kinds`, `kinds_kept` |
@@ -204,6 +209,53 @@ This is elastic spreading in a space that does not grow. It says nothing on `Λ`
 | Sites of a filled lattice, over time (Paper II, `CountedEvents`) | Asks for a population that E8 does not supply |
 
 Nodes can measure distance, and from it volume, with messages. They cannot count events where no node is. So the relational account is the one that can be read from inside. `Growth` changes the measure of a cell, and needs a premise beyond differences of nodes.
+
+## A world that does not grow
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| No relative step in space | `Still.still_iff` | All nodes take one tick, up to the label `cu`. |
+| What it keeps | `Still.still_keeps`, `label` | Each difference in E8, up to a multiple of `cu`. The label shows in the sector key only. |
+| All in step | `Still.in_step_fails` | The differences do not change, so Causality fails. |
+| Labels exchanged | `Still.still_world`, `still_persists` | It persists in two states and has the six roles. Nothing grows, in space or in E8. |
+| Weakest start for growth | `Still.lasting_iff` | One relative step in space. All ticks have it or none has it. |
+| Cost | `Still.cost_blind` | A difference in label and a difference in space both cost one minimum at least. |
+
+**Growth in space is permitted. It is not forced, and cost does not select it.** With no preferred direction there are two cases: still, or open in three dimensions (`Still.still_or_open`).
+
+## The seed
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| The sum fixes the picture | `Seed.forced`, `seed_opens` | A message of tick count `4`, blind to `wall` and with no part in space, comes apart into forward roots in one picture only: one to each corner of the tetrahedron. |
+| One way | `Seed.one_way` | The sum of `Volume.four` has one decomposition into forward roots. |
+| Costs | `Seed.sixteen`, `no_stage_pays` | The sum costs `12`, `14` or `20`, the parts `8`. No stage pays. |
+| From inside | `Seed.inner_seed` | A seed of cost `12` lies in the internal D₄. |
+| Six ticks | `Seed.six_seed`, `six_not_forced` | Their sum is `3 rest`, and it can open on a line too. |
+| Least frame | `Seed.least_frame` | Up to six nodes: four corners, six ends, and four corners with nodes that stand still. |
+| Volume only | `Seed.cheap_volume` | With no demand on direction, a sum of cost `8` is enough. |
+| Rate | `Seed.sum_decides` | The sum and the number of ticks decide if they part. |
+
+**Open:** the event that puts the parts on four addresses, and what holds the cost it gives off.
+
+## What the spreading law says by itself
+
+`D = I₀K − J₀²`, and `a = √I`.
+
+| On the ticks | Theorem | Between the ticks | Theorem |
+| --- | --- | --- | --- |
+| `D ≥ 0`, and it is kept | `Quadratic.spare_nonneg`, `spare_kept` | `a'' = D/a³` | `Quadratic.bend` |
+| Least size at the tick nearest to `−J₀/K` | `least_tick`, `tie`, `outward` | `H² = K/a² − D/a⁴` | `smooth_law` |
+| `a` never bends down, `a(n) ≤ a(0) + n√K` | `length_convex`, `length_bound` | `t H → 1` | `smooth_limit` |
+| `n J/I → 1` | `tick_limit` | | |
+| From one place `a(n)/a(m) = n/m` | `common_start` | | |
+
+| One factor for all distances | Theorem | Meaning |
+| --- | --- | --- |
+| In three dimensions | `Quadratic.three_open` | `D = 0`. No turn and no speeding up. |
+| In a plane | `plane_turns` | A square can turn, grow and speed up in one shape. |
+
+The sign of `J` tells in from out, so no direction bit is needed (`back_odd`). E8 can reverse the relative steps of the six axis ticks and not those of the four corners (`axis_back`, `corner_no_back`).
 
 ## Can one node become two?
 
