@@ -158,6 +158,20 @@ Light on the reference walk (`E8Action.LightShare`): directions move and a load 
 
 The number of nodes goes up at the split. The record makes them definite.
 
+## Ticks as address steps
+
+A tick is a step of the least cost that moves the clock reading by one. The reading starts again after 43. The address does not.
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| E8 counts ticks | `TickCount.forward_one`, `ticks`, `count_least` | One address of cost 14 overlaps every forward tick by 1. Its overlap is the number of ticks, without end. |
+| No way home | `TickCount.never_home`, `new_address` | A forward history never comes back to an address. Each tick puts a new one into use. |
+| Distance | `TickCount.cost_grows` | `n` ticks away costs at least `n²/14`. |
+| One refresh | `TickCount.refresh_cost`, `refresh_reached` | One message across a refresh costs at least 134, and 134 is reached. The 43 ticks cost 86. |
+| Nothing is supplied | `TickCount.symmetry_keeps` | Reflections of E8 keep every cost. |
+| The untouched message | `TickCount.still_right_angle`, `still_tips` | One minimum, with its opposite, is at a right angle to every forward tick. With any tick it is at the tipping point. |
+| Time limits parts | `TickCount.forward_parts` | If every part of a message goes forward, there is at most one part for each of its ticks. |
+
 ## The states of an empty site
 
 Empty space favours one more address in use only if an empty site has more than one state (`PersistenceMechanics.Room.one_more_site`).
@@ -186,4 +200,5 @@ Empty space favours one more address in use only if an empty site has more than 
 - Volume counts events (SCOPE, Events are counted, not named).
 - The rule at a site is linear in second differences. `E8Action.FreeFall` shows that a strong field at a site
   is then a ripple in falling names.
+- A tick is a forward step of the least cost (`E8Action.ClockRing`).
 - Energy is phase per unit time.

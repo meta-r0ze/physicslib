@@ -4,9 +4,10 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 1. **The copying rule.** A third message records a split if it gives off a copy of the end it overlaps. This keeps the sum of the steps and
    costs one minimum (`SplitRecord.record_price`). Derive from the E8 machine that such a meeting copies.
-2. **What pays when all messages are short.** A message above twice the least cost releases at least one minimum when it splits
-   (`Threshold.releases_minimum`), which is the price of one record. This stops when all messages are minima. Find whether a refresh
-   supplies more.
+2. **What pays for a tick.** A message above twice the least cost pays for its own splits (`Threshold.releases_minimum`). When all messages
+   are minima, reflections supply nothing (`TickCount.symmetry_keeps`). But each forward tick puts a new address into use
+   (`TickCount.new_address`), which costs one minimum if a tick is a message. Find whether a tick is paid for by the node, and with what.
+   Then see what the untouched message does (`TickCount.still_tips`).
 3. **Distance from addresses in use.** The new address is halfway along the message (`Splitting.midpoint`). Show how the distance
    in three directions follows from the nodes in use, and when it grows in proportion to distance.
 4. **The states of an empty site.** The reference and the clock give none (`EmptyStates`). Two parts are left: the refresh pattern
