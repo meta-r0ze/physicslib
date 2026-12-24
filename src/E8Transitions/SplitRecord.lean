@@ -14,11 +14,14 @@ own address step. That is the root event of `E8Action.SubstrateReflection`, with
 * `meet_eq`: `p` loses its part along each end. Its cost does not change and the ends do not change.
 * `odd_records`: if `p · x` is odd, `p` comes out different for each of the 7 ways. So it holds a full record.
 * `one_way_each`: then for each outcome of `p` one split is left, with two nodes at definite addresses.
+* `record_price`: the step that `p` loses is one end of the split. So `p` gives off a copy of that end. This keeps the sum of the
+  steps and costs exactly one minimum. The record is this copy.
 * `meet_twice`: a second meeting undoes the record. So the record lasts only if `p` does not come back.
 * `empty_records_nothing`: an empty site has no message, and a meeting leaves it empty. So empty space records nothing.
 
-**Premise:** a message acts on a message that it meets by the reflection in its own address step.
-**Open:** `p` changes its address step and the ends do not, so the sum of the steps is not kept. What takes up the difference is not known.
+**Premise:** a message that meets the ends gives off a copy of the end it overlaps, and so is reflected in that step.
+**A free meeting is not enough.** `E8Substrate.Threshold.narrow`, `right_angle`: if two minima meet and keep both the sum of the steps and
+the cost, then nothing changes or the two join and split again.
 -/
 
 noncomputable section
@@ -112,6 +115,21 @@ theorem odd_records (h : Hyp A) (hx : B A x x = 4) (hp : B A p p = 2) (odd : B A
   · exact .inr (pull same)
   · exact .inr (by rw [← pull same, sub_sub_cancel])
   · exact .inl (sub_right_injective (pull same))
+
+/-- **A record costs one minimum.** The step that `p` loses is one end of the split, or its opposite. So `p` comes apart into its new
+step and a copy `g` of that end. The sum of the steps is kept, and the cost goes up by exactly one minimum. -/
+theorem record_price (h : Hyp A) (hx : B A x x = 4) (hp : B A p p = 2) (odd : B A p x = 1 ∨ B A p x = -1) (ha : Half A x a) :
+    ∃ g, (g = a ∨ g = x - a ∨ g = -a ∨ g = -(x - a)) ∧ meet A a (x - a) p + g = p ∧
+      B A (meet A a (x - a) p) (meet A a (x - a) p) + B A g g = B A p p + 2 := by
+  have c := meet_cost (p := p) h ha
+  have m := meet_eq (p := p) h hx ha
+  have qa := ha.1
+  have qb := ha.2
+  rcases one_end h hx hp ha odd rfl with ⟨e1, e2⟩ | ⟨e1, e2⟩ <;> rcases odd with k | k <;> rw [e1, e2, k] at m
+  · exact ⟨a, by simp, by rw [m]; simp, by rw [c, qa]⟩
+  · exact ⟨-a, by simp, by rw [m]; simp, by rw [c, Q_neg, qa]⟩
+  · exact ⟨x - a, by simp, by rw [m]; simp, by rw [c, qb]⟩
+  · exact ⟨-(x - a), by simp, by rw [m]; simp, by rw [c, Q_neg, qb]⟩
 
 open Classical in
 /-- **One split for each outcome.** Let `p` meet a free split with `p · x` odd. For each outcome `q` of `p`, one split is

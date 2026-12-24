@@ -138,13 +138,18 @@ Light on the reference walk (`E8Action.LightShare`): directions move and a load 
 | Free | `Splitting.free_iff` | A split costs nothing exactly when the parts are at right angles. |
 | The minimum | `Splitting.minimum_whole` | A message of the least cost does not split for free. It costs at least one more minimum. |
 | Seven ways | `Splitting.class_card`, `halves_card` | Every message of twice the least cost has 14 halves, so 7 free splits. |
+| The tipping point | `Threshold.can_split`, `releases`, `releases_minimum` | Below twice the least cost a message cannot split. At it splitting is free. Above it splitting releases at least one minimum. |
+| The reason | `Threshold.full` | Read a message modulo 2. Costs `0`, `2` and `4` reach all `1 + 120 + 135 = 256` patterns. |
+| To the end | `Threshold.to_minima` | Every message comes apart into minima that together cost no more. |
+| Meetings | `Threshold.narrow`, `right_angle`, `wide` | At less than a right angle nothing changes. At a right angle two minima join and split again, in 7 ways. At more, the sum costs less. |
 | In between | `Splitting.midpoint` | The new address is halfway along the message. |
 | Alike | `Splitting.alike`, `Split.even_split` | Reflections of E8 exchange the ways. If nothing prefers one, all have the same amplitude. |
 | Entangled | `Split.split_entangled`, `local_moves_keep` | The two ends are then entangled, and moves of each end by itself keep that. |
 | Recorded | `Split.recorded_plain` | With the way recorded, two nodes are left at definite addresses. |
 | Not the reference update | `SplitRecord.only_moves` | It moves values between cells and makes no copy, so it records nothing. |
-| A meeting | `SplitRecord.meet_eq`, `meet_cost` | A third message that meets both ends is reflected in their steps. Its cost does not change. |
+| A meeting | `SplitRecord.meet_eq`, `meet_cost` | A third message that meets both ends is reflected in their steps. |
 | The record | `SplitRecord.odd_records`, `one_way_each` | If `p · x` is odd, the third message comes out different for each of the 7 ways. |
+| Its price | `SplitRecord.record_price` | The third message gives off a copy of one end. The sum of the steps is kept. The cost is exactly one minimum. |
 | Undoing it | `SplitRecord.meet_twice` | A second meeting undoes the record. |
 | Empty space | `SplitRecord.empty_records_nothing` | It has no message, so it records nothing. |
 | The end | `Split.nodes_le` | A total cost `E` gives at most `E/2` nodes. |
@@ -175,7 +180,7 @@ Empty space favours one more address in use only if an empty site has more than 
 ## Premises
 
 - A node is an address in use. Its message costs the norm of the address step.
-- A message acts on a message that it meets by the reflection in its own address step.
+- A message that meets the ends of a split gives off a copy of the end it overlaps (`SplitRecord`).
 - The start is the same at every site, or repeats on some large scale (`Region`).
 - A site has finitely many states.
 - Volume counts events (SCOPE, Events are counted, not named).
