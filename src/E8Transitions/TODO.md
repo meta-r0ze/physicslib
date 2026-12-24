@@ -23,3 +23,6 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 9. **What sets the first differences.** `Alike.alike_stays` shows an exact update cannot make them. Derive their size.
 10. **The flux of a signal.** `Redshift.echo_law` gives the distance by echo. Brightness also needs the area of a front and the count of carriers in it.
     Derive both from the update that moves the wave. That update of the links is open in `E8Action`.
+11. **A record with a place.** `Redshift` reads a clock at the place of a record. A kept mode has no place, and a packet is not kept
+    (`ParticleSubstrate.RecordMotion.wave_everywhere`, `kept_is_one_wave`). Find a kept state of two or more nodes in which their difference is
+    definite, or show how long a packet lasts.

@@ -62,6 +62,13 @@ premises of records that run on the automaton, not open pillars of the automaton
   `PairSubRecord.baryon_held_on_one`). The neutral drive and the muon toll stay open: a neutral
   record holds no electric reading, so it has nothing to pay per return.
 
+## The motion of a record
+
+- **One Hamiltonian for rest, motion and clock.** The coin `1` gives the electron's phase with the tick `1/43`, but a negative coefficient of motion
+  (`RecordMotion.electron_speed`) and a hop that is 43 times too slow for light (`record_tick`). The gap `1/43` agrees with light in one tick (`one_tick`) but is
+  not the coin. Derive which one the record has, or a coin that changes with the momentum so that `c² = 1` with a gap.
+- **A record with a place.** See E8Transitions TODO.
+
 ## Named premises (not worked unless a value needs them)
 
 The node's laws hold for every admitted update; its implementation is not open work

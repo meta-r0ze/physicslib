@@ -5,13 +5,19 @@ import E8Action.MaxwellLattice
 /-!
 # The shift of a signal between two records
 
-Two maintained records go through space with fixed steps. One sends fronts at equal steps of its own clock. The other compares their arrivals
+Two nodes go through space on paths with fixed steps. One sends fronts at equal steps of its own clock. The other compares their arrivals
 with its own clock. No substance, no factor `a` and no known law of the shift is put in.
+
+**What is exact.** `arrivals`, `family` to `echo_law` and `tick_law` are exact for paths. `tick_arrivals` is exact for words of ticks on E8.
+No theorem says that a maintained record follows such a path. `packet_speed` to `own_slow`, `front`, `stretch_eq` and `relative_only` use `E² = p² + m²` for every `p`. For the records in this
+repo that holds for long waves only (`ParticleSubstrate.RecordMotion`), and not for the electron's coin. `TickSpeeds`: with one root for each node the ratio is `1/2`, `1`
+or `2`.
 
 **Which clock.** A record that is a mode has two things that count (`ModeRecord`): its ticks and its phase.
 * The ticks are the same for every node, whatever its step (`TickCount.ticks`, `ClockRing.walk_reading`).
 * `packet_speed`: the place of a record moves at `dE/dp`. `phase_at_place`, `own_rate`: the phase read there turns at `m²/E` for each tick, not at `E`.
-  `own_slow`: so a moving record counts less, by `√(1 − u²)`. This is derived from the energy, not put in.
+  `own_slow`: so a moving record counts less, by `√(1 − u²)`. This follows from the energy `√(p² + m²)`, which is an input here.
+  The mode itself counts `E`. The phase at a moving place needs a record that has a place, and a kept mode has none.
 
 **Two fronts.** `front`: a front of a source-free wave goes one step for each tick. `arrivals`: so the ticks between two arrivals are
 `(1 − u)/(1 − v)` times the ticks between the emissions. `tick_arrivals`: the same on E8, exact, with a tick as the message.
@@ -30,7 +36,8 @@ with its own clock. No substance, no factor `a` and no known law of the shift is
 
 **Premises.** (1) The field equation is the rule that moves the wave (`TimeSign`). No update of the links on E8 is known that does this. The E8 result
 `tick_arrivals` does not need it, but there the message is a tick. (2) The place of a record is where its phase is stationary in `p`, and the fixed step
-of a node is that speed. (3) A spectral line follows the phase of its record. (4) Light and records share one speed. (5) Nodes keep their
+of a node is that speed. This needs a packet, and a packet is not kept. (3) A spectral line follows the phase of its record. (4) Light and records share one
+speed. On the root walk this fails for each record with a gap. (5) Nodes keep their
 steps. For the family: one start.
 -/
 

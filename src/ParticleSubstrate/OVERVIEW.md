@@ -114,6 +114,21 @@ sets. They are not the same state label. `no_unique_root_survivor`,
 | Scalar link | `LinkCrossing.no_scalar_repairs_directed_hop`, `domainwall_hop_map` | Common wall space; no scalar vertex defined by charges |
 | Isotropy tests | `GenerationIndex.simultaneous_isotropy`, `light_jet_isotropy_iff` | Detuning free |
 
+## How a record moves
+
+Two Hamiltonians are in use. The admitted moving record is a mode of `RecordLabels.movingHamiltonian`. The electron's coin is a state of `WilsonRoots.hamiltonian`.
+
+| Result | Lean | Scope |
+| --- | --- | --- |
+| Speeds of the moving record | `RecordMotion.speed_is_slope`, `speed_le`, `speeds_reached` | Exact. All speeds up to `√(1 + m²) − m`, and no more |
+| What it counts | `RecordMotion.execution_clock` | Exact. The phase turns at the rate `E`, least at rest |
+| Clock at a moving place | `RecordMotion.own_rate` | `m²/E` up to `κ⁴/2m`, long waves |
+| Place | `RecordMotion.wave_everywhere`, `kept_is_one_wave` | Exact. A mode has no place, and a packet is not kept |
+| Speed on the root walk | `RecordMotion.walk_speed`, `walk_speed_massless` | `c² < 1` for each coin below the Wilson point |
+| The electron's coin | `RecordMotion.electron_speed`, `electron_not_lowest`, `electron_clock` | `c² = (1 − 2√2)/9 < 0`. The state at rest is not the lowest |
+| One tick for all | `RecordMotion.one_tick`, `record_tick` | Light at one hop and `1/43` of phase for each tick need the gap `1/43`, not the coin `1` |
+| Fine lattice | `RecordMotion.speed_tendsto` | The speed of `√(p² + μ²)` in the limit |
+
 ## Typed modes and charge
 
 Spin and walls act on spacetime Sites. Type and charge act on an independent

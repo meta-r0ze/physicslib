@@ -128,7 +128,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Execution: records, interfaces, transitions (pillars applied to E8 objects) | E8Action | `Execution/` (`ModeRecord`, `RestProtocol.restRecord`, `MovingRecord.lightRecord`, `CompositeExecution`, `TransitionExecution`) |
 | Vacuum constants: couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |
 | Transfer between E8 nodes: node elimination, reference routes, wall transfer and phase, transfer rates | E8Transfer | `NodeElimination`, `ReferenceRouting`, `WallTransfer`, `WallHopPhase`, `CertainTransferRate`; modes in PersistenceMechanics `InformationTransfer` |
-| Root walk, typed modes, colour readout | ParticleSubstrate | `TypedModes`, `ColourMap`, `Values` |
+| Root walk, typed modes, colour readout | ParticleSubstrate | `TypedModes`, `ColourMap`, `RecordMotion` (speeds and clock of a moving record), `Values` |
 | Node machine, records, laws, boundary, flavour transfer | ParticleAction | `NodeInterface`, `NodeBoundary`, `NodeRecord`, `NodeLaws`, `NodeReferenceSelection`, `DensityGrain`, `Transfer.ActiveAddress`, `Transfer.FirstTransfer` |
 | Particle catalogue, labels, conservation, thresholds | ParticleAction | `Catalogue`, `CatalogueSelection`, `Values` |
 | Fermion masses (Tier Ladder rows) | ParticleConstants | `RowTemplate.row`, `Values` (`muon`, `tau`, quark ratios). The only mass definition. |
@@ -140,7 +140,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Hadron decays (species ledger, channel class, neutron, pion, kaon widths and lifetimes) | HadronTransitions | `Particle.mass`, `ChannelClass`, `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
 | Transfer between hadrons (none yet) | HadronTransfer | — |
 | Nuclei, atoms, system ladder | PMAtoms | `System`, `SystemTower`, `Values` |
-| Growth of the substrate: expansion law, `Λ`, dilution, shares and eras, storage | E8Transitions | `Growth`, `Alike`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Differences`, `Fill`, `Stretch`, `Split`, `SplitRecord`, `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space` |
+| Growth of the substrate: expansion law, `Λ`, dilution, shares and eras, storage | E8Transitions | `Growth`, `Alike`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Differences`, `Fill`, `Stretch`, `Split`, `SplitRecord`, `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `TwoAccounts`, `Redshift`, `TickSpeeds` |
 | What fills the universe: dark count, equality, baryon excess | PMCosmology | `Composition`, `Primordial` |
 | Experimental values and comparisons | `tools/e8p` | never in `src/` |
 

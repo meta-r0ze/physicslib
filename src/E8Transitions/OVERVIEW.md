@@ -16,7 +16,7 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | How fast can space grow? | By at most two hops for each tick. So never faster than in proportion to time for good | `Space.spread`, `no_faster` |
 | Who pays? | Nobody. The steps cost the same at every tick | `Relative.ticks_part` |
 | Is that the growth of the expansion law? | No. One is motion in a space that does not grow. The other is a change of the measure of space | `TwoAccounts.one_event`, `curvature_differs` |
-| What does a signal between two such nodes show? | A ratio of clocks that depends on their relative motion only, and does not change with time | `Redshift.relative_only`, `no_drift` |
+| What does a signal between two such nodes show? | For long waves, a ratio of clocks that depends on their relative motion only, and does not change with time. For one root each, `1/2`, `1` or `2` | `Redshift.relative_only`, `no_drift`, `TickSpeeds.single_ratios` |
 | Can a meeting stop it? | A meeting of two ticks keeps the size of the relative step. It can turn it, so the distance can shrink | `Meeting.kept_rate`, `Space.rate_kept`, `swing_returns` |
 | Can two nodes stay together? | Yes, if they join. This gives back one minimum and needs a step across both D₄s | `Meeting.fuse_iff`, `fuse_needs_bridge` |
 | Can exact, alike empty space pick a place to act? | No | `Alike.no_single_place` |
@@ -80,7 +80,7 @@ They are two systems.
 
 ## The shift of a signal
 
-Two records keep their steps. One sends fronts at equal steps of its own clock. The other counts them with its own clock. `K` is the ratio of the
+Two nodes keep their steps. One sends fronts at equal steps of its own clock. The other counts them with its own clock. `K` is the ratio of the
 time between arrivals to the time between emissions.
 
 | Result | Theorem | Meaning |
@@ -94,7 +94,23 @@ time between arrivals to the time between emissions.
 | One start | `Redshift.family`, `no_drift`, `intervals` | Each pair has one `K` for all time, and every duration is stretched by it. |
 | Shift and distance | `Redshift.echo_law` | Distance by echo is `(1 − 1/K²)/2` of the receiver's time. |
 | The rival law | `Redshift.tick_law` | With tick counts as clocks and the receiver at rest it is `1 − 1/K`, and `K < 2`. |
+| One root each | `TickSpeeds.speeds`, `one_hop_iff`, `single_ratios` | Two of the 22 ticks stand still in space, eight go `√3/2` of a hop, twelve go one hop. Only the twelve can be light. The ratio is `1/2`, `1` or `2`. |
+| Two slow roots | `TickSpeeds.slow_no_shift` | Nodes of one root that can both keep time show no shift. |
+| Words of ticks | `TickSpeeds.word_speeds` | Along an axis the mean speeds are the rational numbers from `−1` to `1`. |
 | Motion or stretch | `Redshift.as_stretch` | `Waves` gives the same `K` if the factor is own time. The shift does not tell them apart. |
+
+### What is exact
+
+| Status | Theorems |
+| --- | --- |
+| Exact for E8 roots and words of ticks | `tick_arrivals`, `tick_clock_sees_rest`, all of `TickSpeeds` |
+| Exact for paths, with no claim that a record follows one | `arrivals`, `own_sq`, `own_pos`, `family`, `no_drift`, `intervals`, `meets_back`, `echo_law`, `tick_law` |
+| Exact algebra of `E² = p² + m²`, so long waves only for the records in this repo | `packet_speed`, `own_rate`, `own_slow`, `phase_at_place`, `speed_lt`, `stretch_eq`, `relative_only`, `in_step_none` |
+| On the premise that the field equation moves the wave | `front`, and with it each reading of the above as a shift of light |
+| On the premise of a kept step label | `as_stretch` |
+
+No theorem in `Redshift` is exact for a maintained record. `ParticleSubstrate.RecordMotion` says how such a record moves: it is a mode with no place, it counts `E`, and
+its speeds end below one.
 
 ## Meetings
 
