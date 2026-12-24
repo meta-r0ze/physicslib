@@ -5,9 +5,8 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 1. **Which nodes meet, and whether those that can join do.** Two steps can join if they overlap by `-1` (`Meeting.fuse_iff`). Derive from the E8
    machine when two nodes meet, and which of the allowed outcomes happens. No update that joins or splits messages is known
    (`SplitRecord.only_moves`).
-2. **The seed.** Lasting growth needs one relative step in space at the start (`Still.lasting_iff`). PM permits a world without it (`Still.still_world`). With no preferred direction the least growing start is the tetrahedron (`Seed.least_frame`), and the sum of its ticks fixes it (`Seed.seed_opens`). So the question is one message and not four steps. Derive
-   whether such a message is admitted on one node, and which event of E8 takes one occupied address to four whose steps add up to the seed (the opening, `Release`). The cost `12 − 8` is no bill, so it need not be paid to anybody. If the opening leaves
-   a rest with no clock, or a part that is not a root, the tetrahedron is not forced (`Release.line_tree`).
+2. **The seed.** Lasting growth needs one relative step in space at the start (`Still.lasting_iff`). PM permits a world without it (`Still.still_world`). With no preferred direction the least growing start is the tetrahedron (`Seed.least_frame`). Only a seed of cost `20` can open to it without a choice (`Opening.needs_dear`, `dear_opens`). Its ticks are four
+   carriers of one spinor class. Derive the routing by which each goes along its own place (`Opening.own_step`), or derive the program with which the vector class does it (`E8Action.SiteSeparation.four_places`). Then show that the start holds these four channels at one site. The cost `20 − 8` is no bill (`Release.same_bill`).
 3. **Meetings at one place.** If nodes change their steps only where they are together, they spread for good and their steps settle (`Spread.ticks_spread`, `settles`). A range of one relative step is enough to hold two nodes (`Space.swing_returns`). Derive from the E8 machine whether a meeting needs one
    place. A lasting bound state needs a range, a join or another message than a tick.
 4. **The value of `Λ`.** Nothing here gives a constant rate, and a finite collection cannot (`Space.no_faster`). It needs more nodes or a measure of
@@ -27,5 +26,5 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 11. **A record with a place.** `Redshift` reads a clock at the place of a record. A kept mode has no place, and a packet is not kept
     (`ParticleSubstrate.RecordMotion.wave_everywhere`, `kept_is_one_wave`). Find a kept state of two or more nodes in which their difference is
     definite, or show how long a packet lasts.
-12. **An event on two addresses.** The root event copies inside one address (`Reproduction.root_writes`). The meeting of `SplitRecord` acts on two and is a premise. Derive an event of E8 on two nodes, and who pays its one minimum. Growth of distance and volume does not need it.
+12. **An event on two addresses.** The number of occupied sites is not kept, so channels of one site can part (`E8Action.SiteSeparation`). The root event copies inside one address (`Reproduction.root_writes`). The meeting of `SplitRecord` acts on two and is a premise. Derive an event of E8 on two nodes, and who pays its one minimum. Growth of distance and volume does not need it.
 13. **A second node that keeps itself.** `Birth` and `Reproduction` count messages, clocks and costs. They do not build two admitted executions from one. What the new node needs is an address, a tick of its own and a relation to a reference. Derive whether a birth keeps the sum of the ticks. PM does not ask for it.

@@ -42,9 +42,9 @@ A reflection in a silent root is another thing. It is an operation, it is its ow
 
 **The event.**
 * One node can have the seed as its displacement: it takes the four ticks in turn. It is then at the end of the path, and there is one node. `not_one_tick`: it cannot take the seed as one tick.
-* `stays_whole`: no reflection of E8, and no word of them, turns the seed into a tick or into a blank. `seed_kept`: no number of reference updates takes the seed off its cell.
+* `stays_whole`: no reflection of E8, and no word of them, turns the seed into a tick or into a blank. `seed_kept`: a seed that is held as one value stays one value in one cell, for any number of reference updates. This counts cells and not sites. Values in more than one cell of a site can part (`E8Action.SiteSeparation`).
 * A meeting of ticks keeps their number (`Birth.number_kept`), so it does not make four from one.
-* **Missing: an opening.** One update of E8 with one occupied address before it and four after it, whose steps add up to the seed. If it is complete, the parent has nothing left: the rest is zero.
+* **Missing: an opening.** One update of E8 with one occupied address before it and four after it, whose steps add up to the seed. `E8Transitions.Opening` says which seeds can open without a choice, and which routing would do it. If it is complete, the parent has nothing left: the rest is zero.
 
 The search over all trees with four ticks and two silent roots is numerical (`tools/seed_trees.py`): 66 choices have the rest zero, and all of them are the tetrahedron. The others give a line, a plane or a volume.
 -/
@@ -332,7 +332,7 @@ theorem stays_whole (w : List V) (hw : ∀ r ∈ w, pairing r r = 2) : w.foldr (
   · rw [h, show pairing (0 : V) 0 = 0 by decide +kernel] at k
     norm_num at k
 
-/-- **The reference update keeps the seed on one cell.** The number of cells that hold it does not change. -/
+/-- **The reference update does not split a value.** The number of cells that hold the seed does not change. The cell can be at another site. -/
 theorem seed_kept {X : Type*} [Fintype X] [DecidableEq X] (o : X) (e : Equiv.Perm X) (s : E8Action.NativeCarrierState.Config X V) (n : ℕ) :
     (∑ q, if (E8Action.NativeCarrierState.tick o e)^[n] s q = seed then 1 else 0) = ∑ q, if s q = seed then 1 else 0 := SplitRecord.only_moves o e s seed n
 

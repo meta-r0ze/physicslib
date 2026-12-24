@@ -33,7 +33,7 @@ A seed is one message whose parts are the first ticks of a collection. Four tick
 **The total step also fixes the rate.** `sum_decides`: the rate of parting of any ticks is read from their sum and their number. So a message is a seed of growth or not before it splits.
 
 **What has to happen.** This is arithmetic of one message. It is not an event.
-* The machine that is known moves values and does not split one (`SplitRecord.only_moves`, `Birth.native_cannot_copy`). The operation needed: one address becomes four, or two and then two each.
+* The machine that is known moves values between cells and does not split one (`SplitRecord.only_moves`, `Birth.native_cannot_copy`). It can bring values that are in different cells of one site to different sites (`E8Action.SiteSeparation`). The operation needed: one address becomes four, or two and then two each.
 * A meeting cannot make the frame from other ticks. It keeps the number that goes to each corner, by `forced`. So the seed is made before, or at the start.
 * One node can take the four ticks one after the other. Then the sum is the end of its path, and there is no frame.
 * A message with a tick count of `4` that is held and has not split is a node with more than one tick for each tick. That such a node is admitted is not derived. No bill shows a cost that is given off (`Release.same_bill`).

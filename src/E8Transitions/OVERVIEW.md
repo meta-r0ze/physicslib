@@ -24,7 +24,7 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | Must anything grow? | No. Two nodes at one place can exchange their labels for ever, and all rules hold | `Still.still_world`, `still_persists` |
 | What is the weakest start for growth? | Two nodes that differ in one step in space. PM permits it and does not force it | `Still.lasting_iff` |
 | Which start prefers no direction? | One that stands still, or one that opens in three dimensions. The least such frame is the tetrahedron | `Still.still_or_open`, `Seed.least_frame` |
-| Can one message open space? | Its parts can. The sum alone fixes the tetrahedron. The event that splits it is not known | `Seed.seed_opens`, `one_way` |
+| Can one message open space? | Its parts can. The sum alone fixes the tetrahedron. Only a seed of cost `20` can open without a choice. The routing that does it is not derived | `Seed.seed_opens`, `Opening.needs_dear`, `dear_opens` |
 | Can the growth speed up? | The mean length can bend up. It never beats proportion to time for good | `Quadratic.bend`, `length_bound` |
 | Can one node become two? | Not from one tick, and not by the known updates. A stored tick can be used up for it, once | `Birth.one_stays_one`, `native_cannot_copy`, `free_birth` |
 | Does PM force more nodes? | No. A finite closed world with enough Margin lasts for ever | `Birth.closed_world` |
@@ -250,9 +250,31 @@ The seed `X = (0,1,0,2,3,0,0,0)` costs `12`. Its four ticks cost `8`.
 | What does force it? | The premise that all that carries a part of the sum is a node that takes one forward root. A clock alone is not enough | `residue_no_node`, `all_clocks_open`, `clock_not_enough` |
 | Is the `4` work? | No. It is the overlap of the ticks. One node in turn and four nodes side by side pay the same bill | `cross_terms`, `same_bill` |
 | Are silent operations needed? | Only if the quadratic cost is kept exactly. PM does not ask for it | `balance_needs_silent`, `pm_permits_loss` |
-| Does a known update open the seed? | No | `stays_whole`, `seed_kept` |
+| Does a known update split the seed as one value? | No | `stays_whole`, `seed_kept` |
 
-**Open:** the opening. One occupied address before, four after, and the steps add up to the seed.
+### Can it open without a choice?
+
+| Question | Answer | Theorem |
+| --- | --- | --- |
+| How many labelled frames has a seed? | Cost `12`: six. Cost `14`: four. Cost `20`: one | `Opening.counted` |
+| Which frames do all slice reflections keep? | Those with one label, so those of cost `20` | `same_label_iff` |
+| Can the seed of cost `12` open by a symmetric rule to one frame? | No, in no symmetric background | `cheap_cannot`, `needs_dear` |
+| Can a seed of cost `20`? | Yes. It has one way, and it is symmetric | `dear_opens`, `Seed.one_way` |
+| And with two silent roots? | Two symmetric sets, one for each label. They have no right-angle tree, and the reflection in `cu` exchanges them | `only_two`, `no_right_angle`, `clock_swaps` |
+| What does Closure give for the six? | Equal shares. It does not say if they are amplitudes or chances | `equal_amplitude`, `equal_chance` |
+
+### Can the machine part four channels?
+
+The kept number is the number of occupied **cells** (a site and a label). The number of occupied **sites** is not kept.
+
+| Update | Sites from one site | Theorem |
+| --- | --- | --- |
+| One reference tick | Two for a live and a record channel, three at most | `E8Action.SiteSeparation.ring_separates`, `three_reached` |
+| Any word of ticks | Three at most | `together`, `at_most_three` |
+| Three ticks with root events between | Four, at any four places with the sum zero | `four_places`, `tetrahedron_reached` |
+| A packet hop | One | `packet_together` |
+
+The four ticks of a seed of cost `20` are four carriers of one spinor class, at right angles (`Opening.channel`, `one_register`). The label-dependent routing of the machine is for the vector class. **Open:** the routing by which each spinor carrier goes along its own place (`Opening.own_step`), or a derived program for the vector class. And what makes a parted channel a record that lasts.
 
 ## What the spreading law says by itself
 
