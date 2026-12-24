@@ -2,6 +2,13 @@
 
 Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n = ln a`.
 
+## Alike at every site
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| Alike stays alike | `Alike.alike_stays` | An update that is the same everywhere keeps a state that is the same everywhere. |
+| One clock, one length | `Alike.alike_form` | Lattice steps, flips and swaps leave one clock factor, one length factor and nothing off the diagonal. |
+
 ## Growth
 
 | Result | Theorem | Meaning |
@@ -9,6 +16,7 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | Curvature of growth | `Growth.einstein_growing` | A flat space stretched by `a` has `G⁰₀ = −3H²` and `Gⁱᵢ = −(2a''/a + H²)`. |
 | Rule for the rate | `Growth.traceFree_growing` | Counted events fix only the change of the rate: `H' = −(ρ + p)/2`. |
 | Expansion law | `Growth.expansion_law` | With a conserved load, `3H² = ρ + Λ`. `Λ` is one constant for all time. |
+| Price of the vacuum | `Growth.vacuum_price_drops` | A constant price per cell drops out of the rule. It cannot set `Λ`. |
 | Empty substrate | `Growth.empty_rate` | With no load the rate does not change. |
 | Speeding up | `Growth.speeds_up_iff`, `Growth.balanced_iff` | Growth speeds up when `Λ` holds more than 1/3 of the budget. It coasts at exactly 1/3. |
 | Count in a cell | `Growth.count_kept_iff` | A cell keeps its number of events only if a tick is worth `1/a³` as much time. |
@@ -21,27 +29,45 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | --- | --- | --- |
 | Conservation | `Continuity.matter_continuity` | A kept count has density `N/a³` and obeys `aρ' + 3ρ = 0`. |
 | Pressure | `Continuity.matter_w`, `radiation_w`, `vacuum_w` | Matter, light and a constant part have `w = 0`, `1/3`, `−1`. |
+| A wave keeps its step label | `Waves.label_kept` | The step count of a wave does not change as space grows. |
+| Phase rate | `Waves.onShell_iff` | The phase turns at `√(m² + (k/a)²)`. |
+| Light and rest | `Waves.light_density`, `rest_density` | Light has density `Nk/a⁴`. A carrier at rest has `Nm/a³`. |
+| Between them | `Waves.carrier_pressure`, `pressure_bounds` | The pressure is between `0` and `ρ/3`. |
 | Thinning rates | `Shares.matter_thins`, `light_thins` | Matter thins as `e^{−3n}`. Light thins as `e^{−4n}`. |
 | Logistic law | `Shares.share_logistic` | A share obeys `x' = (n₂ − n₁) x (1 − x)`. The rates are whole numbers. |
 | One doubling | `Shares.doubling` | A constant part goes from share `x` to `8x/(1 + 7x)`. There is no chaos. |
 | Eras | `Shares.slowest_wins` | The slowest-thinning part takes over. This is PM's selection principle. |
 | Life of the substrate | `Shares.life` | Matter with a constant part gives the share `tanh²(3ht/2)`. |
 
-## Storage
+## Repeat or grow
 
 | Result | Theorem | Meaning |
 | --- | --- | --- |
+| Two histories only | `Record.repeat_or_grow` | Under PM's three requirements a history returns to its start, or its cost passes every bound. |
+| Finite substrate | `Record.finite_repeats` | With finitely many states it returns. |
+| Age | `Record.age_grows` | A system that can tell its age grows. |
+| Exact repair forever | `Record.sites_used` | Repair against every disturbance uses one new site each tick: `t` sites after `t` ticks. |
+| Full lattice | `Record.no_free_site` | If every site holds a record, the next record needs a new site. |
+| Steady record | `Record.steady_rate_iff` | Each event leaves the same new volume `c` exactly when `H = c/3`. That is a constant `Λ = c²/3`. |
 | Full register | `Capacity.no_fresh_label_at_saturation`, `new_input_needs_extra_capacity` | A full register cannot take a new independent input and stay reversible. |
 | Kept history | `Capacity.retained_history_capacity`, `retained_binary_history_cells` | `m` starting bits and one new bit per tick for `t` ticks need at least `m + t` cells. |
 | Information adds | `Capacity.information_adds` | Independent cells add their information. |
 
+The update never takes in anything new. PM therefore does not force growth. It forces a choice: the
+vacuum repeats exactly, or it grows without bound.
+
+## Differences between places
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| Growth of a difference | `Differences.difference_growth` | `δ'' + 2Hδ' = (ρ/2) δ`, for a round patch with the same count and the same `Λ`. |
+| Matter era | `Differences.grows_with_size` | `δ` grows in step with `a`. |
+| Dark-energy era | `Differences.frozen` | `a²δ'` is fixed, so `δ` stops growing. |
+
 ## Premises
 
-The [SCOPE](../../SCOPE.md#named-premises) rows are:
-
-- Events are counted, not named (gravity). It is used here in a strong field.
-- Every site is alike.
-- How each part thins.
-
-`Λ` has no derived value. `steady_record` shows what a steady record would do. No module proves that the
-substrate keeps one; that is the first open item in the [TODO](TODO.md).
+- The start is the same at every site.
+- Volume counts events (SCOPE, Events are counted, not named).
+- The rule at a site is linear in second differences. `E8Action.FreeFall` shows that a strong field at a site
+  is then a ripple in falling names.
+- Energy is phase per unit time.

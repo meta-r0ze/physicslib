@@ -1,7 +1,11 @@
+import E8Transitions.Alike
 import E8Transitions.Growth
 import E8Transitions.Continuity
+import E8Transitions.Waves
 import E8Transitions.Shares
 import E8Transitions.Capacity
+import E8Transitions.Record
+import E8Transitions.Differences
 
 /-! E8Transitions: how the substrate as a whole changes. Particles and hadrons decay. The vacuum has
 nothing cheaper to decay to, so its transition is growth. -/

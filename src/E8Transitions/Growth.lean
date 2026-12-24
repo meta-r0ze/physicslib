@@ -10,6 +10,7 @@ gives gravity's rule: events are counted, not named. This module applies it to `
 * `traceFree_growing`: the rule fixes only how the rate `H = a'/a` changes, `H' = -(ρ + p)/2`.
 * `expansion_law`: with a conserved load that is `3H² = ρ + Λ`, with one constant `Λ` for all time.
   Dark energy is the constant the count leaves free.
+* `vacuum_price_drops`: a constant price of the vacuum does not enter the rule, so it cannot set `Λ`.
 * `empty_rate`: with no load the rate never changes.
 * `speeds_up_iff`, `balanced_iff`: growth speeds up once `Λ` holds more than a third of the budget,
   and coasts at exactly a third.
@@ -17,8 +18,8 @@ gives gravity's rule: events are counted, not named. This module applies it to `
 * `volume_per_tick`, `steady_record`: in those ticks each tick adds the volume `3H`. So a record that grows by
   the same amount every tick is exactly a constant `Λ`.
 
-Units `8πG = 1`. **Premises:** every site alike; the trace-free equation in a strong field (SCOPE, Events
-are counted, not named). The value of `Λ` and the source of new events are open (TODO).
+Units `8πG = 1`. **Premises:** the start is alike at every site (`Alike` gives the metric below); the rule at a site
+is linear in second differences (`E8Action.FreeFall`). The value of `Λ` is open (TODO).
 -/
 
 noncomputable section
@@ -145,6 +146,14 @@ theorem traceFree_growing {a a₁ : ℝ → ℝ} {a₂ ρ p : ℝ} {x : Point} (
     fin_cases i <;> fin_cases j <;> simp
     · linear_combination (3/2 : ℝ) * H
     all_goals linear_combination (-1/2 : ℝ) * H
+
+/-- **A price of the vacuum drops out.** A constant `v` added to the density, with the pressure `-v` that keeps it
+constant, leaves the trace-free load unchanged. So no price per cell sets `Λ`. -/
+theorem vacuum_price_drops (ρ p v : ℝ) (i j : Fin 4) :
+    restLoad (ρ + v) (p - v) i j - (if i = j then (∑ k, restLoad (ρ + v) (p - v) k k) / 4 else 0) =
+      restLoad ρ p i j - (if i = j then (∑ k, restLoad ρ p k k) / 4 else 0) := by
+  simp only [restLoad, Fin.sum_univ_four]
+  fin_cases i <;> fin_cases j <;> simp <;> ring
 
 /-- **Dark energy is what the count leaves free.** If the rate obeys the trace-free equation and the load is
 conserved, then `3H² = ρ + Λ` with one constant `Λ` for all time. -/

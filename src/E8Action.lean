@@ -324,6 +324,7 @@ import E8Action.CapacityMetric
 import E8Action.TimeSign
 import E8Action.LinearGravity
 import E8Action.CountedEvents
+import E8Action.FreeFall
 import E8Action.DiscreteCausal
 import E8Action.ResponseLaw
 import E8Action.CoulombKernel
