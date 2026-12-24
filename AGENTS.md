@@ -140,7 +140,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Hadron decays (species ledger, channel class, neutron, pion, kaon widths and lifetimes) | HadronTransitions | `Particle.mass`, `ChannelClass`, `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
 | Transfer between hadrons (none yet) | HadronTransfer | — |
 | Nuclei, atoms, system ladder | PMAtoms | `System`, `SystemTower`, `Values` |
-| Growth of the substrate: expansion law, `Λ`, dilution, shares and eras, storage | E8Transitions | `Growth`, `Alike`, `Continuity`, `Waves`, `Shares`, `Record`, `Region`, `Capacity`, `Differences`, `Smallest`, `Turn`, `Stretch` |
+| Growth of the substrate: expansion law, `Λ`, dilution, shares and eras, storage | E8Transitions | `Growth`, `Alike`, `Continuity`, `Waves`, `Shares`, `Record`, `Region`, `Capacity`, `Differences`, `Smallest`, `Fill`, `Knit`, `Stretch` |
 | What fills the universe: dark count, equality, baryon excess | PMCosmology | `Composition`, `Primordial` |
 | Experimental values and comparisons | `tools/e8p` | never in `src/` |
 

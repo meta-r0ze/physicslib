@@ -8,26 +8,26 @@ A history that never returns is unbounded in both directions of time and has a s
 (`PersistenceMechanics.Growth.both_ends`, `orbit_minimum`). The smooth law has no such state.
 
 * `no_turn`: with some load and unbounded size in both directions, the flat law `3H² = N/a³ + Λ` cannot hold
-  at every time.
+  at every time, whatever a tick is worth.
 * `turn_needs_bend`: with a bend term `-3k/a²` a turn needs `3k/a² = ρ + Λ`, so `k > 0`. `Alike.alike_form`
   gives flat slices, so an alike world has `k = 0`.
 * `turn_needs_lambda`: even then the turn is a smallest size only if `ρ ≤ 2Λ`. Such a world was never dense.
 * `room`: a load `N` on sites that hold at most `ν` each needs `N/ν` sites. So a region has a least size, and
   it is reached with every site full. There the clock stops (`Region.full_stops`).
 
-So the smooth law, read in lattice ticks, fails before the smallest state. `Turn` reads it on the clock of a
-loaded site instead.
+So the smooth law fails before the smallest state. Slow clocks do not help: `no_turn` holds for every clock. What the
+lattice does there is open (TODO).
 -/
 
 noncomputable section
 namespace E8Transitions.Smallest
 open Filter Topology
 
-/-- **The flat law has no smallest state.** -/
+/-- **The flat law has no smallest state, on any clock.** `clock t` is what a tick is worth at `t`. -/
 theorem no_turn {a a₁ : ℝ → ℝ} {N Λ : ℝ} (hN : 0 < N) (pos : ∀ t, 0 < a t)
     (ha : ∀ t, HasDerivAt a (a₁ t) t) (future : Tendsto a atTop atTop) (past : Tendsto a atBot atTop)
-    (law : ∀ t, 3 * (a₁ t / a t) ^ 2 = N / a t ^ 3 + Λ) : False := by
-  have hΛ : 0 ≤ Λ := Region.lambda_nonneg future (.of_forall law)
+    {clock : ℝ → ℝ} (law : ∀ t, 3 * (a₁ t / (clock t * a t)) ^ 2 = N / a t ^ 3 + Λ) : False := by
+  have hΛ : 0 ≤ Λ := Region.lambda_nonneg (H := fun t => a₁ t / (clock t * a t)) future (.of_forall law)
   have hc : Continuous a := continuous_iff_continuousAt.2 fun t => (ha t).continuousAt
   have big : Tendsto a (cocompact ℝ) atTop := by
     rw [cocompact_eq_atBot_atTop]; exact past.sup future

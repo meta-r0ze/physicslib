@@ -98,21 +98,27 @@ letters. They give no frequency of permanent vacuum records.
 | Clash | `Smallest.no_turn` | The flat law cannot hold for all time if size is unbounded in both directions and there is any load. |
 | Way out by bending | `Smallest.turn_needs_bend`, `turn_needs_lambda` | A turn needs bent slices, and then `ρ ≤ 2Λ` there. An alike world is flat (`Alike.alike_form`). |
 | Way out by a first state | `Requirements.PMRequirements.causality` | Every state has a predecessor. A first state would be a boundary condition from outside, which Closure forbids. |
-| What is left | `Smallest.room`, `Region.full_stops` | A load needs at least `N/ν` sites. At that size every site is full and has no clock. The smooth law, read in ticks, fails before it. |
+| What is left | `Smallest.room`, `Region.full_stops` | A load needs at least `N/ν` sites. At that size every site is full and has no clock. The smooth law fails before it, on any clock. |
 
-## The turn
+## When new sites are needed
 
-A site's clock runs at `√(1 − K/ν)` of a free one. The smooth law holds on the site's own clock. These rows read it
-in lattice ticks. `v` is the size, with `v = 1` when every site is full. `ρ_c` is the density there.
+An alike region has one clock factor `N` and one length factor `b`. The count (`N b³ = 1`) and the light rule
+(`N = f b`, with `f = 1 − K/ν` the free share) fix both.
 
 | Result | Theorem | Meaning |
 | --- | --- | --- |
-| Law in ticks | `Turn.tick_rate` | `3H² = (ρ + Λ)(1 − K/ν)`. The rate is zero at the full state. |
-| Smooth law returns | `Turn.thin` | At low load the factor goes to 1. |
-| Turn without `Λ` | `Turn.turn_dust` | `v = 1 + (3/4) ρ_c t²` at every tick. |
-| Turn with `Λ` | `Turn.turn` | `v` is a `cosh`. It has a smallest size and is the same in both directions of time. |
-| Whole-number rule | `Turn.knit_bijective`, `knit_run` | Each tick adds `k` more sites than the last. This is `turn_dust` in whole numbers, and it is reversible. |
-| Whole linear rules | `Turn.whole_rate` | They do not grow by a factor, or they grow by more than 5/2 per tick. A small `Λ` cannot come from one. |
+| Clock and length | `Fill.clock_and_length` | `b⁴ f = 1` and `N⁴ = f³`. The clock is `f^(3/4)`. A round load has `√f`, because it stretches one direction only. |
+| A stretch uses capacity | `Fill.stretch_fills` | `K/ν = 1 − 1/b⁴`. No matter is needed. |
+| One doubling | `Fill.one_doubling`, `stretch_limit` | A stretch by two uses 15 of 16 channels. A site cannot stretch more and keep its clock. |
+| Sites follow volume | `Fill.sites_follow_volume` | A region of volume `V` has between `V/8` and `V` sites. Growth without bound needs new sites. |
+| Events are volume | `Fill.events_are_volume` | A region has `V` events per unit of its own time, for every number of sites. New sites add no events. |
+
+## Whole-number rules
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| Knitting | `Knit.knit_bijective`, `knit_run` | Each tick adds `k` more sites than the last. It is reversible and turns at a smallest size. Allowed, not derived. |
+| Whole linear rules | `Knit.whole_rate` | They do not grow by a factor, or they grow by more than 5/2 per tick. |
 
 ## Even stretching
 
