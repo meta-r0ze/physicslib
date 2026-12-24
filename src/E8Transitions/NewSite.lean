@@ -69,6 +69,22 @@ theorem share_iff_equal_prior (S : ℝ) (p : Fin 2 → ℝ) (hp : ∀ i, 0 < p i
     field_simp
     ring
 
+/-- **Unequal priors only shift the cost.** If adding is offered `p₁/p₀` times as often as staying, the share is that of the
+cost `S - log (p₁/p₀)`. So the form of the share does not depend on the priors, as long as adding is offered at all. -/
+theorem prior_shifts_cost (S : ℝ) (p : Fin 2 → ℝ) (hp : ∀ i, 0 < p i) :
+    Selection.survivor p 1 ![0, S] 1 = share (S - log (p 1 / p 0)) := by
+  have h0 := hp 0
+  have h1 := hp 1
+  rw [share_eq, exp_sub, exp_log (div_pos h1 h0)]
+  simp only [Selection.survivor, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, neg_mul, one_mul,
+    neg_zero, exp_zero, exp_neg]
+  have := exp_pos S
+  field_simp
+
+/-- Adding that is never offered never happens, at any cost. -/
+theorem no_offer (S : ℝ) (p : Fin 2 → ℝ) (h : p 1 = 0) : Selection.survivor p 1 ![0, S] 1 = 0 := by
+  simp [Selection.survivor, h]
+
 /-- The clock converts a supplied trial frequency. One expected yield
 per tick and the same yield per refresh are different rates. -/
 theorem exposure_gap (S : ℝ) :

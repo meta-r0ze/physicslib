@@ -35,6 +35,8 @@ A growing system persists and has the six roles, if its region may grow with it 
 - `NewSite.share_iff_equal_prior` gives exactly when the two-history survivor share is
   1/(1+exp S). `share_pos` is conditional on offering both alternatives. `toll_of_share`
   inverts only that model. A survivor distribution alone supplies no repeated trials.
+- `NewSite.prior_shifts_cost` absorbs unequal priors into the cost: `S` becomes `S − log (p₁/p₀)`. `no_offer`: with no offer
+  there is no share at any cost. So the open question is whether a site write is offered at all, and how often.
 - `NewSite.exposure_gap` distinguishes one trial per root update from one per refresh.
   `Insert.side_insert` doubles every side together. In three dimensions the volume
   multiplier is eight, so its yield differs from a single local addition.
