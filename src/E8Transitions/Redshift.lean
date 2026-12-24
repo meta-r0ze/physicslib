@@ -34,7 +34,8 @@ or `2`.
 * `as_stretch`: `Waves` with a kept step label gives the same `K`, if the factor is own time (`TwoAccounts.own_clocks`). So the shift does not
   tell motion from stretch.
 
-**Premises.** (1) The field equation is the rule that moves the wave (`TimeSign`). No update of the links on E8 is known that does this. The E8 result
+**Premises.** (1) The field equation is the rule that moves the wave (`TimeSign`). No update of the links on E8 is known that does this: `TriangleTime.no_weight` excludes the triangle
+action with a sign for time, and in the smallest rule with a rate light goes less than half a hop for each update (`LinkRate.slow`), not one. The E8 result
 `tick_arrivals` does not need it, but there the message is a tick. (2) The place of a record is where its phase is stationary in `p`, and the fixed step
 of a node is that speed. This needs a packet, and a packet is not kept. (3) A spectral line follows the phase of its record. (4) Light and records share one
 speed. On the root walk this fails for each record with a gap. (5) Nodes keep their

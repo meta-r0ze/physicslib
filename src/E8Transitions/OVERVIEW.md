@@ -328,7 +328,7 @@ The two-minimum equal-input meeting has only the original two minimum outputs.
 
 - The distance in space is what the slice roots of the clock-aligned D₄ see (`Space`).
 - A record is where its phase is stationary, its fixed step is that speed, and a spectral line follows its phase (`Redshift`).
-- The field equation is the rule that moves a wave (`Redshift.front`; `E8Action.TimeSign`).
+- The field equation is the rule that moves a wave, one hop for each tick (`Redshift.front`; `E8Action.TimeSign`). `E8Action.TriangleTime` and `LinkRate` do not give it.
 - Only differences are states. A step costs its norm. Nodes keep their steps between meetings (`Relative`).
 - A meeting keeps the sum of the steps. Two nodes that join count as one (`Meeting`).
 - A third message that meets a split falls in step with the end it overlaps (`SplitRecord`).
