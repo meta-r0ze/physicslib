@@ -67,10 +67,11 @@ premises of records that run on the automaton, not open pillars of the automaton
 - **One pass of the walk.** With one hop for each tick, a pass at each tick is excluded (`PassReach`). A refresh has at most three passes, and one if each factor is registered. Open: which count, and what argument each pass has. The readings
   that use 43 passes (`RefreshCost`, `ReservedRecord`, ParticleConstants `RowRecord` and `ElectronBilling`) stay until then.
 - **Which walk is the electron's.** `ForwardStep` is a unitary one-hop step with no order and no Wilson term. The certified rows read the Wilson walk. Four premises are left:
-  1. the fermion's tick is one of the six forward ticks and keeps the sector key;
-  2. the bridge between a sector and its mirror. Derive it from a wall or carrier operation. The wall hop of the coin has only one half of it (`P₊` one way and `P₋` the other);
+  1. the fermion's tick is one of the six forward spacetime roots. Of the 22 forward roots, one more keeps the place (`ForwardTicks.still`), and eight go half a hop on each axis with another key. What rules them out for a fermion?
+  2. the bridge between a sector and its mirror. Two candidates are closed. The wall hop takes one half of the states (`StayStep.wall_hop_half`). The tick that stays moves the internal address and does not come back (`only_hops_return`, `addressed_iff`). What is left: an exchange on
+     the place, at the same tick as the hop, that moves no address (`ForwardStep.pair`). Find it in the carrier or reference operations. Or show that the internal address is not kept, by a reference that restores it;
   3. its angle `μ`. One radian for each refresh would be `μ = 1/43` for each tick. That is a reading and not a derivation;
-  4. the speed: `1/√3` of a hop for each tick. `FixedWalk` asks for `1`. Light must have the same speed (E8Action TODO, the update of a link).
+  4. the speed: `1/√3` of a hop for each tick. `FixedWalk` asks for `1`. Light must have the same speed (E8Action TODO, **Speed of light and of the fermion**).
   Then compare the gap, the light and heavy clock and the generation index. Stop before a value changes.
 - **Units of the electron's walk.** `ElectronAudit`: the coin `1` reads the lattice step as one electron unit, and `ClockAxis` with `recordTick` reads it as `1/43`. Derive the step of the lattice in
   electron units. No value depends on it: the row `1` comes from `RowTemplate.row_e`, and `RowRecord.serial_unit_iff` fixes only the phase for each tick. On the ordered tick

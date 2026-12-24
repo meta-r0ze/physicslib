@@ -18,6 +18,8 @@ import E8Action.TwinTests
 import E8Action.TwinSheets
 import E8Action.OneHop
 import E8Action.ForwardStep
+import E8Action.StayStep
+import E8Action.CarrierPair
 import E8Action.AppendixChecks
 import E8Action.D4Gauge
 import E8Action.DomainWall

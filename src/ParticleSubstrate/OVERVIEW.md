@@ -192,7 +192,8 @@ The order is supplied. It is the order of the table of roots. Over 200 random or
 | Result | Lean | Scope |
 | --- | --- | --- |
 | One sheet | `ForwardTicks.roots_even`, `one_twin_only` | Tick plus place is even on the root lattice. The wave with `π` in time and in each direction is the same wave. No other corner is |
-| Stay | `ForwardTicks.off_the_sheet` | The clock vector ticks and stays. It changes the sector key |
+| Stay | `ForwardTicks.still_ticks`, `still_internal`, `clock_vector_silent` | Up to the clock vector, one forward tick stays in place. It is a root of the internal D₄ and keeps the key. The clock vector takes no tick |
+| Way back | `ForwardTicks.only_hops_return` | Two forward ticks end at the address of two opposite hops only if they are such hops. Two stays end elsewhere in the internal address |
 | Six neighbours | `ForwardTicks.six_ticks` | The forward roots, once each |
 | Wilson walk | `ForwardTicks.axis_line`, `end_not_null`, `no_family` | Its Hamiltonian is not the generator of a family of one-hop unitary steps from the identity |
 
@@ -205,7 +206,7 @@ The order is supplied. It is the order of the table of roots. Over 200 random or
 | Massless waves | one, at a tuned coin | one, with no coin |
 | Speed in hops for each tick | `1` asked | `1/√3` found |
 | Electron curvature | negative at the coin `1` | positive for `0 < μ < π/2` |
-| Mass | detuning of the coin, `1` | bridge angle `μ`, not derived |
+| Mass | detuning of the coin, `1` | bridge angle `μ`, not derived. The stay tick is excluded as the bridge if the internal address is kept |
 
 The forward step does not replace the Wilson walk yet. No certified value reads it.
 

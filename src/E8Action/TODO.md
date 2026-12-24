@@ -10,8 +10,8 @@
   a triangle. Or find the two transverse waves in what the machine already moves, two carriers together. Lead: the survival weight of the triangles gives real energies
   (`Reconstruction`; numerical: two transverse branches near `|k|`, a little apart off the axes), but its one-tick update is not known to be local.
 
-- **Speed of light and of the fermion.** `ForwardStep`: the massless fermion goes `1/√3` of a hop for each tick, in all directions, and `cos ω` is the mean over the six forward ticks. Find the link update with the same light cone. `LinkRate.slow` has less than half a hop, and
-  the 24-root action (`D4Dispersion`) has the speed `1` but no local one-tick update.
+- **Speed of light and of the fermion.** `ForwardStep`: the massless fermion goes `1/√3` of a hop for each tick. The link rule with a rate cannot follow it (`CarrierPair.link_falls_behind`), and the 24-root action (`D4Dispersion`) has the speed `1` but no local one-tick update.
+  Lead: two massless carriers with half of the momentum each. They have two transverse waves and the right speed (`two_transverse`, `pair_cone`). Derive that a link holds such a pair, what keeps the two together, and what tells them from the `β` and `side` records.
 
 - **Loaded transverse mode.** Derive a refresh on gauge links whose field readout transports both transverse polarizations. Test a local occupied service against the unloaded dispersion and identify any hold, exchange or transmission.
 

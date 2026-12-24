@@ -1,6 +1,9 @@
 import ParticleSubstrate.PassReach
 import E8Action.ForwardStep
+import E8Action.StayStep
 import E8Action.TwinSheets
+import E8Transitions.RestTicks
+import E8Transitions.Space
 
 /-!
 # What the root lattice does with the doubled waves
@@ -9,7 +12,11 @@ The coordinates of a spacetime root are its tick and its three steps in space.
 * `roots_even`: they add up to an even number, for all 24 roots. So the places that the roots connect are one sheet: tick plus place is even.
 * `one_twin_only`: change the sign of a wave with some of the four coordinates. No root sees the change exactly if all four are used, or none. **So the wave with `π` in time and in each direction of space is the same wave on the root lattice.** The others are different
   waves.
-* `off_the_sheet`: a root that ticks and stays in space is there: the clock vector. It leaves the sheet, and it changes the sector key. So the second sheet is another key and not a second species.
+* `still_ticks`: of all 22 forward ticks of E8, exactly two do not move in space. One is `still`, a root of the internal D₄, with the key of the spacetime roots. The other is `still` less the clock vector.
+* `clock_vector_silent`: the clock vector moves nothing in space and takes no tick, so the two look the same there. **So there is one way to stay for a tick, and it moves the internal address.**
+* `only_hops_return`: two forward ticks end at the address of two opposite hops, up to the clock vector, only if they are opposite hops. Two stays do not. So a node that stayed twice can be told from one that went and came back, and the two do not interfere. By
+  `E8Action.StayStep.addressed_iff` a unitary step cannot use the stay for a mass, if the internal address is kept.
+* `half_hops`: eight other forward ticks move by half a hop on each axis. They change the key and are not used here.
 * `six_ticks`: the forward roots go to the six neighbours, once each.
 
 So `E8Action.ForwardStep.walk`, which has one massless wave and one twin, has one species on the root lattice.
@@ -27,7 +34,7 @@ noncomputable section
 open Matrix
 namespace ParticleSubstrate.ForwardTicks
 open AlignedRootWalk WilsonRoots E8Action E8Action.ConcreteFermion E8Action.ClockRing FixedWalk OneHop
-open E8Action.ClockAlignment (spacetimeRoots glueKey)
+open E8Action.ClockAlignment (spacetimeRoots internalRoots glueKey)
 
 /-- The tick and the three steps of a root. -/
 def coordinate (r : V) (i : Fin 4) : ℤ := ClockSymmetry.chart r (Fin.castLE (by omega) i) / 2
@@ -40,9 +47,46 @@ theorem roots_even : ∀ r : AlignedRootWalk.Root, Even (∑ i, coordinate r.val
 /-- **One twin only.** -/
 theorem one_twin_only : ∀ b : Fin 4 → Bool, (∀ r : AlignedRootWalk.Root, Even (∑ i, if b i then coordinate r.val i else 0)) ↔ (∀ i, b i = false) ∨ ∀ i, b i = true := by decide +kernel
 
-/-- **A tick that stays leaves the sheet and changes the key.** -/
-theorem off_the_sheet : E8Substrate.ClockPlane.cu ∈ rootList ∧ (∀ j : Fin 3, coordinate E8Substrate.ClockPlane.cu j.succ = 0) ∧ coordinate E8Substrate.ClockPlane.cu 0 = 1 ∧
-    ¬ Even (∑ i, coordinate E8Substrate.ClockPlane.cu i) ∧ glueKey E8Substrate.ClockPlane.cu ≠ 0 ∧ ∀ r ∈ spacetimeRoots, glueKey r = 0 := by decide +kernel
+/-- **The clock vector takes no tick**, and does not move in space. -/
+theorem clock_vector_silent : E8Substrate.ClockPlane.cu ∈ rootList ∧ clockReading E8Substrate.ClockPlane.cu = 0 ∧ ∀ j : Fin 3, coordinate E8Substrate.ClockPlane.cu j.succ = 0 := by decide +kernel
+
+/-- The tick that stays. -/
+def still : V := ![0, 0, -1, -1, -1, 0, 0, 0]
+
+/-- An internal root at a right angle to the clock vector and to `rest`. It sees `still`. -/
+def witness : V := ![0, 1, 0, 0, 0, 0, 0, 0]
+
+/-- **One way to stay for a tick**, up to the clock vector. -/
+theorem still_ticks : ∀ r ∈ rootList, clockReading r = 1 → ((∀ j : Fin 3, ClockSymmetry.chart r ⟨j.val + 1, by omega⟩ = 0) ↔ r = still ∨ r = still - E8Substrate.ClockPlane.cu) := by decide +kernel
+
+theorem still_internal : still ∈ internalRoots ∧ clockReading still = 1 ∧ glueKey still = 0 ∧ glueKey (still - E8Substrate.ClockPlane.cu) ≠ 0 := by decide +kernel
+
+/-- **Only opposite hops come back.** `rest` is the sum of two opposite hops. -/
+theorem only_hops_return : ∀ r ∈ rootList, clockReading r = 1 → ∀ s ∈ rootList, clockReading s = 1 → ∀ n : ℤ, r + s = E8Transitions.RestTicks.rest + n • E8Substrate.ClockPlane.cu → E8Transitions.Space.place r ≠ 0 ∧ E8Transitions.Space.place s = -E8Transitions.Space.place r := by
+  have key : ∀ r ∈ rootList, clockReading r = 1 → ∀ s ∈ rootList, clockReading s = 1 → E8Transitions.Space.place r + E8Transitions.Space.place s = 0 →
+      E8Substrate.Lattices.pairing r witness + E8Substrate.Lattices.pairing s witness = 0 → E8Transitions.Space.place r ≠ 0 := by decide +kernel
+  intro r hr r1 s hs s1 n h
+  have p := congrArg E8Transitions.Space.place h
+  have pn : E8Transitions.Space.place (n • E8Substrate.ClockPlane.cu) = 0 := by
+    funext i
+    change E8Substrate.E8Unique.B E8Substrate.Lattices.gram (n • E8Substrate.ClockPlane.cu) _ = 0
+    rw [E8Substrate.E8Unique.B_smul_left]
+    have : E8Transitions.Space.place E8Substrate.ClockPlane.cu i = 0 := congrFun E8Transitions.Space.clock_invisible.1 i
+    change n * E8Transitions.Space.place E8Substrate.ClockPlane.cu i = 0
+    rw [this, mul_zero]
+  rw [E8Transitions.Space.place_add, E8Transitions.Space.place_add, pn, E8Transitions.Space.clock_invisible.2.2.1, add_zero] at p
+  have w0 : E8Substrate.Lattices.pairing E8Transitions.RestTicks.rest witness = 0 ∧ E8Substrate.Lattices.pairing E8Substrate.ClockPlane.cu witness = 0 := by decide +kernel
+  have w : E8Substrate.Lattices.pairing r witness + E8Substrate.Lattices.pairing s witness = 0 := by
+    rw [← pair_add_left, h, pair_add_left, w0.1, zero_add]
+    change E8Substrate.E8Unique.B E8Substrate.Lattices.gram (n • E8Substrate.ClockPlane.cu) witness = 0
+    rw [E8Substrate.E8Unique.B_smul_left]
+    change n * E8Substrate.Lattices.pairing E8Substrate.ClockPlane.cu witness = 0
+    rw [w0.2, mul_zero]
+  exact ⟨key r hr r1 s hs s1 p w, eq_neg_of_add_eq_zero_right p⟩
+
+/-- **The other forward ticks.** -/
+theorem half_hops : (rootList.filter fun r => clockReading r = 1).length = 22 ∧
+    (rootList.filter fun r => clockReading r = 1 ∧ ∀ j : Fin 3, ClockSymmetry.chart r ⟨j.val + 1, by omega⟩ = 1 ∨ ClockSymmetry.chart r ⟨j.val + 1, by omega⟩ = -1).length = 8 := by decide +kernel
 
 /-- **The six forward ticks.** -/
 theorem six_ticks : ∀ d : Fin 3 × Bool, (Finset.univ.filter fun r : AlignedRootWalk.Root => clockReading r.val = 1 ∧ displacement r = Pi.single d.1 (if d.2 then 1 else -1)).card = 1 := by decide +kernel
