@@ -123,6 +123,11 @@ letters. They give no frequency of permanent vacuum records.
 5. `Fill.service_floor` needs a positive whole service every refresh. `sparse_service`
    gives bounded debt with a registration every m refreshes if the phase can be retained.
    `progress_limit` needs only 16v ≥ 1 and the counted null cone, even with slack.
+6. `E8Action.LightShare` joins items 3 and 4. A signal in one channel is not slowed. A mode spread equally over mixed
+   channels moves at their average step, which is the free share `1 − K/ν`, for whole or fractional use.
+7. With `K` as the load alone, empty space does not stretch (`Fill.empty_unit`). A loaded site has volume between
+   `1` and `1 + 2K/ν` (`Fill.load_sets_length`, up to half load). So volume is the number of sites, and space grows by
+   new sites. The doubling limit is then never reached in thin space.
 
 ## Conditional stretch bounds
 

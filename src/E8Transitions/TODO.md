@@ -2,14 +2,14 @@
 
 Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
 
-1. **Loaded light mode.** Track the phase of a propagating mode through a refresh with one
-   occupied channel. Determine which slots advance the same mode, whether one service is
-   compulsory per refresh, and whether the unloaded step calibrates the metric clock.
-   Evaluate the slack in `Fill.speed_iff` if pooled, then test the need for reversible insertion.
-2. **Minimum state.** Connect discrete cost to size and determine whether a clock remains regular through a minimum.
-3. **Vacuum rate.** Bound the recoverable alternatives of `HandoffUpdate` on the actual lattice and derive net creation
+1. **Is light the equal mode?** `E8Action.LightShare` gives the light rule if it is. Check the actual refresh: does it
+   mix all 16 channels, is the equal state the only one it keeps, and does a used channel hold the mode for a tick?
+2. **The step that adds a site.** Empty space does not stretch (`Fill.empty_unit`), so it grows by new sites and not by
+   a stretch that later splits. Find a reversible local E8 update that adds one, with the count of `Fill.events_are_volume`.
+3. **Minimum state.** Connect discrete cost to size and determine whether a clock remains regular through a minimum.
+4. **Vacuum rate.** Bound the recoverable alternatives of `HandoffUpdate` on the actual lattice and derive net creation
    after export and reuse. Relate that rate to the smooth clock and Λ.
-4. **The rule at a site is linear in second differences.** This is what remains of the strong-field premise
+5. **The rule at a site is linear in second differences.** This is what remains of the strong-field premise
    after `E8Action.FreeFall`.
-5. **What sets the first differences.** `Alike.alike_stays` shows an exact update cannot make them. They are
+6. **What sets the first differences.** `Alike.alike_stays` shows an exact update cannot make them. They are
    in the start, or in which outcome is registered. Derive their size.

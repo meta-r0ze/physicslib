@@ -9,9 +9,11 @@ import E8Action.Machine.OpenReferenceFlow
 
 Count fixes N b³ = 1. The isotropic null cone fixes speed N/b in lattice
 coordinates. Identifying that speed with unused bandwidth is an extra
-transport law. Even the static `CountedEvents.metric_of_count` takes light
-as a hypothesis. PM-2 §7 reads K as expected structural complexity of the load.
+transport law: `E8Action.LightShare` proves it for the mode spread equally over a
+sector. Even the static `CountedEvents.metric_of_count` takes light as a hypothesis. PM-2 §7 reads K as expected structural complexity of the load.
 
+If K is the load alone, empty space does not stretch (`empty_unit`), and
+volume is the number of sites up to the load (`load_sets_length`).
 `continuous_budget` allows arbitrary stretch. `stretch_limit` needs a
 minimum free bandwidth. `events_are_volume` is a rate identity at fixed
 volume and supplies no update between configurations.
@@ -43,6 +45,35 @@ theorem clock_and_length {N b f : ℝ} (hN : 0 < N) (hb : 0 < b) (x : E8Action.C
   refine ⟨h2, ?_⟩
   have : f ^ 3 * (b ^ 4 * f) = f ^ 3 := by rw [h2, mul_one]
   rw [light]; linear_combination this
+
+/-- **Load sets the length of a step.** If `K` counts the load and nothing else, a step is worth `1` in empty space, and
+the volume of a site exceeds one by at most twice the used share. So volume is the number of sites, up to that. -/
+theorem load_sets_length {ν K b : ℝ} (hν : 0 < ν) (hb : 0 < b) (h0 : 0 ≤ K) (half : K ≤ ν / 2)
+    (h : b ^ 4 * clockSpeed ν K = 1) : 1 ≤ b ^ 3 ∧ b ^ 3 ≤ 1 + 2 * (K / ν) := by
+  have e : clockSpeed ν K = 1 - K / ν := by unfold clockSpeed; field_simp
+  have x0 : 0 ≤ K / ν := by positivity
+  have x1 : K / ν ≤ 1 / 2 := by rw [div_le_iff₀ hν]; linarith
+  rw [e] at h
+  have hb1 : 1 ≤ b := by
+    by_contra hc
+    push Not at hc
+    have : b ^ 4 < 1 := pow_lt_one₀ hb.le hc (by norm_num)
+    nlinarith [pow_pos hb 4]
+  have up : b ^ 3 ≤ b ^ 4 := pow_le_pow_right₀ hb1 (by norm_num)
+  refine ⟨one_le_pow₀ hb1, up.trans ?_⟩
+  have : 1 ≤ (1 + 2 * (K / ν)) * (1 - K / ν) := by nlinarith
+  by_contra hc
+  push Not at hc
+  nlinarith
+
+/-- **Empty space does not stretch.** With no load a step and a tick are worth one. It can only grow by new sites. -/
+theorem empty_unit {N b ν : ℝ} (hν : ν ≠ 0) (hb : 0 < b) (count : N * b ^ 3 = 1)
+    (light : N = clockSpeed ν 0 * b) : N = 1 ∧ b = 1 := by
+  have f1 : clockSpeed ν 0 = 1 := by simp [clockSpeed, hν]
+  rw [f1, one_mul] at light
+  have : b ^ 4 = 1 := by rw [light] at count; linear_combination count
+  have : b = 1 := (pow_eq_one_iff_of_nonneg hb.le (by norm_num)).mp this
+  exact ⟨light.trans this, this⟩
 
 /-- Effective deficit if propagation reads the free share. -/
 theorem stretch_fills {ν K b : ℝ} (hν : 0 < ν) (hb : 0 < b) (h : b ^ 4 * clockSpeed ν K = 1) :
