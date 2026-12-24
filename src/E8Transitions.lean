@@ -11,6 +11,7 @@ import E8Transitions.Stretch
 import E8Transitions.Split
 import E8Transitions.SplitRecord
 import E8Transitions.TickCount
+import E8Transitions.TickRecord
 import E8Transitions.EmptyStates
 import E8Transitions.NewSite
 

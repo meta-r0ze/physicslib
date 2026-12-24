@@ -175,6 +175,20 @@ A tick is a step of the least cost that moves the clock reading by one. The read
 | Two ticks | `TickCount.two_ticks` | Two ticks at a right angle are one message at the tipping point. One node takes them one after the other. Two nodes take them side by side, apart in space. |
 | Time limits parts | `TickCount.forward_parts` | There is at most one forward part for each tick. So a new node is paid for with a tick. |
 
+## One node or two
+
+Two ticks at a right angle are one node that takes both, or two nodes that take one each.
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| Meeting both | `TickRecord.both_blind` | A message that meets both ticks comes out the same in every case. It cannot tell. |
+| Meeting one | `TickRecord.one_tells` | A message that meets only one can tell, unless it is at a right angle to both. |
+| In step | `TickRecord.in_step_blind` | A neighbour with the same tick records nothing. |
+| Who records | `TickRecord.who_records` | Exactly a neighbour whose tick is one minimum out of step. |
+| The record | `TickRecord.the_record`, `every_silent_root` | The neighbour falls in step and gives off the difference. These are the 22 roots that leave the clock alone. |
+
+So nothing grows where all nodes are in step.
+
 ## The states of an empty site
 
 Empty space favours one more address in use only if an empty site has more than one state (`PersistenceMechanics.Room.one_more_site`).
