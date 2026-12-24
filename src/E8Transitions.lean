@@ -9,6 +9,7 @@ import E8Transitions.Differences
 import E8Transitions.Fill
 import E8Transitions.Stretch
 import E8Transitions.Split
+import E8Transitions.SplitRecord
 import E8Transitions.EmptyStates
 import E8Transitions.NewSite
 

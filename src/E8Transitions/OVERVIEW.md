@@ -38,10 +38,10 @@ The growing whole is one system. One split of a message is another: a transition
 | Requirement | Pillar | In the split | Status |
 | --- | --- | --- | --- |
 | Finiteness | Capacity | The room it opens. Two carriers that share a mode have one spin state (`E8Action.Entanglement.shared_mode`). More states favour the split (`Room.more_room_wins`) | Rule proved. The count for a split is open |
-| Finiteness | Margin | What undoes the record (`NewSite.undoing_must_thin`) | Conditional |
+| Finiteness | Margin | A second meeting with the same message undoes the record (`SplitRecord.meet_twice`). It lasts if that message does not come back | Proved, given the meeting rule |
 | Conservation | Map | Address and cost are kept, exactly when the parts are at right angles (`Splitting.free_iff`) | Proved |
 | Conservation | Protocol | The two ends stay entangled under moves of each end by itself (`Split.local_moves_keep`) | Proved |
-| Causality | Governor | A record picks the way (`Split.recorded_plain`). Exact, alike empty space picks no place (`Alike.no_single_place`) | What makes the record is open |
+| Causality | Governor | A third message with `p · x` odd records the way (`SplitRecord.odd_records`). Empty space records nothing (`empty_records_nothing`) | Proved, given the meeting rule |
 | Causality | Toll | One event | Closure |
 
 The barrier `S` in `NewSite` is the channel's `action`. It is not a pillar.
@@ -142,6 +142,11 @@ Light on the reference walk (`E8Action.LightShare`): directions move and a load 
 | Alike | `Splitting.alike`, `Split.even_split` | Reflections of E8 exchange the ways. If nothing prefers one, all have the same amplitude. |
 | Entangled | `Split.split_entangled`, `local_moves_keep` | The two ends are then entangled, and moves of each end by itself keep that. |
 | Recorded | `Split.recorded_plain` | With the way recorded, two nodes are left at definite addresses. |
+| Not the reference update | `SplitRecord.only_moves` | It moves values between cells and makes no copy, so it records nothing. |
+| A meeting | `SplitRecord.meet_eq`, `meet_cost` | A third message that meets both ends is reflected in their steps. Its cost does not change. |
+| The record | `SplitRecord.odd_records`, `one_way_each` | If `p · x` is odd, the third message comes out different for each of the 7 ways. |
+| Undoing it | `SplitRecord.meet_twice` | A second meeting undoes the record. |
+| Empty space | `SplitRecord.empty_records_nothing` | It has no message, so it records nothing. |
 | The end | `Split.nodes_le` | A total cost `E` gives at most `E/2` nodes. |
 | If a split is offered at a cost | `NewSite.share_eq`, `prior_shifts_cost`, `no_offer`, `rate_small` | The share that splits is `1/(1 + eˢ)`, and then `0 < Λ ≤ e⁻²ˢ/3`. The offer, its interval and `S` are not derived. |
 | Growth that lasts | `NewSite.undoing_must_thin`, `matter_undoing_stops`, `light_undoing_grows` | If records can undo the splits, records that thin like matter stop all growth. Records that thin like light leave a quarter of it. |
@@ -170,6 +175,7 @@ Empty space favours one more address in use only if an empty site has more than 
 ## Premises
 
 - A node is an address in use. Its message costs the norm of the address step.
+- A message acts on a message that it meets by the reflection in its own address step.
 - The start is the same at every site, or repeats on some large scale (`Region`).
 - A site has finitely many states.
 - Volume counts events (SCOPE, Events are counted, not named).

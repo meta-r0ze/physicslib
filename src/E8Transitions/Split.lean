@@ -19,7 +19,7 @@ A message of twice the least cost splits into two minima for free, in 7 ways tha
 **The place.** `Splitting.midpoint`: a new address is halfway along the message.
 
 **Readings:** a node is an address in use. Its message costs the norm of the address step.
-**Not derived:** what records a split, how often, and what pays for growth after the free splits are used up.
+**Not derived:** how often a split is recorded (`SplitRecord` shows what can do it), and what pays for growth after the free splits are used up.
 -/
 
 noncomputable section
