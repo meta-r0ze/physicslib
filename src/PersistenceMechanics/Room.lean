@@ -17,6 +17,9 @@ So a decay and a growth are not opposites. Both go to where there are more state
 
 * `one_more_site`: a new site with `q` states is added `q` times as readily as it is removed.
 * `unused_site`: with `q = 1`, which is a site that can only be empty, both happen equally and there is no net growth.
+* `free_movers`: with `N` things that can each be on any of `n` sites, a site is added `((n + 1)/n)^N` times as readily as it is
+  removed. `push_bounds`: this is `1` with nothing there, at least `1 + N/n`, and at most `exp(N/n)`. So the push is the number
+  of free things for each site. It is a pressure, and it thins as they do.
 
 **Premise for reading a share as a rate:** every state in the set is equally likely. No substrate is used.
 -/
@@ -87,6 +90,29 @@ theorem one_more_site {q n : ℕ} (hq : 0 < q) (cA : A.card = q ^ n) (cB : B.car
 /-- **A site that can only be empty is no gain.** -/
 theorem unused_site {n : ℕ} (cA : A.card = 1 ^ n) (cB : B.card = 1 ^ (n + 1)) : share step A B = share step B A := by
   simpa using one_more_site undo twice hA hB one_pos cA cB
+
+/-- **Free things push for room.** `A` and `B` hold the places of `N` things on `n` and on `n + 1` sites. -/
+theorem free_movers {n N : ℕ} (hn : 0 < n) (cA : A.card = n ^ N) (cB : B.card = (n + 1) ^ N) :
+    share step A B = (((n : ℝ) + 1) / n) ^ N * share step B A := by
+  have h := share_balance undo twice hA hB (card_pos.1 (cA ▸ pow_pos hn N)) (card_pos.1 (cB ▸ pow_pos n.succ_pos N))
+  have hp : ((n : ℝ) ^ N) ≠ 0 := by positivity
+  rw [cA, cB] at h
+  push_cast at h
+  rw [div_pow, div_mul_eq_mul_div, eq_div_iff hp, h, mul_comm]
 end
+
+/-- **The push is the number of free things for each site.** -/
+theorem push_bounds {n : ℕ} (hn : 0 < n) (N : ℕ) :
+    1 + (N : ℝ) / n ≤ (((n : ℝ) + 1) / n) ^ N ∧ (((n : ℝ) + 1) / n) ^ N ≤ Real.exp (N / n) := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  have e : ((n : ℝ) + 1) / n = 1 + 1 / n := by field_simp
+  have h0 : (0 : ℝ) ≤ 1 / n := by positivity
+  rw [e]
+  constructor
+  · have := one_add_mul_le_pow (show (-2 : ℝ) ≤ 1 / n from le_trans (by norm_num) h0) N
+    rwa [mul_one_div] at this
+  · have h : 1 + 1 / (n : ℝ) ≤ Real.exp (1 / n) := by rw [add_comm]; exact Real.add_one_le_exp _
+    have := pow_le_pow_left₀ (add_nonneg zero_le_one h0) h N
+    rwa [← Real.exp_nat_mul, mul_one_div] at this
 
 end PersistenceMechanics.Room

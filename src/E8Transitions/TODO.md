@@ -2,11 +2,12 @@
 
 Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
 
-1. **Governor of an addition.** Exact, alike empty space does not start one (`Hole.empty_opens_none`). Find whether it starts
-   beside a load, at a decay, or where an outcome is registered.
-2. **Capacity of an addition.** Growth is favoured only by the states the new site opens and that are used
-   (`PersistenceMechanics.Room.one_more_site`, `unused_site`). Count them for a lasting decay: how many new slots does it need,
-   and must they be new sites?
+1. **Governor of an addition.** Exact, alike empty space does not start one (`Hole.empty_opens_none`). A decay does not need
+   one: it uses one empty state each tick, on sites that exist (`PersistenceMechanics.DecayRoom.one_slot_each_tick`). Find
+   whether an outcome that is registered at one place starts one.
+2. **Capacity in empty space.** Free things push for room as their number for each site (`PersistenceMechanics.Room.push_bounds`), so
+   this push thins as they do and gives no constant `Λ`. A constant push needs empty sites that hold more than one state. Find
+   whether the reference has such states (`Room.one_more_site`).
 3. **What undoes an addition.** Its record must thin faster than matter (`NewSite.matter_undoing_stops`). Find what the record is.
 4. **The value of `Λ`.** `Growth.expansion_law` leaves it as one constant, like a starting value. A rate needs items 1 to 3 and
    the barrier (`NewSite.share_gives_rate`). Data may not choose any of these.

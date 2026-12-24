@@ -35,11 +35,11 @@ The growing whole is one system. One addition of a site is another: a transition
 
 | Requirement | Pillar | In the addition | Status |
 | --- | --- | --- | --- |
-| Finiteness | Capacity | The states the new site opens. Growth is favoured only if the site is used (`Room.one_more_site`, `unused_site`) | Rule proved. The number of states is open |
+| Finiteness | Capacity | The states the new site opens. `N` free things on `n` sites favour it by `((n + 1)/n)^N` (`Room.free_movers`). In empty space it is not favoured (`unused_site`) | Proved for free things. It is a pressure and thins with them |
 | Finiteness | Margin | What undoes it (`NewSite.undoing_must_thin`) | Conditional |
 | Conservation | Map | The new site starts in the reference state | A reading |
 | Conservation | Protocol | How it joins its neighbours. No finite repair does it (`Protocol.no_bounded_addition`) | The way to join is open |
-| Causality | Governor | Where it may start. In exact alike empty space, at no single place (`Hole.empty_opens_none`) | Proved for empty space. Open beside loads |
+| Causality | Governor | Where it may start. In exact alike empty space, at no single place (`Hole.empty_opens_none`) | Proved for empty space. A decay does not need one either: it needs empty states, not new sites (`DecayRoom`). Open for other loads |
 | Causality | Toll | One event | Closure |
 
 The barrier `S` in `NewSite` is the channel's `action`. It is not a pillar.
