@@ -17,7 +17,7 @@ import ParticleSubstrate.RelativeClock
 * `passes_fit`, `passes_fit_with_reference`: if each factor is registered, a refresh has room for one pass and not for two, with or without the four reads of the reference. `too_many`: a pass at each tick
   asks for 1075 of 43.
 * `PersistenceMechanics.TickRegistration` merges steps of one type and one landing only. The 24 roots have 24 addresses. So a pass in one tick is only possible if its factors are not registered, as parts of one
-  coherent step.
+  coherent step. `PassReach` tests this by reach: a pass at the argument `1/43` moves an amplitude by more than one hop, in each order of the roots. With one hop for each tick, a pass is not one tick, registered or not.
 * `RefreshCost.serialTick` at `recordTick` has a pass at each tick. It is the second reading. `TollBooking.ordered_count` is the first. **Both are in the repo, and they are two different operators.** One pass with the
   argument `1` is not 43 passes with the argument `1/43`. At the coin `1` the first gives the rest phase `0.8612` for each refresh and the second `0.9999` (`tools/serial_curvature.py`).
 
@@ -28,7 +28,7 @@ step, and not the same in all directions (numerical): `FixedWalk` has its rates 
 **What does not depend on the reading.** `pair_on_tick`: on the exact ordered product, for every coin and every argument `τ`, the light and the heavy state at rest differ by the phase `τ`. `beat_per_refresh`: this is one radian
 for each refresh in both readings. The electron's own level is not so.
 
-**Open.** Whether the factors of a pass are registered. PM's serialization of distinct payloads asks for it. The billing of the electron uses the other. No reading is changed here.
+**Open.** Whether the factors of a pass are registered, and how many passes a refresh has. Reach alone leaves one, two and three. Registration of each factor leaves one. The billing of the electron uses 43. No reading is changed here.
 -/
 
 noncomputable section

@@ -64,8 +64,10 @@ premises of records that run on the automaton, not open pillars of the automaton
 
 ## The motion of a record
 
-- **Are the factors of a pass registered?** `Timeline`: if they are, there is one pass in a refresh, and the electron's level at the coin `1` is `0.8612` and not `1`. If they are not, a pass at each tick is one coherent step, and the
-  count of 25 in `TollBooking.ordered_count` is not its Toll. Decide from PM which one the walk is. Both readings stay as they are until then.
+- **One pass of the walk.** With one hop for each tick, a pass at each tick is excluded (`PassReach`). A refresh has at most three passes, and one if each factor is registered. Open: which count, and what argument each pass has. The readings
+  that use 43 passes (`RefreshCost`, `ReservedRecord`, ParticleConstants `RowRecord` and `ElectronBilling`) stay until then.
+- **The order of the roots is supplied** (`RootOrder`). No order keeps the symmetry of space, so with few passes the light speed depends on the order and the direction. Look for a step that acts on all neighbours at once, is unitary, has reach one and
+  has the rates of `FixedWalk`. `PassReach.one_hop_law` is the first test for it. An order chosen by hand is not an answer.
 - **Units of the electron's walk.** `ElectronAudit`: the coin `1` reads the lattice step as one electron unit, and `ClockAxis` with `recordTick` reads it as `1/43`. Derive the step of the lattice in
   electron units. No value depends on it: the row `1` comes from `RowTemplate.row_e`, and `RowRecord.serial_unit_iff` fixes only the phase for each tick. On the ordered tick
   (`tools/serial_curvature.py`) the negative coefficient stays, and at the gap `1/43` with a tick of one hop the rest level is `0.318`. The coins found there with the phase `1/43` have `c²` below `0.2`.

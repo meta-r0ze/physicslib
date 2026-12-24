@@ -54,6 +54,8 @@ import ParticleSubstrate.RecordWays
 import ParticleSubstrate.RelativeClock
 import ParticleSubstrate.ElectronAudit
 import ParticleSubstrate.Timeline
+import ParticleSubstrate.PassReach
+import ParticleSubstrate.RootOrder
 import ParticleSubstrate.ClockParts
 import ParticleSubstrate.AutomatonRequirements
 import ParticleSubstrate.ReservedRecord

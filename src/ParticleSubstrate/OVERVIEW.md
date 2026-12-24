@@ -161,6 +161,32 @@ Two readings of the pass are in the repo, and they are two operators. Numbers fr
 | `c²` on the axes | `−0.203` | `−0.54` to `−0.59` |
 | Massless state | coin near `1 + √2`, `c²` near `0.999` | coin near `1.89` or `2.87`, `c²` near `0.1`, not the same in all directions |
 
+## Reach and order of a pass
+
+| Result | Lean | Scope |
+| --- | --- | --- |
+| A pass is not one hop | `PassReach.no_order_one_hop`, `tick_not_one_hop` | Each order, each axis, each coin, for the argument up to `1/2`. It includes the record tick `1/43` |
+| Why | `PassReach.one_hop_law` | A unitary product of reach one has a fixed first change with the momentum. The root rates give less |
+| Stages | `PassReach.pair_merge`, `lines_in_order`, `stages_fit` | 20 stages are enough. Two such passes fit in a refresh and three do not |
+| Rest | `RootOrder.rest_any_order` | The rest phase and the coin without mass do not depend on the order |
+| Symmetry | `RootOrder.no_symmetric_order`, `swaps_are_clock_symmetries` | No order of the roots keeps the symmetry of space, for any start of the round |
+
+| Different counts for one pass | Number |
+| --- | --- |
+| Factors | 24 roots and one coin |
+| Stages of one hop | 11 to 20 (the 11 is numerical, `tools/pass_reach.py`) |
+| Registrations | 25 if each factor is one. Not decided |
+| Slots | 25 if registered. At least 11 if not |
+| Passes in a refresh | 1 if registered. At most 3 by reach, 2 have a construction |
+
+The order is supplied. It is the order of the table of roots. Over 200 random orders (numerical), `c²` on the axes:
+
+| Passes in a refresh | Rest phase at the coin `1` | `c²` at the coin `1` | Coin without mass | `c²` there |
+| --- | --- | --- | --- | --- |
+| 43 | `0.9999` | `−0.2038` to `−0.2032` | `2.398` | `0.998` to `0.999` |
+| 2 | `0.9608` | `−0.49` to `−0.21` | `2.093` | `0.47` to `0.79` |
+| 1 | `0.8612` | `−0.83` to `−0.29` | `1.894` | `0.02` to `0.48` |
+
 ## The parts of the light and heavy clock
 
 | Result | Lean | Scope |
