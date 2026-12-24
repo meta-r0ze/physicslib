@@ -25,7 +25,7 @@ A growing system persists and has the six roles, if its region may grow with it 
 | Conservation | Map | Old sites keep their state. A new site starts at the reference (`Insert.old_sites_keep`) | Proved. The reference start is a reading |
 | Conservation | Protocol | Each site knows only itself. A new node starts a zipper: a flaw that moves one site per tick and leaves whole lattice behind it. No bounded repair can remove it | `Protocol.local_obstruction`, `one_on_ray`, `Zipper.zip_run`. The reduction from unlabelled links is in the module header |
 | Causality | Governor | `Turning.turn` supplies one sufficient direction register | `Insert.bare_escape` also permits direction encoded in size |
-| Causality | Toll | `NewSite.share_eq` gives a conditional survivor share under equal priors and unit hazard | Trial process, volume yield and cost open |
+| Causality | Toll | The zipper runs free in empty space. All of its cost is at the start and at the healing, and the two are the same step seen in the two directions of time | `ZipperToll.free_in_empty`, `back_is_forward`. The number of events in one start, and how often a start is offered, are open |
 
 ## From survival to a growth rate
 
@@ -227,6 +227,10 @@ old sites remain distinct, and a bounded edit preserves the exterior links.
 | Whole behind | `Zipper.zip_run` | The sites passed are whole again. There is always one flaw, and it moves. |
 | At a hole | `Zipper.zip_hole` | The new node has filled the hole. The hand is empty. |
 | No quiet healing | `Zipper.no_quiet_heal` | The zipper cannot then vanish without a trace, or two histories would merge. |
+| Free to run | `ZipperToll.writes_iff`, `free_in_empty` | A tick writes only where the node in hand differs from the node it meets. In empty space it never does. |
+| Start and healing | `ZipperToll.back_is_forward` | A zipper undone is a zipper that runs the other way. So a start is a healing seen backward. |
+| No nodes from nothing | `ZipperToll.keeps`, `pair` | A tick keeps the number of nodes. A zipper that starts from nothing leaves a hole behind, so it adds nothing on balance. |
+| Hubble's law | `ZipperToll.moved` | With one new node in each `m` places, a node at the distance `k` moves by `k/m`. |
 
 So an added node and a hole left by a decay are opposite flaws. A perfect lattice is not required while flaws move.
 
