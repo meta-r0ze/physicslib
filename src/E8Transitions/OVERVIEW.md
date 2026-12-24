@@ -15,6 +15,7 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | What grows in space? | The distance between nodes whose steps differ in space, while they keep them. Some differences grow in E8 only | `Space.scaling_in_space`, `hidden_growth` |
 | How fast can space grow? | By at most two hops for each tick. So never faster than in proportion to time for good | `Space.spread`, `no_faster` |
 | Who pays? | Nobody. The steps cost the same at every tick | `Relative.ticks_part` |
+| Is that the growth of the expansion law? | No. One is motion in a space that does not grow. The other is a change of the measure of space | `TwoAccounts.one_event`, `curvature_differs` |
 | Can a meeting stop it? | A meeting of two ticks keeps the size of the relative step. It can turn it, so the distance can shrink | `Meeting.kept_rate`, `Space.rate_kept`, `swing_returns` |
 | Can two nodes stay together? | Yes, if they join. This gives back one minimum and needs a step across both D₄s | `Meeting.fuse_iff`, `fuse_needs_bridge` |
 | Can exact, alike empty space pick a place to act? | No | `Alike.no_single_place` |
@@ -59,6 +60,22 @@ The norm in E8 is not the distance in space. Space is what the twelve slice root
 Growth faster than in proportion to time, for good, needs one of these to fail: the collection is finite and fixed, each step is one forward
 message of the least cost for each tick (`tickless_faster`), the clock is shared, and the measure of space does not change. `Growth.expansion_law`
 changes the last one.
+
+## Two accounts of growth
+
+`Relative` and `Space` have fixed nodes that move in a fixed space. `Growth` has nodes that keep their places while the measure of space changes.
+They are two systems.
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| If they were one | `TwoAccounts.linear_forces`, `linear_ratio` | A factor `C t` needs `ρ = 3/t² − Λ` and `p = Λ − 1/t²`. At `Λ = 0` this is `p = −ρ/3`. |
+| The algebra allows it | `TwoAccounts.linear_allowed` | Such a load is kept. |
+| Pressure of a ledger | `TwoAccounts.ledger_law`, `only_linear` | A total that grows as `tᵏ` fits only for `k = 1` and the size `3 C³`. |
+| No ledger fits | `TwoAccounts.arrangement_work`, `no_carrier` | The steps have `k = 0`, the arrangement `k = 2`, new nodes at one price `k = 3`. Carriers have no pressure below zero. |
+| Where they part | `TwoAccounts.one_event`, `not_one`, `nodes_needed` | Volume counts events in `Growth`. Then fixed nodes with one event for each tick give the factor `1`. The factor `C t` needs `(C t)³` times the nodes. |
+| Two spaces | `TwoAccounts.relative_is_still`, `curvature_differs` | The space of `Relative` has no curvature. The factor `C t` on flat slices has `−3/t²`. |
+| Own clocks | `TwoAccounts.own_clocks` | With a light-cone clock for each node, the motion reads as a factor `τ` with no load, on slices that are not flat. |
+| What the law rests on | `TwoAccounts.carriers_expand` | For kept carriers the law of the load follows. The trace-free equation stays a premise. |
 
 ## Meetings
 
