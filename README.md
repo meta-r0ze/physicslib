@@ -48,7 +48,8 @@ Draft paper write ups of these can be found here which provide a more narrative 
  * [Atoms](src/PMAtoms): Further recursive systems: nucleus (the shape is sort of like chemistry), shell, atom (e8p has full periodic table list of particles that can persist)
 
 ### Looking at the E8 Substrate lifespan
- * [Cosmology](src/PMCosmology): The lifetime of the substrate systems (expansion of the universe equations, etc)
+ * [E8 Transitions](src/E8Transitions): How the substrate as a whole changes. Expansion law, dark energy as one constant, and which part of the budget wins.
+ * [Cosmology](src/PMCosmology):  What fills the growing substrate: dark to ordinary matter, when matter overtakes light, and the baryon excess.
 
 Todo: need to write a better overview, but as a placeholder here is my blog summary from April 2026 which walks through the layers at a high level.
 https://metamagic.substack.com/p/persistence-mechanics-and-the-quantum-vacuum
