@@ -27,8 +27,9 @@ next node, which is then in hand. A site holds a node or is a hole.
   that comes back opens the gap again.
 * `trace_must_thin`: on average over many sites, growth lasts only if traces thin faster than matter.
 
-**Readings:** a hole differs from a node in the reference state (open, TODO); the average in the last item.
-**Allowed, not forced:** that the vacuum starts a zipper, along which ray, and how often.
+A hole is not an empty node (`Hole.shows`). **Reading:** the average in the last item.
+**Allowed, not forced:** that a zipper starts, along which ray, and how often. Empty space does not start one
+by itself (`Hole.empty_opens_none`).
 -/
 
 namespace E8Transitions.Zipper

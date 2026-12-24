@@ -12,6 +12,7 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | What wins as it grows? | The part that thins slowest | `Shares.slowest_wins` |
 | How does empty space grow? | By new sites. It does not stretch | `Fill.empty_unit` |
 | How can a site be added? | By a flaw that moves. No finite repair can do it | `Protocol.no_bounded_addition`, `Zipper` |
+| Does empty space add sites by itself? | Not at one place. An exact rule adds everywhere or nowhere | `Hole.empty_opens_none` |
 | How large is `Λ`? | Open. `Λ ≥ 0` | `Region.lambda_nonneg` |
 
 ## The six pillars of growth
@@ -25,7 +26,7 @@ A growing system persists and has the six roles, if its region may grow with it 
 | Conservation | Map | Old sites keep their state (`Insert.old_sites_keep`). A new site starts in the reference state | The start is a reading |
 | Conservation | Protocol | A new node starts a zipper: one flaw that moves one site per tick (`Zipper.zip_run`) | Proved from the frame hypotheses |
 | Causality | Governor | One direction bit is enough (`Turning.turn`). The size can also hold it (`Insert.bare_escape`) | Proved |
-| Causality | Toll | Running is free in empty space (`Zipper.free_in_empty`). The cost is at the start and at the healing | Open |
+| Causality | Toll | Running is free in empty space (`Zipper.free_in_empty`). Adding an empty node to empty space is no event (`Hole.add_seen_iff`). Beside loads the cost is open | Open beside loads |
 
 ## Alike at every site
 
@@ -127,6 +128,18 @@ Light on the reference walk (`E8Action.LightShare`): directions move and a load 
 | A gap | `Zipper.opens`, `no_silent_fill`, `fill_gap`, `fill_undone` | That hole can be filled only with a trace. A trace that comes back opens it again. |
 | Growth that lasts | `Zipper.trace_must_thin`, `matter_trace_stops`, `light_trace_grows` | On average, a trace that thins like matter stops all growth. One that thins like light leaves a quarter of it. |
 | If a site is offered at a cost | `NewSite.share_eq`, `prior_shifts_cost`, `no_offer`, `rate_small` | The share that adds is `1/(1 + eˢ)`, and then `0 < Λ ≤ e⁻²ˢ/3`. The offer, its interval and `S` are not derived. |
+
+## A hole and an empty node
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| A hole shows | `Hole.shows`, `through` | A signal that heads into a hole is out after one tick. In a node it is still inside. What cannot be read is not a hole. |
+| It has an edge | `Hole.has_edge` | Some site beside a hole has a step that leads nowhere. |
+| Empty space opens none | `Hole.empty_opens_none` | A rule that is the same at every site opens holes everywhere or nowhere. |
+| A new empty node | `Hole.add_seen_iff` | It changes nothing, unless something loaded lies beyond it. |
+
+So a hole is a difference from the reference, as a load is. New nodes are read only as a greater distance between loads.
+In empty space the state before and after is the same state, so there is no event to pay for.
 
 ## Differences between places
 

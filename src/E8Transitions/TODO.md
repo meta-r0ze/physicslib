@@ -2,10 +2,10 @@
 
 Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
 
-1. **A hole and an empty node.** Find what, if anything, distinguishes them. The gap, its trace and its cost all rest on
-   that difference (`Zipper.no_silent_fill`).
-2. **How often a site is added.** Derive that an addition is offered, its interval, its cost and what undoes it. Then `Λ`
-   follows (`NewSite.toll_gives_rate`). Data may not choose any of these.
+1. **Where an addition starts.** Exact, alike empty space does not start one (`Hole.empty_opens_none`). So it starts beside
+   a load, or where an outcome is registered. Find which, and whether a load can open a hole.
+2. **The value of `Λ`.** `Growth.expansion_law` leaves it as one constant, like a starting value. Fixing it needs the offer,
+   interval, cost and undoing of an addition (`NewSite.toll_gives_rate`). Data may not choose any of these.
 3. **What the trace is.** It must thin faster than matter (`Zipper.matter_trace_stops`). Find whether it is the light of
    `E8Action.MaxwellLattice`. Then see whether a decay leaves a gap.
 4. **Light on a loaded refresh.** Find the update of the transverse field and its speed with one service in use
