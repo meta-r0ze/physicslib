@@ -18,9 +18,9 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 - **Protocol formalization.** Formalize the cube extension and triangle transport argument in
   `Protocol` to discharge the frame hypotheses directly from induced unlabelled links.
-- **The start of a zipper.** Running is free in empty space (`ZipperToll.free_in_empty`), so the Toll is the start. Two things
-  are open. (1) Where a net new node comes from: a zipper that starts from nothing is a node and a hole
-  (`ZipperToll.pair`), and a tick makes no nodes (`keeps`). (2) How many events one start is. The one price now derived for a
-  minimal flaw is that of a full cell (`E8Substrate.OccupancyCost`); it is not shown that a start is one.
-- **What is left when a zipper meets a hole.** Find what carries the trace that `Zipper.no_quiet_heal` asks for, and whether a
-  decay leaves a hole in the sense of `Zipper.State`. Net new sites are nodes added less holes filled.
+- **The Toll of a new node.** A new node is a gap that opens (free in empty space but for the gap) and a fill that leaves one
+  trace (`Gap`). Derive the share `c` of sites that open and fill a gap per tick, from the handoffs one fill needs. The
+  repo prices a chain of independent handoffs by a power of the admittance (`E8Constants.DepthEvents`); find whether
+  a fill is such a chain, and its length. Data may not choose it.
+- **What the trace is.** It must thin faster than matter for growth to last (`Gap.matter_trace_stops`). Find whether it is the
+  light of `E8Action.MaxwellLattice`, and what it does to the load. Then see whether a decay leaves a gap.

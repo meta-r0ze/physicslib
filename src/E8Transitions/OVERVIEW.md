@@ -231,6 +231,10 @@ old sites remain distinct, and a bounded edit preserves the exterior links.
 | Start and healing | `ZipperToll.back_is_forward` | A zipper undone is a zipper that runs the other way. So a start is a healing seen backward. |
 | No nodes from nothing | `ZipperToll.keeps`, `pair` | A tick keeps the number of nodes. A zipper that starts from nothing leaves a hole behind, so it adds nothing on balance. |
 | Hubble's law | `ZipperToll.moved` | With one new node in each `m` places, a node at the distance `k` moves by `k/m`. |
+| A gap opens | `Gap.opens` | A zipper with an empty hand leaves a gap and moves every node beyond it up by one. |
+| Filling it | `Gap.no_silent_fill`, `fill_gap` | The gap cannot be filled in silence. With one trace it can, and the rule is reversible. |
+| The trace must go | `Gap.fill_undone` | A trace that comes back opens the gap again. |
+| Growth that lasts | `Gap.trace_must_thin`, `matter_trace_stops`, `light_trace_grows` | On average, a trace that thins like matter stops all growth. One that thins like light leaves a quarter of it. |
 
 So an added node and a hole left by a decay are opposite flaws. A perfect lattice is not required while flaws move.
 
