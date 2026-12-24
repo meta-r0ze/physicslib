@@ -2,6 +2,18 @@
 
 Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n = ln a`.
 
+## What comes from PM and what comes from the lattice
+
+| Question | Answer | Where it is proved | Uses |
+| --- | --- | --- | --- |
+| Can a history go on without repeating? | Only by growing without bound, in both directions of time | `PersistenceMechanics.Growth.repeat_or_grow`, `both_ends` | The three requirements only |
+| Can a growing world obey PM? | Yes, with one direction bit | `PersistenceMechanics.Turning` | The three requirements only |
+| Who wins as it grows? | The part that thins slowest | `PersistenceMechanics.Selection`, `Shares.slowest_wins` | PM selection, and three space directions |
+| What does growth do to space? | The expansion law | `E8Action.CountedEvents`, `Growth.expansion_law` | Closure, and four directions |
+| How does space grow? | By new sites. Empty space does not stretch | `E8Action.LightShare`, `Fill.empty_unit`, `Insert` | 16 channels, and the light rule |
+
+PM is the root. It says that growth is possible and what it must respect. The lattice says what growth looks like.
+
 ## Alike at every site
 
 | Result | Theorem | Meaning |
@@ -146,6 +158,19 @@ letters. They give no frequency of permanent vacuum records.
 | --- | --- | --- |
 | Knitting | `Knit.knit_bijective`, `knit_run` | A reversible integer recurrence. Positive k and equal positive starting counts give a minimum. Arbitrary integer pairs need not describe sites. |
 | Whole linear rules | `Knit.whole_rate` | They do not grow by a factor, or they grow by more than 5/2 per tick. |
+
+## A step that adds sites
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| The step | `Insert.insert`, `old_sites_keep` | One new site in the reference state goes between each two neighbours. Old sites keep their state. |
+| It obeys PM | `Insert.insert_injective`, `system` | Nothing is lost. With the direction bit it keeps all three requirements. |
+| Empty space | `Insert.empty_grows` | Empty space becomes more empty space. |
+| Where it turns | `Insert.empty_turns_iff` | A shrinking empty box halves until its side is odd. There it turns. |
+| After the turn | `Insert.history_grows` | Every history ends up growing without bound. |
+
+This step is allowed, not forced. It doubles the side in one tick, everywhere at once. PM allows any other rule that
+loses nothing, so no rate follows.
 
 ## Even stretching
 

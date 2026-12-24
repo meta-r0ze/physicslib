@@ -32,6 +32,7 @@ import PersistenceMechanics.PillarNecessity
 import PersistenceMechanics.PillarSufficiency
 import PersistenceMechanics.Distinguishability
 import PersistenceMechanics.Growth
+import PersistenceMechanics.Turning
 import PersistenceMechanics.RepresentationLimits
 import PersistenceMechanics.Execution.AdmittedExecution
 import PersistenceMechanics.Execution.CompositeExecution
