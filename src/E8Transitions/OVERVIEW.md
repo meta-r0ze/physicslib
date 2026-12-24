@@ -91,6 +91,23 @@ Spatial recurrence assumes fixed geometry, finite letters and translation equiva
 length forces zero constant H, hence zero Λ in empty space. The requirements allow unequal initial
 letters. They give no frequency of permanent vacuum records.
 
+## The smallest state
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| Clash | `Smallest.no_turn` | The flat law cannot hold for all time if size is unbounded in both directions and there is any load. |
+| Way out by bending | `Smallest.turn_needs_bend`, `turn_needs_lambda` | A turn needs bent slices, and then `ρ ≤ 2Λ` there. An alike world is flat (`Alike.alike_form`). |
+| Way out by a first state | `Requirements.PMRequirements.causality` | Every state has a predecessor. A first state would be a boundary condition from outside, which Closure forbids. |
+| What is left | `Smallest.room`, `Region.full_stops` | A load needs at least `N/ν` sites. At that size every site is full and has no clock. The smooth law fails before it. |
+
+## Even stretching
+
+| Result | Theorem | Meaning |
+| --- | --- | --- |
+| Doubling the lattice | `Stretch.doubling` | It merges nothing, but new nodes have no node before them. It breaks Causality. |
+| Doubling the circle | `Stretch.doubling_torus` | It reaches everything, but merges two phases. It breaks Conservation. |
+| No even stretch | `Stretch.no_even_stretch` | A lattice map of determinant 1 that stretches space alike has stretch `±1`. Growth is not one repeated lattice map. |
+
 ## Differences between places
 
 | Result | Theorem | Meaning |
