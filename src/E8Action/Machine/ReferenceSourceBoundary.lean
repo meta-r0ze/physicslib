@@ -46,33 +46,38 @@ theorem no_closed_mixed_source (U : Matrix C C ℂ) (hu : U ∈ unitary (Matrix 
   rw [mixture_invariant U hu]
   exact mixture_ne_reference
 
+section Fixed
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
 open scoped Matrix.Norms.Operator in
-/-- Every root-derived phase fixes the coherent uniform vector exactly.
-Its phase is not a newly selectable relative phase between carrier labels. -/
-theorem phase_fixes_uniform (e : Equiv.Perm C) (he : Function.Involutive e) (p t : ℝ) :
-    RootTransferPhase.phase e p t *ᵥ (fun _ : C => (1 : ℂ)) = fun _ => 1 := by
-  have hp : e.permMatrix ℂ *ᵥ (fun _ : C => (1 : ℂ)) = fun _ => 1 := by
-    rw [Matrix.permMatrix_mulVec]
-    rfl
-  have hplus : InvolutionSpectral.plus (e.permMatrix ℂ) *ᵥ (fun _ : C => (1 : ℂ)) =
-      fun _ => 1 := by
+/-- Every vector fixed by the involution is fixed by its phase. -/
+theorem phase_fixes (e : Equiv.Perm ι) (he : Function.Involutive e) (p t : ℝ)
+    (v : ι → ℂ) (hp : e.permMatrix ℂ *ᵥ v = v) :
+    RootTransferPhase.phase e p t *ᵥ v = v := by
+  have hplus : InvolutionSpectral.plus (e.permMatrix ℂ) *ᵥ v = v := by
     rw [InvolutionSpectral.plus, smul_mulVec, add_mulVec, one_mulVec, hp]
     ext i
-    norm_num
-  have hminus : InvolutionSpectral.minus (e.permMatrix ℂ) *ᵥ (fun _ : C => (1 : ℂ)) = 0 := by
+    simp
+    ring
+  have hminus : InvolutionSpectral.minus (e.permMatrix ℂ) *ᵥ v = 0 := by
     rw [InvolutionSpectral.minus, smul_mulVec, sub_mulVec, one_mulVec, hp, sub_self, smul_zero]
   rw [RootTransferPhase.phase_formula e he, add_mulVec, smul_mulVec, hplus, hminus]
   simp
 
-/-- The finite-word result also allows any other gates fixing this same vector. -/
-theorem word_fixes_uniform (gates : List (Matrix C C ℂ))
-    (hg : ∀ A ∈ gates, A *ᵥ (fun _ : C => (1 : ℂ)) = fun _ => 1) :
-    gates.prod *ᵥ (fun _ : C => (1 : ℂ)) = fun _ => 1 := by
+theorem phase_fixes_uniform (e : Equiv.Perm ι) (he : Function.Involutive e) (p t : ℝ) :
+    RootTransferPhase.phase e p t *ᵥ (fun _ : ι => (1 : ℂ)) = fun _ => 1 :=
+  phase_fixes e he p t _ (by rw [Matrix.permMatrix_mulVec]; rfl)
+
+/-- Common fixed vectors survive any ordering of the gates. -/
+theorem word_fixes (gates : List (Matrix ι ι ℂ)) (v : ι → ℂ)
+    (hg : ∀ A ∈ gates, A *ᵥ v = v) : gates.prod *ᵥ v = v := by
   induction gates with
   | nil => simp
   | cons A gates ih =>
     rw [List.prod_cons, ← mulVec_mulVec, ih (fun B hb => hg B (by simp [hb]))]
     exact hg A (by simp)
+
+end Fixed
 
 /-- Constant amplitudes cannot become a single prepared carrier through such
 closed words, whatever nonzero common normalization is used. -/
@@ -81,7 +86,7 @@ theorem no_uniform_coherent_preparation (gates : List (Matrix C C ℂ))
     (s : ℂ) (hs : s ≠ 0) :
     gates.prod *ᵥ (fun _ : C => s) ≠ ActualRootRepair.pack 0 reference := by
   have he : (fun _ : C => s) = s • (fun _ : C => (1 : ℂ)) := by ext i; simp
-  rw [he, Matrix.mulVec_smul, word_fixes_uniform gates hg, reference_basis]
+  rw [he, Matrix.mulVec_smul, word_fixes gates _ hg, reference_basis]
   intro h
   have hh := congrFun h seedLabel
   simp [distinct] at hh

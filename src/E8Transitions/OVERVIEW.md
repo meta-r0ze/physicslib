@@ -135,11 +135,18 @@ letters. They give no frequency of permanent vacuum records.
 5. `Fill.service_floor` needs a positive whole service every refresh. `sparse_service`
    gives bounded debt with a registration every m refreshes if the phase can be retained.
    `progress_limit` needs only 16v ≥ 1 and the counted null cone, even with slack.
-6. `E8Action.LightShare` joins items 3 and 4. A signal in one channel is not slowed. A mode spread equally over mixed
-   channels moves at their average step, which is the free share `1 − K/ν`, for whole or fractional use.
-7. With `K` as the load alone, empty space does not stretch (`Fill.empty_unit`). A loaded site has volume between
-   `1` and `1 + 2K/ν` (`Fill.load_sets_length`, up to half load). So volume is the number of sites, and space grows by
-   new sites. The doubling limit is then never reached in thin space.
+6. `LightShare.packet_cancels` rules out first-order propagation by odd projections of
+   the carrier vectors on a smooth equal branch. In the actual reference walk, port direction
+   sets travel. The unused components stay put and the coupling swaps arrivals (`port_arrival`,
+   `moving_support`). This is one reference protocol. The 43-slot schedule supplies no
+   unique operator on the 16 carrier amplitudes.
+7. `class_constants` shows why class-local root phases are insufficient. A single held service
+   in one class with all others advancing gives class means 7/8 and 1. The common derivative
+   required by `block_speed` cannot exist, even though the overall mean is 15/16.
+   The free-share route needs an update that resolves this obstruction and a field readout.
+8. Under unit unloaded coordinate speed and count, `Fill.empty_unit` gives b = 1. With
+   free-share speed and at most half load, `Fill.load_sets_length` bounds site volume
+   between 1 and 1 + 2K/ν. These implications remain conditional.
 
 ## Conditional stretch bounds
 

@@ -2,8 +2,9 @@
 
 Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
 
-1. **Is light the equal mode?** `E8Action.LightShare` gives the light rule if it is. Check the actual refresh: does it
-   mix all 16 channels, is the equal state the only one it keeps, and does a used channel hold the mode for a tick?
+1. **Light on the loaded refresh.** Identify the transverse field's clocked update and compute its
+   long-wave speed with one occupied service. Check the mean-step obstruction (`LightShare.block_speed`)
+   before using the free-share law.
 2. **Which insertion rule?** `Insert` gives one reversible step that adds sites, and `PersistenceMechanics.Turning` shows
    that every rule that loses nothing works. Find what PM or E8 says about the choice: a rule that acts at single places
    and not everywhere at once, a cost for a new site, and its rate. The turn is decided for a whole box; find a local
