@@ -43,9 +43,10 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 
 | Result | Theorem | Meaning |
 | --- | --- | --- |
-| Two histories only | `Record.repeat_or_grow` | Under PM's three requirements a history returns to its start, or its cost passes every bound. |
-| Finite substrate | `Record.finite_repeats` | With finitely many states it returns. |
-| Age | `Record.age_grows` | A system that can tell its age grows. |
+| Two histories only | `PersistenceMechanics.Growth.repeat_or_grow` | Under PM's three requirements a history returns to its start, or its cost passes every bound. |
+| Decay forces growth | `PersistenceMechanics.Growth.decay_grows` | If one part is lost for good, the whole grows without bound. |
+| Alike vacuum | `Alike.pattern_returns` | A state that repeats in space repeats in time, on a lattice without end. |
+| No growth without a record | `Alike.return_stops` | If the length factor returns with the state, a constant rate is zero. |
 | Exact repair forever | `Record.sites_used` | Repair against every disturbance uses one new site each tick: `t` sites after `t` ticks. |
 | Full lattice | `Record.no_free_site` | If every site holds a record, the next record needs a new site. |
 | Steady record | `Record.steady_rate_iff` | Each event leaves the same new volume `c` exactly when `H = c/3`. That is a constant `Λ = c²/3`. |
@@ -53,8 +54,9 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | Kept history | `Capacity.retained_history_capacity`, `retained_binary_history_cells` | `m` starting bits and one new bit per tick for `t` ticks need at least `m + t` cells. |
 | Information adds | `Capacity.information_adds` | Independent cells add their information. |
 
-The update never takes in anything new. PM therefore does not force growth. It forces a choice: the
-vacuum repeats exactly, or it grows without bound.
+The update never takes in anything new. An alike vacuum repeats exactly. A world in which one thing decays
+for good grows without bound. So growth of the record comes from differences between places and not from the
+vacuum alone. This is growth of cost. That it is growth of volume is the premise below.
 
 ## Differences between places
 

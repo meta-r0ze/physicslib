@@ -1,4 +1,6 @@
-import Mathlib.Tactic
+import PersistenceMechanics.Distinguishability
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
 # Every site alike
@@ -8,6 +10,11 @@ If the start is the same at every site, two things follow without a further choi
 * `alike_stays`: it stays the same at every site. The update has no place to prefer.
 * `alike_form`: its metric has one clock factor and one length factor, both the same everywhere, and nothing
   off the diagonal. The slices are flat because lattice steps commute.
+
+* `pattern_returns`: a state that repeats in space, with finitely many values per site, repeats in time. This
+  holds on a lattice without end. So an alike vacuum does not grow a record.
+* `return_stops`: if the length factor is part of what returns, a constant rate is zero. An alike vacuum then
+  has `Λ = 0`.
 
 So a difference between places cannot start later in an exact update. It is in the start, or in which
 outcome is registered.
@@ -57,5 +64,54 @@ theorem alike_form (g : (Fin 4 → ℤ) → Fin 4 → Fin 4 → ℝ)
     · have := flips x i hi i j
       rw [ite_eq_left rfl, ite_eq_right (Ne.symm hij)] at this
       linarith
+
+/-- **A pattern returns.** Sites of `ℤᵈ` hold finitely many values and the update is the same everywhere. A
+state that repeats in space with period `L` comes back exactly. `L = 1` is the alike vacuum. -/
+theorem pattern_returns {d L : ℕ} (hL : 0 < L) {A : Type*} [Finite A]
+    (step : ((Fin d → ℤ) → A) → ((Fin d → ℤ) → A)) (keep : Function.Injective step)
+    (same : ∀ s w, step (fun x => s (x + w)) = fun x => step s (x + w)) (s : (Fin d → ℤ) → A)
+    (hs : ∀ x w, s (x + (L : ℤ) • w) = s x) : ∃ n, 0 < n ∧ step^[n] s = s := by
+  let P := {s : (Fin d → ℤ) → A // ∀ x w, s (x + (L : ℤ) • w) = s x}
+  have : Finite P := by
+    refine Finite.of_injective (fun s : P => fun r : Fin d → Fin L => s.1 fun i => (r i : ℤ)) ?_
+    intro s t h
+    ext x
+    have hL' : (0 : ℤ) < L := by exact_mod_cast hL
+    let r : Fin d → Fin L := fun i =>
+      ⟨(x i % L).toNat, by have := Int.emod_lt_of_pos (x i) hL'; have := Int.emod_nonneg (x i) hL'.ne'; omega⟩
+    have hx : x = (fun i => (r i : ℤ)) + (L : ℤ) • fun i => x i / L := by
+      funext i
+      have := Int.emod_nonneg (x i) hL'.ne'
+      simp only [r, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Int.toNat_of_nonneg this]
+      exact (Int.emod_add_mul_ediv _ _).symm
+    rw [hx, s.2, t.2]
+    exact congrFun h r
+  let f : P → P := fun s => ⟨step s.1, fun x w => by
+    have e : (fun y => s.1 (y + (L : ℤ) • w)) = s.1 := funext fun y => s.2 y w
+    have := congrFun (same s.1 ((L : ℤ) • w)) x
+    rw [e] at this
+    exact this.symm⟩
+  obtain ⟨n, hn, h⟩ := PersistenceMechanics.Distinguishability.returns f
+    (fun a b hab => Subtype.ext (keep (congrArg Subtype.val hab))) ⟨s, hs⟩
+  refine ⟨n, hn, ?_⟩
+  have it : ∀ m, (f^[m] ⟨s, hs⟩).1 = step^[m] s := fun m => by
+    induction m with
+    | zero => rfl
+    | succ m ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ← ih]
+  rw [← it, h]
+
+/-- **What returns does not grow.** A length factor with a constant rate `h` that is back at its start after a
+time `T` has `h = 0`. -/
+theorem return_stops {a : ℝ → ℝ} {h T : ℝ} (ha : ∀ t, HasDerivAt a (h * a t) t) (h0 : a 0 ≠ 0)
+    (hT : T ≠ 0) (back : a T = a 0) : h = 0 := by
+  have hd (t : ℝ) : HasDerivAt (fun s => a s * Real.exp (-h * s)) 0 t := by
+    refine ((ha t).fun_mul (((hasDerivAt_id' t).const_mul (-h)).exp)).congr_deriv ?_
+    ring
+  have := is_const_of_deriv_eq_zero (fun t => (hd t).differentiableAt) (fun t => (hd t).deriv) T 0
+  simp only [back, mul_zero, Real.exp_zero, mul_one] at this
+  have : Real.exp (-h * T) = 1 := by
+    apply mul_left_cancel₀ h0; rw [this, mul_one]
+  rw [Real.exp_eq_one_iff] at this
+  simpa [hT] using this
 
 end E8Transitions.Alike
