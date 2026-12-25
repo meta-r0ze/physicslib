@@ -8,7 +8,7 @@ Most of what is open here waits for one thing below: **how a charge makes light*
 
 | Step | Where | Size | What it gives |
 | --- | --- | --- | --- |
-| 1. The record of light on a link, and how a charge makes it | `E8Action`, "The update of a link" | Next | The law of light is known (`E8Action.CarrierPair`, `PairHold`), and light is not made of matter (`heavy_parts`). Left: which part of the record is the phase of the link, and the source |
+| 1. How a charge makes light | `E8Action`, "The update of a link" | Next | The record of light has Maxwell's equations with no source (`E8Action.LinkField`). Left: the source, from the hop of a charge |
 | 2. The rest of the pull of moving nodes | Item 1 | Small, after step 1 | Done for a steady motion, up to the speed `c` (`MovingPull`). Left is `c`, and that the field of a load travels as `MovingPull.Travels` says |
 | 3. Growth of the sky | Items 1, 2, 6, 7, and PMCosmology | Last | It needs all of the above, and the amount of matter |
 

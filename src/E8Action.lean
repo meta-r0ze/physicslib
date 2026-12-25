@@ -22,6 +22,7 @@ import E8Action.StayStep
 import E8Action.CarrierPair
 import E8Action.PairHold
 import E8Action.SharedWave
+import E8Action.LinkField
 import E8Action.AppendixChecks
 import E8Action.D4Gauge
 import E8Action.DomainWall
