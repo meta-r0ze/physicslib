@@ -23,7 +23,7 @@ import E8Transitions.QuietNode
 
 **Nor does a sum of steps.** `only_nothing`: a message of any cost that overlaps no spacetime root and no channel is zero. A node that lasts counts ticks, so its sum of steps is not zero (`E8Transitions.TickCount.never_home`). So nothing that lasts on E8 is unseen by both.
 
-**What is left.** To be seen by a channel is less than to have a charge: the neutrino is a channel and has none. So a dark record can still be a neutral record that matter sees weakly. The channels have no heavy one. Or a meeting of `quiet` with these channels does not occur. Then this has to be shown from the rule of a meeting, and not from the charge.
+**What is left.** To be seen by a channel is less than to have a charge: the neutrino is a channel and has none. So a dark record can still be a neutral record that matter sees weakly. The channels have no heavy one. Or a meeting of `quiet` with these channels does not occur. `ChargeMeeting.quiet_idle` shows the second case if each meeting must keep the charge.
 
 **Premises:** the placement of the channels, their charges, and that a meeting is the reflection in the step (`E8Transitions.SplitRecord`).
 -/

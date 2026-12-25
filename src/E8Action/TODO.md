@@ -1,14 +1,12 @@
 # E8Action — open work
 
-- **Idle carriers of the reference update.** `NativeCarrierProtocol.lookup` moves the carriers of two axes and fixes those of the other two by
-  definition. Closure names no axis. One candidate: each carrier goes along its own place (`E8Transitions.OwnRoute.vector_own`). It serves the three axes of space alike and leaves the axis of rest. Find the update that serves all four axes alike. Test whether the two idle axes carry the two transverse
-  directions of the next item.
-
-- **The update of a link.** The machine moves carriers through links and keeps the links as controls. Two tries to get the update of the links did not close it.
-  `TriangleTime.no_weight`: the triangle action with a sign for time is not a rule that persists, for any weight. `LinkRate`: a link with a rate has a local rule that
-  persists for each price `g < 1/2`, and light then goes less than half a hop for each update (`slow`). Derive that a link keeps a rate as a record, and what it costs against
-  a triangle. Or find the two transverse waves in what the machine already moves, two carriers together. Lead: the survival weight of the triangles gives real energies
+- **The update of a link.** The machine moves carriers through links and keeps the links as controls. A link is a channel, so its six pillars are those of information theory (table in `LinkRecord`).
+  It lacks **Capacity, Map and Margin**, and these are one gap: the link has no codebook, a finite list of whole messages. First find the codebook. Candidates to test: a root message, a pair of spinor carriers (`CarrierPair`).
+  Closed roads: a small price times a triangle cost cannot keep messages whole (`LinkRecord.no_whole_rule`), so `LinkRate` with real numbers is at most a mean over many messages. The triangle action with a sign for time does not persist (`TriangleTime.no_weight`).
+  Single vector carriers have no transverse waves (`E8Transitions.AllAxes.no_transverse`). So the update takes whole messages to whole messages, as a reflection does, and the message has spinor parts. Lead: the survival weight of the triangles gives real energies
   (`Reconstruction`; numerical: two transverse branches near `|k|`, a little apart off the axes), but its one-tick update is not known to be local.
+
+- **Reference update on all axes of space.** `NativeCarrierProtocol.lookup` moves the carriers of two axes. The rule that serves the three axes of space alike is `E8Transitions.AllAxes.three_axes`, and the axis of rest cannot move (`rest_stays`). Rebuild the reference protocol on it, with its coupling site.
 
 - **Speed of light and of the fermion.** `ForwardStep`: the massless fermion goes `1/√3` of a hop for each tick. The link rule with a rate cannot follow it (`CarrierPair.link_falls_behind`), and the 24-root action (`D4Dispersion`) has the speed `1` but no local one-tick update.
   Lead: two massless carriers with half of the momentum each. They have two transverse waves and the right speed (`two_transverse`, `pair_cone`). Derive that a link holds such a pair, what keeps the two together, and what tells them from the `β` and `side` records.

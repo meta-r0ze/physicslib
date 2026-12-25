@@ -158,6 +158,8 @@ classed `model`. The rows below are the readings that remain open.
 | Energy of a wave is its phase per unit time | `Waves.light_density`, `Waves.carrier_pressure` | The same reading as `ModeRecord`. The `1/a³` and `1/a⁴` laws follow from a kept count and a kept step label | — |
 | Counts read as amounts of matter | `Composition.darkRatio`, `Composition.omegaRatio` | Derive that the 248 directions and 48 active labels weigh as dark and ordinary matter | A match to data does not support it. |
 | A step of E8 meets a channel by the reflection in the step | `ParticleAction.DarkStep.quiet_changes`, `no_charge_fits`, `seen`, `only_nothing`; `E8Transitions.QuietNode.light_passes` | The placement of the channels (`ChannelPlacement`), and which of these meetings occur | With it no step of E8 is dark. The one tick that light does not see turns quarks into leptons. |
+| A meeting keeps the charge, and a step that light does not see has none | `ParticleAction.ChargeMeeting.others_idle`, `quiet_idle` | The rule of a meeting from the update of the links. The charge is not a function of the internal place (`not_from_place`) | With it only the six colour exchanges are events, and the quiet node passes matter. |
+| The record on a link is made of whole units | `E8Action.LinkRecord.whole_price`, `no_whole_rule` | The codebook of a link | With it no rule of the kind of `LinkRate` persists and moves. |
 | CP invariant to baryon excess | `Primordial.baryonRatio` | Derive an event that changes the baryon count, and the dilution `16168π` | Adopted formula. |
 
 ## Cited readings

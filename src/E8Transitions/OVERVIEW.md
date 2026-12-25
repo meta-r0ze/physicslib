@@ -228,7 +228,9 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | Of the 22 ticks two stand still in space, eight go `√3/2` of a hop, twelve go one hop | `TickSpeeds.speeds` |
 | A node at rest needs two of the six spacetime ticks | `RestTicks.rest_ways` |
 | Nodes in step have no distinction in their tick | `TickCount.in_step` |
-| One tick stands still and is at a right angle to all of spacetime. Light on the spacetime D₄ passes it with no change on either side. No other tick has this. But it is not a dark record: it turns quarks into leptons | `QuietNode.quiet_tick`, `light_passes`, `only_quiet`; `ParticleAction.DarkStep.quiet_changes`, `only_nothing` |
+| One tick stands still and is at a right angle to all of spacetime. Light on the spacetime D₄ passes it with no change on either side. No other tick has this. If each reflection is allowed it turns quarks into leptons. If a meeting must keep the charge, matter passes it with no event too, so it is a candidate for a dark record | `QuietNode.quiet_tick`, `light_passes`, `only_quiet`; `ParticleAction.DarkStep.quiet_changes`, `ParticleAction.ChargeMeeting.quiet_idle` |
+| A rule that is the same for each half turn serves the three axes of space and never the axis of rest | `AllAxes.three_axes`, `own_axis`, `rest_stays` |
+| Single vector carriers have no transverse wave along an axis, for any mixing at a site. Spinor carriers have two | `AllAxes.no_transverse`, `transverse` |
 | A split of twice the least cost is free, in 7 ways that are alike | `Splitting.free_iff`, `Split.even_split`, `split_entangled` |
 
 ## The words

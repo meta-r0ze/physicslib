@@ -8,13 +8,14 @@ Most of what is open here waits for one thing below: **how a link changes** ([E8
 
 | Step | Where | Size | What it gives |
 | --- | --- | --- | --- |
-| 1. Which meetings keep charge and colour | Here, with `ParticleAction.DarkStep` | A finite check | The allowed events for steps 3 to 5. Now a meeting is the reflection in the own root, and 18 of the 24 internal steps change a charge |
-| 2. The update that serves all four axes alike | `E8Action`, "Idle carriers" | A finite search | Two axes are idle now. They may hold the two transverse waves of light |
-| 3. The update of a link | `E8Action` | Large. Two tries failed, and there is a lead (`CarrierPair`) | Items 3, 4 and 5 below, and half of item 1 |
-| 4. Moving nodes and their pull | Item 1 | After step 3 | The field of a node that moves |
-| 5. Growth of the sky | Items 1, 2, 6, 7, and PMCosmology | Last | It needs all of the above, and the amount of matter |
+| 1. The codebook of a link | `E8Action`, "The update of a link" | Next | Which whole messages a link holds, and how many for each tick. A link lacks Capacity, Map and Margin (`E8Action.LinkRecord`) |
+| 2. The update of a link | `E8Action` | Large | Items 3, 4 and 5 below, and half of item 1 |
+| 3. Moving nodes and their pull | Item 1 | After step 2 | The field of a node that moves |
+| 4. Growth of the sky | Items 1, 2, 6, 7, and PMCosmology | Last | It needs all of the above, and the amount of matter |
 
-Step 3 does not give the amount of matter, a filler, or the start.
+What the first two steps can use: only six internal steps have events that keep the charge (`ParticleAction.ChargeMeeting`), and the transverse waves are in the spinor carriers and not in the vector carriers (`AllAxes`).
+
+Step 2 does not give the amount of matter, a filler, or the start.
 
 ## Growth
 

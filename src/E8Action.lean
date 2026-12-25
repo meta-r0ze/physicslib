@@ -329,6 +329,7 @@ import E8Action.CapacityMetric
 import E8Action.TimeSign
 import E8Action.TriangleTime
 import E8Action.LinkRate
+import E8Action.LinkRecord
 import E8Action.LinearGravity
 import E8Action.CountedEvents
 import E8Action.FreeFall
