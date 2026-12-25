@@ -157,6 +157,7 @@ classed `model`. The rows below are the readings that remain open.
 | Smooth clock through a minimum | `Smallest.no_turn`, `stopped_turn` | Relate discrete cost to positive differentiable size diverging at both ends, with positive conserved dust and the flat quotient law everywhere. | A stalled clock can satisfy the cleared equation at a turn. A least discrete cost alone gives no such interpolation. |
 | Energy of a wave is its phase per unit time | `Waves.light_density`, `Waves.carrier_pressure` | The same reading as `ModeRecord`. The `1/a³` and `1/a⁴` laws follow from a kept count and a kept step label | — |
 | Counts read as amounts of matter | `Composition.darkRatio`, `Composition.omegaRatio` | Derive that the 248 directions and 48 active labels weigh as dark and ordinary matter | A match to data does not support it. |
+| The quiet node is dark | `E8Transitions.QuietNode.quiet_tick`, `light_passes`, `only_quiet`, `matter_meets` | Light is a message on the spacetime D₄, a meeting acts by the reflection in the root, and a node that takes an internal tick loads its site as each node does. Derive its charge, its life beside matter and its number | A candidate only. No amount of dark matter follows. |
 | CP invariant to baryon excess | `Primordial.baryonRatio` | Derive an event that changes the baryon count, and the dilution `16168π` | Adopted formula. |
 
 ## Cited readings

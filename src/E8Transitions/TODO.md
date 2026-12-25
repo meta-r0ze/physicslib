@@ -17,11 +17,12 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md), by the same 
 
 4. **Does a meeting need one place?** With meetings at one place nodes spread for good (`Spread.ticks_spread`). With a reach of less than one hop two nodes can hold each other (`Trade.pair_holds`). Derive the reach from the machine, and which nodes meet and which of the allowed outcomes happens (`Meeting.fuse_iff`). The kept sum and the reflection in the own root are premises.
 5. **An event on two addresses.** The root event copies inside one address (`Reproduction.root_writes`), and channels of one site can part (`E8Action.SiteSeparation`). Derive an event on two nodes and who pays its one minimum. A new node also needs a tick of its own and a relation to a reference. Growth of distance does not need this.
+6. **Is the quiet node a dark record?** It uses capacity, stands still, and light on the spacetime D₄ does not see it (`QuietNode`). Find if its internal step has a charge in the readout of `E8Constants`, if it lasts beside matter that it can join with (`matter_meets`), and how many there are. Its count is needed for the load in item 1.
 
 ## Account B only
 
-6. **The rule at a site is linear in second differences.** This is what remains of the strong-field premise after `E8Action.FreeFall`.
-7. **The size of the first differences, and the smallest state.** An exact update cannot make a difference (`Alike.alike_stays`). Find what sets its size, and whether the clock stops at the smallest state (`Smallest.stopped_turn`).
+7. **The rule at a site is linear in second differences.** This is what remains of the strong-field premise after `E8Action.FreeFall`.
+8. **The size of the first differences, and the smallest state.** An exact update cannot make a difference (`Alike.alike_stays`). Find what sets its size, and whether the clock stops at the smallest state (`Smallest.stopped_turn`).
 
 ## A start condition, not a task
 
@@ -29,6 +30,6 @@ A world that grows starts with a relative step in space. PM permits it and does 
 
 ## Leads that are not used
 
-If the field comes in whole events, most links are idle at a tick far from a source (`ActiveLinks.few_active`). The mean is that of all links (`mean_event`). So this changes the pull only if the answer to one event is not linear, or if the events keep to some of the links. Neither is known.
+A flat curve around a source asks for an answer that goes as the square root of the flow (`RareEvents.flat_needs`). The chance part of `N` events has that size, but no direction. Nothing on E8 is known to give such an answer.
 
 A length that counts addresses is not held to the line of a distance. By a numerical count the ticks open six directions at one tick count, so such a length would go as `t²`, with the slowing `−1/2` and the rate times age `2` (`Ceiling.power_slowing`). Nothing says that an observer reads it.

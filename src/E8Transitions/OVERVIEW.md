@@ -54,6 +54,9 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Could gaps look like dark mass? | Yes, if the active links through a shell went as `r` and not as `r²`. Then things go round at one speed | `ActiveLinks.flat_iff`, `seems` |
 | Does E8 have such gaps? | Not the machine of `E8Action`. A cell with no node is a record that refreshes, and the field law joins all sites | `VacuumCell.reference_persists` |
 
+| Can the answer to single events change the law with distance? | No, for each answer. An event is there or not, so the mean goes as the chance | `RareEvents.rare_linear`, `burst_gain` |
+| What would a flat curve ask for? | An answer that goes as the square root of the flow | `RareEvents.flat_needs`, `fourth_power` |
+
 **So for nodes that move apart, a load slows the growth, and nothing found here speeds it up.** The rate times the age is between `2/3` and `1` (`OneLaw.age_between`), and it is `1` with no load.
 
 ## Status by question
@@ -131,6 +134,7 @@ Slow records from ticks alone were also tried:
 | The four corners of a seed keep their shape under this pull | On the same premise | `OneLaw.equal_pull`, `tetra` |
 | The cost of an arrangement pushes | Ruled out. A load is the capacity that a site uses in a tick, and this cost passes each capacity | `Pull.cost_overflows` |
 | A load pushes only with a pressure below `−ρ/3` | Settled for this law. Nothing here has it | `Pull.push_needs_tension` |
+| New nodes push | Only if they are not paid for and their number grows faster than the length. In a fixed space they only pull more | `NewNodes.pushes_iff`, `kept_never`, `unpaid_pulls` |
 | Something raises `K`, in one law for all distances | **Open** | `Space.rate_can_change` is the only lead |
 
 `e8p` prints both numbers beside the measured values. The rows are not scored. The premises are in SCOPE (Cosmology).
@@ -190,6 +194,7 @@ A seed is one sum that comes apart into the four ticks of a tetrahedron.
 | A stored tick is used up: `rest` becomes two nodes, once, at no cost | Settled | `Birth.free_birth`, `RestTicks.rest_tips` |
 | PM asks for more nodes | Ruled out | `Birth.closed_world` |
 | PM forbids more nodes | Ruled out | `Reproduction.more_nodes_obey` |
+| A new node is linked at its birth, since it lands on a site with its links. If it is paid inside a region, nothing changes outside | Settled | `NewNodes.born_linked`, `paid_inside` |
 | An event of E8 on two addresses | **Open** | |
 
 ### 10. What happens when nodes meet? — On a premise
@@ -220,6 +225,7 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | Of the 22 ticks two stand still in space, eight go `√3/2` of a hop, twelve go one hop | `TickSpeeds.speeds` |
 | A node at rest needs two of the six spacetime ticks | `RestTicks.rest_ways` |
 | Nodes in step have no distinction in their tick | `TickCount.in_step` |
+| One tick stands still and is at a right angle to all of spacetime. Light on the spacetime D₄ passes it with no change on either side. No other tick has this | `QuietNode.quiet_tick`, `light_passes`, `only_quiet` |
 | A split of twice the least cost is free, in 7 ways that are alike | `Splitting.free_iff`, `Split.even_split`, `split_entangled` |
 
 ## The words
