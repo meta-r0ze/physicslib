@@ -7,6 +7,7 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md), by the same 
 1. **How much load is there, and does it move by the static field?** Both accounts are cases of `3H² = ρ + Λ + 3E/x²` (`OneLaw.one_law`). For each length that E8 offers `Λ = 0` for good (`Ceiling.lambda_zero`). A load of nodes that move apart pulls (`Neighbours.link_ends`, `even_is_fixed`), and a closed lattice only makes this weaker (`never_pushes`).
    Left are the size of the load, the number `E` at the start, and the premise that moving nodes obey the static field of `E8Action.CapacityMetric`. The load needs the matter count of [PMCosmology](../PMCosmology/TODO.md).
 2. **Can something raise `K`?** The slowing of a sky with one law is zero while `K` is kept (`Flow.no_push`). Forward roots that are not ticks can change `K` (`Space.rate_can_change`), and a birth may. Find whether they raise it, and in one law for all distances. A part of the sky can also gain from the rest. A pull changes `K` too, but it only slows (`OneLaw.slowing_between`).
+   A third way is a filler: a cost of each empty cell that changes slowly as cells are added. A cost that does not change drops out (`Growth.vacuum_price_drops`). One that does change stays in the law, and it is allowed if it thins (`CountScatter.thinning_is_power`). Find what an empty cell costs for each refresh, and if this depends on the age or on the number of cells.
 
 ## Light
 

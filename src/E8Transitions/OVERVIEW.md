@@ -152,6 +152,8 @@ Slow records from ticks alone were also tried:
 | Rulers that shrink do not help. The shortest is `√3/2` of a hop | Settled | `Ceiling.ruler_tame`, `ruler_least` |
 | Other clocks do not help, if they do not run slower without end | Settled | `Ceiling.clock_tame` |
 | Speeding up for good without `Λ` | Possible for a length that counts more than distance: `tᵏ` has the slowing `1/k − 1`, and then the rate times the age is `k` | `Ceiling.power_slowing` |
+| A filler whose total goes as `aᵏ` with `k < 3` gives a power of the time, so it is allowed. Only `k = 3` for good is not | Settled for this law | `CountScatter.thinning_is_power`, `Ceiling.no_steady_rate` |
+| `Λ` from the scatter of the count, as `1/√N` | The count in a light cone does scatter as `√N` (numerical). But it is a steady term `c/t²`, so the growth is that of matter alone. Ruled out as a push | `CountScatter.steady_solves`, `as_matter`; `tools/cone_count.py` |
 | Whether an observer reads such a count | **Open** | |
 
 ### 7. What happens to what is inside? — On account B
