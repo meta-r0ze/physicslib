@@ -14,12 +14,23 @@ Two numbers without a unit describe the growth of a length `a` at the time `t`: 
 * `either_clock`: **the first number is `1` for both clocks of `Redshift`**, own time (`echo_law`) and tick counts (`tick_law`). So it does not need to be known what a record counts.
 * `second_differs`: at the next order the two clocks differ, `3/2` against `1`. So the second number does need it. It also needs a law of brightness, which is open.
 
+**Units.** `units`: neither number changes if the clock runs at another constant rate. So only a clock that drifts against the nodes would change them.
+
+**Brightness.** `brightness`, `read_values`: astronomers find the slowing from brightness. Let the brightness make the distance look `K ^ p` times as large. Then with **no** slowing they read `4 − 2p` if records count own time, and `3 − 2p` if they count ticks:
+
+| Weakening of the light by the shift | `p` | Own time | Tick counts |
+| --- | --- | --- | --- |
+| Messages come later, and each carries less | `1` | `2` | `1` |
+| The same, and the emitter sends evenly as it sees it itself | `2` | `0` | `−1` |
+
+So the number that is read depends on the clock and on how a source shines, by whole steps. It is the slowing of the length only for own time with `p = 2`. **Which row holds is not derived.**
+
 | Premise | For the rate times the age | For the slowing |
 | --- | --- | --- |
 | The length of the law is the distance of the observer | yes | yes |
 | A front goes one hop for each tick | yes | yes |
 | Nodes start at one place and keep their steps | yes | yes |
-| Which clock a record has | **no** | yes |
+| Which clock a record has (own time, for a slow packet) | **no** | yes |
 | The area of a front and the count of its carriers | no | yes |
 | Records with a small relative step | yes | yes |
 
@@ -132,6 +143,43 @@ theorem second_differs : Tendsto (fun K => ((K - 1) - echoOwn K) / (K - 1) ^ 2) 
     have h0 : K ≠ 0 := by linarith
     have e : (K - 1) - echoTick K = (K - 1) ^ 2 * (1 / K) := by unfold echoTick; field_simp
     rw [e, mul_div_cancel_left₀ _ (pow_ne_zero 2 h1), one_div]
+
+/-! ## Units, and brightness -/
+
+/-- **The unit of time does not matter.** With a clock that runs `c` times as fast both numbers are the same. -/
+theorem units (a : ℝ → ℝ) {c : ℝ} (hc : c ≠ 0) (t : ℝ) : rateAge (fun s => a (c * s)) t = rateAge a (c * t) ∧ slowing (fun s => a (c * s)) t = slowing a (c * t) := by
+  have d (b : ℝ → ℝ) : deriv (fun s => b (c * s)) = fun s => c * deriv b (c * s) := funext fun s => by rw [deriv_comp_mul_left, smul_eq_mul]
+  constructor
+  · simp only [rateAge, d]; ring
+  · simp only [slowing, d a, deriv_const_mul_field, d (deriv a)]
+    by_cases h : deriv a (c * t) = 0
+    · simp [h]
+    · field_simp
+
+/-- **What brightness adds.** Let the distance from brightness be `K ^ p` times the distance by echo. Its second coefficient in the shift is `p − 3/2` with own time, and `p − 1` with tick counts. -/
+theorem brightness (p : ℕ) : Tendsto (fun K => (K ^ p * echoOwn K - (K - 1)) / (K - 1) ^ 2) (𝓝[>] 1) (𝓝 ((p : ℝ) - 3 / 2)) ∧
+    Tendsto (fun K => (K ^ p * echoTick K - (K - 1)) / (K - 1) ^ 2) (𝓝[>] 1) (𝓝 ((p : ℝ) - 1)) := by
+  have w : Tendsto (fun K : ℝ => (K ^ p - 1) / (K - 1)) (𝓝[>] 1) (𝓝 p) := by
+    have h := (hasDerivAt_pow p (1 : ℝ)).tendsto_slope.mono_left (nhdsWithin_mono (s := Set.Ioi 1) 1 fun x hx => ne_of_gt (Set.mem_Ioi.1 hx))
+    simpa [slope_fun_def_field] using h
+  have go (d : ℝ → ℝ) (b : ℝ) (h1 : Tendsto (fun K => (K - 1) / d K) (𝓝[>] 1) (𝓝 1)) (h2 : Tendsto (fun K => ((K - 1) - d K) / (K - 1) ^ 2) (𝓝[>] 1) (𝓝 b)) :
+      Tendsto (fun K => (K ^ p * d K - (K - 1)) / (K - 1) ^ 2) (𝓝[>] 1) (𝓝 (p - b)) := by
+    have t := (w.mul (h1.inv₀ one_ne_zero)).sub h2
+    rw [inv_one, mul_one] at t
+    refine t.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with K hK
+    have : K - 1 ≠ 0 := sub_ne_zero.2 (ne_of_gt hK)
+    rw [inv_div]
+    field_simp
+    ring
+  exact ⟨go _ _ either_clock.1 second_differs.1, go _ _ either_clock.2 second_differs.2⟩
+
+/-- The slowing that an astronomer reads. He writes the distance from brightness, over the age, as `z + (1 − q) z² / 2`, and `c` is the coefficient of `z²`. -/
+def read (c : ℝ) : ℝ := 1 - 2 * c
+
+/-- **What he reads if nothing slows and nothing speeds up.** -/
+theorem read_values (p : ℕ) : read ((p : ℝ) - 3 / 2) = 4 - 2 * p ∧ read ((p : ℝ) - 1) = 3 - 2 * p := by
+  constructor <;> unfold read <;> ring
 
 open TickSpeeds Space in
 /-- **No slow pair among settled ticks**: a difference in the step is at least `√3/2` of a hop. -/

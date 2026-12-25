@@ -15,6 +15,11 @@ A packet is an amplitude `φ κ` for each momentum `κ` of one axis. `run`: in t
 
 So a record with a place and a small speed needs no ring, no trade and no names. What is kept is not its shape but its share of the distance. A sky needs no more, because all its distances grow too.
 
+**Its clock.** The two laws of `E8Transitions.Redshift` differ in what a record counts.
+* `light_speed`: a long wave without mass goes one hop for each unit of the time of the Hamiltonian.
+* `clock_slow`: the phase at the place of a slow packet runs slow by `v²/2`, as own time does. A count of ticks does not change with the speed.
+* `packet_shift`: so against such light the shift is `1 + v + v²/2`. **This is the law of own time and not the law of tick counts**, to the order that the slowing needs.
+
 **What is read in.** The place is `i d/dκ`: this is the mean over sites for the amplitudes whose waves add up to the packet. Time is that of the Hamiltonian of the moving record, not a count of root ticks.
 -/
 
@@ -154,5 +159,66 @@ theorem slow_packet {m ε η : ℝ} (hm : 0 < m) (hε : 0 < ε) (hη : 0 < η) :
     exact this.le
   · rw [mul_pow, Real.sq_sqrt (by positivity)]
     nlinarith [mul_pos hη (pow_pos u0 2)]
+
+/-! ## Its clock -/
+
+/-- A wave without mass goes one hop for each unit of this time, if it is long. -/
+theorem light_speed : Tendsto (fun κ => speed κ 0) (𝓝[>] 0) (𝓝 1) := by
+  have c : Tendsto Real.cos (𝓝[>] 0) (𝓝 1) := by simpa using (Real.continuous_cos.tendsto 0).mono_left nhdsWithin_le_nhds
+  refine c.congr' ?_
+  filter_upwards [Ioo_mem_nhdsGT Real.pi_pos] with κ hκ
+  have s := Real.sin_pos_of_pos_of_lt_pi hκ.1 hκ.2
+  rw [speed, energy, lightEnergy, zero_pow two_ne_zero, add_zero, Real.sqrt_sq s.le, mul_div_cancel_left₀ _ s.ne']
+
+/-- **The clock of a slow packet runs slow as own time does.** The phase at the place of the packet turns at `m (1 − v²/2)`, up to smaller terms. A count of ticks would not change. -/
+theorem clock_slow {m : ℝ} (hm : 0 < m) : Tendsto (fun κ => (1 - ownRate κ m / m) / speed κ m ^ 2) (𝓝[>] 0) (𝓝 (1 / 2)) := by
+  have ce : Continuous fun κ => energy κ m := by unfold energy lightEnergy; fun_prop
+  have e0 : energy 0 m = m := by simp [energy, lightEnergy, Real.sqrt_sq hm.le]
+  have te : Tendsto (fun κ => energy κ m) (𝓝[>] 0) (𝓝 m) := by simpa [e0] using (ce.tendsto 0).mono_left nhdsWithin_le_nhds
+  have tc : Tendsto Real.cos (𝓝[>] 0) (𝓝 1) := by simpa using (Real.continuous_cos.tendsto 0).mono_left nhdsWithin_le_nhds
+  have ts : Tendsto (fun κ : ℝ => Real.sin κ / κ) (𝓝[>] 0) (𝓝 1) := by
+    have h := (Real.hasDerivAt_sin 0).tendsto_slope.mono_left (nhdsWithin_mono (s := Set.Ioi 0) 0 fun x hx => ne_of_gt (Set.mem_Ioi.1 hx))
+    simpa [slope_fun_def_field] using h
+  have t : Tendsto (fun κ => energy κ m / ((energy κ m + m) * Real.cos κ ^ 2) - (1 - Real.cos κ * (Real.sin κ / κ)⁻¹) * energy κ m / (m * Real.cos κ ^ 2)) (𝓝[>] 0)
+      (𝓝 (m / ((m + m) * 1 ^ 2) - (1 - 1 * (1 : ℝ)⁻¹) * m / (m * 1 ^ 2))) :=
+    (te.div ((te.add_const m).mul (tc.pow 2)) (by positivity)).sub (((tendsto_const_nhds.sub (tc.mul (ts.inv₀ one_ne_zero))).mul te).div (tendsto_const_nhds.mul (tc.pow 2)) (by positivity))
+  have v : m / ((m + m) * 1 ^ 2) - (1 - 1 * (1 : ℝ)⁻¹) * m / (m * 1 ^ 2) = 1 / 2 := by field_simp; ring
+  rw [v] at t
+  refine t.congr' ?_
+  filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num)] with κ hκ
+  have pi := Real.pi_gt_three
+  have s := Real.sin_pos_of_pos_of_lt_pi hκ.1 (by linarith [hκ.2])
+  have c := Real.cos_pos_of_mem_Ioo (x := κ) ⟨by linarith [hκ.1], by linarith [hκ.2]⟩
+  have e := energy_pos κ hm.ne'
+  have q := energy_sq κ m
+  have k := hκ.1
+  have em : energy κ m + m ≠ 0 := by positivity
+  unfold ownRate speed
+  generalize energy κ m = E at *
+  generalize Real.sin κ = S at *
+  generalize Real.cos κ = C at *
+  have f : E / ((E + m) * C ^ 2) = (E - m) * E / (S ^ 2 * C ^ 2) := by
+    rw [div_eq_div_iff (by positivity) (by positivity)]
+    linear_combination (-(E * C ^ 2)) * q
+  rw [f]
+  field_simp
+  linear_combination q
+
+/-- **So its shift is that of own time**, up to the second order. The source goes away at the speed `v`, and its beats come at `(1 + v)` over its rate. This is `1 + v + v²/2`. With tick counts it is `1 + v` (`E8Transitions.Redshift.tick_law`). -/
+theorem packet_shift {m : ℝ} (hm : 0 < m) : Tendsto (fun κ => ((1 + speed κ m) / (ownRate κ m / m) - (1 + speed κ m)) / speed κ m ^ 2) (𝓝[>] 0) (𝓝 (1 / 2)) := by
+  have cs := speed_continuous hm.ne'
+  have ce : Continuous fun κ => energy κ m := by unfold energy lightEnergy; fun_prop
+  have e0 : energy 0 m = m := by simp [energy, lightEnergy, Real.sqrt_sq hm.le]
+  have ts : Tendsto (fun κ => speed κ m) (𝓝[>] 0) (𝓝 0) := by simpa [speed] using (cs.tendsto 0).mono_left nhdsWithin_le_nhds
+  have co : Continuous fun κ => ownRate κ m / m := by unfold ownRate; fun_prop
+  have tr : Tendsto (fun κ => ownRate κ m / m) (𝓝[>] 0) (𝓝 1) := by simpa [ownRate, e0, hm.ne'] using (co.tendsto 0).mono_left nhdsWithin_le_nhds
+  have t := ((ts.const_add 1).div tr one_ne_zero).mul (clock_slow hm)
+  norm_num at t
+  refine Tendsto.congr' ?_ (by norm_num; exact t)
+  filter_upwards [tr.eventually_ne one_ne_zero] with κ h
+  generalize ownRate κ m / m = w at h ⊢
+  rw [← mul_div_assoc]
+  congr 1
+  field_simp
 
 end ParticleSubstrate.Packet

@@ -125,6 +125,7 @@ Two Hamiltonians are in use. The admitted moving record is a mode of `RecordLabe
 | Clock at a moving place | `RecordMotion.own_rate` | `m²/E` up to `κ⁴/2m`, long waves |
 | Place | `RecordMotion.wave_everywhere`, `kept_is_one_wave` | Exact. A mode has no place, and a packet is not kept |
 | A packet: slow, and with a place | `Packet.width_bound`, `sharp`, `slow_packet` | Exact. The width grows with time, and so does the distance. So the width stays below any chosen share of the distance. The place is read as `i d/dκ` |
+| The clock of a slow packet | `Packet.clock_slow`, `packet_shift`, `light_speed` | Its phase runs slow by `v²/2`, as own time does. Against long waves without mass the shift is `1 + v + v²/2` |
 | Motion and exchange | `RecordMotion.one_amplitude`, `record_shares`, `speed_is_lean` | `(ε/E)² + (m/E)² = 1` is the norm of one amplitude on two walls. The speed is the lean to one wall, up to `cos κ` |
 | Spread of the velocity | `RecordWays.velocity_is_slope`, `record_spread` | Exact on the pair: the spread is `cos² κ · (m/E)²` |
 | A wall is not a direction | `RecordWays.wall_hops_both` | Each wall hops to both sides |

@@ -343,6 +343,9 @@ The four ticks of a seed of cost `20` are four carriers of one spinor class, at 
 | Slowing, `q₀` | `0`. For any start `−D/(J + tK)²`, never positive | `deceleration_eq`, `slowing_general` |
 | Does the first need the clock of a record? | No. Both clocks give `1` for small shifts | `either_clock` |
 | Does the second? | Yes, and a law of brightness | `second_differs` |
+| Does the unit of time matter? | No, for both. Only a clock that drifts against the nodes would matter | `units` |
+| What does an astronomer read from brightness, if nothing slows? | `4 − 2p` with own time, `3 − 2p` with tick counts, where the shift makes the distance look `K ^ p` times as large | `brightness`, `read_values` |
+| Which clock has a slow record? | Own time, to the order that is needed: its phase runs slow by `v²/2` | `ParticleSubstrate.Packet.clock_slow`, `packet_shift` |
 | Are there pairs with a small shift? | Not among settled ticks. The least relative step is `√3/2` of a hop. Groups can have one, see below | `no_slow_pair`, `SlowRecord.slow_as_wanted` |
 
 `e8p` prints both beside the measured values, as rows that are not scored. The premises are in SCOPE (Cosmology).
