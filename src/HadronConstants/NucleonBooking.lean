@@ -34,7 +34,7 @@ theorem gross_hold {n : Nucleon} (g : Gross n) :
     · exact lineParts_proton
     · exact lineParts_neutron
   unfold hold
-  rw [if_pos hc, lineCost_of_zero hl, add_zero]
+  rw [ite_eq_left hc, lineCost_of_zero hl, add_zero]
 
 /-- Conditional booking against one gross refresh. The independent
 traversals and the shared visit must be distinct actual work in that

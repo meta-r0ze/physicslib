@@ -116,7 +116,7 @@ theorem pionPlus_value : (273.1 : ℝ) < pionPlus ∧ pionPlus < 273.2 := by
   have hg := E8Substrate.geometricIndex_bounds; have ha := a_b
   reduce_mass
   simp only [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
-    E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.D_eq]
+    E8Substrate.E8Values.nu_eq]
   constructor <;> nlinarith [hg.1, hg.2, ha.1, ha.2]
 
 /-- E8 charged pion in MeV: `139.5704112…`. -/
@@ -125,7 +125,7 @@ theorem pionPlus_mev_value : (139.570411 : ℝ) < pionPlus * me ∧ pionPlus * m
   unfold me E8Substrate.SIUnits.electronMassMeV
   reduce_mass
   simp only [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
-    E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.D_eq]
+    E8Substrate.E8Values.nu_eq]
   constructor <;> nlinarith [hg.1, hg.2, ha.1, ha.2]
 
 /-- E8 neutral kaon in MeV: `497.61241…`. -/

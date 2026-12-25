@@ -95,7 +95,7 @@ This is coverage of the specified support, not a derivation of the physical cuto
 theorem admitted_covers (x : Composite) (n : ℕ) (hn : n ≤ topTier x) :
     eligible geometricDimension (heldDim x) n ⊆ admitted x n := by
   unfold admitted
-  rw [if_pos hn]
+  rw [ite_eq_left hn]
   exact fun _ hc => hc
 
 /-- **Fresh regulation at an admitted tier.** No admission above the target tier is required. -/

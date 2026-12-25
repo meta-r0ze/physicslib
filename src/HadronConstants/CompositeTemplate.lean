@@ -170,7 +170,7 @@ theorem pion_charged_returns :
         boundary Composite.pion0 (proposed Composite.pion0) =
       9 - ((sigma : ℝ) - chi) / chi * E8Constants.Values.alpha := by
   simp only [boundary, proposed, pionPlus_open, pion0_open, lineParts_pionPlus, lineParts_pion0,
-    charged_switches.2.2.1, charged_switches.2.2.2.1, ↓reduceIte, eq_self_iff_true, if_true,
+    charged_switches.2.2.1, charged_switches.2.2.2.1, ↓reduceIte,
     chargedReturns_pionPlus]
   ring
 

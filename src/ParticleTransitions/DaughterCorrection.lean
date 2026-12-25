@@ -107,20 +107,20 @@ private theorem enclose {r : ℝ} (a b c d x y low high : ℝ)
   have dt := abs_le.mp (tail (by rw [abs_of_pos r0]; exact hr.2.le : |r| ≤ b) hb)
   have dl : a-b^2/(1-b) ≤ dilog r := by linarith [dt.1, hr.1]
   have du : dilog r ≤ b/(1-b) := by
-    rw [show b/(1-b) = b+b^2/(1-b) by field_simp [hb0,hy0] <;> ring]
+    rw [show b/(1-b) = b+b^2/(1-b) by (field_simp [hb0,hy0]; ring)]
     linarith [dt.2, hr.2]
   have sp := abs_le.mp (tail (by rw [abs_of_nonneg (sqrt_nonneg _)]; exact s1 : |√r| ≤ y) hy)
   have sn := abs_le.mp (tail (by rw [abs_neg, abs_of_nonneg (sqrt_nonneg _)]; exact s1 : |-√r| ≤ y) hy)
   have h1 : 2*x-2*y^2/(1-y) ≤ dilog (√r) - dilog (-√r) := by
     rw [mul_div_assoc]; linarith [sp.1,sn.2]
   have h2 : dilog (√r) - dilog (-√r) ≤ 2*y/(1-y) := by
-    rw [show 2*y/(1-y) = 2*y + 2*(y^2/(1-y)) by field_simp [hb0,hy0] <;> ring]
+    rw [show 2*y/(1-y) = 2*y + 2*(y^2/(1-y)) by (field_simp [hb0,hy0]; ring)]
     linarith [sp.2,sn.1]
   obtain ⟨b1,b2⟩ := log_pair (sub_pos.mpr r1)
   have bl : a ≤ -log (1-r) := by linarith [hr.1]
   have bu : -log (1-r) ≤ b/(1-b) := by
     have h := one_div_le_one_div_of_le (sub_pos.mpr hb) (sub_le_sub_left hr.2.le 1)
-    rw [show b/(1-b) = 1/(1-b)-1 by field_simp [hb0,hy0] <;> ring]
+    rw [show b/(1-b) = 1/(1-b)-1 by (field_simp [hb0,hy0]; ring)]
     linarith
   have v := sqrt_nonneg r
   obtain ⟨t1,t2⟩ := log_pair (div_pos (sub_pos.mpr s2) (show 0 < 1+√r by positivity))
@@ -128,12 +128,12 @@ private theorem enclose {r : ℝ} (a b c d x y low high : ℝ)
   have tl : 2*x/(1+x) ≤ -log ((1-√r)/(1+√r)) := by
     have z : (1-√r)/(1+√r) ≤ (1-x)/(1+x) := by
       rw [div_le_div_iff₀ (by positivity) (by positivity)]; linarith
-    rw [show 2*x/(1+x) = 1-(1-x)/(1+x) by field_simp [hb0,hy0] <;> ring]
+    rw [show 2*x/(1+x) = 1-(1-x)/(1+x) by (field_simp [hb0,hy0]; ring)]
     linarith
   have tu : -log ((1-√r)/(1+√r)) ≤ 2*y/(1-y) := by
     have z : (1+√r)/(1-√r) ≤ (1+y)/(1-y) := by
       rw [div_le_div_iff₀ (by linarith) (by linarith)]; linarith
-    rw [show 2*y/(1-y) = (1+y)/(1-y)-1 by field_simp [hb0,hy0] <;> ring]
+    rw [show 2*y/(1-y) = (1+y)/(1-y)-1 by (field_simp [hb0,hy0]; ring)]
     linarith
   have pl : (3.14159 : ℝ) ≤ π := by linarith [Real.pi_gt_d20]
   have pu : π ≤ 3.14160 := by linarith [Real.pi_lt_d20]

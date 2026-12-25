@@ -75,7 +75,7 @@ theorem jarlskog_adjoint (V : M) : CKM.jarlskog Vᴴ = - CKM.jarlskog V := by
   unfold CKM.jarlskog
   have h : Vᴴ 0 0 * Vᴴ 1 1 * (starRingEnd ℂ) (Vᴴ 0 1) * (starRingEnd ℂ) (Vᴴ 1 0) =
       (starRingEnd ℂ) (V 0 0 * V 1 1 * (starRingEnd ℂ) (V 0 1) * (starRingEnd ℂ) (V 1 0)) := by
-    simp only [conjTranspose_apply, RCLike.star_def, map_mul, Complex.conj_conj] <;> ring
+    simp only [conjTranspose_apply, RCLike.star_def, map_mul, Complex.conj_conj]; ring
   rw [h, Complex.conj_im]
 
 /-- **The printed PMNS matrix is the lepton vertex read downward.** The charged generator is
