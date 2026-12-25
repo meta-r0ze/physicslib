@@ -13,19 +13,13 @@ The result is a candidate information-theoretic dual to the Standard Model. It p
 The Lean proofs are as follows, each building on what comes before it. When something in or on the substrate matches something from Physics, the standard name is used for readability. 
 
 ### Lean proofs for Persistence Mechanics
- * [Persistence Mechanics](src/PersistenceMechanics): survival/hazard, selection
+ * [Persistence Mechanics](src/PersistenceMechanics): survival/hazard, selection, etc
 
 ### PM applied to the Vacuum to get E8
  * [E8 Substrate](src/E8Substrate): PM's Six pillars on the vacuum giving the E8 lattice with its split on D4, clock 43, invariants, etc.
  * [E8 Action](src/E8Action): PM's OperatorAction on the substrate resulting in both the Lagrangian and General Relativity and gauge/scalar transport.
  * [E8 Constants](src/E8Constants): PM's substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
  * [E8 Transfer](src/E8Transfer): PM's three transfer modes (conduction, promotion, jump).  How information crosses between nodes of the E8 substrate: node elimination, routes through or around the reference, transfer across a wall and its phase, and transfer rates.
-
-Draft paper write ups of these can be found here which provide a more narrative walkthrough.  Note that the Lean is more complete (being Lean) than the text.
-
-* https://github.com/meta-r0ze/PM_Quantum_Vacuum_I
-* https://github.com/meta-r0ze/PM_Quantum_Vacuum_II
-* https://github.com/meta-r0ze/PM_Quantum_Vacuum_III
 
 ### PM applied to the E8 to get Particles
  * [Particle Substrate](src/ParticleSubstrate): Each E8 node is a reversible cellular automaton transferring information between nodes (OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
@@ -51,8 +45,16 @@ Draft paper write ups of these can be found here which provide a more narrative 
  * [E8 Transitions](src/E8Transitions): How the substrate as a whole changes. Expansion law, dark energy as one constant, and which part of the budget wins.
  * [Cosmology](src/PMCosmology):  What fills the growing substrate: dark to ordinary matter, when matter overtakes light, and the baryon excess.
 
-Todo: need to write a better overview, but as a placeholder here is my blog summary from April 2026 which walks through the layers at a high level.
+Todo: 
+
+I need to write a better overview, but as a placeholder here is my blog from April 2026 which walks through the layers at a high level.
 https://metamagic.substack.com/p/persistence-mechanics-and-the-quantum-vacuum
+
+I also have these three draft papers which provide a narrative walkthrough of the majority of the Persistent E8Substrate/Action/Constants, but was done before I converted everything to Lean and found and fixed some errors.  I need to update it to match the Lean, but starting from scratch I would skim over these and then jump to the Lean for the validated math. The rest of the narratives are a giant pile of notes.
+
+* https://github.com/meta-r0ze/PM_Quantum_Vacuum_I
+* https://github.com/meta-r0ze/PM_Quantum_Vacuum_II
+* https://github.com/meta-r0ze/PM_Quantum_Vacuum_III
 
 ## Results
 
