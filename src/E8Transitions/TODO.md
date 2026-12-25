@@ -10,8 +10,8 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md), by the same 
 
 ## Light
 
-3. **How bright a moving record looks.** Derive the power `p` of `Observer.brightness`: what a message carries after the shift, the area of a front, and if a moving record sends evenly as seen by itself. The update of the links that moves the wave is open in `E8Action`. Ready for each rule of its kind: `LinkRate.closed_surface`, `pair_surface`. Also show that light and the record have one Hamiltonian
-   (`ParticleSubstrate.RecordMotion.one_tick`, `record_tick`), and find the speed of light on a loaded refresh (`LightShare.block_speed`).
+3. **One law for light and the record.** The clock of a slow record and its brightness rest on one premise: light is the wave without mass of the Hamiltonian of the record (`ParticleSubstrate.Packet.packet_shift`, `Brightness`). Show it from the update of the links, which is open in `E8Action`. At the electron the two clocks differ (`ParticleSubstrate.RecordMotion.one_tick`, `record_tick`).
+   Ready for each rule of its kind: `LinkRate.closed_surface`, `pair_surface`. Find also the speed of light on a loaded refresh (`LightShare.block_speed`), and the curve of `Brightness.curve` with a load.
 
 ## Nodes
 
@@ -28,5 +28,7 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md), by the same 
 A world that grows starts with a relative step in space. PM permits it and does not force it (`Still.lasting_iff`, `ClosedStart.small_world`). No more geometry of E8 is expected to give it.
 
 ## Leads that are not used
+
+If the field comes in whole events, most links are idle at a tick far from a source (`ActiveLinks.few_active`). The mean is that of all links (`mean_event`). So this changes the pull only if the answer to one event is not linear, or if the events keep to some of the links. Neither is known.
 
 A length that counts addresses is not held to the line of a distance. By a numerical count the ticks open six directions at one tick count, so such a length would go as `t²`, with the slowing `−1/2` and the rate times age `2` (`Ceiling.power_slowing`). Nothing says that an observer reads it.

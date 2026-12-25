@@ -50,6 +50,10 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Can a load be even on all sites and thin? | No | `Neighbours.even_is_fixed` |
 | What does a closed lattice add? | A constant `Λ = N/(2X³)`. It makes the pull weaker and never pushes. It balances the pull when the lattice is full | `Neighbours.background_const`, `never_pushes`; `Pull.partly_filled` |
 
+| Do gaps in the links weaken the pull? | No. What goes out of a region is the source inside, for each set of active links. Fewer links pull more, each | `ActiveLinks.flux_out`, `each_link` |
+| Could gaps look like dark mass? | Yes, if the active links through a shell went as `r` and not as `r²`. Then things go round at one speed | `ActiveLinks.flat_iff`, `seems` |
+| Does E8 have such gaps? | Not the machine of `E8Action`. A cell with no node is a record that refreshes, and the field law joins all sites | `VacuumCell.reference_persists` |
+
 **So for nodes that move apart, a load slows the growth, and nothing found here speeds it up.** The rate times the age is between `2/3` and `1` (`OneLaw.age_between`), and it is `1` with no load.
 
 ## Status by question
@@ -99,7 +103,8 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Slow records with a place: packets of the moving record. Their width stays a small share of the distance | Settled, for the moving record | `ParticleSubstrate.Packet.slow_packet` |
 | Their clock is own time, to the order that is needed | On a premise: light is the wave without mass of the same Hamiltonian | `ParticleSubstrate.Packet.clock_slow`, `packet_shift` |
 | The law of tick counts | Ruled out for packets, on the same premise | `Redshift.tick_law` |
-| Brightness | **Open.** One number `p` is left. With no slowing an astronomer reads `q₀ = 4 − 2p` | `Observer.brightness`, `read_values` |
+| Brightness makes the distance look `K²` times as large, so `p = 2`. With no slowing an astronomer reads `q₀ = 0` | On the same premise, and a source that has no preferred direction at rest | `Brightness.weaker`, `spread_out`, `reads_zero` |
+| The distance from brightness is `(K² − 1)/2` of the age | On the same premises, with no load | `Brightness.curve` |
 
 Slow records from ticks alone were also tried:
 

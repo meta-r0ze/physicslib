@@ -41,6 +41,8 @@ import E8Transitions.Flow
 import E8Transitions.OneLaw
 import E8Transitions.Pull
 import E8Transitions.Neighbours
+import E8Transitions.ActiveLinks
+import E8Transitions.Brightness
 
 /-! E8Transitions: how the substrate as a whole changes. Particles and hadrons decay. The vacuum has
 nothing cheaper to decay to, so its transition is growth. -/

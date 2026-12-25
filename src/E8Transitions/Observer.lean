@@ -23,7 +23,7 @@ Two numbers without a unit describe the growth of a length `a` at the time `t`: 
 | Messages come later, and each carries less | `1` | `2` | `1` |
 | The same, and the emitter sends evenly as it sees it itself | `2` | `0` | `−1` |
 
-So the number that is read depends on the clock and on how a source shines, by whole steps. It is the slowing of the length only for own time with `p = 2`. **Which row holds is not derived.**
+So the number that is read depends on the clock and on how a source shines, by whole steps. It is the slowing of the length only for own time with `p = 2`. `Brightness` gives the second row, on the premise that light and the record have one law of long waves.
 
 | Premise | For the rate times the age | For the slowing |
 | --- | --- | --- |
