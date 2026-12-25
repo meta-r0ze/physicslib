@@ -3,16 +3,13 @@
 - **The update of a link.** The machine moves carriers through links and keeps the links as controls. A link is a channel, so its six pillars are those of information theory (table in `LinkRecord`).
   `E8Transitions.LinkMessage` gives a codebook: a tick `r` of spacetime split into two spinor carriers, with one of four links `m` at a right angle to `r` as the message. The ends exchange at each tick or part for good.
   With it a link has the six pillars (`E8Transitions.LinkPillars.link_pillars`). Open, in this order:
-  1. **One speed.** Matter goes to four corners, one tetrahedron for each hand (`ParticleAction.MatterStep`). Numerical, with a mixing that has no preferred direction: matter `1/(2√3) = 0.289` of a hop for each tick, light `1/4`. The gap is there because the ends of a message never go to the same corner. Test: do pairs with both ends to one corner belong to light (they cost one minimum more), or is a mixing not what happens in an empty place?
-  2. **The second total.** A change of partners keeps the sum of `m` and not that of `r × m` (`LinkMeeting.sum_kept`, `area_change`). Numerical: only the mixing that keeps both has one speed in all directions. Prove it, or get the wave from ends that each take the step of the fermion.
+  1. **What a place does with what meets in it.** This is the open rule, and not the link. Its six pillars are not written down. All speeds of waves depend on it: matter `0.289` and light `0.250` of a hop for each tick, with mixings that are put in by hand. Three ways to make them equal fail (`ParticleAction.MatterStep`). Start with the pillars of a place: how much it can hold in one tick, how it tells what came in, what it must keep.
+  2. **The second total.** A change of partners keeps the sum of `m` and not that of `r × m` (`LinkMeeting.sum_kept`, `area_change`). Numerical: only the mixing that keeps both has one speed in all directions. It should follow from item 1.
   3. **The label.** A message carries one of 8 internal labels, and a carrier meets it only with the same label. Derive the sum over labels that all charges see, and its weight.
   4. **The energy of a message**: its phase for each tick. Then write the link as an `AdmittedExecution`.
   Closed roads: a small price times a triangle cost cannot keep messages whole (`LinkRecord.no_whole_rule`), the triangle action with a sign for time does not persist (`TriangleTime.no_weight`), and single vector carriers have no transverse waves (`E8Transitions.AllAxes.no_transverse`).
 
 - **Reference update on all axes of space.** `NativeCarrierProtocol.lookup` moves the carriers of two axes. The rule that serves the three axes of space alike is `E8Transitions.AllAxes.three_axes`, and the axis of rest cannot move (`rest_stays`). Rebuild the reference protocol on it, with its coupling site.
-
-- **Speed of light and of the fermion.** `ForwardStep`: the massless fermion goes `1/√3` of a hop for each tick. The link rule with a rate cannot follow it (`CarrierPair.link_falls_behind`), and the 24-root action (`D4Dispersion`) has the speed `1` but no local one-tick update.
-  Lead: two massless carriers with half of the momentum each. They have two transverse waves and the right speed (`two_transverse`, `pair_cone`). Derive that a link holds such a pair, what keeps the two together, and what tells them from the `β` and `side` records.
 
 - **Loaded transverse mode.** Derive a refresh on gauge links whose field readout transports both transverse polarizations. Test a local occupied service against the unloaded dispersion and identify any hold, exchange or transmission.
 

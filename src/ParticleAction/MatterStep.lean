@@ -20,7 +20,13 @@ import E8Transitions.LinkMeeting
 * With the signs of a spin (the carriers turn as the units of the quaternions): one speed in all directions, `1/(2√3)` of a hop for each tick, for each angle of the mixing.
 
 A message goes one hop in two ticks, and its waves have half of that speed: `1/4` of a hop. So **light and matter do not yet have one speed: 0.250 and 0.289.** The ratio is `√3/2`, the length of a step to a corner in hops. Along one axis with no mixing the message and an end of it do agree (`LinkMessage.half`).
-**Where the gap comes from.** Two ends that each take the step of matter would have the speed of matter (`E8Action.CornerStep.pair_wave`). But the ends of a message never go to the same corner: their sum would cost two minima and not one. A free pair has such states, and a message has not.
+
+**Three ways to close the gap, and none does** (numerical: `tools/link_message_cone.py`).
+* Let each end mix as a carrier of matter does, and stay in the codebook. Then the waves have the speed `0.289`. But they are waves along their direction, like sound, and the patterns across it stand still. This is not light.
+* Let both ends also go to one corner. Then there are waves across the direction with the speed `0.289`. But a third of the wave is in pairs that a link cannot hold (`E8Transitions.LinkPillars.same_corner`, `nothing_read`).
+* Let nothing mix in an empty place. Then light goes `1/2` along six directions only and matter `√3/2` to its corners. Light is slower again, and it has preferred directions.
+
+So the open thing is not the link. **It is what a place does with the messages and carriers that meet in it**, and no rule for this is derived.
 
 **Premises:** the placement of the channels, and that the step of a carrier has the internal part of its channel.
 -/

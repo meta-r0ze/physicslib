@@ -19,6 +19,8 @@ So **Map gives Governor.** Capacity alone gives less: `must_turn` says that ends
 **Protocol** (`signed`). One end reads the message `m`, and the other end reads `−m`. The account of the link is what the two read together. It gets the same amount each time the link is used. **If the account stays finite, this amount is zero, so the two readings are opposite.** This is the failure mode of Protocol in PM, with no new premise: an account that drifts leaves each bound (`CapacityPartitioning.bounded_backlog_zero_drift`).
 * `polarizations`: so a reading of the four messages has two free numbers. The sign was a premise in `LinkMessage.two_states`, and here it is a result.
 
+**Both ends to one corner?** `same_corner`: such a pair costs two minima and is not a tick of light. `nothing_read`: and its reading is zero. So a link does not hold it. This closes one way to give light the speed of matter (`ParticleAction.MatterStep`).
+
 **`link_pillars`**: the six together, for each of the six ticks of spacetime.
 
 **What is left as a premise:** that a link is what `Link` says, and that its account is finite. **Not shown:** the six pillars as an `AdmittedExecution`. This needs the phase of a message for each tick, which is its energy.
@@ -154,6 +156,12 @@ theorem polarizations (hr : r ∈ lights) : ∃ m ∈ messages r, ∃ n ∈ mess
   · rw [opp R hR hm, opp S hS hm, a]
   · exact b
   · rw [opp R hR hn, opp S hS hn, b]
+
+/-- **The ends of a message never take the same step.** `a` and `b` go to one corner with opposite internal parts. Their sum costs two minima, so it is not a tick, and `b` comes from the other end by the exchange. -/
+theorem same_corner : ∀ r ∈ lights, ∀ a ∈ splits r, ∀ m ∈ messages r, Ends r a m → place (mirror m (r - a)) = place a ∧ pairing (a + mirror m (r - a)) (a + mirror m (r - a)) = 4 := by decide +kernel
+
+/-- And a reading that changes sign with the end is zero for it: its message is nothing. -/
+theorem nothing_read (R : V → ℝ) (h : R (-0) = -R 0) : R 0 = 0 := by rw [neg_zero] at h; linarith
 
 /-! ## The six -/
 

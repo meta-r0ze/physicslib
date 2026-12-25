@@ -11,7 +11,10 @@ The fermion of `ForwardStep` uses the six ticks along the axes and goes `1/√3`
 * `on_axis`: along an axis `cos ω = cos (k/2)`. This is half a hop for each tick at each wavelength, the same as an end of a message.
 * `speed`: in long waves `ω² = |k|²/4` in all directions. **Half a hop for each tick, with no preferred direction.**
 
-**A pair has the speed of its parts, for any step** (`pair_wave`). Two parts share the momentum, and their joint record goes from `M` to `U M Uᴴ`. If the parts have the phases `ω` and `−ω`, the record turns by `2ω`. `pair_across`: such a record is at a right angle to the turn of the step. So it is a transverse wave. `same_speed`: with half of the momentum for each part it has the speed of one part. **So light and the massless fermion have one speed exactly if the ends of the message take the step of the fermion.** One handedness of the step gives one such wave for each direction, and two handednesses give two.
+**A pair has the speed of its parts, for any step** (`pair_wave`). Two parts of one kind share the momentum, and their joint record goes from `M` to `U M Uᵀ`. If both have the phase `ω`, the record turns by `2ω`. `same_speed`: with half of the momentum for each part it has the speed of one part.
+* `pair_across`: it is a transverse wave: with the metric `eps` of the spin it has no part along the turn of the step.
+* `pair_even`: it does not change if the two parts change places.
+* `offset_wave`: the record `U M Uᴴ` is another thing. There the second part goes the opposite way, so its phase follows the offset of the two parts and not their common motion.
 
 **What speaks against it.** `twin`: at `k = (π, π, −π)` the step has a second wave with `ω = 0`. `ForwardStep.one_rest` has none.
 
@@ -143,21 +146,32 @@ theorem speed (k : Fin 3 → ℝ) : Tendsto (fun t : ℝ => (1 - wave (t • k))
 
 /-! ## Two parts -/
 
-/-- **A pair turns by twice the phase of a part**, for any step. -/
-theorem pair_wave (U : Two) {v u : Fin 2 → ℂ} {ω : ℝ} (hv : U *ᵥ v = Complex.exp (-(Complex.I * ω)) • v) (hu : U *ᵥ u = Complex.exp (Complex.I * ω) • u) :
-    U * vecMulVec v (star u) * Uᴴ = Complex.exp (-(Complex.I * ((2 * ω : ℝ) : ℂ))) • vecMulVec v (star u) := by
-  rw [mul_vecMulVec, vecMulVec_mul, ← star_mulVec, hv, hu, star_smul, smul_vecMulVec, vecMulVec_smul, smul_smul]
-  congr 1
-  rw [Complex.star_def, ← Complex.exp_conj, ← Complex.exp_add]
-  congr 1
-  simp
-  ring
+/-- The metric of the spin. It turns a record of two parts into a sum of the three directions and one number. -/
+def eps : Two := !![0, 1; -1, 0]
+
+/-- **A pair of one kind turns by twice the phase of a part**, for any step. -/
+theorem pair_wave (U : Two) {v : Fin 2 → ℂ} {z : ℂ} (hv : U *ᵥ v = z • v) : U * vecMulVec v v * Uᵀ = z ^ 2 • vecMulVec v v := by
+  rw [mul_vecMulVec, vecMulVec_mul, vecMul_transpose, hv, smul_vecMulVec, vecMulVec_smul, smul_smul, sq]
+
+theorem pair_even (v : Fin 2 → ℂ) : (vecMulVec v v)ᵀ = vecMulVec v v := by
+  ext i j; simp [vecMulVec_apply, mul_comm]
 
 /-- **It is at a right angle to the turn of the step.** -/
-theorem pair_across (U : Two) {v u : Fin 2 → ℂ} {ω : ℝ} (hv : U *ᵥ v = Complex.exp (-(Complex.I * ω)) • v) (o : star u ⬝ᵥ v = 0) :
-    (vecMulVec v (star u)).trace = 0 ∧ (U * vecMulVec v (star u)).trace = 0 := by
-  have t : (vecMulVec v (star u)).trace = 0 := by rw [trace_vecMulVec, dotProduct_comm]; exact o
-  exact ⟨t, by rw [mul_vecMulVec, hv, smul_vecMulVec, trace_smul, t, smul_zero]⟩
+theorem pair_across (U : Two) {v : Fin 2 → ℂ} {z : ℂ} (hv : U *ᵥ v = z • v) : (vecMulVec v v * eps).trace = 0 ∧ (U * (vecMulVec v v * eps)).trace = 0 := by
+  have t : (vecMulVec v v * eps).trace = 0 := by simp [Matrix.trace_fin_two, Matrix.mul_apply, vecMulVec_apply, eps]; ring
+  exact ⟨t, by rw [← mul_assoc, mul_vecMulVec, hv, smul_vecMulVec, smul_mul_assoc, trace_smul, t, smul_zero]⟩
+
+/-- **The other record follows the offset.** Parts that go to `p` and `q` give the phase of `p − q`. -/
+theorem offset_wave {ι : Type*} [Fintype ι] (p : ι → ℝ) (A : ι → Two) (M : Two) :
+    (∑ i, Complex.exp (-(Complex.I * p i)) • A i) * M * (∑ i, Complex.exp (-(Complex.I * p i)) • A i)ᴴ = ∑ i, ∑ j, Complex.exp (-(Complex.I * ((p i - p j : ℝ) : ℂ))) • (A i * M * (A j)ᴴ) := by
+  rw [conjTranspose_sum, Finset.sum_mul, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [conjTranspose_smul, smul_mul_assoc, smul_mul_assoc, mul_smul_comm, smul_smul, Complex.star_def, ← Complex.exp_conj, ← Complex.exp_add]
+  congr 2
+  simp
+  ring
 
 /-- **The same speed.** If each part has the phase `c |k/2|`, the pair has the phase `c |k|`. -/
 theorem same_speed (c : ℝ) (k : EuclideanSpace ℝ (Fin 3)) : 2 * (c * ‖(1 / 2 : ℝ) • k‖) = c * ‖k‖ := by rw [norm_smul]; norm_num; ring

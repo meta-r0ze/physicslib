@@ -62,3 +62,33 @@ for name, d in dirs.items():
     k = size * np.array(d) / np.linalg.norm(d)
     w = np.angle(np.linalg.eigvals(np.diag(np.exp(-1j * corners @ k)) @ (np.eye(4) - np.ones((4, 4)) / 2)))
     print(f"  {name:6s}", " ".join(f"{x:.3f}" for x in np.sort(np.abs(w[np.abs(w) < 0.1])) / size))
+
+
+def one_kind_mixing(turn):
+    """One doublet of the mixing is kept, and the other one is turned."""
+    w, v = np.linalg.eig(spin_mixing(1.0))
+    q = np.linalg.qr(v[:, np.angle(w) > 0])[0]
+    p = q @ q.conj().T
+    return p + np.exp(1j * turn) * (np.eye(4) - p)
+
+
+# Two ends in one place, each with a mixing of matter. They go a + b in two ticks. The half turn about the direction
+# of the wave tells a wave along it (+1) from a wave across it (-1). A half turn of a spin carrier is a unit of the
+# quaternions, so for two carriers the sign is that of the product.
+half = np.array([[0, 0, 0, -1], [0, 0, -1, 0], [0, 1, 0, 0], [1, 0, 0, 0]])
+turn = np.kron(half, half)
+step = np.array([a + b for a in corners for b in corners])
+messages = np.array([[(x == i and y == j) - (x == j and y == i) for x in range(4) for y in range(4)] for i in range(4) for j in range(i)]).T / np.sqrt(2)
+k = size * np.array([0, 0, 1])
+for name, mixing, basis in (
+    ("ends mix as matter, codebook only", spin_mixing(1.0), messages),
+    ("ends of one kind, all pairs", one_kind_mixing(2.0), np.eye(16)),
+):
+    U = basis.T @ np.diag(np.exp(-1j * step @ k)) @ np.kron(mixing, mixing) @ basis
+    w, v = np.linalg.eig(U)
+    print(name)
+    for i in np.argsort(np.angle(w)):
+        x = basis @ v[:, i]
+        speed = np.angle(w[i]) / size / 2
+        if 0.01 < abs(speed) < 10:
+            print(f"  speed {speed:.3f}  half turn {(x.conj() @ turn @ x).real:+.2f}  share with both ends to one corner {np.sum(np.abs(x[::5]) ** 2):.2f}")

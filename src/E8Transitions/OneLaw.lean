@@ -27,7 +27,7 @@ So as laws for a length they differ in two numbers only: A has no load, and B ha
 **How many places?** `eleven`: the settled ticks have eleven different steps in space. `few_places`: so single nodes that start at one place and keep their ticks are at eleven places at most, however many they are.
 **They cannot be a sky.** The things that move apart in a sky have to be records, which have more speeds (`ParticleSubstrate.Packet`).
 
-**Premise:** nodes pull each other as the inverse square. The static round load of `E8Action.CapacityMetric` has such a potential. That moving nodes on E8 obey it is not derived.
+**Premise:** nodes pull each other as the inverse square. The static round load of `E8Action.CapacityMetric` has such a potential. That a node in steady motion pulls in the same way, with a correction of the size `(speed / c)²`, is `MovingPull.steady`, for a field that travels with the speed `c`.
 -/
 
 noncomputable section

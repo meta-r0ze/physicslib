@@ -4,23 +4,22 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md), by the same 
 
 ## The order
 
-Most of what is open here waits for one thing below: **how a link changes** ([E8Action TODO](../E8Action/TODO.md), "The update of a link"). Here links are given and only nodes move.
+Most of what is open here waits for one thing below: **what a place does with the messages and carriers that meet in it** ([E8Action TODO](../E8Action/TODO.md), "The update of a link"). The rule of one link is known (`LinkPillars`).
 
 | Step | Where | Size | What it gives |
 | --- | --- | --- | --- |
-| 1. One speed for light and matter | `E8Action`, "The update of a link" | Next | The rule of one link is known (`LinkPillars`), and the step of matter (`ParticleAction.MatterStep`). Their waves have the speeds 0.250 and 0.289 |
-| 2. The update of a link | `E8Action` | Large | Items 3, 4 and 5 below, and half of item 1 |
-| 3. Moving nodes and their pull | Item 1 | After step 2 | The field of a node that moves |
-| 4. Growth of the sky | Items 1, 2, 6, 7, and PMCosmology | Last | It needs all of the above, and the amount of matter |
+| 1. What a place does with what meets in it | `E8Action`, "The update of a link" | Next | The rule of one link is known (`LinkPillars`), and the step of matter (`ParticleAction.MatterStep`). This gives the speed of light, and how a charge makes a message |
+| 2. The rest of the pull of moving nodes | Item 1 | Small, after step 1 | Done for a steady motion, up to the speed `c` (`MovingPull`). Left is `c`, and that the field of a load travels as `MovingPull.Travels` says |
+| 3. Growth of the sky | Items 1, 2, 6, 7, and PMCosmology | Last | It needs all of the above, and the amount of matter |
 
 What the first two steps can use: only six internal steps have events that keep the charge (`ParticleAction.ChargeMeeting`), and the transverse waves are in the spinor carriers and not in the vector carriers (`AllAxes`).
 
-Step 2 does not give the amount of matter, a filler, or the start.
+None of the first two gives the amount of matter, a filler, or the start.
 
 ## Growth
 
 1. **How much load is there, and does it move by the static field?** Both accounts are cases of `3H² = ρ + Λ + 3E/x²` (`OneLaw.one_law`). For each length that E8 offers `Λ = 0` for good (`Ceiling.lambda_zero`). A load of nodes that move apart pulls (`Neighbours.link_ends`, `even_is_fixed`), and a closed lattice only makes this weaker (`never_pushes`).
-   Left are the size of the load, the number `E` at the start, and the premise that moving nodes obey the static field of `E8Action.CapacityMetric`. The load needs the matter count of [PMCosmology](../PMCosmology/TODO.md).
+   Left are the size of the load, the number `E` at the start, and the speed `c` of the field, which enters only as `(speed / c)²` (`MovingPull.steady`). The load needs the matter count of [PMCosmology](../PMCosmology/TODO.md).
 2. **Can something raise `K`?** The slowing of a sky with one law is zero while `K` is kept (`Flow.no_push`). Forward roots that are not ticks can change `K` (`Space.rate_can_change`), and a birth may. Find whether they raise it, and in one law for all distances. A part of the sky can also gain from the rest. A pull changes `K` too, but it only slows (`OneLaw.slowing_between`).
    A filler of space would do it too. Empty cells do not give one: their cost cannot drift (`EmptyCell.no_drift`). Left are records that stay behind, and new cells.
 

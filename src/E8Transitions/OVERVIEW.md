@@ -233,6 +233,8 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | Single vector carriers have no transverse wave along an axis, for any mixing at a site. Spinor carriers have two | `AllAxes.no_transverse`, `transverse` |
 | A tick of spacetime that splits into two spinor carriers holds a message: their offset, one of four links at a right angle to the tick. With the sign of reading it has two free numbers | `LinkMessage.split_iff`, `four_messages`, `two_states` |
 | The two carriers can pass or exchange. With the exchange they stay together, keep the message and go along the tick | `LinkMessage.only_two`, `goes`, `parts_go` |
+| A node loads its place by the same amount at rest and in motion. Its field moves with it, and the correction for the travel time goes as `1/c²` | `MovingPull.same_load`, `field_moves`, `steady` |
+| Charges of both signs cancel on a closed lattice, so the electric force does not act on the growth of the whole | `MovingPull.charge_cancels` |
 | **A link has the six pillars.** Whatever roots its ends take, they meet at every second tick, and the message goes along `r`. Its two readings are opposite if its account stays finite | `LinkPillars.link_pillars`, `held`, `both_at`, `signed` |
 | The two ends cannot part unless one more minimum comes in | `LinkMeeting.apart_costs`, `no_parting` |
 | Two messages that change partners keep the sum of the messages and not always the sum of the areas | `LinkMeeting.sum_kept`, `area_change`, `turns` |

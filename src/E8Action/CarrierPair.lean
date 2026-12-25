@@ -14,6 +14,8 @@ field runs away (`LinkRate.top_runs`). So **the rule with a rate on each link an
 * `two_transverse`: for a wave along an axis, the two `α` across the axis are such records. These are two transverse waves.
 * `pair_cone`: the exact light cone of the pair is `3 sin²(ω/4) = Σ sin²(kⱼ/4)`. In long waves it is that of the fermion, so the speed is the same in all directions and nothing is set by hand.
 
+**A limit of this reading.** In `U B Uᴴ` the second carrier goes the opposite way, so the phase follows the offset of the two carriers and not their common motion (`CornerStep.offset_wave`). For a wave that travels as a whole the record is `U M Uᵀ` (`CornerStep.pair_wave`). The speed is the same, but the two directions across the axis have to be shown again for it.
+
 **Not derived.** That such a pair is the record on a link. That it is prepared, that the two carriers stay together, and what it costs. The `β` and `side` records turn in the same way, so they have to be told apart from light.
 -/
 

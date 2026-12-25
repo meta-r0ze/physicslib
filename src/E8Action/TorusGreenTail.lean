@@ -214,7 +214,7 @@ lemma heat1_shift_summable (t : ℝ) (ht : 0 < t) (x : ℤ) {L : ℕ} (hL : 0 < 
             C * (Real.exp ((3 / 8 : ℝ) * |(x : ℝ)|) *
               Real.exp (-(((3 / 8 : ℝ) * (L : ℝ)) * |(k : ℝ)|))) by
           rw [sub_eq_add_neg, Real.exp_add]]
-        ring
+        ring_nf
       rw [heq]
       exact hexp
 
@@ -244,7 +244,7 @@ noncomputable def heatF (t : ℝ) : C(AddCircle (2 * Real.pi), ℂ) := by
 
 lemma heatF_coe (t : ℝ) (x : ℝ) :
     heatF t (x : AddCircle (2 * Real.pi)) = Fz t 0 (x : ℂ) := by
-  haveI : Fact (0 < (2 * Real.pi : ℝ)) := ⟨by positivity⟩
+  have : Fact (0 < (2 * Real.pi : ℝ)) := ⟨by positivity⟩
   change AddCircle.liftIoc (2 * Real.pi) (-Real.pi)
     (fun x : ℝ => Fz t 0 (x : ℂ)) (x : AddCircle (2 * Real.pi)) = Fz t 0 (x : ℂ)
   unfold AddCircle.liftIoc
@@ -325,7 +325,7 @@ lemma Fz_zero_eq_ofReal (t : ℝ) (x : ℝ) :
 
 lemma fourierCoeff_heatF (t : ℝ) (n : ℤ) :
     fourierCoeff (heatF t) n = ((heat1 t n : ℝ) : ℂ) := by
-  haveI : Fact (0 < (2 * Real.pi : ℝ)) := ⟨by positivity⟩
+  have : Fact (0 < (2 * Real.pi : ℝ)) := ⟨by positivity⟩
   rw [fourierCoeff_eq_intervalIntegral (heatF t) n (-Real.pi)]
   have hint : (∫ x in (-Real.pi)..(-Real.pi) + 2 * Real.pi,
       fourier (-n) (x : AddCircle (2 * Real.pi)) • heatF t (x : AddCircle (2 * Real.pi))) =
@@ -437,7 +437,7 @@ lemma grid_point (L : ℕ) (hL : 0 < L) (d : ℤ) :
   have hLneC : (L : ℂ) ≠ 0 := by exact_mod_cast hL.ne'
   by_cases hdiv : (L : ℤ) ∣ d
   · obtain ⟨k, hk⟩ := hdiv
-    rw [if_pos ⟨k, hk⟩]
+    rw [ite_eq_left ⟨k, hk⟩]
     have hterm : ∀ j ∈ Finset.range L,
         Complex.exp (Complex.I * (d : ℂ) *
           (((2 * Real.pi * (j : ℝ) / (L : ℝ)) : ℝ) : ℂ)) = 1 := by
@@ -452,7 +452,7 @@ lemma grid_point (L : ℕ) (hL : 0 < L) (d : ℤ) :
       exact Complex.exp_int_mul_two_pi_mul_I (k * (j : ℤ))
     rw [Finset.sum_congr rfl hterm]
     simp
-  · rw [if_neg hdiv]
+  · rw [ite_eq_right hdiv]
     set w : ℂ := Complex.exp (Complex.I * (d : ℂ) *
       (((2 * Real.pi / (L : ℝ)) : ℝ) : ℂ)) with hwdef
     have hw : w ≠ 1 := by
@@ -559,7 +559,7 @@ lemma heat1Cycle_eq_grid (t : ℝ) (ht : 0 < t) (L : ℕ) (hL : 0 < L) (x : ℤ)
   have hCsum : Summable (fun m : ℤ => (heat1 t (x + (m : ℤ) * (L : ℤ)) : ℂ)) := by
     refine Summable.of_norm_bounded habs ?_
     intro m
-    simpa [Complex.norm_real, Real.norm_eq_abs] using le_rfl
+    simp [Complex.norm_real, Real.norm_eq_abs]
   have hg_sum : Summable (fun m : ℤ => (L : ℂ) * (heat1 t (x + (m : ℤ) * (L : ℤ)) : ℂ)) :=
     hCsum.mul_left (L : ℂ)
   -- reindex F's tsum by m
@@ -587,7 +587,7 @@ lemma heat1Cycle_eq_grid (t : ℝ) (ht : 0 < t) (L : ℕ) (hL : 0 < L) (x : ℤ)
       simpa [F] using hn
     by_cases hdiv : (L : ℤ) ∣ (n - x)
     · have hprod : (heat1 t n : ℂ) * (L : ℂ) ≠ 0 := by
-        simpa [if_pos hdiv] using hn'
+        simpa [ite_eq_left hdiv] using hn'
       have hheat : (heat1 t n : ℂ) ≠ 0 := left_ne_zero_of_mul hprod
       obtain ⟨k, hk⟩ := hdiv
       have hnk : n = x + k * (L : ℤ) := by
@@ -608,7 +608,7 @@ lemma heat1Cycle_eq_grid (t : ℝ) (ht : 0 < t) (L : ℕ) (hL : 0 < L) (x : ℤ)
     have hdiv : (L : ℤ) ∣ (x + (m : ℤ) * (L : ℤ) - x) := by
       refine ⟨(m : ℤ), ?_⟩
       ring
-    simp [F, hdiv, mul_comm]
+    simp [F, mul_comm]
   have hbij := tsum_eq_tsum_of_ne_zero_bij
     (f := F)
     (g := fun m : ℤ => (L : ℂ) * (heat1 t (x + (m : ℤ) * (L : ℤ)) : ℂ))
@@ -633,7 +633,7 @@ lemma heat1Image_eq_cycle_sub (t : ℝ) (ht : 0 < t) (L : ℕ) (hL : 0 < L) (x :
   have hsum : Summable (fun m : ℤ => heat1 t (x + (m : ℤ) * (L : ℤ))) := by
     refine Summable.of_norm_bounded hsum_abs ?_
     intro m
-    simpa [Real.norm_eq_abs] using le_rfl
+    simp [Real.norm_eq_abs]
   have h := hsum.tsum_eq_add_tsum_ite (0 : ℤ)
   simpa [Int.cast_zero, zero_mul, add_zero] using h
 
@@ -660,7 +660,7 @@ lemma tsum_int_nonzero_exp_neg_abs_eq {a : ℝ} (ha : 0 < a) :
   have hf_le_g : ∀ m, f m ≤ g m := by
     intro m
     by_cases hm : m = 0
-    · simp [f, g, hm, Real.exp_pos _ |>.le]
+    · simp [f, g, hm]
     · simp [f, g, hm]
   have hf : Summable f := Summable.of_nonneg_of_le hf_nonneg hf_le_g hg
   have hf_even : Function.Even f := by
@@ -679,7 +679,7 @@ lemma tsum_int_nonzero_exp_neg_abs_eq {a : ℝ} (ha : 0 < a) :
     apply tsum_congr
     intro n
     have hpos : ((n + 1 : ℕ) : ℤ) ≠ 0 := by omega
-    simp only [f, hpos, if_false]
+    simp only [f, hpos, ite_false]
     rw [show (((n + 1 : ℕ) : ℤ) : ℝ) = (n : ℝ) + 1 by push_cast; ring]
     rw [abs_of_nonneg (by positivity : (0 : ℝ) ≤ (n : ℝ) + 1)]
     rw [show -a * ((n : ℝ) + 1) = -a + (n : ℝ) * (-a) by ring,
@@ -867,7 +867,7 @@ lemma summable_gated_exp {a : ℝ} (ha : 0 < a) :
     · simp [hm, Real.exp_pos _ |>.le]
   · intro m
     by_cases hm : m = 0
-    · simp [hm, Real.exp_pos _ |>.le]
+    · simp [hm]
     · simp [hm]
 
 lemma heat1Image_abs_le {t : ℝ} (ht : 0 < t) {L : ℕ} (hL : 4 ≤ L) {x : ℤ}
@@ -923,7 +923,7 @@ lemma heat1Image_abs_le {t : ℝ} (ht : 0 < t) {L : ℕ} (hL : 4 ≤ L) {x : ℤ
     intro m
     by_cases hm : m = 0
     · simp [hm]
-    · simp only [hm, if_false]
+    · simp only [hm, ite_false]
       have h := image_term_abs_le ht hL hx hm
       have hdiv : Real.exp (-(imageA1 t L) * |(m : ℝ)|) / Real.sqrt t =
           (1 / Real.sqrt t) * Real.exp (-(imageA1 t L) * |(m : ℝ)|) := by ring
@@ -1049,7 +1049,7 @@ lemma heat1Image_abs_le_small {t : ℝ} (ht : 0 < t) {L : ℕ} (hL : 4 ≤ L) {x
     intro m
     by_cases hm : m = 0
     · simp [hm]
-    · simp only [hm, if_false]
+    · simp only [hm, ite_false]
       have hdist := image_dist_ge hL hx hm
       have hc : (3 / 4 : ℝ) * (L : ℝ) * |(m : ℝ)| = (3 / 4 : ℝ) * (L : ℝ) * |(m : ℝ)| := rfl
       have ht' : t < |((x : ℝ) + (m : ℝ) * (L : ℝ))| / 4 := by
@@ -1115,16 +1115,15 @@ lemma centeredIdx_injOn (L : ℕ) :
   intro j hj k hk hjk
   simp only [Finset.coe_range, Set.mem_Iio] at hj hk
   unfold centeredIdx at hjk
-  split_ifs at hjk with h2j h2k h2j h2k <;> omega
+  split_ifs at hjk <;> omega
 
-lemma centeredIdx_abs_le {L : ℕ} (hL : 0 < L) {j : ℕ} (hj : j < L) :
+lemma centeredIdx_abs_le {L : ℕ} (_hL : 0 < L) {j : ℕ} (hj : j < L) :
     |(centeredIdx L j : ℝ)| ≤ (L : ℝ) / 2 := by
   unfold centeredIdx
   split_ifs with h2j
   · have h2jR : (2 : ℝ) * j ≤ L := by exact_mod_cast h2j
     rw [abs_of_nonneg (by exact_mod_cast Nat.cast_nonneg j)]
     push_cast
-    push_cast at h2jR
     linarith
   · have hjR : (j : ℝ) < L := by exact_mod_cast hj
     have h2jlt : L < 2 * j := Nat.lt_of_not_ge h2j
@@ -1136,7 +1135,7 @@ lemma centeredIdx_abs_le {L : ℕ} (hL : 0 < L) {j : ℕ} (hj : j < L) :
     push_cast
     linarith
 
-lemma gridTheta_cos_centered {L : ℕ} (hL : 0 < L) {j : ℕ} (hj : j < L) :
+lemma gridTheta_cos_centered {L : ℕ} (hL : 0 < L) {j : ℕ} (_hj : j < L) :
     Real.cos (gridTheta L j) = Real.cos
       (2 * Real.pi * (centeredIdx L j : ℝ) / (L : ℝ)) := by
   have hLne : (L : ℝ) ≠ 0 := by exact_mod_cast hL.ne'
@@ -1150,8 +1149,7 @@ lemma gridTheta_cos_centered {L : ℕ} (hL : 0 < L) {j : ℕ} (hj : j < L) :
       field_simp [hLne]
       ring
     rw [hcalc]
-    simpa using Real.cos_add_int_mul_two_pi
-      (2 * Real.pi * (((j : ℤ) - (L : ℤ) : ℤ) : ℝ) / (L : ℝ)) 1
+    simp
 
 lemma gridTheta_centered_abs_le_pi {L : ℕ} (hL : 0 < L) {j : ℕ} (hj : j < L) :
     |2 * Real.pi * (centeredIdx L j : ℝ) / (L : ℝ)| ≤ Real.pi := by
@@ -1673,7 +1671,7 @@ lemma four_exp_imageA2_le {L : ℕ} (hL : 4 ≤ L) :
       norm_num
 
 lemma heat1Image_abs_le_mid {t : ℝ} (ht : 0 < t) {L : ℕ} (hL : 4 ≤ L) {x : ℤ}
-    (hx : |(x : ℝ)| ≤ (L : ℝ) / 4) (hthigh : t ≤ (L : ℝ) ^ 2) :
+    (hx : |(x : ℝ)| ≤ (L : ℝ) / 4) (_hthigh : t ≤ (L : ℝ) ^ 2) :
     |heat1Image t L x| ≤
       (256 / 9 : ℝ) * (Real.sqrt t / (L : ℝ) ^ 2) +
         (8192 / 81 : ℝ) * (1 / (L : ℝ) ^ 2) := by
@@ -1983,7 +1981,7 @@ lemma torus_diff_bound_large {t : ℝ} (ht : 0 < t) {L : ℕ} (hL : 4 ≤ L)
           |A * B * C - u ^ 3| := by
         rw [hprod_eq]
         dsimp [A, B, C, u]
-        ring
+        ring_nf
       _ = |(A - u) * B * C + (u * (B - u) * C + u * u * (C - u))| := by
         rw [htelA]
       _ ≤ |(A - u) * B * C| +
@@ -2045,7 +2043,7 @@ lemma continuousOn_heat1Cycle (L : ℕ) (hL : 0 < L) (x : ℤ) :
       Fz t 0 (gridTheta L j : ℂ) *
         Complex.exp (-(Complex.I * (x : ℂ) * (gridTheta L j : ℂ)))
   have hS_cont : Continuous S := by
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro j hj
     unfold Fz
     fun_prop
@@ -2624,14 +2622,14 @@ lemma integral_diff_small_le {L : ℕ} (hL : 4 ≤ L) {x : Fin 3 → ℤ}
     exact div_le_div_of_nonneg_right hnum hLpos.le
   exact le_trans hsum hconst
 
-lemma integrableOn_Ioc_inv_sqrt {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
+lemma integrableOn_Ioc_inv_sqrt {a b : ℝ} (ha : 0 < a) (_hab : a ≤ b) :
     IntegrableOn (fun t : ℝ => 1 / Real.sqrt t) (Set.Ioc a b) volume := by
   apply integrableOn_Ioc_of_continuousOn
   apply ContinuousOn.div continuousOn_const continuous_sqrt.continuousOn
   intro t ht
   exact (Real.sqrt_pos.mpr (lt_of_lt_of_le ha ht.1)).ne'
 
-lemma integrableOn_Ioc_inv {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
+lemma integrableOn_Ioc_inv {a b : ℝ} (ha : 0 < a) (_hab : a ≤ b) :
     IntegrableOn (fun t : ℝ => 1 / t) (Set.Ioc a b) volume := by
   apply integrableOn_Ioc_of_continuousOn
   apply ContinuousOn.div continuousOn_const continuous_id.continuousOn
