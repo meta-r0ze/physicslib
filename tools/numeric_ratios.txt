@@ -146,9 +146,6 @@ ParticleAction/ElectricFourPortRecord.bank 1/2
 ParticleAction/ElectricFourPortRecord.halfMix 2/2
 ParticleAction/ElectricHeavyRecord.sectorDifference 2/3
 ParticleAction/GluedExcursions.axisCoefficients -1/4 1/4
-ParticleAction/EndSpin.turn 1/2
-ParticleAction/MatterPlace.along 1/2
-ParticleAction/MatterPlace.pairMotion 1/2
 ParticleAction/WireReferenceCost.factorizedWriterFlagCost 1/2
 ParticleConstants/LeptonScreening.deltaAlphaLept 5/3
 ParticleSubstrate/ClockedRootTrials.tickGenerator 1/2

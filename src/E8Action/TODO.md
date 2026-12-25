@@ -6,12 +6,12 @@
   1. **The rule of a place.** `E8Transitions.PlaceRule` has Map, Protocol, Toll and Margin of a place, and the reason to keep both totals. `PlaceRoom` has Capacity. Open:
      - **Governor:** a meeting can pass or turn, and nothing chooses. For the speed of light it does not matter how often it turns, only that it can. Closure asks that some do.
      - **The update of an amplitude.** `E8Transitions.PlaceWave.mix` makes light from one message in an empty place. That it is real, its own inverse and alike for the axes is a premise. Derive it, prove the cone for all directions, and find what its second family of waves is (phase near a half turn).
-  2. **Two candidates for light.** A message of its own (`PlaceWave`) has the speed `0.250`, and matter has `0.289`. A pair across the two hands of one particle has `0.289`, is neutral and goes across its direction (`ParticleAction.EndSpin`). A pair in one channel is out: it is sound. Open for the pair across the hands:
-     - It carries `h` inside. `h` cancels after two changes of hand and leaves two ticks of rest (`ParticleAction.HandMessage.two_make_rest`). Show that light changes its hand at each step.
-     - Its two ends go to opposite tetrahedra. Write `Link` for it, and show that the ends stay together.
-     - **Mass.** A carrier changes its hand by one of six ticks, three for each step (`HandMessage.mass_step`). Find how often it does. This is the rest phase of matter.
+  2. **Light as a pair.** `CarrierPair`: a carrier and an empty line are neutral, have the speed of the fermion, and two of their waves go across. It is the same for all generations. On E8 it is a link of space (`E8Transitions.LinkPillars.pair_is_link`). Open:
+     - Governor: what keeps the two together (`pair_not_forced`).
+     - The two waves with opposite spins: what sets them apart from light.
+     - Then retire the message of its own (`LinkMessage`, `PlaceRule`, `PlaceWave`), whose waves are slower: `1/4` of a hop against `1/√3`.
   3. **The label.** A message carries one of 8 internal labels, and a carrier meets it only with the same label. Derive the sum over labels that all charges see, and its weight.
-  4. **A link as an `AdmittedExecution`.** The phase of a message is `|k|/4` for each tick, with no rest phase (`PlaceWave`). Write the execution with it.
+  4. **A link as an `AdmittedExecution`.** The phase of the pair for each tick is that of `CarrierPair.pair_cone`, with no rest phase. Write the execution with it.
   Closed roads: a small price times a triangle cost cannot keep messages whole (`LinkRecord.no_whole_rule`), the triangle action with a sign for time does not persist (`TriangleTime.no_weight`), and single vector carriers have no transverse waves (`E8Transitions.AllAxes.no_transverse`).
 
 - **Reference update on all axes of space.** `NativeCarrierProtocol.lookup` moves the carriers of two axes. The rule that serves the three axes of space alike is `E8Transitions.AllAxes.three_axes`, and the axis of rest cannot move (`rest_stays`). Rebuild the reference protocol on it, with its coupling site.

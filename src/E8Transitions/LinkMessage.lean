@@ -37,7 +37,7 @@ The premise is what a link is (`LinkPillars.Link`): two ends that take two roots
 
 **Not derived.**
 * The mixing of the six directions, for waves in other directions. See `LinkMeeting` and `tools/link_message_cone.py`.
-* That the fermion has the speed of the message. Each end goes half a hop along the axis for each tick (`half`). The fermion of `E8Action.ForwardStep` goes `1/√3` of a hop, and that of `E8Action.CornerStep` goes half a hop.
+* That the fermion has the speed of the message. Each end goes half a hop along the axis for each tick (`half`). The fermion of `E8Action.ForwardStep` goes `1/√3` of a hop, and so does the pair of `E8Action.CarrierPair`.
 * The clock of the two ends. Together they count one tick, so they never count the same (`one_tick`).
 * The label. Light has no internal label, and here there are 8 to choose from.
 -/

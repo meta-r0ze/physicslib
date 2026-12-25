@@ -126,9 +126,9 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | SI units, electron mass in eV/MeV/GeV/u | E8Substrate | `SIUnits` (exports: `E8Constants.Values.electronGeV`, PMAtoms `Hydrogen.electronMassEV`) |
 | Generic dynamics, lattice gauge action, mass gap, `beta` | E8Action | `LatticeGibbs`, `GaugePriceScale`, `MassGap/` |
 | Execution: records, interfaces, transitions (pillars applied to E8 objects) | E8Action | `Execution/` (`ModeRecord`, `RestProtocol.restRecord`, `MovingRecord.lightRecord`, `CompositeExecution`, `TransitionExecution`) |
-| One-tick unitary steps: limits of one hop, twins, the step of the six forward ticks | E8Action | `OneHop`, `TwinSheets`, `ForwardStep`, `StayStep`, `CarrierPair`, `CornerStep` |
+| One-tick unitary steps: limits of one hop, twins, the step of the six forward ticks | E8Action | `OneHop`, `TwinSheets`, `ForwardStep`, `StayStep`, `CarrierPair` |
 | The rule of a link, and its six pillars | E8Action | `LinkRate`, `LinkRecord`, `TriangleTime` |
-| Which meetings keep the charge; dark steps; the step of a matter channel | ParticleAction | `ChargeMeeting`, `DarkStep`, `MatterStep`, `MatterPlace`, `EndSpin`, `HandMessage` |
+| Which meetings keep the charge; dark steps | ParticleAction | `ChargeMeeting`, `DarkStep` |
 | Vacuum constants: couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |
 | Transfer between E8 nodes: node elimination, reference routes, wall transfer and phase, transfer rates | E8Transfer | `NodeElimination`, `ReferenceRouting`, `WallTransfer`, `WallHopPhase`, `CertainTransferRate`; modes in PersistenceMechanics `InformationTransfer` |
 | Root walk, typed modes, colour readout | ParticleSubstrate | `TypedModes`, `ColourMap`, `RecordMotion`, `Packet`, `RecordWays`, `RelativeClock` (speeds, spread and clock of a moving record), `ElectronAudit`, `Timeline`, `PassReach`, `RootOrder`, `ForwardTicks`, `ClockParts`, `Values` |

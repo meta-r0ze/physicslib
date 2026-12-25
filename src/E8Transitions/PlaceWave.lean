@@ -20,7 +20,7 @@ Then each part goes its own way. With `PlaceRoom.own_flow` the long waves are th
 
 **A second family.** The update also has waves that change sign at each mixing (numerical, phase near a half turn). They have the same speeds. What they are is open.
 
-**Another candidate.** Here a message is a thing of its own, and its speed is lower than that of matter (`ParticleAction.MatterPlace.slower`). If its two ends follow the rule of matter, the speeds are the same.
+**Another candidate.** Here a message is a thing of its own, and its speed is lower than that of matter of `E8Action.ForwardStep`, `1/√3` of a hop. A pair of a carrier and an empty line has the speed of matter (`E8Action.CarrierPair`), and `LinkPillars.pair_is_link` says what it is on E8. That is the better candidate.
 
 **Premises:** that the state of a place is an amplitude, and that the update is of this kind: real, its own inverse, and alike for the axes.
 -/

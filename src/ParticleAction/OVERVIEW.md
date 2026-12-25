@@ -14,24 +14,9 @@ any reflection. [ChargeMeeting](ChargeMeeting.lean) asks which meetings keep the
 steps only the six that exchange colours can carry a charge, and it is zero (`six_carry`, `others_carry_none`).
 With charge kept the other 18 have no event (`others_idle`), and one of them is that quiet tick (`quiet_idle`).
 
-[MatterStep](MatterStep.lean) asks where a matter channel can go. Each of the 16 channels goes to corners and
-never along an axis (`eight_steps`, `axes_carry_none`). Forward it has four corners, one tetrahedron for the left
-channels and the opposite one for the right (`forward_four`, `hands`). A lossless step to them needs four states,
-and each carrier goes its own way (`own_way`, `four_states`).
-
-[MatterPlace](MatterPlace.lean) asks what a place keeps of its matter. If it reads a spin along each step, matter
-has the speed `1/(2√3)` of a hop for each tick in all directions (`velocity`). Two carriers together have the
-speed of matter exactly if both spins are along the wave (`pair_up`, `pair_flat`). Light as a message of its own is slower (`slower`).
-
-[EndSpin](EndSpin.lean) asks which pair can be light. A pair in one channel is neutral, but its wave goes along its
-direction (`same_hand`). Two forward carriers with opposite internal messages are charged (`opposite_charged`). A pair
-across the two hands of one particle is neutral, and its wave goes across (`other_hand`). **All matter changes hand by
-one internal message**, `h` for up quarks and neutrinos and `−h` for down quarks and electrons (`bridge`).
-
-[HandMessage](HandMessage.lean) asks what holds `h`. No root has it alone (`no_bare`). Only the hidden label of the
-clock, `cu`, has it with no tick and no place (`free_of_time`, `label_is_hand`). Two changes of hand leave one unit of
-rest, two ticks, and no `h` (`two_make_rest`). A forward carrier changes its hand by one tick along an axis, for the
-up kind to the left and for the down kind to the right (`mass_step`).
+The change between the two hands of a particle is `MassHop`: one internal message for each generation, the same for all
+colours and leptons of one kind. A packet of a particle is its label and not its step (`MassHop.packet_is_not_step`).
+The hidden label of a tick, `cu`, changes the hand in one generation (`MassHop.clock_label`).
 
 ## What ParticleAction is
 

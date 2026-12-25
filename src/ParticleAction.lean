@@ -112,7 +112,3 @@ import ParticleAction.MassHop
 import ParticleAction.NeutralCarriers
 import ParticleAction.DarkStep
 import ParticleAction.ChargeMeeting
-import ParticleAction.MatterStep
-import ParticleAction.MatterPlace
-import ParticleAction.EndSpin
-import ParticleAction.HandMessage

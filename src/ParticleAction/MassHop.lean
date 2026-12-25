@@ -2,6 +2,7 @@ import ParticleAction.EPLabelGen
 import ParticleSubstrate.ClockSymmetry
 import ParticleSubstrate.SilentFrame
 import ParticleAction.Catalogue
+import E8Transitions.Still
 /-!
 # The mass hop: the one generation-dependent step
 
@@ -58,6 +59,13 @@ def hopRoots (g : Fin 3) (s : Fin 2) : List V :=
 /-- ParticleAction's placed generation keys. -/
 
 theorem hop_count : ∀ g s, (hopRoots g s).length = 8 := by decide +kernel
+
+/-- **A packet is a label and not a step.** If it were the step of its particle, the left lepton could stay in place in one generation and in no other. So particles of different generations would
+move in different ways. -/
+theorem packet_is_not_step : ∀ g : Fin 3, ∀ s : Fin 2, ((packets g (leptonL s)).filter fun p => E8Transitions.Space.place p = 0).length = if g = 1 then 2 else 0 := by decide +kernel
+
+/-- **The hidden label of a tick is a hop of one generation.** Two ticks with one place differ by `±cu` (`E8Transitions.Still.hidden_iff`). `cu` changes the hand at the placed index `0`, and at no other. -/
+theorem clock_label : ∀ g s, E8Substrate.ClockPlane.cu ∈ hopRoots g s ↔ g = 0 ∧ s = 0 := by decide +kernel
 
 /-- **The hop key is the generation key.** -/
 theorem hop_key : ∀ g s, ∀ r ∈ hopRoots g s, glueKey r = (E8Substrate.Generation.key g).val := by decide +kernel

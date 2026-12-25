@@ -19,7 +19,11 @@ So **Map gives Governor.** Capacity alone gives less: `must_turn` says that ends
 **Protocol** (`signed`). One end reads the message `m`, and the other end reads `−m`. The account of the link is what the two read together. It gets the same amount each time the link is used. **If the account stays finite, this amount is zero, so the two readings are opposite.** This is the failure mode of Protocol in PM, with no new premise: an account that drifts leaves each bound (`CapacityPartitioning.bounded_backlog_zero_drift`).
 * `polarizations`: so a reading of the four messages has two free numbers. The sign was a premise in `LinkMessage.two_states`, and here it is a result.
 
-**Both ends to one corner?** `same_corner`: then the square of the sum is two minima and not one, so the sum is not a tick of light. `nothing_read`: a reading of `m` alone is zero for it. `Link` leaves such pairs out. If the reading also sees the labels of the ends, this is too strict (`ParticleAction.MatterPlace`).
+**Both ends to one corner?** `same_corner`: then the square of the sum is two minima and not one, so the sum is not a tick of light. `nothing_read`: a reading of `m` alone is zero for it. `Link` leaves such pairs out.
+
+**Another pair: a carrier and an empty line.** `E8Action.CarrierPair` has a pair with the speed of matter. Its carrier takes a tick `r` of light, and the empty line is that of a tick `r'`. On E8 the pair is the difference `r − r'`.
+* `pair_is_link`: **for two ticks at a right angle this is a link of space**, each of the 12 links in two ways. It costs one minimum and it counts no tick. As two records the two cost two minima. For opposite ticks it is no root, and for equal ticks it is nothing.
+* So this pair has Capacity, Map and Toll too. Its Governor is open: after a link there is more than one way to another word (`pair_not_forced`).
 
 **`link_pillars`**: the six together, for each of the six ticks of spacetime.
 
@@ -162,6 +166,15 @@ theorem same_corner : ∀ r ∈ lights, ∀ a ∈ splits r, ∀ m ∈ messages r
 
 /-- And a reading that changes sign with the end is zero for it: its message is nothing. -/
 theorem nothing_read (R : V → ℝ) (h : R (-0) = -R 0) : R 0 = 0 := by rw [neg_zero] at h; linarith
+
+/-! ## A carrier and an empty line -/
+
+/-- **The pair is a link of space.** -/
+theorem pair_is_link : (∀ r ∈ lights, ∀ s ∈ lights, place r ⬝ᵥ place s = 0 → r - s ∈ sliceRoots ∧ pairing (r - s) (r - s) = 2 ∧ pairing (r - s) TickCount.count = 0) ∧
+    (∀ m ∈ sliceRoots, ((lights.flatMap fun r => lights.map fun s => r - s).filter fun d => d = m).length = 2) ∧ ∀ r ∈ lights, ∀ s ∈ lights, place r = -place s → pairing (r - s) (r - s) = 4 := by decide +kernel
+
+/-- **Its next step is not forced.** After a link there are pairs of ticks that lead to nothing, and others that lead to another link. -/
+theorem pair_not_forced : ∀ m ∈ sliceRoots, (∃ r ∈ lights, ∃ s ∈ lights, m + (r - s) = 0) ∧ ∃ r ∈ lights, ∃ s ∈ lights, r - s ≠ 0 ∧ m + (r - s) ∈ sliceRoots := by decide +kernel
 
 /-! ## The six -/
 
