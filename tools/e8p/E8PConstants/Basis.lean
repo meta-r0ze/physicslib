@@ -87,6 +87,8 @@ def Key.shortFormula : Key → String
   | .gaugeHyper => "sum of hypercharge requirement weights"
   | .gaugeColour => "12η"
   | .zEq => "zeq = 1075π"
+  | .hubbleAge => "t·a'/a for a ∝ t"
+  | .deceleration => "−a·a''/a'² for a ∝ t"
   | .darkRaw => "248/48"
   | .cLight => "c in 10⁷ m/s"
   | .vonKlitzing => "2π c_scaled Z"
@@ -158,6 +160,8 @@ def Key.basis : Key → String
   | .alphaG | .planckMass | .bRes =>
     "derived given SCOPE.md#e8 · Gravity handoff interpretation and frame accounting"
   | .zEq => "derived given SCOPE.md#cosmology · proposed equality redshift (Composition)"
+  | .hubbleAge | .deceleration =>
+    "derived given SCOPE.md#cosmology · The length of the growth law is the distance of an observer"
   | .omegaRatio | .darkRaw =>
     "derived given SCOPE.md#cosmology · Counts read as amounts of matter"
   | .pm3J => "derived given ParticleTransfer.CKM.pm3J · proposed geometric alternative to CKM J"

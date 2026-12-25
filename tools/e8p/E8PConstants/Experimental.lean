@@ -110,6 +110,8 @@ def expRefs : Key → List ExpRef
   | .muonRatio => [⟨206.7682827, 0.0000046, "mohr_codata_2025"⟩,
       ⟨206.768277, 0.000024, "liu_lampf_1999_moment_ratio"⟩]
   | .omegaRatio => [⟨5.36, 0.05, "planck2018"⟩]
+  | .hubbleAge => [⟨1.032, 0.029, "riess_2022_h0_valcin_2026_cluster_age"⟩, ⟨0.9505, 0.0092, "planck_2018_lcdm"⟩]
+  | .deceleration => [⟨-0.51, 0.024, "riess_2022"⟩]
   | .darkRaw => [⟨5.36, 0.05, "planck2018"⟩]
   | .vonKlitzing => [⟨25812.80745, 0.00001, "mohr_codata_2025"⟩]
   | .planckMass => [⟨1.22091e19, 1.0e14, "mohr_codata_2025"⟩]
@@ -199,6 +201,8 @@ def comparisonNote (k : Key) : String :=
   | .tauBeUndressed | .tauBeDressed => "PDG 2024 tau electronic branching fraction 17.82(4)%; the same reference is used for both CKM readings"
   | .rTauUndressed | .rTauDressed => "PDG 2024 inclusive R_tau = 3.64(12); the same reference is used for both CKM readings"
   | .tauLifetimeUndressed | .tauLifetimeDressed => "PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings"
+  | .hubbleAge => "H0 t0. First: H0 = 73.04(1.04) km/s/Mpc (arXiv:2112.04510) times 13.81 ± 0.25 ± 0.23 Gyr from globular clusters (arXiv:2603.04872), errors in quadrature. Second: H0 = 67.36(54) times 13.797(23) Gyr (arXiv:1807.06209, Table 2, TT,TE,EE+lowE+lensing), both inferred with flat LCDM, relative errors added; 1 km/s/Mpc = 1/977.792 Gyr"
+  | .deceleration => "q0 from supernovae at 0.15 < z < 0.8 with H0 free (arXiv:2112.04510)"
   | _ => ""
 
 /-- Whether a reference is **scored** in the audit summary. Unscored references are shown for
@@ -210,6 +214,7 @@ context, with `·` instead of a glyph:
 * `baryon_pmJ`, the Paper IV Jarlskog proposal that `ParticleTransfer.CKM.papers_disagree` sets against
   Paper III's `baryon_pm3J` (the scored candidate);
 * `z_eq`: its multiplier 1075 is assigned;
+* `hubble_age`, `deceleration_q0`: the length of the growth law is not shown to be the distance of an observer. The distance from the reference is printed with the row;
 * `neutron_lifetime_unified_s`: the `3³` spectral template, kept as a comparison; the scored E8
   neutron is `neutron_lifetime_predicted_s` (continuum route);
 * `kaon_finite_lifetime_s`: raw muonic partial channel;
@@ -220,7 +225,8 @@ def scoredRef (k : Key) (_r : ExpRef) : Bool :=
   match k with
   | .msOverMd | .electronYukawa | .electronClosure
   | .wMassUnc | .zMassUnc | .darkRaw | .baryonPmJ | .zEq
-  | .kaonMuLifetimeSeconds | .kaonFiniteLifetimeSeconds => false
+  | .kaonMuLifetimeSeconds | .kaonFiniteLifetimeSeconds
+  | .hubbleAge | .deceleration => false
   | _ => true
 
 /-- Primary experimental reference for display compatibility (first recorded). -/

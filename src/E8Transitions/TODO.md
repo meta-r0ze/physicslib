@@ -5,8 +5,8 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 1. **Which nodes meet, and whether those that can join do.** Two steps can join if they overlap by `-1` (`Meeting.fuse_iff`). Derive from the E8
    machine when two nodes meet, and which of the allowed outcomes happens. No update that joins or splits messages is known
    (`SplitRecord.only_moves`).
-2. **The start is free.** PM on E8 admits closed worlds that grow and closed worlds that do not (`ClosedStart`). Four carriers of one label at one site cannot wait. That a world starts so is a start condition, and no more geometry of E8 is expected to give it. Two things can still narrow it: derive the kept sum for a closed world, and find if an event of the machine
-   turns the labels (`ClosedStart.turn`). If none does, the small world is not an execution.
+2. **The start is free.** PM on E8 admits closed worlds that grow and closed worlds that do not (`ClosedStart`). Four carriers of one label at one site cannot wait. The small world turns its labels by its own root events (`OwnTurn.runs_itself`). That a world starts with four carriers of one label is a start condition, and no more geometry of E8 is expected to give it.
+   What can still narrow it: derive the kept sum for a closed world, and derive that a carrier acts by the reflection in its own root.
 3. **Meetings at one place.** If nodes change their steps only where they are together, they spread for good and their steps settle (`Spread.ticks_spread`, `settles`). A range of one relative step is enough to hold two nodes (`Space.swing_returns`). Derive from the E8 machine whether a meeting needs one
    place. A lasting bound state needs a range, a join or another message than a tick.
 4. **The value of `Λ`.** Nothing here gives a constant rate, and a finite collection cannot (`Space.no_faster`). It needs more nodes or a measure of
@@ -23,7 +23,7 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 10. **The flux of a signal.** `Redshift.echo_law` gives the distance by echo. Brightness also needs the area of a front and the count of carriers in it.
     Derive both from the update that moves the wave. That update of the links is open in `E8Action`. Two things are ready for every
     rule of its kind: the charge through a closed surface (`LinkRate.closed_surface`) and the kept pairing that counts a wave (`pair_surface`).
-11. **A record with a place.** `Redshift` reads a clock at the place of a record. A kept mode has no place, and a packet is not kept
+11. **A record with a place, and a slow one.** Settled ticks part by at least `√3/2` of a hop, so no two of them show a small shift (`Observer.no_slow_pair`). The sky is full of small shifts. So a comparison with it needs a record that is slow as a whole while its ticks are fast. `Redshift` reads a clock at the place of a record. A kept mode has no place, and a packet is not kept
     (`ParticleSubstrate.RecordMotion.wave_everywhere`, `kept_is_one_wave`). Find a kept state of two or more nodes in which their difference is
     definite, or show how long a packet lasts.
 12. **An event on two addresses.** The number of occupied sites is not kept, so channels of one site can part (`E8Action.SiteSeparation`). The root event copies inside one address (`Reproduction.root_writes`). The meeting of `SplitRecord` acts on two and is a premise. Derive an event of E8 on two nodes, and who pays its one minimum. Growth of distance and volume does not need it.

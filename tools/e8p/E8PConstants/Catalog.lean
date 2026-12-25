@@ -33,6 +33,7 @@ inductive Key where
   | neutralPionFiniteLifetimeSeconds
   | rydbergEV | bohrRadius | shell4
   | generations
+  | hubbleAge | deceleration
   deriving BEq, DecidableEq, Repr
 
 def keys : List Key := [.inverseAlpha, .alpha, .overhead, .footprint, .weakFraction,
@@ -59,7 +60,7 @@ def keys : List Key := [.inverseAlpha, .alpha, .overhead, .footprint, .weakFract
   .neutralPionFiniteWidth, .neutralPionFiniteLifetime,
   .pionFiniteLifetimeSeconds, .kaonFiniteLifetimeSeconds,
   .neutralPionFiniteLifetimeSeconds,
-  .rydbergEV, .bohrRadius, .shell4, .generations]
+  .rydbergEV, .bohrRadius, .shell4, .generations, .hubbleAge, .deceleration]
 
 def Key.id : Key → String
   | .inverseAlpha => "alpha_inv" | .alpha => "alpha" | .overhead => "eta"
@@ -71,6 +72,7 @@ def Key.id : Key → String
   | .protonRatio => "proton_ratio" | .neutronRatio => "neutron_ratio"
   | .muonRatio => "muon_ratio"
   | .omegaRatio => "omega_ratio"
+  | .hubbleAge => "hubble_age" | .deceleration => "deceleration_q0"
   | .wolfLambda => "wolf_lambda" | .wolfA => "wolf_A" | .wolfRho => "wolf_rho" | .wolfEta => "wolf_eta"
   | .sin2Theta12 => "sin2_theta12" | .sin2Theta23 => "sin2_theta23" | .sin2Theta13 => "sin2_theta13"
   | .pmnsJ => "pmns_jarlskog"
@@ -276,6 +278,8 @@ def bounds : Key → Rat × Rat
   | .bohrRadius => (0.5291772106829, 0.5291772106830)
   | .shell4 => (32, 32)
   | .generations => (3, 3)
+  | .hubbleAge => (1, 1)
+  | .deceleration => (0, 0)
 
 def Key.unit : Key → String
   | .electronMassInput | .vev | .higgsMass => "GeV"
@@ -328,6 +332,8 @@ def Key.theoremName : Key → String
   | .muonRatio => "ParticleConstants.Values.muon_value"
   | .neutronRatio => "HadronConstants.CompositeMasses.neutron_value"
   | .omegaRatio => "PMCosmology.Composition.omegaRatio_bounds"
+  | .hubbleAge => "E8Transitions.Observer.hubbleAge_eq"
+  | .deceleration => "E8Transitions.Observer.deceleration_eq"
   | .wolfLambda => "ParticleTransfer.Values.wolfLambda_bounds"
   | .wolfA => "ParticleTransfer.Values.wolfA_bounds"
   | .wolfRho => "ParticleTransfer.Values.wolfRho_bounds"
@@ -458,6 +464,8 @@ def Key.formula : Key → String
   | .muonRatio => "\\Delta\\sigma-\\chi-2\\pi+\\frac{\\alpha(\\chi+\\sigma)}{1-\\alpha}+M_{\\mu}"
   | .protonRatio => "\\Delta^2-\\pi D-\\frac{1}{D}+5Z_{TOL}-\\frac{Z_{MAR}}{\\chi}-\\alpha(D+\\frac1D)"
   | .neutronRatio => "\\Delta^2-\\pi D-\\frac1D+\\frac{\\sigma}{2}+3Z_{TOL}-Z_{MAR}"
+  | .hubbleAge => "t\\,\\dot a/a"
+  | .deceleration => "-a\\ddot a/\\dot a^2"
   | .omegaRatio => "\\frac{248}{3\\nu(1-\\chi/\\Delta+\\alpha)}"
   | .wolfLambda => "|V_{us}|" | .wolfA => "|V_{cb}|/\\lambda^2"
   | .wolfRho => "\\bar\\rho" | .wolfEta => "\\bar\\eta"
@@ -604,6 +612,8 @@ def Key.decayInfo : Key → Option DecayInfo
 /-- Known interpretation caveats shown alongside an audit row. -/
 def Key.caveat : Key → String
   | .msOverMd | .msOverMud | .muOverMd => "colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair)"
+  | .hubbleAge => "growth of a length from one place at one time; read as H0 t0 on premises that are not derived (SCOPE.md#cosmology); not scored"
+  | .deceleration => "same premises, and also the clock of a record and the law of brightness; not scored. The supernova value is far from it"
   | .wMassUnc => "uncorrected (tree-level); not scored, compare w_ratio"
   | .zMassUnc => "uncorrected (tree-level); not scored, compare w_ratio"
   | .electronYukawa => "closure value; repeats the vev comparison; no direct measurement of y_e exists"
@@ -668,6 +678,8 @@ def Key.leanFormula : Key → String
   | .protonRatio => "have base := (HadronConstants.CompositeTemplate.template HadronSubstrate.Composite.proton + if HadronAction.HadronForm.Closes HadronSubstrate.Composite.proton then 0 else HadronConstants.CompositeTemplate.lineCost HadronSubstrate.Composite.proton) + HadronConstants.CompositeTemplate.rest HadronSubstrate.Composite.proton (HadronConstants.CompositeTemplate.proposed HadronSubstrate.Composite.proton); match none with | none => base | some s => HadronConstants.CompositeTemplate.withSpin base (decide (HadronAction.HadronForm.Closes HadronSubstrate.Composite.proton)) s"
   | .neutronRatio => "have base := (HadronConstants.CompositeTemplate.template HadronSubstrate.Composite.neutron + if HadronAction.HadronForm.Closes HadronSubstrate.Composite.neutron then 0 else HadronConstants.CompositeTemplate.lineCost HadronSubstrate.Composite.neutron) + HadronConstants.CompositeTemplate.rest HadronSubstrate.Composite.neutron (HadronConstants.CompositeTemplate.proposed HadronSubstrate.Composite.neutron); match none with | none => base | some s => HadronConstants.CompositeTemplate.withSpin base (decide (HadronAction.HadronForm.Closes HadronSubstrate.Composite.neutron)) s"
   | .muonRatio => "ParticleConstants.RowTemplate.leptonRowValue ParticleConstants.RowTemplate.LeptonRow.mu"
+  | .hubbleAge => "1 * deriv (E8Transitions.Quadratic.len 0 0 1) 1 / E8Transitions.Quadratic.len 0 0 1 1"
+  | .deceleration => "-(E8Transitions.Quadratic.len 0 0 1 1 * deriv (deriv (E8Transitions.Quadratic.len 0 0 1)) 1) / deriv (E8Transitions.Quadratic.len 0 0 1) 1 ^ 2"
   | .omegaRatio => "248 / (48 * (1 - 2 / 43 + 1 / E8Substrate.geometricIndex))"
   | .wolfLambda => "√(Complex.normSq (ParticleTransfer.Wolfenstein.matrix 0 1))"
   | .wolfA => "ParticleTransfer.Wolfenstein.mag ParticleTransfer.Wolfenstein.matrix 1 2 / ParticleTransfer.Wolfenstein.wLam ^ 2"

@@ -324,7 +324,28 @@ The four ticks of a seed of cost `20` are four carriers of one spinor class, at 
 | Forward roots with a kept sum | The premise of a meeting. PM does not give it |
 | Four carriers of one label at one site | The start. **Not derived, and cost does not prefer it** |
 
-**Not shown:** that an event of the machine turns the labels. The reflection in `cu` exchanges the two spinor classes, and the machine's events inside one D₄ keep the class.
+### Can a world turn its own labels?
+
+| World | Answer | Theorem |
+| --- | --- | --- |
+| By events inside one sector | No. They keep the sector key, and the two labels have different keys | `OwnTurn.sector_cannot` |
+| Two still carriers | Yes. Three root events, and the roots are the carriers themselves. Either can go first | `own_turn`, `either_first`, `runs_itself` |
+| Four carriers of one label | No | `uniform_cannot` |
+| Four carriers, two of each label | No. It needs an event from outside | `mixed_cannot` |
+
+**Premise:** a carrier acts on what it meets by the reflection in its own root (`SplitRecord`).
+
+## The rate of growth as a number
+
+| Number | Value of the law | Theorem |
+| --- | --- | --- |
+| Rate times age, `H₀ t₀` | `1`, from one place, at all times | `Observer.growth_rows`, `hubbleAge_eq` |
+| Slowing, `q₀` | `0`. For any start `−D/(J + tK)²`, never positive | `deceleration_eq`, `slowing_general` |
+| Does the first need the clock of a record? | No. Both clocks give `1` for small shifts | `either_clock` |
+| Does the second? | Yes, and a law of brightness | `second_differs` |
+| Are there pairs with a small shift? | Not among settled ticks. The least relative step is `√3/2` of a hop | `no_slow_pair` |
+
+`e8p` prints both beside the measured values, as rows that are not scored. The premises are in SCOPE (Cosmology).
 
 ## What the spreading law says by itself
 

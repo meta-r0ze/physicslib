@@ -32,7 +32,7 @@ import PersistenceMechanics.CausalityReadings
 
 **What separates the two kinds of world** is the start, and for lasting growth it is one relative step in space (`Still.lasting_iff`). Cost does not prefer growth: the small world has fewer carriers and fewer steps for each tick.
 
-**Not shown:** that a machine event does `turn`. The reflection in `cu` exchanges the two spinor classes. The events of the machine inside one D₄ keep the class.
+**Which event does `turn`?** `E8Transitions.OwnTurn`: no event inside one sector. Three root events do, with the two carriers of the small world as their roots. The four carriers of `mixed_waits` cannot do it with their own roots.
 -/
 
 noncomputable section

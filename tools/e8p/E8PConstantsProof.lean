@@ -4,6 +4,7 @@ import HadronTransitions.Values
 import E8Substrate.Values
 import ParticleTransfer.Values
 import PMCosmology.Composition
+import E8Transitions.Observer
 import PMCosmology.Primordial
 import E8PConstants.ParticleAction.LeptonMassPulls
 import E8PConstants.E8Constants.WeakMassPulls
@@ -54,6 +55,8 @@ def value : Key → ℝ
   | .neutronRatio => HadronConstants.Values.neutron
   | .muonRatio => ParticleConstants.Values.muon
   | .omegaRatio => PMCosmology.Composition.omegaRatio
+  | .hubbleAge => E8Transitions.Observer.hubbleAge
+  | .deceleration => E8Transitions.Observer.deceleration
   | .wolfLambda => ParticleTransfer.Values.wolfLambda
   | .wolfA => ParticleTransfer.Values.wolfA
   | .wolfRho => ParticleTransfer.Values.wolfRho
@@ -484,6 +487,10 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     have h := PMCosmology.Composition.z_eq_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
+  | hubbleAge =>
+    norm_num [bounds, value, E8Transitions.Observer.hubbleAge_eq]
+  | deceleration =>
+    norm_num [bounds, value, E8Transitions.Observer.deceleration_eq]
   | darkRaw =>
     norm_num [bounds, value, PMCosmology.Composition.darkRatio]
   | pionPlusMeV =>

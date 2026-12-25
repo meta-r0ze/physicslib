@@ -51,6 +51,7 @@ EXPECTED = {
     "tau_lifetime_s_undressed", "tau_lifetime_s_dressed",
     "rydberg_ev", "bohr_radius", "shell_capacity_n4",
     "omega_ratio", "baryon_pmJ", "baryon_pm3J", "z_eq", "dark_raw",
+    "hubble_age", "deceleration_q0",
 }
 
 

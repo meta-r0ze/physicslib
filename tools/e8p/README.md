@@ -190,7 +190,7 @@ filtering, audit, and LaTeX blocks; it does not duplicate any formula.
 
 ## Coverage and next work
 
-See **[TODO.md](TODO.md)**. Current coverage: 124 values, matched against `PM-1-Arch/calculations/constants.txt`.
+See **[TODO.md](TODO.md)**. Current coverage: 130 values, matched against `PM-1-Arch/calculations/constants.txt`.
 Reports group values by the top-level module in the cited theorem: `E8Substrate`,
 `E8Constants`, `ParticleConstants`, `ParticleTransitions`, `ParticleTransfer`,
 `HadronSubstrate`, `HadronTransitions`, `PMAtoms` and `PMCosmology` as applicable.
