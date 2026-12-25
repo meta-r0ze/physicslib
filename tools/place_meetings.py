@@ -5,7 +5,7 @@ of r x m. The script lists the meetings with more than one outcome, counts the n
 of long waves of the numbers that change sign with the end of a link. One mixing takes two ticks and a message goes
 one hop in it. The speed does not depend on how often a meeting turns, only on whether it can."""
 from collections import defaultdict
-from itertools import combinations_with_replacement, product
+from itertools import combinations, combinations_with_replacement, permutations, product
 
 import numpy as np
 
@@ -47,3 +47,31 @@ for name, meetings in (("nothing turns", []), ("head-on turn", head_on), ("cross
         k = np.array(d) / np.linalg.norm(d)
         speeds = np.abs(np.linalg.eigvalsh(W.T @ np.diag(r @ k / 2) @ W)).round(3)
         print("  ", d, sorted(set(speeds.tolist())))
+
+
+# How full (E8Transitions.PlaceRoom). A message uses the line a forward and the line of b, each line once. So a place holds eight.
+index = {(tuple(a), tuple(b)): i for i, (a, b) in enumerate(words)}
+
+
+def arrangements(hand):
+    c = [tuple(x) for x in corners if np.prod(x) == hand]
+    return [
+        [index[c[i], c[j]] for i, j in zip(first, second)]
+        for k in range(5)
+        for first in combinations(range(4), k)
+        for second in permutations(range(4), k)
+        if all(i != j for i, j in zip(first, second))
+    ]
+
+
+by_number = defaultdict(lambda: defaultdict(list))
+for x in arrangements(1):
+    for y in arrangements(-1):
+        s = x + y
+        by_number[len(s)][tuple(keys[s].sum(axis=0))].append(s)
+print("messages in the place, arrangements, share with a choice, signed numbers kept")
+for number, table in sorted(by_number.items()):
+    total = sum(map(len, table.values()))
+    choice = sum(len(g) for g in table.values() if len(g) > 1)
+    s = np.linalg.matrix_rank(signed @ kept(list(table.values())), tol=1e-6)
+    print("  ", number, total, round(choice / total, 3), s)

@@ -23,7 +23,7 @@ A link is a wire (`LinkPillars`). A place is where wires meet. A message is a di
 
 **What this needs.** Messages that meet. One message in an empty place goes straight on. So a wave of this kind is a wave in a vacuum that holds messages, or the amplitudes of one message mix. Neither is derived.
 
-**The six pillars of a place.** Map, Protocol (the sign of a reading, from the link), Toll and Margin (all labels differ) have a mechanism here. Governor has the two outcomes and no rule for how often. **Capacity is not found:** a limit of one message for each word changes nothing in the kept totals (numerical).
+**The six pillars of a place.** Map, Protocol (the sign of a reading, from the link), Toll and Margin (all labels differ) have a mechanism here. Governor has the two outcomes and no rule for how often. Capacity is a limit of the lines and not of the words: `PlaceRoom`.
 -/
 
 noncomputable section

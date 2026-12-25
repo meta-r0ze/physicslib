@@ -3,10 +3,9 @@
 - **The update of a link.** The machine moves carriers through links and keeps the links as controls. A link is a channel, so its six pillars are those of information theory (table in `LinkRecord`).
   `E8Transitions.LinkMessage` gives a codebook: a tick `r` of spacetime split into two spinor carriers, with one of four links `m` at a right angle to `r` as the message. The ends exchange at each tick or part for good.
   With it a link has the six pillars (`E8Transitions.LinkPillars.link_pillars`). Open, in this order:
-  1. **The rule of a place.** `E8Transitions.PlaceRule` has Map, Protocol, Toll and Margin of a place, and the reason to keep both totals. Open:
+  1. **The rule of a place.** `E8Transitions.PlaceRule` has Map, Protocol, Toll and Margin of a place, and the reason to keep both totals. `PlaceRoom` has Capacity. Open:
      - **Governor:** a meeting can pass or turn, and nothing chooses. For the speed of light it does not matter how often it turns, only that it can. Closure asks that some do.
-     - **Capacity:** not found. One message for each word is not a limit that shows. Test a limit for the whole place in one tick.
-     - **What a message meets in an empty place.** A meeting needs a partner. Show that the vacuum holds messages, or that the amplitudes of one message mix.
+     - **How full is the vacuum?** A place has 16 lines and holds eight messages (`PlaceRoom`). Light needs two to six of them (numerical). The vacuum cell uses its lines for `171/172` of a service in each tick, with a budget of `π`. Find what one service is for a line: one end of a message (then the vacuum is too full), or a phase (then it is about a third full).
   2. **Matter in a place.** The same for the carriers of a channel. The speed `0.289` of matter comes from a mixing that is put in by hand (`ParticleAction.MatterStep`); that of light, `1/4`, does not depend on such a choice. So the comparison of the two waits for the rule for matter.
   3. **The label.** A message carries one of 8 internal labels, and a carrier meets it only with the same label. Derive the sum over labels that all charges see, and its weight.
   4. **The energy of a message**: its phase for each tick. Then write the link as an `AdmittedExecution`.
