@@ -162,6 +162,7 @@ classed `model`. The rows below are the readings that remain open.
 | A link has an account that adds up what its two ends read, and it stays finite | `E8Transitions.LightPair.signed` | Derive the account from the machine | With it the two readings of a link are opposite. |
 | Light is a pair of a carrier and an empty line, each with the step of `ForwardStep` | `E8Action.CarrierPair.neutral_pair`, `pair_wave`, `half_turn`; `E8Transitions.LightPair.pair_is_link` | What sets the waves with opposite spins apart, and what two pairs do in one slot | With it light has the speed of matter and two polarizations, for all generations. |
 | Light keeps no record of the offset of its two parts, and what holds them reads only the cost of the offset | `E8Action.PairHold.hold_unique`, `hold_keeps`, `held_one` | Find the hold in the machine | With it the hold has no free number, and light has a Governor. |
+| The rule for many pairs of light is made of steps on two slots, and each keeps the number of pairs | `E8Action.SharedWave.phase_fixed`, `pass_or_trade` | Find these steps on E8 | With it two pairs that meet have no free number. Exact sharing of every wave needs slots that pass or trade. |
 | The record on a link is made of whole units | `E8Action.LinkRecord.whole_price`, `no_whole_rule` | The codebook of a link | With it no rule of the kind of `LinkRate` persists and moves. |
 | CP invariant to baryon excess | `Primordial.baryonRatio` | Derive an event that changes the baryon count, and the dilution `16168π` | Adopted formula. |
 

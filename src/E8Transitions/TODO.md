@@ -8,7 +8,7 @@ Most of what is open here waits for one thing below: **how a charge makes light*
 
 | Step | Where | Size | What it gives |
 | --- | --- | --- | --- |
-| 1. How two pairs of light meet, and how a charge makes light | `E8Action`, "The update of a link" | Next | Light is a pair of a carrier and an empty line, with the speed of matter (`E8Action.CarrierPair`), and on E8 it is a link of space (`LightPair.pair_is_link`). A hold keeps the two together (`E8Action.PairHold`). Many share one wave (`E8Action.SharedWave`). Left: what two pairs do in one slot, and how a charge makes such a pair |
+| 1. The rule for many pairs of light, and how a charge makes light | `E8Action`, "The update of a link" | Next | Light is a pair of a carrier and an empty line, with the speed of matter (`E8Action.CarrierPair`), and on E8 it is a link of space (`LightPair.pair_is_link`). A hold keeps the two together (`E8Action.PairHold`). Many share one wave (`E8Action.SharedWave`). Two that meet pass or trade (`pass_or_trade`). Left: the rule for many on E8, and how a charge makes such a pair |
 | 2. The rest of the pull of moving nodes | Item 1 | Small, after step 1 | Done for a steady motion, up to the speed `c` (`MovingPull`). Left is `c`, and that the field of a load travels as `MovingPull.Travels` says |
 | 3. Growth of the sky | Items 1, 2, 6, 7, and PMCosmology | Last | It needs all of the above, and the amount of matter |
 
