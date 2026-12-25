@@ -50,6 +50,7 @@ import ParticleSubstrate.TollBooking
 import ParticleSubstrate.RefreshCost
 import ParticleSubstrate.ElectronCoin
 import ParticleSubstrate.RecordMotion
+import ParticleSubstrate.Packet
 import ParticleSubstrate.RecordWays
 import ParticleSubstrate.RelativeClock
 import ParticleSubstrate.ElectronAudit

@@ -129,7 +129,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | One-tick unitary steps: limits of one hop, twins, the step of the six forward ticks | E8Action | `OneHop`, `TwinSheets`, `ForwardStep`, `StayStep`, `CarrierPair` |
 | Vacuum constants: couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |
 | Transfer between E8 nodes: node elimination, reference routes, wall transfer and phase, transfer rates | E8Transfer | `NodeElimination`, `ReferenceRouting`, `WallTransfer`, `WallHopPhase`, `CertainTransferRate`; modes in PersistenceMechanics `InformationTransfer` |
-| Root walk, typed modes, colour readout | ParticleSubstrate | `TypedModes`, `ColourMap`, `RecordMotion`, `RecordWays`, `RelativeClock` (speeds, spread and clock of a moving record), `ElectronAudit`, `Timeline`, `PassReach`, `RootOrder`, `ForwardTicks`, `ClockParts`, `Values` |
+| Root walk, typed modes, colour readout | ParticleSubstrate | `TypedModes`, `ColourMap`, `RecordMotion`, `Packet`, `RecordWays`, `RelativeClock` (speeds, spread and clock of a moving record), `ElectronAudit`, `Timeline`, `PassReach`, `RootOrder`, `ForwardTicks`, `ClockParts`, `Values` |
 | Node machine, records, laws, boundary, flavour transfer | ParticleAction | `NodeInterface`, `NodeBoundary`, `NodeRecord`, `NodeLaws`, `NodeReferenceSelection`, `DensityGrain`, `Transfer.ActiveAddress`, `Transfer.FirstTransfer` |
 | Particle catalogue, labels, conservation, thresholds | ParticleAction | `Catalogue`, `CatalogueSelection`, `Values` |
 | Fermion masses (Tier Ladder rows) | ParticleConstants | `RowTemplate.row`, `Values` (`muon`, `tau`, quark ratios). The only mass definition. |

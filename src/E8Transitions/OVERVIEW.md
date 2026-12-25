@@ -349,6 +349,8 @@ The four ticks of a seed of cost `20` are four carriers of one spinor class, at 
 
 ### A record that is slow as a whole
 
+**The short way.** A packet of the moving record is as slow as we want, and its width stays below any chosen share of the distance (`ParticleSubstrate.Packet.slow_packet`). It needs no ring, no trade and no names. The rest of this section asks what ticks alone can do.
+
 A node never slows down. A group can: each node is fast, and the group drifts at the mean of the steps. The rule is a ring: move by the step you hold, then take the step of the next node.
 
 | Question | Answer | Theorem |
