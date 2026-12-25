@@ -23,7 +23,7 @@ Two numbers without a unit describe the growth of a length `a` at the time `t`: 
 | The area of a front and the count of its carriers | no | yes |
 | Records with a small relative step | yes | yes |
 
-**The last premise fails for settled ticks.** `no_slow_pair`: two nodes with different settled steps part by at least `√3/2` of a hop for each tick. So there is no pair with a small shift. By `TickSpeeds.single_ratios` the shifts are `1/2`, `1` and `2`. A sky with many small shifts needs records that are slow as a whole while their ticks are fast. Such a record is not built (`ParticleSubstrate.RecordMotion`).
+**The last premise fails for settled ticks.** `no_slow_pair`: two nodes with different settled steps part by at least `√3/2` of a hop for each tick. So there is no pair with a small shift. By `TickSpeeds.single_ratios` the shifts are `1/2`, `1` and `2`. A sky with many small shifts needs records that are slow as a whole while their ticks are fast. `SlowRecord` builds one, if nodes can pass a step on across less than one hop.
 
 **So the two numbers are numbers of the length.** They are compared with the sky in `e8p` on the premises above (SCOPE).
 -/

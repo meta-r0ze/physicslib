@@ -343,9 +343,31 @@ The four ticks of a seed of cost `20` are four carriers of one spinor class, at 
 | Slowing, `q₀` | `0`. For any start `−D/(J + tK)²`, never positive | `deceleration_eq`, `slowing_general` |
 | Does the first need the clock of a record? | No. Both clocks give `1` for small shifts | `either_clock` |
 | Does the second? | Yes, and a law of brightness | `second_differs` |
-| Are there pairs with a small shift? | Not among settled ticks. The least relative step is `√3/2` of a hop | `no_slow_pair` |
+| Are there pairs with a small shift? | Not among settled ticks. The least relative step is `√3/2` of a hop. Groups can have one, see below | `no_slow_pair`, `SlowRecord.slow_as_wanted` |
 
 `e8p` prints both beside the measured values, as rows that are not scored. The premises are in SCOPE (Cosmology).
+
+### A record that is slow as a whole
+
+A node never slows down. A group can: each node is fast, and the group drifts at the mean of the steps. The rule is a ring: move by the step you hold, then take the step of the next node.
+
+| Question | Answer | Theorem |
+| --- | --- | --- |
+| How does a node take a step? | Three root events of the two steps, if their overlap is one | `SlowRecord.hand_over` |
+| Does the ring stay together? | Yes, for ever. Two neighbours differ by one difference of steps | `neighbours`, `together` |
+| How fast does it drift? | The sum of the steps, once for each turn | `one_turn`, `apart` |
+| Can it stay where it is? | Yes. Four corner ticks | `at_rest` |
+| Can it be slow? | Yes. `4m + 1` corner ticks drift at `√3/2(4m + 1)`. The reach is `√2` hops | `slow_itself`, `corners_reach` |
+| Can two records be slow beside each other, with a reach below one hop? | Yes, as slow as we want | `slow_pair`, `slow_as_wanted` |
+| What is the least difference? | `√3/2N` for two records of `N` steps | `grain` |
+| Can it be done with meetings at one place only? | No | `must_reach` |
+
+**Premises:** a node can take a step from another across less than one hop, and the ring is set at the start. E8 admits such rings. Nothing here says that it makes them.
+
+| If records break | Answer | Theorem |
+| --- | --- | --- |
+| Does the growth law bend up? | Yes, by `−ΔK/K` at that time | `break_up` |
+| Do the records part faster? | No. The centre of the pieces goes on as before | `centre_kept` |
 
 ## What the spreading law says by itself
 
