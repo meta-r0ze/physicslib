@@ -79,7 +79,7 @@ def seed (i : Fin 3) : Root :=
     by fin_cases i <;> decide +kernel⟩
 
 theorem root_kind_membership : ∀ r : Root,
-    (rootKind r=0 → r.val ∈ ClockTickWeights.forwardRoots) ∧
+    (rootKind r=0 → r.val ∈ E8Transitions.RestTicks.spacetimeTicks) ∧
     (rootKind r=1 → r.val ∈ ClockTickWeights.backwardRoots) ∧
     (rootKind r=2 → r.val ∈ sliceRoots) := by decide +kernel
 

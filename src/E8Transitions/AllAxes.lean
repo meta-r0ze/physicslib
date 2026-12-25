@@ -12,9 +12,7 @@ The reference update moves the carriers of two axes and leaves two axes idle. Is
 
 **The idle axes are not light.** `no_transverse`: let the carriers of the vector class move along their own axes, and let them mix at each site in any way that is the same after a half turn about the direction of the wave. A pattern across the direction (odd under the half turn) then has the same update for each wavelength. **It does not travel.** So no update of single vector carriers has transverse waves along an axis, and a search for one can stop.
 
-**The spinor carriers can.** Each of them has a step along each axis (`spinor_steps`). `transverse`: the patterns `v 0` and `v 1` on the carriers that go forward are two patterns across the direction, and both take the phase of one step at each tick. So **the two transverse waves are in the spinor carriers.** This fits `E8Action.CarrierPair`, where two spinor carriers together have them.
-
-**Not derived:** that light is this pattern. Free carriers go each to its own corner, so the speed along another direction needs the mixing at the sites. This module does not give it.
+Light is the pair of a carrier and an empty line (`E8Action.CarrierPair`), which has the two transverse waves.
 -/
 
 noncomputable section
@@ -81,31 +79,5 @@ theorem no_transverse (τ : Equiv.Perm (Carrier 0)) (hτ : ∀ v, vector (τ v) 
       simp [tick, this]
     · simp [tick, off_axis v f]
   exact ⟨e, fun v => by rw [e, o]⟩
-
-theorem spinor_steps : ∀ c : Fin 3, c ≠ 0 → ∀ v : Carrier c, ∀ i : Fin 3, vector v i.castSucc = 1 ∨ vector v i.castSucc = -1 := by decide +kernel
-
-/-- The pattern `v j` on the carriers that go forward along axis 2. -/
-def across (c : Fin 3) (j : Fin 4) (v : Carrier c) : ℂ := if vector v 2 = 1 then (vector v j : ℂ) else 0
-
-theorem some_forward : ∀ c : Fin 3, c ≠ 0 → ∃ v : Carrier c, vector v 2 = 1 := by decide +kernel
-
-theorem right_angle : ∀ c : Fin 3, c ≠ 0 → ∑ v : Carrier c, vector v 0 * vector v 1 * (if vector v 2 = 1 then 1 else 0) = 0 := by decide +kernel
-
-/-- **Two transverse waves of spinor carriers.** Both are odd under the half turn, both take the full phase, and they are at a right angle. -/
-theorem transverse {c : Fin 3} (hc : c ≠ 0) (k : ℝ) {j : Fin 4} (hj : j = 0 ∨ j = 1) :
-    tick 1 k (across c j) = Complex.exp (Complex.I * (k : ℝ)) • across c j ∧ (∀ v w : Carrier c, vector w = turn4 2 (vector v) → across c j w = -across c j v) ∧
-    across c j ≠ 0 ∧ ∑ v, vector (c := c) v 0 * vector v 1 * (if vector v 2 = 1 then 1 else 0) = 0 := by
-  refine ⟨?_, fun v w e => ?_, fun z => ?_, ?_⟩
-  · funext v
-    by_cases h : vector v 2 = 1 <;> simp [tick, across, h]
-  · rcases hj with rfl | rfl <;> simp [across, e, turn4, turn] <;> split_ifs <;> simp
-  · obtain ⟨v, hv⟩ := some_forward c hc
-    have := congrFun z v
-    have n : vector v j ≠ 0 := by
-      rcases hj with rfl | rfl
-      · rcases spinor_steps c hc v 0 with h | h <;> intro q <;> simp_all
-      · rcases spinor_steps c hc v 1 with h | h <;> intro q <;> simp_all
-    simp [across, hv, n] at this
-  · exact right_angle c hc
 
 end E8Transitions.AllAxes

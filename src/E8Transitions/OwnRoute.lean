@@ -12,7 +12,7 @@ import E8Action.Machine.CarrierTriality
 * `one_stabilizer`: for a slice reflection it is the same to keep the root, the carrier and the place. The reflection in `cu` keeps the place and changes the root.
 * `rules`: so a rule that is the same for all slice reflections does one of four things with the four ticks of `Volume.four`: all stand still, with one of two labels, or all go to their own corners, with one of two labels.
 
-**A forward clock does not mean a step in space.** `stay_facts`: the internal tick `label0` moves the clock by one, keeps the place, and keeps the sector key of the address. The own root changes the sector key at each tick, and it is back after two. So each rule is legal for one node.
+**A forward clock does not mean a step in space.** `stay_facts`: the internal tick `RestTicks.stillTick` moves the clock by one, keeps the place, and keeps the sector key of the address. The own root changes the sector key at each tick, and it is back after two. So each rule is legal for one node.
 
 **When the differences of place change.** The state is more than these differences: the rule reads which carrier it moves (`ClosedStart.zero_stays`).
 * `still_in_step`: if all four stand still, they take one common tick. Then no difference of place changes.
@@ -42,6 +42,7 @@ noncomputable section
 open Matrix Finset
 namespace E8Transitions.OwnRoute
 open E8Substrate E8Substrate.Lattices E8Action E8Action.ClockRing E8Action.ClockAlignment CarrierEvents TickCount TickSpeeds Space Seed Opening
+open Volume (mirror)
 
 /-! ## The symmetries that keep a carrier -/
 
@@ -99,7 +100,7 @@ theorem rules {T : V → V} (h : Same T) : (∃ c ∈ ticks, place c = 0 ∧ ∀
     · rw [q, e, lower_moves a ha, p]
 
 /-- **To stay is legal for one node.** The internal tick keeps the place and the sector key, and moves the clock. The own root changes the sector key, and it is back after two. -/
-theorem stay_facts : Still.label0 ∈ ticks ∧ place Still.label0 = 0 ∧ clockReading Still.label0 = 1 ∧ glueKey Still.label0 = 0 ∧
+theorem stay_facts : RestTicks.stillTick ∈ ticks ∧ place RestTicks.stillTick = 0 ∧ clockReading RestTicks.stillTick = 1 ∧ glueKey RestTicks.stillTick = 0 ∧
     ∀ i, clockReading (own i) = 1 ∧ glueKey (own i) ≠ 0 ∧ glueKey (own i + own i) = 0 := by decide +kernel
 
 /-! ## The differences decide -/
@@ -127,7 +128,7 @@ theorem forced_iff (T : ℕ → V → V) (h : ∀ n, Same (T n)) (x : ℕ → Fi
   exact absurd this (by decide +kernel)
 
 /-- Both kinds of rule are there. -/
-theorem both_rules : Same (fun _ => Still.label0) ∧ Same id := by
+theorem both_rules : Same (fun _ => RestTicks.stillTick) ∧ Same id := by
   refine ⟨⟨fun _ => stay_facts.1, fun a ha _ => (still_kept _ stay_facts.1 stay_facts.2.1 a ha).symm⟩, own_facts.2.1, fun _ _ _ => rfl⟩
 
 /-! ## Triality -/

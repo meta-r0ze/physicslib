@@ -6,7 +6,7 @@ import E8Transitions.OneLaw
 
 `OneLaw` uses the pull of a load at rest (`E8Action.CapacityMetric`) for nodes that move. Is this right?
 
-**The load does not depend on the motion.** `same_load`: each of the 22 ticks costs one minimum, whether it stays, goes to a corner or goes along an axis. So a node uses the same capacity in each tick, at rest or in motion.
+**The load does not depend on the motion.** `Splitting.rootList_roots`: each of the 22 ticks costs one minimum, whether it stays, goes to a corner or goes along an axis. So a node uses the same capacity in each tick, at rest or in motion.
 
 **A field that is there at once moves with its load.** Let `lap φ = s` hold at each tick, as for a load at rest.
 * `field_moves`: shift the load, and the shifted field is the field of the shifted load. The rule at a site has no place to prefer.
@@ -16,10 +16,10 @@ import E8Transitions.OneLaw
 * `steady`: the field of a load that keeps its step `u` is a fixed shape that moves along. This shape obeys the law of a load at rest with one extra part: `lap f + (1/c²) D_u² f = s`, with `D_u²` the second difference along the step. **So the only correction is this part, and `c` enters only as `1/c²`.**
 * For a shape that is wide against the step, `D_u² f` goes as the square of the step. So the correction goes as `(speed / c)²`. For a load that moves slowly the law of `OneLaw` stays.
 
-**In an even sky.** `sky`: with nothing left over (`E = 0`) the law of nodes that pull at once is `3H² = ρ + Λ`. This is also what the rule at a site gives with no slow motion assumed (`Growth.expansion_law`). So there the static law has no correction at all.
+**In an even sky.** `OneLaw.only_stretch`: with nothing left over (`E = 0`) the law of nodes that pull at once is `3H² = ρ + Λ`. This is also what the rule at a site gives with no slow motion assumed (`Growth.expansion_law`). So there the static law has no correction at all.
 
 **Electric pull and push.** The static law of a charge has the same form (`E8Action.DipoleProbe.dipole_energy`), with charges of both signs.
-* `charge_cancels`: a closed lattice has a field only for a total charge of zero. An even mix of both signs has no field at any site. **So the electric force does not act on the growth of the whole.** It holds small things together, and there it is far stronger.
+* A closed lattice has a field only for a total charge of zero (`E8Action.ResponseLaw.response_source_neutral`). An even mix of both signs has no field at any site (`Pull.even_is_flat`). **So the electric force does not act on the growth of the whole.** It holds small things together, and there it is far stronger.
 * A load is never negative, so loads add up. That is why the pull of loads is what is left at large distances.
 
 **Premises:** that the field of a load obeys `Travels`, and its speed `c`. The speed of the messages is open (`E8Action` TODO).
@@ -29,8 +29,6 @@ noncomputable section
 open Finset
 namespace E8Transitions.MovingPull
 open E8Substrate E8Substrate.Lattices TickSpeeds E8Action
-
-theorem same_load : ∀ r ∈ ticks, pairing r r = 2 := by decide +kernel
 
 variable {X : Type*} [Fintype X] [DecidableEq X] [AddCommGroup X]
 
@@ -87,17 +85,5 @@ theorem steady (d : Fin 3 → X) {c : ℝ} (hc : c ≠ 0) (f s : X → ℝ) (u :
     have := h (x - t • u)
     field_simp at this
     linarith
-
-/-- **An even sky.** -/
-theorem sky {x v : ℝ} (hx : x ≠ 0) (N Λ : ℝ) : OneLaw.energy N Λ x v = 0 ↔ 3 * (v / x) ^ 2 = N / x ^ 3 + Λ := OneLaw.only_stretch hx N Λ
-
-omit [AddCommGroup X] in
-/-- **Charge cancels on the whole.** A field exists only for a total of zero, and an even charge has none. -/
-theorem charge_cancels [Nonempty X] (e : Fin 3 → Equiv.Perm X) (conn : CoulombKernel.Connected e) (q φ : X → ℝ) (h : ∀ x, ResponseLaw.lap e φ x = q x) :
-    ∑ x, q x = 0 ∧ ((∀ x y, q x = q y) → ∀ x y, φ x = φ y) := by
-  have z := ResponseLaw.response_source_neutral e φ q h
-  refine ⟨z, fun even => ?_⟩
-  obtain ⟨o⟩ := ‹Nonempty X›
-  exact Pull.even_is_flat e conn φ (q o) 0 fun x => by rw [h, even x o, sub_zero]
 
 end E8Transitions.MovingPull

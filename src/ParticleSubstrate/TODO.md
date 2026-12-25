@@ -67,7 +67,7 @@ premises of records that run on the automaton, not open pillars of the automaton
 - **One pass of the walk.** With one hop for each tick, a pass at each tick is excluded (`PassReach`). A refresh has at most three passes, and one if each factor is registered. Open: which count, and what argument each pass has. The readings
   that use 43 passes (`RefreshCost`, `ReservedRecord`, ParticleConstants `RowRecord` and `ElectronBilling`) stay until then.
 - **Which walk is the electron's.** `ForwardStep` is a unitary one-hop step with no order and no Wilson term. The certified rows read the Wilson walk. Four premises are left:
-  1. the fermion's tick is one of the six forward spacetime roots. Of the 22 forward roots, one more keeps the place (`ForwardTicks.still`), and eight go half a hop on each axis with another key. What rules them out for a fermion?
+  1. the fermion's tick is one of the six forward spacetime roots. Of the 22 forward roots, one more keeps the place (`E8Transitions.RestTicks.stillTick`), and eight go half a hop on each axis with another key. What rules them out for a fermion?
   2. the bridge between a sector and its mirror. Two candidates are closed. The wall hop takes one half of the states (`StayStep.wall_hop_half`). The tick that stays moves the internal address and does not come back (`only_hops_return`, `addressed_iff`). What is left: an exchange on
      the place, at the same tick as the hop, that moves no address (`ForwardStep.pair`). Find it in the carrier or reference operations. Or show that the internal address is not kept, by a reference that restores it;
   3. its angle `μ`. One radian for each refresh would be `μ = 1/43` for each tick. That is a reading and not a derivation;

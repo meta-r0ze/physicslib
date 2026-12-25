@@ -19,9 +19,7 @@ namespace E8Transitions.EmptyCell
 /-- **No slow change in a finite cell.** -/
 theorem no_drift {S : Type*} [Finite S] {f : S → S} (hf : Function.Injective f) (cost : S → ℝ) (s : S) (down : ∀ n, cost (f^[n + 1] s) ≤ cost (f^[n] s)) (n : ℕ) : cost (f^[n] s) = cost s := by
   have anti : Antitone fun n => cost (f^[n] s) := antitone_nat_of_succ_le down
-  obtain ⟨p, hp, e⟩ : ∃ p, 0 < p ∧ f^[p] s = s := by
-    have := Function.Injective.mem_periodicPts hf s
-    exact Function.mem_periodicPts.1 this |>.imp fun p h => ⟨h.1, h.2⟩
+  obtain ⟨p, hp, e⟩ := PersistenceMechanics.Distinguishability.returns f hf s
   have back : f^[p * n] s = s := by rw [Function.iterate_mul]; exact Function.iterate_fixed e n
   refine le_antisymm (by simpa using anti (Nat.zero_le n)) ?_
   have := anti (Nat.le_mul_of_pos_left n hp)

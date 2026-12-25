@@ -9,7 +9,7 @@ ParticleConstants applies the tier and correction prices to these results.
 
 [DarkStep](DarkStep.lean) asks if a step of E8 is dark. No: each step, and each sum of steps that is not
 zero, is seen by light on the spacetime D₄ or by one of the 16 channels (`seen`, `only_nothing`). The tick
-that light does not see turns quarks into leptons (`quiet_changes`, `no_charge_fits`), if a meeting is
+that light does not see turns quarks into leptons (`quiet_changes`, `ChargeMeeting.others_carry_none`), if a meeting is
 any reflection. [ChargeMeeting](ChargeMeeting.lean) asks which meetings keep the charge. Of the 24 internal
 steps only the six that exchange colours can carry a charge, and it is zero (`six_carry`, `others_carry_none`).
 With charge kept the other 18 have no event (`others_idle`), and one of them is that quiet tick (`quiet_idle`).

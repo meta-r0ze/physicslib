@@ -79,17 +79,15 @@ theorem still_keeps {ι : Type*} [Fintype ι] (x r : ℕ → ι → V) (h : ∀ 
 theorem in_step_fails (r d : V) (inside : V → Prop) {b : V} (hb : inside b) (ne : b ≠ d) : ¬ Distinguishability.Persists inside (Relative.pair r r).step d :=
   fun h => h b hb ne .causality _ .start (Relative.together r d)
 
-/-- The two ticks that stand still in space. -/
-def label0 : V := ![0, 0, -1, -1, -1, 0, 0, 0]
-
-def turnStep (n : ℕ) : Fin 2 → V := if Even n then ![label0, label0 - ClockPlane.cu] else ![label0 - ClockPlane.cu, label0]
+/-- The two ticks that stand still in space, in turn. -/
+def turnStep (n : ℕ) : Fin 2 → V := if Even n then ![RestTicks.stillTick, RestTicks.stillTick - ClockPlane.cu] else ![RestTicks.stillTick - ClockPlane.cu, RestTicks.stillTick]
 
 def turnPlace (n : ℕ) : Fin 2 → V := fun i => ∑ k ∈ range n, turnStep k i
 
 /-- **A world that keeps all the rules and does not grow.** Two nodes at one place exchange their labels. Their difference is `0` and `cu` in turn. -/
 theorem still_world : (∀ n i, turnStep n i ∈ ticks) ∧ (∀ n i, turnPlace (n + 1) i = turnPlace n i + turnStep n i) ∧ (∀ n, ∑ i, turnStep (n + 1) i = ∑ i, turnStep n i) ∧
     (∀ n, point (turnPlace n 0) = point (turnPlace n 1)) ∧ ∀ n, turnPlace n 0 - turnPlace n 1 = if Even n then 0 else ClockPlane.cu := by
-  have a : label0 ∈ ticks ∧ label0 - ClockPlane.cu ∈ ticks := by decide +kernel
+  have a : RestTicks.stillTick ∈ ticks ∧ RestTicks.stillTick - ClockPlane.cu ∈ ticks := by decide +kernel
   have move (n : ℕ) (i : Fin 2) : turnPlace (n + 1) i = turnPlace n i + turnStep n i := sum_range_succ _ _
   have d (n : ℕ) : turnPlace n 0 - turnPlace n 1 = if Even n then 0 else ClockPlane.cu := by
     induction n with
@@ -150,6 +148,6 @@ theorem cost_blind : (∀ r ∈ ticks, ∀ s ∈ ticks, r ≠ s → 2 ≤ pairin
 
 /-- **With no preferred direction: still, or open in three dimensions.** -/
 theorem still_or_open : ∀ r ∈ ticks, place r = 0 ∨ (∀ k, ∃ a ∈ sliceRoots, ∃ b ∈ sliceRoots, place (Volume.mirror b (Volume.mirror a r)) = Seed.corner k) ∨
-    ∀ s ∈ Volume.six, ∃ a ∈ sliceRoots, ∃ b ∈ sliceRoots, place (Volume.mirror b (Volume.mirror a r)) = place s := by decide +kernel
+    ∀ s ∈ RestTicks.spacetimeTicks, ∃ a ∈ sliceRoots, ∃ b ∈ sliceRoots, place (Volume.mirror b (Volume.mirror a r)) = place s := by decide +kernel
 
 end E8Transitions.Still

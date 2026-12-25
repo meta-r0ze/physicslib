@@ -39,16 +39,6 @@ theorem pd_time (i : Fin 4) (F : ℝ → ℝ) (x : Point) :
       funext s; rw [Function.update_of_ne (Ne.symm h)]
     rw [this, deriv_const]
 
-theorem pd_near {F G : Point → ℝ} {x : Point} (i : Fin 4) (h : ∀ᶠ y in 𝓝 x, F y = G y) :
-    pd i F x = pd i G x := by
-  unfold pd
-  refine Filter.EventuallyEq.deriv_eq ?_
-  have hc : ContinuousAt (fun s => Function.update x i s) (x i) :=
-    (continuous_const.update i continuous_id).continuousAt
-  have h' : ∀ᶠ y in 𝓝 (Function.update x i (x i)), F y = G y := by
-    rwa [Function.update_eq_self i x]
-  exact hc.eventually h'
-
 /-- The connection: `a a'` and `a'/a`. -/
 def conn (a a₁ : ℝ → ℝ) (i j k : Fin 4) (t : ℝ) : ℝ :=
   if i = 0 then (if j = k ∧ j ≠ 0 then a t * a₁ t else 0)
@@ -91,7 +81,7 @@ theorem einstein_growing {a a₁ : ℝ → ℝ} {a₂ : ℝ} {x : Point} (ha : a
     near.self_of_nhds i j k
   have p (l i j k : Fin 4) : pd l (christoffel (growing a) i j k) x =
       if l = 0 then deriv (conn a a₁ i j k) (x 0) else 0 := by
-    rw [pd_near l (near.mono fun y hy => hy i j k), pd_time]
+    rw [pd_congr l (near.mono fun y hy => hy i j k), pd_time]
   have d0 : deriv (fun s => a s * a₁ s) (x 0) = a₁ (x 0) ^ 2 + a (x 0) * a₂ := by
     rw [(hx.fun_mul h2).deriv]; ring
   have d1 : deriv (fun s => a₁ s / a s) (x 0) = a₂ / a (x 0) - (a₁ (x 0) / a (x 0)) ^ 2 := by

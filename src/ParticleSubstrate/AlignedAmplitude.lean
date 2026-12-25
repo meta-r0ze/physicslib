@@ -31,7 +31,7 @@ def forwardChart (j : Fin 3) (negative : Bool) : V :=
     Pi.single (⟨j.val+1, by omega⟩ : Fin 8) (if negative then -2 else 2)
 
 theorem forward_cubic_neighbours :
-    forwardRoots.toFinset.image chart =
+    E8Transitions.RestTicks.spacetimeTicks.toFinset.image chart =
       Finset.univ.image (fun p : Fin 3 × Bool => forwardChart p.1 p.2) := by
   decide +kernel
 

@@ -1,18 +1,13 @@
 # E8Action — open work
 
 - **The update of a link.** The machine moves carriers through links and keeps the links as controls. A link is a channel, so its six pillars are those of information theory (table in `LinkRecord`).
-  `E8Transitions.LinkMessage` gives a codebook: a tick `r` of spacetime split into two spinor carriers, with one of four links `m` at a right angle to `r` as the message. The ends exchange at each tick or part for good.
-  With it a link has the six pillars (`E8Transitions.LinkPillars.link_pillars`). Open, in this order:
-  1. **The rule of a place.** `E8Transitions.PlaceRule` has Map, Protocol, Toll and Margin of a place, and the reason to keep both totals. `PlaceRoom` has Capacity. Open:
-     - **Governor:** a meeting can pass or turn, and nothing chooses. For the speed of light it does not matter how often it turns, only that it can. Closure asks that some do.
-     - **The update of an amplitude.** `E8Transitions.PlaceWave.mix` makes light from one message in an empty place. That it is real, its own inverse and alike for the axes is a premise. Derive it, prove the cone for all directions, and find what its second family of waves is (phase near a half turn).
-  2. **Light as a pair.** `CarrierPair`: a carrier and an empty line are neutral, have the speed of the fermion, and two of their waves go across. It is the same for all generations. On E8 it is a link of space (`E8Transitions.LinkPillars.pair_is_link`). Open:
-     - Governor: what keeps the two together (`pair_not_forced`).
-     - The two waves with opposite spins: what sets them apart from light.
-     - Then retire the message of its own (`LinkMessage`, `PlaceRule`, `PlaceWave`), whose waves are slower: `1/4` of a hop against `1/√3`.
-  3. **The label.** A message carries one of 8 internal labels, and a carrier meets it only with the same label. Derive the sum over labels that all charges see, and its weight.
-  4. **A link as an `AdmittedExecution`.** The phase of the pair for each tick is that of `CarrierPair.pair_cone`, with no rest phase. Write the execution with it.
-  Closed roads: a small price times a triangle cost cannot keep messages whole (`LinkRecord.no_whole_rule`), the triangle action with a sign for time does not persist (`TriangleTime.no_weight`), and single vector carriers have no transverse waves (`E8Transitions.AllAxes.no_transverse`).
+  The definition of light is `CarrierPair`: a carrier and an empty line are neutral, have the speed of the fermion (`1/√3` of a hop for each tick), and two of their waves go across. It is the same for all generations. On E8 the pair is a link of space (`E8Transitions.LightPair.pair_is_link`). Of the six pillars it has Capacity, Map, Toll and, for a finite account, Protocol. Open, in this order:
+  1. **Governor:** what keeps the two together (`LightPair.pair_not_forced`). The cost is the first suspect.
+  2. **Margin** of the pair.
+  3. **The two waves with opposite spins:** what sets them apart from light.
+  4. **How a charge makes such a pair.**
+  5. **A link as an `AdmittedExecution`.** The phase of the pair for each tick is that of `CarrierPair.pair_cone`, with no rest phase. Write the execution with it.
+  Closed roads: a small price times a triangle cost cannot keep messages whole (`LinkRecord.no_whole_rule`), the triangle action with a sign for time does not persist (`TriangleTime.no_weight`), single vector carriers have no transverse waves (`E8Transitions.AllAxes.no_transverse`), and a tick split into two spinor carriers that exchange make a second kind of light whose long waves go `1/4` of a hop for each tick, slower than matter. That road was built and then removed, because light has one definition (git: `src/E8Transitions/LinkMessage.lean` to `PlaceWave.lean` at `211801b2`).
 
 - **Reference update on all axes of space.** `NativeCarrierProtocol.lookup` moves the carriers of two axes. The rule that serves the three axes of space alike is `E8Transitions.AllAxes.three_axes`, and the axis of rest cannot move (`rest_stays`). Rebuild the reference protocol on it, with its coupling site.
 

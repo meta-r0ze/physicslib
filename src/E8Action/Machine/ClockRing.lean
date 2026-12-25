@@ -49,6 +49,10 @@ theorem clockReading_eq_glue (z : V) :
     clockReading z = (((E8Substrate.Lattices.pairing z ClockPlane.cu, E8Substrate.Lattices.pairing z ClockPlane.cv).1 -
       2 * (E8Substrate.Lattices.pairing z ClockPlane.cu, E8Substrate.Lattices.pairing z ClockPlane.cv).2 : ℤ) : ZMod 43) := rfl
 
+theorem pair_smul_left (n : ℤ) (a b : V) : E8Substrate.Lattices.pairing (n • a) b = n * E8Substrate.Lattices.pairing a b := by
+  simp only [E8Substrate.Lattices.pairing]
+  rw [smul_dotProduct, smul_eq_mul]
+
 theorem pair_add_left (a b c : V) : E8Substrate.Lattices.pairing (a + b) c = E8Substrate.Lattices.pairing a c + E8Substrate.Lattices.pairing b c := by
   simp [E8Substrate.Lattices.pairing, add_dotProduct]
 

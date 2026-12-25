@@ -23,7 +23,7 @@ A seed is one message whose parts are the first ticks of a collection. Four tick
 | --- | --- | --- |
 | Nodes, ticks | `4` | `6` |
 | Cost of the ticks | `8` | `12` |
-| Cost of the sum | `12`, `14`, `20` | `18` to `36`. `Volume.six`: `36`, the sum is `3 rest` |
+| Cost of the sum | `12`, `14`, `20` | `18` to `36`. `RestTicks.spacetimeTicks`: `36`, the sum is `3 rest` |
 | Least cost of the frame | `12` | `36` |
 | Sectors | each tick crosses both D₄s (`corner_mixed`) | all six in the spacetime D₄, or up to six that cross |
 | Does the sum force the frame? | yes (`seed_opens`) | no: `3 rest` can open on a line (`six_not_forced`) |
@@ -163,8 +163,8 @@ theorem cheap_volume : ∃ a ∈ ticks, ∃ b ∈ ticks, ∃ c ∈ ticks, ∃ d 
 
 /-! ## The six -/
 
-theorem six_seed : Volume.six.sum = (3 : ℤ) • RestTicks.rest ∧ pairing Volume.six.sum Volume.six.sum = 36 ∧ pairing Volume.six.sum count = 6 ∧
-    ((Volume.six.map fun r => (Volume.six.map fun s => pairing (r - s) (r - s)).sum).sum = 2 * 36) := by decide +kernel
+theorem six_seed : RestTicks.spacetimeTicks.sum = (3 : ℤ) • RestTicks.rest ∧ pairing RestTicks.spacetimeTicks.sum RestTicks.spacetimeTicks.sum = 36 ∧ pairing RestTicks.spacetimeTicks.sum count = 6 ∧
+    ((RestTicks.spacetimeTicks.map fun r => (RestTicks.spacetimeTicks.map fun s => pairing (r - s) (r - s)).sum).sum = 2 * 36) := by decide +kernel
 
 /-- The two ticks that go to one end of an axis. -/
 def at_end (p : Fin 3 → ℤ) : List V := ticks.filter fun r => place r = p
@@ -175,7 +175,7 @@ theorem six_costs : ∀ a ∈ at_end ![2, 0, 0], ∀ b ∈ at_end ![-2, 0, 0], �
     (18 ≤ pairing x x ∧ pairing x x ≤ 36) ∧ (([a, b, c, d, e, f].map fun r => ([a, b, c, d, e, f].map fun s => pairing (r - s) (r - s)).sum).sum = 2 * (72 - pairing x x)) := by decide +kernel
 
 /-- **The same sum on one line.** -/
-theorem six_not_forced : ∃ r ∈ ticks, ∃ s ∈ ticks, [r, s, r, s, r, s].sum = Volume.six.sum ∧ place r = -place s ∧ place r ≠ 0 := by decide +kernel
+theorem six_not_forced : ∃ r ∈ ticks, ∃ s ∈ ticks, [r, s, r, s, r, s].sum = RestTicks.spacetimeTicks.sum ∧ place r = -place s ∧ place r ≠ 0 := by decide +kernel
 
 /-! ## The least frame -/
 
@@ -229,7 +229,7 @@ theorem scan_three : scan 3 [] = true := by decide +kernel
 theorem scan_four : scan 4 [corners] = true := by decide +kernel
 theorem scan_five : scan 5 [0 :: corners] = true := by decide +kernel
 set_option maxRecDepth 100000 in
-theorem scan_six : scan 6 [0 :: 0 :: corners, Volume.six.map place] = true := by decide +kernel
+theorem scan_six : scan 6 [0 :: 0 :: corners, RestTicks.spacetimeTicks.map place] = true := by decide +kernel
 
 theorem scan_find {n : ℕ} {A : List (List (Fin 3 → ℤ))} (h : scan n A = true) {L : List (Fin 3 → ℤ)} (hL : L ∈ picks steps n) (e : Fair L) : ∃ M ∈ A, L.Perm M := by
   have := List.all_eq_true.1 h L hL
@@ -243,7 +243,7 @@ theorem fair_perm {L M : List (Fin 3 → ℤ)} (h : L.Perm M) (e : Fair M) : Fai
 
 /-- **The least frame is the tetrahedron**, and it is the only one with four nodes. -/
 theorem least_frame (L : List V) (h : ∀ r ∈ L, r ∈ ticks) (two : 2 ≤ L.length) (six : L.length ≤ 6) (e : Fair (L.map place)) :
-    4 ≤ L.length ∧ ((L.map place).Perm corners ∨ (L.map place).Perm (0 :: corners) ∨ (L.map place).Perm (0 :: 0 :: corners) ∨ (L.map place).Perm (Volume.six.map place)) := by
+    4 ≤ L.length ∧ ((L.map place).Perm corners ∨ (L.map place).Perm (0 :: corners) ∨ (L.map place).Perm (0 :: 0 :: corners) ∨ (L.map place).Perm (RestTicks.spacetimeTicks.map place)) := by
   obtain ⟨M, hM, p⟩ := picks_all steps (L.map place) fun a ha => by
     obtain ⟨r, hr, rfl⟩ := List.mem_map.1 ha
     exact steps_all r (h r hr)

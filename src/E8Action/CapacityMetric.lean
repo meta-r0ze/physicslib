@@ -126,7 +126,8 @@ structure Regular (f f₁ : ℝ → ℝ) (x : Point) : Prop where
   full : f (x 1) ≠ 0
   slope : HasDerivAt f (f₁ (x 1)) (x 1)
 
-private theorem pd_congr {F G : Point → ℝ} {x : Point} (i : Fin 4) (h : ∀ᶠ y in 𝓝 x, F y = G y) :
+/-- **Only what is near counts.** Two fields that agree near `x` have the same slope there. -/
+theorem pd_congr {F G : Point → ℝ} {x : Point} (i : Fin 4) (h : ∀ᶠ y in 𝓝 x, F y = G y) :
     pd i F x = pd i G x := by
   unfold pd
   apply EventuallyEq.deriv_eq

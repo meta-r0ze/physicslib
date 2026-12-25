@@ -230,21 +230,11 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | Nodes in step have no distinction in their tick | `TickCount.in_step` |
 | One tick stands still and is at a right angle to all of spacetime. Light on the spacetime D₄ passes it with no change on either side. No other tick has this. If each reflection is allowed it turns quarks into leptons. If a meeting must keep the charge, matter passes it with no event too, so it is a candidate for a dark record | `QuietNode.quiet_tick`, `light_passes`, `only_quiet`; `ParticleAction.DarkStep.quiet_changes`, `ParticleAction.ChargeMeeting.quiet_idle` |
 | A rule that is the same for each half turn serves the three axes of space and never the axis of rest | `AllAxes.three_axes`, `own_axis`, `rest_stays` |
-| Single vector carriers have no transverse wave along an axis, for any mixing at a site. Spinor carriers have two | `AllAxes.no_transverse`, `transverse` |
-| A tick of spacetime that splits into two spinor carriers holds a message: their offset, one of four links at a right angle to the tick. With the sign of reading it has two free numbers | `LinkMessage.split_iff`, `four_messages`, `two_states` |
-| The two carriers can pass or exchange. With the exchange they stay together, keep the message and go along the tick | `LinkMessage.only_two`, `goes`, `parts_go` |
-| A place that keeps only the electric part of its messages cannot tell the two ways of a message. With the magnetic part all 24 are different | `PlaceRule.reversed`, `label` |
-| Messages that meet can pass, or turn at the same price with the same two totals | `PlaceRule.crossing`, `head_on`, `same_price` |
-| The two totals flow through each other with equal weight in all directions. This is the form of Maxwell's equations, with a quarter of a hop for each tick | `PlaceRule.moments` |
-| A message is a jump from a line that goes back to a line that goes forward. A place has 16 lines for one label, so it holds eight messages. A full place has no electric part | `PlaceRoom.jump`, `full_dark` |
-| Each message carries the two totals through each other, so the speed of light does not depend on how full a place is | `PlaceRoom.own_flow`, `flow_sum` |
-| One message in an empty place makes light, if its state is an amplitude. The update loses nothing and keeps both totals | `PlaceWave.mix_twice`, `keeps_el`, `keeps_mag` |
-| A node loads its place by the same amount at rest and in motion. Its field moves with it, and the correction for the travel time goes as `1/c²` | `MovingPull.same_load`, `field_moves`, `steady` |
-| Charges of both signs cancel on a closed lattice, so the electric force does not act on the growth of the whole | `MovingPull.charge_cancels` |
-| **A link has the six pillars.** Whatever roots its ends take, they meet at every second tick, and the message goes along `r`. Its two readings are opposite if its account stays finite | `LinkPillars.link_pillars`, `held`, `both_at`, `signed` |
-| The two ends cannot part unless one more minimum comes in | `LinkMeeting.apart_costs`, `no_parting` |
-| Two messages that change partners keep the sum of the messages and not always the sum of the areas | `LinkMeeting.sum_kept`, `area_change`, `turns` |
-| A free carrier gives off no message. It can take the place of an end with the same label, and then the message goes on changed | `LinkMeeting.no_lone`, `three_others`, `takes_place` |
+| Single vector carriers have no transverse wave along an axis, for any mixing at a site. | `AllAxes.no_transverse` |
+| A node loads its place by the same amount at rest and in motion. Its field moves with it, and the correction for the travel time goes as `1/c²` | `MovingPull.field_moves`, `steady` |
+| Charges of both signs cancel on a closed lattice, so the electric force does not act on the growth of the whole | `E8Action.ResponseLaw.response_source_neutral`, `Pull.even_is_flat` |
+| Light is the pair of a carrier and an empty line (`E8Action.CarrierPair`). On E8 it is a link of space: 12 of them, one minimum, no tick. What keeps the two together is open | `LightPair.pair_is_link`, `pair_not_forced` |
+| If the account of a link stays finite, its two ends read it with opposite signs | `LightPair.signed` |
 | A split of twice the least cost is free, in 7 ways that are alike | `Splitting.free_iff`, `Split.even_split`, `split_entangled` |
 
 ## The words

@@ -21,12 +21,15 @@ noncomputable section
 open Matrix Finset
 namespace E8Transitions.OwnTurn
 open E8Substrate E8Substrate.Lattices E8Action.ClockRing E8Action.ClockAlignment TickCount TickSpeeds Space Opening OwnRoute ClosedStart
+open Volume (mirror)
 
 theorem pair_sub (a b c : V) : pairing (a - b) c = pairing a c - pairing b c := by rw [sub_eq_add_neg, pair_add_left, pair_neg_left]; ring
 
-theorem pair_smul (n : ℤ) (a b : V) : pairing (n • a) b = n * pairing a b := E8Unique.B_smul_left _ _ _
 
 theorem mirror_eq (a v : V) : mirror a v = v - pairing v a • a := rfl
+
+/-- The same reflection has a second name in the machine files. -/
+theorem reflectIn_eq (a v : V) : E8Action.SubstrateWeylRoots.reflectIn a v = mirror a v := rfl
 
 /-! ## Sectors -/
 
@@ -54,7 +57,7 @@ theorem sector_cannot (w : List V) (h : ∀ a ∈ w, glueKey a = 0) : w.foldr mi
 theorem three_events {p r : V} (hp : pairing p p = 2) (o : pairing p r = 1) (v : V) : mirror p (mirror r (mirror p v)) = mirror (p - r) v := by
   have o' : pairing r p = 1 := by rw [Release.comm]; exact o
   have d : pairing v (p - r) = pairing v p - pairing v r := by rw [Release.comm, pair_sub, Release.comm p, Release.comm r]
-  simp only [mirror_eq, pair_sub, pair_smul, hp, o, o', d]
+  simp only [mirror_eq, pair_sub, pair_smul_left, hp, o, o', d]
   module
 
 /-- The three events with two carriers. -/
@@ -101,7 +104,7 @@ theorem kept_by (z : V) (w : List V) (h : ∀ a ∈ w, pairing a z = 0) (v : V) 
   induction w with
   | nil => rfl
   | cons a w ih =>
-    rw [List.foldr_cons, mirror_eq, pair_sub, pair_smul, h a (by simp), mul_zero, sub_zero]
+    rw [List.foldr_cons, mirror_eq, pair_sub, pair_smul_left, h a (by simp), mul_zero, sub_zero]
     exact ih fun b hb => h b (by simp [hb])
 
 /-- **One label.** No word of reflections in the four carriers gives one of them the other label. -/

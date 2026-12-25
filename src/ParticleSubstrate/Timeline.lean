@@ -34,6 +34,7 @@ for each refresh in both readings. The electron's own level is not so.
 noncomputable section
 open Matrix
 namespace ParticleSubstrate.Timeline
+open E8Action.ChiralityConvention (exchange)
 open AlignedRootWalk E8Substrate.E8Values SubstrateSchedule WilsonRoots E8Action E8Action.ConcreteFermion FixedWalk
 
 /-! ## Counts -/
@@ -59,38 +60,32 @@ theorem pass_reach (j : Fin 3) : (order.filter fun r => displacement r j ≠ 0).
 
 /-! ## The light and the heavy state on the exact product -/
 
-/-- The two parts of the state at rest. -/
-def grade : Matrix Sites Sites ℂ := fromBlocks 0 beta beta 0
-
-/-- It takes one part to the other. -/
+/-- It takes one part of the state at rest to the other. The two parts are those of `ChiralityConvention.exchange`. -/
 def swap : Matrix Sites Sites ℂ := fromBlocks beta 0 0 (-beta)
 
 /-- Twice the coin, with the shift between the two parts taken out. -/
-def core (m0 : ℝ) : Matrix Sites Sites ℂ := (2 : ℂ) • onsite m0 + grade
+def core (m0 : ℝ) : Matrix Sites Sites ℂ := (2 : ℂ) • onsite m0 + exchange
 
-theorem grade_square : grade * grade = 1 := by
-  simp [grade, fromBlocks_multiply, beta_square]
-
-theorem swap_grade : swap * grade = -(grade * swap) := by
-  simp [grade, swap, fromBlocks_multiply, beta_square, fromBlocks_neg]
+theorem swap_exchange : swap * exchange = -(exchange * swap) := by
+  simp [exchange, swap, fromBlocks_multiply, beta_square, fromBlocks_neg]
 
 theorem beta_gamma_beta : beta * gamma * beta = -gamma := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [beta, gamma, Matrix.mul_apply, Fin.sum_univ_four]
 
 theorem core_form (m0 : ℝ) : core m0 = fromBlocks (-(2 * m0 : ℂ) • beta) (-(beta * gamma)) (beta * gamma) (-(2 * m0 : ℂ) • beta) := by
-  unfold core onsite grade DomainWallSpectrum.hop DomainWallSpectrum.back DomainWallSpectrum.plus DomainWallSpectrum.minus
+  unfold core onsite exchange DomainWallSpectrum.hop DomainWallSpectrum.back DomainWallSpectrum.plus DomainWallSpectrum.minus
   rw [fromBlocks_smul, fromBlocks_add]
   congr 1 <;> ext i j <;> simp [Matrix.mul_add, Matrix.mul_sub, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply] <;> ring
 
-theorem core_commutes (m0 : ℝ) : core m0 * grade = grade * core m0 ∧ core m0 * swap = swap * core m0 := by
+theorem core_commutes (m0 : ℝ) : core m0 * exchange = exchange * core m0 ∧ core m0 * swap = swap * core m0 := by
   have a : beta * (beta * gamma) = gamma := by rw [← mul_assoc, beta_square, one_mul]
   rw [core_form]
   constructor
-  · simp [grade, fromBlocks_multiply, beta_square, beta_gamma_beta, a]
+  · simp [exchange, fromBlocks_multiply, beta_square, beta_gamma_beta, a]
   · simp [swap, fromBlocks_multiply, beta_square, beta_gamma_beta, a]
 
-theorem beta_commutes : WallCoin.beta8 * grade = grade * WallCoin.beta8 ∧ WallCoin.beta8 * swap = swap * WallCoin.beta8 := by
-  simp [WallCoin.beta8, grade, swap, fromBlocks_multiply]
+theorem beta_commutes : WallCoin.beta8 * exchange = exchange * WallCoin.beta8 ∧ WallCoin.beta8 * swap = swap * WallCoin.beta8 := by
+  simp [WallCoin.beta8, exchange, swap, fromBlocks_multiply]
 
 /-- At rest each root factor is a turn about `beta8`. -/
 theorem factor_rest (τ : ℝ) (r : AlignedRootWalk.Root) : ∃ x y : ℂ, RootTick.factor fixedRates 0 τ r = x • (1 : Matrix Sites Sites ℂ) + y • WallCoin.beta8 := by
@@ -115,25 +110,25 @@ theorem roots_commute (τ : ℝ) {A : Matrix Sites Sites ℂ} (h : WallCoin.beta
     rw [List.map_cons, List.prod_cons, mul_assoc, ih, ← mul_assoc, c, mul_assoc]
 
 /-- **On the exact ordered product the light and the heavy state differ by the argument.** For every coin `m0` and argument `τ`: a state of the first part with the factor `μ` has a partner with the factor `μ exp(−i τ)`. -/
-theorem pair_on_tick (m0 τ : ℝ) (v : Sites → ℂ) (μ : ℂ) (hg : grade *ᵥ v = v) (hv : RefreshCost.serialTick m0 0 τ *ᵥ v = μ • v) :
-    grade *ᵥ (swap *ᵥ v) = -(swap *ᵥ v) ∧ RefreshCost.serialTick m0 0 τ *ᵥ (swap *ᵥ v) = (μ * Complex.exp (-(Complex.I * τ))) • (swap *ᵥ v) := by
-  have anti : grade *ᵥ (swap *ᵥ v) = -(swap *ᵥ v) := by
-    rw [mulVec_mulVec, show grade * swap = -(swap * grade) by rw [swap_grade, neg_neg], neg_mulVec, ← mulVec_mulVec, hg]
+theorem pair_on_tick (m0 τ : ℝ) (v : Sites → ℂ) (μ : ℂ) (hg : exchange *ᵥ v = v) (hv : RefreshCost.serialTick m0 0 τ *ᵥ v = μ • v) :
+    exchange *ᵥ (swap *ᵥ v) = -(swap *ᵥ v) ∧ RefreshCost.serialTick m0 0 τ *ᵥ (swap *ᵥ v) = (μ * Complex.exp (-(Complex.I * τ))) • (swap *ᵥ v) := by
+  have anti : exchange *ᵥ (swap *ᵥ v) = -(swap *ᵥ v) := by
+    rw [mulVec_mulVec, show exchange * swap = -(swap * exchange) by rw [swap_exchange, neg_neg], neg_mulVec, ← mulVec_mulVec, hg]
   refine ⟨anti, ?_⟩
   set P := (order.map (RootTick.factor fixedRates 0 (2 * τ))).prod with hP
   set A : Matrix Sites Sites ℂ := (-Complex.I * (τ : ℂ) / 2) • core m0 with hA
-  set B : Matrix Sites Sites ℂ := (Complex.I * (τ : ℂ) / 2) • grade with hB
+  set B : Matrix Sites Sites ℂ := (Complex.I * (τ : ℂ) / 2) • exchange with hB
   have split : (-Complex.I * (τ : ℂ)) • onsite m0 = A + B := by
     rw [hA, hB, core, smul_add, smul_smul, add_assoc, ← add_smul]
     rw [show -Complex.I * (τ : ℂ) / 2 + Complex.I * τ / 2 = 0 by ring, zero_smul, add_zero]
     congr 1; ring
   have comm : Commute A B := by
-    rw [hA, hB]; exact ((show Commute (core m0) grade from (core_commutes m0).1).smul_left _).smul_right _
+    rw [hA, hB]; exact ((show Commute (core m0) exchange from (core_commutes m0).1).smul_left _).smul_right _
   have ex : Execution.ModeRecord.modeUpdate (onsite m0) τ = NormedSpace.exp A * NormedSpace.exp B := by
     unfold Execution.ModeRecord.modeUpdate
     rw [split, Matrix.exp_add_of_commute _ _ comm]
-  have onB (w : Sites → ℂ) (s : ℂ) (hw : grade *ᵥ w = s • w) : NormedSpace.exp B *ᵥ w = Complex.exp (Complex.I * τ / 2 * s) • w := by
-    rw [hB]; exact AlignedRestPhase.exponential_eigenvector grade w s _ hw
+  have onB (w : Sites → ℂ) (s : ℂ) (hw : exchange *ᵥ w = s • w) : NormedSpace.exp B *ᵥ w = Complex.exp (Complex.I * τ / 2 * s) • w := by
+    rw [hB]; exact AlignedRestPhase.exponential_eigenvector exchange w s _ hw
   have sA : NormedSpace.exp A * swap = swap * NormedSpace.exp A := by
     have : Commute A swap := by rw [hA]; exact (show Commute (core m0) swap from (core_commutes m0).2).smul_left _
     exact (this.exp_left).eq

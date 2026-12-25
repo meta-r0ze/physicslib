@@ -49,12 +49,7 @@ import E8Transitions.QuietNode
 import E8Transitions.CountScatter
 import E8Transitions.EmptyCell
 import E8Transitions.AllAxes
-import E8Transitions.LinkMessage
-import E8Transitions.LinkMeeting
-import E8Transitions.LinkPillars
-import E8Transitions.PlaceRule
-import E8Transitions.PlaceRoom
-import E8Transitions.PlaceWave
+import E8Transitions.LightPair
 import E8Transitions.MovingPull
 
 /-! E8Transitions: how the substrate as a whole changes. Particles and hadrons decay. The vacuum has

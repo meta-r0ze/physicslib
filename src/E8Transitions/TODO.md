@@ -4,15 +4,15 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md), by the same 
 
 ## The order
 
-Most of what is open here waits for one thing below: **what a place does with the messages and carriers that meet in it** ([E8Action TODO](../E8Action/TODO.md), "The update of a link"). The rule of one link is known (`LinkPillars`).
+Most of what is open here waits for one thing below: **what keeps the carrier and the empty line of light together** ([E8Action TODO](../E8Action/TODO.md), "The update of a link").
 
 | Step | Where | Size | What it gives |
 | --- | --- | --- | --- |
-| 1. What a place does with what meets in it | `E8Action`, "The update of a link" | Next | Light is a pair of a carrier and an empty line, with the speed of matter (`E8Action.CarrierPair`), and on E8 it is a link of space (`LinkPillars.pair_is_link`). Left: what keeps the two together, and how a charge makes such a pair |
+| 1. The Governor of light, and how a charge makes light | `E8Action`, "The update of a link" | Next | Light is a pair of a carrier and an empty line, with the speed of matter (`E8Action.CarrierPair`), and on E8 it is a link of space (`LightPair.pair_is_link`). Left: what keeps the two together, and how a charge makes such a pair |
 | 2. The rest of the pull of moving nodes | Item 1 | Small, after step 1 | Done for a steady motion, up to the speed `c` (`MovingPull`). Left is `c`, and that the field of a load travels as `MovingPull.Travels` says |
 | 3. Growth of the sky | Items 1, 2, 6, 7, and PMCosmology | Last | It needs all of the above, and the amount of matter |
 
-What the first two steps can use: only six internal steps have events that keep the charge (`ParticleAction.ChargeMeeting`), and the transverse waves are in the spinor carriers and not in the vector carriers (`AllAxes`).
+What the first two steps can use: only six internal steps have events that keep the charge (`ParticleAction.ChargeMeeting`), and single vector carriers have no transverse waves (`AllAxes.no_transverse`).
 
 None of the first two gives the amount of matter, a filler, or the start.
 

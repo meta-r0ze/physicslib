@@ -21,7 +21,7 @@ used so all coordinates are integers):
   them (`U_internal`). The four `T i` are mutually orthogonal with norm 4
   (`T_orthonormal`): the spacetime parts form an orthonormal frame. All four
   share the one internal direction `U`, up to sign.
-* `2 * cu = clockSpace + clockInternal`, with the same split (`clock_split`).
+* `2 * cu = E8Transitions.RestTicks.rest + clockInternal`, with the same split (`clock_split`).
 * Each frame vector has time component `+-1/2` along the clock's spacetime
   part (`time_components`), so their spatial parts form a regular tetrahedron.
 
@@ -64,9 +64,6 @@ def T : Fin 4 → V :=
     ![-2, -2, -3, -4, -3, -2, -2, 0],
     ![-2, -2, -3, -4, -3, -2, 0, 0]]
 
-/-- Spacetime part of the clock root (doubled). -/
-def clockSpace : V := ![2, 1, 2, 2, 1, 0, 0, 0]
-
 /-- Internal part of the clock root (doubled). -/
 def clockInternal : V := ![0, -1, -2, -2, -1, 0, 0, 0]
 
@@ -106,10 +103,10 @@ theorem U_norm : Lattices.pairing U U = 4 := by decide +kernel
 
 /-- The clock root splits the same way. -/
 theorem clock_split : ∀ j : Fin 8,
-    ClockPlane.cu j + ClockPlane.cu j = clockSpace j + clockInternal j := by
+    ClockPlane.cu j + ClockPlane.cu j = E8Transitions.RestTicks.rest j + clockInternal j := by
   decide +kernel
 
-theorem clockSpace_in_spacetime : clockSpace = -(a + b + b + c + beta + beta) := by
+theorem rest_in_spacetime : E8Transitions.RestTicks.rest = -(a + b + b + c + beta + beta) := by
   decide +kernel
 
 theorem clockInternal_internal :
@@ -118,14 +115,14 @@ theorem clockInternal_internal :
   decide +kernel
 
 theorem clock_norms :
-    Lattices.pairing clockSpace clockSpace = 4 ∧
+    Lattices.pairing E8Transitions.RestTicks.rest E8Transitions.RestTicks.rest = 4 ∧
       Lattices.pairing clockInternal clockInternal = 4 := by
   decide +kernel
 
 /-- Each frame vector's spacetime part has component sign i * 1/2 along the
 clock's spacetime part (doubled: 2 * sign i). -/
 theorem time_components : ∀ i : Fin 4,
-    Lattices.pairing (T i) clockSpace = 2 * sign i := by
+    Lattices.pairing (T i) E8Transitions.RestTicks.rest = 2 * sign i := by
   decide +kernel
 
 /-- The frame's internal direction and the clock's internal part overlap. -/

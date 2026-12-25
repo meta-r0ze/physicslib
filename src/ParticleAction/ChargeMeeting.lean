@@ -7,12 +7,12 @@ A meeting of a channel with an internal step is the reflection in the step (`Dar
 
 | Internal steps | Number | What they do | Can they carry a charge? |
 | --- | --- | --- | --- |
-| Colour steps | 6 | Exchange two colours. The charge does not change | Yes, zero (`six_carry`) |
+| Colour steps (`DarkStep.colour_steps`) | 6 | Exchange two colours. The charge does not change | Yes, zero (`six_carry`) |
 | The others | 18 | Change colour, or quark and lepton, together with the charge | **No.** No number fits (`others_carry_none`) |
 
 **With charge kept, the 18 do nothing at all.** Light on the spacetime D₄ does not see an internal step, so its charge is zero. `others_idle`: a neutral step of the 18 has no event that keeps the charge, with any channel. So **the only single internal events are the six colour exchanges.**
 
-**The quiet node.** `quiet_idle`: `quiet` is one of the 18. So if a meeting must keep the charge, **a quiet node passes all 16 channels with no event, and light passes it too.** The bad result of `DarkStep.quiet_changes` came from a rule that is too loose. The quiet node is a candidate for a dark record again, not more: its amount, and what a pass without an event costs, are not derived.
+**The quiet node.** `quiet_idle`: `stillTick` is one of the 18. So if a meeting must keep the charge, **a quiet node passes all 16 channels with no event, and light passes it too.** The bad result of `DarkStep.quiet_changes` came from a rule that is too loose. The quiet node is a candidate for a dark record again, not more: its amount, and what a pass without an event costs, are not derived.
 
 **Why no charge fits.** `opposite`: the up quark and the down quark of one colour are opposite internal messages, but their charges are `2/3` and `−1/3`. `not_from_place`: so **the charge is not a linear function of the internal place.** A part of it is kept somewhere else.
 
@@ -33,8 +33,6 @@ def Colour (r : V) : Prop := ∀ c d : Channel, met r c = channelE8 d → electr
 
 instance (r : V) : Decidable (Colour r) := inferInstanceAs (Decidable (∀ c d : Channel, met r c = channelE8 d → electric c = electric d))
 
-theorem six : (internalRoots.filter fun r => Colour r).length = 6 ∧ internalRoots.length = 24 := by decide +kernel
-
 theorem six_carry {r : V} (h : Colour r) : Carries r 0 := fun c d e => by rw [h c d e]; ring
 
 theorem clash : ∀ r ∈ internalRoots, ¬ Colour r → ∃ c d : Channel, met r c = channelE8 d ∧ ∃ c' d' : Channel, met r c' = channelE8 d' ∧
@@ -52,8 +50,8 @@ theorem others_carry_none {r : V} (hr : r ∈ internalRoots) (h : ¬ Colour r) (
 theorem others_idle : ∀ r ∈ internalRoots, ¬ Colour r → ∀ c d : Channel, met r c = channelE8 d → electric c = electric d → c = d := by decide +kernel
 
 /-- **A quiet node passes all matter**, if a meeting must keep the charge. -/
-theorem quiet_idle : quiet ∈ internalRoots ∧ ¬ Colour quiet ∧ ∀ c d : Channel, met quiet c = channelE8 d → electric c = electric d → c = d := by
-  have h : quiet ∈ internalRoots ∧ ¬ Colour quiet := by decide +kernel
+theorem quiet_idle : E8Transitions.RestTicks.stillTick ∈ internalRoots ∧ ¬ Colour E8Transitions.RestTicks.stillTick ∧ ∀ c d : Channel, met E8Transitions.RestTicks.stillTick c = channelE8 d → electric c = electric d → c = d := by
+  have h : E8Transitions.RestTicks.stillTick ∈ internalRoots ∧ ¬ Colour E8Transitions.RestTicks.stillTick := by decide +kernel
   exact ⟨h.1, h.2, others_idle _ h.1 h.2⟩
 
 theorem opposite : channelE8 downL = -channelE8 upL ∧ electric upL + electric downL = 1 / 3 := by decide +kernel

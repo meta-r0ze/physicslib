@@ -1,5 +1,5 @@
 import E8Substrate.Threshold
-import E8Action.ClockAlignment
+import E8Action.AlignedSectors
 
 /-!
 # E8 counts its own ticks
@@ -84,20 +84,17 @@ theorem count_least (t : V) (ht : ∀ r ∈ rootList, clockReading r = 1 → pai
   change 0 ≤ pairing t t - 2 * pairing count t + pairing count count at q
   omega
 
-/-- A message of the least cost that the ticks do not touch. -/
-def still : V := ![0, 0, 0, 1, 0, 0, 0, 0]
-
-/-- **At a right angle to every tick.** Only `still` and its opposite are. -/
-theorem still_right_angle : pairing still still = 2 ∧ (∀ r ∈ rootList, clockReading r = 1 → pairing still r = 0) ∧
-    ∀ s ∈ rootList, (∀ r ∈ rootList, clockReading r = 1 → pairing s r = 0) → s = still ∨ s = -still := by
+/-- **At a right angle to every tick.** Only `AlignedSectors.q` and its opposite are. -/
+theorem untouched_right_angle : pairing E8Action.AlignedSectors.q E8Action.AlignedSectors.q = 2 ∧ (∀ r ∈ rootList, clockReading r = 1 → pairing E8Action.AlignedSectors.q r = 0) ∧
+    ∀ s ∈ rootList, (∀ r ∈ rootList, clockReading r = 1 → pairing s r = 0) → s = E8Action.AlignedSectors.q ∨ s = -E8Action.AlignedSectors.q := by
   refine ⟨by decide +kernel, by decide +kernel, ?_⟩
   decide +kernel
 
 /-- **With any tick it is at the tipping point.** -/
 theorem still_tips (r : V) (hr : r ∈ rootList) (ht : clockReading r = 1) :
-    pairing (still + r) (still + r) = 4 ∧ Nat.card {c // Half gram (still + r) c} = 14 := by
-  have h := Threshold.right_angle hyp_gram (a := still) (p := r) still_right_angle.1 (rootList_roots r hr)
-    (still_right_angle.2.1 r hr ht)
+    pairing (E8Action.AlignedSectors.q + r) (E8Action.AlignedSectors.q + r) = 4 ∧ Nat.card {c // Half gram (E8Action.AlignedSectors.q + r) c} = 14 := by
+  have h := Threshold.right_angle hyp_gram (a := E8Action.AlignedSectors.q) (p := r) untouched_right_angle.1 (rootList_roots r hr)
+    (untouched_right_angle.2.1 r hr ht)
   exact ⟨h.1, h.2.2⟩
 
 /-- **A forward history never comes home.** -/
@@ -157,9 +154,6 @@ theorem forward_parts {ι : Type*} (s : Finset ι) (p : ι → V) (hp : ∀ i �
 theorem one_tick_whole {a b : V} (h : pairing (a + b) count = 1) : ¬ (1 ≤ pairing a count ∧ 1 ≤ pairing b count) := by
   rw [pair_add_left] at h
   omega
-
-/-- The untouched message is internal. -/
-theorem still_internal : still ∈ E8Action.ClockAlignment.internalRoots := by decide +kernel
 
 /-- **In step.** Nodes that take the same steps keep their difference. -/
 theorem in_step (x y : V) (steps : List V) : (y + steps.sum) - (x + steps.sum) = y - x := by abel

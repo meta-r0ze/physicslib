@@ -8,7 +8,7 @@ import E8Transitions.Birth
 Four nodes are the fewest with a volume between them. `vol` is that volume, from differences alone: `48` times the simplex in cubic hops.
 
 **The smallest frames.**
-* `four`: four forward ticks that go to the corners of a tetrahedron. `six`: the six forward ticks of spacetime. For both the steps in space add up to zero, no direction is preferred (`four_even`, `six_even`), and there is a volume (`frames_open`).
+* `four`: four forward ticks that go to the corners of a tetrahedron. `RestTicks.spacetimeTicks`: the six forward ticks of spacetime. For both the steps in space add up to zero, no direction is preferred (`four_even`, `six_even`), and there is a volume (`frames_open`).
 * `six_one_orbit`, `four_one_orbit`: the slice reflections, which keep the clock, take each tick of a frame to each other one. So a collection with this symmetry that has one tick of the frame has the whole frame.
 * `not_forced`: the tick that stays is alone in its orbit. So a collection with the full symmetry can have no extent at all. **Symmetry allows the frames and does not force them.** That the nodes start in a frame is a premise.
 
@@ -38,8 +38,6 @@ open E8Substrate E8Substrate.Lattices E8Action.ClockRing E8Action.ClockAlignment
 /-- The volume between four nodes. -/
 def vol (a b c d : V) : ℤ := (Matrix.of ![place (b - a), place (c - a), place (d - a)]).det
 
-def six : List V := RestTicks.spacetimeTicks
-
 def four : List V := [![-1, -2, -3, -4, -3, -3, -2, -1], ![1, 1, 1, 2, 2, 1, 0, 0], ![1, 1, 1, 2, 2, 1, 1, 0], ![1, 1, 1, 2, 2, 1, 1, 1]]
 
 /-- The reflection in a root. -/
@@ -47,14 +45,14 @@ abbrev mirror (a v : V) : V := Splitting.flip Lattices.gram a v
 
 /-! ## The frames -/
 
-theorem six_even : six.length = 6 ∧ (∀ r ∈ six, r ∈ ticks) ∧ (∀ i : Fin 3, (six.map fun r => place r i).sum = 0) ∧ ∀ i j : Fin 3, (six.map fun r => place r i * place r j).sum = if i = j then 8 else 0 := by decide +kernel
+theorem six_even : RestTicks.spacetimeTicks.length = 6 ∧ (∀ r ∈ RestTicks.spacetimeTicks, r ∈ ticks) ∧ (∀ i : Fin 3, (RestTicks.spacetimeTicks.map fun r => place r i).sum = 0) ∧ ∀ i j : Fin 3, (RestTicks.spacetimeTicks.map fun r => place r i * place r j).sum = if i = j then 8 else 0 := by decide +kernel
 
 theorem four_even : four.length = 4 ∧ (∀ r ∈ four, r ∈ ticks) ∧ (∀ i : Fin 3, (four.map fun r => place r i).sum = 0) ∧ ∀ i j : Fin 3, (four.map fun r => place r i * place r j).sum = if i = j then 4 else 0 := by decide +kernel
 
 /-- **Both frames have a volume.** -/
-theorem frames_open : (∃ a ∈ six, ∃ b ∈ six, ∃ c ∈ six, ∃ d ∈ six, vol a b c d ≠ 0) ∧ ∃ a ∈ four, ∃ b ∈ four, ∃ c ∈ four, ∃ d ∈ four, |vol a b c d| = 16 := by decide +kernel
+theorem frames_open : (∃ a ∈ RestTicks.spacetimeTicks, ∃ b ∈ RestTicks.spacetimeTicks, ∃ c ∈ RestTicks.spacetimeTicks, ∃ d ∈ RestTicks.spacetimeTicks, vol a b c d ≠ 0) ∧ ∃ a ∈ four, ∃ b ∈ four, ∃ c ∈ four, ∃ d ∈ four, |vol a b c d| = 16 := by decide +kernel
 
-theorem six_one_orbit : (∀ a ∈ sliceRoots, ∀ r ∈ six, mirror a r ∈ six) ∧ ∀ r ∈ six, ∀ s ∈ six, ∃ a ∈ sliceRoots, ∃ b ∈ sliceRoots, mirror b (mirror a r) = s := by decide +kernel
+theorem six_one_orbit : (∀ a ∈ sliceRoots, ∀ r ∈ RestTicks.spacetimeTicks, mirror a r ∈ RestTicks.spacetimeTicks) ∧ ∀ r ∈ RestTicks.spacetimeTicks, ∀ s ∈ RestTicks.spacetimeTicks, ∃ a ∈ sliceRoots, ∃ b ∈ sliceRoots, mirror b (mirror a r) = s := by decide +kernel
 
 theorem four_one_orbit : (∀ a ∈ sliceRoots, ∀ r ∈ four, mirror a r ∈ four) ∧ ∀ r ∈ four, ∀ s ∈ four, ∃ a ∈ sliceRoots, ∃ b ∈ sliceRoots, mirror b (mirror a r) = s := by decide +kernel
 
@@ -94,8 +92,8 @@ theorem volume_law {ι : Type*} [Fintype ι] {x v : ℕ → ι → EuclideanSpac
 theorem address_there (p : Fin 3 → ℤ) : ∃ d, place d = 2 • p := (space_points _).2 ⟨⟨p 0 - p 1, by simp; ring⟩, ⟨p 0 - p 2, by simp; ring⟩⟩
 
 /-- **No node is there.** -/
-theorem empty_inside {a b : V} (ha : a ∈ six) (hb : b ∈ six) {k n : ℕ} (h : k < n) : place (k • a) ≠ place (n • b) := by
-  have f : ∀ r ∈ six, far r = 4 := by decide +kernel
+theorem empty_inside {a b : V} (ha : a ∈ RestTicks.spacetimeTicks) (hb : b ∈ RestTicks.spacetimeTicks) {k n : ℕ} (h : k < n) : place (k • a) ≠ place (n • b) := by
+  have f : ∀ r ∈ RestTicks.spacetimeTicks, far r = 4 := by decide +kernel
   intro e
   have : far (k • a) = far (n • b) := by unfold far; rw [e]
   have g (m : ℕ) (r : V) : far (m • r) = m ^ 2 * far r := by simp only [far, place_nsmul, Pi.smul_apply, smul_eq_mul]; ring

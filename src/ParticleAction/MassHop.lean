@@ -335,8 +335,8 @@ theorem third_links_read_no_direction :
 /-- A pure time step: the packet's spacetime part is the clock direction (either sign),
 with no spatial part. A record on such a packet is at rest. -/
 def isTimeStep (p : V) : Bool :=
-  decide (sectorProjection p = ParticleSubstrate.SilentFrame.clockSpace) ||
-    decide (sectorProjection p = -ParticleSubstrate.SilentFrame.clockSpace)
+  decide (sectorProjection p = E8Transitions.RestTicks.rest) ||
+    decide (sectorProjection p = -E8Transitions.RestTicks.rest)
 
 /-- **Rest exists only in the first generation.** Every left channel has two pure time
 steps at placed index 1 and none at indices 0 and 2. -/
@@ -378,7 +378,7 @@ theorem closing_time_steps : ∀ c : Fin 3,
 
 /-- The time orientation of a packet: `true` on `t+` (the clock direction). -/
 def timeOrientation (p : V) : Bool :=
-  decide (sectorProjection p = ParticleSubstrate.SilentFrame.clockSpace)
+  decide (sectorProjection p = E8Transitions.RestTicks.rest)
 
 /-- The time orientations on which a record at rest closes every branch within the refresh. -/
 def closingOrientations (g : Fin 3) (cL cR : Channels) : Finset Bool :=

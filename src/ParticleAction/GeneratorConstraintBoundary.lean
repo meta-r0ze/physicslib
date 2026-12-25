@@ -39,7 +39,7 @@ theorem aligned_roots_norm : ∀ r ∈ spacetimeRoots.toFinset,
 
 theorem aligned_root_counts :
     spacetimeRoots.toFinset.card = 24 ∧
-    ParticleSubstrate.ClockTickWeights.forwardRoots.toFinset.card = 6 ∧
+    E8Transitions.RestTicks.spacetimeTicks.toFinset.card = 6 ∧
     ParticleSubstrate.ClockTickWeights.backwardRoots.toFinset.card = 6 ∧
     sliceRoots.toFinset.card = 12 := by decide +kernel
 

@@ -39,6 +39,7 @@ noncomputable section
 open Matrix Finset
 namespace E8Transitions.ClosedStart
 open E8Substrate E8Substrate.Lattices E8Action.ClockRing E8Action.ClockAlignment TickCount TickSpeeds Space Seed Opening OwnRoute CoherentOpening PersistenceMechanics
+open Volume (mirror)
 
 /-! ## The state -/
 
@@ -82,7 +83,7 @@ theorem turn_injective : Function.Injective (turn (ι := ι)) := by
 /-! ## The small world -/
 
 /-- The two ticks that stand still in space. -/
-def pair : Fin 2 → V := ![Still.label0, Still.label0 - ClockPlane.cu]
+def pair : Fin 2 → V := ![RestTicks.stillTick, RestTicks.stillTick - ClockPlane.cu]
 
 /-- What a closed world can read: differences of place, and the carriers. -/
 def seen (w : World (Fin 2)) : V × (Fin 2 → V) := (w.1 1 - w.1 0, w.2)
@@ -179,7 +180,7 @@ theorem mixed_waits : ∀ f : Fin 4 → Bool, plusses f = 2 → (∀ k, mirror C
 theorem flip_symmetric : ∀ r ∈ ticks, ∀ a ∈ sliceRoots, mirror ClockPlane.cu (mirror a r) = mirror a (mirror ClockPlane.cu r) := by decide +kernel
 
 /-- Each label takes the still tick with that label. -/
-def stillBy (r : V) : V := if pairing r ClockPlane.cu = 1 then Still.label0 else Still.label0 - ClockPlane.cu
+def stillBy (r : V) : V := if pairing r ClockPlane.cu = 1 then RestTicks.stillTick else RestTicks.stillTick - ClockPlane.cu
 
 /-- **Labels of both kinds can part in E8 and not in space**, by a symmetric rule. -/
 theorem odd_hides : (∀ r ∈ ticks, stillBy r ∈ ticks ∧ place (stillBy r) = 0 ∧ ∀ a ∈ sliceRoots, stillBy (mirror a r) = mirror a (stillBy r)) ∧

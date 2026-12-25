@@ -36,6 +36,7 @@ noncomputable section
 open Matrix Finset Filter Topology
 namespace E8Transitions.SlowRecord
 open E8Substrate E8Substrate.Lattices E8Action.ClockRing E8Action.ClockAlignment TickCount TickSpeeds Space Opening OwnRoute OwnTurn
+open Volume (mirror)
 
 /-- **To take a step.** Three events of the two steps. -/
 theorem hand_over {p r : V} (hp : pairing p p = 2) (o : pairing p r = 1) : mirror p (mirror r (mirror p p)) = r := by

@@ -7,7 +7,7 @@ import E8Transitions.TwoAccounts
 `Space.charge`: one address `hop` overlaps each of the 22 ticks by the square of its step in space (`far`, four times the square in hops).
 
 **It counts ticks of three kinds.** In space a tick stands still, goes `√3/2` of a hop, or goes one hop. `kinds`: each kind has an address that overlaps
-its own ticks by `1` and the others by `0`. `hop_from_kinds`: `hop` is `3` times the second and `4` times the third, up to `still`.
+its own ticks by `1` and the others by `0`. `hop_from_kinds`: `hop` is `3` times the second and `4` times the third, up to `AlignedSectors.q`.
 * `kinds_kept`: if ticks go in and ticks come out with the same sum, then the number of ticks of each kind is kept. The kept square is one reading of this.
 * The law behind it is only that the sum of the steps is kept in E8. An address reads that sum. Nothing new is kept.
 
@@ -46,7 +46,7 @@ def kind4 : V := ![1, 2, 2, 2, 1, 0, 0, 0]
 theorem kinds : ∀ r ∈ ticks, pairing r kind0 = (if far r = 0 then 1 else 0) ∧ pairing r kind3 = (if far r = 3 then 1 else 0) ∧
     pairing r kind4 = (if far r = 4 then 1 else 0) := by decide +kernel
 
-theorem hop_from_kinds : hop = (3 : ℤ) • kind3 + (4 : ℤ) • kind4 + (2 : ℤ) • still ∧ count = kind0 + kind3 + kind4 + still := by decide +kernel
+theorem hop_from_kinds : hop = (3 : ℤ) • kind3 + (4 : ℤ) • kind4 + (2 : ℤ) • E8Action.AlignedSectors.q ∧ count = kind0 + kind3 + kind4 + E8Action.AlignedSectors.q := by decide +kernel
 
 theorem sum_pair (L : List V) (q : V) : pairing L.sum q = (L.map fun r => pairing r q).sum := by
   induction L with
@@ -96,7 +96,7 @@ theorem pair_explicit (r q : V) : pairing r q = row r 0 * q 0 + row r 1 * q 1 + 
   rw [e, Fin.sum_univ_eight]
 
 /-- **The whole freedom.** -/
-theorem freedom (q : V) : (∀ r ∈ rootList, clockReading r = 1 → pairing r q = far r) ↔ ∃ n : ℤ, q = hop + n • still := by
+theorem freedom (q : V) : (∀ r ∈ rootList, clockReading r = 1 → pairing r q = far r) ↔ ∃ n : ℤ, q = hop + n • E8Action.AlignedSectors.q := by
   constructor
   · intro h
     have h0 : (-1) * q 0 + (1) * q 4 + (-1) * q 5 = 3 := by
@@ -142,7 +142,7 @@ theorem freedom (q : V) : (∀ r ∈ rootList, clockReading r = 1 → pairing r 
       rw [k] at a
       simpa using a
     refine ⟨q 3 - 13, ?_⟩
-    have r (i : Fin 8) : (hop + (q 3 - 13) • still) i = hop i + (q 3 - 13) * still i := rfl
+    have r (i : Fin 8) : (hop + (q 3 - 13) • E8Action.AlignedSectors.q) i = hop i + (q 3 - 13) * E8Action.AlignedSectors.q i := rfl
     funext i
     rw [r]
     fin_cases i
@@ -163,17 +163,17 @@ theorem freedom (q : V) : (∀ r ∈ rootList, clockReading r = 1 → pairing r 
     · change q 7 = 0 + (q 3 - 13) * 0
       omega
   · rintro ⟨n, rfl⟩ r hr hc
-    have e : pairing r (hop + n • still) = pairing r hop + n * pairing r still := by
+    have e : pairing r (hop + n • E8Action.AlignedSectors.q) = pairing r hop + n * pairing r E8Action.AlignedSectors.q := by
       change B _ _ _ = B _ _ _ + _ * B _ _ _
       rw [B_add_right, B_smul_right]
-    have z : pairing r still = 0 := by exact (B_comm hyp_gram _ _).trans (still_right_angle.2.1 r hr hc)
+    have z : pairing r E8Action.AlignedSectors.q = 0 := by exact (B_comm hyp_gram _ _).trans (untouched_right_angle.2.1 r hr hc)
     rw [e, z, mul_zero, add_zero, charge r hr hc]
 
-theorem cost (n : ℤ) : pairing (hop + n • still) (hop + n • still) = 98 + 2 * n ^ 2 := by
+theorem cost (n : ℤ) : pairing (hop + n • E8Action.AlignedSectors.q) (hop + n • E8Action.AlignedSectors.q) = 98 + 2 * n ^ 2 := by
   have a : B Lattices.gram hop hop = 98 := by decide +kernel
-  have b : B Lattices.gram hop still = 0 := by decide +kernel
-  have b' : B Lattices.gram still hop = 0 := by decide +kernel
-  have c : B Lattices.gram still still = 2 := by decide +kernel
+  have b : B Lattices.gram hop E8Action.AlignedSectors.q = 0 := by decide +kernel
+  have b' : B Lattices.gram E8Action.AlignedSectors.q hop = 0 := by decide +kernel
+  have c : B Lattices.gram E8Action.AlignedSectors.q E8Action.AlignedSectors.q = 2 := by decide +kernel
   change B Lattices.gram _ _ = _
   simp only [B_add_left, B_add_right, B_smul_left, B_smul_right, a, b, b', c]
   ring
@@ -192,7 +192,7 @@ def inside : V := ![0, 9, 4, 9, 5, 0, 0, 0]
 /-- **No part in space, a part in each D₄.** -/
 theorem parts : hop = (2 : ℤ) • RestTicks.rest + inside ∧ (∀ r ∈ spacetimeRoots, pairing inside r = 0) ∧
     (∀ r ∈ internalRoots, pairing RestTicks.rest r = 0) ∧ place hop = 0 ∧ pairing inside inside = 82 ∧ glueKey hop = 0 ∧
-    pairing hop ClockPlane.cu = 0 ∧ pairing hop ClockPlane.cv = -18 ∧ pairing hop count = 36 ∧ pairing hop still = 0 := by decide +kernel
+    pairing hop ClockPlane.cu = 0 ∧ pairing hop ClockPlane.cv = -18 ∧ pairing hop count = 36 ∧ pairing hop E8Action.AlignedSectors.q = 0 := by decide +kernel
 
 /-- **On the spacetime D₄ it is the clock step**, and agrees with the square of the motion for the forward ticks alone. -/
 theorem spacetime_only_forward : ∀ r ∈ spacetimeRoots, (clockReading r = 1 ∧ pairing r hop = 4 ∧ far r = 4) ∨

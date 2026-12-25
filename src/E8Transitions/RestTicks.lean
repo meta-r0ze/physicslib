@@ -27,6 +27,9 @@ open E8Substrate E8Substrate.Lattices E8Substrate.E8Unique E8Substrate.Splitting
 /-- The six forward ticks in spacetime. -/
 def spacetimeTicks : List V := clockAxisRoots.filter fun r => clockReading r = 1
 
+/-- **The tick that stays in place.** It is the canonical one: `ForwardTicks.still_ticks` proves that the only other one is this less the clock vector `cu`. -/
+def stillTick : V := ![0, 0, -1, -1, -1, 0, 0, 0]
+
 theorem six : spacetimeTicks.length = 6 ∧ ∀ r ∈ spacetimeTicks, r ∈ rootList ∧ clockReading r = 1 := by decide +kernel
 
 /-- The step of a node that stays where it is. -/

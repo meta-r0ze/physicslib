@@ -47,8 +47,7 @@ noncomputable section
 open Matrix Finset
 namespace E8Transitions.Opening
 open E8Substrate E8Substrate.Lattices E8Action E8Action.ClockRing E8Action.ClockAlignment TickCount TickSpeeds Space Seed Release
-
-abbrev mirror := Volume.mirror
+open Volume (mirror)
 
 /-! ## The label -/
 

@@ -104,6 +104,16 @@ Under the hood this is one Lake package with one `.lake` cache. The e8p binary i
 ## Where things live
 
 One canonical definition per concept. Search the owning library first; other libraries read it.
+
+**Before you add a definition or a module:**
+
+1. Look for the object in the table "E8 objects and their one name" below. If it is there, use that name.
+2. Search the repo for the idea and not only for your word for it (`grep -rniE "word|synonym" src --include=*.lean`). Read the header of each hit, also in later libraries.
+3. If you need a second reading of the same object (another basis, another scale), prove the theorem that ties it to the canonical one, next to it. Example: `ForwardTicks.place_is_chart`.
+4. If a new definition replaces an old one, delete the old one and its results in the same commit.
+5. Name the object and not the idea of the day. Do not reuse a word that has a meaning in "The words" (`src/E8Transitions/OVERVIEW.md`).
+6. After a build of the particle libraries, run `lake env lean tools/Duplicates.lean`. It lists definitions with the same E8 value and theorems with the same statement.
+
 Three groups (`src/AuditDependencies.lean` enforces them):
 
 | Group | Libraries, in default order | May import |
@@ -143,7 +153,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Hadron decays (species ledger, channel class, neutron, pion, kaon widths and lifetimes) | HadronTransitions | `Particle.mass`, `ChannelClass`, `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
 | Transfer between hadrons (none yet) | HadronTransfer | — |
 | Nuclei, atoms, system ladder | PMAtoms | `System`, `SystemTower`, `Values` |
-| Growth of the substrate: expansion law, `Λ`, dilution, shares and eras, storage | E8Transitions | `Growth`, `Alike`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Differences`, `Fill`, `Stretch`, `Split`, `SplitRecord`, `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Spread`, `Birth`, `Volume`, `Reproduction`, `Seed`, `Still`, `Quadratic`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `Observer`, `SlowRecord`, `Trade`, `Ceiling`, `Flow`, `OneLaw`, `Pull`, `Neighbours`, `ActiveLinks`, `Brightness`, `RareEvents`, `NewNodes`, `QuietNode`, `CountScatter`, `EmptyCell`, `AllAxes`, `LinkMessage`, `LinkMeeting`, `LinkPillars`, `PlaceRule`, `PlaceRoom`, `PlaceWave`, `MovingPull`, `Space`, `TwoAccounts`, `Redshift`, `TickSpeeds`, `StepCharge` |
+| Growth of the substrate: expansion law, `Λ`, dilution, shares and eras, storage | E8Transitions | `Growth`, `Alike`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Differences`, `Fill`, `Stretch`, `Split`, `SplitRecord`, `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Spread`, `Birth`, `Volume`, `Reproduction`, `Seed`, `Still`, `Quadratic`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `Observer`, `SlowRecord`, `Trade`, `Ceiling`, `Flow`, `OneLaw`, `Pull`, `Neighbours`, `ActiveLinks`, `Brightness`, `RareEvents`, `NewNodes`, `QuietNode`, `CountScatter`, `EmptyCell`, `AllAxes`, `LightPair`, `MovingPull`, `Space`, `TwoAccounts`, `Redshift`, `TickSpeeds`, `StepCharge` |
 | What fills the universe: dark count, equality, baryon excess | PMCosmology | `Composition`, `Primordial` |
 | Experimental values and comparisons | `tools/e8p` | never in `src/` |
 
@@ -152,6 +162,25 @@ definitions. Examples: `E8Substrate.Channels.channelCapacity = 8` (per glue clas
 `E8Values.nu = 16`; `E8Constants.Partition.strongCoupling` (the coupling formula) vs ParticleAction
 `CarrierAmplitude.strongCharge` (`g_s`); ParticleConstants `Corrections.weakWidth` (two-body weak width law) vs
 Decay `MassScaling.contactWidth` (`G^2 m^5` scaling).
+
+### E8 objects and their one name
+
+| Object | Name | Do not make again |
+| --- | --- | --- |
+| The 22 ticks | `TickSpeeds.ticks` (`TickSpeeds.mem_ticks`) | |
+| The six ticks of spacetime | `RestTicks.spacetimeTicks` | lights, six, forward roots |
+| The tick that stays in place | `RestTicks.stillTick`. The other one is this less `ClockPlane.cu` | quiet, still, label0 |
+| Two opposite ticks | `RestTicks.rest` | clock space |
+| The root that no tick touches | `AlignedSectors.q` | |
+| Count of ticks | `TickCount.count`, `ClockRing.clockReading` | |
+| Reflection in a root | `Splitting.flip gram`. Short name `Volume.mirror`. In the machine files `SubstrateWeylRoots.reflectIn` (`OwnTurn.reflectIn_eq`). On a channel `DarkStep.met` | |
+| Place in space | `Space.place`. The same numbers in opposite order are `ClockSymmetry.chart` (`ForwardTicks.place_is_chart`), and half of them `WilsonRoots.displacement` | |
+| Links of space | `ClockAlignment.sliceRoots` | messages |
+| Step of matter | `ForwardStep`. **The label of a particle (`MassHop.packets`) is not its step** (`MassHop.packet_is_not_step`) | |
+| Mass, change of hand | `MassHop.hopRoots`, priced in `RowTemplate.row` | |
+| Light | `CarrierPair`. As a step of E8: `LightPair` | |
+| Field of a load, electric or not | `ResponseLaw.lap`. With links that can be idle: `ActiveLinks.lap` | |
+| Speed and clock of a moving record | `RecordMotion` on the lattice, `Redshift` for long waves. They are different functions | |
 
 ## Finding things
 

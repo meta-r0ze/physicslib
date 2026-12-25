@@ -531,7 +531,7 @@ theorem no_integral_direction (b : Bool) (c : Fin 3) (v : V) (hv : v ∈ weights
   rintro ⟨z,rfl⟩
   have hn := weight_norms b c _ hv
   have hscale : pairing ((4 : ℤ) • z) ((4 : ℤ) • z) = 16 * pairing z z := by
-    rw [ClockTickWeights.pair_smul_left]
+    rw [E8Action.ClockRing.pair_smul_left]
     unfold pairing
     rw [Matrix.mulVec_smul,dotProduct_smul]
     simp only [smul_eq_mul]
