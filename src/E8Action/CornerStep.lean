@@ -66,7 +66,10 @@ theorem walk_unitary (k : Fin 3 → ℝ) : (walk k)ᴴ * walk k = 1 := by
     _ = 1 := by rw [half_unitary, mul_one, half_unitary, mul_one, half_unitary]
 
 /-- Half of the trace: the cosine of the phase for each tick. -/
-def wave (k : Fin 3 → ℝ) : ℝ := Real.cos (k 0 / 2) * Real.cos (k 1 / 2) * Real.cos (k 2 / 2) - Real.sin (k 0 / 2) * Real.sin (k 1 / 2) * Real.sin (k 2 / 2)
+def wave (k : Fin 3 → ℝ) : ℝ := ∏ j, Real.cos (k j / 2) - ∏ j, Real.sin (k j / 2)
+
+theorem wave_eq (k : Fin 3 → ℝ) : wave k = Real.cos (k 0 / 2) * Real.cos (k 1 / 2) * Real.cos (k 2 / 2) - Real.sin (k 0 / 2) * Real.sin (k 1 / 2) * Real.sin (k 2 / 2) := by
+  simp only [wave, Fin.prod_univ_three]
 
 theorem walk_trace (k : Fin 3 → ℝ) : (walk k).trace = 2 * (wave k : ℂ) ∧ (walk k).det = 1 := by
   have p (j : Fin 3) : (Real.cos (k j / 2) : ℂ) ^ 2 + (Real.sin (k j / 2) : ℂ) ^ 2 = 1 := by exact_mod_cast Real.cos_sq_add_sin_sq (k j / 2)
@@ -74,7 +77,7 @@ theorem walk_trace (k : Fin 3 → ℝ) : (walk k).trace = 2 * (wave k : ℂ) ∧
     rw [← p j]
     fin_cases j <;> simp [halfHop, sigma, Matrix.det_fin_two] <;> ring_nf <;> simp [Complex.I_sq]
   refine ⟨?_, by rw [walk, det_mul, det_mul, d, d, d, one_mul, one_mul]⟩
-  simp only [walk, halfHop, sigma, wave, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, cons_val_zero, cons_val_one, cons_val, of_apply]
+  simp only [walk, halfHop, sigma, wave_eq, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, cons_val_zero, cons_val_one, cons_val, of_apply]
   push_cast
   simp
   ring_nf
@@ -100,10 +103,10 @@ theorem walk_wave (k : Fin 3 → ℝ) (ω : ℝ) : (walk k - Complex.exp (-(Comp
     linear_combination (-Complex.exp (-(Complex.I * ω))) * c - e
 
 /-- **Along an axis: half a hop for each tick**, at each wavelength. -/
-theorem on_axis (j : Fin 3) (t : ℝ) : wave (Pi.single j t) = Real.cos (t / 2) := by fin_cases j <;> simp [wave]
+theorem on_axis (j : Fin 3) (t : ℝ) : wave (Pi.single j t) = Real.cos (t / 2) := by fin_cases j <;> simp [wave_eq]
 
 /-- **A twin.** A second place with phase zero. -/
-theorem twin : wave ![Real.pi, Real.pi, -Real.pi] = 1 := by simp [wave, neg_div]
+theorem twin : wave ![Real.pi, Real.pi, -Real.pi] = 1 := by simp [wave_eq, neg_div]
 
 /-! ## Long waves -/
 
@@ -134,7 +137,7 @@ theorem speed (k : Fin 3 → ℝ) : Tendsto (fun t : ℝ => (1 - wave (t • k))
   rw [show (k 0 / 2) ^ 2 / 2 + 1 * ((k 1 / 2) ^ 2 / 2) + 1 * 1 * ((k 2 / 2) ^ 2 / 2) + k 0 / 2 * (k 1 / 2) * 0 = ((k 0 ^ 2 + k 1 ^ 2 + k 2 ^ 2) / 4) / 2 by ring] at main
   refine main.congr' (eventually_of_mem self_mem_nhdsWithin fun t ht => ?_)
   have : t ≠ 0 := ht
-  simp only [wave, Pi.smul_apply, smul_eq_mul, mul_div_assoc]
+  simp only [wave_eq, Pi.smul_apply, smul_eq_mul, mul_div_assoc]
   field_simp
   ring
 
