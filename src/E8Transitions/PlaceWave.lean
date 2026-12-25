@@ -20,6 +20,8 @@ Then each part goes its own way. With `PlaceRoom.own_flow` the long waves are th
 
 **A second family.** The update also has waves that change sign at each mixing (numerical, phase near a half turn). They have the same speeds. What they are is open.
 
+**Another candidate.** Here a message is a thing of its own, and its speed is lower than that of matter (`ParticleAction.MatterPlace.slower`). If its two ends follow the rule of matter, the speeds are the same.
+
 **Premises:** that the state of a place is an amplitude, and that the update is of this kind: real, its own inverse, and alike for the axes.
 -/
 

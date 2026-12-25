@@ -19,7 +19,7 @@ So **Map gives Governor.** Capacity alone gives less: `must_turn` says that ends
 **Protocol** (`signed`). One end reads the message `m`, and the other end reads `−m`. The account of the link is what the two read together. It gets the same amount each time the link is used. **If the account stays finite, this amount is zero, so the two readings are opposite.** This is the failure mode of Protocol in PM, with no new premise: an account that drifts leaves each bound (`CapacityPartitioning.bounded_backlog_zero_drift`).
 * `polarizations`: so a reading of the four messages has two free numbers. The sign was a premise in `LinkMessage.two_states`, and here it is a result.
 
-**Both ends to one corner?** `same_corner`: such a pair costs two minima and is not a tick of light. `nothing_read`: and its reading is zero. So a link does not hold it. This closes one way to give light the speed of matter (`ParticleAction.MatterStep`).
+**Both ends to one corner?** `same_corner`: then the square of the sum is two minima and not one, so the sum is not a tick of light. `nothing_read`: a reading of `m` alone is zero for it. `Link` leaves such pairs out. If the reading also sees the labels of the ends, this is too strict (`ParticleAction.MatterPlace`).
 
 **`link_pillars`**: the six together, for each of the six ticks of spacetime.
 

@@ -8,7 +8,7 @@ Most of what is open here waits for one thing below: **what a place does with th
 
 | Step | Where | Size | What it gives |
 | --- | --- | --- | --- |
-| 1. What a place does with what meets in it | `E8Action`, "The update of a link" | Next | The rule of one link is known (`LinkPillars`), the step of matter (`ParticleAction.MatterStep`), and for messages the two kept totals and the speed of light (`PlaceRule`). One message in an empty place makes light (`PlaceWave`). Left: why the update of a place is of this kind, matter in a place, and how a charge makes a message |
+| 1. What a place does with what meets in it | `E8Action`, "The update of a link" | Next | The rule of one link is known (`LinkPillars`), the step of matter (`ParticleAction.MatterStep`), and for messages the two kept totals and the speed of light (`PlaceRule`). One message in an empty place makes light (`PlaceWave`). Matter and light have one speed if the ends of a message follow the rule of matter (`ParticleAction.MatterPlace`). Left: the premises of that rule, and how a charge makes a message |
 | 2. The rest of the pull of moving nodes | Item 1 | Small, after step 1 | Done for a steady motion, up to the speed `c` (`MovingPull`). Left is `c`, and that the field of a load travels as `MovingPull.Travels` says |
 | 3. Growth of the sky | Items 1, 2, 6, 7, and PMCosmology | Last | It needs all of the above, and the amount of matter |
 

@@ -19,6 +19,11 @@ never along an axis (`eight_steps`, `axes_carry_none`). Forward it has four corn
 channels and the opposite one for the right (`forward_four`, `hands`). A lossless step to them needs four states,
 and each carrier goes its own way (`own_way`, `four_states`).
 
+[MatterPlace](MatterPlace.lean) asks what a place keeps of its matter. If it reads a spin along each step, matter
+has the speed `1/(2√3)` of a hop for each tick in all directions (`velocity`). Two carriers together have the
+speed of matter exactly if both spins are along the wave (`pair_up`, `pair_flat`). So light whose ends follow the
+rule of matter has the speed of matter. Light as a message of its own is slower (`slower`).
+
 ## What ParticleAction is
 
 ParticleAction catalogues the matter and gauge content that the E8 substrate supplies. It
