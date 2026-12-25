@@ -404,6 +404,17 @@ The rule: move, then trade steps with the one node within one hop, if there is e
 
 **Premise:** the length `a` is a distance on E8, and each step is one forward message.
 
+### Speeding up is scatter
+
+The steps are one common flow and the scatter around it. `K` is the sum of the two squares (`Flow.split`).
+
+| Question | Answer | Theorem |
+| --- | --- | --- |
+| What is the slowing of nodes that keep their steps? | Minus the scatter over the flow, as sums of squares | `Flow.slowing_is_scatter` |
+| And if all distances follow one law? | Then there is no scatter, and it is zero | `one_law_iff`, `one_law_no_slowing` |
+| Can nodes that were held and are set free speed up? | Yes, while their distances do not follow one law | `slowing_is_scatter` |
+| Can a sky with one law speed up later? | Not if `K` is kept, for the whole collection | `flow_le`, `no_push` |
+
 ## What the spreading law says by itself
 
 `D = I₀K − J₀²`, and `a = √I`.

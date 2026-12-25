@@ -613,7 +613,7 @@ def Key.decayInfo : Key → Option DecayInfo
 def Key.caveat : Key → String
   | .msOverMd | .msOverMud | .muOverMd => "colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair)"
   | .hubbleAge => "growth of a length from one place at one time; read as H0 t0 on premises that are not derived (SCOPE.md#cosmology); not scored"
-  | .deceleration => "same premises, and also the clock of a record and the law of brightness; not scored. The supernova value is far from it"
+  | .deceleration => "same premises, and also the clock of a record and the law of brightness; not scored. The value depends on the data and on the model that is fitted"
   | .wMassUnc => "uncorrected (tree-level); not scored, compare w_ratio"
   | .zMassUnc => "uncorrected (tree-level); not scored, compare w_ratio"
   | .electronYukawa => "closure value; repeats the vev comparison; no direct measurement of y_e exists"

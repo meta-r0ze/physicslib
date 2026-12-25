@@ -11,7 +11,8 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
    place. This is now the one step between single nodes and slow records: a group that stays together must reach (`SlowRecord.must_reach`), and less than one hop is enough (`slow_as_wanted`).
 4. **Is the length of `Growth` a distance on E8?** If it is, `Λ = 0` (`Ceiling.lambda_zero`), and new nodes do not change this (`births_no_faster`). If it is not, say what it measures. The rate in `Growth` is on the premise that volume counts the sites of a filled lattice. E8 as a set of differences does not supply that population and does not change.
    Distance and volume between nodes grow with no new node and no event between them (`Volume.volume_law`, `events_thin`). With `Λ = 0` the two accounts agree only for a load with `p = −ρ/3` (`TwoAccounts.linear_ratio`). Data may not choose.
-5. **A time of speeding up.** Distances can speed up for a time, with a top (`Ceiling.speed_has_top`). Trades add no speed at late times (`trades_keep_rate`). Find whether nodes that held each other and were set free give such a time for all distances alike, and when. `SlowRecord.centre_kept` says that a break alone does not.
+5. **What could raise `K`.** With one law for all distances the slowing is zero, and it stays so while the sum of the squares of the relative steps is kept (`Flow.one_law_no_slowing`, `no_push`). Trades and meetings at one place keep it. Nodes that are set free speed up only by scatter (`slowing_is_scatter`). An event with roots that are not ticks can change it (`Space.rate_can_change`), and so can a birth.
+   Find whether such events raise it, and in one law for all distances. A part of the sky can also gain from the rest.
 6. **Light on a loaded refresh.** Find the update of the transverse field and its speed with one service in use
    (`LightShare.block_speed`).
 7. **The smallest state.** Find whether the clock stops there (`Smallest.stopped_turn`).
