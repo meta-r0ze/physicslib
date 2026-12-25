@@ -231,6 +231,8 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | One tick stands still and is at a right angle to all of spacetime. Light on the spacetime D₄ passes it with no change on either side. No other tick has this. If each reflection is allowed it turns quarks into leptons. If a meeting must keep the charge, matter passes it with no event too, so it is a candidate for a dark record | `QuietNode.quiet_tick`, `light_passes`, `only_quiet`; `ParticleAction.DarkStep.quiet_changes`, `ParticleAction.ChargeMeeting.quiet_idle` |
 | A rule that is the same for each half turn serves the three axes of space and never the axis of rest | `AllAxes.three_axes`, `own_axis`, `rest_stays` |
 | Single vector carriers have no transverse wave along an axis, for any mixing at a site. Spinor carriers have two | `AllAxes.no_transverse`, `transverse` |
+| A tick of spacetime that splits into two spinor carriers holds a message: their offset, one of four links at a right angle to the tick. With the sign of reading it has two free numbers | `LinkMessage.split_iff`, `four_messages`, `two_states` |
+| The two carriers can pass or exchange. With the exchange they stay together, keep the message and go along the tick | `LinkMessage.only_two`, `goes`, `parts_go` |
 | A split of twice the least cost is free, in 7 ways that are alike | `Splitting.free_iff`, `Split.even_split`, `split_entangled` |
 
 ## The words

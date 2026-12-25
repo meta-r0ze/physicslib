@@ -8,7 +8,7 @@ Most of what is open here waits for one thing below: **how a link changes** ([E8
 
 | Step | Where | Size | What it gives |
 | --- | --- | --- | --- |
-| 1. The codebook of a link | `E8Action`, "The update of a link" | Next | Which whole messages a link holds, and how many for each tick. A link lacks Capacity, Map and Margin (`E8Action.LinkRecord`) |
+| 1. The mixing of messages at a site | `E8Action`, "The update of a link" | Next | The message is known (`LinkMessage`). Derive that the sums of `m` and of `r × m` are kept, and which mixing the exchange of the ends gives. Then long waves are those of light (numerical, `tools/link_message_cone.py`) |
 | 2. The update of a link | `E8Action` | Large | Items 3, 4 and 5 below, and half of item 1 |
 | 3. Moving nodes and their pull | Item 1 | After step 2 | The field of a node that moves |
 | 4. Growth of the sky | Items 1, 2, 6, 7, and PMCosmology | Last | It needs all of the above, and the amount of matter |

@@ -1,10 +1,12 @@
 # E8Action — open work
 
 - **The update of a link.** The machine moves carriers through links and keeps the links as controls. A link is a channel, so its six pillars are those of information theory (table in `LinkRecord`).
-  It lacks **Capacity, Map and Margin**, and these are one gap: the link has no codebook, a finite list of whole messages. First find the codebook. Candidates to test: a root message, a pair of spinor carriers (`CarrierPair`).
-  Closed roads: a small price times a triangle cost cannot keep messages whole (`LinkRecord.no_whole_rule`), so `LinkRate` with real numbers is at most a mean over many messages. The triangle action with a sign for time does not persist (`TriangleTime.no_weight`).
-  Single vector carriers have no transverse waves (`E8Transitions.AllAxes.no_transverse`). So the update takes whole messages to whole messages, as a reflection does, and the message has spinor parts. Lead: the survival weight of the triangles gives real energies
-  (`Reconstruction`; numerical: two transverse branches near `|k|`, a little apart off the axes), but its one-tick update is not known to be local.
+  `E8Transitions.LinkMessage` gives a codebook: a tick `r` of spacetime split into two spinor carriers, with one of four links `m` at a right angle to `r` as the message. The ends exchange at each tick or part for good.
+  Open, in this order:
+  1. The mixing of the six directions at a site. If it keeps the sums of `m` and of `r × m`, long waves are those of light (numerical, `tools/link_message_cone.py`). Derive these two kept sums from the meeting rule, and prove the cone.
+  2. The speed: half a step of the message for each tick, and an end goes half a hop. The fermion of `ForwardStep` goes `1/√3` of a hop. Find which place is read as the place of the pair, and use one machine for both.
+  3. The internal label of the ends (8 to choose from), and how a charge makes or takes a message.
+  Closed roads: a small price times a triangle cost cannot keep messages whole (`LinkRecord.no_whole_rule`), the triangle action with a sign for time does not persist (`TriangleTime.no_weight`), and single vector carriers have no transverse waves (`E8Transitions.AllAxes.no_transverse`).
 
 - **Reference update on all axes of space.** `NativeCarrierProtocol.lookup` moves the carriers of two axes. The rule that serves the three axes of space alike is `E8Transitions.AllAxes.three_axes`, and the axis of rest cannot move (`rest_stays`). Rebuild the reference protocol on it, with its coupling site.
 
