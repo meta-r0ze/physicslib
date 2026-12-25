@@ -26,7 +26,7 @@ A message goes one hop in two ticks, and its waves have half of that speed: `1/4
 * Let both ends also go to one corner. Then there are waves across the direction with the speed `0.289`. But a third of the wave is in pairs that a link cannot hold (`E8Transitions.LinkPillars.same_corner`, `nothing_read`).
 * Let nothing mix in an empty place. Then light goes `1/2` along six directions only and matter `√3/2` to its corners. Light is slower again, and it has preferred directions.
 
-So the open thing is not the link. **It is what a place does with the messages and carriers that meet in it**, and no rule for this is derived.
+So the open thing is not the link. **It is what a place does with the messages and carriers that meet in it.** For messages the two totals fix the speed `1/4`, however often they turn (`E8Transitions.PlaceRule`). For the carriers of a channel no such rule is known, and `0.289` belongs to a mixing that is put in by hand.
 
 **Premises:** the placement of the channels, and that the step of a carrier has the internal part of its channel.
 -/

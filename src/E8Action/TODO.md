@@ -3,8 +3,11 @@
 - **The update of a link.** The machine moves carriers through links and keeps the links as controls. A link is a channel, so its six pillars are those of information theory (table in `LinkRecord`).
   `E8Transitions.LinkMessage` gives a codebook: a tick `r` of spacetime split into two spinor carriers, with one of four links `m` at a right angle to `r` as the message. The ends exchange at each tick or part for good.
   With it a link has the six pillars (`E8Transitions.LinkPillars.link_pillars`). Open, in this order:
-  1. **What a place does with what meets in it.** This is the open rule, and not the link. Its six pillars are not written down. All speeds of waves depend on it: matter `0.289` and light `0.250` of a hop for each tick, with mixings that are put in by hand. Three ways to make them equal fail (`ParticleAction.MatterStep`). Start with the pillars of a place: how much it can hold in one tick, how it tells what came in, what it must keep.
-  2. **The second total.** A change of partners keeps the sum of `m` and not that of `r × m` (`LinkMeeting.sum_kept`, `area_change`). Numerical: only the mixing that keeps both has one speed in all directions. It should follow from item 1.
+  1. **The rule of a place.** `E8Transitions.PlaceRule` has Map, Protocol, Toll and Margin of a place, and the reason to keep both totals. Open:
+     - **Governor:** a meeting can pass or turn, and nothing chooses. For the speed of light it does not matter how often it turns, only that it can. Closure asks that some do.
+     - **Capacity:** not found. One message for each word is not a limit that shows. Test a limit for the whole place in one tick.
+     - **What a message meets in an empty place.** A meeting needs a partner. Show that the vacuum holds messages, or that the amplitudes of one message mix.
+  2. **Matter in a place.** The same for the carriers of a channel. The speed `0.289` of matter comes from a mixing that is put in by hand (`ParticleAction.MatterStep`); that of light, `1/4`, does not depend on such a choice. So the comparison of the two waits for the rule for matter.
   3. **The label.** A message carries one of 8 internal labels, and a carrier meets it only with the same label. Derive the sum over labels that all charges see, and its weight.
   4. **The energy of a message**: its phase for each tick. Then write the link as an `AdmittedExecution`.
   Closed roads: a small price times a triangle cost cannot keep messages whole (`LinkRecord.no_whole_rule`), the triangle action with a sign for time does not persist (`TriangleTime.no_weight`), and single vector carriers have no transverse waves (`E8Transitions.AllAxes.no_transverse`).
