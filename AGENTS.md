@@ -137,7 +137,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Generic dynamics, lattice gauge action, mass gap, `beta` | E8Action | `LatticeGibbs`, `GaugePriceScale`, `MassGap/` |
 | Execution: records, interfaces, transitions (pillars applied to E8 objects) | E8Action | `Execution/` (`ModeRecord`, `RestProtocol.restRecord`, `MovingRecord.lightRecord`, `CompositeExecution`, `TransitionExecution`) |
 | One-tick unitary steps: limits of one hop, twins, the step of the six forward ticks | E8Action | `OneHop`, `TwinSheets`, `ForwardStep`, `StayStep` |
-| The rule of a link, and its six pillars | E8Action | `TickLight` (light, its price and its source), `LinkRate` (the general rule), `LinkRecord`, `TriangleTime` |
+| The rule of a link, and its six pillars | E8Action | `TickLight` (light, its price and its source), `WholeRate` (whole units of the rate, size of the charge), `LinkRate` (the general rule), `LinkRecord`, `TriangleTime` |
 | Which meetings keep the charge; dark steps | ParticleAction | `ChargeMeeting`, `DarkStep` |
 | Vacuum constants: couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |
 | Transfer between E8 nodes: node elimination, reference routes, wall transfer and phase, transfer rates | E8Transfer | `NodeElimination`, `ReferenceRouting`, `WallTransfer`, `WallHopPhase`, `CertainTransferRate`; modes in PersistenceMechanics `InformationTransfer` |
@@ -178,7 +178,7 @@ Decay `MassScaling.contactWidth` (`G^2 m^5` scaling).
 | Links of space | `ClockAlignment.sliceRoots` | messages |
 | Step of matter | `ForwardStep`. **The label of a particle (`MassHop.packets`) is not its step** (`MassHop.packet_is_not_step`) | |
 | Mass, change of hand | `MassHop.hopRoots`, priced in `RowTemplate.row` | |
-| Light, `E`, `B`, the hop of a charge | `TickLight`: a phase and a rate on each link along an axis. Its direction in the labels: `ParticleAction.GaugeModes`. The older lattice field equations: `MaxwellLattice` | a pair of particles, a record with parts |
+| Light, `E`, `B`, the hop of a charge | `TickLight`: a phase and a rate on each link along an axis. In whole units: `WholeRate`. Its direction in the labels: `ParticleAction.GaugeModes`. The older lattice field equations: `MaxwellLattice` | a pair of particles, a record with parts |
 | Field of a load, electric or not | `ResponseLaw.lap`. With links that can be idle: `ActiveLinks.lap` | |
 | Speed and clock of a moving record | `RecordMotion` on the lattice, `Redshift` for long waves. They are different functions | |
 

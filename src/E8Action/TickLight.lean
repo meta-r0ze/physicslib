@@ -25,7 +25,7 @@ import E8Action.ResponseLaw
 * `wave_divergence`: on a wave the divergence is `2i Σ sin(Kⱼ/2) εⱼ`.
 * There is no magnetic charge, because `B` is a phase around a square (`MaxwellLattice.no_magnetic_charge`).
 
-**Premises.** That a link has a rate, as in `LinkRate`. That the cost is the square of the phase around a square, so small phases. That matter must not outrun light. That a hop writes on its own link only, and along it. The size `q` is not derived here.
+**Premises.** That a link has a rate, as in `LinkRate`. That the cost is the square of the phase around a square, so small phases. That matter must not outrun light. That a hop writes on its own link only, and along it. The size `q` is in `WholeRate`: it is one whole unit of the rate, and it is the coupling `4π α/√3`.
 
 **What this replaces.** A second law of light, a pair of a carrier and an empty line, was in the repo for a day (git: `src/E8Action/CarrierPair.lean`, `PairHold`, `SharedWave`, `LinkField` at `5337fb0a`). In long waves it has the same Maxwell equations. But it has ten more numbers that nothing uses, it leaves marks in short waves, and its two parts can not be matter.
 -/
