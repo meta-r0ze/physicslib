@@ -14,9 +14,9 @@ import E8Action.ResponseLaw
 
 **The price is `1/3`.**
 * `above_runs`: from `1/3` on, the shortest wave runs away. Above it the growth is exponential.
-* `below_slow`: below `1/3` light is slower than matter at every momentum. Then fast matter outruns its own field and gives off light for ever.
-* `same_cone`: **at `1/3` light has exactly the cone of matter, at every momentum and in every direction.** No other price does both.
-* At `1/3` itself the one shortest wave grows by one step for each tick. A field that starts in one region has no part in it and stays bounded (numerical, `tools/tick_light.py`).
+* `below_slow`: below `1/3` light is slower than matter without mass, at every momentum. `LightPrice.gives_off`: charged matter with the rest phase `μ` then gives off light for ever, if `3g < cos² μ`.
+* `same_cone`: **at `1/3` light has exactly the cone of matter, at every momentum and in every direction.** `LightPrice.never`: there no matter can give off light by itself, at any speed. Heavy charges alone would also allow a price a little below, down to `cos² μ / 3`.
+* At `1/3` itself the one shortest wave grows by one step for each tick. A kick at one place stays bounded in all other waves together, on a ring of any even length (`LightPrice.local_start`).
 
 **The charge.** A charge that hops takes `q` off the rate of the link that it uses (`hop`).
 * `hop_gauss`: the divergence of the rates changes by exactly the change of the charge, at each place.
@@ -25,7 +25,7 @@ import E8Action.ResponseLaw
 * `wave_divergence`: on a wave the divergence is `2i Σ sin(Kⱼ/2) εⱼ`.
 * There is no magnetic charge, because `B` is a phase around a square (`MaxwellLattice.no_magnetic_charge`).
 
-**Premises.** That a link has a rate, as in `LinkRate`. That the cost is the square of the phase around a square, so small phases. That matter must not outrun light. That a hop writes on its own link only, and along it. The size `q` is in `WholeRate`: it is one whole unit of the rate, and it is the coupling `4π α/√3`.
+**Premises.** That a link has a rate, as in `LinkRate`. That the cost is the square of the phase around a square, so small phases. That a hop writes on its own link only, and along it. The size `q` is in `WholeRate`: it is one whole unit of the rate, and it is the coupling `4π α/√3`.
 
 **What this replaces.** A second law of light, a pair of a carrier and an empty line, was in the repo for a day (git: `src/E8Action/CarrierPair.lean`, `PairHold`, `SharedWave`, `LinkField` at `5337fb0a`). In long waves it has the same Maxwell equations. But it has ten more numbers that nothing uses, it leaves marks in short waves, and its two parts can not be matter.
 -/
@@ -225,25 +225,30 @@ theorem below_slow {g ω ω' : ℝ} (hg : g < 1 / 3) {K : Fin 3 → ℝ} (hK : m
   by_contra c
   exact absurd (Real.cos_le_cos_of_nonneg_of_le_pi w0 w1 (not_lt.1 c)) (not_le.2 l)
 
-/-- The size of the shortest wave after `n` updates, and its rate. -/
-def run (g : ℝ) : ℕ → ℝ × ℝ
+/-- The size of a wave after `n` updates, and its rate, from a kick of one unit. `l` is the price times `size K`. -/
+def run (l : ℝ) : ℕ → ℝ × ℝ
   | 0 => (0, 1)
-  | n + 1 => ((run g n).1 + (run g n).2, (run g n).2 - 12 * g * ((run g n).1 + (run g n).2))
+  | n + 1 => ((run l n).1 + (run l n).2, (run l n).2 - l * ((run l n).1 + (run l n).2))
+
+/-- A wave after a kick follows the rule. -/
+theorem kicked {K : Fin 3 → ℝ} {ε : Fin 3 → ℂ} (across : ∑ j, Complex.sin (K j / 2 : ℝ) * ε j = 0) (g : ℝ) : Moves unit g fun n j x => (run (g * size K) n).1 * wave K ε j x := by
+  intro n j x
+  have s : cost unit (fun j x => ((run (g * size K) (n + 1)).1 : ℂ) * wave K ε j x) j x = (run (g * size K) (n + 1)).1 * cost unit (wave K ε) j x := by
+    simp only [cost, square, mul_sum]
+    exact sum_congr rfl fun i _ => by ring
+  dsimp only
+  rw [s, cost_wave _ ε across]
+  simp only [run]; push_cast; ring
 
 theorem size_corner : size (fun _ => Real.pi) = 12 := by simp [size]; norm_num
 
 /-- **From the price `1/3` on, the shortest wave runs away.** -/
 theorem above_runs {g : ℝ} (hg : 1 / 3 ≤ g) {ε : Fin 3 → ℂ} (across : ∑ j, ε j = 0) :
-    (Moves unit g fun n j x => (run g n).1 * wave (fun _ => Real.pi) ε j x) ∧ ∀ n : ℕ, (n : ℝ) ≤ |(run g n).1| := by
+    (Moves unit g fun n j x => (run (12 * g) n).1 * wave (fun _ => Real.pi) ε j x) ∧ ∀ n : ℕ, (n : ℝ) ≤ |(run (12 * g) n).1| := by
   constructor
-  · intro n j x
-    have s : cost unit (fun j x => ((run g (n + 1)).1 : ℂ) * wave (fun _ => Real.pi) ε j x) j x = (run g (n + 1)).1 * cost unit (wave (fun _ => Real.pi) ε) j x := by
-      simp only [cost, square, mul_sum]
-      exact sum_congr rfl fun i _ => by ring
-    dsimp only
-    rw [s, cost_wave _ ε (by simpa using across), size_corner]
-    simp only [run]; push_cast; ring
-  · have key (n : ℕ) : (n : ℝ) ≤ (-1) ^ n * -(run g n).1 ∧ 1 ≤ (-1) ^ n * (2 * (run g n).1 + (run g n).2) := by
+  · have := kicked (K := fun _ => Real.pi) (ε := ε) (by simpa using across) g
+    rwa [size_corner, mul_comm g] at this
+  · have key (n : ℕ) : (n : ℝ) ≤ (-1) ^ n * -(run (12 * g) n).1 ∧ 1 ≤ (-1) ^ n * (2 * (run (12 * g) n).1 + (run (12 * g) n).2) := by
       induction n with
       | zero => simp [run]
       | succ n ih =>
@@ -253,12 +258,12 @@ theorem above_runs {g : ℝ} (hg : 1 / 3 ≤ g) {ε : Fin 3 → ℂ} (across : �
         push_cast
         constructor
         · nlinarith
-        · nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ g - 1 / 3) (by linarith : (0:ℝ) ≤ (-1) ^ n * -(run g n).1 + (-1) ^ n * (2 * (run g n).1 + (run g n).2))]
+        · nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ g - 1 / 3) (by linarith : (0:ℝ) ≤ (-1) ^ n * -(run (12 * g) n).1 + (-1) ^ n * (2 * (run (12 * g) n).1 + (run (12 * g) n).2))]
     intro n
     have := (key n).1
     have e : |(-1 : ℝ) ^ n| = 1 := by rw [abs_pow, abs_neg, abs_one, one_pow]
-    calc (n : ℝ) ≤ (-1) ^ n * -(run g n).1 := this
-      _ ≤ |(-1) ^ n * -(run g n).1| := le_abs_self _
+    calc (n : ℝ) ≤ (-1) ^ n * -(run (12 * g) n).1 := this
+      _ ≤ |(-1) ^ n * -(run (12 * g) n).1| := le_abs_self _
       _ = _ := by rw [abs_mul, e, one_mul, abs_neg]
 
 /-- **The links of space do not do.** On the slice of D₄ each price that lets fields persist makes light slower than matter along an axis. `2 h` is the phase for each hop. -/

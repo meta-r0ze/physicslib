@@ -8,7 +8,7 @@ Most of what is open here waits for one thing below: **the rule of a link, with 
 
 | Step | Where | Size | What it gives |
 | --- | --- | --- | --- |
-| 1. Why the unit of a link has its size, and that matter must not outrun light | `E8Action`, "The update of a link" | Next | Light has its rule, the source, and the cone of matter (`E8Action.TickLight`). Its rate comes in whole units, and one unit is the coupling (`E8Action.WholeRate`) |
+| 1. Why the unit of a link has its size | `E8Action`, "The update of a link" | Next | Light has its rule, the source, and the cone of matter (`E8Action.TickLight`). Its rate comes in whole units, and one unit is the coupling (`WholeRate`). Its price follows from what persists, up to a small window (`LightPrice`) |
 | 2. The rest of the pull of moving nodes | Item 1 | Small, after step 1 | Done for a steady motion, up to the speed `c` (`MovingPull`). Left is `c`, and that the field of a load travels as `MovingPull.Travels` says |
 | 3. Growth of the sky | Items 1, 2, 6, 7, and PMCosmology | Last | It needs all of the above, and the amount of matter |
 
