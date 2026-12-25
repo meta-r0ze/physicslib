@@ -4,11 +4,11 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md), by the same 
 
 ## The order
 
-Most of what is open here waits for one thing below: **how a charge makes light** ([E8Action TODO](../E8Action/TODO.md), "The update of a link").
+Most of what is open here waits for one thing below: **the size of a charge on a link** ([E8Action TODO](../E8Action/TODO.md), "The update of a link").
 
 | Step | Where | Size | What it gives |
 | --- | --- | --- | --- |
-| 1. The mark that a charge leaves in short waves | `E8Action`, "The update of a link" | Next | Light has Maxwell's equations (`E8Action.LinkField`) with a charge that writes on its link, and the field at rest is that of Coulomb (`LinkSource`). Left: the exact step in short waves |
+| 1. The size of the charge, and the codebook of a link | `E8Action`, "The update of a link" | Next | Light has its rule with Maxwell's equations, the source, and exactly the cone of matter (`E8Action.TickLight`). Left: the size `q`, and whole messages for a link |
 | 2. The rest of the pull of moving nodes | Item 1 | Small, after step 1 | Done for a steady motion, up to the speed `c` (`MovingPull`). Left is `c`, and that the field of a load travels as `MovingPull.Travels` says |
 | 3. Growth of the sky | Items 1, 2, 6, 7, and PMCosmology | Last | It needs all of the above, and the amount of matter |
 

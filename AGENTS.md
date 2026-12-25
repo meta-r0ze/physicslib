@@ -136,8 +136,8 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | SI units, electron mass in eV/MeV/GeV/u | E8Substrate | `SIUnits` (exports: `E8Constants.Values.electronGeV`, PMAtoms `Hydrogen.electronMassEV`) |
 | Generic dynamics, lattice gauge action, mass gap, `beta` | E8Action | `LatticeGibbs`, `GaugePriceScale`, `MassGap/` |
 | Execution: records, interfaces, transitions (pillars applied to E8 objects) | E8Action | `Execution/` (`ModeRecord`, `RestProtocol.restRecord`, `MovingRecord.lightRecord`, `CompositeExecution`, `TransitionExecution`) |
-| One-tick unitary steps: limits of one hop, twins, the step of the six forward ticks | E8Action | `OneHop`, `TwinSheets`, `ForwardStep`, `StayStep`, `CarrierPair`, `PairHold`, `SharedWave`, `LinkField`, `LinkSource` |
-| The rule of a link, and its six pillars | E8Action | `LinkRate`, `LinkRecord`, `TriangleTime` |
+| One-tick unitary steps: limits of one hop, twins, the step of the six forward ticks | E8Action | `OneHop`, `TwinSheets`, `ForwardStep`, `StayStep` |
+| The rule of a link, and its six pillars | E8Action | `TickLight` (light, its price and its source), `LinkRate` (the general rule), `LinkRecord`, `TriangleTime` |
 | Which meetings keep the charge; dark steps | ParticleAction | `ChargeMeeting`, `DarkStep` |
 | Vacuum constants: couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |
 | Transfer between E8 nodes: node elimination, reference routes, wall transfer and phase, transfer rates | E8Transfer | `NodeElimination`, `ReferenceRouting`, `WallTransfer`, `WallHopPhase`, `CertainTransferRate`; modes in PersistenceMechanics `InformationTransfer` |
@@ -153,7 +153,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Hadron decays (species ledger, channel class, neutron, pion, kaon widths and lifetimes) | HadronTransitions | `Particle.mass`, `ChannelClass`, `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
 | Transfer between hadrons (none yet) | HadronTransfer | — |
 | Nuclei, atoms, system ladder | PMAtoms | `System`, `SystemTower`, `Values` |
-| Growth of the substrate: expansion law, `Λ`, dilution, shares and eras, storage | E8Transitions | `Growth`, `Alike`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Differences`, `Fill`, `Stretch`, `Split`, `SplitRecord`, `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Spread`, `Birth`, `Volume`, `Reproduction`, `Seed`, `Still`, `Quadratic`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `Observer`, `SlowRecord`, `Trade`, `Ceiling`, `Flow`, `OneLaw`, `Pull`, `Neighbours`, `ActiveLinks`, `Brightness`, `RareEvents`, `NewNodes`, `QuietNode`, `CountScatter`, `EmptyCell`, `AllAxes`, `LightPair`, `MovingPull`, `Space`, `TwoAccounts`, `Redshift`, `TickSpeeds`, `StepCharge` |
+| Growth of the substrate: expansion law, `Λ`, dilution, shares and eras, storage | E8Transitions | `Growth`, `Alike`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Differences`, `Fill`, `Stretch`, `Split`, `SplitRecord`, `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Spread`, `Birth`, `Volume`, `Reproduction`, `Seed`, `Still`, `Quadratic`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `Observer`, `SlowRecord`, `Trade`, `Ceiling`, `Flow`, `OneLaw`, `Pull`, `Neighbours`, `ActiveLinks`, `Brightness`, `RareEvents`, `NewNodes`, `QuietNode`, `CountScatter`, `EmptyCell`, `AllAxes`, `MovingPull`, `Space`, `TwoAccounts`, `Redshift`, `TickSpeeds`, `StepCharge` |
 | What fills the universe: dark count, equality, baryon excess | PMCosmology | `Composition`, `Primordial` |
 | Experimental values and comparisons | `tools/e8p` | never in `src/` |
 
@@ -178,7 +178,7 @@ Decay `MassScaling.contactWidth` (`G^2 m^5` scaling).
 | Links of space | `ClockAlignment.sliceRoots` | messages |
 | Step of matter | `ForwardStep`. **The label of a particle (`MassHop.packets`) is not its step** (`MassHop.packet_is_not_step`) | |
 | Mass, change of hand | `MassHop.hopRoots`, priced in `RowTemplate.row` | |
-| Light | A record on a link (`ParticleAction.GaugeModes`). Its law: `CarrierPair`. **Not a pair of charged particles** (`CarrierPair.heavy_parts`). What holds it together: `PairHold`. Its 16 numbers, `E`, `B` and Maxwell: `LinkField`. Its source, the hop of a charge: `LinkSource`. The older lattice field equations: `MaxwellLattice`. How much fits in one wave: `SharedWave`. As a step of E8: `LightPair` | |
+| Light, `E`, `B`, the hop of a charge | `TickLight`: a phase and a rate on each link along an axis. Its direction in the labels: `ParticleAction.GaugeModes`. The older lattice field equations: `MaxwellLattice` | a pair of particles, a record with parts |
 | Field of a load, electric or not | `ResponseLaw.lap`. With links that can be idle: `ActiveLinks.lap` | |
 | Speed and clock of a moving record | `RecordMotion` on the lattice, `Redshift` for long waves. They are different functions | |
 

@@ -50,7 +50,6 @@ E8Action/Machine/SummedReference.sumDensity 1/12
 E8Action/MaxwellLattice.canonicalMaxwellDensity 1/4
 E8Action/MaxwellLattice.localWilsonDensity 1/2
 E8Action/MaxwellLattice.substrateActionDensity 1/4
-E8Action/PairHold.part2 1/6
 E8Action/PolarizationOrders.l2 2/3
 E8Action/PolarizationShellCubic.Ppoly 129024/1 13824/1 1420045120/9 1534612288/9 2166224768/9 2412121280/9 250529936/3 2606107172/9 325551104/9 3621440/1 38090240/3 798720/1 831049219/12
 E8Action/PolarizationSplit.legExp 2/3

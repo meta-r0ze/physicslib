@@ -12,7 +12,7 @@ The reference update moves the carriers of two axes and leaves two axes idle. Is
 
 **The idle axes are not light.** `no_transverse`: let the carriers of the vector class move along their own axes, and let them mix at each site in any way that is the same after a half turn about the direction of the wave. A pattern across the direction (odd under the half turn) then has the same update for each wavelength. **It does not travel.** So no update of single vector carriers has transverse waves along an axis, and a search for one can stop.
 
-Light is the pair of a carrier and an empty line (`E8Action.CarrierPair`), which has the two transverse waves.
+Light is a phase and a rate on each link along an axis (`E8Action.TickLight`), and it has two transverse waves in each direction.
 -/
 
 noncomputable section
