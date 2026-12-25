@@ -4,9 +4,9 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md), by the same 
 
 ## Growth
 
-1. **Are the two accounts one?** Account A has nodes that move and no load. Account B has a load and a measure that changes, on the premise that volume counts events. E8 does not supply the sites that B counts, and A has nothing that pulls. With own clocks A looks like the empty case of B on slices that are not flat (`TwoAccounts.own_clocks`).
-   Show that it is, or that it cannot be. Then put a load into A. This decides what `a` is, if `Λ = 0` (`Ceiling.lambda_zero`), and if section 7 of the OVERVIEW stands. Items 2, 6 and 7 depend on it.
-2. **Can something raise `K`?** The slowing of a sky with one law is zero while `K` is kept (`Flow.no_push`). Forward roots that are not ticks can change `K` (`Space.rate_can_change`), and a birth may. Find whether they raise it, and in one law for all distances. A part of the sky can also gain from the rest.
+1. **Which `E`, and which load?** Both accounts are cases of `3H² = ρ + Λ + 3E/x²` (`OneLaw.one_law`). Account B has `E = 0`, from slices that are flat and alike everywhere. Account A has `E > 0` and no load.
+   Derive which of the two starts E8 gives: a world that is alike at every site, or one from few places. The second has an edge, since a step is one hop at most. Derive also that moving nodes pull as the inverse square, and not the static load only. If `x` is a distance on E8 then `Λ = 0` (`Ceiling.lambda_zero`), and the rate times the age is between `2/3` and `1` (`age_between`).
+2. **Can something raise `K`?** The slowing of a sky with one law is zero while `K` is kept (`Flow.no_push`). Forward roots that are not ticks can change `K` (`Space.rate_can_change`), and a birth may. Find whether they raise it, and in one law for all distances. A part of the sky can also gain from the rest. A pull changes `K` too, but it only slows (`OneLaw.slowing_between`).
 
 ## Light
 

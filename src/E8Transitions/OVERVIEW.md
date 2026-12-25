@@ -31,7 +31,16 @@ Most of this library belongs to one of two accounts. They are two systems (`TwoA
 | `Λ` | Has no place | Free, or zero if `a` is a distance on E8 (`Ceiling.lambda_zero`) |
 | Weak point | It has no load, so nothing pulls | E8 does not supply the sites that it counts |
 
-They touch at one point. If each node of A has its own light-cone clock, A reads as a factor `τ` with no load, on slices that are not flat (`TwoAccounts.own_clocks`). B has flat slices (`Alike.alike_form`).
+**One law holds both.** If nodes pull each other as the inverse square, a length between them obeys `3H² = ρ + Λ + 3E/x²` (`OneLaw.one_law`). `E` is what is left of the steps after the pull, and it is kept (`energy_kept`).
+
+| Case | Account | Theorem |
+| --- | --- | --- |
+| No load, `Λ = 0` | A | `OneLaw.only_motion` |
+| `E = 0` | B | `OneLaw.only_stretch` |
+
+So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` shows as the bend of the slices (`TwoAccounts.own_clocks`). B has `E = 0` because its slices are flat and alike everywhere (`Alike.alike_form`).
+
+**What moves apart has to be records.** Settled ticks have eleven steps in space. So single nodes from one place are at eleven places at most, however many they are (`OneLaw.eleven`, `few_places`). Packets have more speeds.
 
 ## Status by question
 
@@ -102,6 +111,9 @@ Slow records from ticks alone were also tried:
 | Held nodes that are set free make it speed up | Ruled out for a sky with one law. It would show as scatter | `Flow.one_law_no_slowing` |
 | Trades at a distance make it speed up | Ruled out. They keep `K` | `Ceiling.trades_keep_rate`, `Flow.no_push` |
 | New nodes make it speed up for good | Ruled out. They start one step from an old one | `Ceiling.births_no_faster` |
+| With a load and `Λ = 0`, the slowing is between `0` and `1/2`, and it fades | On a premise: nodes pull as the inverse square | `OneLaw.slowing_between`, `slowing_fades` |
+| Then the rate times the age is between `2/3` and `1`, from one place | On the same premise | `OneLaw.age_between` |
+| The four corners of a seed keep their shape under this pull | On the same premise | `OneLaw.equal_pull`, `tetra` |
 | Something raises `K`, in one law for all distances | **Open** | `Space.rate_can_change` is the only lead |
 
 `e8p` prints both numbers beside the measured values. The rows are not scored. The premises are in SCOPE (Cosmology).
@@ -118,7 +130,7 @@ Slow records from ticks alone were also tried:
 
 ### 7. What happens to what is inside? — On account B
 
-All of this rests on `Growth.expansion_law` or on a factor `a`. If account A is the right one, it has to be derived again.
+All of this rests on `Growth.expansion_law` or on a factor `a`. That is the case `E = 0`. With `E > 0` the thinning stays the same for a given `a`, but `a` grows by the law above.
 
 | Result | Theorem |
 | --- | --- |
@@ -225,6 +237,7 @@ Candidate readings. The system is a set of nodes, and its state is their differe
 | A record is where its phase is stationary, and a spectral line follows its phase | 4 |
 | The field equation moves the wave, one hop for each tick | `Redshift.front`; `E8Action.TimeSign` |
 | All nodes start at one place | 5 |
+| Nodes pull each other as the inverse square. The static round load of `E8Action.CapacityMetric` has such a potential | `OneLaw` |
 | Volume counts events | Account B, and the gravity law of `E8Action` |
 | The rule at a site is linear in second differences | `Growth`; `E8Action.FreeFall` |
 | The start is alike at every site, or repeats on some large scale. A site has finitely many states | `Alike`, `Region` |
