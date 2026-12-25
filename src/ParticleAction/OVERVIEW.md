@@ -21,8 +21,12 @@ and each carrier goes its own way (`own_way`, `four_states`).
 
 [MatterPlace](MatterPlace.lean) asks what a place keeps of its matter. If it reads a spin along each step, matter
 has the speed `1/(2√3)` of a hop for each tick in all directions (`velocity`). Two carriers together have the
-speed of matter exactly if both spins are along the wave (`pair_up`, `pair_flat`). So light whose ends follow the
-rule of matter has the speed of matter. Light as a message of its own is slower (`slower`).
+speed of matter exactly if both spins are along the wave (`pair_up`, `pair_flat`). Light as a message of its own is slower (`slower`).
+
+[EndSpin](EndSpin.lean) asks which pair can be light. A pair in one channel is neutral, but its wave goes along its
+direction (`same_hand`). Two forward carriers with opposite internal messages are charged (`opposite_charged`). A pair
+across the two hands of one particle is neutral, and its wave goes across (`other_hand`). **All matter changes hand by
+one internal message**, `h` for up quarks and neutrinos and `−h` for down quarks and electrons (`bridge`).
 
 ## What ParticleAction is
 

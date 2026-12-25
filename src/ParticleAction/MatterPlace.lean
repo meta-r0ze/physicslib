@@ -17,13 +17,15 @@ import E8Transitions.PlaceWave
 
 **One rule for all carriers.** `PlaceWave` treats a message as a thing of its own. But its two ends are spinor carriers, like matter. A place cannot tell the end of a message from a lone carrier with the same step and label. So let each end follow the rule of matter.
 * `pair_velocity`: the speed of two carriers together is the mean of the two. `pair_up`: if both spins are along the wave it is the speed of matter. `pair_down`: the same the other way. `pair_flat`: with one of each it is zero.
-* **So a pair has the speed of matter exactly, and it moves only with its spin `±1` along the wave.** This is a transverse wave. Each hand has one for each direction, so there are two polarizations.
+* **So a pair has the speed of matter exactly, and it moves only with its spin `±1` along the wave.** This is a transverse wave. A pair has one such wave for each direction, and its mirror has the other. So there are two polarizations.
 
 **What had to give way.** `LinkPillars` let the two ends never take one corner, for two reasons. Both are too strong.
 * *The cost.* `one_bill`: two carriers cost two minima, whether they take two corners or one. The square of the sum is different, but PM does not ask to keep that (`E8Transitions.Release`).
-* *The sign of the reading.* Seen from the other end a message has the opposite sign. But then the labels of the ends change places too. If the sign goes with the labels, the reading of two ends at one corner is not zero. The two ends have opposite charges, so such a light changes sign when all charges do.
+* *The sign of the reading.* Seen from the other end a message has the opposite sign. But then the labels of the ends change places too. If the sign goes with the labels, the reading of two ends at one corner is not zero. So such a light changes sign when all charges do.
 
-**Premises.** That the place reads a spin along the step, for both labels in the same way. If the end with the opposite label had its spin against its step, the wave would be along its direction and not light. That the ends stay together (`LinkPillars.held` is proved for ends at two corners). That a place mixes at every second tick, when the ends are together.
+**Which pair?** `EndSpin`: a pair in one channel has its second spin the other way, so it is sound and not light. A pair of two forward carriers with opposite labels is charged. A pair across the two hands of one particle is neutral and has both spins along the wave.
+
+**Premises.** That the place reads the spin along the step. That the ends stay together (`LinkPillars.held` is proved for ends of one hand at two corners). That a place mixes at every second tick, when the ends are together.
 -/
 
 noncomputable section
