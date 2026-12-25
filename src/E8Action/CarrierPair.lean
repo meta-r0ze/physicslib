@@ -19,7 +19,7 @@ field runs away (`LinkRate.top_runs`). So **the rule with a rate on each link an
 
 **The same for all generations.** The six ticks have the key of the spacetime roots, so they keep the label of a particle (`ParticleSubstrate.LineCount.root_zero_key`). A step by the root of a particle would not do: `ParticleAction.MassHop.packet_is_not_step`.
 
-**Not derived.** That such a pair is the record on a link. That it is prepared, that the two stay together, and what it costs. What sets the two waves with opposite spins apart from light.
+**Not derived.** That such a pair is the record on a link. That it is prepared. The rule that keeps the two together is in `PairHold`, and what the pair is on E8 in `E8Transitions.LightPair`. What sets the two waves with opposite spins apart from light.
 -/
 
 noncomputable section

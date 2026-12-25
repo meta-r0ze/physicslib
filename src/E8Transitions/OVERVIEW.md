@@ -233,7 +233,7 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | Single vector carriers have no transverse wave along an axis, for any mixing at a site. | `AllAxes.no_transverse` |
 | A node loads its place by the same amount at rest and in motion. Its field moves with it, and the correction for the travel time goes as `1/c²` | `MovingPull.field_moves`, `steady` |
 | Charges of both signs cancel on a closed lattice, so the electric force does not act on the growth of the whole | `E8Action.ResponseLaw.response_source_neutral`, `Pull.even_is_flat` |
-| Light is the pair of a carrier and an empty line (`E8Action.CarrierPair`). On E8 it is a link of space: 12 of them, one minimum, no tick. What keeps the two together is open | `LightPair.pair_is_link`, `pair_not_forced` |
+| Light is the pair of a carrier and an empty line (`E8Action.CarrierPair`). On E8 it is a link of space: 12 of them, one minimum, no tick. E8 alone does not hold the two together. A hold that puts them back to their middle does, and it has no free number | `LightPair.pair_is_link`, `offsets`, `margin`, `pair_not_forced`; `E8Action.PairHold.hold_unique` |
 | If the account of a link stays finite, its two ends read it with opposite signs | `LightPair.signed` |
 | A split of twice the least cost is free, in 7 ways that are alike | `Splitting.free_iff`, `Split.even_split`, `split_entangled` |
 

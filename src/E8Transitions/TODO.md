@@ -4,11 +4,11 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md), by the same 
 
 ## The order
 
-Most of what is open here waits for one thing below: **what keeps the carrier and the empty line of light together** ([E8Action TODO](../E8Action/TODO.md), "The update of a link").
+Most of what is open here waits for one thing below: **how a charge makes light** ([E8Action TODO](../E8Action/TODO.md), "The update of a link").
 
 | Step | Where | Size | What it gives |
 | --- | --- | --- | --- |
-| 1. The Governor of light, and how a charge makes light | `E8Action`, "The update of a link" | Next | Light is a pair of a carrier and an empty line, with the speed of matter (`E8Action.CarrierPair`), and on E8 it is a link of space (`LightPair.pair_is_link`). Left: what keeps the two together, and how a charge makes such a pair |
+| 1. How much light fits in one wave, and how a charge makes light | `E8Action`, "The update of a link" | Next | Light is a pair of a carrier and an empty line, with the speed of matter (`E8Action.CarrierPair`), and on E8 it is a link of space (`LightPair.pair_is_link`). A hold keeps the two together (`E8Action.PairHold`). Left: if many can share one wave, and how a charge makes such a pair |
 | 2. The rest of the pull of moving nodes | Item 1 | Small, after step 1 | Done for a steady motion, up to the speed `c` (`MovingPull`). Left is `c`, and that the field of a load travels as `MovingPull.Travels` says |
 | 3. Growth of the sky | Items 1, 2, 6, 7, and PMCosmology | Last | It needs all of the above, and the amount of matter |
 

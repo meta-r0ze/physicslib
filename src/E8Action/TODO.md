@@ -1,12 +1,11 @@
 # E8Action — open work
 
 - **The update of a link.** The machine moves carriers through links and keeps the links as controls. A link is a channel, so its six pillars are those of information theory (table in `LinkRecord`).
-  The definition of light is `CarrierPair`: a carrier and an empty line are neutral, have the speed of the fermion (`1/√3` of a hop for each tick), and two of their waves go across. It is the same for all generations. On E8 the pair is a link of space (`E8Transitions.LightPair.pair_is_link`). Of the six pillars it has Capacity, Map, Toll and, for a finite account, Protocol. Open, in this order:
-  1. **Governor:** what keeps the two together (`LightPair.pair_not_forced`). The cost is the first suspect.
-  2. **Margin** of the pair.
-  3. **The two waves with opposite spins:** what sets them apart from light.
-  4. **How a charge makes such a pair.**
-  5. **A link as an `AdmittedExecution`.** The phase of the pair for each tick is that of `CarrierPair.pair_cone`, with no rest phase. Write the execution with it.
+  The definition of light is `CarrierPair`: a carrier and an empty line are neutral, have the speed of the fermion (`1/√3` of a hop for each tick), and two of their waves go across. It is the same for all generations. On E8 the pair is a link of space (`E8Transitions.LightPair.pair_is_link`). The table of its six pillars is in `E8Transitions.LightPair`. Governor is a hold that puts the two back to their middle, and it has no free number (`PairHold.hold_unique`). Open, in this order:
+  1. **How much light fits in one wave.** The two parts are carriers, and a place holds a finite number of them. Light must be able to share one wave. This is the classic objection to light made of pairs, so test it before more is built on it.
+  2. **The two waves with opposite spins:** what sets them apart from light.
+  3. **How a charge makes such a pair**, and what in the machine does the hold. The middle of a link of space is not a place.
+  4. **A link as an `AdmittedExecution`.** The phase of the pair for each tick is that of `CarrierPair.pair_cone`, with no rest phase. Write the execution with it.
   Closed roads: a small price times a triangle cost cannot keep messages whole (`LinkRecord.no_whole_rule`), the triangle action with a sign for time does not persist (`TriangleTime.no_weight`), single vector carriers have no transverse waves (`E8Transitions.AllAxes.no_transverse`), and a tick split into two spinor carriers that exchange make a second kind of light whose long waves go `1/4` of a hop for each tick, slower than matter. That road was built and then removed, because light has one definition (git: `src/E8Transitions/LinkMessage.lean` to `PlaceWave.lean` at `211801b2`).
 
 - **Reference update on all axes of space.** `NativeCarrierProtocol.lookup` moves the carriers of two axes. The rule that serves the three axes of space alike is `E8Transitions.AllAxes.three_axes`, and the axis of rest cannot move (`rest_stays`). Rebuild the reference protocol on it, with its coupling site.
