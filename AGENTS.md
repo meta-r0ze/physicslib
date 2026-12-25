@@ -136,7 +136,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | SI units, electron mass in eV/MeV/GeV/u | E8Substrate | `SIUnits` (exports: `E8Constants.Values.electronGeV`, PMAtoms `Hydrogen.electronMassEV`) |
 | Generic dynamics, lattice gauge action, mass gap, `beta` | E8Action | `LatticeGibbs`, `GaugePriceScale`, `MassGap/` |
 | Execution: records, interfaces, transitions (pillars applied to E8 objects) | E8Action | `Execution/` (`ModeRecord`, `RestProtocol.restRecord`, `MovingRecord.lightRecord`, `CompositeExecution`, `TransitionExecution`) |
-| One-tick unitary steps: limits of one hop, twins, the step of the six forward ticks | E8Action | `OneHop`, `TwinSheets`, `ForwardStep`, `StayStep`, `CarrierPair`, `PairHold` |
+| One-tick unitary steps: limits of one hop, twins, the step of the six forward ticks | E8Action | `OneHop`, `TwinSheets`, `ForwardStep`, `StayStep`, `CarrierPair`, `PairHold`, `SharedWave` |
 | The rule of a link, and its six pillars | E8Action | `LinkRate`, `LinkRecord`, `TriangleTime` |
 | Which meetings keep the charge; dark steps | ParticleAction | `ChargeMeeting`, `DarkStep` |
 | Vacuum constants: couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |
@@ -178,7 +178,7 @@ Decay `MassScaling.contactWidth` (`G^2 m^5` scaling).
 | Links of space | `ClockAlignment.sliceRoots` | messages |
 | Step of matter | `ForwardStep`. **The label of a particle (`MassHop.packets`) is not its step** (`MassHop.packet_is_not_step`) | |
 | Mass, change of hand | `MassHop.hopRoots`, priced in `RowTemplate.row` | |
-| Light | `CarrierPair`. What holds it together: `PairHold`. As a step of E8: `LightPair` | |
+| Light | `CarrierPair`. What holds it together: `PairHold`. How much fits in one wave: `SharedWave`. As a step of E8: `LightPair` | |
 | Field of a load, electric or not | `ResponseLaw.lap`. With links that can be idle: `ActiveLinks.lap` | |
 | Speed and clock of a moving record | `RecordMotion` on the lattice, `Redshift` for long waves. They are different functions | |
 

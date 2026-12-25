@@ -2,7 +2,8 @@
 
 - **The update of a link.** The machine moves carriers through links and keeps the links as controls. A link is a channel, so its six pillars are those of information theory (table in `LinkRecord`).
   The definition of light is `CarrierPair`: a carrier and an empty line are neutral, have the speed of the fermion (`1/√3` of a hop for each tick), and two of their waves go across. It is the same for all generations. On E8 the pair is a link of space (`E8Transitions.LightPair.pair_is_link`). The table of its six pillars is in `E8Transitions.LightPair`. Governor is a hold that puts the two back to their middle, and it has no free number (`PairHold.hold_unique`). Open, in this order:
-  1. **How much light fits in one wave.** The two parts are carriers, and a place holds a finite number of them. Light must be able to share one wave. This is the classic objection to light made of pairs, so test it before more is built on it.
+  1. **Two pairs that come to one slot.** Many held pairs fit in one wave (`SharedWave.fit_next`), and two free waves hold only one (`product_square`). `PairHold` is the rule for one pair. Find the rule for two that meet, and show that a wave with many keeps its phase.
+     With it: what a slot of light is (a place, or a place and a label), and if a slow or static field is made of pairs. A slow wave needs many pairs for its energy, so the limit on slots is met there first. That is a test against data.
   2. **The two waves with opposite spins:** what sets them apart from light.
   3. **How a charge makes such a pair**, and what in the machine does the hold. The middle of a link of space is not a place.
   4. **A link as an `AdmittedExecution`.** The phase of the pair for each tick is that of `CarrierPair.pair_cone`, with no rest phase. Write the execution with it.
