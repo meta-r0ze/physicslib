@@ -126,7 +126,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | SI units, electron mass in eV/MeV/GeV/u | E8Substrate | `SIUnits` (exports: `E8Constants.Values.electronGeV`, PMAtoms `Hydrogen.electronMassEV`) |
 | Generic dynamics, lattice gauge action, mass gap, `beta` | E8Action | `LatticeGibbs`, `GaugePriceScale`, `MassGap/` |
 | Execution: records, interfaces, transitions (pillars applied to E8 objects) | E8Action | `Execution/` (`ModeRecord`, `RestProtocol.restRecord`, `MovingRecord.lightRecord`, `CompositeExecution`, `TransitionExecution`) |
-| One-tick unitary steps: limits of one hop, twins, the step of the six forward ticks | E8Action | `OneHop`, `TwinSheets`, `ForwardStep`, `StayStep`, `CarrierPair` |
+| One-tick unitary steps: limits of one hop, twins, the step of the six forward ticks | E8Action | `OneHop`, `TwinSheets`, `ForwardStep`, `StayStep`, `CarrierPair`, `CornerStep` |
 | The rule of a link, and its six pillars | E8Action | `LinkRate`, `LinkRecord`, `TriangleTime` |
 | Which meetings keep the charge; dark steps | ParticleAction | `ChargeMeeting`, `DarkStep` |
 | Vacuum constants: couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |
@@ -143,7 +143,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Hadron decays (species ledger, channel class, neutron, pion, kaon widths and lifetimes) | HadronTransitions | `Particle.mass`, `ChannelClass`, `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
 | Transfer between hadrons (none yet) | HadronTransfer | — |
 | Nuclei, atoms, system ladder | PMAtoms | `System`, `SystemTower`, `Values` |
-| Growth of the substrate: expansion law, `Λ`, dilution, shares and eras, storage | E8Transitions | `Growth`, `Alike`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Differences`, `Fill`, `Stretch`, `Split`, `SplitRecord`, `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Spread`, `Birth`, `Volume`, `Reproduction`, `Seed`, `Still`, `Quadratic`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `Observer`, `SlowRecord`, `Trade`, `Ceiling`, `Flow`, `OneLaw`, `Pull`, `Neighbours`, `ActiveLinks`, `Brightness`, `RareEvents`, `NewNodes`, `QuietNode`, `CountScatter`, `EmptyCell`, `AllAxes`, `LinkMessage`, `Space`, `TwoAccounts`, `Redshift`, `TickSpeeds`, `StepCharge` |
+| Growth of the substrate: expansion law, `Λ`, dilution, shares and eras, storage | E8Transitions | `Growth`, `Alike`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Differences`, `Fill`, `Stretch`, `Split`, `SplitRecord`, `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Spread`, `Birth`, `Volume`, `Reproduction`, `Seed`, `Still`, `Quadratic`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `Observer`, `SlowRecord`, `Trade`, `Ceiling`, `Flow`, `OneLaw`, `Pull`, `Neighbours`, `ActiveLinks`, `Brightness`, `RareEvents`, `NewNodes`, `QuietNode`, `CountScatter`, `EmptyCell`, `AllAxes`, `LinkMessage`, `LinkMeeting`, `Space`, `TwoAccounts`, `Redshift`, `TickSpeeds`, `StepCharge` |
 | What fills the universe: dark count, equality, baryon excess | PMCosmology | `Composition`, `Primordial` |
 | Experimental values and comparisons | `tools/e8p` | never in `src/` |
 

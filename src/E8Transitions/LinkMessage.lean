@@ -24,19 +24,20 @@ Take one of the six ticks of spacetime, `r` (`lights`). It moves along an axis o
 * `parts_go`: with no exchange the two ends are `n` links apart after `n` ticks.
 * `only_two`: if each end keeps its internal part and the sum stays `r`, there is nothing else that they can do: pass or exchange. **So if the update is the same at each tick and the two ends stay near, they exchange at each tick.**
 
-| Pillar | For a channel | Here |
-| --- | --- | --- |
-| Capacity | Channel capacity | Four messages for each direction, two bits |
-| Map | Codebook | The offset of the two ends |
-| Protocol | Framing | Both ends read one link, with opposite signs |
-| Governor | Power limit | The two ends are never more than one link apart |
-| Toll | Overhead | Two parts cost one minimum more than `r` (`price`) |
-| Margin | Link margin | Two messages differ by two minima or more (`margin`) |
+| Pillar | For a channel | Here | Status |
+| --- | --- | --- | --- |
+| Capacity | Channel capacity | Four messages for each direction, two bits (`four_messages`) | Proved |
+| Map | Codebook | The offset of the two ends (`split_iff`) | Proved |
+| Margin | Link margin | Two messages differ by two minima or more (`margin`) | Proved |
+| Toll | Overhead | Two parts cost one minimum more than `r` (`price`) | Proved |
+| Governor | Power limit | The two ends are never more than one link apart (`goes`) | Proved if the cost is kept (`LinkMeeting.no_parting`) and the update is the same at each tick |
+| Protocol | Framing | The ends exchange steps (`exchange`, `only_two`), and read one link with opposite signs | The exchange follows as for Governor. The sign of an amplitude is a premise |
+
+All six have a mechanism. That a link holds such a pair at all is the premise under the table.
 
 **Not derived.**
-* That the two ends stay near. If they do, the exchange follows. It is the known meeting rule, but between two ends that are one link apart.
-* The speed. Each end goes half a hop along the axis for each tick (`half`), and the sum of the two goes one hop. The fermion of `E8Action.ForwardStep` goes `1/√3` of a hop. 
-* The mixing. Only six directions occur here, so a wave in another direction needs a mixing of them at a site. Numerical (`tools/link_message_cone.py`): six directions with two polarizations are 12 states. **If the mixing keeps the sum of the messages and the sum of `r × m`, and is the same for all directions, then long waves are those of light**: two transverse waves with one speed in all directions, half a step for each tick, and two patterns that stand still. The mixing is an assumption.
+* The mixing of the six directions, for waves in other directions. See `LinkMeeting` and `tools/link_message_cone.py`.
+* That the fermion has the speed of the message. Each end goes half a hop along the axis for each tick (`half`). The fermion of `E8Action.ForwardStep` goes `1/√3` of a hop, and that of `E8Action.CornerStep` goes half a hop.
 * The clock of the two ends. Together they count one tick, so they never count the same (`one_tick`).
 * The label. Light has no internal label, and here there are 8 to choose from.
 -/

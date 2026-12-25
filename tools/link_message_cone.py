@@ -1,27 +1,38 @@
 """Numerical look, not a proof: do the messages of E8Transitions.LinkMessage give light?
 
-States: six directions r (the axes of space) and two signed polarizations at a right angle to each: 12.
-One tick: mix at the site, then go one step along r. The mixing keeps the two vector sums
-  E = sum of p f,   B = sum of (r x p) f
-and turns the rest by a phase. In the limit of long waves the speed
-does not depend on this phase; before the limit the two waves differ a little unless the phase is pi. No number is fitted. Prints the speed, in steps for each tick, of all
-waves that are slow at long wavelength, for some directions of the wave."""
+States: six directions r (the axes of space) and two signed polarizations m at a right angle to each: 12.
+One tick: mix at the site, then go one step along r. The mixing serves all directions of the cube alike,
+is real, and gives back the start when used twice. The 12 states are four triples:
+  E = sum of m,  B = sum of r x m,  and the symmetric parts S (even) and A (odd).
+So the mixing is one sign for each triple. An overall sign does nothing new, so the sign of E is +.
+No number is fitted. Prints the speeds, in steps for each tick, of the waves that are slow at long wavelength."""
+import itertools
 import numpy as np
 
 e = np.eye(3)
 states = [(s * e[i], e[j]) for i in range(3) for s in (1, -1) for j in range(3) if j != i]
-rows = np.array([np.concatenate([p, np.cross(r, p)]) for r, p in states]).T
-q = np.linalg.qr(rows.T)[0]
-assert np.linalg.matrix_rank(rows) == 6
-P = q @ q.T
-rng = np.random.default_rng(1)
-dirs = {"axis": [1, 0, 0], "face": [1, 1, 0], "body": [1, 1, 1], "random": rng.normal(size=3), "random 2": rng.normal(size=3)}
-for phase, size in ((np.pi, 0.01), (2.0, 0.01), (1.0, 0.01), (np.pi, 0.3), (np.pi, 1.0)):
-    C = P + np.exp(1j * phase) * (np.eye(12) - P)
-    print(f"phase of the rest {phase:.2f}, wave number {size}")
+
+
+def projector(f):
+    rows = np.array([np.ravel(f(r, m)) for r, m in states])
+    u, s, _ = np.linalg.svd(rows, full_matrices=False)
+    u = u[:, s > 1e-9]
+    return u @ u.T
+
+
+E = projector(lambda r, m: m)
+B = projector(np.cross)
+S = projector(lambda r, m: np.outer(r, m) + np.outer(m, r))
+A = np.eye(12) - E - B - S
+assert [round(np.trace(x)) for x in (E, B, S, A)] == [3, 3, 3, 3]
+other = np.random.default_rng(1).normal(size=3)
+dirs = {"axis": [1, 0, 0], "face": [1, 1, 0], "body": [1, 1, 1], "other": other}
+size = 0.01
+for signs in itertools.product((1, -1), repeat=3):
+    C = E + sum(s * x for s, x in zip(signs, (B, S, A)))
+    print("kept:", "E", *[n for n, s in zip("BSA", signs) if s > 0])
     for name, d in dirs.items():
         k = size * np.array(d) / np.linalg.norm(d)
-        U = np.diag([np.exp(-1j * r @ k) for r, _ in states]) @ C
-        w = np.angle(np.linalg.eigvals(U))
-        slow = np.sort(np.abs(w))[:6]
-        print(f"  {name:9s}", np.round(slow / size, 4))
+        w = np.angle(np.linalg.eigvals(np.diag([np.exp(-1j * r @ k) for r, _ in states]) @ C))
+        slow = np.sort(np.abs(w[np.abs(w) < 0.1])) / size
+        print(f"  {name:6s}", " ".join(f"{x:.2f}" for x in slow))

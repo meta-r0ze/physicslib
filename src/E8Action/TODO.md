@@ -2,10 +2,10 @@
 
 - **The update of a link.** The machine moves carriers through links and keeps the links as controls. A link is a channel, so its six pillars are those of information theory (table in `LinkRecord`).
   `E8Transitions.LinkMessage` gives a codebook: a tick `r` of spacetime split into two spinor carriers, with one of four links `m` at a right angle to `r` as the message. The ends exchange at each tick or part for good.
-  Open, in this order:
-  1. The mixing of the six directions at a site. If it keeps the sums of `m` and of `r × m`, long waves are those of light (numerical, `tools/link_message_cone.py`). Derive these two kept sums from the meeting rule, and prove the cone.
-  2. The speed: half a step of the message for each tick, and an end goes half a hop. The fermion of `ForwardStep` goes `1/√3` of a hop. Find which place is read as the place of the pair, and use one machine for both.
-  3. The internal label of the ends (8 to choose from), and how a charge makes or takes a message.
+  Two ends cannot part while the cost is kept (`E8Transitions.LinkMeeting.no_parting`). Open, in this order:
+  1. **Which step does matter take?** The six ticks (`ForwardStep`, `1/√3` of a hop) or the corners (`CornerStep`, half a hop)? The ends of a message take the corners, and a pair has the speed of its parts (`CornerStep.same_speed`), so light and the massless fermion have one speed only if matter does too. The channels of matter are spinor carriers, which speaks for the corners. `CornerStep.twin` speaks against them.
+  2. **The second total.** A change of partners keeps the sum of `m` and not that of `r × m` (`LinkMeeting.sum_kept`, `area_change`). Numerical: only the mixing that keeps both has one speed in all directions. Prove it, or get the wave from ends that each take the step of the fermion.
+  3. **The label.** A message carries one of 8 internal labels, and a carrier meets it only with the same label. Derive the sum over labels that all charges see, and its weight.
   Closed roads: a small price times a triangle cost cannot keep messages whole (`LinkRecord.no_whole_rule`), the triangle action with a sign for time does not persist (`TriangleTime.no_weight`), and single vector carriers have no transverse waves (`E8Transitions.AllAxes.no_transverse`).
 
 - **Reference update on all axes of space.** `NativeCarrierProtocol.lookup` moves the carriers of two axes. The rule that serves the three axes of space alike is `E8Transitions.AllAxes.three_axes`, and the axis of rest cannot move (`rest_stays`). Rebuild the reference protocol on it, with its coupling site.
