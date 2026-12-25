@@ -369,6 +369,24 @@ A node never slows down. A group can: each node is fast, and the group drifts at
 | Does the growth law bend up? | Yes, by `−ΔK/K` at that time | `break_up` |
 | Do the records part faster? | No. The centre of the pieces goes on as before | `centre_kept` |
 
+### Does a bound record make itself?
+
+The rule: move, then trade steps with the one node within one hop, if there is exactly one for both and the overlap is one. It sees places and steps only.
+
+| Question | Answer | Theorem |
+| --- | --- | --- |
+| Does the rule lose anything? | No | `Trade.trade_twice`, `rule_injective` |
+| Does it need names? | No | `nameless` |
+| Do two nodes hold each other? | Yes, for ever | `pair_holds` |
+| Can a pair form? | Yes. Three loose nodes come from far, two stay together for ever and one goes away | `formed` |
+| Can a pair break? | Yes, by a third node | `broken` |
+| Can something new last with nothing going away? | No. This holds for each update that merges no states | PM `Capture.no_entry`, `lasting_needs_loss` |
+| How long does a thing last that lets nothing go? | At most as many ticks as it has states | PM `Capture.visit_ends` |
+| Are pairs slow beside each other? | No. The least relative speed is `√2/2` of a hop for each tick | `pair_grain` |
+| Do the slow rings of `slow_pair` run without names, from one place? | No, under no nameless rule | `ring_named` |
+
+**The trade rule is a premise.** It is one simple rule, and PM does not single it out. With three nodes in reach it does nothing.
+
 ## What the spreading law says by itself
 
 `D = I₀K − J₀²`, and `a = √I`.

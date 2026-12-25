@@ -34,6 +34,7 @@ import PersistenceMechanics.PillarSufficiency
 import PersistenceMechanics.Distinguishability
 import PersistenceMechanics.CausalityReadings
 import PersistenceMechanics.Growth
+import PersistenceMechanics.Capture
 import PersistenceMechanics.Turning
 import PersistenceMechanics.Room
 import PersistenceMechanics.DecayRoom

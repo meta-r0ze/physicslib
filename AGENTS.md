@@ -120,7 +120,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 
 | Concept | Owner | Canonical names |
 | --- | --- | --- |
-| Six pillars, persistence, selection, floors (substrate-free) | PersistenceMechanics | `PillarNecessity` (`Model`, `Persists`), `UnitaryPillars`, `StationaryNecessity`, `FloorSelection`, `DecayChannel` |
+| Six pillars, persistence, selection, floors (substrate-free) | PersistenceMechanics | `PillarNecessity` (`Model`, `Persists`), `UnitaryPillars`, `StationaryNecessity`, `FloorSelection`, `DecayChannel`, `Capture` |
 | Paper III interface rules (substrate-free) | PersistenceMechanics | `CapacityPartitioning`, `ReversibleEncoding`, `ImpedanceMatching` |
 | E8 numbers (`D`, `Delta`, `sigma`, `chi`, `nu`), `alpha` | E8Substrate | `E8Values`, `causalCoupling` (`Impedance`) |
 | SI units, electron mass in eV/MeV/GeV/u | E8Substrate | `SIUnits` (exports: `E8Constants.Values.electronGeV`, PMAtoms `Hydrogen.electronMassEV`) |
@@ -141,7 +141,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Hadron decays (species ledger, channel class, neutron, pion, kaon widths and lifetimes) | HadronTransitions | `Particle.mass`, `ChannelClass`, `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
 | Transfer between hadrons (none yet) | HadronTransfer | — |
 | Nuclei, atoms, system ladder | PMAtoms | `System`, `SystemTower`, `Values` |
-| Growth of the substrate: expansion law, `Λ`, dilution, shares and eras, storage | E8Transitions | `Growth`, `Alike`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Differences`, `Fill`, `Stretch`, `Split`, `SplitRecord`, `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Spread`, `Birth`, `Volume`, `Reproduction`, `Seed`, `Still`, `Quadratic`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `Observer`, `SlowRecord`, `Space`, `TwoAccounts`, `Redshift`, `TickSpeeds`, `StepCharge` |
+| Growth of the substrate: expansion law, `Λ`, dilution, shares and eras, storage | E8Transitions | `Growth`, `Alike`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Differences`, `Fill`, `Stretch`, `Split`, `SplitRecord`, `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Spread`, `Birth`, `Volume`, `Reproduction`, `Seed`, `Still`, `Quadratic`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `Observer`, `SlowRecord`, `Trade`, `Space`, `TwoAccounts`, `Redshift`, `TickSpeeds`, `StepCharge` |
 | What fills the universe: dark count, equality, baryon excess | PMCosmology | `Composition`, `Primordial` |
 | Experimental values and comparisons | `tools/e8p` | never in `src/` |
 
