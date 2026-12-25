@@ -49,6 +49,7 @@ import E8Transitions.QuietNode
 import E8Transitions.CountScatter
 import E8Transitions.EmptyCell
 import E8Transitions.AllAxes
+import E8Transitions.Reach
 import E8Transitions.MovingPull
 
 /-! E8Transitions: how the substrate as a whole changes. Particles and hadrons decay. The vacuum has
