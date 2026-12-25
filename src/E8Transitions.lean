@@ -47,6 +47,7 @@ import E8Transitions.RareEvents
 import E8Transitions.NewNodes
 import E8Transitions.QuietNode
 import E8Transitions.CountScatter
+import E8Transitions.EmptyCell
 
 /-! E8Transitions: how the substrate as a whole changes. Particles and hadrons decay. The vacuum has
 nothing cheaper to decay to, so its transition is growth. -/

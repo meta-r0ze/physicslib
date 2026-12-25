@@ -154,6 +154,7 @@ Slow records from ticks alone were also tried:
 | Speeding up for good without `Λ` | Possible for a length that counts more than distance: `tᵏ` has the slowing `1/k − 1`, and then the rate times the age is `k` | `Ceiling.power_slowing` |
 | A filler whose total goes as `aᵏ` with `k < 3` gives a power of the time, so it is allowed. Only `k = 3` for good is not | Settled for this law | `CountScatter.thinning_is_power`, `Ceiling.no_steady_rate` |
 | `Λ` from the scatter of the count, as `1/√N` | The count in a light cone does scatter as `√N` (numerical). But it is a steady term `c/t²`, so the growth is that of matter alone. Ruled out as a push | `CountScatter.steady_solves`, `as_matter`; `tools/cone_count.py` |
+| An empty cell costs a little less as the world gets older | Ruled out. A cell has finitely many states, so its cost cannot drift. A patch cannot either | `EmptyCell.no_drift`, `patch_no_drift` |
 | Whether an observer reads such a count | **Open** | |
 
 ### 7. What happens to what is inside? — On account B

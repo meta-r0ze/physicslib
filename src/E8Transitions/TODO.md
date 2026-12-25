@@ -2,12 +2,26 @@
 
 What was tried and what came out is in the [OVERVIEW](OVERVIEW.md), by the same subjects. Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises). Data may not choose between readings.
 
+## The order
+
+Most of what is open here waits for one thing below: **how a link changes** ([E8Action TODO](../E8Action/TODO.md), "The update of a link"). Here links are given and only nodes move.
+
+| Step | Where | Size | What it gives |
+| --- | --- | --- | --- |
+| 1. Which meetings keep charge and colour | Here, with `ParticleAction.DarkStep` | A finite check | The allowed events for steps 3 to 5. Now a meeting is the reflection in the own root, and 18 of the 24 internal steps change a charge |
+| 2. The update that serves all four axes alike | `E8Action`, "Idle carriers" | A finite search | Two axes are idle now. They may hold the two transverse waves of light |
+| 3. The update of a link | `E8Action` | Large. Two tries failed, and there is a lead (`CarrierPair`) | Items 3, 4 and 5 below, and half of item 1 |
+| 4. Moving nodes and their pull | Item 1 | After step 3 | The field of a node that moves |
+| 5. Growth of the sky | Items 1, 2, 6, 7, and PMCosmology | Last | It needs all of the above, and the amount of matter |
+
+Step 3 does not give the amount of matter, a filler, or the start.
+
 ## Growth
 
 1. **How much load is there, and does it move by the static field?** Both accounts are cases of `3H² = ρ + Λ + 3E/x²` (`OneLaw.one_law`). For each length that E8 offers `Λ = 0` for good (`Ceiling.lambda_zero`). A load of nodes that move apart pulls (`Neighbours.link_ends`, `even_is_fixed`), and a closed lattice only makes this weaker (`never_pushes`).
    Left are the size of the load, the number `E` at the start, and the premise that moving nodes obey the static field of `E8Action.CapacityMetric`. The load needs the matter count of [PMCosmology](../PMCosmology/TODO.md).
 2. **Can something raise `K`?** The slowing of a sky with one law is zero while `K` is kept (`Flow.no_push`). Forward roots that are not ticks can change `K` (`Space.rate_can_change`), and a birth may. Find whether they raise it, and in one law for all distances. A part of the sky can also gain from the rest. A pull changes `K` too, but it only slows (`OneLaw.slowing_between`).
-   A third way is a filler: a cost of each empty cell that changes slowly as cells are added. A cost that does not change drops out (`Growth.vacuum_price_drops`). One that does change stays in the law, and it is allowed if it thins (`CountScatter.thinning_is_power`). Find what an empty cell costs for each refresh, and if this depends on the age or on the number of cells.
+   A filler of space would do it too. Empty cells do not give one: their cost cannot drift (`EmptyCell.no_drift`). Left are records that stay behind, and new cells.
 
 ## Light
 
@@ -18,6 +32,7 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md), by the same 
 
 4. **Does a meeting need one place?** With meetings at one place nodes spread for good (`Spread.ticks_spread`). With a reach of less than one hop two nodes can hold each other (`Trade.pair_holds`). Derive the reach from the machine, and which nodes meet and which of the allowed outcomes happens (`Meeting.fuse_iff`). The kept sum and the reflection in the own root are premises.
 5. **An event on two addresses.** The root event copies inside one address (`Reproduction.root_writes`), and channels of one site can part (`E8Action.SiteSeparation`). Derive an event on two nodes and who pays its one minimum. A new node also needs a tick of its own and a relation to a reference. Growth of distance does not need this.
+
 ## Account B only
 
 6. **The rule at a site is linear in second differences.** This is what remains of the strong-field premise after `E8Action.FreeFall`.
