@@ -4,9 +4,8 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md), by the same 
 
 ## Growth
 
-1. **What are the sites of the field?** Both accounts are cases of `3H² = ρ + Λ + 3E/x²` (`OneLaw.one_law`), and `Λ = 0` for each length that E8 offers (`Ceiling.lambda_zero`). What is left is how much an even load pulls. The field answers a load less its mean (`E8Action.CapacityMetric.closed_background`).
-   If the sites are the nodes and their relations, and all are alike, an even load does not pull, and the growth goes on at one rate with any load (`Pull.even_coasts`). If they are all addresses, it pulls (`OneLaw.slowing_between`). `E8Action` has the field on the cells of the reference machine, each of which refreshes. Derive which sites a world of nodes has, and how a set of nodes that moves apart keeps its neighbours.
-   Derive also that moving nodes obey the static field.
+1. **How much load is there, and does it move by the static field?** Both accounts are cases of `3H² = ρ + Λ + 3E/x²` (`OneLaw.one_law`). For each length that E8 offers `Λ = 0` for good (`Ceiling.lambda_zero`). A load of nodes that move apart pulls (`Neighbours.link_ends`, `even_is_fixed`), and a closed lattice only makes this weaker (`never_pushes`).
+   Left are the size of the load, the number `E` at the start, and the premise that moving nodes obey the static field of `E8Action.CapacityMetric`. The load needs the matter count of [PMCosmology](../PMCosmology/TODO.md).
 2. **Can something raise `K`?** The slowing of a sky with one law is zero while `K` is kept (`Flow.no_push`). Forward roots that are not ticks can change `K` (`Space.rate_can_change`), and a birth may. Find whether they raise it, and in one law for all distances. A part of the sky can also gain from the rest. A pull changes `K` too, but it only slows (`OneLaw.slowing_between`).
 
 ## Light

@@ -23,7 +23,7 @@ So the question is what the sites of the field are.
 | All addresses. Most are empty, `f = 0` | Each load pulls | Half the share of the load (`OneLaw`) |
 | The nodes and their relations. All are alike, `f = 1` | Only differences pull | None. The rate times the age is `1` |
 
-The second fits the reading that only differences are states. It is not derived. The rule for the pull of moving nodes is that of the static field, which is the premise of `OneLaw`.
+**`Neighbours` rules the second out for nodes that move apart.** A link belongs to two sites one hop apart, so it does not go with the nodes. The rule for the pull of moving nodes is that of the static field, which is the premise of `OneLaw`.
 -/
 
 noncomputable section

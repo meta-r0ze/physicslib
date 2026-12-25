@@ -42,15 +42,15 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 
 **What moves apart has to be records.** Settled ticks have eleven steps in space. So single nodes from one place are at eleven places at most, however many they are (`OneLaw.eleven`, `few_places`). Packets have more speeds.
 
-**What pulls?** The field of a load answers the load less its mean, since the lattice Laplacian adds up to zero (`E8Action.CapacityMetric.closed_background`). So it matters what the sites of the field are.
+**What pulls?** The field of a load answers the load less its mean, since the lattice Laplacian adds up to zero (`E8Action.CapacityMetric.closed_background`). So an even load on all sites does not pull (`Pull.even_is_flat`). But that is not the case of nodes that move apart:
 
-| The sites are | An even load | Slowing | Rate times age |
-| --- | --- | --- | --- |
-| All addresses, most of them empty | Pulls (`OneLaw`) | Half the share of the load | From `2/3` to `1` |
-| The nodes and their relations, all alike | Does not pull. Only differences do (`Pull.even_is_flat`, `only_differences`, `even_coasts`) | `0` | `1` |
-| A share `f` of the sites is filled | Pulls by `1 − f` (`Pull.partly_filled`) | In between | In between |
+| Question | Answer | Theorem |
+| --- | --- | --- |
+| Do nodes that move apart stay neighbours? | No. A link joins two sites one hop apart, and does not go with a node | `Neighbours.link_ends`, `nodes_part` |
+| Can a load be even on all sites and thin? | No | `Neighbours.even_is_fixed` |
+| What does a closed lattice add? | A constant `Λ = N/(2X³)`. It makes the pull weaker and never pushes. It balances the pull when the lattice is full | `Neighbours.background_const`, `never_pushes`; `Pull.partly_filled` |
 
-**Open:** which one E8 gives.
+**So for nodes that move apart, a load slows the growth, and nothing found here speeds it up.** The rate times the age is between `2/3` and `1` (`OneLaw.age_between`), and it is `1` with no load.
 
 ## Status by question
 
