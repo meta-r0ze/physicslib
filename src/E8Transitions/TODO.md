@@ -8,7 +8,7 @@ Most of what is open here waits for one thing below: **how a link changes** ([E8
 
 | Step | Where | Size | What it gives |
 | --- | --- | --- | --- |
-| 1. The step that matter takes: six axes or corners | `E8Action`, "The update of a link" | Next | One speed for light and the fermion. The message is known (`LinkMessage`, `LinkMeeting`) |
+| 1. One speed for light and matter | `E8Action`, "The update of a link" | Next | The rule of one link is known (`LinkPillars`), and the step of matter (`ParticleAction.MatterStep`). Their waves have the speeds 0.250 and 0.289 |
 | 2. The update of a link | `E8Action` | Large | Items 3, 4 and 5 below, and half of item 1 |
 | 3. Moving nodes and their pull | Item 1 | After step 2 | The field of a node that moves |
 | 4. Growth of the sky | Items 1, 2, 6, 7, and PMCosmology | Last | It needs all of the above, and the amount of matter |

@@ -14,6 +14,11 @@ any reflection. [ChargeMeeting](ChargeMeeting.lean) asks which meetings keep the
 steps only the six that exchange colours can carry a charge, and it is zero (`six_carry`, `others_carry_none`).
 With charge kept the other 18 have no event (`others_idle`), and one of them is that quiet tick (`quiet_idle`).
 
+[MatterStep](MatterStep.lean) asks where a matter channel can go. Each of the 16 channels goes to corners and
+never along an axis (`eight_steps`, `axes_carry_none`). Forward it has four corners, one tetrahedron for the left
+channels and the opposite one for the right (`forward_four`, `hands`). A lossless step to them needs four states,
+and each carrier goes its own way (`own_way`, `four_states`).
+
 ## What ParticleAction is
 
 ParticleAction catalogues the matter and gauge content that the E8 substrate supplies. It

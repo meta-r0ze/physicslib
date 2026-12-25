@@ -24,7 +24,7 @@ equal axes `Kⱼ² = 1/3`: the massless speed is `1/√3` of a hop for each tick
 * `pair_rest`, `pair_rises`: the rest phase is `μ`, and in motion the phase is larger. **So the curvature is positive.**
 * `parity`: full space inversion exchanges the two sectors.
 
-**Not derived here.** That the fermion's tick is one of the six and keeps the sector key. That the bridge between the sectors exists, and its angle `μ`. The relation of `μ` to the coin of the root walk.
+**Not derived here.** That the fermion's tick is one of the six and keeps the sector key. `ParticleAction.MatterStep.axes_carry_none` speaks against it: none of the six carries a matter channel. That the bridge between the sectors exists, and its angle `μ`. The relation of `μ` to the coin of the root walk.
 -/
 
 noncomputable section

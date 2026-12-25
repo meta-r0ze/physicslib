@@ -5,7 +5,11 @@ One tick: mix at the site, then go one step along r. The mixing serves all direc
 is real, and gives back the start when used twice. The 12 states are four triples:
   E = sum of m,  B = sum of r x m,  and the symmetric parts S (even) and A (odd).
 So the mixing is one sign for each triple. An overall sign does nothing new, so the sign of E is +.
-No number is fitted. Prints the speeds, in steps for each tick, of the waves that are slow at long wavelength."""
+No number is fitted. Prints the speeds, in steps for each mixing, of the waves
+that are slow at long wavelength. A step r is one hop and takes two ticks (LinkMessage.goes), so 0.50 here is 1/4 hop for each tick.
+
+The second part is the step of matter (ParticleAction.MatterStep): four states, one for each corner, a mixing that serves the
+corners alike, and then each its own way. Prints speeds in hops for each tick."""
 import itertools
 import numpy as np
 
@@ -36,3 +40,25 @@ for signs in itertools.product((1, -1), repeat=3):
         w = np.angle(np.linalg.eigvals(np.diag([np.exp(-1j * r @ k) for r, _ in states]) @ C))
         slow = np.sort(np.abs(w[np.abs(w) < 0.1])) / size
         print(f"  {name:6s}", " ".join(f"{x:.2f}" for x in slow))
+
+corners = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]]) / 2
+
+
+def spin_mixing(t):
+    """The carriers turn as the units 1, i, j, k. What serves them alike is a turn from the right about i + j + k."""
+    a, b = np.cos(t), np.sin(t) / np.sqrt(3)
+    return np.array([[a, -b, -b, -b], [b, a, b, -b], [b, -b, a, b], [b, b, -b, a]])
+
+
+size = 0.001
+for t in (0.5, 1.0, 2.0):
+    print(f"matter, signs of a spin, angle {t}")
+    for name, d in dirs.items():
+        k = size * np.array(d) / np.linalg.norm(d)
+        w = np.abs(np.angle(np.linalg.eigvals(np.diag(np.exp(-1j * corners @ k)) @ spin_mixing(t)))) - t
+        print(f"  {name:6s}", " ".join(f"{x:.3f}" for x in np.sort(np.abs(w)) / size))
+print("matter, plain")
+for name, d in dirs.items():
+    k = size * np.array(d) / np.linalg.norm(d)
+    w = np.angle(np.linalg.eigvals(np.diag(np.exp(-1j * corners @ k)) @ (np.eye(4) - np.ones((4, 4)) / 2)))
+    print(f"  {name:6s}", " ".join(f"{x:.3f}" for x in np.sort(np.abs(w[np.abs(w) < 0.1])) / size))

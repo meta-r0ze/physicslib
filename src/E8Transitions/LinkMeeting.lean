@@ -11,6 +11,7 @@ import Mathlib.LinearAlgebra.CrossProduct
 * `turns`: this can turn two messages that meet head-on into another direction.
 * `area`: the second total, `r × m`, is minus twice the area `a × b` of the pair. `area_change`: a change of partners does not always keep it, and the meeting of `turns` does not. **So this rule gives the first total and not the second.**
 * What selects the second one: numerical, `tools/link_message_cone.py`. Of all real mixings that serve all directions alike and give back the start when used twice, only the one that keeps both has moving long waves with one speed in all directions. So it follows from "no preferred direction", for waves. This is not proved here.
+* `other_hand`: that mixing leaves nothing of a message in its own hand. The messages of one hand are those with ends of one spinor class (`one_hand`). **So at each mixing light goes from left pairs to right pairs and back.**
 
 **2. What keeps the two ends together? The cost.** `apart_costs`: together the two ends cost one minimum, as one step `r`. Read as two records they cost two. **So if the cost is kept, they cannot part unless one more minimum comes in.** Then they part as a carrier and one with the opposite internal part. With `LinkMessage.only_two` they exchange at each tick.
 
@@ -53,6 +54,15 @@ theorem area_change (a₁ b₁ a₂ b₂ : Fin 3 → ℤ) : (crossProduct a₁ b
   simp only [cross_apply]
   ext i
   fin_cases i <;> simp <;> ring
+
+/-- The hand of a message: the sign of the corner to which its first end goes, seen with the direction of time. -/
+def hand (r m : V) : ℤ := ((place r 0 + place m 0) / 2) * ((place r 1 + place m 1) / 2) * ((place r 2 + place m 2) / 2)
+
+theorem one_hand : ∀ r ∈ lights, ∀ a ∈ splits r, ∀ m ∈ messages r, Ends r a m → hand r m = if glueKey a = (1, 1) then 1 else -1 := by decide +kernel
+
+/-- **To the other hand.** The part that keeps both sums has the entry `(m·n + (r × m)·(s × n)/4)/4` between two messages, with `|r| = 2`. Between two messages of one hand it is zero, unless they are one message. The mixing is twice this part less one, and its entry for a message with itself is then zero too. -/
+theorem other_hand : ∀ r ∈ lights, ∀ m ∈ messages r, ∀ s ∈ lights, ∀ n ∈ messages s, hand r m = hand s n → (s = r ∧ (n = m ∨ n = -m)) ∨
+    4 * (place m ⬝ᵥ place n) + crossProduct (place r) (place m) ⬝ᵥ crossProduct (place s) (place n) = 0 := by decide +kernel
 
 /-! ## The cost -/
 

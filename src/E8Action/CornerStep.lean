@@ -15,7 +15,7 @@ The fermion of `ForwardStep` uses the six ticks along the axes and goes `1/√3`
 
 **What speaks against it.** `twin`: at `k = (π, π, −π)` the step has a second wave with `ω = 0`. `ForwardStep.one_rest` has none.
 
-**Not derived.** That matter takes this step and not that of the six ticks. `ForwardStep` lists the opposite choice as its own premise. The order of the three half hops is a choice of the sense of space.
+**It is not the step of a matter channel.** `ParticleAction.MatterStep`: a channel has four forward corners and not eight, and a lossless step to them needs four states and not two. What stays is `pair_wave`: a pair has the speed of its parts, for any step.
 -/
 
 noncomputable section
