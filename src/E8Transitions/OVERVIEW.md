@@ -42,6 +42,16 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 
 **What moves apart has to be records.** Settled ticks have eleven steps in space. So single nodes from one place are at eleven places at most, however many they are (`OneLaw.eleven`, `few_places`). Packets have more speeds.
 
+**What pulls?** The field of a load answers the load less its mean, since the lattice Laplacian adds up to zero (`E8Action.CapacityMetric.closed_background`). So it matters what the sites of the field are.
+
+| The sites are | An even load | Slowing | Rate times age |
+| --- | --- | --- | --- |
+| All addresses, most of them empty | Pulls (`OneLaw`) | Half the share of the load | From `2/3` to `1` |
+| The nodes and their relations, all alike | Does not pull. Only differences do (`Pull.even_is_flat`, `only_differences`, `even_coasts`) | `0` | `1` |
+| A share `f` of the sites is filled | Pulls by `1 − f` (`Pull.partly_filled`) | In between | In between |
+
+**Open:** which one E8 gives.
+
 ## Status by question
 
 ### 1. Does E8 itself grow? — Settled: no
@@ -114,6 +124,8 @@ Slow records from ticks alone were also tried:
 | With a load and `Λ = 0`, the slowing is between `0` and `1/2`, and it fades | On a premise: nodes pull as the inverse square | `OneLaw.slowing_between`, `slowing_fades` |
 | Then the rate times the age is between `2/3` and `1`, from one place | On the same premise | `OneLaw.age_between` |
 | The four corners of a seed keep their shape under this pull | On the same premise | `OneLaw.equal_pull`, `tetra` |
+| The cost of an arrangement pushes | Ruled out. A load is the capacity that a site uses in a tick, and this cost passes each capacity | `Pull.cost_overflows` |
+| A load pushes only with a pressure below `−ρ/3` | Settled for this law. Nothing here has it | `Pull.push_needs_tension` |
 | Something raises `K`, in one law for all distances | **Open** | `Space.rate_can_change` is the only lead |
 
 `e8p` prints both numbers beside the measured values. The rows are not scored. The premises are in SCOPE (Cosmology).
