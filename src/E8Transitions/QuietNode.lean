@@ -21,7 +21,7 @@ Is there something on E8 that uses capacity, and so pulls, but that light does n
 | Light does not see it | On the premise that light is on the spacetime D₄, and that a meeting acts by the reflection in the root (`SplitRecord`) |
 | Stays, and is slow | It stands still |
 | How much of it there is | **Open** |
-| Has no charge | **Open.** An internal step can have a charge in the readout of `E8Constants`. That is another test than the overlap |
+| Leaves matter alone | **No.** With the places of the channels in E8 it turns quarks into leptons, and no charge fits it (`ParticleAction.DarkStep`) |
 
 **On the side of the particles** the 16 channels of a generation have one with no hypercharge (`E8Constants.RequirementTable`), the right partner of the neutrino. It is the partner in a light mass, so it does not serve.
 -/

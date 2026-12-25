@@ -225,7 +225,7 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | Of the 22 ticks two stand still in space, eight go `√3/2` of a hop, twelve go one hop | `TickSpeeds.speeds` |
 | A node at rest needs two of the six spacetime ticks | `RestTicks.rest_ways` |
 | Nodes in step have no distinction in their tick | `TickCount.in_step` |
-| One tick stands still and is at a right angle to all of spacetime. Light on the spacetime D₄ passes it with no change on either side. No other tick has this | `QuietNode.quiet_tick`, `light_passes`, `only_quiet` |
+| One tick stands still and is at a right angle to all of spacetime. Light on the spacetime D₄ passes it with no change on either side. No other tick has this. But it is not a dark record: it turns quarks into leptons | `QuietNode.quiet_tick`, `light_passes`, `only_quiet`; `ParticleAction.DarkStep.quiet_changes`, `only_nothing` |
 | A split of twice the least cost is free, in 7 ways that are alike | `Splitting.free_iff`, `Split.even_split`, `split_entangled` |
 
 ## The words
