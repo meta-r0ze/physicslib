@@ -28,7 +28,7 @@ Most of this library belongs to one of two accounts. They are two systems (`TwoA
 | Rests on | Steps that differ, and a kept sum | Volume counts events. This is the premise of the gravity law in `E8Action.CountedEvents` |
 | Law | `a` in proportion to time | `3H² = ρ + Λ` |
 | Modules | `Relative`, `Space`, `Spread`, `Quadratic`, `Volume`, `Observer`, `Flow`, `Ceiling` | `Growth`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Fill`, `Differences` |
-| `Λ` | Has no place | Free, or zero if `a` is a distance on E8 (`Ceiling.lambda_zero`) |
+| `Λ` | Has no place | Zero for each length that E8 offers (`Ceiling.lambda_zero`) |
 | Weak point | It has no load, so nothing pulls | E8 does not supply the sites that it counts |
 
 **One law holds both.** If nodes pull each other as the inverse square, a length between them obeys `3H² = ρ + Λ + 3E/x²` (`OneLaw.one_law`). `E` is what is left of the steps after the pull, and it is kept (`energy_kept`).
@@ -125,8 +125,13 @@ Slow records from ticks alone were also tried:
 | `3H² = ρ + Λ` with one constant | On the premise that volume counts events | `Growth.expansion_law` |
 | A price of the vacuum cannot set `Λ` | Settled | `Growth.vacuum_price_drops` |
 | `Λ ≥ 0` if the size passes every bound | Settled for this law | `Region.lambda_nonneg` |
-| `Λ = 0` if `a` is a distance on E8 and the load thins out | On that premise | `Ceiling.lambda_zero`, `no_steady_rate` |
-| The value, if `a` is something else | **Open** | |
+| `Λ = 0` if `a` grows as a power of the time at most, and the load thins out | Settled for this law | `Ceiling.lambda_zero`, `no_steady_rate` |
+| Distances, with births, are such lengths | Settled | `Ceiling.births_no_faster` |
+| Counts of addresses are too, in all eight directions. In a lattice the order of the steps does not matter | Settled | `Ceiling.few_addresses`, `addresses_tame` |
+| Rulers that shrink do not help. The shortest is `√3/2` of a hop | Settled | `Ceiling.ruler_tame`, `ruler_least` |
+| Other clocks do not help, if they do not run slower without end | Settled | `Ceiling.clock_tame` |
+| Speeding up for good without `Λ` | Possible for a length that counts more than distance: `tᵏ` has the slowing `1/k − 1`, and then the rate times the age is `k` | `Ceiling.power_slowing` |
+| Whether an observer reads such a count | **Open** | |
 
 ### 7. What happens to what is inside? — On account B
 
