@@ -4,7 +4,7 @@ This repository contains Lean proofs for the Physics application of Persistence 
 
 Persistence Mechanics describes the basic mechanics for any complex system that persists. The paper on Persistence Mechanics can be found here: https://github.com/meta-r0ze/Persistence-Mechanics.
 
-This repository applies Persistence Mechanics to a vacuum structure to see what type of universe it creates. It does not insert experimental Standard Model constant values, equations, any free parameters, or searching over combinations, it only satisfies the structural and informational constraints of Persistence Mechanics. This is done recursively using Lean. We then compare the output to the standard model and experimental physics values.
+This repository applies Persistence Mechanics to a vacuum structure to see what type of universe it creates. It is a playground for testing the limits of Persistence Mechanics in an environment where there is no outside influence. It does not insert experimental Standard Model constant values, equations, any free parameters, or searching over combinations, it only satisfies the structural and informational constraints of Persistence Mechanics. This is done recursively using Lean. We then compare the output to the standard model and experimental physics values.
 
 The result is a candidate information-theoretic dual to the Standard Model. It preserves EFT's working structure while deriving its unexplained constants and gaps from persistence alone. It is an open, falsifiable hypothesis rather than a replacement. Persistence Mechanics' primary addition to obtain this result is utilizing the presumption that the universe persists.
 
@@ -132,12 +132,7 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 
 ## Audit
 
-To have e8p generate the audits for some or all of the results using --audit
-
-| Selection | Scored comparisons | χ² | Reduced χ² |
-|---|---:|---:|---:|
-| E8Constants | 7 | 2.031 | 0.290 |
-...
+To have e8p only generate the audits for some or all of the results use --audit
 
 To run the lean audits which rejects unapproved axioms, including proof dependencies on sorry, etc
 ```sh
