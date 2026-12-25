@@ -6,6 +6,8 @@ import E8Action.PairHold
 
 `CarrierPair`: light is a carrier and an empty line. Two carriers never share a slot (`CarrierStatistics.exclusion`), and so with two empty lines. But light has to share one wave. Can it?
 
+**What this rests on.** The two parts are taken as carriers that never share a slot. They can not be carriers of matter (`CarrierPair.heavy_parts`). So read this module as: **if** the two sides of a record of light exclude each other, the limits below hold. If light is a record of its own on a link, with no parts, nothing here limits how much of it shares a wave.
+
 **A pair on one slot.** Let `a` make a carrier and `h` an empty line on the same slot. Each two of these makers change the sign when they are exchanged.
 * `pair_square`: two pairs on one slot are nothing.
 * `pair_commutes`: the order of two pairs does not matter. **So pairs have no sign of exchange.** They are alike in the way light must be, up to the limit of one for each slot.

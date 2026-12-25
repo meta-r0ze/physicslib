@@ -64,6 +64,9 @@ theorem hop_count : ∀ g s, (hopRoots g s).length = 8 := by decide +kernel
 move in different ways. -/
 theorem packet_is_not_step : ∀ g : Fin 3, ∀ s : Fin 2, ((packets g (leptonL s)).filter fun p => E8Transitions.Space.place p = 0).length = if g = 1 then 2 else 0 := by decide +kernel
 
+/-- **A message of light changes no hand.** No root of the spacetime D₄ is a mass hop, in any generation. -/
+theorem light_has_no_hop : ∀ g s, ∀ r ∈ E8Action.ClockAlignment.spacetimeRoots, r ∉ hopRoots g s := by decide +kernel
+
 /-- **The hidden label of a tick is a hop of one generation.** Two ticks with one place differ by `±cu` (`E8Transitions.Still.hidden_iff`). `cu` changes the hand at the placed index `0`, and at no other. -/
 theorem clock_label : ∀ g s, E8Substrate.ClockPlane.cu ∈ hopRoots g s ↔ g = 0 ∧ s = 0 := by decide +kernel
 

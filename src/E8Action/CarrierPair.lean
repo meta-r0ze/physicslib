@@ -17,6 +17,9 @@ field runs away (`LinkRate.top_runs`). So **the rule with a rate on each link an
 
 **Two waves go across.** The step along an axis keeps the spin about it (`spin_kept`), and for each sense of the spin there is a carrier that goes forward (`both_spins`). `half_turn`: a pair with two equal spins changes its sign after half a turn about its direction, so it is a transverse wave. There are two, one for each sense. A pair with two opposite spins does not change. Those are two more waves, and they are not light.
 
+**The parts are not carriers of matter.** `heavy_parts`: let the two parts change hand, as every charged particle does. Then each wave of the pair stands still or has a phase of `2μ` or more, also in long waves. So there is no light. A hold does not help, because it gives the same law (`PairHold.held_one`).
+So what stays is the law and not the parts: **light is one record with the law `N → U N Uᵀ`**, with `U` the step of one line that does not change hand. `ParticleAction.GaugeModes`: light lives on a link, and it is the direction that leaves the reference alone, the electric charge (`E8Constants.ReferenceDirections.fixes_iff`). The middle of the hold is the middle of a link of space. "Carrier" and "empty line" are names for the two sides of this record.
+
 **The same for all generations.** The six ticks have the key of the spacetime roots, so they keep the label of a particle (`ParticleSubstrate.LineCount.root_zero_key`). A step by the root of a particle would not do: `ParticleAction.MassHop.packet_is_not_step`.
 
 **Not derived.** That such a pair is the record on a link. That it is prepared. The rule that keeps the two together is in `PairHold`, and what the pair is on E8 in `E8Transitions.LightPair`. What sets the two waves with opposite spins apart from light.
@@ -130,5 +133,25 @@ theorem pair_cone (k : Fin 3 → ℝ) (ω : ℝ) : Real.cos (ω / 2) = mean (fun
   simp only [div_div] at this
   norm_num at this
   exact this
+
+/-! ## Parts that change hand -/
+
+/-- **Heavy parts make no light.** Let both parts have the step `ForwardStep.pair`, with the change of hand `μ`. Each wave of the two together has the phase zero at every momentum, so it does not move, or its phase is `2μ` or more. -/
+theorem heavy_parts {μ : ℝ} (h0 : 0 ≤ μ) (h1 : μ ≤ Real.pi / 2) (k : Fin 3 → ℝ) {v u : Sites → ℂ} (hv : v ≠ 0) (hu : u ≠ 0) {ω ω' : ℝ}
+    (e : pair μ k *ᵥ v = Complex.exp (-(Complex.I * ω)) • v) (e' : pair μ k *ᵥ u = Complex.exp (-(Complex.I * ω')) • u) :
+    Real.cos (ω + ω') = 1 ∨ Real.cos (ω + ω') ≤ Real.cos (2 * μ) := by
+  have a := ForwardStep.pair_wave μ k hv e
+  have b := ForwardStep.pair_wave μ k hu e'
+  have c0 : 0 ≤ Real.cos μ := Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith [Real.pi_pos]) h1
+  have m1 : mean k ≤ 1 := by unfold mean; linarith [Real.cos_le_one (k 0), Real.cos_le_one (k 1), Real.cos_le_one (k 2)]
+  have m2 : -1 ≤ mean k := by unfold mean; linarith [Real.neg_one_le_cos (k 0), Real.neg_one_le_cos (k 1), Real.neg_one_le_cos (k 2)]
+  have s : Real.sin ω' ^ 2 = Real.sin ω ^ 2 := by rw [Real.sin_sq, Real.sin_sq, a, b]
+  have t := Real.sin_sq_add_cos_sq ω
+  have q : Real.cos ω ^ 2 ≤ Real.cos μ ^ 2 := by
+    rw [a, mul_pow]; exact mul_le_of_le_one_right (sq_nonneg _) (by nlinarith)
+  rw [Real.cos_add, Real.cos_two_mul, show Real.cos ω' = Real.cos ω by rw [a, b]]
+  rcases sq_eq_sq_iff_eq_or_eq_neg.1 s with h | h <;> rw [h]
+  · right; nlinarith
+  · left; nlinarith
 
 end E8Action.CarrierPair

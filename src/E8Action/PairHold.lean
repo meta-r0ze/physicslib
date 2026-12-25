@@ -17,6 +17,8 @@ import E8Action.CarrierPair
 
 **Is a hold needed?** The sum over the offsets goes as light also with no hold. But then a reader has to add up places that are ever further apart. For a pair that starts at one place the chance that both are at one place falls faster than `1/t²` (numerical, `tools/pair_parting.py`). For a reader at one place this comes on top of the thinning of light with the distance.
 
+**What the parts are.** Not carriers of matter: those change hand, and then no hold gives light (`CarrierPair.heavy_parts`). The hold is the law of one record on a link, and the middle is its place.
+
 **Premises.** That light is held: a record of the offset is not kept. That the weight depends only on the cost of the offset.
 **Not derived.** What in the machine does the hold. The middle of two ticks at a right angle is the middle of a link of space, and not a place.
 -/

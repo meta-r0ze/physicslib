@@ -4,7 +4,7 @@ import PersistenceMechanics.CapacityPartitioning
 /-!
 # Light on E8: the pair of a carrier and an empty line
 
-`E8Action.CarrierPair` is the one definition of light in this repo: a carrier and an empty line, both with the step of `E8Action.ForwardStep`. This module says what the pair is as a step of E8. The carrier takes a tick `r` of spacetime and the empty line is that of a tick `r'`. So the pair is the difference `r − r'`.
+`E8Action.CarrierPair` has the law of light: one record on a link with two sides, a carrier and an empty line, both with the step of `E8Action.ForwardStep`. The sides are not matter (`CarrierPair.heavy_parts`). This module says what the pair is as a step of E8. The carrier takes a tick `r` of spacetime and the empty line is that of a tick `r'`. So the pair is the difference `r − r'`.
 
 | Pillar of the pair | What is shown | Where |
 | --- | --- | --- |

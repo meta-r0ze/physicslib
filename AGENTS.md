@@ -178,7 +178,7 @@ Decay `MassScaling.contactWidth` (`G^2 m^5` scaling).
 | Links of space | `ClockAlignment.sliceRoots` | messages |
 | Step of matter | `ForwardStep`. **The label of a particle (`MassHop.packets`) is not its step** (`MassHop.packet_is_not_step`) | |
 | Mass, change of hand | `MassHop.hopRoots`, priced in `RowTemplate.row` | |
-| Light | `CarrierPair`. What holds it together: `PairHold`. How much fits in one wave: `SharedWave`. As a step of E8: `LightPair` | |
+| Light | A record on a link (`ParticleAction.GaugeModes`). Its law: `CarrierPair`. **Not a pair of charged particles** (`CarrierPair.heavy_parts`). What holds it together: `PairHold`. How much fits in one wave: `SharedWave`. As a step of E8: `LightPair` | |
 | Field of a load, electric or not | `ResponseLaw.lap`. With links that can be idle: `ActiveLinks.lap` | |
 | Speed and clock of a moving record | `RecordMotion` on the lattice, `Redshift` for long waves. They are different functions | |
 
