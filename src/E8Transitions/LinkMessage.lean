@@ -16,7 +16,7 @@ Take one of the six ticks of spacetime, `r` (`lights`). It moves along an axis o
 `split_iff`: so the parts are the two ends of a link of space exactly if they are spinor carriers. The two internal parts cancel (`neutral`). So the pair has no internal message.
 
 **The codebook.** `four_messages`: for each `r` the offset is one of four links, `±m` and `±m'`, at a right angle to `r` and to each other. Each has 8 splits, one for each internal label. This is the message, and `r` is the direction in which it goes.
-* **Two polarizations.** A link read from its other end has the opposite sign. `two_states`: so an amplitude on the four messages has two free numbers. These are the two transverse waves.
+* **Two polarizations.** A link read from its other end has the opposite sign (`LinkPillars.signed`). `two_states`: so an amplitude on the four messages has two free numbers. These are the two transverse waves.
 * A single root cannot do this. `r` alone has no sideways direction, and `m` alone does not count a tick (`alone`).
 
 **An update that takes whole messages to whole messages.** Each end goes its own way. Then the two ends exchange their steps in space: the reflection in the message `m`. It keeps the sum and the internal parts (`exchange`).
@@ -30,10 +30,10 @@ Take one of the six ticks of spacetime, `r` (`lights`). It moves along an axis o
 | Map | Codebook | The offset of the two ends (`split_iff`) | Proved |
 | Margin | Link margin | Two messages differ by two minima or more (`margin`) | Proved |
 | Toll | Overhead | Two parts cost one minimum more than `r` (`price`) | Proved |
-| Governor | Power limit | The two ends are never more than one link apart (`goes`) | Proved if the cost is kept (`LinkMeeting.no_parting`) and the update is the same at each tick |
-| Protocol | Framing | The ends exchange steps (`exchange`, `only_two`), and read one link with opposite signs | The exchange follows as for Governor. The sign of an amplitude is a premise |
+| Governor | Power limit | The two ends are never more than one link apart | Proved for every history of a link (`LinkPillars.held`) |
+| Protocol | Framing | The ends read one link with opposite signs | Proved for a finite account (`LinkPillars.signed`) |
 
-All six have a mechanism. That a link holds such a pair at all is the premise under the table.
+The premise is what a link is (`LinkPillars.Link`): two ends that take two roots with the sum `r` at each tick, and whose offset is always nothing or one link of space.
 
 **Not derived.**
 * The mixing of the six directions, for waves in other directions. See `LinkMeeting` and `tools/link_message_cone.py`.

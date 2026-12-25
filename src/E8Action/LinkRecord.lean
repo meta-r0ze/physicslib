@@ -18,7 +18,7 @@ A link sends a message from one node to the next. So its pillars are those of a 
 
 **With this codebook the rule with a rate is dead.** `whole_price`: if whole messages stay whole, the price `g` is a whole number. `no_whole_rule`: so either `g = 0`, and the links do not act on one another, or a field runs away. **Codebook and Governor exclude each other for this rule, at each price.**
 
-So the update of a link is not a rule that adds a small part of the triangle cost to a rate. It must take whole messages to whole messages with no small factor. Meetings on E8 already do so: a reflection moves a message by a whole number of steps. This is a direction to try and not a derivation. `E8Transitions.LinkMessage` has a codebook of this kind.
+So the update of a link is not a rule that adds a small part of the triangle cost to a rate. It must take whole messages to whole messages with no small factor. Meetings on E8 already do so: a reflection moves a message by a whole number of steps. This is a direction to try and not a derivation. `E8Transitions.LinkMessage` has a codebook of this kind, and `E8Transitions.LinkPillars` proves the six pillars with it.
 
 **Premises:** the slice, and that the record on a link is made of whole units.
 -/

@@ -51,6 +51,7 @@ import E8Transitions.EmptyCell
 import E8Transitions.AllAxes
 import E8Transitions.LinkMessage
 import E8Transitions.LinkMeeting
+import E8Transitions.LinkPillars
 
 /-! E8Transitions: how the substrate as a whole changes. Particles and hadrons decay. The vacuum has
 nothing cheaper to decay to, so its transition is growth. -/
