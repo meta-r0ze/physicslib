@@ -21,7 +21,7 @@ The Lean proofs are as follows, each building on what comes before it. When some
  * [E8 Constants](src/E8Constants): PM's substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
  * [E8 Transfer](src/E8Transfer): PM's three transfer modes (conduction, promotion, jump).  How information crosses between nodes of the E8 substrate: node elimination, routes through or around the reference, transfer across a wall and its phase, and transfer rates.
 
-### PM applied to the E8 to get Particles
+### PM applied to the E8 Node to get Particles
  * [Particle Substrate](src/ParticleSubstrate): Each E8 node is a reversible cellular automaton transferring information between nodes (OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
  * [Particle Action](src/ParticleAction): Carrier catalogue, labels and generation geometry.
  * [Particle Constants](src/ParticleConstants): Fermion-sector partition coefficients: Tier Ladder subsystems.
@@ -41,11 +41,11 @@ The Lean proofs are as follows, each building on what comes before it. When some
 ### PM applied on Hadrons to get Atoms
  * [Atoms](src/PMAtoms): Further recursive systems: nucleus (the shape is sort of like chemistry), shell, atom (e8p has full periodic table list of particles that can persist)
 
-### Looking at the E8 Substrate lifespan
+### Looking at the lifespan of nodes on the E8 Substrate
  * [E8 Transitions](src/E8Transitions): How the substrate as a whole changes. Expansion law, dark energy as one constant, and which part of the budget wins.
  * [Cosmology](src/PMCosmology):  What fills the growing substrate: dark to ordinary matter, when matter overtakes light, and the baryon excess.
 
-Todo: 
+Todo:
 
 I need to write a better overview, but as a placeholder here is my blog from April 2026 which walks through the layers at a high level.
 https://metamagic.substack.com/p/persistence-mechanics-and-the-quantum-vacuum
