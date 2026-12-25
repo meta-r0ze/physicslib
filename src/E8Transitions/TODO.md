@@ -9,11 +9,9 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
    What can still narrow it: derive the kept sum for a closed world, and derive that a carrier acts by the reflection in its own root.
 3. **Meetings at one place.** If nodes change their steps only where they are together, they spread for good and their steps settle (`Spread.ticks_spread`, `settles`). A range of one relative step is enough to hold two nodes (`Space.swing_returns`). Derive from the E8 machine whether a meeting needs one
    place. This is now the one step between single nodes and slow records: a group that stays together must reach (`SlowRecord.must_reach`), and less than one hop is enough (`slow_as_wanted`).
-4. **The value of `Λ`.** Nothing here gives a constant rate, and a finite collection cannot (`Space.no_faster`). It needs more nodes or a measure of
-   space that changes. `Growth.expansion_law` leaves `Λ` as one constant, like a starting value. Data may not
-   choose it.
-5. **What `Growth` measures.** Distance and volume between nodes grow with no new node and no event between them (`Volume.volume_law`, `events_thin`). `Growth` changes the measure of a cell, on the premise that volume counts the sites of a filled lattice. E8 as a set of differences does not supply that population and does not change. Either
-   derive a population from the nodes, or read the measure for addresses, which gives the factor `1`. Then the expansion law has no carrier here.
+4. **Is the length of `Growth` a distance on E8?** If it is, `Λ = 0` (`Ceiling.lambda_zero`), and new nodes do not change this (`births_no_faster`). If it is not, say what it measures. The rate in `Growth` is on the premise that volume counts the sites of a filled lattice. E8 as a set of differences does not supply that population and does not change.
+   Distance and volume between nodes grow with no new node and no event between them (`Volume.volume_law`, `events_thin`). With `Λ = 0` the two accounts agree only for a load with `p = −ρ/3` (`TwoAccounts.linear_ratio`). Data may not choose.
+5. **A time of speeding up.** Distances can speed up for a time, with a top (`Ceiling.speed_has_top`). Trades add no speed at late times (`trades_keep_rate`). Find whether nodes that held each other and were set free give such a time for all distances alike, and when. `SlowRecord.centre_kept` says that a break alone does not.
 6. **Light on a loaded refresh.** Find the update of the transverse field and its speed with one service in use
    (`LightShare.block_speed`).
 7. **The smallest state.** Find whether the clock stops there (`Smallest.stopped_turn`).

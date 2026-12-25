@@ -31,7 +31,7 @@ Units: `8πG = 1`. `a` is the length factor, `H = a'/a` is the growth rate, `n =
 | Why is the squared step kept? | The sum of the steps is kept in E8, and an address can count each of the three kinds of tick | `StepCharge.kinds`, `kinds_kept` |
 | Can two nodes stay together? | Yes, if they join. This gives back one minimum and needs a step across both D₄s | `Meeting.fuse_iff`, `fuse_needs_bridge` |
 | Can exact, alike empty space pick a place to act? | No | `Alike.no_single_place` |
-| How large is `Λ`? | Open. `Λ ≥ 0` | `Region.lambda_nonneg` |
+| How large is `Λ`? | Zero, if lengths are distances on E8 and the load thins out. Else open, with `Λ ≥ 0` | `Ceiling.lambda_zero`, `Region.lambda_nonneg` |
 
 ## Growth as differences
 
@@ -391,6 +391,18 @@ The rule: move, then trade steps with the one node within one hop, if there is e
 | Do the slow rings of `slow_pair` run without names, from one place? | No, under no nameless rule | `ring_named` |
 
 **The trade rule is a premise.** It is one simple rule, and PM does not single it out. With three nodes in reach it does nothing.
+
+## Is there room for a constant rate?
+
+| Question | Answer | Theorem |
+| --- | --- | --- |
+| Do new nodes make distances grow faster? | No. A new node starts one step from an old one, so any two are at most `D + 2n` hops apart | `Ceiling.from_start`, `births_no_faster` |
+| Can a distance on E8 keep a constant rate? | No | `no_steady_rate` |
+| What is `Λ` then? | `Λ ≤ 0`, and `Λ = 0` if the load thins out to nothing | `lambda_not_pos`, `lambda_zero` |
+| Can distances speed up at all? | Yes, for a time. The speed has a top | `speed_has_top` |
+| Do trades at a distance add speed? | Not at late times. The sum of the squares is the same | `trades_keep_rate` |
+
+**Premise:** the length `a` is a distance on E8, and each step is one forward message.
 
 ## What the spreading law says by itself
 
