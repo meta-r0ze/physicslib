@@ -5,10 +5,10 @@
   With it a link has the six pillars (`E8Transitions.LinkPillars.link_pillars`). Open, in this order:
   1. **The rule of a place.** `E8Transitions.PlaceRule` has Map, Protocol, Toll and Margin of a place, and the reason to keep both totals. `PlaceRoom` has Capacity. Open:
      - **Governor:** a meeting can pass or turn, and nothing chooses. For the speed of light it does not matter how often it turns, only that it can. Closure asks that some do.
-     - **How full is the vacuum?** A place has 16 lines and holds eight messages (`PlaceRoom`). Light needs two to six of them (numerical). The vacuum cell uses its lines for `171/172` of a service in each tick, with a budget of `π`. Find what one service is for a line: one end of a message (then the vacuum is too full), or a phase (then it is about a third full).
+     - **The update of an amplitude.** `E8Transitions.PlaceWave.mix` makes light from one message in an empty place. That it is real, its own inverse and alike for the axes is a premise. Derive it, prove the cone for all directions, and find what its second family of waves is (phase near a half turn).
   2. **Matter in a place.** The same for the carriers of a channel. The speed `0.289` of matter comes from a mixing that is put in by hand (`ParticleAction.MatterStep`); that of light, `1/4`, does not depend on such a choice. So the comparison of the two waits for the rule for matter.
   3. **The label.** A message carries one of 8 internal labels, and a carrier meets it only with the same label. Derive the sum over labels that all charges see, and its weight.
-  4. **The energy of a message**: its phase for each tick. Then write the link as an `AdmittedExecution`.
+  4. **A link as an `AdmittedExecution`.** The phase of a message is `|k|/4` for each tick, with no rest phase (`PlaceWave`). Write the execution with it.
   Closed roads: a small price times a triangle cost cannot keep messages whole (`LinkRecord.no_whole_rule`), the triangle action with a sign for time does not persist (`TriangleTime.no_weight`), and single vector carriers have no transverse waves (`E8Transitions.AllAxes.no_transverse`).
 
 - **Reference update on all axes of space.** `NativeCarrierProtocol.lookup` moves the carriers of two axes. The rule that serves the three axes of space alike is `E8Transitions.AllAxes.three_axes`, and the axis of rest cannot move (`rest_stays`). Rebuild the reference protocol on it, with its coupling site.

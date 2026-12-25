@@ -21,7 +21,7 @@ A link is a wire (`LinkPillars`). A place is where wires meet. A message is a di
 
 **It does not matter how many.** `moments`: the sums over the 24 messages of the products of `r`, `m` and `r × m`. The two totals `E` and `B` have equal weight in all directions, the flow of `E` is given by `B` and that of `B` by `E`, each through the sign of an orientation, and nothing else. For long waves this is the form of Maxwell's equations with the speed `√(128/64 · 128/256) = 1` in units of half a hop for each two ticks: **a quarter of a hop for each tick, in all directions**, half of the speed of a message by itself. Numerical (`tools/place_meetings.py`): this holds if only crossings turn, if only head-on meetings turn, or both.
 
-**What this needs.** Messages that meet. One message in an empty place goes straight on. So a wave of this kind is a wave in a vacuum that holds messages, or the amplitudes of one message mix. Neither is derived.
+**What this needs.** Messages that meet, if messages are counted. One message by itself does it with an amplitude (`PlaceWave`).
 
 **The six pillars of a place.** Map, Protocol (the sign of a reading, from the link), Toll and Margin (all labels differ) have a mechanism here. Governor has the two outcomes and no rule for how often. Capacity is a limit of the lines and not of the words: `PlaceRoom`.
 -/
