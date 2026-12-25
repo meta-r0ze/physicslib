@@ -29,7 +29,7 @@ import Mathlib.LinearAlgebra.CrossProduct
 
 **Exact and not exact.** `sides_kept`: a record that is the same or opposite under exchange of its sides stays so, at each wave. The split of the ten that are the same into `E`, `B` and spin holds for long waves only: the parts of the step with `β` and `side` mix them, and these go as `K²`.
 
-**Not derived.** Why only the six are filled. How a charge changes the part that stands still. That `E` is the rate of the link phase, and not `B`: the six treat them alike.
+**Not derived.** Why only the six are filled. The law treats `E` and `B` alike. How a charge writes on them, and so which one is electric, is in `LinkSource`.
 -/
 
 noncomputable section

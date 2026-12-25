@@ -8,7 +8,7 @@ Most of what is open here waits for one thing below: **how a charge makes light*
 
 | Step | Where | Size | What it gives |
 | --- | --- | --- | --- |
-| 1. How a charge makes light | `E8Action`, "The update of a link" | Next | The record of light has Maxwell's equations with no source (`E8Action.LinkField`). Left: the source, from the hop of a charge |
+| 1. The mark that a charge leaves in short waves | `E8Action`, "The update of a link" | Next | Light has Maxwell's equations (`E8Action.LinkField`) with a charge that writes on its link, and the field at rest is that of Coulomb (`LinkSource`). Left: the exact step in short waves |
 | 2. The rest of the pull of moving nodes | Item 1 | Small, after step 1 | Done for a steady motion, up to the speed `c` (`MovingPull`). Left is `c`, and that the field of a load travels as `MovingPull.Travels` says |
 | 3. Growth of the sky | Items 1, 2, 6, 7, and PMCosmology | Last | It needs all of the above, and the amount of matter |
 
