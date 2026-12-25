@@ -20,7 +20,7 @@ import ParticleAction.MatterPlace
 * `other_hand`: the empty line of the right hand moves with its spin along, as the left carrier does. So by `MatterPlace.pair_up` the wave goes across its direction with the speed of matter.
 * `bridge`: **what such a jump carries inside is one message for all matter.** It is `h` for each up quark and the neutrino, and `−h` for each down quark and the electron, for all colours. `bridge_least`: `h` is one of the least internal messages. It is the same message that a mass needs, because a mass exchanges the hands.
 
-So light on this road is an up jump and a down jump with opposite `h`, or the vacuum holds `h`. Neither is derived.
+`HandMessage`: `h` is held by the hidden label of the clock, and it cancels after two changes of hand.
 
 **The candidates for light now:** this pair across the hands, with the speed of matter; and the message of its own (`E8Transitions.PlaceWave`), which is slower than matter.
 

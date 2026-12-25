@@ -28,6 +28,11 @@ direction (`same_hand`). Two forward carriers with opposite internal messages ar
 across the two hands of one particle is neutral, and its wave goes across (`other_hand`). **All matter changes hand by
 one internal message**, `h` for up quarks and neutrinos and `−h` for down quarks and electrons (`bridge`).
 
+[HandMessage](HandMessage.lean) asks what holds `h`. No root has it alone (`no_bare`). Only the hidden label of the
+clock, `cu`, has it with no tick and no place (`free_of_time`, `label_is_hand`). Two changes of hand leave one unit of
+rest, two ticks, and no `h` (`two_make_rest`). A forward carrier changes its hand by one tick along an axis, for the
+up kind to the left and for the down kind to the right (`mass_step`).
+
 ## What ParticleAction is
 
 ParticleAction catalogues the matter and gauge content that the E8 substrate supplies. It

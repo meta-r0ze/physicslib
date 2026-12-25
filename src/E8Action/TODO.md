@@ -7,8 +7,9 @@
      - **Governor:** a meeting can pass or turn, and nothing chooses. For the speed of light it does not matter how often it turns, only that it can. Closure asks that some do.
      - **The update of an amplitude.** `E8Transitions.PlaceWave.mix` makes light from one message in an empty place. That it is real, its own inverse and alike for the axes is a premise. Derive it, prove the cone for all directions, and find what its second family of waves is (phase near a half turn).
   2. **Two candidates for light.** A message of its own (`PlaceWave`) has the speed `0.250`, and matter has `0.289`. A pair across the two hands of one particle has `0.289`, is neutral and goes across its direction (`ParticleAction.EndSpin`). A pair in one channel is out: it is sound. Open for the pair across the hands:
-     - It carries `h` inside, one message for all matter, with the sign of the kind (`EndSpin.bridge`). Does an up jump go with a down jump, or does the vacuum hold `h`? This is also the message that a mass needs. See if both have one rule.
+     - It carries `h` inside. `h` cancels after two changes of hand and leaves two ticks of rest (`ParticleAction.HandMessage.two_make_rest`). Show that light changes its hand at each step.
      - Its two ends go to opposite tetrahedra. Write `Link` for it, and show that the ends stay together.
+     - **Mass.** A carrier changes its hand by one of six ticks, three for each step (`HandMessage.mass_step`). Find how often it does. This is the rest phase of matter.
   3. **The label.** A message carries one of 8 internal labels, and a carrier meets it only with the same label. Derive the sum over labels that all charges see, and its weight.
   4. **A link as an `AdmittedExecution`.** The phase of a message is `|k|/4` for each tick, with no rest phase (`PlaceWave`). Write the execution with it.
   Closed roads: a small price times a triangle cost cannot keep messages whole (`LinkRecord.no_whole_rule`), the triangle action with a sign for time does not persist (`TriangleTime.no_weight`), and single vector carriers have no transverse waves (`E8Transitions.AllAxes.no_transverse`).
