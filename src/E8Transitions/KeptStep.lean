@@ -1,0 +1,105 @@
+import E8Transitions.Flow
+import E8Transitions.LinkShift
+
+/-!
+# Is the mean step at a place kept?
+
+`Flow.same_rate`: no event raises the rate of a sky with one law, if it keeps the mean step at its place. Here that premise is derived for records, as far as it is true.
+
+**What a rule keeps that is the same at each place and each tick.** Move all by one hop, or wait one tick. This gives a state the phase of its total momentum, or of its total phase for each tick. A rule that does not see the move can join only states with the same number, up to whole turns.
+* `kept_turn`: so **the total momentum and the total phase are kept, up to whole turns.** This holds for births, meetings and steps of any kind, with any number of parts.
+* `kept_small`: if the change is less than one turn, it is zero. For slow records of small phase this is so.
+
+**From momentum to steps.** `weight`: the momentum of a slow record is `3 tan μ` times its speed, with `μ` its rest phase (`ForwardStep.pair`). So the kept sum is that of the steps, each with the weight `tan μ`. But the kept phase is the sum of the `μ`. **The two weights are not the same number.**
+* `rate_ratio`: an event that changes the sum of the weights from `M` to `M'` at each place changes the rate to `H' = H · M / M'`.
+* `same_kinds`: so if the kinds of the records at each place are the same after, or only move between places, the rate is kept.
+
+**One way to a push is left.** `parts_push`: a record that goes over into two of less phase has less weight after, so the parts go faster. `push_bound`: the gain is at most `tan μ / μ` in all, for any number of parts and steps. For small `μ` this is `1 + μ²/3`. With one event for each refresh, `μ = 1/43`, it is `1.0002`. The reverse, light records that join to a heavy one, slows by the same factor.
+
+So **a sky of records with small rest phases does not speed up.** A push of a size that matters needs records whose rest phase is near one radian for each tick, and that turn into lighter ones everywhere at the same time.
+
+**Premises:** the rule of an event is the same at each place and each tick. Records are slow, so their speed is used to the first order and their phase is the rest phase. The rest phase is below a quarter turn. That an event does not change a total by a whole turn is `kept_small` for small phases only. For a node that is a single tick and not a record, a rule can still be the same everywhere and change its steps (`Reproduction.more_nodes_obey`).
+-/
+
+noncomputable section
+open Filter Topology Finset
+namespace E8Transitions.KeptStep
+open LinkShift
+
+/-- `P` is the total of a state: its momentum along an axis, or its phase for each tick. The rule `M` does not see a move by one hop, or by one tick. -/
+def Same {S : Type*} (P : S → ℝ) (M : S → S → ℂ) : Prop := ∀ c d, Complex.exp (P d * Complex.I) * M d c = M d c * Complex.exp (P c * Complex.I)
+
+/-- **The total is kept, up to whole turns.** -/
+theorem kept_turn {S : Type*} {P : S → ℝ} {M : S → S → ℂ} (h : Same P M) {c d : S} (hM : M d c ≠ 0) : ∃ z : ℤ, P d = P c + z * (2 * Real.pi) := by
+  have e := h c d
+  rw [mul_comm (M d c)] at e
+  obtain ⟨z, hz⟩ := Complex.exp_eq_exp_iff_exists_int.1 (mul_right_cancel₀ hM e)
+  refine ⟨z, ?_⟩
+  have := congrArg Complex.im hz
+  simpa using this
+
+/-- **A change of less than a turn is none.** -/
+theorem kept_small {S : Type*} {P : S → ℝ} {M : S → S → ℂ} (h : Same P M) {c d : S} (hM : M d c ≠ 0) (small : |P d - P c| < 2 * Real.pi) : P d = P c := by
+  obtain ⟨z, hz⟩ := kept_turn h hM
+  have t : (0 : ℝ) < 2 * Real.pi := by positivity
+  rw [hz, add_sub_cancel_left, abs_mul, abs_of_pos t] at small
+  have a : |(z : ℝ)| < 1 := by nlinarith
+  have b : z = 0 := Int.abs_lt_one_iff.1 (by exact_mod_cast a)
+  rw [hz, b]; simp
+
+/-- **The momentum of a slow record is `3 tan μ` times its speed**, in every direction. -/
+theorem weight {n : Fin 3 → ℝ} (hn : ∑ j, n j ^ 2 = 1) {μ : ℝ} (h0 : 0 < μ) (h1 : μ < Real.pi / 2) : Tendsto (fun t => t / pace n μ t) (𝓝[>] 0) (𝓝 (3 * Real.tan μ)) := by
+  have s := Real.sin_pos_of_pos_of_lt_pi h0 (by linarith [Real.pi_pos])
+  have c := Real.cos_pos_of_mem_Ioo ⟨by linarith, h1⟩
+  have p := (pace_small hn h0 h1).inv₀ (by positivity)
+  rw [show (Real.cos μ / (3 * Real.sin μ))⁻¹ = 3 * Real.tan μ by rw [Real.tan_eq_sin_div_cos]; field_simp] at p
+  exact p.congr fun t => inv_div _ _
+
+variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+
+/-- **The rate goes as one over the weight.** At each of two places the weight is `M` before and `M'` after, and the momentum is kept. -/
+theorem rate_ratio {p q c c' : W} (ne : p ≠ q) {H H' M M' : ℝ} (a : M' • (c' + H' • p) = M • (c + H • p)) (b : M' • (c' + H' • q) = M • (c + H • q)) : M' * H' = M * H := by
+  have k : (M' * H' - M * H) • (p - q) = 0 := by
+    have := congrArg₂ (· - ·) a b
+    linear_combination (norm := module) this
+  simpa [sub_eq_zero, ne] using k
+
+/-- **The same kinds, the same rate**, for any numbers of parts `S` before and `T` after that stand around the place. -/
+theorem same_kinds {κ κ' : Type*} (S : Finset κ) (T : Finset κ') {μ : κ → ℝ} {μ' : κ' → ℝ} {s : κ → W} {w' s' : κ' → W} {p c c' : W} {H H' : ℝ}
+    (pos : 0 < ∑ k ∈ T, Real.tan (μ' k)) (kinds : ∑ k ∈ T, Real.tan (μ' k) = ∑ k ∈ S, Real.tan (μ k))
+    (around : ∑ k ∈ S, Real.tan (μ k) • s k = 0) (around' : ∑ k ∈ T, Real.tan (μ' k) • s' k = 0) (law : ∀ k ∈ T, w' k = c' + H' • (p + s' k))
+    (momentum : ∑ k ∈ T, Real.tan (μ' k) • w' k = ∑ k ∈ S, Real.tan (μ k) • (c + H • (p + s k))) : c' + H' • p = c + H • p := by
+  refine Flow.parts_at T pos law around' ?_
+  have : ∀ k ∈ S, Real.tan (μ k) • (c + H • (p + s k)) = Real.tan (μ k) • (c + H • p) + H • (Real.tan (μ k) • s k) := fun k _ => by module
+  rw [momentum, sum_congr rfl this, sum_add_distrib, ← sum_smul, ← smul_sum, around, smul_zero, add_zero, kinds]
+
+/-- **Two parts have less weight than the whole.** -/
+theorem parts_push {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (h : a + b < Real.pi / 2) : Real.tan a + Real.tan b < Real.tan (a + b) := by
+  have ta := Real.tan_pos_of_pos_of_lt_pi_div_two ha (by linarith)
+  have tb := Real.tan_pos_of_pos_of_lt_pi_div_two hb (by linarith)
+  have ca := Real.cos_pos_of_mem_Ioo ⟨by linarith, (by linarith : a < Real.pi / 2)⟩
+  have cb := Real.cos_pos_of_mem_Ioo ⟨by linarith, (by linarith : b < Real.pi / 2)⟩
+  have cs := Real.cos_pos_of_mem_Ioo ⟨by linarith, h⟩
+  have sa := Real.sin_pos_of_pos_of_lt_pi ha (by linarith)
+  have sb := Real.sin_pos_of_pos_of_lt_pi hb (by linarith)
+  have ss := Real.sin_pos_of_pos_of_lt_pi (add_pos ha hb) (by linarith)
+  have e : Real.tan a + Real.tan b = Real.sin (a + b) / (Real.cos a * Real.cos b) := by
+    rw [Real.tan_eq_sin_div_cos, Real.tan_eq_sin_div_cos, Real.sin_add]; field_simp
+  rw [e, Real.tan_eq_sin_div_cos]
+  refine div_lt_div_of_pos_left ss cs ?_
+  rw [Real.cos_add]; nlinarith [mul_pos sa sb]
+
+/-- **The most that all such events can give.** The rest phases `μ' k` of the parts add up to `μ`. -/
+theorem push_bound {κ : Type*} (T : Finset κ) {μ' : κ → ℝ} {μ H H' : ℝ} (h0 : 0 < μ) (h1 : μ < Real.pi / 2) (hH : 0 ≤ H) (pos : ∀ k ∈ T, 0 < μ' k) (sum : ∑ k ∈ T, μ' k = μ)
+    (rate : (∑ k ∈ T, Real.tan (μ' k)) * H' = Real.tan μ * H) : H' ≤ Real.tan μ / μ * H := by
+  have le : μ ≤ ∑ k ∈ T, Real.tan (μ' k) := by
+    rw [← sum]
+    refine sum_le_sum fun k hk => (Real.lt_tan (pos k hk) ?_).le
+    exact (single_le_sum (fun i hi => (pos i hi).le) hk).trans_lt (sum ▸ h1)
+  have t := Real.tan_pos_of_pos_of_lt_pi_div_two h0 h1
+  have g : 0 < ∑ k ∈ T, Real.tan (μ' k) := h0.trans_le le
+  have e : H' = Real.tan μ * H / ∑ k ∈ T, Real.tan (μ' k) := by rw [eq_div_iff g.ne', mul_comm]; exact rate
+  rw [e, div_mul_eq_mul_div]
+  exact div_le_div_of_nonneg_left (by positivity) h0 le
+
+end E8Transitions.KeptStep

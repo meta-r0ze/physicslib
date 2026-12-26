@@ -4,15 +4,14 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md), by the same 
 
 ## The order
 
-Nothing in the law of light blocks the rest any more. Growth now waits for the load, and for the one premise that a push could still use.
+Nothing in the law of light blocks the rest any more. No event of records with small rest phases speeds the sky up (`KeptStep`). Growth now waits for the load.
 
 | Step | Where | Size | What it gives |
 | --- | --- | --- | --- |
-| 1. Is the mean step at a place kept? | Items 2 and 4 | Next | All results against a speeding up rest on it (`Flow.no_push`, `same_rate`). Meetings and births have it as a premise |
-| 2. The rest of the pull of moving nodes | Item 1 | Small | Done for a steady motion, up to the speed `c` (`MovingPull`). Left is `c`, and that the field of a load travels as `MovingPull.Travels` says |
-| 3. The amount of matter | Item 1, and PMCosmology | Large | The load. It only slows (`OneLaw.slowing_between`) |
+| 1. The rest of the pull of moving nodes | Item 1 | Small, next | Done for a steady motion, up to the speed `c` (`MovingPull`). Left is `c`, and that the field of a load travels as `MovingPull.Travels` says |
+| 2. The amount of matter, and its rest phase | Items 1 and 2, and PMCosmology | Large | The load. It only slows (`OneLaw.slowing_between`). A dark record of large rest phase is the one lead for a push (`KeptStep.push_bound`) |
 
-What the first two steps can use: only six internal steps have events that keep the charge (`ParticleAction.ChargeMeeting`), and single vector carriers have no transverse waves (`AllAxes.no_transverse`).
+What these steps can use: only six internal steps have events that keep the charge (`ParticleAction.ChargeMeeting`), and single vector carriers have no transverse waves (`AllAxes.no_transverse`).
 
 The rows `hubble_age` and `deceleration_q0` of `e8p` compare the case with no load.
 
@@ -20,7 +19,7 @@ The rows `hubble_age` and `deceleration_q0` of `e8p` compare the case with no lo
 
 1. **How much load is there, and does it move by the static field?** Both accounts are cases of `3H² = ρ + Λ + 3E/x²` (`OneLaw.one_law`). For each length that E8 offers `Λ = 0` for good (`Ceiling.lambda_zero`). A load of nodes that move apart pulls (`Neighbours.link_ends`, `even_is_fixed`), and a closed lattice only makes this weaker (`never_pushes`).
    Left are the size of the load, the number `E` at the start, and the speed `c` of the field, which enters only as `(speed / c)²` (`MovingPull.steady`). The load needs the matter count of [PMCosmology](../PMCosmology/TODO.md).
-2. **Can something raise `K`?** Not in one law for all distances, if the mean step at each place is kept: births, meetings and steps that are not ticks then leave the rate as it is (`Flow.same_rate`). A pull only slows (`OneLaw.slowing_between`). Left: derive that the mean step is kept, or find the event that breaks it. Such a kick has to grow with the distance (`Flow.needs_kick`).
+2. **Can something raise `K`?** Not in one law for all distances, for records of small rest phase: births, meetings and steps that are not ticks then leave the rate as it is (`Flow.same_rate`, `KeptStep.same_kinds`). A pull only slows (`OneLaw.slowing_between`). One lead is left: records whose rest phase is near one radian for each tick, and that turn into lighter ones everywhere (`KeptStep.parts_push`). Find whether such a record exists, and how records of many lines add their weights. Find also whether an event can change a total by a whole turn (`KeptStep.kept_turn`).
    A filler of space would do it too. Empty cells do not give one: their cost cannot drift (`EmptyCell.no_drift`). Left are records that stay behind, and new cells.
 
 ## Light

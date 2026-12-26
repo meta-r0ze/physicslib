@@ -22,7 +22,7 @@ This is for the whole collection. A part of it can gain squares from the rest.
 * `same_rate`: so if this is true at two places, **the rate of the law is the same after the events.** A sky with one law cannot get a higher rate from births, for any number of them.
 * `needs_kick`: a change of the rate needs a kick that grows with the distance. A copy of a step keeps the mean step, so it is no way out.
 
-**Premise:** the mean step at a place is kept. For meetings it is that of `Meeting`. For births it is not derived (`Reproduction.more_nodes_obey`).
+**Premise:** the mean step at a place is kept. `KeptStep` derives it for slow records, up to a part `μ²/3` that depends on their rest phase `μ`. For single ticks it is that of `Meeting`.
 -/
 
 noncomputable section
