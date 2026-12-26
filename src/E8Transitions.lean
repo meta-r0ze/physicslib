@@ -49,6 +49,7 @@ import E8Transitions.CellReadings
 import E8Transitions.WaysToGrow
 import E8Transitions.RestScale
 import E8Transitions.PairBirth
+import E8Transitions.LoadCurve
 import E8Transitions.RareEvents
 import E8Transitions.NewNodes
 import E8Transitions.QuietNode

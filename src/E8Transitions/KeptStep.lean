@@ -18,6 +18,8 @@ import E8Transitions.LinkShift
 
 * `only_once`: and it is a gain that comes once. Whatever the records do in a history, joins and partings in any order, the speed never passes `W / Φ` times the first one, with `W` the first weight and `Φ` the kept phase. **So it is not a way to grow for good.**
 
+**Records of many lines.** Lines that move together have one speed, so the weights add: `Σ tan μ`. `lines_least`: this is never less than the rest phase `Σ μ` of the whole. `many_lines`: if a rest phase is spread evenly over more and more lines, the weight goes to it. **So a heavy record of many lines pushes less than one of few lines, and the bound `only_once` holds for the lines.**
+
 **A new record is paid with phase.** `few_records`: the phase of a wave of matter is at least its rest phase (`ForwardStep.pair_rises`). So if the total phase `Φ` is kept and each record has a rest phase of `μ₀` or more, there are at most `Φ / μ₀` records at any time. **Births of matter end**, and the parents pay for them. Waves with no rest phase are not bounded by this.
 
 So **a sky of records with small rest phases does not speed up.** A push of a size that matters needs records whose rest phase is near one radian for each tick, and that turn into lighter ones everywhere at the same time.
@@ -117,5 +119,18 @@ theorem only_once {w H : ℕ → ℝ} {Φ : ℝ} (hΦ : 0 < Φ) (h0 : 0 ≤ w 0 
 theorem few_records {κ : Type*} (T : Finset κ) {ω μ : κ → ℝ} {μ₀ Φ : ℝ} (h0 : 0 < μ₀) (rest : ∀ k ∈ T, μ₀ ≤ μ k) (rises : ∀ k ∈ T, μ k ≤ ω k) (kept : ∑ k ∈ T, ω k = Φ) : (T.card : ℝ) ≤ Φ / μ₀ := by
   rw [le_div_iff₀ h0, ← kept, ← nsmul_eq_mul]
   exact card_nsmul_le_sum T ω μ₀ fun k hk => (rest k hk).trans (rises k hk)
+
+/-- **The weight of a record of many lines is at least its rest phase.** -/
+theorem lines_least {κ : Type*} (T : Finset κ) {μ : κ → ℝ} (h0 : ∀ k ∈ T, 0 ≤ μ k) (h1 : ∀ k ∈ T, μ k < Real.pi / 2) : ∑ k ∈ T, μ k ≤ ∑ k ∈ T, Real.tan (μ k) :=
+  sum_le_sum fun k hk => Real.le_tan (h0 k hk) (h1 k hk)
+
+/-- **Spread over many lines, the weight is the rest phase.** -/
+theorem many_lines (μ : ℝ) : Tendsto (fun n : ℕ => (n : ℝ) * Real.tan (μ / n)) atTop (𝓝 μ) := by
+  have d : HasDerivAt (fun x => Real.tan (μ * x)) μ 0 := by
+    have := (Real.hasDerivAt_tan (x := μ * 0) (by simp)).comp (0 : ℝ) ((hasDerivAt_id' (0 : ℝ)).const_mul μ)
+    simpa [Function.comp_def] using this
+  have t := d.tendsto_slope_zero_right.comp (tendsto_inv_atTop_nhdsGT_zero.comp (tendsto_natCast_atTop_atTop (R := ℝ)))
+  refine t.congr fun n => ?_
+  simp [div_eq_mul_inv]
 
 end E8Transitions.KeptStep

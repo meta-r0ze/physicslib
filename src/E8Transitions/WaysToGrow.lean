@@ -31,11 +31,11 @@ By a numerical count one start fills `2, 6, 12, 25, 36, 56, 80, 117` addresses a
 * `one_hidden`: with hops and stays one hidden direction is left. Two such words of one length that end at one place differ by a multiple of `rest − 2 · stay`, and the multiple counts the stays.
 * But no known step mixes hops and stays: not in one sector (`E8Action.StayStep.one_sector_no_stay`), and not in two, if the address is kept (`StayStep.addressed_iff`, `ParticleSubstrate.ForwardTicks.only_hops_return`). A record of stays alone never moves (`QuietNode.no_sky`).
 
-**So no record that keeps its label at each tick spreads in the hidden directions**, for the steps that are known. A record whose label comes back only after some ticks is not excluded.
+**So no record that keeps its label at each tick spreads in the hidden directions**, for the steps that are known. `same_key`: nor does one whose label changes by the same amount at each tick, if it does not stay. Then the place fixes the address again. Left is a record that mixes ticks of different keys. It has no generation at any time, so it is not in the catalogue of `ParticleSubstrate.RecordLabels`.
 
 **What PM adds.** An update that merges no states comes back to the start or never repeats (`PersistenceMechanics.Growth.repeat_or_grow`). It does not say which (`ClosedStart.small_world`). So growth is allowed and not forced.
 
-**Premises:** finitely many contents at an address, and one blank. The phases of waves are real numbers and not such contents. For them this holds after they are written in whole units (`E8Action.WholeRate`) with a bounded number of units on a link. `only_spread` is for a world with an edge. `few_readings` needs no edge.
+**Premises:** finitely many contents at an address, and one blank. The phases of waves are real numbers and not such contents. For them this holds after they are written in whole units: with a budget for each tick a link has finitely many numbers (`E8Action.WholeRate.few`). The state is then an amplitude on worlds. `amplitude_spread`: each mean over such worlds is bounded as long as their spread is. `only_spread` is for a world with an edge. `few_readings` needs no edge.
 -/
 
 noncomputable section
@@ -118,6 +118,15 @@ theorem reach {s : ℕ → V → A} {k R : ℕ} (near : ∀ n x, s (n + 1) x ≠
     refine (abs_add_le _ _).trans ?_
     push_cast at a ⊢
     linarith
+
+/-- **The same for amplitudes.** `p` is the chance of each world, and all of them have the spread `R`. Then the mean of a number is bounded. -/
+theorem amplitude_spread [Finite A] (F : (V → A) → ℝ) (blind : ∀ v s, F (moved v s) = F s) (R : ℕ) : ∃ C, ∀ (T : Finset (V → A)) (p : (V → A) → ℝ), (∀ s ∈ T, 0 ≤ p s ∧ Within o s R) → ∑ s ∈ T, p s = 1 → |∑ s ∈ T, p s * F s| ≤ C := by
+  obtain ⟨C, hC⟩ := only_spread (o := o) F blind R
+  refine ⟨C, fun T p h one => ?_⟩
+  calc |∑ s ∈ T, p s * F s| ≤ ∑ s ∈ T, |p s * F s| := abs_sum_le_sum_abs _ _
+    _ ≤ ∑ s ∈ T, p s * C := sum_le_sum fun s hs => by
+        rw [abs_mul, abs_of_nonneg (h s hs).1]; exact mul_le_mul_of_nonneg_left (hC s (h s hs).2) (h s hs).1
+    _ = C := by rw [← sum_mul, one, one_mul]
 
 /-- A tick moves at most `4` in each coordinate. -/
 theorem tick_near : ∀ r ∈ ticks, ∀ i, |r i| ≤ 4 := by decide +kernel
@@ -255,6 +264,29 @@ theorem one_hidden (a b : List V) (ha : ∀ r ∈ a, r ∈ ticks ∧ E8Action.Cl
   funext i
   have := congrFun e i
   simp only [Pi.smul_apply, smul_eq_mul, mul_assoc] at this ⊢
+  omega
+
+/-- Two ticks of one key that both move in space differ only by their places. -/
+theorem same_key_step : ∀ r ∈ ticks, ∀ s ∈ ticks, E8Action.ClockAlignment.glueKey r = E8Action.ClockAlignment.glueKey s → place r ≠ 0 → place s ≠ 0 →
+    (4 : ℤ) • r - ∑ j, place r j • axis j = (4 : ℤ) • s - ∑ j, place s j • axis j := by decide +kernel
+
+/-- **One key at each tick, and no stay: the place fixes the address.** The key may be any of the four. -/
+theorem same_key {r₀ : V} (h₀ : r₀ ∈ ticks) (m₀ : place r₀ ≠ 0) (a b : List V) (ha : ∀ r ∈ a, r ∈ ticks ∧ E8Action.ClockAlignment.glueKey r = E8Action.ClockAlignment.glueKey r₀ ∧ place r ≠ 0)
+    (hb : ∀ r ∈ b, r ∈ ticks ∧ E8Action.ClockAlignment.glueKey r = E8Action.ClockAlignment.glueKey r₀ ∧ place r ≠ 0) (len : a.length = b.length) (same : place a.sum = place b.sum) : a.sum = b.sum := by
+  have w (l : List V) (hl : ∀ r ∈ l, r ∈ ticks ∧ E8Action.ClockAlignment.glueKey r = E8Action.ClockAlignment.glueKey r₀ ∧ place r ≠ 0) :
+      (4 : ℤ) • l.sum = (l.length : ℤ) • ((4 : ℤ) • r₀ - ∑ j, place r₀ j • axis j) + ∑ j, place l.sum j • axis j := by
+    induction l with
+    | nil => simp [show place (0 : V) = 0 by decide +kernel]
+    | cons r l ih =>
+      obtain ⟨x, y, z⟩ := hl r List.mem_cons_self
+      have t := sub_eq_iff_eq_add.1 (same_key_step r x r₀ h₀ y z m₀)
+      rw [List.sum_cons, smul_add, t, ih fun x hx => hl x (List.mem_cons_of_mem _ hx), place_add]
+      simp only [Fin.sum_univ_three, Pi.add_apply, List.length_cons]
+      push_cast; module
+  have e : (4 : ℤ) • a.sum = (4 : ℤ) • b.sum := by rw [w a ha, w b hb, len, same]
+  funext i
+  have := congrFun e i
+  simp only [Pi.smul_apply, smul_eq_mul] at this
   omega
 
 end E8Transitions.WaysToGrow

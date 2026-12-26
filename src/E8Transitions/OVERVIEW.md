@@ -28,6 +28,8 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 | What is read at one address has finitely many values, so it has a top | `WaysToGrow.few_readings`, `reading_top` |
 | The common rest phase does not grow: it was never smaller, and it cannot drift | `RestScale.never_smaller`, `no_drift` |
 | New records of matter are paid with phase, so their number has a top | `KeptStep.few_records` |
+| Nothing fixes the amount of matter. It is a part of the start | `LoadCurve.any_load` |
+| **The two numbers of the growth lie on one curve, whatever the load is** | `LoadCurve.one_curve` |
 | Heavy records that turn into lighter ones speed the spread up once and not for good | `KeptStep.only_once` |
 | The spread has three directions in space and three that space does not see | `WaysToGrow.hidden_iff`, `hidden_reached`, `ticks_hidden` |
 | A record that keeps its generation at each tick can take only the six hops and the stay. The other 15 ticks change it. No known step mixes hops and stays, so no such record spreads in the hidden directions | `WaysToGrow.label_ticks`, `one_hidden`; `E8Action.StayStep.one_sector_no_stay`, `addressed_iff` |
@@ -114,7 +116,7 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Volume grows as `n³` with four nodes. No new node is needed | `Volume.volume_law`, `events_thin` |
 | The squared step in space is kept in E8. Each kind of tick has an address that counts it | `Space.charge`, `StepCharge.kinds_kept` |
 
-**Premise:** nodes change their steps only where they are together (TODO 6).
+**Premise:** nodes change their steps only where they are together (TODO 7).
 
 ### 4. What does an observer see? — On a premise
 
@@ -284,7 +286,7 @@ There are two systems here: the whole that grows, and one new record. The first 
 | Finiteness | Capacity | An empty upper wave, one step away at most (`NewNodes.born_linked`) | Proved |
 | Finiteness | Margin | The two have parted. The chance to be undone later goes to zero (`PairBirth.undone_tail`) | Proved, if a chance is at most one over the volume |
 | Conservation | Map | The totals of charge, momentum and phase stay (`KeptStep.kept_turn`, `ParticleAction.ChargeMeeting.blind_keeps`) | Proved, if the rule is the same at each place and tick |
-| Conservation | Protocol | The hop on a link. If the links change, a lower wave has an upper part (`PairBirth.joins`, `opens`) | Proved, if the lower waves are taken |
+| Conservation | Protocol | The hop on a link. If the links change, a lower wave has an upper part (`PairBirth.joins`, `opens`). The share that goes up is `PairBirth.chance_eq` | Proved. The lower waves are taken, because that is the state of least phase (`PairBirth.least_filling`, `only_filling`), and it has no charge (`neutral`) |
 | Causality | Governor | One wave of light has nothing to spare (`PairBirth.one_light`), two have enough (`two_lights`) | Proved |
 | Causality | Toll | Two rest phases at least (`PairBirth.pair_least`). So the number of records has a top (`KeptStep.few_records`) | Proved |
 

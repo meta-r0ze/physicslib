@@ -16,6 +16,12 @@ import Mathlib.Analysis.PSeries
 * `one_light`: one wave of light never has phase to spare for this: `ω(K) ≤ phase k + phase (k − K)`, for every `k` and `K`. The reason is again the triangle of angles.
 * `two_lights`: two waves of light that meet head on, each with the phase `μ`, have exactly the phase of a pair at rest, and no momentum.
 
+**Are the lower waves taken?** Two carriers cannot be in one wave (`E8Action.CarrierStatistics.exclusion`). So a state is a set of waves.
+* `least_filling`: of all sets the one with exactly the lower waves has the least total phase, and `only_filling`: if no wave has the phase zero it is the only one. So it is the state that `PersistenceMechanics.Selection.selection` leaves, and from it no event goes lower.
+* `neutral`: the waves come in opposite pairs, so this set is one half of all waves. If empty and full count as opposite charges, **the state of least phase has no charge**, as a closed lattice needs (`E8Action.ResponseLaw.response_source_neutral`).
+
+**How often?** `chance_eq`: let all links get the phases `θ` in one tick. Of the lower waves at rest the share `(1 − m sin μ / sin ω) / 2` goes up, with `m = mean θ` and `cos ω = m cos μ`. For small `θ` this is near `|θ|² / (12 sin² μ)`. A change of the links that is slow gives less. How the links change is a part of the state and not of the rule.
+
 **When it is safe.** The way back is as likely as the way there. But the two part. `undone_tail`: if the chance that they meet again in the tick `n` is at most `C / n³`, one over the volume that they can be in, then the sum of all chances after the tick `N` goes to zero. So a birth that has lasted long enough stays.
 
 | Requirement | Pillar | In the birth of a pair |
@@ -27,7 +33,7 @@ import Mathlib.Analysis.PSeries
 | Causality | Governor | One wave of light is not enough: `one_light`. Two are: `two_lights` |
 | Causality | Toll | Two rest phases or more: `pair_least` |
 
-**Premises:** the lower waves are taken, and two carriers cannot be in one wave (`E8Action.CarrierStatistics`). The change of the links in `opens` is the same on all links of an axis and comes in one tick. For the chances: they are at most one over the volume.
+**Premises:** two carriers cannot be in one wave (`E8Action.CarrierStatistics`). The state is the one of least total phase, by selection. Empty and full count as opposite charges. The change of the links in `opens` is the same on all links of an axis and comes in one tick. For the chances: they are at most one over the volume.
 -/
 
 noncomputable section
@@ -127,6 +133,97 @@ theorem opens {μ : ℝ} (hs : Real.sin μ ≠ 0) (hc : Real.cos μ ≠ 0) {θ :
   simp only [Matrix.zero_apply, Matrix.smul_apply, one_apply_eq, smul_eq_mul, mul_one] at r
   have r' : 1 - mean θ ^ 2 = 0 := by exact_mod_cast r.symm
   exact hθ (by linarith)
+
+/-- All parts of the direction. -/
+theorem direction_blocks (μ : ℝ) (k : Fin 3 → ℝ) (ω : ℝ) : direction (pair μ k) ω = fromBlocks ((-(Real.cos μ : ℂ) / Real.sin ω) • turn k) ((Real.sin μ / Real.sin ω : ℂ) • walk k) ((Real.sin μ / Real.sin ω : ℂ) • (walk k)ᴴ) ((Real.cos μ / Real.sin ω : ℂ) • turn k) := by
+  have w : walk k - (walk k)ᴴ = (2 * Complex.I) • turn k := by rw [walk_adjoint, walk]; module
+  have w' : (walk k)ᴴ - walk k = (-(2 * Complex.I)) • turn k := by rw [neg_smul, ← w, neg_sub]
+  have i := Complex.I_mul_I
+  rw [direction, pair_blocks, fromBlocks_conjTranspose, sub_eq_add_neg, fromBlocks_neg, fromBlocks_add, fromBlocks_smul]
+  simp only [conjTranspose_smul, conjTranspose_conjTranspose, RCLike.star_def, map_mul, map_neg, Complex.conj_I, Complex.conj_ofReal, neg_neg]
+  congr 1
+  · rw [← sub_eq_add_neg, ← smul_sub, w, smul_smul, smul_smul]; congr 1
+    linear_combination (Real.cos μ / Real.sin ω : ℂ) * i
+  · rw [← sub_eq_add_neg, ← sub_smul, smul_smul]; congr 1
+    linear_combination (-(Real.sin μ : ℂ) / Real.sin ω) * i
+  · rw [← sub_eq_add_neg, ← sub_smul, smul_smul]; congr 1
+    linear_combination (-(Real.sin μ : ℂ) / Real.sin ω) * i
+  · rw [← sub_eq_add_neg, ← smul_sub, w', smul_smul, smul_smul]; congr 1
+    linear_combination (-(Real.cos μ : ℂ) / Real.sin ω) * i
+
+/-- The mean chance of the four lower waves at rest to go up, if all links get the phases `θ` in one tick. -/
+def chance (μ : ℝ) (θ : Fin 3 → ℝ) (ω : ℝ) : ℂ := ((1 + direction (pair μ θ) ω) * (1 - direction (pair μ 0) μ)).trace / 16
+
+/-- **The chance.** -/
+theorem chance_eq {μ : ℝ} (hs : Real.sin μ ≠ 0) (θ : Fin 3 → ℝ) (ω : ℝ) : chance μ θ ω = (((1 - mean θ * Real.sin μ / Real.sin ω) / 2 : ℝ) : ℂ) := by
+  have s : (Real.sin μ : ℂ) ≠ 0 := by exact_mod_cast hs
+  have b (A B C D : ConcreteFermion.Spin) : (fromBlocks A B C D).trace = A.trace + D.trace := by simp [trace, Fintype.sum_sum_type]
+  have z : mean 0 = 1 := by simp [mean]; norm_num
+  have w0 : walk 0 = 1 := by rw [walk, turn_rest, z]; simp
+  have n0 : direction (pair μ 0) μ = fromBlocks 0 1 1 0 := by rw [direction_blocks, turn_rest, w0, div_self s]; simp
+  have t : (walk θ).trace + ((walk θ)ᴴ).trace = 8 * (mean θ : ℂ) := by
+    rw [← trace_add, walk_double, trace_smul, trace_one]; simp; ring
+  have p : (direction (pair μ θ) ω * direction (pair μ 0) μ).trace = Real.sin μ / Real.sin ω * (8 * mean θ) := by
+    rw [n0, direction_blocks, fromBlocks_multiply, b]
+    simp only [mul_zero, mul_one, zero_add, add_zero, trace_smul, smul_eq_mul]
+    rw [← mul_add, t]
+  unfold chance
+  simp only [add_mul, mul_sub, mul_one, one_mul, trace_add, trace_sub, p, direction_trace]
+  rw [trace_one]
+  simp only [Fintype.card_sum, Fintype.card_fin]
+  push_cast; ring
+
+/-! ## The state of least phase -/
+
+section filling
+variable {ι : Type*} [Fintype ι] [DecidableEq ι] (e : ι → ℝ)
+
+/-- The lower waves. -/
+def lower : Finset ι := univ.filter fun i => e i < 0
+
+omit [Fintype ι] in
+theorem cut (S T : Finset ι) : ∑ i ∈ S, e i = ∑ i ∈ S \ T, e i + ∑ i ∈ S ∩ T, e i := by
+  rw [← sum_sdiff (inter_subset_left : S ∩ T ⊆ S), sdiff_inter_self_left]
+
+theorem out_low {S : Finset ι} {i : ι} (h : i ∈ lower e \ S) : e i < 0 := (mem_filter.1 (Finset.mem_sdiff.1 h).1).2
+
+theorem out_up {S : Finset ι} {i : ι} (h : i ∈ S \ lower e) : 0 ≤ e i :=
+  not_lt.1 fun k => (Finset.mem_sdiff.1 h).2 (mem_filter.2 ⟨mem_univ i, k⟩)
+
+/-- **To take the lower waves is least.** -/
+theorem least_filling (S : Finset ι) : ∑ i ∈ lower e, e i ≤ ∑ i ∈ S, e i := by
+  rw [cut e (lower e) S, cut e S (lower e), inter_comm S]
+  have a : ∑ i ∈ lower e \ S, e i ≤ 0 := sum_nonpos fun i hi => (out_low e hi).le
+  have b : 0 ≤ ∑ i ∈ S \ lower e, e i := sum_nonneg fun i hi => out_up e hi
+  linarith
+
+/-- **And it is the only one**, if no wave has the phase zero. -/
+theorem only_filling (ne : ∀ i, e i ≠ 0) {S : Finset ι} (h : ∑ i ∈ S, e i = ∑ i ∈ lower e, e i) : S = lower e := by
+  rw [cut e (lower e) S, cut e S (lower e), inter_comm S] at h
+  have a (i) (hi : i ∈ lower e \ S) : e i < 0 := out_low e hi
+  have b (i) (hi : i ∈ S \ lower e) : 0 < e i := lt_of_le_of_ne (out_up e hi) (ne i).symm
+  have a' : ∑ i ∈ lower e \ S, e i ≤ 0 := sum_nonpos fun i hi => (a i hi).le
+  have b' : 0 ≤ ∑ i ∈ S \ lower e, e i := sum_nonneg fun i hi => (b i hi).le
+  refine Subset.antisymm (sdiff_eq_empty_iff_subset.1 ?_) (sdiff_eq_empty_iff_subset.1 ?_)
+  · by_contra c
+    have := sum_pos b (nonempty_iff_ne_empty.2 c)
+    linarith
+  · by_contra c
+    have := sum_neg a (nonempty_iff_ne_empty.2 c)
+    linarith
+
+/-- **It is half of all waves**, so it has no charge if empty and full are opposite. -/
+theorem neutral (ne : ∀ i, e i ≠ 0) (opposite : ι ≃ ι) (h : ∀ i, e (opposite i) = -e i) : 2 * (lower e).card = Fintype.card ι := by
+  have c : (lower e).card = (lower e)ᶜ.card := by
+    refine card_equiv opposite fun i => ?_
+    have := ne i
+    simp only [lower, mem_filter, mem_univ, true_and, mem_compl, h, not_lt]
+    constructor <;> intro k
+    · linarith
+    · exact lt_of_le_of_ne (by linarith) this
+  have := card_add_card_compl (lower e)
+  omega
+end filling
 
 /-! ## What it costs -/
 
