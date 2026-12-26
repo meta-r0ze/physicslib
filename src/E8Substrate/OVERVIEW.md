@@ -71,7 +71,7 @@ coordinating other transitions, subtract (`EventCount.removal_subtracts`, `NetIn
 
 | Term | Value | Meaning | Main theorems |
 |---|---|---|---|
-| Capacity | 43π | largest boundary a causal cycle allows, any shape; only distinctions cost. The bound needs the speed one in every direction, and ticks of E8 have it only along the axes (E8Transitions `Reach`). The same number is the largest phase of a line in one refresh (E8Action `AlignedRestPhase.line_phase_bound`) | `CapacityBarbier` owns `Capacity.capacity_is_max` and `Capacity.barbier`; `Distinctions.only_distinctions_cost` |
+| Capacity | 43π | largest boundary a causal cycle allows, any shape; only distinctions cost | `CapacityBarbier` owns `Capacity.capacity_is_max` and `Capacity.barbier`; `Distinctions.only_distinctions_cost` |
 | Map | 2 | full 2π turns of the boundary to close (Gauss–Bonnet) | `Descartes.descartes`, `Derived.boundary_sphere` |
 | Protocol | −1/167 | the one successor among the residual addresses | `PersistenceEvents.protocol_persistence`, `TollFilters.residual_card` |
 | Governor | −2/43 | the boundary's turns spread uniformly over the cycle | `ImpedanceTerms.governor_uniform` |

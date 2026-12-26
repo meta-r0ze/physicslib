@@ -226,7 +226,6 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | --- | --- |
 | One address of cost `14` counts the ticks, without end. No forward history comes back | `TickCount.ticks`, `never_home` |
 | Of the 22 ticks two stand still in space, eight go `√3/2` of a hop, twelve go one hop | `TickSpeeds.speeds` |
-| In a direction between two axes ticks bring at most `1/√2` of a hop each. So a disk of the width `n` is not crossed in `n` ticks | `Reach.side`, `side_word`, `not_crossed` |
 | A node at rest needs two of the six spacetime ticks | `RestTicks.rest_ways` |
 | Nodes in step have no distinction in their tick | `TickCount.in_step` |
 | One tick stands still and is at a right angle to all of spacetime. Light on the spacetime D₄ passes it with no change on either side. No other tick has this. If each reflection is allowed it turns quarks into leptons. If a meeting must keep the charge, matter passes it with no event too, so it is a candidate for a dark record | `QuietNode.quiet_tick`, `light_passes`, `only_quiet`; `ParticleAction.DarkStep.quiet_changes`, `ParticleAction.ChargeMeeting.quiet_idle` |
