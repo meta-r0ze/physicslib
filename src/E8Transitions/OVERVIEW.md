@@ -132,6 +132,8 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Light on the links goes `1/√3` of a hop for each tick on long waves, in every direction | Settled, at the price `1/3` | `LinkShift.light_pace` |
 | With the exact laws of light and matter an astronomer reads `q₀ = tan μ/μ − 1`, with `μ` the rest phase of the record. This is never negative, and near `0.0002` at one event for each refresh. So the law of light does not hide a speeding up | On the premises of `TickLight` and `ForwardStep.pair` | `LinkShift.link_shift`, `reads`, `never_speeds` |
 | The distance from brightness is `(K² − 1)/2` of the age | On the same premises, with no load | `Brightness.curve` |
+| **Matter makes a far light look brighter and never fainter.** The distance from brightness is at most that of an empty sky | On the same premises. Proved for an even sky, and for lumps if they only bend rays together | `LoadedLight.not_fainter`, `focus`, `ray_pulled` |
+| The size distance over `(1 − K⁻²)/2` never bends up, for each amount of matter. This tests the growth with no fitted slowing | On the same premises | `LoadedLight.bends_down`; `tools/supernova_test.py` |
 
 Slow records from ticks alone were also tried:
 

@@ -32,11 +32,26 @@ These premises carry the rows, and each is in SCOPE:
 
 ## Against the data
 
-`e8p --growth` prints the curve beside the measured numbers. **They do not fit together.** The slowing of the supernovae is below the range by `21` of its errors. A sky as flat as measured asks for the rate times the age `2/3` (`LoadCurve.flat_age`), and the measured value is near `0.95`. So three measured numbers would have to be wrong or be read in another way, or one of the premises above is wrong. The measured numbers are inferred with models that have dark energy.
+**The growth does not fit.** There are two kinds of test.
+
+*Numbers that others fitted, with models that have dark energy* (`e8p --growth`). The slowing of the supernovae is below the range by `21` of its errors. A sky as flat as measured asks for the rate times the age `2/3` (`LoadCurve.flat_age`), and the measured value is near `0.95`.
+
+*The measured distances themselves* (`tools/supernova_test.py`). A lower number is a better fit.
+
+| | Supernovae, 1580 | Ruler of the galaxies, 13 |
+| --- | --- | --- |
+| Standard model, one free number | `1386` | `11` |
+| E8, empty sky | `1435` | `585` |
+| E8, even matter, best amount | `1435`, with no matter | `232`, with `0.20` |
+| E8, best of every sky in which matter only pulls | `1429` | not done |
+
+* **For the supernovae the misfit is `43` to `48`, which is between `6` and `7` errors and not `21`.** Matter does not help, in any arrangement (`LoadedLight.bends_down`). A drift of the brightness of the sources with age, by about a tenth of a magnitude, would remove it. If there is such a drift is disputed.
+* **The ruler is the harder test.** It does not use the brightness of anything. It assumes a ruler of one length, which grows with the sky.
 
 ## Open
 
-1. **What light does on the way through a load.** The shift and the brightness are known with no load (`LinkShift`). A slowing that is read from brightness needs them with a load. Find the speed of light on a loaded refresh (`LightShare.block_speed`), and `Brightness.curve` with a load. The dimming `K²` also uses a source with no preferred direction at rest (`Brightness.spread_out`).
+1. **The ruler of the galaxies.** It is the distance that waves went in the hot matter before light was free, and it is read as one length that grows with the sky. Say what sets this length on E8, and if things that part carry it. The best even sky misses it by far.
+2. **Light on the links with a load.** `LoadedLight` takes the metric of own clocks for light. Derive it from the links: the speed of light on a loaded refresh (`LightShare.block_speed`). The dimming `K²` also uses a source with no preferred direction at rest (`Brightness.spread_out`).
 
 ## Not needed for the growth
 

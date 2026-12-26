@@ -91,6 +91,7 @@ def growthTable : List String :=
    s!"  {padR "value" 20}{padR "range" 14}{padR "rate × age it asks for" 24}source"] ++
   curvatureRefs.map (fun r => line r 0 1 (partner curvedQ mid (0, 2/3) (1, 1) r.value)) ++
   ["", "To pass, each number has to be inside, and has to be what the others ask for.",
-   "The measured values depend on the model that is fitted, and share data (Experimental.lean has the sources)."]
+   "The measured values depend on the model that is fitted, and share data (Experimental.lean has the sources).",
+   "The test with the measured distances themselves is tools/supernova_test.py. Its result is in src/E8Transitions/TODO.md."]
 
 end E8PConstants.Growth
