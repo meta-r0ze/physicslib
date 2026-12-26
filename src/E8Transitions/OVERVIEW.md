@@ -174,7 +174,9 @@ Slow records from ticks alone were also tried:
 | A price of the vacuum cannot set `Λ` | Settled | `Growth.vacuum_price_drops` |
 | `Λ ≥ 0` if the size passes every bound | Settled for this law | `Region.lambda_nonneg` |
 | `Λ = 0` if `a` grows as a power of the time at most, and the load thins out | Settled for this law | `Ceiling.lambda_zero`, `no_steady_rate` |
-| **A site has a finite capacity, so nothing pushes, for good or for a time.** On E8 a push is a used capacity that grows as the square of the distance, with no matter there | On a premise: the static field law at each site, also at a full one | `Horizon.no_even_push`, `no_push_below`, `free_is_load` |
+| **A site has a finite capacity, so nothing pushes, for good or for a time.** On E8 a push is a used capacity that grows as the square of the distance, with no matter there | On a premise: the field law at each site, with one `Λ` for all sites | `Horizon.no_even_push`, `no_push_below`, `free_is_load` |
+| A push of the rate `h` reaches no farther than `1/h` | Settled, on the cubic lattice | `Horizon.push_radius` |
+| A field that changes with time does not help. The load fixes the pull at each tick | On the premises of `LinearGravity`, for small ripples. For an even sky the exact law has one `Λ` for all time | `MovingPull.load_now`; `Growth.expansion_law` |
 | Tame distances alone do not exclude a push for a time. In our gravity a thing can go away at a constant rate of its own time on a fixed lattice, with a clock that has no floor | Settled | `Horizon.own_rate`, `tame`, `no_floor` |
 | The slowing of clocks by matter is in the growth law already. Matter that thins out adds nothing | Settled, for the static metric | `Horizon.own_law` |
 | Distances, with births, are such lengths | Settled | `Ceiling.births_no_faster` |
@@ -263,7 +265,8 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | One tick stands still and is at a right angle to all of spacetime. Light on the spacetime D₄ passes it with no change on either side. No other tick has this. If each reflection is allowed it turns quarks into leptons. A meeting that is blind to the local frames keeps the charge, and then matter passes it with no event too. It keeps its place for ever, and no wave carries it. So it cannot go with a sky, and it is not the dark matter of galaxies | `QuietNode.quiet_tick`, `light_passes`, `only_quiet`; `ParticleAction.DarkStep.quiet_changes`, `ParticleAction.ChargeMeeting.quiet_passes`; `QuietNode.keeps_place`, `no_phase`, `no_sky` |
 | A rule that is the same for each half turn serves the three axes of space and never the axis of rest | `AllAxes.three_axes`, `own_axis`, `rest_stays` |
 | Single vector carriers have no transverse wave along an axis, for any mixing at a site. | `AllAxes.no_transverse` |
-| A node loads its place by the same amount at rest and in motion. Its field moves with it, and the correction for the travel time goes as `1/c²` | `MovingPull.field_moves`, `steady` |
+| A node loads its place by the same amount at rest and in motion. Its field moves with it. The load fixes the pull at the same tick, whatever moved before | `MovingPull.field_moves`, `load_now`, `two_potentials` |
+| The pull has no wave of its own. Only the two waves across travel. A pull that travels by itself has a third wave, and on a closed lattice it passes each capacity | `MovingPull.no_scalar_wave`, `runs_away`; `E8Action.LinearGravity.null_waves` |
 | Charges of both signs cancel on a closed lattice, so the electric force does not act on the growth of the whole | `E8Action.ResponseLaw.response_source_neutral`, `Pull.even_is_flat` |
 | Light is a phase and a rate on the links that ticks use, one hop along an axis, and not on the links of space. There it has the cone of matter | `E8Action.TickLight.same_cone`, `slice_falls_behind` |
 | A split of twice the least cost is free, in 7 ways that are alike | `Splitting.free_iff`, `Split.even_split`, `split_entangled` |

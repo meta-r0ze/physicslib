@@ -15,10 +15,13 @@ A push is the constant `Λ > 0` of the growth law. `Ceiling` left it out because
 
 **What excludes it: the capacity of a site is finite.** In the field law a push is one amount `c` by which `K` lies below the mean of its six neighbours, the same at each empty site.
 * `push_is_even`: `ν h²` in hops. `walk`: the mean of `K` over the walks of `n` hops then grows by `c` for each hop. `no_even_push`: `K` is between `0` and `ν`, so **`c = 0`.** This is for each lattice, closed or not. `no_push_below`: also `c ≤ 0` if it lies below by at least `c` at each site. So matter that is thinner than the push everywhere does not help.
+* `push_radius`: **and on the cubic lattice a push of the rate `h` reaches no farther than `1/h`.** Within that distance of each place there must be a site where it does not hold. So a push for the sky would need full sites, or a law that fails, that near to everyone.
 * It does not matter if `K` is seen from one place or from another: the theorem holds for each centre by itself.
 * What a closed lattice does add is the mean of the load, and it never pushes (`Neighbours.never_pushes`).
 
-**Premises.** The static field law at each site, also at a full one. The used capacity is between `0` and `ν`. The static metric of `E8Action.CapacityMetric`. Not covered: a field that changes with time by itself, and a law that stops where a site is full.
+**A field that changes with time is no way out.** The part of gravity that reads the load has no difference in time (`MovingPull.load_now`), and the pull has no wave of its own (`no_scalar_wave`). So the theorems here hold at each tick, for small ripples. For an even sky of any size the exact laws are `Growth.expansion_law` and `own_law`, with one `Λ` for all time.
+
+**Premises.** The field law at each site, with one `Λ` for all sites. The used capacity is between `0` and `ν`. The static metric of `E8Action.CapacityMetric`.
 -/
 
 noncomputable section
@@ -182,5 +185,58 @@ theorem push_is_even (ν h : ℝ) (x y z : ℝ) :
     (ν * h ^ 2 * ((x + 1) ^ 2 + y ^ 2 + z ^ 2) + ν * h ^ 2 * ((x - 1) ^ 2 + y ^ 2 + z ^ 2) + (ν * h ^ 2 * (x ^ 2 + (y + 1) ^ 2 + z ^ 2) + ν * h ^ 2 * (x ^ 2 + (y - 1) ^ 2 + z ^ 2))
       + (ν * h ^ 2 * (x ^ 2 + y ^ 2 + (z + 1) ^ 2) + ν * h ^ 2 * (x ^ 2 + y ^ 2 + (z - 1) ^ 2))) / 6 = ν * h ^ 2 * (x ^ 2 + y ^ 2 + z ^ 2) + ν * h ^ 2 := by
   ring
+
+/-! ## How far can a push reach? -/
+
+/-- The mean over the six neighbours on the cubic lattice. -/
+def six (K : ℤ → ℤ → ℤ → ℝ) (x y z : ℤ) : ℝ := (K (x + 1) y z + K (x - 1) y z + K x (y + 1) z + K x (y - 1) z + K x y (z + 1) + K x y (z - 1)) / 6
+
+/-- **A push reaches no farther than `1/h`.** If the used capacity lies between `0` and `ν`, and below the mean of its neighbours by `ν h²` at each site nearer than `√M` hops, then `h² M ≤ 1`. The centre is any site. -/
+theorem push_radius {K : ℤ → ℤ → ℤ → ℝ} {ν h : ℝ} (hν : 0 < ν) (low : ∀ x y z, 0 ≤ K x y z) (top : ∀ x y z, K x y z ≤ ν) (M : ℕ)
+    (push : ∀ x y z : ℤ, x ^ 2 + y ^ 2 + z ^ 2 < M → K x y z + ν * h ^ 2 ≤ six K x y z) : h ^ 2 * M ≤ 1 := by
+  suffices H : ∀ ε > 0, (ν * h ^ 2 - ε) * M ≤ ν by
+    have a : ν * h ^ 2 * M ≤ ν := by
+      refine le_of_forall_pos_le_add fun δ hδ => ?_
+      have := H (δ / (M + 1)) (by positivity)
+      have k : δ / (M + 1) * M ≤ δ := by rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]; nlinarith
+      nlinarith
+    have : ν * (h ^ 2 * M) ≤ ν * 1 := by linarith
+    exact le_of_mul_le_mul_left this hν
+  intro ε hε
+  set c := ν * h ^ 2 - ε with hc
+  let g : ℤ × ℤ × ℤ → ℝ := fun v => K v.1 v.2.1 v.2.2 - c * (v.1 ^ 2 + v.2.1 ^ 2 + v.2.2 ^ 2)
+  let I := Finset.Icc (-(M + 1 : ℤ)) (M + 1)
+  have o : ((0, 0, 0) : ℤ × ℤ × ℤ) ∈ I ×ˢ I ×ˢ I := by simp [I]; omega
+  obtain ⟨⟨x, y, z⟩, hm, best⟩ := Finset.exists_max_image (I ×ˢ I ×ˢ I) g ⟨_, o⟩
+  have at0 := best _ o
+  simp only [g] at at0
+  by_cases hr : x ^ 2 + y ^ 2 + z ^ 2 < M
+  · exfalso
+    have s (a : ℤ) (ha : a ^ 2 < M) : -(M : ℤ) ≤ a ∧ a ≤ M := by constructor <;> nlinarith [sq_nonneg (a - 1), sq_nonneg (a + 1)]
+    have hx := s x (by nlinarith [sq_nonneg y, sq_nonneg z])
+    have hy := s y (by nlinarith [sq_nonneg x, sq_nonneg z])
+    have hz := s z (by nlinarith [sq_nonneg x, sq_nonneg y])
+    have inn (a b c : ℤ) (h1 : -(M + 1 : ℤ) ≤ a ∧ a ≤ M + 1) (h2 : -(M + 1 : ℤ) ≤ b ∧ b ≤ M + 1) (h3 : -(M + 1 : ℤ) ≤ c ∧ c ≤ M + 1) : (a, b, c) ∈ I ×ˢ I ×ˢ I := by
+      simp only [I, Finset.mem_product, Finset.mem_Icc]; exact ⟨h1, h2, h3⟩
+    have b1 := best _ (inn (x + 1) y z (by omega) (by omega) (by omega))
+    have b2 := best _ (inn (x - 1) y z (by omega) (by omega) (by omega))
+    have b3 := best _ (inn x (y + 1) z (by omega) (by omega) (by omega))
+    have b4 := best _ (inn x (y - 1) z (by omega) (by omega) (by omega))
+    have b5 := best _ (inn x y (z + 1) (by omega) (by omega) (by omega))
+    have b6 := best _ (inn x y (z - 1) (by omega) (by omega) (by omega))
+    have q := push x y z hr
+    simp only [g] at b1 b2 b3 b4 b5 b6
+    push_cast at b1 b2 b3 b4 b5 b6
+    unfold six at q
+    have e : ν * h ^ 2 = c + ε := by rw [hc]; ring
+    rw [e] at q
+    nlinarith
+  · have hr' : (M : ℝ) ≤ (x : ℝ) ^ 2 + (y : ℝ) ^ 2 + (z : ℝ) ^ 2 := by exact_mod_cast not_lt.1 hr
+    push_cast at at0
+    have l := low 0 0 0
+    have t := top x y z
+    rcases le_or_gt c 0 with n | n
+    · nlinarith [mul_nonneg (neg_nonneg.2 n) (Nat.cast_nonneg (α := ℝ) M)]
+    · nlinarith [mul_le_mul_of_nonneg_left hr' n.le]
 
 end E8Transitions.Horizon
