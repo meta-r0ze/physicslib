@@ -5,7 +5,7 @@ import E8Transitions.RestTicks
 /-!
 # A node that light does not see
 
-Is there something on E8 that uses capacity, and so pulls, but that light does not see? Take light as a message on the spacetime D₄, where the links of the field are (`E8Action.TriangleTime`).
+Is there something on E8 that uses capacity, and so pulls, but that light does not see? Take light as a message on the spacetime D₄, whose ticks are the links of the field (`E8Action.TickLight`).
 
 **There is one such tick.** `stillTick` is one of the two settled ticks that stand still in space.
 * `quiet_tick`: it is a forward tick of the least cost, and it does not move in space. A node that takes it stays where it is. It is cold.

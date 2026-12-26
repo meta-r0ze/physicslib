@@ -230,8 +230,8 @@ all nine proposed lepton entries after replacing a,b,j by PMNS.sine
 at indices 0,1,2, A,B,H by the corresponding cosines and u by PMNS.phase.
 Relabel C,J,P there as jump, promotion, conduction respectively. The
 acting pair order 12,13,23 is unchanged (`LeptonRoutes.ordered`).
-The first column satisfies |Uμ1|² = |Uτ1|² ≈ 0.16459. The second has
-|Uμ2|² ≈ 0.2732 and |Uτ2|² ≈ 0.4195. As before, |Ue2|² = (π/10)(1−3/Z). This is an ordered completion.
+The first column satisfies |Uμ1|² = |Uτ1|² ≈ 0.16459. The second has |Uμ2|² ≈ 0.2732
+and |Uτ2|² ≈ 0.4195. As before, |Ue2|² = (π/10)(1−3/Z). This is an ordered completion.
 `tools/lepton_routes_test.py` checks all orders. Only JPC leaves the
 13 amplitude symbolically bare. Reusing quark class order CJP gives
 B j ū + H a b instead. Neither chronology follows from the chart.
@@ -348,7 +348,7 @@ names/provenance live in [Catalog.lean](../../tools/e8p/E8PConstants/Catalog.lea
 | PMNS atmospheric: `sin2_theta23` | `FlavorInvariants.atmos_eq`, `PMNSGeometry.atmospheric_role_form`; `ParticleAction.Transfer.Theta23Wall.common_wall_cancels`. | D residual label inventory and opposite offsets. P oriented half-turn excess on μ. |
 | PMNS reactor: `sin2_theta13` | `FlavorInvariants.reactor_eq`, `PMNSGeometry.reactor_event_outlets`, `ConductionRule.readout_lepton_13`. | D three spatial outlets from the dressing's event law; D readout of the parallel path. P that a transfer out of the block is an event (shared with the dressing) and the sector readout. |
 | PMNS entries / J: `pmns_e11` through `pmns_e33`, `pmns_jarlskog` | `PMNS` exact unitarity; `PMNSIntervals.squared_entry_bounds`, `jarlskog_bounds`; `ReferenceFlavor.paper_on_rule`. | D ν₁ balance and adjoint sign under cited readings. Depends on angle inputs. Neutral eigenvectors remain open. |
-| Top check | ParticleConstants `TopReading.top_unread` | D: a t event has no colour owner. O: a physical top event; |Vtb| from single top and |Vtd|/|Vts| from B mixing are not E8 inputs. |
+| Top check | ParticleConstants `TopReading.top_unread` | D: a t event has no colour owner. O: a physical top event; \|Vtb\| from single top and \|Vtd\|/\|Vts\| from B mixing are not E8 inputs. |
 | Charged-current outlet dressing: `vud_dressed` | `CKMDressing`, `CabibboDressing.q2_eq_frame_deficit`; `DressingChannels.dilation_three`. | P carrier/site axis identification and physical inheritance. D the common outlet scalar from Closure (`DressingInheritance.closure_contact_deficit`). O the undressed muon calibration and the event operator. |
 
 These formulas are comparison targets. Their interval proofs certify the
@@ -366,7 +366,7 @@ proved. It is not silently substituted for the CKM quartet invariant.
 | Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | ParticleSubstrate `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
 | Directed event J and completion | `EventTransfer.entry_of_class`, `corner_split`, `raw_isometry_iff`, `forward_completion` | The raw J is isometric only when all forward amplitudes vanish. The completion order is supplied by ParticleConstants, not a selected full current. |
 | Flavor event as an admitted transition | `FlavorTransition.flavorTransition_holds`, `ckm_branch_is_born`, `ckm_branch_weights_sum` | D the event hands off between label records with Born branch weights. O each label state's `LightParams` as its ParticleAction catalogue mode; the companion update (`ParticleAction.Transfer.InCycleEvent.selected_encode`); RingReceiver field identification (ParticleAction K2). |
-| Reverse jump as a removal | `EventTransfer.two_step_class`, `jump_in_two_step`, `reverse_jump_in_two_step`, `two_step_minimal_card`, `two_step_not_all_jumps`, `removal_booking_iff`, `removal_corner`, `removal_size`; `PersistenceMechanics.EventCount.removal_subtracts_weight` | D: every two-step net displacement is class 1; its 32 minimal ones are the class-1 jumps (each 4 times). So the reverse jump's transitions are a strict subset of the two-step's. Removal subtracts, so the entry 0 ← 2 has weight |κ₀κ₂|² − |κ₁|² and Re(κ₀κ₁κ₂) = |κ₁|². `CKM.δ` is this corner with both weights read at V_td. P: the weights are the sector readout used for every modulus (`ConductionRule.readout`). The sign of Φ is the wall-naming convention |
+| Reverse jump as a removal | `EventTransfer.two_step_class`, `jump_in_two_step`, `reverse_jump_in_two_step`, `two_step_minimal_card`, `two_step_not_all_jumps`, `removal_booking_iff`, `removal_corner`, `removal_size`; `PersistenceMechanics.EventCount.removal_subtracts_weight` | D: every two-step net displacement is class 1; its 32 minimal ones are the class-1 jumps (each 4 times). So the reverse jump's transitions are a strict subset of the two-step's. Removal subtracts, so the entry 0 ← 2 has weight \|κ₀κ₂\|² − \|κ₁\|² and Re(κ₀κ₁κ₂) = \|κ₁\|². `CKM.δ` is this corner with both weights read at V_td. P: the weights are the sector readout used for every modulus (`ConductionRule.readout`). The sign of Φ is the wall-naming convention |
 | Node-hop operator test | `NodeHopPhase.internal_spacetime_zero`, `clock_clifford_chiral`, `wall_hop_chiral`, `wall_hop_eigenvalue`, `beta_step_eigenvector`, `beta_step_chiral` | Internal axis zero is not the spacetime clock component. The directed wall hop is nilpotent. Complete beta-step phases depend on a supplied duration; no node-event operator is identified |
 | Mixed vector/node flux | `NodeHopPhase.mixed_flux`, `four_node_legs` | A common vector phase cancels. Opposite wall-side phases on four node legs leave conjugate(u1*u2)^2, or conjugate(u)^4 for equal inputs. The input phases and physical sector/basis map are open |
 | Period-21 test | `NodeHopPhase.clock_forbids_21`; `tools/node_hop_phase.py` | Advancing the 43-clock excludes a full 21-tick return. Native spinor and static-marker orbit tests supply no 21-cycle. The sum nu+sigma is a count |
@@ -386,7 +386,7 @@ A label-only allowance is not a prediction of a nonzero amplitude or rate.
 
 The old claim that all six files wait for any exponential-evolution theorem
 was too broad. Their mathematics is already proved with supplied inputs.
-`RestPhaseBridge.exact_energy_conserved` adds exact conservation in its fixed
+`RestPhaseBridge.exp_energy_conserved` adds exact conservation in its fixed
 momentum block. `SpinRootFamily.full_family` gives the covariant coefficient
 family. Neither selects the physical generator or external modes.
 
@@ -413,7 +413,7 @@ The canonical placement is ParticleSubstrate `TypedModes`: spacetime spin and wa
 | Spectral frames | `E8Action.FlavorEvolution.hamiltonian`, `LinkExpansion.genDiag` | `MassMixing` keeps frame-freedom theorems; duplicate matrix definitions deleted. These are not scalar particle masses. |
 | Matrix relabeling | `SelectionSymmetry.relabel` | Duplicate in `RelativeFrameCost` deleted. |
 | Comparison price | `RelativeFrameCost.frameCost` | Exact `workPrice` wrapper deleted; period billing uses the same cost directly. |
-| State probability weight | `E8Action.CommonResponse.nsq` | `Mixing.rowMass` deleted, equivalence to the norm-square sum proved; dressing reads `CKMDressing.q2`. |
+| State probability weight | `E8Action.CommonResponse.nsq` | Dressing reads `CKMDressing.q2`. |
 | Population balance | `CapacityPartitioning.bounded_backlog_zero_drift` | `GenerationPersistence` is now its policy application; duplicate growth proofs deleted. |
 | PMNS angle outputs | `PMNS.sineSquared` | Duplicate seven-form ledger and two geometric output definitions deleted. Role/form identities remain theorems. |
 | Measured comparison checks | `E8PConstants.FlavorDressingBenchmarks` in Experimental.lean | CKM row/column and Z/W benchmark checks moved out of src. No e8p row or scoring change. |
@@ -450,7 +450,7 @@ remain in E8Action `KronReduction` and `NodeAmplitude`.
 ## Texture-zero mass ratio (retired 2026-12-08)
 
 `TextureZeroReadout` read ms/md = cot(pi/14)^2 = 19.196 from the Gatto-Sartori-Tonin relation, with
-the up-side rotation set to zero (`DownSectorCarriesCabibbo.negligible_up`) and the CKM sine entry
+the up-side rotation set to zero and the CKM sine entry
 pi/14 read as an angle. ParticleConstants derives ms/md = 19.965 (`LightPair.s_over_d`; FLAG-based 19.89(48)),
 and ParticleConstants rows put the up rotation at sqrt(mu/mc) = 0.0445, not zero: the omitted term is the 4 %
 gap. The module is deleted (git history); e8p's `ms_over_md` reads ParticleConstants. `TextureZero` (E8Action)

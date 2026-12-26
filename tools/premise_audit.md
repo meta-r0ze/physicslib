@@ -163,7 +163,7 @@ changed.
 | E11 | `SectorObligations.persistent_owner` | common `β`, `c0`, `p`; cost linear in sector count; no per-sector hazard composition | same cost unit/card exposure | cited reading |
 | E12 | `VevEntry.persistent_one_insertion` | common `β`, `c0`, `p`; insertion cost linear in `a+b`; no doublet-read hazard composition | same insertion price/exposure | cited reading |
 | E13 | `ParticleSubstrate.TypedModes.EconomyPerType`, `economy_kernel` | per-type application of `OtherWallStationary.economy_selects`; reference states/prices supplied | per-type model; no joint cross-type exposure/composition | cited reading |
-| E14 | `Clock.least_unique_clock` | only `IsLeast` of `{Δ | 32 ≤ Δ ∧ UniqueClock (-Δ)}`; prose "paid tick" cites Economy; no hazard composition | no exposure model; no survival action per period | missing |
+| E14 | `Clock.least_unique_clock` | only `IsLeast` of `{Δ \| 32 ≤ Δ ∧ UniqueClock (-Δ)}`; prose "paid tick" cites Economy; no hazard composition | no exposure model; no survival action per period | missing |
 | E15 | `ReferenceEconomy.economy_unconstrained`, `economy_selects_lepton` | pure `extraCost` inequalities; no hazard model | common `η` and three-sector count, no survival exposure | missing |
 | E16 | `SectorObligations.economy_single_owner`, `economy_single_owner_full` | pure cardinality cost at positive `η`; no hazard composition | no hazard/exposure | missing |
 | E17 | `VevEntry.economy_one_insertion` | pure insertion-count cost; no hazard model | no hazard/exposure | missing |

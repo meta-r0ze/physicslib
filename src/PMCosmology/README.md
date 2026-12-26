@@ -1,6 +1,6 @@
 # PMCosmology — what fills the growing substrate
 
-The growth itself (expansion law, dark energy, eras) needs no particles and is in
+The growth itself (in which ways E8 can grow, and the test against data) needs no particles and is in
 [E8Transitions](../E8Transitions/README.md). PMCosmology holds the parts that depend on what the universe
 is made of: the ratio of dark to ordinary matter, the point where matter overtakes light, and the
 matter/antimatter excess.

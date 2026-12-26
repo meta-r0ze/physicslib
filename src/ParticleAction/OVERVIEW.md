@@ -44,7 +44,7 @@ premise or identification. O = open.
 | Symmetry or label | Lean source | Status |
 | --- | --- | --- |
 | Lattice translations | ParticleSubstrate `AlignedRootWalk.shift`, `translation_unitary` | D on the periodic domain with homogeneous coefficients |
-| Discrete time translations | E8Action `SplitUpdate`; `RestPhaseBridge.exact_energy_conserved` | D for the fixed momentum block. Tick duration P |
+| Discrete time translations | E8Action `SplitUpdate`; `RestPhaseBridge.exp_energy_conserved` | D for the fixed momentum block. Tick duration P |
 | Clock-fixing point group | ParticleSubstrate `ClockSymmetry.Gplus`, `Gpm` | D for the aligned placement |
 | Spin lift | ParticleSubstrate `AlignedSpinLift.projective_mul`, `generator_implements` | D projective Clifford action. Full double-group irreps O |
 | Finite spin restriction | `CatalogueSpin.quaternionRepresentation`, `positive_word_irreducible`, `two_copies` | D: two Q8 doublets, irreducible for the positive word action |
@@ -112,7 +112,7 @@ generator moves.
 
 The three moved doublet directions are the scalar budget (`ScalarLedger.scalarBudget_eq_movedCount`).
 The W mass is `E8Constants.GaugeSpectrum.wMassSquared` (tree; `WZOnShell` for Delta r). The scalar is the
-`Catalogue` entry `Scalar` (`WeakRep.radial`).
+`Catalogue` entry `Scalar`.
 
 ## Persistence filter
 
@@ -144,7 +144,7 @@ so no area law is needed.
 | Electric Q | `WalkCharge.free_links`, `wall_charge_iff`; `CatalogueGauge.charged_weak_grade` | Joint charged-vertex conservation |
 | B | E8Constants `BaryonNumber.baryon_flipWeak`, `totalB_perm` | Interacting law |
 | L | `CatalogueSelection.lepton_flipWeak` | Interacting law; neutrino assignment |
-| Energy | E8Action `RestPhaseBridge.exact_energy_conserved`; `CatalogueSelection.negative_threshold` | Thresholds of finals with coloured objects (Hadrons) |
+| Energy | E8Action `RestPhaseBridge.exp_energy_conserved`; `CatalogueSelection.negative_threshold` | Thresholds of finals with coloured objects (Hadrons) |
 | Fermion parity | `CatalogueSelection.Allowed` (condition) | P until transported to all vertices |
 
 `CatalogueSelection.ThresholdStable` tests every allowed isolated final that does not contain the

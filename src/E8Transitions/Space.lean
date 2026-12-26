@@ -313,4 +313,30 @@ theorem scaling_in_space {ι : Type*} (v : ι → V) (z : V) (n : ℕ) (i j : ι
     rw [dist, point_add, point_add, add_sub_add_left_eq_sub, p, p, ← smul_sub, norm_smul, Real.norm_natCast]
   rw [q, q]; push_cast; ring
 
+/-- **The grain of speed.** Two places that differ are at least `√3/2` of a hop apart. So records of `N` steps have the same mean step, or differ by `√3/2N` or more. -/
+theorem grain (d : V) : place d = 0 ∨ 3 ≤ far d := by
+  obtain ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ := (space_points (place d)).1 ⟨d, rfl⟩
+  by_cases z : 2 ∣ place d 0
+  · obtain ⟨q, hq⟩ := z
+    by_cases h : place d = 0
+    · exact .inl h
+    · right
+      have e1 : place d 1 = 2 * (q - a) := by omega
+      have e2 : place d 2 = 2 * (q - b) := by omega
+      have : ¬(q = 0 ∧ q - a = 0 ∧ q - b = 0) := fun ⟨x, y, w⟩ => h (by ext i; fin_cases i <;> simp [hq, e1, e2, x] <;> omega)
+      rw [far, hq, e1, e2]
+      have sq (x : ℤ) (h : x ≠ 0) : 1 ≤ x ^ 2 := by have := pow_pos (abs_pos.2 h) 2; rw [sq_abs] at this; omega
+      rcases not_and_or.1 this with g | g
+      · nlinarith [sq _ g, sq_nonneg (q - a), sq_nonneg (q - b)]
+      · rcases not_and_or.1 g with g | g
+        · nlinarith [sq _ g, sq_nonneg q, sq_nonneg (q - b)]
+        · nlinarith [sq _ g, sq_nonneg q, sq_nonneg (q - a)]
+  · right
+    have sq (x : ℤ) (h : x ≠ 0) : 1 ≤ x ^ 2 := by have := pow_pos (abs_pos.2 h) 2; rw [sq_abs] at this; omega
+    have h0 := sq (place d 0) (by omega)
+    have h1 := sq (place d 1) (by omega)
+    have h2 := sq (place d 2) (by omega)
+    unfold far
+    omega
+
 end E8Transitions.Space

@@ -83,7 +83,7 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 * [Least cost wins](src/PersistenceMechanics/Selection.lean#L77): histories that cost more per unit time vanish from what survives.
 * [Why decay is exponential](src/PersistenceMechanics/HazardForm.lean#L109): it's the only survival law with no memory, where more exposure never helps.
 * [Everything finite returns](src/PersistenceMechanics/Distinguishability.lean#L99): a finite system that never merges two states must come back to where it started.
-* [No infinite rush](src/PersistenceMechanics/Pillars.lean#L160): if every step takes some minimum time, only finitely many fit in any interval.
+* [No infinite rush](src/PersistenceMechanics/Pillars.lean#L154): if every step takes some minimum time, only finitely many fit in any interval.
 
 **Quantum behavior**
 * [Born rule](src/E8Action/ReadoutRule.lean#L149): probability is amplitude squared. It's the only readout that adds up, never decreases with amplitude, and doesn't change under rotation.

@@ -48,7 +48,7 @@ Most of this library belongs to one of two accounts. They are two systems (`TwoA
 | Rests on | Steps that differ, and a kept sum | Volume counts events. This is the premise of the gravity law in `E8Action.CountedEvents` |
 | Law | `a` in proportion to time | `3H² = ρ + Λ` |
 | Modules | `Relative`, `Space`, `Spread`, `Quadratic`, `Volume`, `Observer`, `Flow`, `Ceiling` | `Growth`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Fill`, `Differences` |
-| `Λ` | Has no place | Zero: a finite capacity holds no push (`Horizon.no_even_push`) |
+| `Λ` | Has no place | Zero, or the mean load of a closed lattice. Neither pushes (`Horizon.no_even_push`, `Neighbours.never_pushes`) |
 | Weak point | It has no load, so nothing pulls | E8 does not supply the sites that it counts. With a kept load nothing stretches, and a stretch has the top `5.2` (`Fill.kept_share`, `stretch_has_top`) |
 
 **The sky is account A.** Light goes a fixed part of a cell for each tick, and volume counts events. Then a cell keeps its length while its load is kept. To stretch, each site has to use more and more capacity, and a full refresh ends this at `5.2`. The measured shifts go above `1000`. So account B is not the growth of the sky on E8. Its results stay correct for a factor `a` that is given.
@@ -71,13 +71,6 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Do nodes that move apart stay neighbours? | No. A link joins two sites one hop apart, and does not go with a node | `Neighbours.link_ends`, `nodes_part` |
 | Can a load be even on all sites and thin? | No | `Neighbours.even_is_fixed` |
 | What does a closed lattice add? | A constant `Λ = N/(2X³)`. It makes the pull weaker and never pushes. It balances the pull when the lattice is full | `Neighbours.background_const`, `never_pushes`; `Pull.partly_filled` |
-
-| Do gaps in the links weaken the pull? | No. What goes out of a region is the source inside, for each set of active links. Fewer links pull more, each | `ActiveLinks.flux_out`, `each_link` |
-| Could gaps look like dark mass? | Yes, if the active links through a shell went as `r` and not as `r²`. Then things go round at one speed | `ActiveLinks.flat_iff`, `seems` |
-| Does E8 have such gaps? | Not the machine of `E8Action`. A cell with no node is a record that refreshes, and the field law joins all sites | `VacuumCell.reference_persists` |
-
-| Can the answer to single events change the law with distance? | No, for each answer. An event is there or not, so the mean goes as the chance | `RareEvents.rare_linear`, `burst_gain` |
-| What would a flat curve ask for? | An answer that goes as the square root of the flow | `RareEvents.flat_needs`, `fourth_power` |
 
 **So for nodes that move apart, a load slows the growth, and nothing found here speeds it up.** The rate times the age is between `2/3` and `1` (`OneLaw.age_between`), and it is `1` with no load.
 
@@ -136,15 +129,6 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | The size distance over `(1 − K⁻²)/2` never bends up, for each amount of matter. This tests the growth with no fitted slowing | On the same premises | `LoadedLight.bends_down`; `tools/supernova_test.py` |
 | A ruler in the sky grows with it. Seen along and across, its length drops out, and the ratio is `(K² − 1)/2` with no load. Even matter raises it, up to `z = 4.8` | On the same premises, for even matter | `Ruler.scaled`, `length_drops_out`, `empty_ratio`, `matter_raises` |
 
-Slow records from ticks alone were also tried:
-
-| Attempt | Result | Status | Theorem |
-| --- | --- | --- | --- |
-| A ring that passes its steps on | It stays together and is as slow as we want. It has to be set at the start | Set aside | `SlowRecord.slow_as_wanted`, `grain` |
-| Meetings at one place | No group with different steps stays together | Ruled out | `SlowRecord.must_reach` |
-| A rule with no names that trades steps | Pairs form, hold and break. They are not slow | Set aside | `Trade.formed`, `broken`, `pair_grain` |
-| A slow ring from one place, with no names | It cannot run | Ruled out | `Trade.ring_named` |
-
 ### 5. How fast, and does it speed up? — On a premise
 
 | Result | Status | Theorem |
@@ -152,7 +136,6 @@ Slow records from ticks alone were also tried:
 | Rate times age is `1`, slowing is `0`, from one place | Settled for the length. A premise for the sky | `Observer.growth_rows` |
 | The unit of time does not matter | Settled | `Observer.units` |
 | For free nodes the slowing is minus the scatter over the flow | Settled | `Flow.slowing_is_scatter` |
-| Decay of records makes it speed up | Ruled out for groups of ticks. The centres go on as before. For waves of large rest phase see the last row | `SlowRecord.break_up`, `centre_kept` |
 | Held nodes that are set free make it speed up | Ruled out for a sky with one law. It would show as scatter | `Flow.one_law_no_slowing` |
 | Trades at a distance make it speed up | Ruled out. They keep `K` | `Ceiling.trades_keep_rate`, `Flow.no_push` |
 | New nodes make it speed up for good | Ruled out. They start one step from an old one | `Ceiling.births_no_faster` |
@@ -164,10 +147,10 @@ Slow records from ticks alone were also tried:
 | New nodes push | Only if they are not paid for and their number grows faster than the length. In a fixed space they only pull more | `NewNodes.pushes_iff`, `kept_never`, `unpaid_pulls` |
 | Something raises `K`, in one law for all distances | Ruled out for births, meetings and steps that are not ticks, if the mean step at a place is kept. A kick would have to grow with the distance | `Flow.parts_at`, `same_rate`, `needs_kick` |
 | The mean step at a place is kept | Settled for slow records, if the rule of an event is the same at each place and tick. The weight of a step is `tan μ`, with `μ` the rest phase | `KeptStep.kept_turn`, `weight`, `same_kinds` |
-| The `43` ticks of a refresh do not spoil this. The momentum does not see them. The phase is kept for changes of less than `6` events, also if a rule reads the clock | `KeptStep.with_clock`, `kept_slot`, `kept_light` |
+| The `43` ticks of a refresh do not spoil this. The momentum does not see them. The phase is kept for changes of less than `6` events, also if a rule reads the clock | Settled, for slow records | `KeptStep.with_clock`, `kept_slot`, `kept_light` |
 | Records that turn into lighter ones push the sky | True, but the gain is at most `tan μ/μ` in all. It is `1.0002` at one event for each refresh | `KeptStep.parts_push`, `push_bound` |
 
-`e8p` prints both numbers beside the measured values. The rows are not scored. The premises are in SCOPE (Cosmology).
+`e8p --growth` prints the curve beside the measured values. The rows are not scored. **It does not fit the data** (TODO, Against the data). The premises are in SCOPE (Cosmology).
 
 ### 6. How large is `Λ`? — On a premise
 
@@ -186,11 +169,7 @@ Slow records from ticks alone were also tried:
 | Counts of addresses are too, in all eight directions. In a lattice the order of the steps does not matter | Settled | `Ceiling.few_addresses`, `addresses_tame` |
 | Rulers that shrink do not help. The shortest is `√3/2` of a hop | Settled | `Ceiling.ruler_tame`, `ruler_least` |
 | Other clocks do not help, if they do not run slower without end | Settled | `Ceiling.clock_tame` |
-| Speeding up for good without `Λ` | Possible for a length that counts more than distance: `tᵏ` has the slowing `1/k − 1`, and then the rate times the age is `k` | `Ceiling.power_slowing` |
-| A filler whose total goes as `aᵏ` with `k < 3` gives a power of the time, so it is allowed. Only `k = 3` for good is not | Settled for this law | `CountScatter.thinning_is_power`, `Ceiling.no_steady_rate` |
-| `Λ` from the scatter of the count, as `1/√N` | The count in a light cone does scatter in step with `√N`, at a fifteenth of it (numerical). But it is a steady term `c/t²`, so the growth is that of matter alone. Ruled out as a push | `CountScatter.steady_solves`, `as_matter`; `tools/cone_count.py` |
-| An empty cell costs a little less as the world gets older | Ruled out. A cell has finitely many states, so its cost cannot drift. A patch cannot either | `EmptyCell.no_drift`, `patch_no_drift` |
-| Whether an observer reads such a count | **Open** | |
+| Speeding up for good without `Λ` | Possible for a length that counts more than distance: `tᵏ` has the slowing `1/k − 1`, and then the rate times the age is `k`. Nothing says that an observer reads one | `Ceiling.power_slowing` |
 
 ### 7. What happens to what is inside? — On account B
 
@@ -252,7 +231,7 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | --- | --- |
 | The relative step keeps its size. Two nodes do not fall in step by themselves | `Meeting.kept_rate`, `never_in_step` |
 | Joining needs a step across both D₄s | `Meeting.fuse_needs_bridge` |
-| Two nodes that trade at each tick hold each other | `Space.swing_returns`, `Trade.pair_holds` |
+| Two nodes that trade at each tick hold each other | `Space.swing_returns` |
 | What can form can break, and what lasts needs a loss | `PersistenceMechanics.Capture.no_entry`, `lasting_needs_loss` |
 | A third message can record a split, for one minimum. The reference update cannot | `SplitRecord.odd_records`, `record_price`, `only_moves` |
 | A neighbour records exactly if its tick is one minimum out of step | `TickRecord.who_records` |
@@ -269,10 +248,25 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | A rule that is the same for each half turn serves the three axes of space and never the axis of rest | `AllAxes.three_axes`, `own_axis`, `rest_stays` |
 | Single vector carriers have no transverse wave along an axis, for any mixing at a site. | `AllAxes.no_transverse` |
 | A node loads its place by the same amount at rest and in motion. Its field moves with it. The load fixes the pull at the same tick, whatever moved before | `MovingPull.field_moves`, `load_now`, `two_potentials` |
-| The pull has no wave of its own. Only the two waves across travel. A pull that travels by itself has a third wave, and on a closed lattice it passes each capacity | `MovingPull.no_scalar_wave`, `runs_away`; `E8Action.LinearGravity.null_waves` |
+| The pull has no wave of its own. Only the two waves across travel. A pull that travels by itself would be a third | `MovingPull.no_scalar_wave`; `E8Action.LinearGravity.null_waves` |
 | Charges of both signs cancel on a closed lattice, so the electric force does not act on the growth of the whole | `E8Action.ResponseLaw.response_source_neutral`, `Pull.even_is_flat` |
 | Light is a phase and a rate on the links that ticks use, one hop along an axis, and not on the links of space. There it has the cone of matter | `E8Action.TickLight.same_cone`, `slice_falls_behind` |
 | A split of twice the least cost is free, in 7 ways that are alike | `Splitting.free_iff`, `Split.even_split`, `split_entangled` |
+
+## Tried and removed
+
+These were closed and nothing uses them. The proofs are in git at `371d6d5a`.
+
+| Attempt | Result | Module there |
+| --- | --- | --- |
+| Slow records from ticks alone: a ring that passes its steps on | It can be as slow as we want, but it has to be set at the start. Packets do the job (`ParticleSubstrate.Packet.slow_packet`) | `SlowRecord` |
+| A rule with no names that trades steps | Pairs form, hold and break. They are not slow, and a slow ring cannot start by itself | `Trade` |
+| Records that break up push the sky | No. The centres go on as before | `SlowRecord` |
+| Gaps in the links weaken the pull, or look like dark mass | No. All links of the machine are active, and what goes out is the source inside | `ActiveLinks` |
+| Single events change the law with distance | No. The mean goes as the chance, for each answer | `RareEvents` |
+| `Λ` from the scatter of the count in a cone | It is a steady term `c/t²`, so the growth is that of matter alone | `CountScatter`, `tools/cone_count.py` |
+| The cost of an empty cell drifts with the age of the world | No. A cell has finitely many states | `EmptyCell` |
+| A pull that travels by itself | It has a third wave, and on a closed lattice it passes each capacity | `MovingPull.runs_away` |
 
 ## The words
 

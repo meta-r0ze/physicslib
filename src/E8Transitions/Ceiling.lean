@@ -1,5 +1,5 @@
 import E8Transitions.Growth
-import E8Transitions.SlowRecord
+import E8Transitions.Observer
 
 /-!
 # Is there room for a constant rate?
@@ -184,7 +184,7 @@ theorem ruler_tame {a l : ℝ → ℝ} {t₀ l₀ : ℝ} (h0 : 0 < l₀) (h : �
 
 /-- **There is a shortest ruler.** Two ends that are not at one place are at least `√3/2` of a hop apart. -/
 theorem ruler_least {x y : V} (h : place (x - y) ≠ 0) : √3 / 2 ≤ Space.dist x y := by
-  have g := (SlowRecord.grain (x - y)).resolve_left h
+  have g := (Space.grain (x - y)).resolve_left h
   have g' : (3 : ℝ) ≤ far (x - y) := by exact_mod_cast g
   unfold Space.dist
   rw [← point_sub]

@@ -67,7 +67,7 @@ open ParticleTransfer.Values
 /-- Lower end of the E8 strange-mass scan, `m_s(m_τ)` in GeV.  The value is the
 rounded-outward output of `tools/strong_running_check.py`: the strange row at
 the common colour scale `μ*`, run down with the same three-loop `γ_m`, `μ*` and
-`M_Z` scan as `StrongDressing.asMtau`. -/
+`M_Z` scan as `StrongDressing.asMtau_lo`, `asMtau_hi`. -/
 def msMtau_lo : ℝ := 0.087
 /-- Upper end of the same scan. -/
 def msMtau_hi : ℝ := 0.109

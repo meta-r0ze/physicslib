@@ -12,7 +12,7 @@ Two numbers without a unit describe the growth of a length `a` at the time `t`: 
 
 **What an observer reads.** He has a shift `K = 1 + z` and a distance by echo, as a part of his own time. The rate is the shift over the distance, for small shifts.
 * `either_clock`: **the first number is `1` for both clocks of `Redshift`**, own time (`echo_law`) and tick counts (`tick_law`). So it does not need to be known what a record counts.
-* `second_differs`: at the next order the two clocks differ, `3/2` against `1`. So the second number does need it. It also needs a law of brightness, which is open.
+* `second_differs`: at the next order the two clocks differ, `3/2` against `1`. So the second number does need it. It also needs a law of brightness (`Brightness`, and `LoadedLight` with matter on the way).
 
 **Units.** `units`: neither number changes if the clock runs at another constant rate. So only a clock that drifts against the nodes would change them.
 
@@ -34,7 +34,7 @@ So the number that is read depends on the clock and on how a source shines, by w
 | The area of a front and the count of its carriers | no | yes |
 | Records with a small relative step | yes | yes |
 
-**The last premise fails for settled ticks.** `no_slow_pair`: two nodes with different settled steps part by at least `√3/2` of a hop for each tick. So there is no pair with a small shift. By `TickSpeeds.single_ratios` the shifts are `1/2`, `1` and `2`. A sky with many small shifts needs records that are slow as a whole while their ticks are fast. `ParticleSubstrate.Packet.slow_packet` gives them: packets of the moving record, whose width stays a small share of the distance. `SlowRecord` gives another kind from ticks alone, if nodes can pass a step on across less than one hop.
+**The last premise fails for settled ticks.** `no_slow_pair`: two nodes with different settled steps part by at least `√3/2` of a hop for each tick. So there is no pair with a small shift. By `TickSpeeds.single_ratios` the shifts are `1/2`, `1` and `2`. A sky with many small shifts needs records that are slow as a whole while their ticks are fast. `ParticleSubstrate.Packet.slow_packet` gives them: packets of the moving record, whose width stays a small share of the distance.
 
 **So the two numbers are numbers of the length.** They are compared with the sky in `e8p` on the premises above (SCOPE).
 -/

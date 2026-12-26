@@ -1,5 +1,5 @@
 import E8Transitions.Pull
-import E8Transitions.Trade
+import E8Transitions.Ceiling
 
 /-!
 # Who are the neighbours of nodes that move apart?
@@ -7,7 +7,7 @@ import E8Transitions.Trade
 `Pull`: if the field lives on the nodes and all are alike, an even load does not pull. If it lives on all addresses, it does. Can nodes that move apart stay neighbours?
 
 **No.** A link of the field joins two sites that are one hop apart (`E8Action.ResponseLaw.Adj`: a site and its images under the three steps). The links belong to the sites and do not go with a node.
-* `link_ends`: two nodes with different steps in space are more than one hop apart from some tick on, for ever. So a link between them breaks for good. What one does then reaches the other by the sites between them, one hop for each tick (`Space.reach`).
+* `link_ends`: two nodes with different steps in space are more than one hop apart from some tick on, for ever. So a link between them breaks for good. What one does then reaches the other by the sites between them, one hop for each tick at most (`Space.reach`). The pull is another thing: it reads the kept load at each tick (`MovingPull.load_now`).
 
 So the field lives on the sites between the nodes, and most of these have no node.
 
@@ -33,7 +33,7 @@ theorem link_ends (z : V) {w : V} (hw : place w ≠ 0) : ∃ N : ℕ, ∀ n, N �
   have e : far (z + n • w) = far z + 2 * n * D + n ^ 2 * far w := by
     simp only [D, far, place_add, place_nsmul, Fin.sum_univ_three, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     ring
-  have g : 3 ≤ far w := (SlowRecord.grain w).resolve_left hw
+  have g : 3 ≤ far w := (Space.grain w).resolve_left hw
   have p : 0 ≤ far z := far_nonneg z
   have a : (D.natAbs : ℤ) + 2 ≤ n := by exact_mod_cast hn
   have b : -(D.natAbs : ℤ) ≤ D := by omega

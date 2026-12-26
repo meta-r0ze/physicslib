@@ -27,7 +27,7 @@ event. The same principle applies.
 
 Premise (cited, PM-1 Toll): every transition is one counted event (`PersistenceMechanics.EventCount`);
 the dressing loss is a transition out of the block, so it is an event, as the VEV readout is.
-The library's dressing is now `q² = 515/516` (`CKMDressing.q2`, `Mixing.dressing`, `Values`); the
+The library's dressing is now `q² = 515/516` (`CKMDressing.q2`, `Values`); the
 earlier `687/688` was the four-axis share.
 -/
 

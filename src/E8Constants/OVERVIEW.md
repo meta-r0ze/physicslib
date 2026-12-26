@@ -308,7 +308,7 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `StrongRunning` | The strong-coupling running test to the tau mass |
 | `GaugeStiffness` | One rule for the gauge readouts: link stiffness proportional to refresh workload |
 | `StiffnessIndices` | Per-sector normalization from the generation's channel content |
-| `SectorLinks` | The inter-sector link is the scalar doublet; its hops carry `|ΔY| = 1`, which `LinkMass.link_charge_one` uses to derive the link's unit hypercharge |
+| `SectorLinks` | The inter-sector link is the scalar doublet; its hops carry `\|ΔY\| = 1`, which `LinkMass.link_charge_one` uses to derive the link's unit hypercharge |
 | `ChiralAnomalies` | Gauge anomalies of the two-sector assignment |
 | `BaryonNumber` | Baryon number from the axis ledger (`1/3` on colour, `0` on the lepton axis, matching `ReferenceAxis.bl`); native reversible gates preserve it, so a reversible update cannot create a baryon asymmetry (`no_asymmetry_from_reversible`) |
 | `LinkMass` | W and Z masses from the inter-sector link |
@@ -336,7 +336,7 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `CompactCouplings` | The coupling limits (`event_limit`, `lepton_weak_limit`, `colour_limit`) for transports of a compactly supported C² connection, with no separate cubic-consistency premise |
 | `ScalarNormalization` | Scalar normalization from the event-priced D₄ chain |
 | `RunningResponseLink` | Matter running coefficients from Paper II's spin and orbital response |
-| `LatticeOrbital` | The orbital `−1/3` from the substrate's lattice polarization: the subtracted lattice integrand (`E8Action.PolarizationShellIntegral`) on the shell `lo < |k| < hi`, divided by `|q|²`, is the continuum orbital term up to `4K a² π²(hi²−lo²) + 16P(1)|q| π²(1/lo−1/hi)` (`lattice_coefficient`), and the `q²` coefficient along a unit direction tends to `−(1/3)(δ − uu)·2π² ln(hi/lo)` as `a, |q| → 0` jointly (`lattice_orbital_limit`). Scope: continuum shell, not the Brillouin-zone sum; the constants are crude and say nothing about the lattice correction at a given `a`. |
+| `LatticeOrbital` | The orbital `−1/3` from the substrate's lattice polarization: the subtracted lattice integrand (`E8Action.PolarizationShellIntegral`) on the shell `lo < \|k\| < hi`, divided by `\|q\|²`, is the continuum orbital term up to `4K a² π²(hi²−lo²) + 16P(1)\|q\| π²(1/lo−1/hi)` (`lattice_coefficient`), and the `q²` coefficient along a unit direction tends to `−(1/3)(δ − uu)·2π² ln(hi/lo)` as `a, \|q\| → 0` jointly (`lattice_orbital_limit`). Scope: continuum shell, not the Brillouin-zone sum; the constants are crude and say nothing about the lattice correction at a given `a`. |
 | `RunningDerived` | Paper III's running tests on derived coefficients |
 | `WeakSpectrumLinks` | Paper II's W-exchange vertex and exact wall spectrum, applied to Paper III |
 | `VevEntry` | How the VEV enters the wall masses: the inter-wall link is excluded |
@@ -442,7 +442,7 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `WeightedReadoutResponse` | The event/response map for supplied nonnegative preparation or work weights. |
 | `GaugeReadoutWeights` | Response indices for every type-invariant incoherent basis preparation. |
 | `LinkPreparation` | Stationary diagonal preparation under inter-type transfer. The generator, |
-| `ControllerLedger` | `ControllerCandidate`, `controllerCost`, `BaselineAdmissible`, `TargetAdmissible`, `AllEqualAdmissible`; `baseline_controller_least`, `target_controller_least`, `allEqual_controller_least`; `physicalController = baseline least-cost`, `physicalController_cost=15`, `physicalController_components`; `gaugeController = target least-cost`, `gaugeController_cost=21`, `gaugeController_mixing` | final physical controller implementation |
+| `ControllerLedger` | `ControllerCandidate`, `controllerCost`, `BaselineAdmissible`, `TargetAdmissible`, `AllEqualAdmissible`; `baseline_controller_least`, `target_controller_least`, `allEqual_controller_least`; `physicalController = baseline least-cost`, `physicalController_cost=15`, `physicalController_components`; `gaugeController = target least-cost`, `gaugeController_cost=21`, `gaugeController_mixing`. Not supplied: the final physical controller implementation |
 | `TypedRepairWork` | Price supplied type-dependent integer repairs using the actual comparison |
 | `PrimitiveReadoutSymmetry` | A paired carrier-reflection action tests the six-type preparation freedom. |
 | `ReferenceMaintenanceLedger` | Executable conditional ledgers and a partition countermodel |

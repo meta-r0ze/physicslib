@@ -1,4 +1,4 @@
-import E8Transitions.ActiveLinks
+import E8Transitions.Neighbours
 
 /-!
 # A new node: its links, its pull, and what it does to the growth
@@ -6,7 +6,7 @@ import E8Transitions.ActiveLinks
 **Its links.** Links belong to sites. A new node is one step from an old one, so it lands on a site that has its links already.
 * `born_linked`: at its birth it is within one hop of the old node. If its step in space is another one, this link ends (`Neighbours.nodes_part`).
 
-**Its pull.** It pulls as each node, from its site, and this goes out one hop for each tick.
+**Its pull.** It pulls as each node, from its site.
 * `paid_inside`: if the birth is paid by what is in the region, the source inside is the same, and nothing changes outside. `Birth.free_birth` is of this kind: a stored tick is used up.
 * `unpaid_pulls`: if it is not, there is more load, and the pull on a length is stronger. **So more nodes slow the growth of the distances.**
 
@@ -27,7 +27,7 @@ It could not last (`Ceiling.addresses_tame`). In the account of nodes that move 
 noncomputable section
 open Finset
 namespace E8Transitions.NewNodes
-open E8Action.ClockRing Space Differences
+open E8Action E8Action.ClockRing Space Differences
 
 /-- **It is linked at its birth.** -/
 theorem born_linked {r : V} (h : Forward r) (x : V) : Space.dist (x + r) x ≤ 1 := by
@@ -36,10 +36,20 @@ theorem born_linked {r : V} (h : Forward r) (x : V) : Space.dist (x + r) x ≤ 1
   rwa [← point_sub, add_sub_cancel_left]
 
 /-- **Paid inside, nothing changes outside.** -/
-theorem paid_inside {X : Type*} [Fintype X] [DecidableEq X] {w : X → X → ℝ} (sym : ∀ x y, w x y = w y x) {φ ψ s t : X → ℝ} (before : ∀ x, ActiveLinks.lap w φ x = s x)
-    (after : ∀ x, ActiveLinks.lap w ψ x = t x) (R : Finset X) (paid : ∑ x ∈ R, s x = ∑ x ∈ R, t x) :
-    ∑ x ∈ R, ∑ y ∈ Rᶜ, w x y * (φ x - φ y) = ∑ x ∈ R, ∑ y ∈ Rᶜ, w x y * (ψ x - ψ y) := by
-  rw [← ActiveLinks.flux_out sym, ← ActiveLinks.flux_out sym, sum_congr rfl fun x _ => before x, sum_congr rfl fun x _ => after x, paid]
+theorem paid_inside {X : Type*} [Fintype X] [DecidableEq X] (e : Fin 3 → Equiv.Perm X) {φ ψ s t : X → ℝ} (before : ∀ x, ResponseLaw.lap e φ x = s x)
+    (after : ∀ x, ResponseLaw.lap e ψ x = t x) (R : Finset X) (paid : ∑ x ∈ R, s x = ∑ x ∈ R, t x) :
+    ∑ x ∈ R, ∑ y ∈ Rᶜ, ResponseLaw.summand e ψ x y = ∑ x ∈ R, ∑ y ∈ Rᶜ, ResponseLaw.summand e φ x y := by
+  have out (φ : X → ℝ) : ∑ x ∈ R, ResponseLaw.lap e φ x = ∑ x ∈ R, ∑ y ∈ Rᶜ, ResponseLaw.summand e φ x y := by
+    have inner : ∑ x ∈ R, ∑ y ∈ R, ResponseLaw.summand e φ x y = 0 := by
+      have h : ∑ x ∈ R, ∑ y ∈ R, ResponseLaw.summand e φ x y = -∑ x ∈ R, ∑ y ∈ R, ResponseLaw.summand e φ x y := by
+        conv_lhs => rw [sum_comm]
+        rw [← sum_neg_distrib]
+        exact sum_congr rfl fun x _ => by rw [← sum_neg_distrib]; exact sum_congr rfl fun y _ => ResponseLaw.summand_antisymm e φ x y
+      linarith
+    simp only [ResponseLaw.lap]
+    rw [← zero_add (∑ x ∈ R, ∑ y ∈ Rᶜ, _), ← inner, ← sum_add_distrib]
+    exact sum_congr rfl fun x _ => (sum_add_sum_compl R _).symm
+  rw [← out, ← out, sum_congr rfl fun x _ => before x, sum_congr rfl fun x _ => after x, paid]
 
 /-- **Not paid, it pulls more.** -/
 theorem unpaid_pulls {N N' x : ℝ} (hx : 0 < x) (h : N < N') : patch 0 N' x < patch 0 N x := by

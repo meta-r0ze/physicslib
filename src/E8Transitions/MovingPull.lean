@@ -19,7 +19,7 @@ import E8Action.LinearGravity
 * `no_scalar_wave`: with no load such a ripple that varies in space is zero. **What travels are the two waves across** (`E8Action.LinearGravity.null_waves`), and they carry no pull to a sky that is alike in all directions.
 * This is as for light: the field at rest follows the charge exactly (`E8Action.TickLight.cost_gauss`), and only the waves across travel.
 
-**A pull that travels by itself is ruled out.** `Travels`: `D² φ = c² (−lap φ + s)`. This was the premise here before. It has a third wave. `total`, `runs_away`: and on a closed lattice with a kept load its sum grows as the square of the time, so it passes each capacity.
+**Is this faster than one hop for each tick?** No record goes faster (`E8Action.DiscreteCausal`). What a far place reads is the whole load inside, and that is kept: if a load only moves inside a region, the total pull out of the region does not change (`NewNodes.paid_inside`). So no news goes out with it. What does change outside is the shape of the field, and here only the two waves are free. A proof that this change goes out one hop for each tick at most is not here.
 
 **In an even sky.** `OneLaw.only_stretch`: with nothing left over (`E = 0`) the law of nodes that pull at once is `3H² = ρ + Λ`. This is also what the rule at a site gives with no slow motion assumed (`Growth.expansion_law`). So there the static law has no correction at all.
 
@@ -106,49 +106,5 @@ theorem no_scalar_wave {p : Vector} (hp : p 1 ^ 2 + p 2 ^ 2 + p 3 ^ 2 ≠ 0) (ψ
   exact (mul_eq_zero.1 (show (p 1 ^ 2 + p 2 ^ 2 + p 3 ^ 2) * ψ = 0 by linarith)).resolve_left hp
 
 end Now
-
-/-! ## A pull that travels by itself -/
-
-/-- A field whose changes go with the speed `c`. The sign of `lap` is that of a sum of differences to the neighbours, `6 φ − Σ φ`. It is ruled out below. -/
-def Travels (e : Fin 3 → Equiv.Perm X) (c : ℝ) (φ s : ℕ → X → ℝ) : Prop := ∀ t x, φ (t + 2) x - 2 * φ (t + 1) x + φ t x = c ^ 2 * (s (t + 1) x - ResponseLaw.lap e (φ (t + 1)) x)
-
-omit [AddCommGroup X] in
-/-- Its sum over a closed lattice is driven by the whole load, for ever. -/
-theorem total {e : Fin 3 → Equiv.Perm X} {c N : ℝ} {φ s : ℕ → X → ℝ} (h : Travels e c φ s) (kept : ∀ t, ∑ x, s t x = N) (n : ℕ) :
-    ∑ x, φ n x = ∑ x, φ 0 x + n * (∑ x, φ 1 x - ∑ x, φ 0 x) + c ^ 2 * N * (n * (n - 1) / 2) := by
-  have step (t : ℕ) : ∑ x, φ (t + 2) x = 2 * ∑ x, φ (t + 1) x - ∑ x, φ t x + c ^ 2 * N := by
-    have a := sum_congr (rfl : (univ : Finset X) = univ) fun x _ => h t x
-    rw [sum_add_distrib, sum_sub_distrib, ← mul_sum, ← mul_sum, sum_sub_distrib, ResponseLaw.lap_sum_zero, kept] at a
-    linarith
-  induction n using Nat.twoStepInduction with
-  | zero => simp
-  | one => simp
-  | more n a b => rw [step, a, b]; push_cast; ring
-
-omit [AddCommGroup X] in
-/-- **So it passes each capacity.** With a kept load above zero no bound `ν` for each site holds at all ticks. -/
-theorem runs_away {e : Fin 3 → Equiv.Perm X} {c N : ℝ} {φ s : ℕ → X → ℝ} (h : Travels e c φ s) (kept : ∀ t, ∑ x, s t x = N) (hc : c ≠ 0) (hN : 0 < N) (ν : ℝ) : ∃ t x, ν < φ t x := by
-  by_contra H
-  push Not at H
-  have top (t : ℕ) : ∑ x, φ t x ≤ Fintype.card X * ν := (sum_le_sum fun x _ => H t x).trans (by simp)
-  set A := c ^ 2 * N with hA
-  have pA : 0 < A := by positivity
-  set B := |∑ x, φ 1 x - ∑ x, φ 0 x|
-  set D := |Fintype.card X * ν - ∑ x, φ 0 x|
-  obtain ⟨n, hn⟩ := exists_nat_gt (1 + 2 * (B + D) / A)
-  have b0 : 0 ≤ B := abs_nonneg _
-  have d0 : 0 ≤ D := abs_nonneg _
-  have n1 : (1 : ℝ) ≤ n := by have : 0 ≤ 2 * (B + D) / A := by positivity
-                              linarith
-  have k : 2 * (B + D) < A * (n - 1) := by
-    have : 2 * (B + D) / A < n - 1 := by linarith
-    have := (div_lt_iff₀ pA).1 this
-    linarith
-  have t := total h kept n
-  have u := top n
-  have l : -B ≤ ∑ x, φ 1 x - ∑ x, φ 0 x := neg_abs_le _
-  have r : Fintype.card X * ν - ∑ x, φ 0 x ≤ D := le_abs_self _
-  rw [← hA] at t
-  nlinarith [mul_le_mul_of_nonneg_left l (by linarith : (0 : ℝ) ≤ n), mul_lt_mul_of_pos_left k (by linarith : (0 : ℝ) < n), mul_nonneg d0 (by linarith : (0 : ℝ) ≤ n - 1)]
 
 end E8Transitions.MovingPull

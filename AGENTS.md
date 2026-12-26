@@ -154,15 +154,14 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Hadron decays (species ledger, channel class, neutron, pion, kaon widths and lifetimes) | HadronTransitions | `Particle.mass`, `ChannelClass`, `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
 | Transfer between hadrons (none yet) | HadronTransfer | — |
 | Nuclei, atoms, system ladder | PMAtoms | `System`, `SystemTower`, `Values` |
-| Growth of the substrate: expansion law, `Λ`, dilution, shares and eras, storage | E8Transitions | `Growth`, `Alike`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Differences`, `Fill`, `Stretch`, `Split`, `SplitRecord`, `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Spread`, `Birth`, `Volume`, `Reproduction`, `Seed`, `Still`, `Quadratic`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `Observer`, `SlowRecord`, `Trade`, `Ceiling`, `Horizon` (why nothing pushes), `Flow`, `OneLaw`, `Pull`, `Neighbours`, `ActiveLinks`, `Brightness`, `LinkShift`, `KeptStep`, `CellReadings`, `WaysToGrow` (all the ways, start here), `RestScale`, `PairBirth` (how a new record is made), `LoadCurve` (the prediction without the load), `LoadedLight` (what matter does to light on the way), `Ruler` (a test with no length and no brightness), `RareEvents`, `NewNodes`, `QuietNode`, `CountScatter`, `EmptyCell`, `AllAxes`, `MovingPull`, `Space`, `TwoAccounts`, `Redshift`, `TickSpeeds`, `StepCharge` |
+| Growth of the substrate: expansion law, `Λ`, dilution, shares and eras, storage | E8Transitions | `Growth`, `Alike`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Differences`, `Fill`, `Stretch`, `Split`, `SplitRecord`, `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Spread`, `Birth`, `Volume`, `Reproduction`, `Seed`, `Still`, `Quadratic`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `Observer`, `Ceiling`, `Horizon` (why nothing pushes), `Flow`, `OneLaw`, `Pull`, `Neighbours`, `Brightness`, `LinkShift`, `KeptStep`, `CellReadings`, `WaysToGrow` (all the ways, start here), `RestScale`, `PairBirth` (how a new record is made), `LoadCurve` (the prediction without the load), `LoadedLight` (what matter does to light on the way), `Ruler` (a test with no length and no brightness), `NewNodes`, `QuietNode`, `AllAxes`, `MovingPull`, `Space`, `TwoAccounts`, `Redshift`, `TickSpeeds`, `StepCharge` |
 | What fills the universe: dark count, equality, baryon excess | PMCosmology | `Composition`, `Primordial` |
 | Experimental values and comparisons | `tools/e8p` | never in `src/` |
 
 Names reused with a different meaning in another library are local helpers, not competing
 definitions. Examples: `E8Substrate.Channels.channelCapacity = 8` (per glue class) vs
 `E8Values.nu = 16`; `E8Constants.Partition.strongCoupling` (the coupling formula) vs ParticleAction
-`CarrierAmplitude.strongCharge` (`g_s`); ParticleConstants `Corrections.weakWidth` (two-body weak width law) vs
-Decay `MassScaling.contactWidth` (`G^2 m^5` scaling).
+`CarrierAmplitude.strongCharge` (`g_s`).
 
 ### E8 objects and their one name
 
@@ -180,7 +179,7 @@ Decay `MassScaling.contactWidth` (`G^2 m^5` scaling).
 | Step of matter | `ForwardStep`. **The label of a particle (`MassHop.packets`) is not its step** (`MassHop.packet_is_not_step`) | |
 | Mass, change of hand | `MassHop.hopRoots`, priced in `RowTemplate.row` | |
 | Light, `E`, `B`, the hop of a charge | `TickLight`: a phase and a rate on each link along an axis. In whole units: `WholeRate`. Its direction in the labels: `ParticleAction.GaugeModes`. The older lattice field equations: `MaxwellLattice` | a pair of particles, a record with parts |
-| Field of a load, electric or not | `ResponseLaw.lap`. With links that can be idle: `ActiveLinks.lap` | |
+| Field of a load, electric or not | `ResponseLaw.lap`. | |
 | Speed and clock of a moving record | `RecordMotion` on the lattice, `Redshift` for long waves. They are different functions | |
 
 ## Finding things

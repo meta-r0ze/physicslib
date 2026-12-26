@@ -67,7 +67,7 @@ the continuum `SU(N)` (Clay) problem.
 | `PeierlsDichotomy` | Finite link values satisfy the Peierls condition; `U(1)` does not (no gap for the photon from this route). |
 | `SpacetimeCost` | **PM premise**: a site changing between ticks is a distinction. Spacetime gap, unique vacuum, one activity `q = e^{−β}` for every boundary edge. |
 | `ContourRepresentation` | Cohomology core: cuts are exactly the edge sets every closed walk meets evenly; the vacuum-rooted history is unique; plaquette-closed pieces of a cut are cuts (premise: plaquettes generate the cycle space). |
-| `ContourGas` | **Exact identity**: PM's history sum `Σ q^cost` equals the polymer partition function of plaquette-connected contours with activity `q^|γ|`. |
+| `ContourGas` | **Exact identity**: PM's history sum `Σ q^cost` equals the polymer partition function of plaquette-connected contours with activity `q^\|γ\|`. |
 | `PolymerCorrelation` | Decay of correlations (depth form): the cross-ratio of two far-apart allowed-set modifications is within `Π(1+δ_a) − 1` of `1`. |
 | `PolymerInfluence` | **Influence form** (no depth assumption): for any supersolution `f` of `f γ ≥ x_γ Σ_{r~γ} stepBound r`, ratios in sets differing only on `E` differ by `≤ f γ`; toggle closeness; `cross_ratio_of_close`. Needed because contours touch arbitrarily large contours. |
 | `GapFromCorrelation` | Truncated two-point decay `≤ C ρᴸ Z_L²` of an eigenvector caps its eigenvalue at `ρ Λ` (`gap_of_truncated_decay`). |
@@ -75,9 +75,9 @@ the continuum `SU(N)` (Clay) problem.
 | `HistorySum` | Weighted contour gas identity; `cutSet` of a configuration; `history_sum`: sums over vacuum-rooted configurations are sums over even edge sets. |
 | `SlabGeometry` | The open-time slab `G □ [0,L]`, unit squares and spatial plaquettes; `slab_generate` (plaquettes generate the slab's cycle space). |
 | `ParitySigns` | Spins as products over boundary edges (`spin_eq_cut`, `parity_eq_cut`, `observable_weight`). |
-| `SlabTime` | Tick of an edge (`tau`); a contour spans at most `|γ| − 1` ticks. |
+| `SlabTime` | Tick of an edge (`tau`); a contour spans at most `\|γ\| − 1` ticks. |
 | `TwinGas` | Sign twins: a signed gas as a toggled allowed set of an unsigned twin gas. |
-| `SlabClustering` | **Euclidean clustering** on the slab: `|Z_AB Z_0 − Z_A Z_B| ≤ C e^C μᴸ Z_A Z_B` via a time-decaying supersolution (`twin_super`). |
+| `SlabClustering` | **Euclidean clustering** on the slab: `\|Z_AB Z_0 − Z_A Z_B\| ≤ C e^C μᴸ Z_A Z_B` via a time-decaying supersolution (`twin_super`). |
 | `TransferHistory` | `⟨u, Tᴸ w⟩` is a sum over histories; the PM weight `r^c q^ham r^c` (`r² = q`) multiplies to `q^cost`. |
 | `TransferSlab` | `cut_decomp` (boundary = spatial cuts per slice + flips per tick); **`slab_transfer`**: the slab sum is `⟨v₀f, Tᴸ v₀g⟩`. |
 | `SlabObservables` | Even slice observables are sign twists (`slice_obs`); `corr_eq_Z`; **`transfer_clustering`** with an `L`-independent constant. |

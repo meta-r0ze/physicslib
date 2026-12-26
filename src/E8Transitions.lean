@@ -34,15 +34,12 @@ import E8Transitions.CoherentOpening
 import E8Transitions.ClosedStart
 import E8Transitions.OwnTurn
 import E8Transitions.Observer
-import E8Transitions.SlowRecord
-import E8Transitions.Trade
 import E8Transitions.Ceiling
 import E8Transitions.Horizon
 import E8Transitions.Flow
 import E8Transitions.OneLaw
 import E8Transitions.Pull
 import E8Transitions.Neighbours
-import E8Transitions.ActiveLinks
 import E8Transitions.Brightness
 import E8Transitions.LinkShift
 import E8Transitions.KeptStep
@@ -53,11 +50,8 @@ import E8Transitions.PairBirth
 import E8Transitions.LoadCurve
 import E8Transitions.LoadedLight
 import E8Transitions.Ruler
-import E8Transitions.RareEvents
 import E8Transitions.NewNodes
 import E8Transitions.QuietNode
-import E8Transitions.CountScatter
-import E8Transitions.EmptyCell
 import E8Transitions.AllAxes
 import E8Transitions.MovingPull
 
