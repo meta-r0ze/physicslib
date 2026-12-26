@@ -173,6 +173,8 @@ All of this rests on `Growth.expansion_law` or on a factor `a`. That is the case
 | Lasting loss needs more sites, but only as the logarithm of time | `Region.decay_adds_sites`, `logarithmic_loss` |
 | Small differences grow with `a` in the matter era, and freeze after it | `Differences.difference_growth`, `grows_with_size`, `frozen` |
 | Flat slices, a load and a clock that never stops allow no smooth smallest size | `Smallest.no_turn`, `stopped_turn` |
+| The top does not come from the count of volume. For any count a cell stretches by `688` at most, and by nothing if the rest phases and light are the same at each tick | `CellReadings.fixed_length`, `top_any_count` |
+| The count of volume gives the measured gravity if a load stretches a cell along the radius only. Stretched alike in all directions it bends light by `1.17″` at the sun, and the measured bend is `1.75″` | `CellReadings.volume_iff`, `not_both`, `sideways`; `E8Action.CountedEvents.metric_of_count` |
 | Empty space has the factor `1`. A load changes it, by `5.2` at most | `Fill.empty_unit`, `load_sets_length`, `stretch_has_top` |
 
 ### 8. How can a seed open? — On a premise

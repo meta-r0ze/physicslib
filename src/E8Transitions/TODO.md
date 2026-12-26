@@ -11,7 +11,9 @@ Nothing in the law of light blocks the rest any more. No event of records with s
 | 1. The rest of the pull of moving nodes | Item 1 | Small, next | Done for a steady motion, up to the speed `c` (`MovingPull`). Left is `c`, and that the field of a load travels as `MovingPull.Travels` says |
 | 2. A dark record that moves | PMCosmology | Large | The load. It only slows (`OneLaw.slowing_between`). The quiet node is out, because it never moves (`QuietNode.no_sky`) |
 
-The sky grows by motion (account A). The other account needs a load that rises everywhere, and it stops at a factor `5.2` (`Fill.stretch_has_top`).
+The sky grows by motion (account A). The other account needs a load that rises everywhere, and it stops at a factor `5.2` (`Fill.stretch_has_top`), or `688` without the count of volume (`CellReadings.top_any_count`).
+
+**One way is open that no theorem here closes:** all rest phases rise together, from a small value, while light and the lattice stay as they are. To an observer this is a stretch of flat space, with no top. It needs a state that all sites share and that sets the size of all rest phases. Find whether E8 has such a state, or fixes the rest phases for good.
 
 What these steps can use: only six internal steps have events that keep the charge (`ParticleAction.ChargeMeeting`), and single vector carriers have no transverse waves (`AllAxes.no_transverse`).
 
