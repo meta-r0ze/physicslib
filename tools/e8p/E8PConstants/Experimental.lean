@@ -206,6 +206,10 @@ def comparisonNote (k : Key) : String :=
   | .deceleration => "q0. First: supernovae at 0.15 < z < 0.8 with H0 free (arXiv:2112.04510). The others are from arXiv:2607.07348, with dark energy that may change (CPL): DESI DR2 + Planck +0.10 (+0.21, -0.23); SDSS + Planck -0.22 (+0.20, -0.21); DESI DR2 + Planck + Pantheon+ -0.37(6). The larger side of the error is used. With a constant dark energy the same paper has -0.55(1) for DESI DR2 + Planck. The rows share data and are not independent"
   | _ => ""
 
+/-- The share of curvature in the growth law, `Ω_K`, for `--growth`. It has no catalogue row, because the model gives a curve and not a value.
+First: Planck TT,TE,EE+lowE+lensing+BAO (arXiv:1807.06209). Second: DESI DR2 + CMB (arXiv:2503.14738, `10³ Ω_K = 2.3 ± 1.1`). Both are inferred with ΛCDM and curvature. -/
+def curvatureRefs : List ExpRef := [⟨0.0007, 0.0019, "planck_2018_bao_curved_lcdm"⟩, ⟨0.0023, 0.0011, "desi_dr2_cmb_curved_lcdm"⟩]
+
 /-- Whether a reference is **scored** in the audit summary. Unscored references are shown for
 context, with `·` instead of a glyph:
 * `electron_yukawa`: a closure value repeating the VEV comparison, not a direct measurement;

@@ -29,10 +29,13 @@ No row is open. These premises carry them, and each is in SCOPE:
 3. **The count of the vacuum is the same at all times.** It fixes the size of an event (`RestScale.event_fixed`).
 4. **The chance to meet again is at most one over the volume** (`PairBirth.undone_tail`).
 
-## Open, in this order
+## Against the data
 
-1. **A second test: the shape of space.** With own clocks the slices of a sky that moves apart are curved (`TwoAccounts.own_clocks`). The share of this in the growth law is one less twice the slowing (`OneLaw.one_law`). Prove this line, and add the measured curvature to `e8p --growth`. It is a harder test than the slowing: a flat sky asks for the slowing `1/2`, and then the rate times the age is `2/3`.
-2. **What light does on the way through a load.** The shift and the brightness are known with no load (`LinkShift`). A slowing that is read from brightness needs them with a load. Find the speed of light on a loaded refresh (`LightShare.block_speed`), and `Brightness.curve` with a load. The dimming `K²` also uses a source with no preferred direction at rest (`Brightness.spread_out`).
+`e8p --growth` prints the curve beside the measured numbers. **They do not fit together.** The slowing of the supernovae is below the range by `21` of its errors. A sky as flat as measured asks for the rate times the age `2/3` (`LoadCurve.flat_age`), and the measured value is near `0.95`. So three measured numbers would have to be wrong or be read in another way, or one of the premises above is wrong. The measured numbers are inferred with models that have dark energy.
+
+## Open
+
+1. **What light does on the way through a load.** The shift and the brightness are known with no load (`LinkShift`). A slowing that is read from brightness needs them with a load. Find the speed of light on a loaded refresh (`LightShare.block_speed`), and `Brightness.curve` with a load. The dimming `K²` also uses a source with no preferred direction at rest (`Brightness.spread_out`).
 
 ## Not needed for the growth
 

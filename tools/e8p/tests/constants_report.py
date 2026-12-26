@@ -317,7 +317,7 @@ def main():
     assert "## Scoreboard" in summ.stdout and "## Tensions" in summ.stdout and "proton_ratio" in summ.stdout
     growth = run(binary, "--growth")
     assert growth.returncode == 0
-    assert "0.32000       0.72400" in growth.stdout and "0.01538       0.95351" in growth.stdout
+    assert "0.32000       0.72400         0.36000" in growth.stdout and "0.01538       0.95351" in growth.stdout
     assert growth.stdout.count("not on the curve") == 4
 
     shells = run(binary, "--shells")

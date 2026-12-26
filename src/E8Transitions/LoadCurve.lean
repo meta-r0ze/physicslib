@@ -16,9 +16,13 @@ import Mathlib.Analysis.SpecialFunctions.Arsinh
 | --- | --- | --- | --- | --- | --- |
 | Rate times age | 1 | 0.898 | 0.808 | 0.754 | 2/3 |
 
-**So the growth on E8 has a test that needs no amount of matter:** the two measured numbers must lie on this curve. A slowing below zero is not on it.
+**The shape of space is a third number.** `curved_share`: the part of the growth law `3H² = ρ + 3E/x²` that is not load is `E/v²`, and this is one less twice the slowing. With own clocks it shows as slices that are curved (`TwoAccounts.own_clocks`), and it is read as the share of curvature.
+* `curved_range`: it is between `0` and `1`. `flat_iff`: space is flat exactly if the slowing is `1/2`.
+* `flat_age`: **a flat sky has the rate times the age `2/3`.** So on E8 a sky can not be flat and also old.
 
-**Premises:** those of `OneLaw`: the pull of the static field, no `Λ`, and one place at the start.
+**So the growth on E8 has a test that needs no amount of matter:** the measured numbers must lie on this curve. A slowing below zero is not on it.
+
+**Premises:** those of `OneLaw`: the pull of the static field, no `Λ`, and one place at the start. That `E` shows as curvature is proved with no load, and is the reading of `OneLaw` with one.
 -/
 
 noncomputable section
@@ -126,6 +130,45 @@ theorem curve_point {x y : ℝ} (hx : 0 < x) (hy : y = Real.exp (2 * x)) :
     field_simp; ring
   · rw [ageOf, r, Real.arsinh_sinh, a, show (y + y⁻¹ - 2) / 4 = Real.sinh x ^ 2 by linarith]
     field_simp
+
+/-- **The share that is not load.** The left side is `3E/x²` over `3H²`. -/
+theorem curved_share {N x v : ℝ} (hx : x ≠ 0) (hv : v ≠ 0) : 3 * energy N 0 x v / x ^ 2 / (3 * (v / x) ^ 2) = 1 - 2 * slows N x v := by
+  unfold energy slows Differences.patch; field_simp; ring
+
+theorem curved_range {N x v : ℝ} (hx : 0 < x) (hv : 0 < v) (hN : 0 ≤ N) (hE : 0 ≤ energy N 0 x v) : 0 ≤ 1 - 2 * slows N x v ∧ 1 - 2 * slows N x v ≤ 1 := by
+  have := slowing_between hx hv hN hE
+  constructor <;> linarith [this.1, this.2]
+
+/-- **Flat is the slowing `1/2`.** -/
+theorem flat_iff {N x v : ℝ} (hx : 0 < x) (hv : 0 < v) : energy N 0 x v = 0 ↔ slows N x v = 1 / 2 := by
+  have e := curved_share (N := N) hx.ne' hv.ne'
+  constructor <;> intro h
+  · rw [h] at e; simp at e; linarith
+  · rw [h] at e
+    have z : 3 * energy N 0 x v / x ^ 2 / (3 * (v / x) ^ 2) = 0 := by rw [e]; norm_num
+    have p : 3 * (v / x) ^ 2 ≠ 0 := by positivity
+    simpa [p, hx.ne'] using z
+
+/-- **A flat sky has the rate times the age `2/3`.** -/
+theorem flat_age {x v : ℝ → ℝ} {N : ℝ} (h : Falls x v N 0 0) (hv : ∀ t, 0 < t → 0 < v t) (flat : ∀ t, 0 < t → energy N 0 (x t) (v t) = 0)
+    (start : Tendsto (fun t => x t / v t) (𝓝[>] 0) (𝓝 0)) {t : ℝ} (ht : 0 < t) : t * v t / x t = 2 / 3 := by
+  obtain ⟨c, hc⟩ := const_after (t₀ := 0) (f := fun t => x t / v t - 3 / 2 * t) fun t ht => by
+    have p := (hv t ht).ne'
+    refine (((h.moves t ht).fun_div (h.pulled t ht) p).fun_sub ((hasDerivAt_id' t).const_mul (3 / 2))).congr_deriv ?_
+    have q := (flat_iff (h.pos t ht) (hv t ht)).1 (flat t ht)
+    have e : (v t * v t - x t * Differences.patch 0 N (x t)) / v t ^ 2 = 1 + slows N (x t) (v t) := by unfold slows; field_simp; ring
+    rw [e, q]; norm_num
+  have c0 : c = 0 := by
+    have i : Tendsto (fun t : ℝ => t) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
+    have l : Tendsto (fun t => x t / v t - 3 / 2 * t) (𝓝[>] 0) (𝓝 0) := by simpa using start.sub (i.const_mul (3 / 2))
+    refine tendsto_nhds_unique (tendsto_const_nhds.congr' ?_) l
+    filter_upwards [self_mem_nhdsWithin] with s hs using (hc s hs).symm
+  have k := hc t ht
+  have a := (h.pos t ht).ne'
+  have b := (hv t ht).ne'
+  rw [c0] at k
+  have : x t = 3 / 2 * t * v t := by field_simp at k; linarith
+  rw [this]; field_simp
 
 theorem cusa {x : ℝ} (hx : 0 < x) : 3 * Real.sinh x * Real.cosh x < x * (2 * Real.cosh x ^ 2 + 1) := by
   have up (f f' : ℝ → ℝ) (h0 : f 0 = 0) (d : ∀ t, HasDerivAt f (f' t) t) (p : ∀ t, 0 < t → 0 < f' t) {t : ℝ} (ht : 0 < t) : 0 < f t := by

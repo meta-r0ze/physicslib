@@ -6,7 +6,7 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 /-!
 # `--growth`: the growth law beside the measured numbers
 
-`E8Transitions.LoadCurve.one_curve`: for each load the slowing and the rate times the age lie on one curve, `slowingOf u` and `ageOf u`. Nothing here is a separate model. This file takes the points `u = sinh (n log 2 / 2)`,
+`E8Transitions.LoadCurve.one_curve`: for each load the slowing and the rate times the age lie on one curve, `slowingOf u` and `ageOf u`. The share of curvature is one less twice the slowing (`curved_share`). Nothing here is a separate model. This file takes the points `u = sinh (n log 2 / 2)`,
 where the curve is a fraction and `log 2`, and prints them with certified bounds (`point_certified`). The measured numbers are those of the rows `hubble_age` and `deceleration_q0`.
 -/
 
@@ -18,6 +18,9 @@ def slowingQ (n : ℕ) : ℚ := 2 / (2 ^ n + (2 ^ n)⁻¹ + 2)
 
 /-- The rate times the age at the point `n`, for a value `l` of `log 2`. -/
 def ageQ (n : ℕ) (l : ℚ) : ℚ := (2 ^ n - (2 ^ n)⁻¹) / 4 * ((2 ^ n - (2 ^ n)⁻¹) / 4 - n * l / 2) / ((2 ^ n + (2 ^ n)⁻¹ - 2) / 4) ^ 2
+
+/-- The share of curvature at the point `n` (`curved_share`). -/
+def curvedQ (n : ℕ) : ℚ := 1 - 2 * slowingQ n
 
 /-- Bounds of `log 2`. -/
 def logLow : ℚ := 6931471803 / 10000000000
@@ -74,17 +77,20 @@ def growthTable : List String :=
    "basis = Cosmology (SCOPE.md#cosmology). The amount of matter is not an input: it drops out (one_curve).",
    "The curve has no free number. Shown as context and not scored.", "",
    "The curve (point_certified; the ends are the limits of no load and of all load, OneLaw.age_between, slowing_between)",
-   s!"  {padL "slowing q₀" 12}{padL "rate × age" 14}",
-   s!"  {padL "1/2" 12}{padL "2/3" 14}"] ++
-  points.map (fun n => s!"  {padL (ratDecimal (slowingQ n) 5) 12}{padL (ratDecimal (mid n) 5) 14}") ++
-  [s!"  {padL "0" 12}{padL "1" 14}", "",
+   s!"  {padL "slowing q₀" 12}{padL "rate × age" 14}{padL "curvature Ω_K" 16}",
+   s!"  {padL "1/2" 12}{padL "2/3" 14}{padL "0" 16}"] ++
+  points.map (fun n => s!"  {padL (ratDecimal (slowingQ n) 5) 12}{padL (ratDecimal (mid n) 5) 14}{padL (ratDecimal (curvedQ n) 5) 16}") ++
+  [s!"  {padL "0" 12}{padL "1" 14}{padL "1" 16}", "",
    "Measured rate × age. The curve allows 2/3 to 1.",
    s!"  {padR "value" 20}{padR "range" 14}{padR "slowing it asks for" 24}source"] ++
   (expRefs .hubbleAge).map (fun r => line r (2/3) 1 (partner mid slowingQ (2/3, 1/2) (1, 0) r.value)) ++
   ["", "Measured slowing. The curve allows 0 to 1/2.",
    s!"  {padR "value" 20}{padR "range" 14}{padR "rate × age it asks for" 24}source"] ++
   (expRefs .deceleration).map (fun r => line r 0 (1/2) (partner slowingQ mid (1/2, 2/3) (0, 1) r.value)) ++
-  ["", "To pass, both numbers have to be inside, and each has to be what the other asks for.",
-   "The measured values depend on the model that is fitted, and share data (e8p --only=hubble_age,deceleration_q0)."]
+  ["", "Measured share of curvature. The curve allows 0 to 1. A flat sky asks for the rate × age 2/3 (flat_age).",
+   s!"  {padR "value" 20}{padR "range" 14}{padR "rate × age it asks for" 24}source"] ++
+  curvatureRefs.map (fun r => line r 0 1 (partner curvedQ mid (0, 2/3) (1, 1) r.value)) ++
+  ["", "To pass, each number has to be inside, and has to be what the others ask for.",
+   "The measured values depend on the model that is fitted, and share data (Experimental.lean has the sources)."]
 
 end E8PConstants.Growth
