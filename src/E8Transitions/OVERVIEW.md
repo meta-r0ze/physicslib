@@ -48,7 +48,7 @@ Most of this library belongs to one of two accounts. They are two systems (`TwoA
 | Rests on | Steps that differ, and a kept sum | Volume counts events. This is the premise of the gravity law in `E8Action.CountedEvents` |
 | Law | `a` in proportion to time | `3H² = ρ + Λ` |
 | Modules | `Relative`, `Space`, `Spread`, `Quadratic`, `Volume`, `Observer`, `Flow`, `Ceiling` | `Growth`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Fill`, `Differences` |
-| `Λ` | Has no place | Zero for each length that E8 offers (`Ceiling.lambda_zero`) |
+| `Λ` | Has no place | Zero: a finite capacity holds no push (`Horizon.no_even_push`) |
 | Weak point | It has no load, so nothing pulls | E8 does not supply the sites that it counts. With a kept load nothing stretches, and a stretch has the top `5.2` (`Fill.kept_share`, `stretch_has_top`) |
 
 **The sky is account A.** Light goes a fixed part of a cell for each tick, and volume counts events. Then a cell keeps its length while its load is kept. To stretch, each site has to use more and more capacity, and a full refresh ends this at `5.2`. The measured shifts go above `1000`. So account B is not the growth of the sky on E8. Its results stay correct for a factor `a` that is given.
@@ -174,13 +174,16 @@ Slow records from ticks alone were also tried:
 | A price of the vacuum cannot set `Λ` | Settled | `Growth.vacuum_price_drops` |
 | `Λ ≥ 0` if the size passes every bound | Settled for this law | `Region.lambda_nonneg` |
 | `Λ = 0` if `a` grows as a power of the time at most, and the load thins out | Settled for this law | `Ceiling.lambda_zero`, `no_steady_rate` |
+| **A site has a finite capacity, so nothing pushes, for good or for a time.** On E8 a push is a used capacity that grows as the square of the distance, with no matter there | On a premise: the static field law at each site, also at a full one | `Horizon.no_even_push`, `no_push_below`, `free_is_load` |
+| Tame distances alone do not exclude a push for a time. In our gravity a thing can go away at a constant rate of its own time on a fixed lattice, with a clock that has no floor | Settled | `Horizon.own_rate`, `tame`, `no_floor` |
+| The slowing of clocks by matter is in the growth law already. Matter that thins out adds nothing | Settled, for the static metric | `Horizon.own_law` |
 | Distances, with births, are such lengths | Settled | `Ceiling.births_no_faster` |
 | Counts of addresses are too, in all eight directions. In a lattice the order of the steps does not matter | Settled | `Ceiling.few_addresses`, `addresses_tame` |
 | Rulers that shrink do not help. The shortest is `√3/2` of a hop | Settled | `Ceiling.ruler_tame`, `ruler_least` |
 | Other clocks do not help, if they do not run slower without end | Settled | `Ceiling.clock_tame` |
 | Speeding up for good without `Λ` | Possible for a length that counts more than distance: `tᵏ` has the slowing `1/k − 1`, and then the rate times the age is `k` | `Ceiling.power_slowing` |
 | A filler whose total goes as `aᵏ` with `k < 3` gives a power of the time, so it is allowed. Only `k = 3` for good is not | Settled for this law | `CountScatter.thinning_is_power`, `Ceiling.no_steady_rate` |
-| `Λ` from the scatter of the count, as `1/√N` | The count in a light cone does scatter as `√N` (numerical). But it is a steady term `c/t²`, so the growth is that of matter alone. Ruled out as a push | `CountScatter.steady_solves`, `as_matter`; `tools/cone_count.py` |
+| `Λ` from the scatter of the count, as `1/√N` | The count in a light cone does scatter in step with `√N`, at a fifteenth of it (numerical). But it is a steady term `c/t²`, so the growth is that of matter alone. Ruled out as a push | `CountScatter.steady_solves`, `as_matter`; `tools/cone_count.py` |
 | An empty cell costs a little less as the world gets older | Ruled out. A cell has finitely many states, so its cost cannot drift. A patch cannot either | `EmptyCell.no_drift`, `patch_no_drift` |
 | Whether an observer reads such a count | **Open** | |
 

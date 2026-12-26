@@ -22,12 +22,13 @@ E8 is fixed. A world either comes back or spreads past every bound, and nothing 
 
 ## What the answer rests on
 
-No row is open. These premises carry them, and each is in SCOPE:
+These premises carry the rows, and each is in SCOPE:
 
 1. **The rule of an event is the same at each place.** At each tick too, or it reads the clock and its records are light (`KeptStep.kept_slot`, `kept_light`). Left is one case: an event of heavy records that reads the place in the refresh could trade `2π` events of phase with the clock. The laws of light and matter do not read it.
 2. **The state is the one of least phase** (`PairBirth.least_filling`), by selection.
 3. **The count of the vacuum is the same at all times.** It fixes the size of an event (`RestScale.event_fixed`).
 4. **The chance to meet again is at most one over the volume** (`PairBirth.undone_tail`).
+5. **The static field law holds at each site, also at a full one, and a site has a finite capacity.** Then nothing pushes (`Horizon.no_even_push`), and the slowing is not below zero. This is the premise that the supernovae test.
 
 ## Against the data
 
@@ -35,7 +36,8 @@ No row is open. These premises carry them, and each is in SCOPE:
 
 ## Open
 
-1. **What light does on the way through a load.** The shift and the brightness are known with no load (`LinkShift`). A slowing that is read from brightness needs them with a load. Find the speed of light on a loaded refresh (`LightShare.block_speed`), and `Brightness.curve` with a load. The dimming `K²` also uses a source with no preferred direction at rest (`Brightness.spread_out`).
+1. **Does the static field law hold for the whole sky?** With it nothing pushes (`Horizon`). Two cases are not covered. (a) A field that changes with time by itself. `MovingPull.steady` has a steady motion only. Derive the law of a field that travels, from the link events, and see if its mean over a sky that thins stays static. (b) A site that is full. What does the field do there? The slowing of clocks by matter is not a way out (`Horizon.own_law`).
+2. **What light does on the way through a load.** The shift and the brightness are known with no load (`LinkShift`). A slowing that is read from brightness needs them with a load. Find the speed of light on a loaded refresh (`LightShare.block_speed`), and `Brightness.curve` with a load. The dimming `K²` also uses a source with no preferred direction at rest (`Brightness.spread_out`).
 
 ## Not needed for the growth
 

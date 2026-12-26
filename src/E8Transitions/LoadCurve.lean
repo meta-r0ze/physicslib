@@ -22,7 +22,7 @@ import Mathlib.Analysis.SpecialFunctions.Arsinh
 
 **So the growth on E8 has a test that needs no amount of matter:** the measured numbers must lie on this curve. A slowing below zero is not on it.
 
-**Premises:** those of `OneLaw`: the pull of the static field, no `Λ`, and one place at the start. That `E` shows as curvature is proved with no load, and is the reading of `OneLaw` with one.
+**Premises:** those of `OneLaw`: the pull of the static field, no `Λ` (`Horizon.no_even_push`; the mean of a closed lattice is left out, and it never pushes), and one place at the start. That `E` shows as curvature is proved with no load, and is the reading of `OneLaw` with one.
 -/
 
 noncomputable section

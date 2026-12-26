@@ -34,6 +34,9 @@ A count is not held to that line. `power_slowing`: a length `tᵏ` has the slowi
 | A new node is one step from an old one | Births |
 | The length `a` is tame. All four kinds above are | `Λ` |
 | The load is not negative and thins out | `Λ` |
+| The law holds for all time, and `a` is a function of a clock with a floor | `Λ` |
+
+**What this does not say.** It excludes a constant rate for good. It does not exclude one for a time: in our gravity a push goes with clocks that have no floor (`Horizon.tame`, `no_floor`). `Horizon.no_even_push` excludes a push at any time, from the finite capacity of a site and the static field law.
 -/
 
 noncomputable section
