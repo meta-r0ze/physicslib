@@ -10,7 +10,8 @@ import ParticleAction.QuarkRoutine
 * **No push comes from outside**, so each step keeps the total of the whole (`Joint.kept`). A state is the part of the packet in spacetime (`at4`), and the total is the sum over the parts.
 
 **1. u and d are mirror images in time** (`mirror`). Turn the time axis of u and run the step back: this is a step of d, with the same ticks. So each joint routine of the proton gives one of the neutron with the same ticks, and the reverse (`nucleon_ticks`).
-**No count of ticks can tell the proton from the neutron.** Their difference must come from something that this mirror does not keep, as the electric label.
+**So no count of ticks over all states can tell the proton from the neutron.** There is one condition. The mirror turns the time part of the total. A whole keeps its total, so it stays with one of them, and for one
+total with a time part the two do not have the same ticks (`tools/joint_routines.py`: `344` and `633`). If each has the total that is cheapest for it, they are equal again. Electricity does not make the difference: `ElectricSplit`.
 
 **2. Light quarks are even and the strange quark is odd** (`even`, `odd`). Each part of a state of u or d along an axis is even, and of s it is odd.
 
@@ -130,7 +131,7 @@ theorem light_turns (d : Bool) (c : Fin 3) : Turns turnTime (light d c) (light (
 /-- Three light quarks, one of each colour. -/
 abbrev Light3 (a b c : Bool) := Joint (light a 0) (light b 1) (light c 2) (lightStep a 0) (lightStep b 1) (lightStep c 2)
 
-/-- **No count of ticks tells the proton (uud) from the neutron (ddu).** What one can do in `N` ticks in all, the other can too. -/
+/-- **No count of ticks over all states tells the proton (uud) from the neutron (ddu).** What one can do in `N` ticks in all, the other can too. -/
 theorem nucleon_ticks (N : ℕ) : (∃ J : Light3 false false true, ∑ x, J.time x = N) ↔ ∃ J : Light3 true true false, ∑ x, J.time x = N := by
   constructor
   · rintro ⟨J, h⟩

@@ -42,7 +42,7 @@ the bare totals, so `σ/2` is conditional on them.
 It is not derived from the owned u→d operation: the only operation identified and priced by
 the library that changes when one light `u` becomes a light `d` is the extra closing time
 orientation/owned boundary stream, priced `π` per refresh (`HadronAction.NucleonContent.u_to_d_stream_cost`).
-It is not a cost in ticks: the proton and the neutron have the same (`HadronAction.JointRoutine.nucleon_ticks`). -/
+It is not a cost in ticks over all states (`HadronAction.JointRoutine.nucleon_ticks`), and it is not electric (`HadronAction.ElectricSplit`). -/
 theorem nucleon_content :
     (proposed neutron).content - (proposed proton).content =
       ((lightDown neutron : ℝ) - lightDown proton) * (sigma : ℝ) / 2 ∧

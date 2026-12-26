@@ -29,9 +29,13 @@ finer" (`NucleonGross`, `NucleonAllocation`). The common missing object is the s
 operation word (SCOPE). The proton's `−1` is solved since: it was half of a double booking (`chargedReturns`). Covering and reference are cited readings (Row ledger). Open:
 
 - **The neutron's σ/2.** Find what pays it. Data fixes the number (the row matches to 1e-11), and nothing derives it.
-  It is not work in ticks, and so it is not in a finer list of the same ticks: the proton and the neutron have the same joint routines
-  (HadronAction `JointRoutine.nucleon_ticks`). It is not a move inside the cone (`cone_reallocation`). It must come from what the mirror
-  of time does not keep. The electric label of the parts is one such thing.
+  What it is not:
+  * Not work in ticks over all states: the proton and the neutron have the same joint routines (HadronAction `JointRoutine.nucleon_ticks`).
+  * Not a move inside the cone (`cone_reallocation`).
+  * Not electric. Electric work makes the proton dearer, so it has the wrong sign (`ElectricSplit.proton_pays_more`), and it has the factor `α`. The row leaves room for less than `0.005 α` in the neutron.
+  * Not the difference of the d and u rows less the electric work, as far as this can be seen. That difference is `4π − 8 = 4.566`, so the electric part would have to be `2.035`. A charge cloud with the radius of the proton gives `1.56` to `1.81`, by its shape. The sign and the size are right and the number is not. The colour rows are also compared only as ratios (`ReadoutScale`).
+
+  What is left: a price of d against u with no `α`, that counts the second d and not the first. Next: which total a whole at rest has (`JointRoutine`). For one direction of time p and n do not have the same ticks.
 - **Toll legs and Margin divisors (S).** The cell and particle currencies differ
   (`reflection_exceeds_cell`; `margin_currency_iff`: equal only at provision Δ·j). They stay
   data-selected unless a composite Toll or Margin event is derived.

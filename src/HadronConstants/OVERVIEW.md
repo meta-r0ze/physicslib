@@ -48,7 +48,7 @@ Status key: **D** derived in Lean; **C** cited PM reading; **P** paper draft (pr
 | Named premise | What the local execution must establish |
 |---|---|
 | Cone occupation | Gross amount derived for stationary realizations (`gross_hold`). Identify the service inside each priced mode visit and the work shared with the marker. |
-| Neutron content allocation | Exhibit net work σ/2 outside the fixed-cone redistribution. It is not work in ticks (`JointRoutine.nucleon_ticks`). |
+| Neutron content allocation | Exhibit net work σ/2 outside the fixed-cone redistribution. It is not work in ticks over all states (`JointRoutine.nucleon_ticks`), and it is not electric (`ElectricSplit`). |
 | Reference funding | Exhibit the already paid interface visit and a transitive action on its four claimants. |
 | Cover reuse | Show that the two independent double-stream payments occur in the gross inventory and are replaced by existing steps. |
 | Wire registration and repair domains | Identify which wire landings incur the sampled cell Toll. Independently identify the repaired records sharing the Margin credit. |
@@ -191,8 +191,8 @@ For the kaons, `kaon0_content_binding_coupling` identifies the `−χ·halfTurnS
 `nucleon_content`: the second light d of the neutron has the content `σ/2`, and the proton has none. PM-5 gives this;
 no operation is found for it yet. The operation that is found is one more boundary stream, at `π` per refresh
 (HadronAction `NucleonContent.u_to_d_stream_cost`), and `σ/2` is not `π` (`half_config_ne_stream_price`).
-It is not a cost in ticks: each joint routine of the proton gives one of the neutron with the same ticks
-(HadronAction `JointRoutine.nucleon_ticks`).
+It is not a cost in ticks over all states: each joint routine of the proton gives one of the neutron with the same ticks
+(HadronAction `JointRoutine.nucleon_ticks`). It is not electric work, which makes the proton dearer (`ElectricSplit.proton_pays_more`).
 
 **Kaon u→d split result (2026-12-20).** `HadronAction.KaonExecution.KaonIndex = Fin χ ⊕ Fin σ`
 splits the seven line parts into χ = 2 constituent lines and σ = 5 s̄ register lines
