@@ -49,10 +49,10 @@ Binary: **`e8p`** (E8-Persistence). Directory: `e8p`.
 ## Usage
 
 ```
-e8p            (no options) every report in one output: values, audit, summary, nuclear,
+e8p            (no options) every report in one output: values, audit, summary, growth, nuclear,
                shells, masses, periodic table; check this in to keep everything
 e8p --values   the value list alone
-e8p [--module=NAME] [--only=ID,...] [--json] [--latex] [--audit] [--digits N] [--periodic-table [N]] [--nuclear] [--shells] [--summary] [--masses[=Z,N]]
+e8p [--module=NAME] [--only=ID,...] [--json] [--latex] [--audit] [--digits N] [--periodic-table [N]] [--nuclear] [--shells] [--growth] [--summary] [--masses[=Z,N]]
 
   --module=NAME     only values owned by a top-level module (e.g. ParticleConstants)
   --only=IDS    comma-separated ids (cheap debugging), e.g. --only=wolf_rho,omega_ratio
@@ -64,6 +64,7 @@ e8p [--module=NAME] [--only=ID,...] [--json] [--latex] [--audit] [--digits N] [-
   --tier-ladder   Tier Ladder rows from ParticleConstants.Values against PDG
   --nuclear       typed nuclear-graph diagnostic (H-3/He-3/He-4)
   --summary       one Markdown page (scoreboard, comparisons by agreeing digits, tensions); `e8p --summary > PREDICTIONS.md`
+  --growth        the growth law as one curve with no free number (E8Transitions.LoadCurve), beside the measured rate times age and slowing
   --shells        E8 Nilsson single-particle ladder (PMAtoms.nilssonE8CostQ), gaps, closures vs magic numbers
   --masses        E8 nuclear ledger masses vs measured: residual, z in ledger-scatter units, summary
   --masses=Z,N    one nucleus, with what each number is (--certified[=Z,N] is an alias)
@@ -73,7 +74,7 @@ e8p [--module=NAME] [--only=ID,...] [--json] [--latex] [--audit] [--digits N] [-
 
 Examples:
 ```
-e8p                          # everything: values, audit, summary, nuclear, shells, masses, periodic table
+e8p                          # everything: values, audit, summary, growth, nuclear, shells, masses, periodic table
 e8p --values                 # grouped, friendly detail: formula, value, theorem, exp, diff, σ
 e8p --module=E8Substrate     # substrate invariants and pillar terms
 e8p --module=ParticleTransitions  # elementary-particle widths and lifetimes
@@ -162,6 +163,7 @@ names), `Experimental` (measured references), `Format` (text/JSON/LaTeX).
 | `ParticleTransfer/` | `FlavorPulls`, `ExperimentalPulls` (values only from `ParticleTransfer.Values`); `CandidateTests` (candidate formulas against data, not reported values) | `src/ParticleTransfer` |
 | `HadronSubstrate/` | `CompositeMassPulls` | `src/HadronSubstrate` |
 | `PMAtoms/` | `Certified` (`--masses`), `Periodic` (`--periodic-table`), `Shells` (`--shells`), `Nuclear` (`--nuclear`) | `src/PMAtoms`, `src/PMAtoms/Values.lean` |
+| `E8Transitions/` | `Growth` (`--growth`) | `src/E8Transitions` |
 
 Namespaces are unchanged (`E8PConstants.CompositeMassPulls`, …), so theorem names cited in the
 catalogue do not depend on the folder.

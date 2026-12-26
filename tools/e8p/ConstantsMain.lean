@@ -3,6 +3,7 @@ import E8PConstants.PMAtoms.Periodic
 import E8PConstants.PMAtoms.Nuclear
 import E8PConstants.PMAtoms.Certified
 import E8PConstants.PMAtoms.Shells
+import E8PConstants.E8Transitions.Growth
 import E8PConstants.Summary
 import ParticleAction.Values
 import ParticleConstants.Values
@@ -11,7 +12,7 @@ import E8PConstants.ParticleAction.TierLadderPredictions
 open E8PConstants
 
 private def usage : String :=
-  "Usage: e8p            every report below, in order (values, audit, summary, nuclear, shells, masses, periodic table)\n" ++
+  "Usage: e8p            every report below, in order (values, audit, summary, growth, nuclear, shells, masses, periodic table)\n" ++
   "       e8p --values   the value list only (the other filters below also select one report)\n" ++
   "       e8p [--module=NAME] [--only=ID,...] [--json] [--latex] [--audit] [--digits N] [--periodic-table]\n" ++
   "  --module=NAME     only values owned by the named top-level module (e.g. ParticleConstants)\n" ++
@@ -22,6 +23,7 @@ private def usage : String :=
   "  --digits N    0..50 (default 18); more digits do not narrow the intervals\n" ++
   "  --periodic-table [N]  configuration, Hund multiplicity, E8 nuclear mass vs measured (default 20)\n" ++
   "  --nuclear       typed nuclear-graph diagnostic (H-3/He-3/He-4)\n" ++
+  "  --growth        the growth law as one curve with no free number, beside the measured numbers\n" ++
   "  --shells        E8 Nilsson single-particle ladder, gaps and closures vs the magic numbers\n" ++
   "  --tier-ladder  Tier Ladder rows from ParticleConstants.Values\n" ++
   "  --ep-classes  EP classes: generations, visible classes and channels (exact counts)\n" ++
@@ -39,6 +41,7 @@ structure Opts where
   periodic : Option Nat := none
   nuclear : Bool := false
   shells : Bool := false
+  growth : Bool := false
   summary : Bool := false
   values : Bool := false
   certified : Bool := false
@@ -61,6 +64,7 @@ private def parse : List String → Except String Opts
   | "--audit" :: rest => do let o ← parse rest; .ok { o with audit := true }
   | "--nuclear" :: rest => do let o ← parse rest; .ok { o with nuclear := true }
   | "--shells" :: rest => do let o ← parse rest; .ok { o with shells := true }
+  | "--growth" :: rest => do let o ← parse rest; .ok { o with growth := true }
   | "--summary" :: rest => do let o ← parse rest; .ok { o with summary := true }
   | "--values" :: rest => do let o ← parse rest; .ok { o with values := true }
   | "--certified" :: rest => do let o ← parse rest; .ok { o with certified := true }
@@ -209,6 +213,7 @@ private def printAll : IO Unit := do
   head "Values"; printText keys o
   head "Audit (e8p --audit)"; printAudit keys o
   head "Summary (e8p --summary)"; for l in Summary.summaryLines do out.putStrLn l
+  head "Growth (e8p --growth)"; for l in Growth.growthTable do out.putStrLn l
   head "Nuclear graph (e8p --nuclear)"; for l in nuclearTable do out.putStrLn l
   head "Shells (e8p --shells)"; for l in Shells.shellsTable do out.putStrLn l
   head "Nuclear masses (e8p --masses)"; for l in certifiedTable 20 do out.putStrLn l
@@ -242,6 +247,8 @@ def main (args : List String) : IO UInt32 := do
       for line in nuclearTable do out.putStrLn line
     else if o.summary then
       for line in Summary.summaryLines do out.putStrLn line
+    else if o.growth then
+      for line in Growth.growthTable do out.putStrLn line
     else if o.shells then
       for line in Shells.shellsTable do out.putStrLn line
     else if let some (z, n) := o.certifiedNuc then

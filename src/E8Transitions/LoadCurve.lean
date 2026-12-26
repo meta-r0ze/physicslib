@@ -7,7 +7,8 @@ import Mathlib.Analysis.SpecialFunctions.Arsinh
 **Nothing fixes the load.** `any_load`: for each number `m` there is a world of `m` nodes that obeys the three requirements of PM, and `m` is kept for ever. So the amount is a part of the start, as is the relative step (`Still.lasting_iff`). It is not a number that is left to derive from the rule.
 
 **But the load drops out.** Things start at one place and part, and they pull each other as the inverse square (`OneLaw`). There are two numbers without a unit: the rate times the age, and the slowing. Both depend on the load, on what is left of the steps, and on the time.
-* `one_curve`: they depend on them only by one number `u`. So **there is one curve, with no free number**: the slowing is `1 / (2 (1 + u²))`, and the rate times the age is `√(1 + u²) (u √(1 + u²) − arsinh u) / u³`.
+* `one_curve`: they depend on them only by one number `u`. So **there is one curve, with no free number**: the slowing is `slowingOf u = 1 / (2 (1 + u²))`, and the rate times the age is `ageOf u = √(1 + u²) (u √(1 + u²) − arsinh u) / u³`.
+* `curve_point`: with `y = e^{2x}` a point of it is a fraction of `y` and `x`. For `y = 2ⁿ` only `log 2` is needed. `e8p --growth` prints these points beside the measured numbers.
 
 | Slowing | 0 | 0.05 | 0.15 | 0.25 | 1/2 |
 | --- | --- | --- | --- | --- | --- |
@@ -43,10 +44,17 @@ theorem age_deriv (u : ℝ) : HasDerivAt age (4 * u ^ 2 / √(1 + u ^ 2)) u := b
   field_simp
   rw [s]; ring
 
+/-- The slowing on the curve. -/
+def slowingOf (u : ℝ) : ℝ := 1 / (2 * (1 + u ^ 2))
+
+/-- The rate times the age on the curve. -/
+def ageOf (u : ℝ) : ℝ := √(1 + u ^ 2) * (u * √(1 + u ^ 2) - Real.arsinh u) / u ^ 3
+
 /-- **One curve.** -/
 theorem one_curve {x v : ℝ → ℝ} {N E : ℝ} (h : Falls x v N 0 0) (hN : 0 < N) (hE : 0 < E) (kept : ∀ t, 0 < t → energy N 0 (x t) (v t) = E) (hv : ∀ t, 0 < t → 0 < v t)
     (start : Tendsto x (𝓝[>] 0) (𝓝 0)) {t : ℝ} (ht : 0 < t) :
-    ∃ u, 0 < u ∧ slows N (x t) (v t) = 1 / (2 * (1 + u ^ 2)) ∧ t * v t / x t = √(1 + u ^ 2) * (u * √(1 + u ^ 2) - Real.arsinh u) / u ^ 3 := by
+    ∃ u, 0 < u ∧ slows N (x t) (v t) = slowingOf u ∧ t * v t / x t = ageOf u := by
+  unfold slowingOf ageOf
   set A := N / (6 * E) with hA
   have A0 : 0 < A := by positivity
   have r0 : 0 < √E := Real.sqrt_pos.2 hE
@@ -96,5 +104,25 @@ theorem one_curve {x v : ℝ → ℝ} {N E : ℝ} (h : Falls x v N 0 0) (hN : 0 
     rw [N6]; field_simp; ring
   · have : t * v t / x t = A / √E * age (u t) * (√E * √(1 + u t ^ 2) / u t) / (2 * A * u t ^ 2) := by rw [← te, ← vu t ht, ← xu t ht]
     rw [this, age]; field_simp
+
+/-- **A point of the curve**, with `u = sinh x` and `y = e^{2x}`. -/
+theorem curve_point {x y : ℝ} (hx : 0 < x) (hy : y = Real.exp (2 * x)) :
+    slowingOf (Real.sinh x) = 2 / (y + y⁻¹ + 2) ∧ ageOf (Real.sinh x) = (y - y⁻¹) / 4 * ((y - y⁻¹) / 4 - x) / ((y + y⁻¹ - 2) / 4) ^ 2 := by
+  have s : 0 < Real.sinh x := Real.sinh_pos_iff.2 hx
+  have c : 0 < Real.cosh x := Real.cosh_pos x
+  have k := Real.cosh_sq x
+  have r : √(1 + Real.sinh x ^ 2) = Real.cosh x := by rw [add_comm, ← k, Real.sqrt_sq c.le]
+  have i : y⁻¹ = Real.exp (-(2 * x)) := by rw [hy, Real.exp_neg]
+  have a : (y - y⁻¹) / 4 = Real.sinh x * Real.cosh x := by
+    have := Real.sinh_two_mul x
+    rw [Real.sinh_eq, ← hy, ← i] at this; linarith
+  have b : (y + y⁻¹) / 2 = Real.cosh x ^ 2 + Real.sinh x ^ 2 := by
+    have := Real.cosh_two_mul x
+    rw [Real.cosh_eq, ← hy, ← i] at this; exact this
+  constructor
+  · rw [slowingOf, show y + y⁻¹ + 2 = 4 * (1 + Real.sinh x ^ 2) by linarith]
+    field_simp; ring
+  · rw [ageOf, r, Real.arsinh_sinh, a, show (y + y⁻¹ - 2) / 4 = Real.sinh x ^ 2 by linarith]
+    field_simp
 
 end E8Transitions.LoadCurve

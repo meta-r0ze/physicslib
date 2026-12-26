@@ -33,7 +33,7 @@ No row is open. These premises carry them, and each is in SCOPE:
 
 5. **Light with a load.** With no load the shift and the brightness follow from the links and from matter (`LinkShift`). The dimming `K²` still uses a source with no preferred direction at rest (`Brightness.spread_out`).
    Find the speed of light on a loaded refresh (`LightShare.block_speed`), and `Brightness.curve` with a load. At the electron the clock of the root walk and that of the moving record differ (`ParticleSubstrate.RecordMotion.one_tick`, `record_tick`).
-6. **The comparison.** The rows `hubble_age` and `deceleration_q0` of `e8p` have no load. Add a row that needs no load: the rate times the age that belongs to a slowing on `LoadCurve.one_curve`. With the slowing `0.15` it is `0.81`.
+6. **The comparison.** `e8p --growth` prints the curve of `LoadCurve` beside the measured numbers. Of six measured values two are inside the range, and four are outside: the slowing of the supernovae by `21` of its errors. Prove that the curve falls, so that a value between two printed points is between their partners.
 
 ## Nodes
 

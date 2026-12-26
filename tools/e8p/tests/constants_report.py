@@ -315,6 +315,11 @@ def main():
     assert "No parameter is fitted" not in summ.stdout and "data-selected" in summ.stdout
     assert "## Decay conventions and comparison errors" in summ.stdout
     assert "## Scoreboard" in summ.stdout and "## Tensions" in summ.stdout and "proton_ratio" in summ.stdout
+    growth = run(binary, "--growth")
+    assert growth.returncode == 0
+    assert "0.32000       0.72400" in growth.stdout and "0.01538       0.95351" in growth.stdout
+    assert growth.stdout.count("not on the curve") == 4
+
     shells = run(binary, "--shells")
     assert shells.returncode == 0
     assert "1h11/2" in shells.stdout and "same set" in shells.stdout

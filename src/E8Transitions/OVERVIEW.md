@@ -29,7 +29,7 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 | The common rest phase does not grow: it was never smaller, and it cannot drift | `RestScale.never_smaller`, `no_drift` |
 | New records of matter are paid with phase, so their number has a top | `KeptStep.few_records` |
 | Nothing fixes the amount of matter. It is a part of the start | `LoadCurve.any_load` |
-| **The two numbers of the growth lie on one curve, whatever the load is** | `LoadCurve.one_curve` |
+| **The two numbers of the growth lie on one curve, whatever the load is** | `LoadCurve.one_curve`, `curve_point`; `e8p --growth` |
 | Heavy records that turn into lighter ones speed the spread up once and not for good | `KeptStep.only_once` |
 | The spread has three directions in space and three that space does not see | `WaysToGrow.hidden_iff`, `hidden_reached`, `ticks_hidden` |
 | A record that keeps its generation at each tick can take only the six hops and the stay. The other 15 ticks change it. No known step mixes hops and stays, so no such record spreads in the hidden directions | `WaysToGrow.label_ticks`, `one_hidden`; `E8Action.StayStep.one_sector_no_stay`, `addressed_iff` |
