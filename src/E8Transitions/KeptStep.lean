@@ -16,6 +16,10 @@ import E8Transitions.LinkShift
 
 **One way to a push is left.** `parts_push`: a record that goes over into two of less phase has less weight after, so the parts go faster. `push_bound`: the gain is at most `tan μ / μ` in all, for any number of parts and steps. For small `μ` this is `1 + μ²/3`. With one event for each refresh, `μ = 1/43`, it is `1.0002`. The reverse, light records that join to a heavy one, slows by the same factor.
 
+* `only_once`: and it is a gain that comes once. Whatever the records do in a history, joins and partings in any order, the speed never passes `W / Φ` times the first one, with `W` the first weight and `Φ` the kept phase. **So it is not a way to grow for good.**
+
+**A new record is paid with phase.** `few_records`: the phase of a wave of matter is at least its rest phase (`ForwardStep.pair_rises`). So if the total phase `Φ` is kept and each record has a rest phase of `μ₀` or more, there are at most `Φ / μ₀` records at any time. **Births of matter end**, and the parents pay for them. Waves with no rest phase are not bounded by this.
+
 So **a sky of records with small rest phases does not speed up.** A push of a size that matters needs records whose rest phase is near one radian for each tick, and that turn into lighter ones everywhere at the same time.
 
 **Premises:** the rule of an event is the same at each place and each tick. Records are slow, so their speed is used to the first order and their phase is the rest phase. The rest phase is below a quarter turn. That an event does not change a total by a whole turn is `kept_small` for small phases only. For a node that is a single tick and not a record, a rule can still be the same everywhere and change its steps (`Reproduction.more_nodes_obey`).
@@ -101,5 +105,17 @@ theorem push_bound {κ : Type*} (T : Finset κ) {μ' : κ → ℝ} {μ H H' : �
   have e : H' = Real.tan μ * H / ∑ k ∈ T, Real.tan (μ' k) := by rw [eq_div_iff g.ne', mul_comm]; exact rate
   rw [e, div_mul_eq_mul_div]
   exact div_le_div_of_nonneg_left (by positivity) h0 le
+
+/-- **The gain comes once.** `w n` is the total weight and `H n` the rate, and the momentum is kept. The weight is never less than the kept phase `Φ`. -/
+theorem only_once {w H : ℕ → ℝ} {Φ : ℝ} (hΦ : 0 < Φ) (h0 : 0 ≤ w 0 * H 0) (kept : ∀ n, w n * H n = w 0 * H 0) (least : ∀ n, Φ ≤ w n) (n : ℕ) : H n ≤ w 0 / Φ * H 0 := by
+  have p : 0 < w n := hΦ.trans_le (least n)
+  have e : H n = w 0 * H 0 / w n := by rw [eq_div_iff p.ne', mul_comm]; exact kept n
+  rw [e, div_mul_eq_mul_div]
+  exact div_le_div_of_nonneg_left h0 hΦ (least n)
+
+/-- **Few records.** Each has a phase `ω k` of at least its rest phase, and that is at least `μ₀`. -/
+theorem few_records {κ : Type*} (T : Finset κ) {ω μ : κ → ℝ} {μ₀ Φ : ℝ} (h0 : 0 < μ₀) (rest : ∀ k ∈ T, μ₀ ≤ μ k) (rises : ∀ k ∈ T, μ k ≤ ω k) (kept : ∑ k ∈ T, ω k = Φ) : (T.card : ℝ) ≤ Φ / μ₀ := by
+  rw [le_div_iff₀ h0, ← kept, ← nsmul_eq_mul]
+  exact card_nsmul_le_sum T ω μ₀ fun k hk => (rest k hk).trans (rises k hk)
 
 end E8Transitions.KeptStep

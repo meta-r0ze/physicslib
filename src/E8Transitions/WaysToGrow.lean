@@ -26,6 +26,13 @@ By a numerical count one start fills `2, 6, 12, 25, 36, 56, 80, 117` addresses a
 
 **Who spreads there?** Not what hops with the `24` roots of spacetime, forward, back or across. `spacetime_place`: for a word of them the place and the tick count fix the address. `matter_stays`: so two such words with one tick count that end at one place end at one address. The six ticks are among them. Light (`E8Action.TickLight`), matter (`ForwardStep`) and the ordered walk of the particles (`ParticleSubstrate.AlignedRootWalk`) hop with these roots only. **The hidden spread needs one of the other `16` ticks**, and in the repo only single nodes take one (`Seed`, `Opening`, `QuietNode`).
 
+**Can a record take one of the other ticks?** The key of a record is its generation, and it has to be kept.
+* `label_ticks`: of the `22` ticks only the six hops and the stay `RestTicks.stillTick` keep the key. **The other `15` change it at each tick.** So a record that keeps its label at each tick cannot use them.
+* `one_hidden`: with hops and stays one hidden direction is left. Two such words of one length that end at one place differ by a multiple of `rest − 2 · stay`, and the multiple counts the stays.
+* But no known step mixes hops and stays: not in one sector (`E8Action.StayStep.one_sector_no_stay`), and not in two, if the address is kept (`StayStep.addressed_iff`, `ParticleSubstrate.ForwardTicks.only_hops_return`). A record of stays alone never moves (`QuietNode.no_sky`).
+
+**So no record that keeps its label at each tick spreads in the hidden directions**, for the steps that are known. A record whose label comes back only after some ticks is not excluded.
+
 **What PM adds.** An update that merges no states comes back to the start or never repeats (`PersistenceMechanics.Growth.repeat_or_grow`). It does not say which (`ClosedStart.small_world`). So growth is allowed and not forced.
 
 **Premises:** finitely many contents at an address, and one blank. The phases of waves are real numbers and not such contents. For them this holds after they are written in whole units (`E8Action.WholeRate`) with a bounded number of units on a link. `only_spread` is for a world with an edge. `few_readings` needs no edge.
@@ -214,6 +221,40 @@ theorem matter_stays (a b : List V) (ha : ∀ r ∈ a, r ∈ E8Action.ClockAlign
   funext i
   have := congrFun e i
   simp only [Pi.smul_apply, smul_eq_mul] at this
+  omega
+
+/-! ## Which ticks a record can take -/
+
+/-- **Only the six hops and the stay keep the key.** -/
+theorem label_ticks : ∀ r ∈ ticks, E8Action.ClockAlignment.glueKey r = 0 ↔ r ∈ RestTicks.spacetimeTicks ∨ r = RestTicks.stillTick := by decide +kernel
+
+theorem label_count : (ticks.filter fun r => E8Action.ClockAlignment.glueKey r = 0).length = 7 ∧ (ticks.filter fun r => E8Action.ClockAlignment.glueKey r ≠ 0).length = 15 := by decide +kernel
+
+theorem label_step : ∀ r ∈ ticks, E8Action.ClockAlignment.glueKey r = 0 →
+    (4 : ℤ) • r = (2 : ℤ) • RestTicks.rest + ∑ j, place r j • axis j - (if r = RestTicks.stillTick then (2 : ℤ) else 0) • (RestTicks.rest - (2 : ℤ) • RestTicks.stillTick) := by decide +kernel
+
+/-- **One hidden direction is left.** `m` and `m'` count the stays. -/
+theorem label_place (a : List V) (ha : ∀ r ∈ a, r ∈ ticks ∧ E8Action.ClockAlignment.glueKey r = 0) :
+    (4 : ℤ) • a.sum = (2 * a.length : ℤ) • RestTicks.rest + ∑ j, place a.sum j • axis j - (2 * a.count RestTicks.stillTick : ℤ) • (RestTicks.rest - (2 : ℤ) • RestTicks.stillTick) := by
+  induction a with
+  | nil => decide +kernel
+  | cons r a ih =>
+    have t := label_step r (ha r List.mem_cons_self).1 (ha r List.mem_cons_self).2
+    have u := ih fun x hx => ha x (List.mem_cons_of_mem _ hx)
+    rw [List.sum_cons, smul_add, t, u, place_add, List.count_cons, List.length_cons]
+    by_cases h : r = RestTicks.stillTick
+    · simp only [h, Fin.sum_univ_three, Pi.add_apply, ite_true, beq_self_eq_true]
+      push_cast; module
+    · simp only [h, Fin.sum_univ_three, Pi.add_apply, ite_false, beq_iff_eq]
+      push_cast; module
+
+theorem one_hidden (a b : List V) (ha : ∀ r ∈ a, r ∈ ticks ∧ E8Action.ClockAlignment.glueKey r = 0) (hb : ∀ r ∈ b, r ∈ ticks ∧ E8Action.ClockAlignment.glueKey r = 0) (len : a.length = b.length) (same : place a.sum = place b.sum) :
+    (2 : ℤ) • (a.sum - b.sum) = ((b.count RestTicks.stillTick : ℤ) - a.count RestTicks.stillTick) • (RestTicks.rest - (2 : ℤ) • RestTicks.stillTick) := by
+  have e : (4 : ℤ) • (a.sum - b.sum) = (2 * ((b.count RestTicks.stillTick : ℤ) - a.count RestTicks.stillTick)) • (RestTicks.rest - (2 : ℤ) • RestTicks.stillTick) := by
+    rw [smul_sub, label_place a ha, label_place b hb, len, same]; module
+  funext i
+  have := congrFun e i
+  simp only [Pi.smul_apply, smul_eq_mul, mul_assoc] at this ⊢
   omega
 
 end E8Transitions.WaysToGrow

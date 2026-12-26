@@ -47,6 +47,7 @@ import E8Transitions.LinkShift
 import E8Transitions.KeptStep
 import E8Transitions.CellReadings
 import E8Transitions.WaysToGrow
+import E8Transitions.RestScale
 import E8Transitions.RareEvents
 import E8Transitions.NewNodes
 import E8Transitions.QuietNode

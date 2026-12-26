@@ -86,4 +86,12 @@ theorem steady (d : Fin 3 → X) {c : ℝ} (hc : c ≠ 0) (f s : X → ℝ) (u :
     field_simp at this
     linarith
 
+omit [DecidableEq X] in
+/-- **With the speed of light on the links**, `1/√3` of a hop for each tick (`LinkShift.light_pace`), the extra part is three second differences. -/
+theorem steady_light (d : Fin 3 → X) (f s : X → ℝ) (u : X) : Travels d (1 / √3) (fun t x => f (x - t • u)) (fun t x => s (x - t • u)) ↔
+    ∀ x, ResponseLaw.lap (axes d) f x + 3 * (f (x - u) - 2 * f x + f (x + u)) = s x := by
+  rw [steady d (by positivity)]
+  have e : 1 / (1 / √3) ^ 2 = 3 := by rw [div_pow, one_pow, Real.sq_sqrt (by norm_num)]; norm_num
+  rw [e]
+
 end E8Transitions.MovingPull

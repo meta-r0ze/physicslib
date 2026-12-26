@@ -26,7 +26,11 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 | Nothing grows without end unless the spread does | `WaysToGrow.only_spread` |
 | The spread is at most in proportion to time, and each total at most a power of it | `WaysToGrow.reach`, `totals` |
 | What is read at one address has finitely many values, so it has a top | `WaysToGrow.few_readings`, `reading_top` |
+| The common rest phase does not grow: it was never smaller, and it cannot drift | `RestScale.never_smaller`, `no_drift` |
+| New records of matter are paid with phase, so their number has a top | `KeptStep.few_records` |
+| Heavy records that turn into lighter ones speed the spread up once and not for good | `KeptStep.only_once` |
 | The spread has three directions in space and three that space does not see | `WaysToGrow.hidden_iff`, `hidden_reached`, `ticks_hidden` |
+| A record that keeps its generation at each tick can take only the six hops and the stay. The other 15 ticks change it. No known step mixes hops and stays, so no such record spreads in the hidden directions | `WaysToGrow.label_ticks`, `one_hidden`; `E8Action.StayStep.one_sector_no_stay`, `addressed_iff` |
 | What hops with the 24 roots of spacetime, as light, matter and the walk of the particles do, has no hidden spread | `WaysToGrow.matter_stays` |
 
 **Premise:** an address has finitely many contents, and one of them is blank. The table with the status of each way is in [TODO](TODO.md).
@@ -110,7 +114,7 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Volume grows as `n³` with four nodes. No new node is needed | `Volume.volume_law`, `events_thin` |
 | The squared step in space is kept in E8. Each kind of tick has an address that counts it | `Space.charge`, `StepCharge.kinds_kept` |
 
-**Premise:** nodes change their steps only where they are together (TODO 8).
+**Premise:** nodes change their steps only where they are together (TODO 6).
 
 ### 4. What does an observer see? — On a premise
 
@@ -271,7 +275,20 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 
 ## The six pillars
 
-Candidate readings. The system is a set of nodes, and its state is their differences.
+There are two systems here: the whole that grows, and one new record. The first set, of 24 December 2026, was about new sites of the lattice. It was removed because E8 is fixed (git: `2a28737e`, removed in `f60b5be8`). These two take its place.
+
+**One new record** is a transition.
+
+| Requirement | Pillar | In the birth | Status |
+| --- | --- | --- | --- |
+| Finiteness | Capacity | A free address one step away. The site has its links already (`NewNodes.born_linked`) | Proved |
+| Finiteness | Margin | The two have to part before the birth is undone. Records with different steps do part for good (`Neighbours.link_ends`) | A reading. How soon is open |
+| Conservation | Map | The totals of charge, momentum and phase stay (`KeptStep.kept_turn`, `ParticleAction.ChargeMeeting.blind_keeps`) | Proved, if the rule is the same at each place and tick |
+| Conservation | Protocol | The event that acts on two addresses | **Open** |
+| Causality | Governor | A record comes only from more phase than its own (`KeptStep.few_records`) | Proved for matter |
+| Causality | Toll | At least its rest phase, paid by the parents (`KeptStep.few_records`) | Proved for matter |
+
+**The whole.** Candidate readings. The system is a set of nodes, and its state is their differences. Its Capacity is the spread (`WaysToGrow.only_spread`).
 
 | Requirement | Pillar | Between meetings | In a meeting |
 | --- | --- | --- | --- |
