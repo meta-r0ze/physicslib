@@ -10,6 +10,14 @@ import E8Transitions.LinkShift
 * `kept_turn`: so **the total momentum and the total phase are kept, up to whole turns.** This holds for births, meetings and steps of any kind, with any number of parts.
 * `kept_small`: if the change is less than one turn, it is zero. For slow records of small phase this is so.
 
+**Does the pattern of a refresh spoil this?** A refresh has `43` ticks, and a rule may read which one it is.
+* The place in the refresh is a part of the state (`E8Action.ClockRing.clockReading`). `with_clock`: a rule that reads it is one fixed rule for the state and the clock together.
+* The momentum does not see it: nodes that started together have the same place in the refresh, wherever they are (`TickCount.ticks`). So `kept_turn` holds for the momentum with no change.
+* The phase is weaker. `kept_slot`: a rule that repeats after `m` ticks keeps the phase for each tick up to whole parts `2π/m`, and not up to whole turns. For `m = 43` this part is `2π` events (`slot_events`). `kept_light`: **if the change is less than `6` events, the phase is kept.** So for electrons and for light the pattern does nothing.
+* The laws of light (`TickLight`) and matter (`ForwardStep`) do not read the clock. For them `kept_turn` holds as it is.
+
+So what is left open is an event of heavy records that reads the clock. It could give `2π` events of phase to the clock or take them from it.
+
 **From momentum to steps.** `weight`: the momentum of a slow record is `3 tan μ` times its speed, with `μ` its rest phase (`ForwardStep.pair`). So the kept sum is that of the steps, each with the weight `tan μ`. But the kept phase is the sum of the `μ`. **The two weights are not the same number.**
 * `rate_ratio`: an event that changes the sum of the weights from `M` to `M'` at each place changes the rate to `H' = H · M / M'`.
 * `same_kinds`: so if the kinds of the records at each place are the same after, or only move between places, the rate is kept.
@@ -24,7 +32,7 @@ import E8Transitions.LinkShift
 
 So **a sky of records with small rest phases does not speed up.** A push of a size that matters needs records whose rest phase is near one radian for each tick, and that turn into lighter ones everywhere at the same time.
 
-**Premises:** the rule of an event is the same at each place and each tick. Records are slow, so their speed is used to the first order and their phase is the rest phase. The rest phase is below a quarter turn. That an event does not change a total by a whole turn is `kept_small` for small phases only. For a node that is a single tick and not a record, a rule can still be the same everywhere and change its steps (`Reproduction.more_nodes_obey`).
+**Premises:** the rule of an event is the same at each place. It is the same at each tick, or it reads the clock and its records are light. Records are slow, so their speed is used to the first order and their phase is the rest phase. The rest phase is below a quarter turn. That an event does not change a total by a whole turn is `kept_small` for small phases only. For a node that is a single tick and not a record, a rule can still be the same everywhere and change its steps (`Reproduction.more_nodes_obey`).
 -/
 
 noncomputable section
@@ -52,6 +60,42 @@ theorem kept_small {S : Type*} {P : S → ℝ} {M : S → S → ℂ} (h : Same P
   have a : |(z : ℝ)| < 1 := by nlinarith
   have b : z = 0 := Int.abs_lt_one_iff.1 (by exact_mod_cast a)
   rw [hz, b]; simp
+
+/-- **A rule that reads the clock is one rule for the state and the clock.** `U c` is the step in the slot `c`. -/
+theorem with_clock {m : ℕ} [NeZero m] {S : Type*} [Fintype S] [DecidableEq S] (U : ZMod m → Matrix S S ℂ) (h : ∀ c, (U c).conjTranspose * U c = 1) :
+    ∃ W : Matrix (ZMod m × S) (ZMod m × S) ℂ, W.conjTranspose * W = 1 ∧ ∀ c d s t, W (d, t) (c, s) = if d = c + 1 then U c t s else 0 := by
+  refine ⟨Matrix.of fun p q => if p.1 = q.1 + 1 then U q.1 p.2 q.2 else 0, ?_, fun _ _ _ _ => rfl⟩
+  ext ⟨c, s⟩ ⟨c', s'⟩
+  have g := congrFun (congrFun (h c) s) s'
+  rw [Matrix.mul_apply] at g ⊢
+  rw [Fintype.sum_prod_type]
+  simp only [Matrix.conjTranspose_apply, Matrix.of_apply] at g ⊢
+  rw [sum_eq_single (c + 1) (fun d _ hd => sum_eq_zero fun t _ => by simp [hd]) (by simp)]
+  by_cases e : c = c'
+  · subst e
+    simpa [Matrix.one_apply] using g
+  · have n : c + 1 ≠ c' + 1 := fun k => e (add_right_cancel k)
+    simp [n, e]
+
+/-- **If the rule repeats after `m` ticks**, the phase for each tick is kept up to whole parts of a turn. `M` is the rule of `m` ticks together. -/
+theorem kept_slot {S : Type*} {m : ℕ} (hm : 0 < m) {P : S → ℝ} {M : S → S → ℂ} (h : Same (fun s => m * P s) M) {c d : S} (hM : M d c ≠ 0) : ∃ z : ℤ, P d = P c + z * (2 * Real.pi / m) := by
+  obtain ⟨z, hz⟩ := kept_turn h hM
+  have m0 : (m : ℝ) ≠ 0 := by exact_mod_cast hm.ne'
+  exact ⟨z, by field_simp; linarith⟩
+
+/-- **The part is `2π` events**, more than six. -/
+theorem slot_events : E8Substrate.OccupancyCost.massEvents (2 * Real.pi / E8Substrate.E8Values.Delta) = 2 * Real.pi ∧ 6 < 2 * Real.pi := by
+  constructor
+  · rw [E8Substrate.OccupancyCost.massEvents_eq]
+    exact mul_div_cancel₀ _ (by norm_num [E8Substrate.E8Values.Delta_eq])
+  · linarith [Real.pi_gt_three]
+
+/-- **For light records the phase is kept**, also if the rule reads the clock. -/
+theorem kept_light {S : Type*} {P : S → ℝ} {M : S → S → ℂ} (h : Same (fun s => (E8Substrate.E8Values.Delta : ℕ) * P s) M) {c d : S} (hM : M d c ≠ 0) (small : |E8Substrate.OccupancyCost.massEvents (P d - P c)| ≤ 6) : P d = P c := by
+  have D : (0 : ℝ) < (E8Substrate.E8Values.Delta : ℕ) := by norm_num [E8Substrate.E8Values.Delta_eq]
+  rw [E8Substrate.OccupancyCost.massEvents_eq] at small
+  have := kept_small h hM (by rw [← mul_sub]; exact small.trans_lt slot_events.2)
+  exact mul_left_cancel₀ D.ne' this
 
 /-- **The momentum of a slow record is `3 tan μ` times its speed**, in every direction. -/
 theorem weight {n : Fin 3 → ℝ} (hn : ∑ j, n j ^ 2 = 1) {μ : ℝ} (h0 : 0 < μ) (h1 : μ < Real.pi / 2) : Tendsto (fun t => t / pace n μ t) (𝓝[>] 0) (𝓝 (3 * Real.tan μ)) := by

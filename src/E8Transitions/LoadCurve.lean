@@ -10,6 +10,8 @@ import Mathlib.Analysis.SpecialFunctions.Arsinh
 * `one_curve`: they depend on them only by one number `u`. So **there is one curve, with no free number**: the slowing is `slowingOf u = 1 / (2 (1 + u²))`, and the rate times the age is `ageOf u = √(1 + u²) (u √(1 + u²) − arsinh u) / u³`.
 * `curve_point`: with `y = e^{2x}` a point of it is a fraction of `y` and `x`. For `y = 2ⁿ` only `log 2` is needed. `e8p --growth` prints these points beside the measured numbers.
 
+* `curve_falls`: more load gives more slowing and less age. So a slowing belongs to one age, and a value between two points has its partner between theirs.
+
 | Slowing | 0 | 0.05 | 0.15 | 0.25 | 1/2 |
 | --- | --- | --- | --- | --- | --- |
 | Rate times age | 1 | 0.898 | 0.808 | 0.754 | 2/3 |
@@ -124,5 +126,52 @@ theorem curve_point {x y : ℝ} (hx : 0 < x) (hy : y = Real.exp (2 * x)) :
     field_simp; ring
   · rw [ageOf, r, Real.arsinh_sinh, a, show (y + y⁻¹ - 2) / 4 = Real.sinh x ^ 2 by linarith]
     field_simp
+
+theorem cusa {x : ℝ} (hx : 0 < x) : 3 * Real.sinh x * Real.cosh x < x * (2 * Real.cosh x ^ 2 + 1) := by
+  have up (f f' : ℝ → ℝ) (h0 : f 0 = 0) (d : ∀ t, HasDerivAt f (f' t) t) (p : ∀ t, 0 < t → 0 < f' t) {t : ℝ} (ht : 0 < t) : 0 < f t := by
+    have m : StrictMonoOn f (Set.Ici 0) := strictMonoOn_of_deriv_pos (convex_Ici 0) (fun t _ => (d t).continuousAt.continuousWithinAt) fun t ht => by
+      rw [interior_Ici] at ht; rw [(d t).deriv]; exact p t ht
+    have := m Set.self_mem_Ici ht.le ht
+    rwa [h0] at this
+  have c := Real.hasDerivAt_cosh
+  have s := Real.hasDerivAt_sinh
+  have g1 (t : ℝ) (ht : 0 < t) : 0 < t * Real.cosh t - Real.sinh t :=
+    up (fun t => t * Real.cosh t - Real.sinh t) (fun t => t * Real.sinh t) (by simp) (fun t => (((hasDerivAt_id' t).fun_mul (c t)).fun_sub (s t)).congr_deriv (by ring)) (fun t ht => mul_pos ht (Real.sinh_pos_iff.2 ht)) ht
+  have g2 (t : ℝ) (ht : 0 < t) : 0 < 2 - 2 * Real.cosh t + t * Real.sinh t :=
+    up (fun t => 2 - 2 * Real.cosh t + t * Real.sinh t) (fun t => t * Real.cosh t - Real.sinh t) (by simp) (fun t => ((((c t).const_mul 2).const_sub 2).fun_add ((hasDerivAt_id' t).fun_mul (s t))).congr_deriv (by ring)) g1 ht
+  have g3 := up (fun t => t * (2 + Real.cosh t) - 3 * Real.sinh t) (fun t => 2 - 2 * Real.cosh t + t * Real.sinh t) (by simp)
+    (fun t => (((hasDerivAt_id' t).fun_mul ((c t).const_add 2)).fun_sub ((s t).const_mul 3)).congr_deriv (by ring)) g2 (by linarith : 0 < 2 * x)
+  rw [Real.cosh_two_mul, Real.sinh_two_mul] at g3
+  have k := Real.cosh_sq x
+  nlinarith
+
+/-- **The curve falls.** -/
+theorem curve_falls {u w : ℝ} (hu : 0 < u) (h : u < w) : slowingOf w < slowingOf u ∧ ageOf u < ageOf w := by
+  constructor
+  · unfold slowingOf
+    exact one_div_lt_one_div_of_lt (by positivity) (by nlinarith)
+  · have f (x : ℝ) (hx : 0 < x) : ageOf (Real.sinh x) = Real.cosh x * (Real.sinh x * Real.cosh x - x) / Real.sinh x ^ 3 := by
+      rw [ageOf, add_comm, ← Real.cosh_sq, Real.sqrt_sq (Real.cosh_pos x).le, Real.arsinh_sinh]
+    have d (x : ℝ) (hx : 0 < x) : HasDerivAt (fun x => Real.cosh x * (Real.sinh x * Real.cosh x - x) / Real.sinh x ^ 3) ((x * (2 * Real.cosh x ^ 2 + 1) - 3 * Real.sinh x * Real.cosh x) / Real.sinh x ^ 4) x := by
+      have s := (Real.sinh_pos_iff.2 hx).ne'
+      have a := (((Real.hasDerivAt_cosh x).fun_mul (((Real.hasDerivAt_sinh x).fun_mul (Real.hasDerivAt_cosh x)).fun_sub (hasDerivAt_id' x))).fun_div ((Real.hasDerivAt_sinh x).fun_pow 3) (pow_ne_zero 3 s))
+      refine a.congr_deriv ?_
+      have k : Real.cosh x ^ 2 = Real.sinh x ^ 2 + 1 := Real.cosh_sq x
+      field_simp
+      push_cast
+      have k3 : Real.cosh x ^ 3 = Real.cosh x * (Real.sinh x ^ 2 + 1) := by rw [← k]; ring
+      ring_nf
+      simp only [k3, k]
+      ring
+    have m : StrictMonoOn (fun x => Real.cosh x * (Real.sinh x * Real.cosh x - x) / Real.sinh x ^ 3) (Set.Ioi 0) := by
+      refine strictMonoOn_of_deriv_pos (convex_Ioi 0) (fun x hx => (d x hx).continuousAt.continuousWithinAt) fun x hx => ?_
+      rw [interior_Ioi] at hx
+      rw [(d x hx).deriv]
+      exact div_pos (sub_pos.2 (cusa hx)) (pow_pos (Real.sinh_pos_iff.2 hx) 4)
+    have pu := Real.arsinh_pos_iff.2 hu
+    have pw := Real.arsinh_pos_iff.2 (hu.trans h)
+    have := m pu pw (Real.arsinh_lt_arsinh.2 h)
+    simp only at this
+    rwa [← f _ pu, ← f _ pw, Real.sinh_arsinh, Real.sinh_arsinh] at this
 
 end E8Transitions.LoadCurve

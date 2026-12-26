@@ -29,7 +29,7 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 | The common rest phase does not grow: it was never smaller, and it cannot drift | `RestScale.never_smaller`, `no_drift` |
 | New records of matter are paid with phase, so their number has a top | `KeptStep.few_records` |
 | Nothing fixes the amount of matter. It is a part of the start | `LoadCurve.any_load` |
-| **The two numbers of the growth lie on one curve, whatever the load is** | `LoadCurve.one_curve`, `curve_point`; `e8p --growth` |
+| **The two numbers of the growth lie on one curve, whatever the load is** | `LoadCurve.one_curve`, `curve_point`, `curve_falls`; `e8p --growth` |
 | Heavy records that turn into lighter ones speed the spread up once and not for good | `KeptStep.only_once` |
 | The spread has three directions in space and three that space does not see | `WaysToGrow.hidden_iff`, `hidden_reached`, `ticks_hidden` |
 | A record that keeps its generation at each tick can take only the six hops and the stay. The other 15 ticks change it. No known step mixes hops and stays, so no such record spreads in the hidden directions | `WaysToGrow.label_ticks`, `one_hidden`; `E8Action.StayStep.one_sector_no_stay`, `addressed_iff` |
@@ -116,7 +116,7 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Volume grows as `n³` with four nodes. No new node is needed | `Volume.volume_law`, `events_thin` |
 | The squared step in space is kept in E8. Each kind of tick has an address that counts it | `Space.charge`, `StepCharge.kinds_kept` |
 
-**Premise:** nodes change their steps only where they are together (TODO 7).
+**Premise:** nodes change their steps only where they are together (TODO, Not needed for the growth).
 
 ### 4. What does an observer see? — On a premise
 
@@ -160,6 +160,7 @@ Slow records from ticks alone were also tried:
 | New nodes push | Only if they are not paid for and their number grows faster than the length. In a fixed space they only pull more | `NewNodes.pushes_iff`, `kept_never`, `unpaid_pulls` |
 | Something raises `K`, in one law for all distances | Ruled out for births, meetings and steps that are not ticks, if the mean step at a place is kept. A kick would have to grow with the distance | `Flow.parts_at`, `same_rate`, `needs_kick` |
 | The mean step at a place is kept | Settled for slow records, if the rule of an event is the same at each place and tick. The weight of a step is `tan μ`, with `μ` the rest phase | `KeptStep.kept_turn`, `weight`, `same_kinds` |
+| The `43` ticks of a refresh do not spoil this. The momentum does not see them. The phase is kept for changes of less than `6` events, also if a rule reads the clock | `KeptStep.with_clock`, `kept_slot`, `kept_light` |
 | Records that turn into lighter ones push the sky | True, but the gain is at most `tan μ/μ` in all. It is `1.0002` at one event for each refresh | `KeptStep.parts_push`, `push_bound` |
 
 `e8p` prints both numbers beside the measured values. The rows are not scored. The premises are in SCOPE (Cosmology).

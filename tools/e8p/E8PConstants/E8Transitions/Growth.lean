@@ -58,7 +58,7 @@ private def outside (r : ExpRef) (lo hi : Rat) : String :=
   else if hi < r.value then s!"{ratDecimal ((r.value - hi) / r.uncertainty) 1}σ above"
   else "inside"
 
-/-- The two neighbouring points of the curve for a measured value, as text for the other number. That the curve falls between its points is seen in the table and not proved. -/
+/-- The two neighbouring points of the curve for a measured value, as text for the other number. The curve falls all the way (`curve_falls`), so a value between two points has its partner between theirs. -/
 private def partner (key other : ℕ → Rat) (first last : Rat × Rat) (v : Rat) : String :=
   let row := first :: (points.map fun n => (key n, other n)) ++ [last]
   let hit := (row.zip row.tail).find? fun (a, b) => (a.1 ≤ v && v ≤ b.1) || (b.1 ≤ v && v ≤ a.1)
