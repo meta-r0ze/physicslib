@@ -137,6 +137,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Generic dynamics, lattice gauge action, mass gap, `beta` | E8Action | `LatticeGibbs`, `GaugePriceScale`, `MassGap/` |
 | Execution: records, interfaces, transitions (pillars applied to E8 objects) | E8Action | `Execution/` (`ModeRecord`, `RestProtocol.restRecord`, `MovingRecord.lightRecord`, `CompositeExecution`, `TransitionExecution`) |
 | One-tick unitary steps: limits of one hop, twins, the step of the six forward ticks | E8Action | `OneHop`, `TwinSheets`, `ForwardStep`, `StayStep` |
+| Tree-level Compton scattering Ward identity | E8Action | `Compton` (`comptonAmplitude`, `compton_ward`) |
 | The rule of a link, and its six pillars | E8Action | `TickLight` (light, its price and its source), `WholeRate` (whole units of the rate, size of the charge), `LightPrice` (the price from persistence), `LinkRate` (the general rule), `LinkRecord`, `TriangleTime` |
 | Which meetings keep the charge; dark steps | ParticleAction | `ChargeMeeting`, `DarkStep` |
 | Vacuum constants: couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |

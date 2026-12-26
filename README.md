@@ -125,6 +125,20 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 * [Three generations](src/E8Action/Generations.lean#L38): there are exactly three ways to pair the lattice's classes (reading a pair as a generation is ours).
 * [No strong CP violation](src/E8Constants/ThetaBarSelection.lean#L67): the vacuum with θ̄ = 0 costs strictly less than any other (given contributions from windings 0 and 1).
 
+**Feynman diagrams**
+* [Charge conservation at a hop](src/E8Action/WholeRate.lean#L57) [for a general charge](src/E8Action/TickLight.lean#L51): a matter hop moves charge along its link, so Gauss's law changes by exactly the charge entering and leaving the vertex.
+* [Vertex and propagator at tree level](src/E8Action/SpinorVertex.lean#L61): the contracted photon insertion between two propagators is exactly their difference (given both propagators exist).
+* [Compton scattering](src/E8Action/Compton.lean#L45): the two tree diagrams cancel when the outgoing photon is replaced by its own momentum (given on-shell external states and invertible intermediate propagators).
+* [Coulomb exchange](src/E8Action/WholeRate.lean#L122): two unit charges at rest exchange the lattice Coulomb phase, whose ratio to the light turn tends to √3 q/(4π) as their separation grows (along an axis of the infinite cubic lattice).
+* [A lone charge cannot radiate](src/E8Action/LightPrice.lean#L93): a massive matter wave at the light price 1/3 never emits one light wave while keeping both phase and momentum (given a nonzero rest phase and a light wave with mean momentum below 1).
+* [Two photons make a pair](src/E8Transitions/PairBirth.lean#L254) [and one light has insufficient phase](src/E8Transitions/PairBirth.lean#L240): two head-on light waves have exactly the phase of a resting pair and cancel momentum, while one light wave never has more phase than the pair.
+* [W exchange](src/E8Action/WeakVertex.lean#L82): the tree amplitude with the full unitary-gauge W propagator tends to the four-fermion V−A vertex as momentum transfer goes to zero (given nonzero W mass).
+* [Muon decay](src/ParticleTransitions/WExchangeRate.lean#L31): W exchange at zero momentum transfer gives the spin-averaged V−A squared amplitude 64 G_F²(p·k̄)(p_e·k) (given on-shell external spinor bases).
+* [Top decay to W and b](src/ParticleTransitions/TopWidth.lean#L89): the spin-averaged squared amplitude in the top rest frame is g²(m²−M²)(m²+2M²)/(4M²) (given a massless b and the W polarization sum).
+* [Photon and Z couplings](src/E8Constants/NeutralCurrent.lean#L33) [mixed](src/E8Constants/NeutralCurrent.lean#L39): the neutral mass form's massless direction gives the photon coupling eQ, and its orthogonal massive direction gives N(T₃−s²Q) (given the neutral mass form and mixing).
+* [Loops of matter screen charge](src/E8Constants/RunningDerived.lean#L62): active charged matter makes the Abelian one-loop coefficient negative (given the derived spin-1/2 and spin-0 terms).
+* [Neutral pion to two photons](src/HadronTransitions/NeutralPionWidth.lean#L117): the anomaly coefficient is N_c(Q_u²−Q_d²) = 1, so the width has its standard form (given the standard triangle-loop factor and E8 inputs; the loop factor is supplied, not derived).
+
 **And the math underneath**
 * [E8 is unique](src/E8Substrate/E8Unique.lean#L446): there's only one even unimodular lattice in 8 dimensions.
 * [Why 43](src/E8Substrate/Clock.lean#L357): it's the smallest clock of at least 32 ticks with only one possible shape.

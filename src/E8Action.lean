@@ -284,6 +284,7 @@ import E8Action.WallDispersion
 import E8Action.PersistenceSelection
 import E8Action.TollAmplitude
 import E8Action.SpinorVertex
+import E8Action.Compton
 import E8Action.LoopWard
 import E8Action.InclusiveRate
 import E8Action.LoopSeries

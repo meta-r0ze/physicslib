@@ -9,6 +9,8 @@
   4. **A link as an `AdmittedExecution`**, with the energy of `LinkRate.energy_kept`.
   Closed roads: a small price times a triangle cost cannot keep messages whole (`LinkRecord.no_whole_rule`), the triangle action with a sign for time does not persist (`TriangleTime.no_weight`), phases on the links of space make light slower than matter (`TickLight.slice_falls_behind`), and single vector carriers have no transverse waves (`E8Transitions.AllAxes.no_transverse`). Light as a pair of a carrier and an empty line (git `5337fb0a`, `CarrierPair` to `LinkField`): two charged particles have a rest phase of twice their mass, and the record alone has ten numbers too many and leaves marks in short waves.
 
+- **Compton external states and full polarization vertex.** `Compton.compton_ward` proves the tree-level Ward cancellation for any block `H` with on-shell external vectors and invertible intermediate propagators. Identifying the external substrate spinors and the two independent photon polarizations, and moving beyond the contracted finite-difference vertex to the full polarization tensor, remain open.
+
 - **Reference update on all axes of space.** `NativeCarrierProtocol.lookup` moves the carriers of two axes. The rule that serves the three axes of space alike is `E8Transitions.AllAxes.three_axes`, and the axis of rest cannot move (`rest_stays`). Rebuild the reference protocol on it, with its coupling site.
 
 - **Loaded transverse mode.** Derive a refresh on gauge links whose field readout transports both transverse polarizations. Test a local occupied service against the unloaded dispersion and identify any hold, exchange or transmission.
