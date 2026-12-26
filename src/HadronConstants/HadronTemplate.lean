@@ -96,7 +96,7 @@ theorem lambda_default_test :
 | Position wires and Margin | A neutral whole | Stay (`shared_jobs`), on the readings of the nucleon |
 | Content `σ/2` | The second light d (`CompositeTemplate.nucleon_content`) | **Goes.** Λ has one light d, as the proton (`one_light_pair`) |
 
-**The cover does not change** (`same_cover`): s covers both orientations, as d does. So the job of the second d is still done. But s moves, and a part that moves carries its cover
+**The cover does not change** (`same_cover`): s covers both orientations, as d does. It visits both parts of time in each refresh (`ParticleAction.StrangeLine.round`). So the job of the second d is still done. But s moves, and a part that moves carries its cover
 in its own line (`HadronForm.cover`; reading `CoveringAtRest`). So this work belongs to the price of s and not to the shared boundary. To keep `σ/2` too would book it twice.
 
 So everything that is left over is the price of the strange part (`kept_row`). The half-step `strangeStep` is a proposal, and `kept_mev` is the row with it. -/

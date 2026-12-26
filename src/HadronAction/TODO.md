@@ -30,7 +30,7 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 
 - **Λ.** Closed, so it uses the cover binding (`coverBinding_coherent`) and the n-line clock
   (`PionExecution.lineExecution`). Which neutron services stay is settled (HadronConstants
-  `HadronTemplate.shared_jobs`, `kept_row`). Derive the service word of s: how often its line is paid.
+  `HadronTemplate.shared_jobs`, `kept_row`). The service of s in one refresh is `ParticleAction.StrangeLine.round`: its line is paid once. Derive what the whole does because this part is not at rest.
 
 ## 2. Operations still to derive
 

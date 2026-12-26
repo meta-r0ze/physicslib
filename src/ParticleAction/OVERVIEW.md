@@ -17,6 +17,7 @@ With charge kept the other 18 have no event (`others_idle`), and one of them is 
 The change between the two hands of a particle is `MassHop`: one internal message for each generation, the same for all
 colours and leptons of one kind. A packet of a particle is its label and not its step (`MassHop.packet_is_not_step`).
 The hidden label of a tick, `cu`, changes the hand in one generation (`MassHop.clock_label`).
+The strange quark goes from the one part of time to the other and back once in each refresh, `1 + 42 = 43` ticks (`StrangeLine.round`, `round_reached`).
 
 ## What ParticleAction is
 

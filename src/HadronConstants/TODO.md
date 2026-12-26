@@ -3,6 +3,19 @@
 Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 [SCOPE](../../SCOPE.md#named-premises).
 
+## Order of work
+
+Ranked by what waits on it, and not by the size of the miss (scoreboard of e8p).
+
+| Order | Item | What waits on it | Can it start now? |
+| --- | --- | --- | --- |
+| 1 | What a moving part costs the whole (Λ, below) | Λ mass, both kaon masses, the share of s in the moments of Λ and Ω, and the emission count of the kaon (`f_K`, the K/π ratio) | Yes |
+| 2 | The emission counts `1890` and `1593` (HadronTransitions TODO) | `f_π`, `f_K`, K/π, π⁰, and the cloud of `g_A` | The pion can. The kaon waits on 1 |
+| 3 | `g_A` beyond the first order of the cloud | The lifetime of the neutron | Waits on the joint spin record |
+| 4 | The last terms of p and n | Two terms that data selected. Their masses fit already | No. Waits on the sub-visit operation word (SCOPE) |
+
+The miss of the pion's lifetime is `24` errors of the measurement, but the supplied radiative correction has an error of `0.2 %` of its own, and with it the miss is about `2.3` errors.
+
 ## 1. Row terms to derive
 
 Status of every term: OVERVIEW "Row ledger". Work one composite at a time, proton first (its row
@@ -45,18 +58,9 @@ operation word (SCOPE). Covering and reference are cited readings (Row ledger). 
 
 - **The price of the strange part.** This is all that is left. The jobs that Λ shares with the neutron are settled (`HadronTemplate.shared_jobs`, `kept_row`). The content of the
   second light d goes, since s carries that cover in its own line (`same_cover`). The proposed half-step `(σ/2)α⁻¹ = 342.590` then misses by `2.33` MeV. The data asks for `347.153 ± 0.012`.
-  **Lead, not adopted:** `2·DΔ + π = 347.142`, which is `0.006` MeV (one error) away. `DΔ = 172` is the colour line of s (ParticleConstants `row_s`). The `2` would be the two orientations that a moving s covers (`HadronForm.cover_s`), and `π` the
-  one stream that s runs more than u (`NucleonContent.u_to_d_stream_cost`, proved there for d).
-
-  | For the lead | Against it |
-  | --- | --- |
-  | Each part is an object that is in the repo for another reason | It was found with the data in view. A sum of one such base and one such small term hits a random target in about `7` of `100` cases |
-  | | The neutron's second d has the same extra stream, and its row needs `5/2` and not `π` (Unit question, above) |
-  | | c and b do not follow it: Λ_c needs more than the c row and Λ_b less than the b row |
-
-  **Where can the `2` come from?** Not from the composite: a closed one has two cover returns and an open one has one (`HadronForm.coverReturns_card`), so the kaons would hold less and they hold more. It can come from s itself, which covers both orientations in each composite (`cover_s`, `cover_sbar`). Then the kaons hold `2` as well, and the rest of them, about `353`, has to be spin: the pair of a kaon loses credit when s replaces a light part, and that of Λ does not. `SpinFlip.kaon_eq` gives `330` for this. So the lead is not excluded, and not confirmed.
-
-  Next: derive from the update of s that its line is paid once for each orientation, with no mass put in. If this fails, drop the lead.
+  * **What s does is known** (`ParticleAction.StrangeLine`). In one refresh it goes from the one part of time to the other and back, `1 + 42 = 43` ticks (`round`, `round_reached`). So it covers both, and it does so once.
+  * **So its line is paid once**, `DΔ = 172`, or `171.030` with the rest of its row (`LightPair.strangeRow_bounds`). The lead `2·DΔ + π` is dropped: nothing pays the line twice.
+  * **The question is now who owns the other `176.12`.** It is not in the row of s, and it is not one of the neutron's jobs. The candidates are jobs that the whole has because one part is not at rest. The kaons have the same question, with more: they ask for about three times the row of s beyond it.
 
 ## 2. Spin
 
