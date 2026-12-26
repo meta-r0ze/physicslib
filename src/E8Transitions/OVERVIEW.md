@@ -18,6 +18,19 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 | Nodes | What is at an address and takes a step at each tick | A node keeps its step until it meets another. The distance between two nodes changes if their steps differ in space |
 | Records | Waves and groups on top of the nodes. Mass is here | Yes, smoothly. They drift at a mean speed |
 
+## All the ways to grow
+
+| Result | Theorem |
+| --- | --- |
+| A world comes back, perhaps at another place, or it spreads past every bound for good | `WaysToGrow.back_or_spread` |
+| Nothing grows without end unless the spread does | `WaysToGrow.only_spread` |
+| The spread is at most in proportion to time, and each total at most a power of it | `WaysToGrow.reach`, `totals` |
+| What is read at one address has finitely many values, so it has a top | `WaysToGrow.few_readings`, `reading_top` |
+| The spread has three directions in space and three that space does not see | `WaysToGrow.hidden_iff`, `hidden_reached`, `ticks_hidden` |
+| What hops with the 24 roots of spacetime, as light, matter and the walk of the particles do, has no hidden spread | `WaysToGrow.matter_stays` |
+
+**Premise:** an address has finitely many contents, and one of them is blank. The table with the status of each way is in [TODO](TODO.md).
+
 ## Two accounts of growth
 
 Most of this library belongs to one of two accounts. They are two systems (`TwoAccounts.one_event`, `curvature_differs`). Read this before the tables below.
@@ -97,7 +110,7 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Volume grows as `n³` with four nodes. No new node is needed | `Volume.volume_law`, `events_thin` |
 | The squared step in space is kept in E8. Each kind of tick has an address that counts it | `Space.charge`, `StepCharge.kinds_kept` |
 
-**Premise:** nodes change their steps only where they are together (TODO 4).
+**Premise:** nodes change their steps only where they are together (TODO 8).
 
 ### 4. What does an observer see? — On a premise
 

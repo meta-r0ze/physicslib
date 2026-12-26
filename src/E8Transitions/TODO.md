@@ -1,45 +1,46 @@
 # E8Transitions — open work
 
-What was tried and what came out is in the [OVERVIEW](OVERVIEW.md), by the same subjects. Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises). Data may not choose between readings.
+What was tried and what came out is in the [OVERVIEW](OVERVIEW.md). Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
 
-## The order
+**The question is: in which ways can E8 grow?** Not: which way fits the sky. Data comes in once, at the end, and may not choose between readings.
 
-Nothing in the law of light blocks the rest any more. No event of records with small rest phases speeds the sky up (`KeptStep`). Growth now waits for the load.
+## All the ways
 
-| Step | Where | Size | What it gives |
+E8 is fixed. A world either comes back or spreads past every bound, and nothing grows without end unless the spread does (`WaysToGrow.back_or_spread`, `only_spread`). So this table is complete, on the premise that an address has finitely many contents.
+
+| What | Can it grow? | Top | Status |
 | --- | --- | --- | --- |
-| 1. The rest of the pull of moving nodes | Item 1 | Small, next | Done for a steady motion, up to the speed `c` (`MovingPull`). Left is `c`, and that the field of a load travels as `MovingPull.Travels` says |
-| 2. A dark record that moves | PMCosmology | Large | The load. It only slows (`OneLaw.slowing_between`). The quiet node is out, because it never moves (`QuietNode.no_sky`) |
+| **The spread in space**, 3 directions | Yes | One hop for each tick, so in proportion to time | Closed (`Ceiling.births_no_faster`) |
+| **The hidden spread**, 3 directions | Yes | In proportion to time | That it exists is closed (`WaysToGrow.hidden_iff`, `hidden_reached`). **What it does is open: item 1** |
+| Totals: nodes, volume, cost, history | Yes, only with the spread | A power of the time | The top is closed (`WaysToGrow.totals`). The event that makes a node is open: item 2 |
+| What is read at one address: load, length of a cell, rest phase | For a time | A fixed ratio (`WaysToGrow.reading_top`) | The length of a cell is closed (`Fill.stretch_has_top`). The rest phase is open: item 3 |
+| How fast the spread goes | It can change | One hop for each tick | A load slows it. Events of light records leave it (`Flow.same_rate`, `KeptStep.same_kinds`). Open: items 4 and 5 |
 
-The sky grows by motion (account A). The other account needs a load that rises everywhere, and it stops at a factor `5.2` (`Fill.stretch_has_top`), or `688` without the count of volume (`CellReadings.top_any_count`).
+**Forced or allowed?** Allowed. A small world that comes back obeys PM (`ClosedStart.small_world`).
 
-**One way is open that no theorem here closes:** all rest phases rise together, from a small value, while light and the lattice stay as they are. To an observer this is a stretch of flat space, with no top. It needs a state that all sites share and that sets the size of all rest phases. Find whether E8 has such a state, or fixes the rest phases for good.
+## Open rows, in this order
 
-What these steps can use: only six internal steps have events that keep the charge (`ParticleAction.ChargeMeeting`), and single vector carriers have no transverse waves (`AllAxes.no_transverse`).
+1. **What does the hidden spread do?** Two nodes can stay at one place and part in E8 without end (`Space.hidden_growth`). So one place can hold more and more addresses, up to the cube of the time, and a reading of a place has no top. What hops with the `24` roots of spacetime does not spread this way (`WaysToGrow.matter_stays`). Light, matter and the walk of the particles do so. So the question is about the other `16` ticks, that only single nodes take: does the machine ever make a record that uses one? If not, this row is closed for an observer. That a particle hops with the spacetime roots only is a premise there.
+2. **An event on two addresses.** The root event copies inside one address (`Reproduction.root_writes`), and channels of one site can part (`E8Action.SiteSeparation`). Derive an event on two nodes and who pays its one minimum. A new node also needs a tick of its own and a relation to a reference. Growth of distance does not need this.
+3. **Is the common rest phase fixed for good?** If all rest phases rise together while light and the lattice stay, an observer sees a stretch of flat space. At one address the rest phase has finitely many values, so there is a top, but its size is not known. An alike ground comes back (`Alike.pattern_returns`). Find whether one event for each refresh of `43` ticks is forced at all times or is only the unit.
+4. **How much load is there, and does it move by the static field?** Both accounts are cases of `3H² = ρ + Λ + 3E/x²` (`OneLaw.one_law`). For each length that E8 offers `Λ = 0` for good (`Ceiling.lambda_zero`). A load of nodes that move apart pulls (`Neighbours.link_ends`, `even_is_fixed`), and a closed lattice only makes this weaker (`never_pushes`).
+   Left are the size of the load, the number `E` at the start, and the speed `c` of the field, which enters only as `(speed / c)²` (`MovingPull.steady`). The load needs the matter count of [PMCosmology](../PMCosmology/TODO.md). Dark matter is a question about what E8 can hold and belongs there.
+5. **Can something raise `K`?** Not in one law for all distances, for records of small rest phase: births, meetings and steps that are not ticks then leave the rate as it is (`Flow.same_rate`, `KeptStep.same_kinds`). A pull only slows (`OneLaw.slowing_between`). One lead is left: records whose rest phase is near one radian for each tick, and that turn into lighter ones everywhere (`KeptStep.parts_push`). Find whether such a record exists, and how records of many lines add their weights. Find also whether an event can change a total by a whole turn (`KeptStep.kept_turn`).
 
-The rows `hubble_age` and `deceleration_q0` of `e8p` compare the case with no load.
+## Then: what an observer sees
 
-## Growth
-
-1. **How much load is there, and does it move by the static field?** Both accounts are cases of `3H² = ρ + Λ + 3E/x²` (`OneLaw.one_law`). For each length that E8 offers `Λ = 0` for good (`Ceiling.lambda_zero`). A load of nodes that move apart pulls (`Neighbours.link_ends`, `even_is_fixed`), and a closed lattice only makes this weaker (`never_pushes`).
-   Left are the size of the load, the number `E` at the start, and the speed `c` of the field, which enters only as `(speed / c)²` (`MovingPull.steady`). The load needs the matter count of [PMCosmology](../PMCosmology/TODO.md).
-2. **Can something raise `K`?** Not in one law for all distances, for records of small rest phase: births, meetings and steps that are not ticks then leave the rate as it is (`Flow.same_rate`, `KeptStep.same_kinds`). A pull only slows (`OneLaw.slowing_between`). One lead is left: records whose rest phase is near one radian for each tick, and that turn into lighter ones everywhere (`KeptStep.parts_push`). Find whether such a record exists, and how records of many lines add their weights. Find also whether an event can change a total by a whole turn (`KeptStep.kept_turn`).
-   A filler of space would do it too. Empty cells do not give one: their cost cannot drift (`EmptyCell.no_drift`). Left are records that stay behind, and new cells.
-
-## Light
-
-3. **Light with a load.** With no load the shift and the brightness follow from the links and from matter (`LinkShift`). The dimming `K²` still uses a source with no preferred direction at rest (`Brightness.spread_out`).
+6. **Light with a load.** With no load the shift and the brightness follow from the links and from matter (`LinkShift`). The dimming `K²` still uses a source with no preferred direction at rest (`Brightness.spread_out`).
    Find the speed of light on a loaded refresh (`LightShare.block_speed`), and `Brightness.curve` with a load. At the electron the clock of the root walk and that of the moving record differ (`ParticleSubstrate.RecordMotion.one_tick`, `record_tick`).
+7. **The comparison.** The rows `hubble_age` and `deceleration_q0` of `e8p` have no load. Add the load of item 4 and what comes out of items 1 and 3.
 
 ## Nodes
 
-4. **Does a meeting need one place?** With meetings at one place nodes spread for good (`Spread.ticks_spread`). With a reach of less than one hop two nodes can hold each other (`Trade.pair_holds`). Derive the reach from the machine, and which nodes meet and which of the allowed outcomes happens (`Meeting.fuse_iff`). The kept sum and the reflection in the own root are premises.
-5. **An event on two addresses.** The root event copies inside one address (`Reproduction.root_writes`), and channels of one site can part (`E8Action.SiteSeparation`). Derive an event on two nodes and who pays its one minimum. A new node also needs a tick of its own and a relation to a reference. Growth of distance does not need this.
+8. **Does a meeting need one place?** With meetings at one place nodes spread for good (`Spread.ticks_spread`). With a reach of less than one hop two nodes can hold each other (`Trade.pair_holds`). Derive the reach from the machine, and which nodes meet and which of the allowed outcomes happens (`Meeting.fuse_iff`). The kept sum and the reflection in the own root are premises.
 
-## Account B only
+## A factor `a` that is given (account B)
 
-6. **The rule at a site is linear in second differences.** This is what remains of the strong-field premise after `E8Action.FreeFall`.
-7. **The size of the first differences, and the smallest state.** An exact update cannot make a difference (`Alike.alike_stays`). Find what sets its size, and whether the clock stops at the smallest state (`Smallest.stopped_turn`).
+9. **The rule at a site is linear in second differences.** This is what remains of the strong-field premise after `E8Action.FreeFall`.
+10. **The size of the first differences, and the smallest state.** An exact update cannot make a difference (`Alike.alike_stays`). Find what sets its size, and whether the clock stops at the smallest state (`Smallest.stopped_turn`).
 
 ## A start condition, not a task
 
