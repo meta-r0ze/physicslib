@@ -4,6 +4,7 @@
 E8Transitions.LoadedLight: with matter that only pulls, the size distance D is a curve over y = (1 - (1+z)^-2) / 2 that never bends up
 (bends_down), and no light is fainter than in an empty sky (not_fainter). So the best curve of this kind is found and compared with the
 standard model (flat, with a constant push, one free number). The brightness of a source and the length of the ruler are free.
+In the last test the ruler is compared along and across at each shift, so its length drops out (E8Transitions.Ruler).
 
 Data, not in the repo. Pantheon+ (Brout et al. 2022), from github.com/PantheonPlusSH0ES/DataRelease, 4_DISTANCES_AND_COVAR:
 Pantheon+SH0ES.dat and Pantheon+SH0ES_STAT+SYS.cov. Usage: supernova_test.py DATA COVARIANCE. The ruler: DESI DR2, arXiv:2503.14738, table IV.
@@ -86,6 +87,17 @@ def ruler(m, model):
     return r @ full @ r
 
 
+def ruler_free(m, model):
+    """Along over across, at each shift by itself."""
+    rate, bend = model(m)
+    total = 0.0
+    for z, across, da, along, dh, c in RULER:
+        f = across / along
+        e = f * np.sqrt((da / across) ** 2 + (dh / along) ** 2 - 2 * c * da * dh / (across * along))
+        total += ((f - float(curve(rate, bend, z) * rate(z))) / e) ** 2
+    return total
+
+
 def best(f, model):
     r = minimize_scalar(lambda m: f(m, model), bounds=(0, 0.6), method="bounded", options=dict(xatol=1e-4))
     return min((r.fun, r.x), (f(0.0, model), 0.0)) if model is loaded else (r.fun, r.x)
@@ -95,7 +107,7 @@ def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     n, sn, any_load = supernovae(*sys.argv[1:])
-    for name, f, count in (("supernovae", sn, n), ("ruler", ruler, 13)):
+    for name, f, count in (("supernovae", sn, n), ("ruler", ruler, 13), ("ruler with no length", ruler_free, 6)):
         s, e = best(f, standard), best(f, loaded)
         print(f"{name}: {count} numbers. chi2: standard {s[0]:.1f} (matter {s[1]:.2f}), empty E8 sky {f(0.0, loaded):.1f}, even matter {e[0]:.1f} (matter {e[1]:.2f})")
     print(f"supernovae, best of every sky in which matter only pulls: {any_load:.1f}")

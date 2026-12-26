@@ -38,20 +38,21 @@ These premises carry the rows, and each is in SCOPE:
 
 *The measured distances themselves* (`tools/supernova_test.py`). A lower number is a better fit.
 
-| | Supernovae, 1580 | Ruler of the galaxies, 13 |
-| --- | --- | --- |
-| Standard model, one free number | `1386` | `11` |
-| E8, empty sky | `1435` | `585` |
-| E8, even matter, best amount | `1435`, with no matter | `232`, with `0.20` |
-| E8, best of every sky in which matter only pulls | `1429` | not done |
+| | Supernovae, 1580 | Ruler of the galaxies, 13 | The same with no length, 6 |
+| --- | --- | --- | --- |
+| Standard model, one free number | `1386` | `11` | `6` |
+| E8, empty sky | `1435` | `585` | `135` |
+| E8, even matter, best amount | `1435`, with no matter | `232`, with `0.20` | `135`, with no matter |
+| E8, best of every sky in which matter only pulls | `1429` | not done | not done |
 
 * **For the supernovae the misfit is `43` to `48`, which is between `6` and `7` errors and not `21`.** Matter does not help, in any arrangement (`LoadedLight.bends_down`). A drift of the brightness of the sources with age, by about a tenth of a magnitude, would remove it. If there is such a drift is disputed.
-* **The ruler is the harder test.** It does not use the brightness of anything. It assumes a ruler of one length, which grows with the sky.
+* **The ruler is the harder test, and it does not depend on what the ruler is.** The last column compares the ruler along and across at one shift. Its length drops out (`Ruler.length_drops_out`), also if it is not one length for all time. No brightness is used. E8 allows no less than `(K² − 1)/2` (`empty_ratio`, `matter_raises`). All six measured values are below this, by `1` to `8` errors.
+
+**So one of the premises above is wrong, or light in the sky does not follow the metric of own clocks.** More work on the start, on the matter or on the ruler does not help. This is where the growth stands.
 
 ## Open
 
-1. **The ruler of the galaxies.** It is the distance that waves went in the hot matter before light was free, and it is read as one length that grows with the sky. Say what sets this length on E8, and if things that part carry it. The best even sky misses it by far.
-2. **Light on the links with a load.** `LoadedLight` takes the metric of own clocks for light. Derive it from the links: the speed of light on a loaded refresh (`LightShare.block_speed`). The dimming `K²` also uses a source with no preferred direction at rest (`Brightness.spread_out`).
+1. **Light on the links with a load.** `LoadedLight` takes the metric of own clocks for light. Derive it from the links: the speed of light on a loaded refresh (`LightShare.block_speed`). The dimming `K²` also uses a source with no preferred direction at rest (`Brightness.spread_out`).
 
 ## Not needed for the growth
 

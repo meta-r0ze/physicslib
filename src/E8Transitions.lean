@@ -52,6 +52,7 @@ import E8Transitions.RestScale
 import E8Transitions.PairBirth
 import E8Transitions.LoadCurve
 import E8Transitions.LoadedLight
+import E8Transitions.Ruler
 import E8Transitions.RareEvents
 import E8Transitions.NewNodes
 import E8Transitions.QuietNode

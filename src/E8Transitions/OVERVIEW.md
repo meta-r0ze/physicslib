@@ -134,6 +134,7 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | The distance from brightness is `(K² − 1)/2` of the age | On the same premises, with no load | `Brightness.curve` |
 | **Matter makes a far light look brighter and never fainter.** The distance from brightness is at most that of an empty sky | On the same premises. Proved for an even sky, and for lumps if they only bend rays together | `LoadedLight.not_fainter`, `focus`, `ray_pulled` |
 | The size distance over `(1 − K⁻²)/2` never bends up, for each amount of matter. This tests the growth with no fitted slowing | On the same premises | `LoadedLight.bends_down`; `tools/supernova_test.py` |
+| A ruler in the sky grows with it. Seen along and across, its length drops out, and the ratio is `(K² − 1)/2` with no load. Even matter raises it, up to `z = 4.8` | On the same premises, for even matter | `Ruler.scaled`, `length_drops_out`, `empty_ratio`, `matter_raises` |
 
 Slow records from ticks alone were also tried:
 
