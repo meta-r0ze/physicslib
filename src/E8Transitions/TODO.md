@@ -9,7 +9,9 @@ Nothing in the law of light blocks the rest any more. No event of records with s
 | Step | Where | Size | What it gives |
 | --- | --- | --- | --- |
 | 1. The rest of the pull of moving nodes | Item 1 | Small, next | Done for a steady motion, up to the speed `c` (`MovingPull`). Left is `c`, and that the field of a load travels as `MovingPull.Travels` says |
-| 2. The amount of matter, and its rest phase | Items 1 and 2, and PMCosmology | Large | The load. It only slows (`OneLaw.slowing_between`). A dark record of large rest phase is the one lead for a push (`KeptStep.push_bound`) |
+| 2. A dark record that moves | PMCosmology | Large | The load. It only slows (`OneLaw.slowing_between`). The quiet node is out, because it never moves (`QuietNode.no_sky`) |
+
+The sky grows by motion (account A). The other account needs a load that rises everywhere, and it stops at a factor `5.2` (`Fill.stretch_has_top`).
 
 What these steps can use: only six internal steps have events that keep the charge (`ParticleAction.ChargeMeeting`), and single vector carriers have no transverse waves (`AllAxes.no_transverse`).
 

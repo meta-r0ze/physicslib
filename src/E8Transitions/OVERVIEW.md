@@ -29,7 +29,9 @@ Most of this library belongs to one of two accounts. They are two systems (`TwoA
 | Law | `a` in proportion to time | `3H² = ρ + Λ` |
 | Modules | `Relative`, `Space`, `Spread`, `Quadratic`, `Volume`, `Observer`, `Flow`, `Ceiling` | `Growth`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Fill`, `Differences` |
 | `Λ` | Has no place | Zero for each length that E8 offers (`Ceiling.lambda_zero`) |
-| Weak point | It has no load, so nothing pulls | E8 does not supply the sites that it counts |
+| Weak point | It has no load, so nothing pulls | E8 does not supply the sites that it counts. With a kept load nothing stretches, and a stretch has the top `5.2` (`Fill.kept_share`, `stretch_has_top`) |
+
+**The sky is account A.** Light goes a fixed part of a cell for each tick, and volume counts events. Then a cell keeps its length while its load is kept. To stretch, each site has to use more and more capacity, and a full refresh ends this at `5.2`. The measured shifts go above `1000`. So account B is not the growth of the sky on E8. Its results stay correct for a factor `a` that is given.
 
 **One law holds both.** If nodes pull each other as the inverse square, a length between them obeys `3H² = ρ + Λ + 3E/x²` (`OneLaw.one_law`). `E` is what is left of the steps after the pull, and it is kept (`energy_kept`).
 
@@ -127,7 +129,7 @@ Slow records from ticks alone were also tried:
 | Rate times age is `1`, slowing is `0`, from one place | Settled for the length. A premise for the sky | `Observer.growth_rows` |
 | The unit of time does not matter | Settled | `Observer.units` |
 | For free nodes the slowing is minus the scatter over the flow | Settled | `Flow.slowing_is_scatter` |
-| Decay of records makes it speed up | Ruled out. The centres go on as before | `SlowRecord.break_up`, `centre_kept` |
+| Decay of records makes it speed up | Ruled out for groups of ticks. The centres go on as before. For waves of large rest phase see the last row | `SlowRecord.break_up`, `centre_kept` |
 | Held nodes that are set free make it speed up | Ruled out for a sky with one law. It would show as scatter | `Flow.one_law_no_slowing` |
 | Trades at a distance make it speed up | Ruled out. They keep `K` | `Ceiling.trades_keep_rate`, `Flow.no_push` |
 | New nodes make it speed up for good | Ruled out. They start one step from an old one | `Ceiling.births_no_faster` |
@@ -171,7 +173,7 @@ All of this rests on `Growth.expansion_law` or on a factor `a`. That is the case
 | Lasting loss needs more sites, but only as the logarithm of time | `Region.decay_adds_sites`, `logarithmic_loss` |
 | Small differences grow with `a` in the matter era, and freeze after it | `Differences.difference_growth`, `grows_with_size`, `frozen` |
 | Flat slices, a load and a clock that never stops allow no smooth smallest size | `Smallest.no_turn`, `stopped_turn` |
-| Empty space has the factor `1`. A load changes it | `Fill.empty_unit`, `load_sets_length` |
+| Empty space has the factor `1`. A load changes it, by `5.2` at most | `Fill.empty_unit`, `load_sets_length`, `stretch_has_top` |
 
 ### 8. How can a seed open? — On a premise
 
@@ -232,7 +234,7 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | Of the 22 ticks two stand still in space, eight go `√3/2` of a hop, twelve go one hop | `TickSpeeds.speeds` |
 | A node at rest needs two of the six spacetime ticks | `RestTicks.rest_ways` |
 | Nodes in step have no distinction in their tick | `TickCount.in_step` |
-| One tick stands still and is at a right angle to all of spacetime. Light on the spacetime D₄ passes it with no change on either side. No other tick has this. If each reflection is allowed it turns quarks into leptons. A meeting that is blind to the local frames keeps the charge, and then matter passes it with no event too. So it is a candidate for a dark record | `QuietNode.quiet_tick`, `light_passes`, `only_quiet`; `ParticleAction.DarkStep.quiet_changes`, `ParticleAction.ChargeMeeting.quiet_passes` |
+| One tick stands still and is at a right angle to all of spacetime. Light on the spacetime D₄ passes it with no change on either side. No other tick has this. If each reflection is allowed it turns quarks into leptons. A meeting that is blind to the local frames keeps the charge, and then matter passes it with no event too. It keeps its place for ever, and no wave carries it. So it cannot go with a sky, and it is not the dark matter of galaxies | `QuietNode.quiet_tick`, `light_passes`, `only_quiet`; `ParticleAction.DarkStep.quiet_changes`, `ParticleAction.ChargeMeeting.quiet_passes`; `QuietNode.keeps_place`, `no_phase`, `no_sky` |
 | A rule that is the same for each half turn serves the three axes of space and never the axis of rest | `AllAxes.three_axes`, `own_axis`, `rest_stays` |
 | Single vector carriers have no transverse wave along an axis, for any mixing at a site. | `AllAxes.no_transverse` |
 | A node loads its place by the same amount at rest and in motion. Its field moves with it, and the correction for the travel time goes as `1/c²` | `MovingPull.field_moves`, `steady` |

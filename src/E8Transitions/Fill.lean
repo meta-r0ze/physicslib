@@ -12,6 +12,8 @@ A region where every site is alike has one clock factor `N` and one length facto
 * `clock_and_length`: the count fixes `N b³ = 1`. If light also moves at the free share `f`, then `b⁴ f = 1` and
   `N⁴ = f³`. `null_speed`: `N = v b` is the light cone for the speed `v`.
 * `empty_unit`: with no load `N = b = 1`. So empty space grows as more addresses come into use, and not by a stretch.
+* `kept_share`: more general, **the length of a step changes only if the free share changes.** On the links light goes a fixed part of a cell for each tick (`LinkShift.light_pace`), so a sky whose nodes keep their places and their load does not grow at all.
+* `stretch_has_top`: to stretch, the capacity in use has to rise everywhere. A site with one service left in a refresh, of `16 · 43`, is stretched by less than `5.2`. **So a sky that grows by more than this does not grow by a stretch. It grows by motion.**
 * `load_sets_length`: a loaded site has a volume between `1` and `1 + 2K/ν`, up to half load.
 * `events_are_volume`: a region has `V` events per unit of its own time, however it is divided into sites.
 
@@ -75,6 +77,27 @@ theorem empty_unit {N b ν : ℝ} (hν : ν ≠ 0) (hb : 0 < b) (count : N * b ^
   have : b ^ 4 = 1 := by rw [light] at count; linear_combination count
   have : b = 1 := (pow_eq_one_iff_of_nonneg hb.le (by norm_num)).mp this
   exact ⟨light.trans this, this⟩
+
+/-- **The same free share, the same length.** -/
+theorem kept_share {b b' f : ℝ} (hb : 0 < b) (hb' : 0 < b') (h : b ^ 4 * f = 1) (h' : b' ^ 4 * f = 1) : b = b' := by
+  have f0 : f ≠ 0 := by rintro rfl; simp at h
+  exact (pow_left_inj₀ hb.le hb'.le four_ne_zero).1 (mul_right_cancel₀ f0 (h.trans h'.symm))
+
+/-- **A stretch has a top.** The least free share is one service in a refresh. -/
+theorem stretch_has_top {b f : ℝ} (hb : 0 < b) (h : b ^ 4 * f = 1) (least : 1 ≤ f * (E8Substrate.E8Values.nu * E8Substrate.E8Values.Delta)) :
+    b ^ 4 ≤ E8Substrate.E8Values.nu * E8Substrate.E8Values.Delta ∧ b < 26 / 5 := by
+  have p : 0 < b ^ 4 := by positivity
+  have t : b ^ 4 ≤ E8Substrate.E8Values.nu * E8Substrate.E8Values.Delta := by
+    calc b ^ 4 = b ^ 4 * 1 := (mul_one _).symm
+      _ ≤ b ^ 4 * (f * (E8Substrate.E8Values.nu * E8Substrate.E8Values.Delta)) := mul_le_mul_of_nonneg_left least p.le
+      _ = _ := by rw [← mul_assoc, h, one_mul]
+  refine ⟨t, ?_⟩
+  by_contra c
+  have := pow_le_pow_left₀ (by norm_num) (not_lt.1 c) 4
+  have n : (E8Substrate.E8Values.nu : ℝ) * E8Substrate.E8Values.Delta = 688 := by simp [E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.Delta]; try norm_num
+  rw [n] at t
+  norm_num at this
+  linarith
 
 /-- **Events are volume.** `n` sites tick `1/N` times each in a unit of their own time. That is `V` events, for
 every division of the region into sites. -/

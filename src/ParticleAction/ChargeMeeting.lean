@@ -12,7 +12,7 @@ A meeting of a channel with an internal step is the reflection in the step (`Dar
 
 **With charge kept, the 18 do nothing at all.** Light on the spacetime D₄ does not see an internal step, so its charge is zero. `others_idle`: a neutral step of the 18 has no event that keeps the charge, with any channel. So **the only single internal events are the six colour exchanges.**
 
-**The quiet node.** `quiet_idle`: `stillTick` is one of the 18. So if a meeting must keep the charge, **a quiet node passes all 16 channels with no event, and light passes it too.** The bad result of `DarkStep.quiet_changes` came from a rule that is too loose. The quiet node is a candidate for a dark record again, not more: its amount, and what a pass without an event costs, are not derived.
+**The quiet node.** `quiet_idle`: `stillTick` is one of the 18. So if a meeting must keep the charge, **a quiet node passes all 16 channels with no event, and light passes it too.** The bad result of `DarkStep.quiet_changes` came from a rule that is too loose. But a quiet node never moves, so it is not the dark matter of a sky (`E8Transitions.QuietNode.no_sky`).
 
 **Is the charge kept?** Yes, if nothing depends on how the local frames are set (`E8Action.TickLight.frame_blind` for the links). `blind_keeps`: a meeting that is blind to one turn of all frames keeps the total charge. `quiet_passes`: so if the quiet node has the same charge before and after, **it leaves each channel as it is.** `no_join`: it does not join with a tick that matter hops with. It can join with ten other ticks (`QuietNode.matter_meets`). That matter never uses these is not derived.
 

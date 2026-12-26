@@ -21,7 +21,10 @@ Is there something on E8 that uses capacity, and so pulls, but that light does n
 | Light does not see it | On the premise that light is on the spacetime D₄, and that a meeting acts by the reflection in the root (`SplitRecord`) |
 | Stays, and is slow | It stands still |
 | How much of it there is | **Open** |
-| Leaves matter alone | **No.** With the places of the channels in E8 it turns quarks into leptons, and no charge fits it (`ParticleAction.DarkStep`) |
+| Leaves matter alone | Yes, if a meeting does not depend on the local frames (`ParticleAction.ChargeMeeting.quiet_passes`) |
+| Goes with the sky | **No.** `keeps_place`, `no_sky` |
+
+**It is not the dark matter of a sky.** `keeps_place`: a quiet node never leaves its place, at any tick. `no_phase`: its phase has no slope in the momentum, so it has no speed and no wave can carry it. A sky grows by motion (`Fill.stretch_has_top`), and `no_sky`: quiet nodes that follow one law have the rate zero. A record that moves leaves each quiet node behind for good (`Neighbours.link_ends`). So quiet nodes cannot stay with a galaxy. They would be a still ground that all things pass.
 
 **On the side of the particles** the 16 channels of a generation have one with no hypercharge (`E8Constants.RequirementTable`), the right partner of the neutrino. It is the partner in a light mass, so it does not serve.
 -/
@@ -53,6 +56,20 @@ theorem loud_seen : ∀ s ∈ spacetimeTicks, pairing loud s = -1 := by decide +
 
 /-- **Two of them are in step.** -/
 theorem quiet_quiet (x y : V) (n : ℕ) : (y + n • RestTicks.stillTick) - (x + n • RestTicks.stillTick) = y - x := by abel
+
+theorem keeps_place (x : V) (n : ℕ) : place (x + n • RestTicks.stillTick) = place x := by
+  have h := quiet_tick.2.1
+  ext i
+  rw [place_add, place_nsmul, h]
+  simp
+
+/-- Its phase does not depend on the momentum `k`. -/
+theorem no_phase (k : Fin 3 → ℝ) : ∑ i, k i * (place RestTicks.stillTick i : ℝ) = 0 := by rw [quiet_tick.2.1]; simp
+
+/-- **Quiet nodes do not follow a sky.** If the steps of two of them at different places obey one law, its rate is zero. -/
+theorem no_sky {x y : V} (ne : point x ≠ point y) {H : ℝ} (law : point RestTicks.stillTick - point RestTicks.stillTick = H • (point x - point y)) : H = 0 := by
+  rw [sub_self] at law
+  exact (smul_eq_zero.1 law.symm).resolve_right (sub_ne_zero.2 ne)
 
 /-- **What it can join with.** -/
 theorem matter_meets : (ticks.filter fun r => pairing RestTicks.stillTick r = -1).length = 10 ∧ (ticks.filter fun r => pairing RestTicks.stillTick r = -1 ∧ far r = 3).length = 4 ∧
