@@ -18,7 +18,7 @@ import E8Transitions.Observer
 
 **So with no slowing an astronomer reads `q₀ = 0`** (`reads_zero`), and the distance from brightness is `(K² − 1)/2` times the age, for each shift (`curve`). With `z = K − 1` this is `z + z²/2`.
 
-**Premises:** energy is phase for each unit of time. Light and the record have one law of long waves (`ParticleSubstrate.Packet.packet_shift` has the same premise). The source has no preferred direction at rest. The space is that of the nodes, with no load on the way.
+**Premises:** energy is phase for each unit of time. Light and the record have one law of long waves: `LinkShift` shows it for the links and for matter with a small rest phase. The source has no preferred direction at rest. The space is that of the nodes, with no load on the way.
 -/
 
 noncomputable section

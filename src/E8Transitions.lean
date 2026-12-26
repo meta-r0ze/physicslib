@@ -43,6 +43,7 @@ import E8Transitions.Pull
 import E8Transitions.Neighbours
 import E8Transitions.ActiveLinks
 import E8Transitions.Brightness
+import E8Transitions.LinkShift
 import E8Transitions.RareEvents
 import E8Transitions.NewNodes
 import E8Transitions.QuietNode

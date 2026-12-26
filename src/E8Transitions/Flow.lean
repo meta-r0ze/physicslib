@@ -16,6 +16,13 @@ This holds for each kind of event that keeps `K`: trades at any distance (`Ceili
 
 So nodes that held each other and were set free do speed up, but only as long as their distances do not follow one law. **A sky with one law for all distances does not speed up, unless something raises `K`.**
 This is for the whole collection. A part of it can gain squares from the rest.
+
+**Births do not push either.** An event at a place is a birth, a meeting, or a step that is not a tick. Let it keep the mean step at its place, and let the parts stand evenly around it.
+* `parts_at`: if the parts then follow one law, it gives the same step at this place as before. This holds for each number of parts and each weight.
+* `same_rate`: so if this is true at two places, **the rate of the law is the same after the events.** A sky with one law cannot get a higher rate from births, for any number of them.
+* `needs_kick`: a change of the rate needs a kick that grows with the distance. A copy of a step keeps the mean step, so it is no way out.
+
+**Premise:** the mean step at a place is kept. For meetings it is that of `Meeting`. For births it is not derived (`Reproduction.more_nodes_obey`).
 -/
 
 noncomputable section
@@ -76,5 +83,31 @@ theorem no_push {x v y w : ι → W} (h : 0 < size x) (h' : 0 < size y) (one : �
     flow y w ^ 2 * size y ≤ flow x v ^ 2 * size x := by
   have := flow_le h' w
   rwa [kept, split h v, (one_law_iff x v).2 one, add_zero] at this
+
+/-! ## Births -/
+
+/-- After an event at `p` the parts `k` have the weights `m`, stand at `p + s k`, and follow the law `c', H'`. Their mean step is the step that the old law gives at `p`, and they stand around `p`. Births, meetings and steps that are not ticks are all of this kind. -/
+theorem parts_at {κ : Type*} (S : Finset κ) {m : κ → ℝ} (hm : 0 < ∑ k ∈ S, m k) {s w : κ → W} {p c c' : W} {H H' : ℝ}
+    (law : ∀ k ∈ S, w k = c' + H' • (p + s k)) (around : ∑ k ∈ S, m k • s k = 0) (kept : ∑ k ∈ S, m k • w k = (∑ k ∈ S, m k) • (c + H • p)) :
+    c' + H' • p = c + H • p := by
+  have e : ∑ k ∈ S, m k • w k = (∑ k ∈ S, m k) • (c' + H' • p) := by
+    have : ∀ k ∈ S, m k • w k = m k • (c' + H' • p) + H' • (m k • s k) := fun k hk => by rw [law k hk]; module
+    rw [sum_congr rfl this, sum_add_distrib, ← sum_smul, ← smul_sum, around, smul_zero, add_zero]
+  exact smul_right_injective W hm.ne' (e.symm.trans kept)
+
+/-- Two places are enough: the rate of the law is the same after. -/
+theorem same_rate {p q c c' : W} (ne : p ≠ q) {H H' : ℝ} (a : c' + H' • p = c + H • p) (b : c' + H' • q = c + H • q) : H' = H ∧ c' = c := by
+  have k : (H' - H) • (p - q) = 0 := by
+    have := congrArg₂ (· - ·) a b
+    linear_combination (norm := module) this
+  have h : H' = H := by simpa [sub_eq_zero, ne] using k
+  exact ⟨h, by rw [h] at a; exact add_right_cancel a⟩
+
+/-- If the mean steps change by the kicks `e` and `f`, the change of the rate times the distance is the difference of the kicks. -/
+theorem needs_kick {p q c c' e f : W} {H H' : ℝ} (a : c' + H' • p = c + H • p + e) (b : c' + H' • q = c + H • q + f) : |H' - H| * ‖p - q‖ = ‖e - f‖ := by
+  have k : (H' - H) • (p - q) = e - f := by
+    have := congrArg₂ (· - ·) a b
+    linear_combination (norm := module) this
+  rw [← k, norm_smul, Real.norm_eq_abs]
 
 end E8Transitions.Flow

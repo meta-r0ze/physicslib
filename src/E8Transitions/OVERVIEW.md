@@ -107,6 +107,8 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Their clock is own time, to the order that is needed | On a premise: light is the wave without mass of the same Hamiltonian | `ParticleSubstrate.Packet.clock_slow`, `packet_shift` |
 | The law of tick counts | Ruled out for packets, on the same premise | `Redshift.tick_law` |
 | Brightness makes the distance look `K²` times as large, so `p = 2`. With no slowing an astronomer reads `q₀ = 0` | On the same premise, and a source that has no preferred direction at rest | `Brightness.weaker`, `spread_out`, `reads_zero` |
+| Light on the links goes `1/√3` of a hop for each tick on long waves, in every direction | Settled, at the price `1/3` | `LinkShift.light_pace` |
+| With the exact laws of light and matter an astronomer reads `q₀ = tan μ/μ − 1`, with `μ` the rest phase of the record. This is never negative, and near `0.0002` at one event for each refresh. So the law of light does not hide a speeding up | On the premises of `TickLight` and `ForwardStep.pair` | `LinkShift.link_shift`, `reads`, `never_speeds` |
 | The distance from brightness is `(K² − 1)/2` of the age | On the same premises, with no load | `Brightness.curve` |
 
 Slow records from ticks alone were also tried:
@@ -135,7 +137,7 @@ Slow records from ticks alone were also tried:
 | The cost of an arrangement pushes | Ruled out. A load is the capacity that a site uses in a tick, and this cost passes each capacity | `Pull.cost_overflows` |
 | A load pushes only with a pressure below `−ρ/3` | Settled for this law. Nothing here has it | `Pull.push_needs_tension` |
 | New nodes push | Only if they are not paid for and their number grows faster than the length. In a fixed space they only pull more | `NewNodes.pushes_iff`, `kept_never`, `unpaid_pulls` |
-| Something raises `K`, in one law for all distances | **Open** | `Space.rate_can_change` is the only lead |
+| Something raises `K`, in one law for all distances | Ruled out for births, meetings and steps that are not ticks, if the mean step at a place is kept. A kick would have to grow with the distance | `Flow.parts_at`, `same_rate`, `needs_kick` |
 
 `e8p` prints both numbers beside the measured values. The rows are not scored. The premises are in SCOPE (Cosmology).
 
@@ -228,7 +230,7 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | Of the 22 ticks two stand still in space, eight go `√3/2` of a hop, twelve go one hop | `TickSpeeds.speeds` |
 | A node at rest needs two of the six spacetime ticks | `RestTicks.rest_ways` |
 | Nodes in step have no distinction in their tick | `TickCount.in_step` |
-| One tick stands still and is at a right angle to all of spacetime. Light on the spacetime D₄ passes it with no change on either side. No other tick has this. If each reflection is allowed it turns quarks into leptons. If a meeting must keep the charge, matter passes it with no event too, so it is a candidate for a dark record | `QuietNode.quiet_tick`, `light_passes`, `only_quiet`; `ParticleAction.DarkStep.quiet_changes`, `ParticleAction.ChargeMeeting.quiet_idle` |
+| One tick stands still and is at a right angle to all of spacetime. Light on the spacetime D₄ passes it with no change on either side. No other tick has this. If each reflection is allowed it turns quarks into leptons. A meeting that is blind to the local frames keeps the charge, and then matter passes it with no event too. So it is a candidate for a dark record | `QuietNode.quiet_tick`, `light_passes`, `only_quiet`; `ParticleAction.DarkStep.quiet_changes`, `ParticleAction.ChargeMeeting.quiet_passes` |
 | A rule that is the same for each half turn serves the three axes of space and never the axis of rest | `AllAxes.three_axes`, `own_axis`, `rest_stays` |
 | Single vector carriers have no transverse wave along an axis, for any mixing at a site. | `AllAxes.no_transverse` |
 | A node loads its place by the same amount at rest and in motion. Its field moves with it, and the correction for the travel time goes as `1/c²` | `MovingPull.field_moves`, `steady` |
@@ -271,7 +273,7 @@ Candidate readings. The system is a set of nodes, and its state is their differe
 | Nodes change their steps only where they are together | 3 |
 | A carrier acts by the reflection in its own root, and gives off a copy | `SplitRecord`, `OwnTurn` |
 | A record is where its phase is stationary, and a spectral line follows its phase | 4 |
-| The field equation moves the wave, one hop for each tick | `Redshift.front`; `E8Action.TimeSign` |
+| Light and matter move by `TickLight` and `ForwardStep.pair`, at the price `1/3` | `LinkShift` |
 | All nodes start at one place | 5 |
 | Nodes pull each other as the inverse square. The static round load of `E8Action.CapacityMetric` has such a potential | `OneLaw` |
 | Volume counts events | Account B, and the gravity law of `E8Action` |

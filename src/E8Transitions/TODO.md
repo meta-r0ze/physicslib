@@ -4,29 +4,29 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md), by the same 
 
 ## The order
 
-Most of what is open here waits for one thing below: **the rule of a link, with its last premises** ([E8Action TODO](../E8Action/TODO.md), "The update of a link").
+Nothing in the law of light blocks the rest any more. Growth now waits for the load, and for the one premise that a push could still use.
 
 | Step | Where | Size | What it gives |
 | --- | --- | --- | --- |
-| 1. Why the unit of a link has its size | `E8Action`, "The update of a link" | Next | Light has its rule, the source, and the cone of matter (`E8Action.TickLight`). Its rate comes in whole units, and one unit is the coupling (`WholeRate`). Its price follows from what persists, up to a small window (`LightPrice`) |
-| 2. The rest of the pull of moving nodes | Item 1 | Small, after step 1 | Done for a steady motion, up to the speed `c` (`MovingPull`). Left is `c`, and that the field of a load travels as `MovingPull.Travels` says |
-| 3. Growth of the sky | Items 1, 2, 6, 7, and PMCosmology | Last | It needs all of the above, and the amount of matter |
+| 1. Is the mean step at a place kept? | Items 2 and 4 | Next | All results against a speeding up rest on it (`Flow.no_push`, `same_rate`). Meetings and births have it as a premise |
+| 2. The rest of the pull of moving nodes | Item 1 | Small | Done for a steady motion, up to the speed `c` (`MovingPull`). Left is `c`, and that the field of a load travels as `MovingPull.Travels` says |
+| 3. The amount of matter | Item 1, and PMCosmology | Large | The load. It only slows (`OneLaw.slowing_between`) |
 
 What the first two steps can use: only six internal steps have events that keep the charge (`ParticleAction.ChargeMeeting`), and single vector carriers have no transverse waves (`AllAxes.no_transverse`).
 
-None of the first two gives the amount of matter, a filler, or the start.
+The rows `hubble_age` and `deceleration_q0` of `e8p` compare the case with no load.
 
 ## Growth
 
 1. **How much load is there, and does it move by the static field?** Both accounts are cases of `3H² = ρ + Λ + 3E/x²` (`OneLaw.one_law`). For each length that E8 offers `Λ = 0` for good (`Ceiling.lambda_zero`). A load of nodes that move apart pulls (`Neighbours.link_ends`, `even_is_fixed`), and a closed lattice only makes this weaker (`never_pushes`).
    Left are the size of the load, the number `E` at the start, and the speed `c` of the field, which enters only as `(speed / c)²` (`MovingPull.steady`). The load needs the matter count of [PMCosmology](../PMCosmology/TODO.md).
-2. **Can something raise `K`?** The slowing of a sky with one law is zero while `K` is kept (`Flow.no_push`). Forward roots that are not ticks can change `K` (`Space.rate_can_change`), and a birth may. Find whether they raise it, and in one law for all distances. A part of the sky can also gain from the rest. A pull changes `K` too, but it only slows (`OneLaw.slowing_between`).
+2. **Can something raise `K`?** Not in one law for all distances, if the mean step at each place is kept: births, meetings and steps that are not ticks then leave the rate as it is (`Flow.same_rate`). A pull only slows (`OneLaw.slowing_between`). Left: derive that the mean step is kept, or find the event that breaks it. Such a kick has to grow with the distance (`Flow.needs_kick`).
    A filler of space would do it too. Empty cells do not give one: their cost cannot drift (`EmptyCell.no_drift`). Left are records that stay behind, and new cells.
 
 ## Light
 
-3. **One law for light and the record.** The clock of a slow record and its brightness rest on one premise: light is the wave without mass of the Hamiltonian of the record (`ParticleSubstrate.Packet.packet_shift`, `Brightness`). Show it from the update of the links, which is open in `E8Action`. At the electron the two clocks differ (`ParticleSubstrate.RecordMotion.one_tick`, `record_tick`).
-   Ready for each rule of its kind: `LinkRate.closed_surface`, `pair_surface`. Find also the speed of light on a loaded refresh (`LightShare.block_speed`), and the curve of `Brightness.curve` with a load.
+3. **Light with a load.** With no load the shift and the brightness follow from the links and from matter (`LinkShift`). The dimming `K²` still uses a source with no preferred direction at rest (`Brightness.spread_out`).
+   Find the speed of light on a loaded refresh (`LightShare.block_speed`), and `Brightness.curve` with a load. At the electron the clock of the root walk and that of the moving record differ (`ParticleSubstrate.RecordMotion.one_tick`, `record_tick`).
 
 ## Nodes
 
