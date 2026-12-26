@@ -1,4 +1,6 @@
 import HadronConstants.CompositeMasses
+import HadronAction.LightContent
+import HadronConstants.Content
 
 /-! # Catalogue specializations of the common row and the partial Λ price. -/
 
@@ -69,7 +71,7 @@ theorem lambda0_template_mev :
 
 /-- Falsification test only. The default closed neutral coefficients
 ignore line content, so applying them to uds copies every neutron
-interface term. No execution theorem requires this extrapolation.
+interface term. `kept_row` below shows that one of them has to go.
 The light singlet anchor has zero relative spin increment. -/
 theorem lambda_default_test :
     row lambda0 = CompositeMasses.neutron + strangeStep := by
@@ -81,5 +83,55 @@ theorem lambda_default_test :
     lambda0_closes, neutron_closes, hq, charged_switches.2.1, ↓reduceIte,
     lineCost, lineParts_lambda0, lineParts_neutron, Nat.cast_one, Nat.cast_zero]
   ring
+
+/-! ## Which of the neutron's jobs survive in Λ?
+
+Λ is the neutron with one light d replaced by s.
+
+| Job of the neutron | Owner | In Λ |
+| --- | --- | --- |
+| Cone hold `Δ²` | A composite that closes | Stays (`HadronForm.lambda0_closes`) |
+| Covering `−πD` | The one light `ud` pair | Stays: there is one pair in both (`one_light_pair`) |
+| Reference `−1/D` | A composite that closes, with three colours | Stays (`shared_jobs`) |
+| Position wires and Margin | A neutral whole | Stay (`shared_jobs`), on the readings of the nucleon |
+| Content `σ/2` | The second light d (`CompositeTemplate.nucleon_content`) | **Goes.** Λ has one light d, as the proton (`one_light_pair`) |
+
+**The cover does not change** (`same_cover`): s covers both orientations, as d does. So the job of the second d is still done. But s moves, and a part that moves carries its cover
+in its own line (`HadronForm.cover`; reading `CoveringAtRest`). So this work belongs to the price of s and not to the shared boundary. To keep `σ/2` too would book it twice.
+
+So everything that is left over is the price of the strange part (`kept_row`). The half-step `strangeStep` is a proposal, and `kept_mev` is the row with it. -/
+
+/-- **One light pair.** Λ and the proton have one light d, the neutron has two. Λ and the neutron have one light u. -/
+theorem one_light_pair : lightDown lambda0 = lightDown proton ∧ lightDown neutron = lightDown lambda0 + 1 ∧
+    lambda0.count (Composite.u 0) = 1 ∧ neutron.count (Composite.u 0) = 1 := by decide +kernel
+
+/-- **To replace d by s changes no cover**, on either orientation. -/
+theorem same_cover (t : Bool) : netCover lambda0 t = netCover neutron t := by
+  rw [netCover_of_no_excess lambda0_no_excess, netCover_of_no_excess neutron_no_excess]
+  simp only [coverSum, lambda0, neutron_slots, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, cover_d, cover_s]
+
+/-- The coefficients that stay: those of the neutron without the content of its second d. -/
+def kept : ProposedCoefficients := { proposed neutron with content := 0 }
+
+/-- The jobs that both share are equal, term by term. -/
+theorem shared_jobs : reference lambda0 = reference neutron ∧ covering lambda0 = covering neutron ∧ binding kept = binding (proposed neutron) := by
+  refine ⟨?_, ?_, rfl⟩ <;> simp only [reference, covering, lambda0_closes, neutron_closes]
+
+/-- **What is left is the strange part.** -/
+theorem kept_row : row lambda0 kept = CompositeMasses.neutron - (E8Substrate.E8Values.sigma : ℝ) / 2 + strangeStep := by
+  have hq : ¬ Charged lambda0 := by decide +kernel
+  rw [closed_row lambda0_closes, neutron_template]
+  simp only [template, hold, rest, boundary, shared_jobs.1, shared_jobs.2.1, binding, margin, lambda0_closes, neutron_closes, hq, charged_switches.2.1, ↓reduceIte,
+    lineCost, lineParts_lambda0, lineParts_neutron, Nat.cast_one, Nat.cast_zero, kept, proposed]
+  ring
+
+/-- The row with the proposed half-step, in MeV. -/
+theorem kept_mev : (1113.3510 : ℝ) < row lambda0 kept * CompositeMasses.me ∧ row lambda0 kept * CompositeMasses.me < 1113.3511 := by
+  rw [kept_row]
+  have hn := CompositeMasses.neutron_value
+  have hg := E8Substrate.geometricIndex_bounds
+  unfold strangeStep CompositeMasses.me E8Substrate.SIUnits.electronMassMeV
+  rw [E8Substrate.E8Values.sigma_eq]
+  constructor <;> nlinarith [hn.1, hn.2, hg.1, hg.2]
 
 end HadronConstants.HadronTemplate

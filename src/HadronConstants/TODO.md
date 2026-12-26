@@ -43,8 +43,20 @@ operation word (SCOPE). Covering and reference are cited readings (Row ledger). 
 
 ### Λ
 
-- Derive which content and binding services survive replacing a light d by s. The default
-  (`lambda_default_test`) copies every neutron service and misses by about 1 MeV.
+- **The price of the strange part.** This is all that is left. The jobs that Λ shares with the neutron are settled (`HadronTemplate.shared_jobs`, `kept_row`). The content of the
+  second light d goes, since s carries that cover in its own line (`same_cover`). The proposed half-step `(σ/2)α⁻¹ = 342.590` then misses by `2.33` MeV. The data asks for `347.153 ± 0.012`.
+  **Lead, not adopted:** `2·DΔ + π = 347.142`, which is `0.006` MeV (one error) away. `DΔ = 172` is the colour line of s (ParticleConstants `row_s`). The `2` would be the two orientations that a moving s covers (`HadronForm.cover_s`), and `π` the
+  one stream that s runs more than u (`NucleonContent.u_to_d_stream_cost`, proved there for d).
+
+  | For the lead | Against it |
+  | --- | --- |
+  | Each part is an object that is in the repo for another reason | It was found with the data in view. A sum of one such base and one such small term hits a random target in about `7` of `100` cases |
+  | | The neutron's second d has the same extra stream, and its row needs `5/2` and not `π` (Unit question, above) |
+  | | c and b do not follow it: Λ_c needs more than the c row and Λ_b less than the b row |
+
+  **Where can the `2` come from?** Not from the composite: a closed one has two cover returns and an open one has one (`HadronForm.coverReturns_card`), so the kaons would hold less and they hold more. It can come from s itself, which covers both orientations in each composite (`cover_s`, `cover_sbar`). Then the kaons hold `2` as well, and the rest of them, about `353`, has to be spin: the pair of a kaon loses credit when s replaces a light part, and that of Λ does not. `SpinFlip.kaon_eq` gives `330` for this. So the lead is not excluded, and not confirmed.
+
+  Next: derive from the update of s that its line is paid once for each orientation, with no mass put in. If this fails, drop the lead.
 
 ## 2. Spin
 

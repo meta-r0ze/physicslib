@@ -89,7 +89,7 @@ occupied, and a unit can be split out of any visit without changing its bill.
 | π⁰, π⁺ | −χσ + 1/14 | −χσ: C (PM-5 MAP intersection). 1/14: D (flip share = binding coupling, `pion_content_flip_coupling`) |
 | K⁰ | −σ + Dσ − χ·π/14 | −σ, Dσ: P. χ·π/14: D as a coupling (`strangeExchangeBinding`); K⁰-only booking not derived |
 | K⁺ | −σ + Dπ − 1/√2 − 9 | −σ, Dπ, −1/√2: P. −9: O (779c5f0f) |
-| Λ | neutron content | default copy (`lambda_default_test`) |
+| Λ | none | The neutron's `σ/2` belongs to its second light d, and Λ has one (`HadronTemplate.one_light_pair`). The cover that this d gave is carried by s in its own line (`same_cover`). The default row still copies it (`lambda_default_test`) |
 
 ### Rows against data
 
@@ -101,7 +101,8 @@ occupied, and a unit can be split out of any visit without changing its bill.
 | π⁺ | 139.570411 MeV | 139.570390(180) | +0.1σ | none beyond the PM-5 readings |
 | K⁰ | 497.61241 MeV | 497.61100(1300) | +0.1σ | line cost; content −σ, Dσ; binding booking |
 | K⁺ | 493.67624 MeV | 493.67700(1600) | −0.05σ | line cost; content −σ, Dπ, −1/√2; offset −9; binding |
-| Λ | 1114.6285 MeV | 1115.683(6) | far | line cost; all neutron services copied |
+| Λ, jobs that stay (`HadronTemplate.kept_mev`) | 1113.3510 MeV | 1115.683(6) | far | line cost. All of the miss is in the price of s |
+| Λ, default copy | 1114.6285 MeV | 1115.683(6) | far | line cost; the content of a second d that is not there |
 
 The pions use only derived terms and cited readings. The nucleons depend on three terms of size
 ≤ 0.25 (reference, Toll, Margin) and one content term each. The kaons carry five or six draft

@@ -29,8 +29,8 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 ## 1. Executions still to build
 
 - **Λ.** Closed, so it uses the cover binding (`coverBinding_coherent`) and the n-line clock
-  (`PionExecution.lineExecution`). Derive which neutron services survive replacing a light d by s
-  and its binding/service word.
+  (`PionExecution.lineExecution`). Which neutron services stay is settled (HadronConstants
+  `HadronTemplate.shared_jobs`, `kept_row`). Derive the service word of s: how often its line is paid.
 
 ## 2. Operations still to derive
 
