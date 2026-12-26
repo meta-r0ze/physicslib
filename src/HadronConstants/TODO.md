@@ -30,12 +30,14 @@ operation word (SCOPE). The proton's `−1` is solved since: it was half of a do
 
 - **The neutron's σ/2.** Find what pays it. Data fixes the number (the row matches to 1e-11), and nothing derives it.
   What it is not:
-  * Not work in ticks over all states: the proton and the neutron have the same joint routines (HadronAction `JointRoutine.nucleon_ticks`).
+  * Not work in ticks. The proton and the neutron have the same joint routines over all states (HadronAction `JointRoutine.nucleon_ticks`), and at rest their totals are forced and are mirror images (`RestTotal.nucleon_rest`).
   * Not a move inside the cone (`cone_reallocation`).
   * Not electric. Electric work makes the proton dearer, so it has the wrong sign (`ElectricSplit.proton_pays_more`), and it has the factor `α`. The row leaves room for less than `0.005 α` in the neutron.
   * Not the difference of the d and u rows less the electric work, as far as this can be seen. That difference is `4π − 8 = 4.566`, so the electric part would have to be `2.035`. A charge cloud with the radius of the proton gives `1.56` to `1.81`, by its shape. The sign and the size are right and the number is not. The colour rows are also compared only as ratios (`ReadoutScale`).
 
-  What is left: a price of d against u with no `α`, that counts the second d and not the first. Next: which total a whole at rest has (`JointRoutine`). For one direction of time p and n do not have the same ticks.
+  **It is not a term of the neutron alone.** The line of s in a whole is `strangeStep = (σ/2) · G`, and the content of the second d is `σ/2 · 1`. Both are the price of a part of the down kind in place of a u,
+  one at rest and one that moves, and both are supplied with the same half. Next: derive the half-step once, for both. The factor σ is the count of directions (`ParticleAction.MassHop.direction`), three lines of space and two directions of time. What pays a half for each is not known.
+  A lead that is not used: with the half-step, Λ still asks for `4.563 ± 0.012`, and the d and u rows differ by `4π − 8 = 4.566`. It was found with the data in view. Against it: the neutron has a d in place of a u too, and its row has `2.5` and not `4.566`.
 - **Toll legs and Margin divisors (S).** The cell and particle currencies differ
   (`reflection_exceeds_cell`; `margin_currency_iff`: equal only at provision Δ·j). They stay
   data-selected unless a composite Toll or Margin event is derived.

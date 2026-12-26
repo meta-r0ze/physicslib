@@ -10,8 +10,8 @@ import ParticleAction.QuarkRoutine
 * **No push comes from outside**, so each step keeps the total of the whole (`Joint.kept`). A state is the part of the packet in spacetime (`at4`), and the total is the sum over the parts.
 
 **1. u and d are mirror images in time** (`mirror`). Turn the time axis of u and run the step back: this is a step of d, with the same ticks. So each joint routine of the proton gives one of the neutron with the same ticks, and the reverse (`nucleon_ticks`).
-**So no count of ticks over all states can tell the proton from the neutron.** There is one condition. The mirror turns the time part of the total. A whole keeps its total, so it stays with one of them, and for one
-total with a time part the two do not have the same ticks (`tools/joint_routines.py`: `344` and `633`). If each has the total that is cheapest for it, they are equal again. Electricity does not make the difference: `ElectricSplit`.
+**So no count of ticks over all states can tell the proton from the neutron.** For one total with a time part the two do not
+have the same ticks (`tools/joint_routines.py`: `344` and `633`), and a whole keeps its total. But at rest the total is forced, and it is opposite for the two (`RestTotal.nucleon_rest`). So they are equal there too. Electricity does not make the difference: `ElectricSplit`.
 
 **2. Light quarks are even and the strange quark is odd** (`even`, `odd`). Each part of a state of u or d along an axis is even, and of s it is odd.
 
