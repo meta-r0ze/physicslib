@@ -125,7 +125,7 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 * [Three generations](src/E8Action/Generations.lean#L38): there are exactly three ways to pair the lattice's classes (reading a pair as a generation is ours).
 * [No strong CP violation](src/E8Constants/ThetaBarSelection.lean#L67): the vacuum with θ̄ = 0 costs strictly less than any other (given contributions from windings 0 and 1).
 
-**Feynman diagrams**
+**Quantum electrodynamics (QED / Feynman diagrams)**
 * [Charge conservation at a hop](src/E8Action/WholeRate.lean#L57) [for a general charge](src/E8Action/TickLight.lean#L51): a matter hop moves charge along its link, so Gauss's law changes by exactly the charge entering and leaving the vertex.
 * [Vertex and propagator at tree level](src/E8Action/SpinorVertex.lean#L61): the contracted photon insertion between two propagators is exactly their difference (given both propagators exist).
 * [Compton scattering](src/E8Action/Compton.lean#L45): the two tree diagrams cancel when the outgoing photon is replaced by its own momentum (given on-shell external states, invertible intermediate propagators, and the same vertex for the other photon in both diagrams).
