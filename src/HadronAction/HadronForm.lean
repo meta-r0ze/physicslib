@@ -109,8 +109,8 @@ theorem charged_switches :
 the orientations on which it closes every branch (`ParticleAction.MassHop.closingOrientations`) with `+1`; its
 conjugate runs on the `-E` branch, reversing the orientation, with `-1`. A moving quark (any other
 key) carries the whole covering in its line (FC `LightPair`, `CoveringAtRest`: no row term, but a
-cover): both orientations, `+1`, or `-1` for its conjugate. For s this is what one refresh does (`ParticleAction.StrangeLine.round`);
-no single packet has both. For c, b and t it is a definition. Leptons and bosons cover nothing. -/
+cover): both orientations, `+1`, or `-1` for its conjugate. This is a definition. For s one refresh is enough to visit both
+(`ParticleAction.StrangeLine.round`), but it is not forced, and no single packet has both. Leptons and bosons cover nothing. -/
 def cover (o : Object) (t : Bool) : ℤ :=
   match o with
   | .inl (anti, g, .inl (c, s)) =>

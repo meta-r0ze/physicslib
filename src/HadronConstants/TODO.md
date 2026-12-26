@@ -58,9 +58,11 @@ operation word (SCOPE). Covering and reference are cited readings (Row ledger). 
 
 - **The price of the strange part.** This is all that is left. The jobs that Λ shares with the neutron are settled (`HadronTemplate.shared_jobs`, `kept_row`). The content of the
   second light d goes, since s carries that cover in its own line (`same_cover`). The proposed half-step `(σ/2)α⁻¹ = 342.590` then misses by `2.33` MeV. The data asks for `347.153 ± 0.012`.
-  * **What s does is known** (`ParticleAction.StrangeLine`). In one refresh it goes from the one part of time to the other and back, `1 + 42 = 43` ticks (`round`, `round_reached`). So it covers both, and it does so once.
-  * **So its line is paid once**, `DΔ = 172`, or `171.030` with the rest of its row (`LightPair.strangeRow_bounds`). The lead `2·DΔ + π` is dropped: nothing pays the line twice.
-  * **The question is now who owns the other `176.12`.** It is not in the row of s, and it is not one of the neutron's jobs. The candidates are jobs that the whole has because one part is not at rest. The kaons have the same question, with more: they ask for about three times the row of s beyond it.
+  * **The line of s is a count on the roots.** To go through its eight states and lose none, s needs `172 = DΔ` ticks in all, and a light quark needs `43` (`ParticleAction.QuarkRoutine.strange_least`, `down`, `up`). So the line is there once, `171.030` with the rest of the row (`LightPair.strangeRow_bounds`). The lead `2·DΔ + π` is dropped.
+  * **The question is now who owns the other `176.12`.** It is not in the row of s, and it is not one of the neutron's jobs.
+  * **Part by part, neutron and Λ differ in one thing**: seven of the eight states of a light part are free to stay, and only four of those of s.
+  * Tried: the other parts wait while s is held, and each pays for this. It fails on the kaons. They have one other part and Λ has two, but they ask for more (about three times the row of s beyond it, and Λ once).
+  * Next: the joint update of the whole. Its state is one state of each part with one clock. Count the joint states that are free to stay, with the colour and spin that the whole holds, for n, Λ, π and K. This is the first count that sees the parts together.
 
 ## 2. Spin
 

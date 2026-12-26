@@ -1,7 +1,7 @@
 import ParticleAction.MassHop
 
 /-!
-# What the strange quark does in one refresh
+# What the strange quark can do in one refresh
 
 The strange quark hops between its left and its right packets, as each massive quark (`MassHop`). A step here is one hop to the right and one back, with a forward clock. The muon has the same link.
 
@@ -22,12 +22,13 @@ The strange quark hops between its left and its right packets, as each massive q
 | B to B | `0` or `43` |
 
 * `short_leaves`: **each short step from A ends at B.** So "closes" in `MassHop.closing_pattern` says that a left packet is reached, and not the same one.
-* `round`: **from A to B and back takes `43` ticks at least, and `43` is reached.** This is one refresh. So s goes through both parts of time once in each refresh.
+* `round`: **from A to B and back takes `43` ticks at least, and `43` is reached.** This is one refresh. So s can go through both parts of time in one refresh, and not in less.
 * `one_time_each`: no packet closes on both time directions.
 
-**What it means for the cover.** `HadronAction.HadronForm.cover` says that a part that moves covers both orientations of time. This was a definition. For s the reason is here: both are visited in one refresh. No single packet has both.
+**What it means for the cover.** `HadronAction.HadronForm.cover` says that a part that moves covers both orientations of time. This was a definition. For s both can be visited in one refresh. No single packet has both.
+**It is not forced.** A packet of kind B can stay, with a silent hop and the same hop back. All such ways take the same ticks in all (`QuarkRoutine.least`). So that a moving s covers both is a reading still.
 
-**What it does not give.** The two parts share one refresh, `1 + 42`. They are not two refreshes. So this gives no reason to pay the line of s, `D Δ`, twice.
+**What it does not give.** The two parts share one refresh, `1 + 42`. They are not two refreshes. So this gives no reason to pay the line of s, `D Δ`, twice. `QuarkRoutine.strange_least` gives `D Δ` once for all eight packets together.
 -/
 
 namespace ParticleAction.StrangeLine
