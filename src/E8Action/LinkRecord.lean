@@ -14,7 +14,9 @@ A link sends a message from one node to the next. So its pillars are those of a 
 | Toll | Overhead | A price for each use | Supplied: `g` |
 | Margin | Link margin | Two messages differ by a least amount | **Missing.** Two rates can be as near as you like |
 
-**Capacity, Map and Margin are one gap: the link has no codebook.** E8 has one to offer: messages are whole steps of the lattice, two of them differ by at least one minimum, and a finite cost allows a finite number.
+**This table is for a phase and a rate that are real numbers. `WholeRate` has the table with all six:** the partner of the phase is a whole number of units, so the three gaps are closed there.
+
+**Capacity, Map and Margin are one gap here: the link has no codebook.** E8 has one to offer: messages are whole steps of the lattice, two of them differ by at least one minimum, and a finite cost allows a finite number.
 
 **With this codebook the rule with a rate is dead.** `whole_price`: if whole messages stay whole, the price `g` is a whole number. `no_whole_rule`: so either `g = 0`, and the links do not act on one another, or a field runs away. **Codebook and Governor exclude each other for this rule, at each price.**
 

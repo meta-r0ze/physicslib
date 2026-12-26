@@ -12,7 +12,7 @@ E8 is fixed. A world either comes back or spreads past every bound, and nothing 
 | --- | --- | --- | --- |
 | **The spread in space**, 3 directions | Yes | One hop for each tick, so in proportion to time | Closed (`Ceiling.births_no_faster`) |
 | **The hidden spread**, 3 directions | Yes | In proportion to time | Closed for each record that keeps its generation at each tick (`WaysToGrow.label_ticks`, `one_hidden`). Single nodes can do it |
-| Totals: nodes, volume, cost, history | Yes, only with the spread | A power of the time | The top is closed (`WaysToGrow.totals`). Matter is paid with phase, so its number has a top (`KeptStep.few_records`). The event is open: item 1 |
+| Totals: nodes, volume, cost, history | Yes, only with the spread | A power of the time | The top is closed (`WaysToGrow.totals`). New matter comes in pairs, by the hop on a link (`PairBirth`), and is paid with phase, so its number has a top (`KeptStep.few_records`) |
 | What is read at one address: load, length of a cell, rest phase | For a time | A fixed ratio (`WaysToGrow.reading_top`) | Closed for the length of a cell (`Fill.stretch_has_top`) and for the common rest phase (`RestScale.never_smaller`, `no_drift`) |
 | How fast the spread goes | It can change | One hop for each tick | A load slows it, by `1/2` at most (`OneLaw.slowing_between`). Events leave it, or speed it up once (`KeptStep.same_kinds`, `only_once`). The size of the load is open: item 2 |
 
@@ -22,7 +22,7 @@ E8 is fixed. A world either comes back or spreads past every bound, and nothing 
 
 ## Open rows, in this order
 
-1. **The event that makes a new record.** This is the Protocol of a birth, the one open pillar of that set (OVERVIEW, The six pillars). The root event copies inside one address (`Reproduction.root_writes`), and channels of one site can part (`E8Action.SiteSeparation`). The hop of a charge writes on its link, so it already acts on two places (`E8Action.TickLight.hop`). Derive an event that takes one record to two. Growth of distance does not need this.
+1. **How often is a pair made?** The event is known (`PairBirth`), and all six pillars of a birth are in place on their premises. Left: that the lower waves are all taken, the chance for each tick from the links in whole units (`E8Action.WholeRate`), and that the chance to meet again is at most one over the volume.
 2. **How much load is there?** Both accounts are cases of `3H² = ρ + Λ + 3E/x²` (`OneLaw.one_law`). The field of a load in motion goes with the speed of light on the links, if ripples are as in `E8Action.LinearGravity.null_waves` (`MovingPull.steady_light`). Left are the size of the load and the number `E` at the start. The load needs the matter count of [PMCosmology](../PMCosmology/TODO.md). Dark matter is a question about what E8 can hold and belongs there.
 3. **Weak points of the closed rows.** (a) A record whose generation comes back only after some ticks. (b) That one event is one radian at all times (`RestScale`). (c) The phases of links in whole units, for `WaysToGrow`. (d) How a record of many lines adds its weights, and if an event can change a total by a whole turn (`KeptStep.kept_turn`).
 

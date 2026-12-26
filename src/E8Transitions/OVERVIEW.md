@@ -223,7 +223,7 @@ A seed is one sum that comes apart into the four ticks of a tetrahedron.
 | PM asks for more nodes | Ruled out | `Birth.closed_world` |
 | PM forbids more nodes | Ruled out | `Reproduction.more_nodes_obey` |
 | A new node is linked at its birth, since it lands on a site with its links. If it is paid inside a region, nothing changes outside | Settled | `NewNodes.born_linked`, `paid_inside` |
-| An event of E8 on two addresses | **Open** | |
+| An event of E8 on two addresses | The hop on a link. It makes a pair of records, and no new carrier | `PairBirth.opens`, `two_lights` |
 
 ### 10. What happens when nodes meet? — On a premise
 
@@ -277,16 +277,16 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 
 There are two systems here: the whole that grows, and one new record. The first set, of 24 December 2026, was about new sites of the lattice. It was removed because E8 is fixed (git: `2a28737e`, removed in `f60b5be8`). These two take its place.
 
-**One new record** is a transition.
+**One new record** is a transition (`PairBirth`). The hop on a link takes a carrier from a lower wave to an upper one, and the empty place it leaves is the second record. No carrier is made and nothing is copied.
 
 | Requirement | Pillar | In the birth | Status |
 | --- | --- | --- | --- |
-| Finiteness | Capacity | A free address one step away. The site has its links already (`NewNodes.born_linked`) | Proved |
-| Finiteness | Margin | The two have to part before the birth is undone. Records with different steps do part for good (`Neighbours.link_ends`) | A reading. How soon is open |
+| Finiteness | Capacity | An empty upper wave, one step away at most (`NewNodes.born_linked`) | Proved |
+| Finiteness | Margin | The two have parted. The chance to be undone later goes to zero (`PairBirth.undone_tail`) | Proved, if a chance is at most one over the volume |
 | Conservation | Map | The totals of charge, momentum and phase stay (`KeptStep.kept_turn`, `ParticleAction.ChargeMeeting.blind_keeps`) | Proved, if the rule is the same at each place and tick |
-| Conservation | Protocol | The event that acts on two addresses | **Open** |
-| Causality | Governor | A record comes only from more phase than its own (`KeptStep.few_records`) | Proved for matter |
-| Causality | Toll | At least its rest phase, paid by the parents (`KeptStep.few_records`) | Proved for matter |
+| Conservation | Protocol | The hop on a link. If the links change, a lower wave has an upper part (`PairBirth.joins`, `opens`) | Proved, if the lower waves are taken |
+| Causality | Governor | One wave of light has nothing to spare (`PairBirth.one_light`), two have enough (`two_lights`) | Proved |
+| Causality | Toll | Two rest phases at least (`PairBirth.pair_least`). So the number of records has a top (`KeptStep.few_records`) | Proved |
 
 **The whole.** Candidate readings. The system is a set of nodes, and its state is their differences. Its Capacity is the spread (`WaysToGrow.only_spread`).
 
@@ -294,7 +294,7 @@ There are two systems here: the whole that grows, and one new record. The first 
 | --- | --- | --- | --- |
 | Finiteness | Capacity | Finitely many differences cost less than a bound (`Relative.pair`) | The least cost is 2 (`Splitting.least`) |
 | Finiteness | Margin | No reserve is needed with no disturbance (`MinimumMargin.optimalGain`) | Joined nodes are one minimum away from parting (`Splitting.minimum_whole`) |
-| Conservation | Map | Each node keeps its step (premise) | The sum of the steps is kept (premise) |
+| Conservation | Map | Each node keeps its step | The sum of the steps is kept. Both are proved for slow records (`KeptStep.same_kinds`), and are a premise for single ticks |
 | Conservation | Protocol | Different steps drift apart, which is `Pillars.decoherence` | The overlap is kept (`Meeting.kept_overlap`) |
 | Causality | Governor | A tick is a forward step (`TickCount.forward_one`) | Only an overlap of `-1` lets two join (`Meeting.fuse_iff`) |
 | Causality | Toll | One event for each tick | Falling in step costs at least one minimum (`Meeting.in_step_price`) |
