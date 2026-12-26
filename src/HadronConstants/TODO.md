@@ -26,12 +26,12 @@ that is not derived (D) or a cited reading (C).
 
 Stopped here on the lessons rule (2026-12-21): two runs in a row ended "identify it one level
 finer" (`NucleonGross`, `NucleonAllocation`). The common missing object is the sub-visit
-operation word (SCOPE). Covering and reference are cited readings (Row ledger). Open:
+operation word (SCOPE). The proton's `−1` is solved since: it was half of a double booking (`chargedReturns`). Covering and reference are cited readings (Row ledger). Open:
 
-- **Unit question.** One premise for the proton's −1 (electric refresh reuse) and the
-  neutron's σ/2 (a net change of gross work or credit; fixed-cone moves cancel,
-  `cone_reallocation`). Data fixes the answer (rows match to 1e-11); nothing derives it. Δ⁺
-  inherits it.
+- **The neutron's σ/2.** Find what pays it. Data fixes the number (the row matches to 1e-11), and nothing derives it.
+  It is not work in ticks, and so it is not in a finer list of the same ticks: the proton and the neutron have the same joint routines
+  (HadronAction `JointRoutine.nucleon_ticks`). It is not a move inside the cone (`cone_reallocation`). It must come from what the mirror
+  of time does not keep. The electric label of the parts is one such thing.
 - **Toll legs and Margin divisors (S).** The cell and particle currencies differ
   (`reflection_exceeds_cell`; `margin_currency_iff`: equal only at provision Δ·j). They stay
   data-selected unless a composite Toll or Margin event is derived.
@@ -62,7 +62,8 @@ operation word (SCOPE). Covering and reference are cited readings (Row ledger). 
   * **The question is now who owns the other `176.12`.** It is not in the row of s, and it is not one of the neutron's jobs.
   * **Part by part, neutron and Λ differ in one thing**: seven of the eight states of a light part are free to stay, and only four of those of s.
   * Tried: the other parts wait while s is held, and each pays for this. It fails on the kaons. They have one other part and Λ has two, but they ask for more (about three times the row of s beyond it, and Λ once).
-  * Next: the joint update of the whole. Its state is one state of each part with one clock. Count the joint states that are free to stay, with the colour and spin that the whole holds, for n, Λ, π and K. This is the first count that sees the parts together.
+  * The parts together (HadronAction `JointRoutine`): light quarks are even and s is odd. So the total of a pion can be zero, and that of a kaon never (`pion_zero`, `kaon_not_zero`). The total of Λ is odd and that of the neutron is even.
+  * Next: what a whole pays for a total that can not close, first for the kaon.
 
 ## 2. Spin
 

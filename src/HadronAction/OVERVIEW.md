@@ -25,7 +25,8 @@ Open work is in [TODO](TODO.md).
 | `NucleonGross` | assembled stationary book, owner-local updates, cone timing and integral-price obstruction | service decomposition of a line visit |
 | `NucleonAllocation` | lower bound on every occupied line, electric split, refresh-scale u→d feasibility and cancellation | incremental service prices |
 | `NucleonOperations` | conditional reference and cover funding, binding headroom, line updates and debt, support coverage, registration and relative orientation | actual service word, baseline reuse, displacement and error model |
-| `NucleonContent` | u→d closing orientation and boundary-stream increment (`runStreams_cards`, `u_to_d_stream_increment_card`, `u_to_d_stream_cost` = `π`); rest-slot gain 2→4; `π ≠ (σ+χ)/2` (`stream_price_ne_half_support`) | identifying the nucleon's symbolic stream bill with the boundary price `π`; a PM-5 half-support allocation if the stored `(σ+χ)/2` content is retained |
+| `JointRoutine` | The parts on one clock with the total kept. u and d are mirror images in time, so no count of ticks tells p from n (`mirror`, `nucleon_ticks`). A pion can have the total zero and a kaon can not (`pion_zero`, `kaon_not_zero`) | the price of a total that can not close; what tells n from p, since ticks do not |
+| `NucleonContent` | u→d closing orientation and boundary-stream increment (`runStreams_cards`, `u_to_d_stream_increment_card`, `u_to_d_stream_cost` = `π`); rest-slot gain 2→4 | identifying the nucleon's symbolic stream bill with the boundary price `π`; a PM-5 half-support allocation if the stored `(σ+χ)/2` content is retained |
 
 The execution exposes switches and cover returns. The prices for the hold,
 line parts and covering live in [CompositeTemplate](../HadronConstants/CompositeTemplate.lean).

@@ -45,7 +45,7 @@ has zero demand. HadronAction `NucleonInterface.slot_linked` induces the rest cl
 `HandoffUpdate.closed` is a split-weight identity, not the missing six-pillar instance.
 
 The boundary row's charged part is `CompositeTemplate.chargedReturns` (one electron unit per
-valid colour return: proton 1) plus the charge load. An earlier reading (n − p as one more `d`
+valid colour return of an open whole; a closed one pays it in its hold) plus the charge load. An earlier reading (n − p as one more `d`
 of `D` less a proton self-energy `(σ − χ)/χ`) was replaced by it and deleted (git history).
 -/
 

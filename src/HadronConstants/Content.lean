@@ -36,66 +36,34 @@ theorem pion_content (f : Fin ChannelShares.quarkChannels → ℝ)
     show Fintype.card (Fin chi × Fin sigma) = chi * sigma by decide +kernel]
   norm_num [proposed, pion0_open, pionPlus_open, lineParts_pion0, lineParts_pionPlus]
 
-/-- The closed zero-line slope is conditional on PM-5's bare totals.
-The proton has no residual in that total after binding. Charging its
-single return separately therefore subtracts one from content.
+/-- **The second light d of the neutron has the content `σ/2`, and the proton has none.** PM-5 gives
+the bare totals, so `σ/2` is conditional on them.
 
-This is not derived from the owned u→d operation: the only operation identified and priced by
+It is not derived from the owned u→d operation: the only operation identified and priced by
 the library that changes when one light `u` becomes a light `d` is the extra closing time
-orientation/owned boundary stream, priced `π` per refresh (`HadronAction.NucleonContent.u_to_d_stream_cost`),
-not half of the seven-element support (`stream_price_ne_half_support`). The charge return is
-booked separately below in `boundary`; no owned operation has price `1/2` per support element. -/
+orientation/owned boundary stream, priced `π` per refresh (`HadronAction.NucleonContent.u_to_d_stream_cost`).
+It is not a cost in ticks: the proton and the neutron have the same (`HadronAction.JointRoutine.nucleon_ticks`). -/
 theorem nucleon_content :
     (proposed neutron).content - (proposed proton).content =
-      ((lightDown neutron : ℝ) - lightDown proton) * ((sigma : ℝ) + chi) / 2 ∧
-    (proposed proton).content + chargedReturns proton = 0 := by
+      ((lightDown neutron : ℝ) - lightDown proton) * (sigma : ℝ) / 2 ∧
+    (proposed proton).content = 0 := by
   obtain ⟨_, _, _, _, hp, hn, _⟩ := lightDown_catalogue
   norm_num [proposed, neutron_closes, proton_closes, charged_switches.1,
-    charged_switches.2.1, hp, hn, chargedReturns_proton, sigma, chi]
+    charged_switches.2.1, hp, hn]
 
-/-- The proton/neutron boundary difference separates the stored content difference from the
-charged-return term and the removed proton charge load; those are not extra-light-d content. -/
+/-- The boundary difference of the two nucleons: the content of the second light d, and the proton's charge load. -/
 theorem nucleon_boundary_diff_decomp :
     boundary Composite.neutron (proposed Composite.neutron) -
         boundary Composite.proton (proposed Composite.proton) =
-      ((proposed Composite.neutron).content - (proposed Composite.proton).content) -
-        chargedReturns Composite.proton +
-        ((E8Substrate.E8Values.D : ℝ) + 1 / E8Substrate.E8Values.D) *
-          E8Constants.Values.alpha := by
+      (sigma : ℝ) / 2 + ((D : ℝ) + 1 / D) * E8Constants.Values.alpha := by
   simp [boundary, proposed, neutron_closes, proton_closes, charged_switches.1,
     charged_switches.2.1, chargedReturns_proton]
   ring
 
-/-- The stored half-support content `(σ+χ)/2` differs from the owned extra-stream price `π`. -/
-theorem nucleon_content_perLightD_ne_stream_price :
-    ((E8Substrate.E8Values.sigma : ℝ) + E8Substrate.E8Values.chi) / 2 ≠ Real.pi :=
-  (HadronAction.NucleonContent.stream_price_ne_half_support).symm
-
-/-- **The closed cover does not own the proton's single charged colour return.** The cover's
-valid returns are the two orientation reads (`closed_cover_returns`), whereas the proton's
-colour-blind electric reading has one valid colour return (`chargedReturns_proton`). The named
-closed-cover terms are `covering = -πD` and `reference = -1/D`; neither is the `-1` content
-offset. The cover word/held reading acts on port orientation, not on a colour state, and the
-charged return is an interface operation (`ElectricReader.total_charge_not_partwise`). -/
-theorem proton_cover_not_charged_return :
-    (HadronAction.HadronForm.coverReturns HadronSubstrate.Composite.proton).card = 2 ∧
-      chargedReturns HadronSubstrate.Composite.proton = 1 ∧
-      covering HadronSubstrate.Composite.proton ≠ -1 ∧
-      reference HadronSubstrate.Composite.proton ≠ -1 := by
-  refine ⟨?_, chargedReturns_proton, ?_, ?_⟩
-  · exact HadronAction.HadronForm.closed_cover_returns HadronAction.HadronForm.proton_closes
-  · intro h
-    have hc : covering HadronSubstrate.Composite.proton = -(Real.pi * (4 : ℝ)) := by
-      simp [covering, HadronAction.HadronForm.proton_closes,
-        E8Substrate.E8Values.D_eq]
-    rw [hc] at h
-    nlinarith [Real.pi_gt_d20]
-  · intro h
-    have hr : reference HadronSubstrate.Composite.proton = -(1 / (4 : ℝ)) := by
-      simp [reference, HadronAction.HadronForm.proton_closes, Units.inverseD,
-        E8Substrate.E8Values.D_eq]
-    rw [hr] at h
-    norm_num at h
+/-- The content `σ/2` differs from the price `π` of the owned extra stream. -/
+theorem half_config_ne_stream_price : (sigma : ℝ) / 2 ≠ Real.pi := by
+  rw [E8Substrate.E8Values.sigma_eq]
+  linarith [Real.pi_gt_three]
 
 open ParticleConstants.BoundaryCredits E8Substrate.ProtocolToll in
 /-- PM-5's boundary-distributed lift gives one domain per boundary
@@ -279,18 +247,6 @@ theorem kaon_content_perLightD_eq :
 theorem pion_content_perLightD :
     (proposed pion0).content - (proposed pionPlus).content = 0 := by
   simp [proposed, pion0_open, pionPlus_open, lineParts_pion0, lineParts_pionPlus]
-
-/-- The nucleon content difference per extra light d is `(σ + χ)/2`; this reads the supplied
-content coefficients, while the owned u→d operation prices the extra closing stream at `π`. -/
-theorem nucleon_content_perLightD :
-    (proposed neutron).content - (proposed proton).content =
-      ((E8Substrate.E8Values.sigma : ℝ) + E8Substrate.E8Values.chi) / 2 := by
-  obtain ⟨_, _, _, _, hp, hn, _⟩ := lightDown_catalogue
-  have h := nucleon_content.1
-  have hd : (lightDown neutron : ℝ) - lightDown proton = 1 := by
-    rw [hp, hn]; norm_num
-  rw [hd] at h
-  simpa [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq] using h
 
 /-- The common hold + strange-step term of both kaon rows (`(χ + σ)` cells). -/
 noncomputable def kaonSharedHold : ℝ :=

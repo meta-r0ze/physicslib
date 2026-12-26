@@ -40,7 +40,7 @@ Status key: **D** derived in Lean; **C** cited PM reading; **P** paper draft (pr
 | Reference −1/D | closed | −0.25 | C | Same reading as the particle Rule-1 credit (SCOPE: one shared cell booked once across D rows; `SingletReference`). `reference_funding` gives one event shared by D claims; locating it needs the sub-visit operation word (SCOPE) |
 | Toll legs × `tollTerm` | p: σ, n: σ−χ | 5.9e-5, 3.6e-5 | S | position and charged boundary wires (`nucleon_binding_legs`). The cover word does not select these registrations |
 | Margin `marginTerm`/divisor | p: χ, n: 1 | −1.5e-6, −2.9e-6 | S | `closed_coverage` verifies support under the cutoff. Independent repair domains open |
-| Charged returns | p 1, π⁺ 9, K⁺ 9 | | D | `held_return_counts` (C) on `validReturns`. Interface electric hold. Singlet has no extra colour landing |
+| Charged returns | π⁺ 9, K⁺ 9 | | D | `held_return_counts` (C) on `validReturns`. Interface electric hold. A closed whole has paid its one return in its hold |
 | Charge load | p: −(D+1/D)α; open: −(σ−χ)α/χ | −0.031, −0.011 | C | Outlet update and incremental price open |
 
 ### Nucleon operations still required by the ledger
@@ -48,8 +48,7 @@ Status key: **D** derived in Lean; **C** cited PM reading; **P** paper draft (pr
 | Named premise | What the local execution must establish |
 |---|---|
 | Cone occupation | Gross amount derived for stationary realizations (`gross_hold`). Identify the service inside each priced mode visit and the work shared with the marker. |
-| Electric refresh reuse | Identify the proton's one held electric return with the very same paid update in the gross baseline to fund −1. The colour projection alone loses the information needed to check this. |
-| Neutron content allocation | Exhibit net work σ/2 outside the fixed-cone redistribution. The stored content difference 7/2 includes the proton offset. |
+| Neutron content allocation | Exhibit net work σ/2 outside the fixed-cone redistribution. It is not work in ticks (`JointRoutine.nucleon_ticks`). |
 | Reference funding | Exhibit the already paid interface visit and a transitive action on its four claimants. |
 | Cover reuse | Show that the two independent double-stream payments occur in the gross inventory and are replaced by existing steps. |
 | Wire registration and repair domains | Identify which wire landings incur the sampled cell Toll. Independently identify the repaired records sharing the Margin credit. |
@@ -83,7 +82,7 @@ occupied, and a unit can be split out of any visit without changing its bill.
 
 | Composite | Content | Status |
 |---|---|---|
-| p | −1 | O: unowned offset added in 779c5f0f; the closed cover does **not** own this return — cover returns 2 orientations (`closed_cover_returns`), charged return is 1 (`chargedReturns_proton`), and the cover/reference prices `−πD`, `−1/D` are not `−1` (`proton_cover_not_charged_return`). `no_whole_offset` and `cover_existence` give zero extra unit. Reuse of a paid electric visit open |
+| p | none | The one return of the singlet is work of the interface, and the hold of a closed whole has paid it (`chargedReturns`). The row had `+1` for this return and `−1` with no owner; both are removed |
 | n | σ/2 = 2.5 | P (PM-5). Extra d owns a boundary stream at π if retained. `NucleonSpin.orientation_bill` gives π for a shared visit or 2π for distinct visits per refresh. The visit identity and net saving remain open |
 | π⁰ | Two-cell upkeep inside the hold | `MesonLines.pion0_link_shortfall` excludes the direct binding eigenphase as its price, even granting both part budgets. `PionExecution.link_price_free` permits any per-refresh bill between zero and 2·upkeep when that budget is supplied, even for a faithful nine-colour trace. `pion0_colour_overrun` excludes an additional unit per non-refresh landing as the upkeep. The same nine keys index the charged reading. Only a distinct electric comparison can carry an additional price. `pion0_inventory_embedding_excluded` rules out the direct binding preparation under the inventory hypothesis. The row and conditional identity stand. |
 | π⁰, π⁺ | −χσ + 1/14 | −χσ: C (PM-5 MAP intersection). 1/14: D (flip share = binding coupling, `pion_content_flip_coupling`) |
@@ -95,8 +94,8 @@ occupied, and a unit can be split out of any visit without changing its bill.
 
 | Composite | Row | Data | Pull | Terms not D or C |
 |---|---|---|---|---|
-| p | 1836.152673444 | 1836.152673426(32) | +0.6σ | Toll legs, Margin divisor (S); content −1 (unit question) |
-| n | 1838.683662050 | 1838.683662000(740) | +0.1σ | Toll legs, Margin divisor (S); content σ/2 (unit question) |
+| p | 1836.152673444 | 1836.152673426(32) | +0.6σ | Toll legs, Margin divisor (S) |
+| n | 1838.683662050 | 1838.683662000(740) | +0.1σ | Toll legs, Margin divisor (S); content σ/2 |
 | π⁰ | 134.97701 MeV | 134.97680(50) | +0.4σ | none beyond the PM-5 readings |
 | π⁺ | 139.570411 MeV | 139.570390(180) | +0.1σ | none beyond the PM-5 readings |
 | K⁰ | 497.61241 MeV | 497.61100(1300) | +0.1σ | line cost; content −σ, Dσ; binding booking |
@@ -107,19 +106,6 @@ occupied, and a unit can be split out of any visit without changing its bill.
 The pions use only derived terms and cited readings. The nucleons depend on three terms of size
 ≤ 0.25 (reference, Toll, Margin) and one content term each. The kaons carry five or six draft
 terms, so their agreement with data is not yet a test.
-
-**Proton charged-return cover check (2026-12-20).** `HadronForm.closed_cover_returns` gives the
-closed cover two valid returns (the two time orientations); the proton's colour-blind electric
-reading has one valid colour return (`PairSubRecord.baryonColours_card`,
-`chargedReturns_proton`). `coverReturns`/`heldReading` is the orientation reading and
-`cover_word`/`coverBinding` acts on the port streams, not on the colour singlet. The template's
-cover terms are `covering = −πD` and `reference = −1/D`, neither `−1`
-(`proton_cover_not_charged_return`), and `ElectricReader.total_charge_not_partwise` places the
-charged return on the interface. So the closed cover does not own the proton's one return; the
-`−1` content offset remains unowned. The narrowest missing premise is a PM price for the
-reference-only colour-singlet return: either it is zero-priced/not billed as a charged return,
-or a named owned operation carries a `−1` credit. Removing the offset under the existing
-`+1` interface rule would raise the proton row by `+1 m_e`; no value changed.
 
 ## Spin: an unresolved joint record
 
@@ -200,18 +186,13 @@ transmission. The ratio six still assumes common transmission and the banked all
 
 For the kaons, `kaon0_content_binding_coupling` identifies the `−χ·halfTurnShare` term with the derived strange-exchange coupling (`HadronAction.KaonExecution.strangeExchangeBinding`, `halfTurnShare = π/14 = CKM.s12`). `kaonPlus_interface_per_refresh_eq` bills K⁺'s line at the same nine charged returns less the loop load; `kaonPlusChargedTotal_lt_kaonPlusOverhead_refresh` proves that line alone is below `kaonPlusOverhead`, and `kaonPlus_charged_line_only_insufficient` proves a charged-only line cannot carry K⁺'s row with seven part lines within π. `kaon_content_owner_decomp` splits the kaon content difference into `D(σ−π)+1/√2` (`kaonContentResidual`), the charged-return term, and `−χ·J.re`.
 
-**Kaon review result.** `KaonExecution.kaon_held_valid_returns` derives that K⁺'s held orientation and s̄ direction-register readings do not separate colour states, so the valid colour returns remain 9 and the charged term is unchanged. `kaon_content_eq_shared_add`, `kaon_rebooked_boundary_diff` and the change theorems re-book both rows with the shared binding and charge load and prove the consistent rows would shift K⁰/K⁺ rest by `kaon_rebooked_boundary0_change > 0` and `kaon_rebooked_boundaryPlus_change > 0` (old K⁰ 14.5512 → new 16.6810, old K⁺ 6.8483 → new 8.5403; masses unchanged in the committed definitions because the value change is not committed). `kaon_content_perLightD_eq`, `pion_content_perLightD` and `nucleon_content_perLightD` give per-extra-light-d values 0, 3.5 and ≈17.141; no single rule is forced. The unconstrained proposed coefficients are `Dπ`, `−1/√2`, `Dσ`, `−σ`.
+**Kaon review result.** `KaonExecution.kaon_held_valid_returns` derives that K⁺'s held orientation and s̄ direction-register readings do not separate colour states, so the valid colour returns remain 9 and the charged term is unchanged. `kaon_content_eq_shared_add`, `kaon_rebooked_boundary_diff` and the change theorems re-book both rows with the shared binding and charge load and prove the consistent rows would shift K⁰/K⁺ rest by `kaon_rebooked_boundary0_change > 0` and `kaon_rebooked_boundaryPlus_change > 0` (old K⁰ 14.5512 → new 16.6810, old K⁺ 6.8483 → new 8.5403; masses unchanged in the committed definitions because the value change is not committed). `kaon_content_perLightD_eq`, `pion_content_perLightD` and `nucleon_content` give per-extra-light-d values ≈17.141, 0 and 2.5; no single rule is forced. The unconstrained proposed coefficients are `Dπ`, `−1/√2`, `Dσ`, `−σ`.
 
-`nucleon_content` reads `(σ+χ)/2` per extra d from the stored coefficients in the zero-line
-pair; PM-5 assigns σ/2 to n and no extra net content to p, and removing the booked proton return
-fixes −1. The owned-operation check is in HadronAction `NucleonContent`: u→d adds one closing
-time orientation / boundary stream (`u_to_d_stream_increment_card`), priced `π` per refresh by
-the boundary walk (`u_to_d_stream_cost`), not half of the seven-element support; rest slots 2→4
-have no per-slot priced operation, and the charge return/load are separately booked
-(`nucleon_boundary_diff_decomp`). Since `π ≠ (σ+χ)/2` (`stream_price_ne_half_support`) and
-`unitEventCost` gives no `1/2` per-support price, the stored slope remains conditional. The
-narrow premise is a PM-5 allocation of half of the seven support executions to the extra closing
-orientation. Extending that slope to closed line-bearing records is unproved.
+`nucleon_content`: the second light d of the neutron has the content `σ/2`, and the proton has none. PM-5 gives this;
+no operation is found for it yet. The operation that is found is one more boundary stream, at `π` per refresh
+(HadronAction `NucleonContent.u_to_d_stream_cost`), and `σ/2` is not `π` (`half_config_ne_stream_price`).
+It is not a cost in ticks: each joint routine of the proton gives one of the neutron with the same ticks
+(HadronAction `JointRoutine.nucleon_ticks`).
 
 **Kaon u→d split result (2026-12-20).** `HadronAction.KaonExecution.KaonIndex = Fin χ ⊕ Fin σ`
 splits the seven line parts into χ = 2 constituent lines and σ = 5 s̄ register lines
@@ -249,7 +230,7 @@ pair rule (Λ −0.15%, Σ −0.41%, Σ* +0.21%, Ξ +1.11%, Δ +1.42%). `Coleman
 one-body plus pairwise rule passes the Coleman–Glashow test, so that test cannot choose among them.
 
 **What is per-hadron.** The meson content terms (−χσ, the chiral leak, −σ, Dσ, Dπ, −1/√2, the
-kaon's −9 offset), the proton content −1, the neutron content σ/2 and the nucleon Margin divisor.
+kaon's −9 offset), the neutron content σ/2 and the nucleon Margin divisor.
 The charged term and binding legs use shared readings. The remaining workload assumptions are listed in TODO §1.
 
 ## Template identities and preserved values

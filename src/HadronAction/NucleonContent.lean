@@ -11,10 +11,7 @@ streams (`ParticleConstants.LightPair.runStreams`, `down_runs_every_stream`), th
 exactly one more stream than the `u`.
 
 That extra stream is priced by the boundary walk at `BoundaryInterface.streamPrice = π` per
-refresh. It is not half of the seven-element interface support: `BoundaryInterface.interfaceSupport`
-has the odd cardinality `σ + χ = 7`, and `Localization.unitEventCost` prices one coordinate
-execution at one event, so no operation in the library has price `1/2` per support element. The
-nucleon refresh inventory (`NucleonInventory.core`) also carries its stream prices as free
+refresh. The nucleon refresh inventory (`NucleonInventory.core`) also carries its stream prices as free
 nonnegative symbols, so identifying that stream with the boundary price `π` is an additional
 reading. This module records the owned operation difference and its price for the nucleon only;
 the content coefficient in `CompositeTemplate.proposed` is not changed here.
@@ -67,13 +64,5 @@ priced in the nucleon refresh inventory. -/
 theorem rest_slot_gain :
     restSlots 1 = 4 ∧ restSlots 0 = 2 := by
   exact restSlots_eq.symm
-
-/-- The derived extra-stream price is `π`, which is not `(σ + χ)/2 = 7/2`. -/
-theorem stream_price_ne_half_support :
-    Real.pi ≠ ((E8Substrate.E8Values.sigma : ℝ) + E8Substrate.E8Values.chi) / 2 := by
-  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq]
-  have hp : Real.pi < (3.5 : ℝ) := by linarith [Real.pi_lt_d20]
-  norm_num at hp ⊢
-  linarith
 
 end HadronAction.NucleonContent

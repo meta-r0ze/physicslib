@@ -50,13 +50,12 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 - **Nucleon items below (parked 2026-12-21, lessons rule).** They need the sub-visit
   operation word (SCOPE): the local operations inside one stationary mode visit
   (`NucleonGross.fractional_visit`, `owner_obstruction`). Work them after that object exists.
-- **Neutron content.** The extra orientation costs `π`, not `2π`: the boundary step
+- **Neutron content.** No count of ticks gives it (`JointRoutine.nucleon_ticks`). The extra orientation costs `π`, not `2π`: the boundary step
   (`WallRestPhase.step`) reads position and direction and no spin, so both spin inputs share one phase
   (`ExchangePhase.spin_blind_phase`). Still open: which visit carries it, and the changed gross work or
   saving beyond the fixed cone that produces a net price.
 - **Nucleon service assignment.** Determine the u,d phases and the line, tick and
   state update for electric refresh, outlet load, wire flux, colour, repairs and pair spin.
-  Identify the gross paid event reused by the proton electric hold, if any.
 - **Held pair.** Identify the two ports, trusted target, disturbance, repair carrier and
   tolerance. A single coherent port cannot hold an absolute orientation.
 

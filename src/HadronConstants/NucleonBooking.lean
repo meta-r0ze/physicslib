@@ -18,8 +18,8 @@ theorem boundary_requirements :
       (proposed proton).chargeLoad * E8Constants.Values.alpha ∧
     boundary neutron (proposed neutron) = (sigma : ℝ)/2 := by
   constructor
-  · simp only [boundary, charged_switches.1, ↓reduceIte, ← add_assoc,
-      nucleon_content.2, zero_add]
+  · simp only [boundary, charged_switches.1, ↓reduceIte,
+      nucleon_content.2, chargedReturns_proton, zero_add]
   · simp [boundary, proposed, neutron_closes, charged_switches.2.1]
 
 /-- On the calibrated stationary realization the actual owner accounts

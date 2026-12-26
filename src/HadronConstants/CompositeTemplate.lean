@@ -70,7 +70,7 @@ The nucleon (Toll legs, Margin divisor) pairs (5,2) and (3,1) were selected by m
 def proposed (x : Composite) : ProposedCoefficients :=
   if Closes x then
     if Charged x then
-      { tollLegs := sigma, marginDivisor := chi, content := -1, chargeLoad := -((D : ℝ) + 1 / D) }
+      { tollLegs := sigma, marginDivisor := chi, chargeLoad := -((D : ℝ) + 1 / D) }
     else
       { tollLegs := (sigma : ℤ) - chi, marginDivisor := 1, content := (sigma : ℝ) / 2 }
   else
@@ -92,17 +92,20 @@ def binding (p : ProposedCoefficients) : ℝ :=
 /-- **The charged term**: one electron unit per valid colour return of a charged whole's
 electric reading. The reading is colour-blind, so every held colour state is a valid return
 (`PairSubRecord.held_on_all_colours`), and a held reading is paid once per valid return
-(ParticleConstants `MassHop.held_return_counts`, from `StateIdentity`). Closed (three quarks):
-`PairSubRecord.baryonColourStates = 1`; open (q q̄): `quarkAntiquarkPairStates = 9`.
-The closed cover's own valid returns are two orientations (`HadronForm.closed_cover_returns`),
-not this single colour return; its template prices (`covering = -πD`, `reference = -1/D`) do not
-contain the `-1` content offset (`proton_cover_not_charged_return`). -/
+(ParticleConstants `MassHop.held_return_counts`, from `StateIdentity`). Open (q q̄):
+`quarkAntiquarkPairStates = 9`.
+
+**A closed whole pays no return on top of its hold.** It has one (`PairSubRecord.baryonColourStates`).
+The return is an operation of the interface (`ElectricReader.total_charge_not_partwise`), and the hold
+of a closed whole is the work of all its owners in one refresh, the interface with them
+(`gross_hold`, `Gross.per_tick`). So this one is paid already. The hold of an open whole is two cells
+and not the work of a refresh, so there the returns are paid. -/
 def chargedReturns (x : Composite) : ℝ :=
-  if Closes x then (E8Action.PairSubRecord.baryonColourStates : ℝ)
+  if Closes x then 0
   else (E8Action.PairSubRecord.quarkAntiquarkPairStates : ℝ)
 
-theorem chargedReturns_proton : chargedReturns Composite.proton = 1 := by
-  simp [chargedReturns, proton_closes, E8Action.PairSubRecord.baryonColourStates_eq]
+theorem chargedReturns_proton : chargedReturns Composite.proton = 0 := by
+  simp [chargedReturns, proton_closes]
 
 theorem chargedReturns_pionPlus : chargedReturns Composite.pionPlus = 9 := by
   simp [chargedReturns, pionPlus_open, E8Action.PairSubRecord.quarkAntiquarkPairStates_eq]
