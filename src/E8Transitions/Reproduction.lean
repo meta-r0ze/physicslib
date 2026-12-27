@@ -31,7 +31,7 @@ and that premise is about nodes that meet. For a birth it is not derived.
 | Part | What it asks | Status |
 | --- | --- | --- |
 | Provision | a new address, one minimum | who pays is open |
-| Activation | a forward tick of its own | a stored tick (`Birth.free_birth`), or a birth that does not keep the sum. Not derived |
+| Activation | a forward tick of its own | a stored tick (`Birth.rest_splits`), or a birth that does not keep the sum. Not derived |
 | Setup of what is common | `known_setup` | possible with changes of single cells |
 | Copy of what is not common | a cell that reads two, across two nodes | open |
 | Independent persistence | its own relation to a reference | not built |

@@ -3,11 +3,13 @@ import E8Transitions.Neighbours
 /-!
 # A new node: its links, its pull, and what it does to the growth
 
+This asks what a new node would do. It shows no event that makes one.
+
 **Its links.** Links belong to sites. A new node is one step from an old one, so it lands on a site that has its links already.
 * `born_linked`: at its birth it is within one hop of the old node. If its step in space is another one, this link ends (`Neighbours.nodes_part`).
 
 **Its pull.** It pulls as each node, from its site.
-* `paid_inside`: if the birth is paid by what is in the region, the source inside is the same, and nothing changes outside. `Birth.free_birth` is of this kind: a stored tick is used up.
+* `paid_inside`: if the birth is paid by what is in the region, the source inside is the same, and nothing changes outside. `Birth.rest_splits` is of this kind: a stored tick is used up.
 * `unpaid_pulls`: if it is not, there is more load, and the pull on a length is stronger. **So more nodes slow the growth of the distances.**
 
 **Can births push?** In the law of a measure that changes (`Growth`), a load whose total grows has a pressure below zero (`TwoAccounts.ledger_law`). Let the total go as the length to the power `k`.

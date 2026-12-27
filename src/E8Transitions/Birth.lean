@@ -6,6 +6,8 @@ import E8Transitions.SplitRecord
 /-!
 # Can one node become two?
 
+**What is counted here.** A node is a message with a forward tick, in a list. No execution is built for it. So `number_kept`, `clocks_le` and `rest_splits` are about sums of steps, and `native_cannot_copy` is about cells. Whether something persists by itself is asked in `Division`.
+
 **The smallest thing that persists.** In both readings here it is a relation. A record at rest needs its reference: with the hop between the two walls removed its Protocol fails (`E8Action.RestProtocol.restRecord`, `restProtocol_needs_hop`, `nonzero_energy_both_walls`). And if states are
 differences, one node alone has one state only (`PersistenceMechanics.Replication.alone`).
 
@@ -15,7 +17,7 @@ differences, one node alone has one state only (`PersistenceMechanics.Replicatio
 * `number_kept`: if ticks go in and ticks come out with the same sum, their number is kept. So one node does not become two.
 * `clocks_le`: messages with the sum `x` give at most `count · x` nodes with a clock. This number is kept, so there is no growth without end from one message.
   Both rest on a kept sum. It is the premise of `Meeting`, for nodes that meet. PM does not ask for it when the number of nodes changes (`Reproduction.more_nodes_obey`).
-* `free_birth`: the message `rest` counts two ticks. It can become two nodes with one tick each, at no cost. This is the one way to more nodes that is open, and it uses up a stored tick.
+* `rest_splits`: the message `rest` counts two ticks. It is the sum of two messages with one tick each, at no cost. This is a way to write it, and no event is shown that does it. If one does, it uses up a stored tick.
 
 **The copy that E8 allows.** `copy_by_meeting`: a node with the tick `r` meets a node with the tick `p`, and they overlap by `1`. Out come two nodes with the tick `r` and a remainder `p − r`. The sum is kept. The remainder takes no tick, and with it the old step `p` can be read back. It costs one minimum.
 So **the Map is copied onto a node that is already there**. There are two nodes before and two after. `blank_stays`: an empty message is not written. (Premise of `SplitRecord`: a message that is met gives off a copy.)
@@ -74,8 +76,8 @@ theorem clocks_le (L : List V) (h : ∀ r ∈ L, 1 ≤ pairing r count) : (L.len
     have := h a List.mem_cons_self
     rw [List.map_cons, List.sum_cons, List.length_cons]; push_cast; linarith
 
-/-- **A free birth**: `rest` counts two ticks and becomes two nodes that go to opposite sides. -/
-theorem free_birth : ∃ a b : V, a ∈ ticks ∧ b ∈ ticks ∧ a + b = RestTicks.rest ∧ place a = -place b ∧ place a ≠ 0 ∧ pairing RestTicks.rest count = 2 ∧
+/-- **`rest` counts two ticks and is the sum of two that go to opposite sides**, with no cost left over. -/
+theorem rest_splits : ∃ a b : V, a ∈ ticks ∧ b ∈ ticks ∧ a + b = RestTicks.rest ∧ place a = -place b ∧ place a ≠ 0 ∧ pairing RestTicks.rest count = 2 ∧
     pairing a a + pairing b b = pairing RestTicks.rest RestTicks.rest := by
   have w : ∃ a ∈ ticks, ∃ b ∈ ticks, a + b = RestTicks.rest ∧ place a = -place b ∧ place a ≠ 0 ∧ pairing RestTicks.rest count = 2 ∧
     pairing a a + pairing b b = pairing RestTicks.rest RestTicks.rest := by decide +kernel

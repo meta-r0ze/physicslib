@@ -2,9 +2,20 @@
 
 What was tried and what came out is in the [OVERVIEW](OVERVIEW.md). Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
 
-**The question is: in which ways can E8 grow?** Not: which way fits the sky. Data comes in once, at the end, and may not choose between readings.
+**The question is: what makes a persisting node of E8 form, divide, bind or decay?** The growth of the whole is a consequence, and its open work is below. Data comes in once, at the end, and may not choose between readings.
 
-## All the ways
+## Transitions of nodes
+
+What is known is in [What a transition is](OVERVIEW.md#what-a-transition-is). In the order in which they depend on each other:
+
+1. **When is a reading a node?** `AdmittedExecution` takes the reading and the pair of its Protocol from outside (`Division.definition_counts_nothing`). Say what makes them belong to the update. A first form: the record is a state that only turns its phase under the update, and its pair are two parts of this state that the update couples. `restRecord` is of this form. Then the number of nodes is a number of the update.
+2. **A division with two whole outputs.** The native machine parts a line from its reference and never its two lines (`Division.live_alone_none`, `lines_never_part`). Look at the wall record: can an existing update take one state on the two walls of one site to states on two sites that each have both walls (`ParticleSubstrate.TwoSiteHandoff`, `E8Action.Execution.HandoffUpdate`)?
+3. **Binding.** Two nodes with one common part that changes are one record (`Population.shared`). Find a whole of this kind among the existing composites, with a level that its parts do not have.
+4. **Decay.** In a finite closed world nothing ends for good (`Region.fixed_no_decay`). A decay hands weight to fresh room. Say what the fresh room is on E8, and who owns the rest (`Population.fusion`).
+
+Not before 1: a population law for nodes, and rates.
+
+## Consequence: all the ways to grow
 
 E8 is fixed. A world either comes back or spreads past every bound, and nothing grows without end unless the spread does (`WaysToGrow.back_or_spread`, `only_spread`). So this table is complete, on the premise that an address has finitely many contents. Without the premise there is a third form, a cost at one address without a top (`WaysToGrow.three_forms`).
 

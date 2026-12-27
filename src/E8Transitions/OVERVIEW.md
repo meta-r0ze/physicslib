@@ -18,6 +18,62 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 | Nodes | What is at an address and takes a step at each tick | A node keeps its step until it meets another. The distance between two nodes changes if their steps differ in space |
 | Records | Waves and groups on top of the nodes. Mass is here | Yes, smoothly. They drift at a mean speed |
 
+## What a transition is
+
+**Four counts, and none gives the next** (`Division`).
+
+| | What it is | Can its number change in a closed world? |
+| --- | --- | --- |
+| Occupied cells | Full carrier labels | No (`E8Action.NativeCarrierState.occupation_preserved`) |
+| Occupied sites | Sites with a full cell | Yes, up to the number of cells (`Division.sites_le_cells`, `E8Action.SiteSeparation.separates`) |
+| Separate records | Readings that follow their own rule and do not limit each other | No, if nothing is lost (`PersistenceMechanics.Population.same_number`). At most `2ᵏ ≤ C(8V, N)` for `N` full cells on `V` sites (`Division.records_room`) |
+| Persisting nodes | `AdmittedExecution` with `Persists` | **Open.** The definition takes the reading from outside, so it fits each update, also an empty one (`Division.definition_counts_nothing`) |
+
+**The node.** The one that is worked out is `E8Action.Execution.RestProtocol.restRecord`:
+
+| What | Its owner |
+| --- | --- |
+| What occupies it | An amplitude on the two walls of one site |
+| What makes it one record | It is one state that only turns its phase |
+| Capacity | One line, `π` of phase for each tick |
+| Margin | The cell of its site |
+| Map | The phase, held to a reference |
+| Protocol | One component of each wall, coupled by the hop. Without the hop it fails (`restProtocol_needs_hop`) |
+| Governor | The norm, which the update keeps |
+| Toll | One tick |
+| What makes two of them two | Separate states. A common part that changes makes them parts of one (`Population.shared`) |
+| When it ends | A pillar fails. In a closed finite world it then comes back (`Region.fixed_no_decay`, `PersistenceMechanics.DecayRoom.finite_no_law`) |
+
+**What the events do.** Before this table was made some of them were called births.
+
+| Module | Before and after | Kind |
+| --- | --- | --- |
+| `Birth.number_kept`, `clocks_le` | Lists of messages with one sum | Conservation of a sum |
+| `Birth.rest_splits`, `Split` | One message, and two with its sum | A way to write it. No event |
+| `Birth.native_cannot_copy` | Values in cells | Conservation of cells |
+| `Birth.copy_by_meeting`, `SplitRecord` | Two messages, and two with a rest. Or a third one that comes out changed | A change of what a message holds, on the premise of a meeting |
+| `Reproduction.root_writes` | One address, and the same address | A write inside one node |
+| `NewNodes` | What a new node would do | No event |
+| `PairBirth` | One set of occupied waves, and another | A change in the spectrum, with the carriers kept |
+| `Opening`, `OwnRoute`, `CoherentOpening` | Four channels at one site, and at four sites | A change of occupied sites, with the cells kept |
+| `ClosedStart`, `Spread`, `Meeting.never_in_step` | A fixed number of nodes | Motion. No birth |
+| `Meeting.fuse_iff` | Two steps, and one with their sum | A way to write it. No event |
+| `Division.smallest` | One site with a live and a record channel, and two sites with one each | A record parted from its reference. Neither half has a pair for Protocol (`live_alone_none`) |
+
+**So no module of this library shows a node that becomes two nodes, or one that ends for good, in a closed world.** What is shown is how carriers, waves and places change.
+
+**The way back.** If two records become one and nothing is lost, a rest has to hold what is missing (`Population.fusion`). A division is this event backwards, and it uses up the rest.
+
+| What seems to end | What it is |
+| --- | --- |
+| A cell gets empty | Its content is in another cell |
+| A record can no longer be found at its place | It is read somewhere else. Its number is the same |
+| Its reference is parted from it | Protocol fails (`Division.live_alone_none`) |
+| Two become one | A rest holds the difference |
+| It decays | It gives weight to fresh room, one slot for each tick (`E8Action.Execution.HandoffUpdate`). With finite room it comes back. What lasts needs a loss (`PersistenceMechanics.Capture.lasting_needs_loss`) |
+
+**More nodes, or more distance?** `Spread` and `OneLaw` need a fixed number of nodes and no birth. `WaysToGrow` bounds the total of anything at addresses by the spread. More records need more room, and the update makes none. So the growth of the distances says nothing on the number of nodes, and the other way round.
+
 ## What the modules are
 
 No result here on growth, shift, brightness or rulers imports a model of a charge on links. Those models are in E8Action.
@@ -26,7 +82,7 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 | --- | --- |
 | PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
-| Limits of the native machine | `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
+| Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |
 | Loads and pushes, on the field law | `Pull`, `Neighbours`, `NewNodes`, `Horizon`, `MovingPull` |
 | What does not grow, or need not | `Still`, `ClosedStart.small_world`, `WaysToGrow.needs_finite` |
@@ -235,7 +291,7 @@ A seed is one sum that comes apart into the four ticks of a tetrahedron.
 | One tick becomes two | Ruled out, if the sum is kept | `Birth.one_stays_one`, `number_kept` |
 | The machine copies from one cell to another | Ruled out | `Birth.native_cannot_copy` |
 | The root event copies inside one address, at no cost | Settled | `Reproduction.root_writes` |
-| A stored tick is used up: `rest` becomes two nodes, once, at no cost | Settled | `Birth.free_birth`, `RestTicks.rest_tips` |
+| `rest` is the sum of two ticks that go to opposite sides, at no cost. No event is shown that parts them | Settled | `Birth.rest_splits`, `RestTicks.rest_tips` |
 | PM asks for more nodes | Ruled out | `Birth.closed_world` |
 | PM forbids more nodes | Ruled out | `Reproduction.more_nodes_obey` |
 | A new node is linked at its birth, since it lands on a site with its links. If it is paid inside a region, nothing changes outside | Settled | `NewNodes.born_linked`, `paid_inside` |
@@ -301,15 +357,15 @@ These were closed and nothing uses them. The proofs are in git at `371d6d5a`.
 | Root message | A step of the least cost. A tick is one that moves the clock by one |
 | Channel, cell | One register `X × C` of the reference machine |
 | Held record | An `AdmittedExecution`: a state, an update and a reading with six pillars |
-| Persisting node | A held record with its reference |
+| Persisting node | A held record with its reference, read from its own update. See [What a transition is](#what-a-transition-is) |
 | `I`, `J`, `K` | Over all pairs: the squared distances, the trend, the squared relative steps |
 | `H`, `q₀` | `a'/a` and `−a a''/a'²`. Units `8πG = 1` |
 
 ## The six pillars
 
-There are two systems here: the whole that grows, and one new record. The first set, of 24 December 2026, was about new sites of the lattice. It was removed because E8 is fixed (git: `2a28737e`, removed in `f60b5be8`). These two take its place.
+There are two systems here: the whole that grows, and one new pair of occupied waves. The first set, of 24 December 2026, was about new sites of the lattice. It was removed because E8 is fixed (git: `2a28737e`, removed in `f60b5be8`). These two take its place.
 
-**One new record** is a transition (`PairBirth`). The hop on a link takes a carrier from a lower wave to an upper one, and the empty place it leaves is the second record. No carrier is made and nothing is copied.
+**A pair of occupied waves** is made by a transition (`PairBirth`). The hop on a link takes a carrier from a lower wave to an upper one, and the empty place it leaves is the second. That each of them persists by itself is not shown. No carrier is made and nothing is copied.
 
 | Requirement | Pillar | In the birth | Status |
 | --- | --- | --- | --- |
