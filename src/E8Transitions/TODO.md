@@ -6,7 +6,9 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md). Repo-wide na
 
 ## All the ways
 
-E8 is fixed. A world either comes back or spreads past every bound, and nothing grows without end unless the spread does (`WaysToGrow.back_or_spread`, `only_spread`). So this table is complete, on the premise that an address has finitely many contents. **For charges and their links this premise fails** (`PortWorld.no_finite_code`): in a closed world the numbers on the links are one more thing that can grow.
+E8 is fixed. A world either comes back or spreads past every bound, and nothing grows without end unless the spread does (`WaysToGrow.back_or_spread`, `only_spread`). So this table is complete, on the premise that an address has finitely many contents. **For charges and their links this premise fails** (`PortWorld.no_finite_code`): in a closed world the numbers on the links are one more thing that can grow. The corrected list is `PortPrice.three_forms`.
+
+**What of the results on the sky needs a top on the cost at an address** (`PortPrice.with_top`): that only the spread has no top (`WaysToGrow.back_or_spread`, `only_spread`), that a reading at one address has a top (`few_readings`, `reading_top`), and what is built on them: that a clock has a slowest rate, so that a push does not last for good (`Horizon.no_floor`). **What does not need it:** the top of a stretch (`Fill.stretch_has_top`, from the services of a refresh), the speed of the spread (`reach`, `Ceiling.births_no_faster`), no push (`Horizon.no_even_push`), the law of the growth and its curve (`OneLaw`, `LoadCurve`), the hidden directions, the phase that pays for records (`KeptStep.few_records`), and the comparison with the data.
 
 | What | Can it grow? | Top | Status |
 | --- | --- | --- | --- |
@@ -14,7 +16,7 @@ E8 is fixed. A world either comes back or spreads past every bound, and nothing 
 | **The hidden spread**, 3 directions | Yes | In proportion to time | Closed for each record that keeps its generation at each tick (`WaysToGrow.label_ticks`, `one_hidden`). Single nodes can do it |
 | Totals: nodes, volume, cost, history | Yes, only with the spread | A power of the time | The top is closed (`WaysToGrow.totals`). New matter comes in pairs, by the hop on a link (`PairBirth`), and is paid with phase, so its number has a top (`KeptStep.few_records`) |
 | What is read at one address: load, length of a cell, rest phase | For a time | A fixed ratio (`WaysToGrow.reading_top`) | Closed for the length of a cell (`Fill.stretch_has_top`) and for the common rest phase (`RestScale.never_smaller`, `no_drift`) |
-| The numbers on the links of a closed world, by a charge that goes round | Yes, for a coin that does not mix | None found | Open for a coin that mixes, with the price of the links (`PortWorld.straight_grows`, `range_leaks`) |
+| The even flux on the links of a closed world, by a charge that goes round | Yes, for the straight coin, as the square of the time in the price | None in the rule. A capacity that pays for the links would give one | Open for coins that mix. By number a large mass angle holds it (`PortPrice`). It is no stretch and no push, so it does not enter the growth below |
 | How fast the spread goes | It can fall, or rise once | One hop for each tick | A load slows it, by `1/2` at most (`OneLaw.slowing_between`). Events leave it, or speed it up once (`KeptStep.same_kinds`, `only_once`). The amount is a part of the start (`LoadCurve.any_load`) |
 
 **Forced or allowed?** Allowed. A small world that comes back obeys PM (`ClosedStart.small_world`).

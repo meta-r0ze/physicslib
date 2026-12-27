@@ -35,7 +35,7 @@ By a numerical count one start fills `2, 6, 12, 25, 36, 56, 80, 117` addresses a
 
 **What PM adds.** An update that merges no states comes back to the start or never repeats (`PersistenceMechanics.Growth.repeat_or_grow`). It does not say which (`ClosedStart.small_world`). So growth is allowed and not forced.
 
-**Premises:** finitely many contents at an address, and one blank. **A charge with its links has no such contents:** the number on a link has no bound, and in a closed world it can grow while nothing spreads (`PortWorld.straight_grows`). The phases of waves are real numbers and not such contents. For them this holds after they are written in whole units: with a budget for each tick a link has finitely many numbers (`E8Action.WholeRate.few`). The state is then an amplitude on worlds. `amplitude_spread`: each mean over such worlds is bounded as long as their spread is. `only_spread` is for a world with an edge. `few_readings` needs no edge.
+**Premises:** finitely many contents at an address, and one blank. **A charge with its links has no such contents:** the number on a link has no bound, and in a closed world it can grow while nothing spreads (`PortWorld.straight_grows`). `PortPrice.three_forms` is the list without this premise: the third form is a cost at one address without a top. The phases of waves are real numbers and not such contents. For them this holds after they are written in whole units: with a budget for each tick a link has finitely many numbers (`E8Action.WholeRate.few`). The state is then an amplitude on worlds. `amplitude_spread`: each mean over such worlds is bounded as long as their spread is. `only_spread` is for a world with an edge. `few_readings` needs no edge.
 -/
 
 noncomputable section

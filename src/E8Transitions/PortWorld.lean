@@ -21,7 +21,7 @@ import PersistenceMechanics.Distinguishability
 **3. A closed world can grow and not spread** (`straight_grows`). Let a charge go straight on in a closed world. Each lap takes one unit off each link of its ring. `straightWorld`: this rule obeys the three requirements of PM: each budget holds finitely many states, nothing merges, each state is reached. `straight_law`: Gauss is exact. **The cost goes past each bound, with finitely many places.** This is the second form of `PersistenceMechanics.Growth.repeat_or_grow`.
 * `net_go`, `net_loop`: the sum of the units along an axis changes only by hops. The squares do not change it. So the price of the squares can not bring it back.
 * `no_finite_code`: no finite set of contents holds this history. So `WaysToGrow.back_or_spread` and `only_spread` **do not apply to a charge with its links in a closed world**. `needs_finite`: their premise can not be dropped.
-* `range_leaks`: this is not special to the straight coin. For each coin, and with any phases of a price, no range of the numbers is kept by the joint step.
+* `range_leaks`: this is not special to the straight coin. For each coin, and with any phases of a price, no range of the numbers with one top for all links is kept by the joint step. (Two states of the bounce are closed, `PortPrice.bounce_range`.)
 * `governor_reads_norm`: the amplitude has the norm one all the time, and its numbers grow by one in each tick. So a Governor that is read as the norm does not bound the links. `ShortestWave.all_held` and `squares_held` are for the field alone and say nothing here.
 
 **4. What would close it.**
@@ -29,7 +29,7 @@ import PersistenceMechanics.Distinguishability
 * Numbers that count up to `N` only. `cut_goes`: this goes with the rule for **each** `N`, and Gauss then holds up to multiples of `N`. `cut_returns`: then the world comes back. Nothing here chooses an `N`, and `WholeRate` has none.
 * `comes_near`, `readings_bounded`: with finitely many dimensions, compact is enough. The state comes back as near as one wants, and each continuous reading is bounded. With whole numbers without a bound this fails.
 
-**Not covered.** A coin that mixes, with the price of the numbers and of the squares, all together. In a world without charge moving round the numbers may stay small. No bound and no growth is proved for that rule.
+**Not covered here.** The price. `PortPrice` has it: the straight coin grows with each price, and for the other coins a finite range is out and a bounded mean is open.
 
 **Premises.** Those of `E8Action.PortRegister`.
 -/
