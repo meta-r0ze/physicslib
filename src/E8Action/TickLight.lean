@@ -12,11 +12,11 @@ import E8Action.ResponseLaw
 * `frame_blind`: a change of the local frames does not show.
 * `cost_wave`, `goes`: in every direction two waves go across, with `4 sin² (ω/2) = g · 4 Σ sin² (Kⱼ/2)`.
 
-**The price is `1/3`.**
+**The price is `1/3` or just below it.**
 * `above_runs`: from `1/3` on, the shortest wave runs away. Above it the growth is exponential.
 * `below_slow`: below `1/3` light is slower than matter without mass, at every momentum. `LightPrice.gives_off`: charged matter with the rest phase `μ` then gives off light for ever, if `3g < cos² μ`.
-* `same_cone`: **at `1/3` light has exactly the cone of matter, at every momentum and in every direction.** `LightPrice.never`: there no matter can give off light by itself, at any speed. Heavy charges alone would also allow a price a little below, down to `cos² μ / 3`.
-* At `1/3` itself the one shortest wave grows by one step for each tick. A kick at one place stays bounded in all other waves together, on a ring of any even length (`LightPrice.local_start`).
+* `same_cone`: **at `1/3` light has exactly the cone of matter, at every momentum and in every direction.** `LightPrice.never`: there no matter can give off light by itself, at any speed. It also can not a little below, down to `cos² μ / 3` for the rest phase `μ` (`ShortestWave.inside`).
+* **`1/3` itself does not hold on a closed world, for small phases.** The one shortest wave grows by one step for each tick, and one hop or one closed square of flux starts it (`ShortestWave`). All other waves together stay bounded (`LightPrice.local_start`). Below `1/3` every field on every closed world stays bounded (`ShortestWave.all_held`).
 
 **The charge.** A charge that hops takes `q` off the rate of the link that it uses (`hop`).
 * `hop_gauss`: the divergence of the rates changes by exactly the change of the charge, at each place.

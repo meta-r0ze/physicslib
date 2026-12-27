@@ -23,7 +23,7 @@ import E8Substrate.Impedance
 | Margin | One unit |
 | Protocol | The other end reads `−n` (`out`), and Gauss is kept (`kept`) |
 | Toll | One unit costs `q/2` for each tick |
-| Governor | The rule is a product of phases. Its price for squares is `g = 1/3` (`TickLight`) |
+| Governor | The rule is a product of phases, so it keeps the norm. The rates stay bounded for small phases if the price for squares is below `1/3` (`ShortestWave.all_held`). For the cosine this is not proved |
 
 `LinkRecord.no_whole_rule` stays true: a rule that takes whole numbers to whole numbers does not exist at a small price. The way out is that the state is an amplitude on the whole numbers.
 

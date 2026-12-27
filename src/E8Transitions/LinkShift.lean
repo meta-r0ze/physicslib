@@ -15,7 +15,7 @@ Let `n` be any direction in space and `t` the momentum along it. `pace` is the s
 
 **What it means.** For small `μ` this is the law of own time, so `Brightness.reads_zero` stands. With one event for each refresh, `μ = 1/43`, the change is `0.0002`. **The exact law of light does not make a sky with no push look as if it speeds up.** What is left has the wrong sign.
 
-**Premises:** those of `TickLight` and `ForwardStep.pair`, with the price `1/3`. A spectral line follows the phase of its record at its place. Nodes start at one place and keep their steps, with no load. The dimming is `K²` in the distance (`Brightness.weaker`), used here to the first order only.
+**Premises:** those of `TickLight` and `ForwardStep.pair`, with the price `1/3`. This is the upper end of the prices that hold, and it is not one of them (`E8Action.ShortestWave`). Inside the window long waves are slower by up to `μ²/2` as a part of the speed, which is of the order of the terms `μ²/3` here. So the size of `q₀` is not settled at that order, and that it is small is. A spectral line follows the phase of its record at its place. Nodes start at one place and keep their steps, with no load. The dimming is `K²` in the distance (`Brightness.weaker`), used here to the first order only.
 -/
 
 noncomputable section

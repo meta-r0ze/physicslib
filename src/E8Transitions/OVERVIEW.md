@@ -123,7 +123,7 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | The law of tick counts | Ruled out for packets, on the same premise | `Redshift.tick_law` |
 | Brightness makes the distance look `K²` times as large, so `p = 2`. With no slowing an astronomer reads `q₀ = 0` | On the same premise, and a source that has no preferred direction at rest | `Brightness.weaker`, `spread_out`, `reads_zero` |
 | Light on the links goes `1/√3` of a hop for each tick on long waves, in every direction | Settled, at the price `1/3` | `LinkShift.light_pace` |
-| With the exact laws of light and matter an astronomer reads `q₀ = tan μ/μ − 1`, with `μ` the rest phase of the record. This is never negative, and near `0.0002` at one event for each refresh. So the law of light does not hide a speeding up | On the premises of `TickLight` and `ForwardStep.pair` | `LinkShift.link_shift`, `reads`, `never_speeds` |
+| With the exact laws of light and matter an astronomer reads `q₀ = tan μ/μ − 1`, with `μ` the rest phase of the record. This is never negative at the price `1/3`, and near `0.0002` at one event for each refresh. A price just below `1/3` changes it by the same order. So the law of light does not hide a speeding up | On the premises of `TickLight` and `ForwardStep.pair` | `LinkShift.link_shift`, `reads`, `never_speeds` |
 | The distance from brightness is `(K² − 1)/2` of the age | On the same premises, with no load | `Brightness.curve` |
 | **Matter makes a far light look brighter and never fainter.** The distance from brightness is at most that of an empty sky | On the same premises. For a source before the first focal point. Proved for an even sky, and for lumps if they only bend rays together and the speed does not fall along the ray | `LoadedLight.not_fainter`, `focus`, `ray_pulled`, `of_focus` |
 | Such rays exist with no load and with each load. Each one ends: its length times the rate now is less than `1/2` | Settled | `LoadedLight.empty_ray`, `dust_ray`, `Pulled.short` |
@@ -251,7 +251,7 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | A node loads its place by the same amount at rest and in motion. Its field moves with it. The load fixes the pull at the same tick, whatever moved before | `MovingPull.field_moves`, `load_now`, `two_potentials` |
 | The pull has no wave of its own. Only the two waves across travel. A pull that travels by itself would be a third | `MovingPull.no_scalar_wave`; `E8Action.LinearGravity.null_waves` |
 | Charges of both signs cancel on a closed lattice, so the electric force does not act on the growth of the whole | `E8Action.ResponseLaw.response_source_neutral`, `Pull.even_is_flat` |
-| Light is a phase and a rate on the links that ticks use, one hop along an axis, and not on the links of space. There it has the cone of matter | `E8Action.TickLight.same_cone`, `slice_falls_behind` |
+| Light is a phase and a rate on the links that ticks use, one hop along an axis, and not on the links of space. There it has the cone of matter, at the price `1/3`, which is the end of the prices that hold (`E8Action.ShortestWave`) | `E8Action.TickLight.same_cone`, `slice_falls_behind` |
 | A split of twice the least cost is free, in 7 ways that are alike | `Splitting.free_iff`, `Split.even_split`, `split_entangled` |
 
 ## Tried and removed
@@ -317,7 +317,7 @@ There are two systems here: the whole that grows, and one new record. The first 
 | Nodes change their steps only where they are together | 3 |
 | A carrier acts by the reflection in its own root, and gives off a copy | `SplitRecord`, `OwnTurn` |
 | A record is where its phase is stationary, and a spectral line follows its phase | 4 |
-| Light and matter move by `TickLight` and `ForwardStep.pair`, at the price `1/3` | `LinkShift` |
+| Light and matter move by `TickLight` and `ForwardStep.pair`, at the price `1/3`. The prices that hold end just below it (`E8Action.ShortestWave.all_held`) | `LinkShift` |
 | All nodes start at one place | 5 |
 | Nodes pull each other as the inverse square. The static round load of `E8Action.CapacityMetric` has such a potential | `OneLaw` |
 | Volume counts events | Account B, and the gravity law of `E8Action` |

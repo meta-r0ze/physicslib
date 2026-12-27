@@ -57,6 +57,7 @@ These premises carry the rows, and each is in SCOPE:
 ## Open
 
 1. **Light on the links with a load.** `LoadedLight` takes the metric of own clocks for light. Derive it from the links: the speed of light on a loaded refresh (`LightShare.block_speed`). The dimming `K²` also uses a source with no preferred direction at rest (`Brightness.spread_out`).
+2. **The shift with a price below `1/3`.** `LinkShift.reads` uses the exact cone. The prices that hold are from `cos² μ / 3` up to `1/3` without the end (`E8Action.ShortestWave`). Redo `reads` for a price in that window. The change is of the order `μ²`, so it is far too small for the misfit above.
 
 ## Not needed for the growth
 
