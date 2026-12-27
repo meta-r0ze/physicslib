@@ -48,6 +48,7 @@ import E8Transitions.WaysToGrow
 import E8Transitions.PortWorld
 import E8Transitions.PortPrice
 import E8Transitions.PortRecord
+import E8Transitions.FiniteWorld
 import E8Transitions.RestScale
 import E8Transitions.PairBirth
 import E8Transitions.LoadCurve

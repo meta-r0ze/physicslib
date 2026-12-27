@@ -15,7 +15,7 @@ import PersistenceMechanics.RecordBounds
 | A measured number | A reading with chances. The repo has no rule for it in the joint step |
 | The price | A number of each configuration (`PortWorld.load`). It is not bounded, so a small error in the amplitude can read as any price (`RecordBounds.price_far`) |
 
-**The coins.** Conditions from strong to weak: a budget for all configurations, a bounded mean, held.
+**The coins that do not read the links.** For coins that do see `FiniteWorld`. Conditions from strong to weak: a budget for all configurations, a bounded mean, held.
 
 | Coin | A budget | A bounded mean | Held |
 | --- | --- | --- | --- |
