@@ -136,9 +136,9 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | SI units, electron mass in eV/MeV/GeV/u | E8Substrate | `SIUnits` (exports: `E8Constants.Values.electronGeV`, PMAtoms `Hydrogen.electronMassEV`) |
 | Generic dynamics, lattice gauge action, mass gap, `beta` | E8Action | `LatticeGibbs`, `GaugePriceScale`, `MassGap/` |
 | Execution: records, interfaces, transitions (pillars applied to E8 objects) | E8Action | `Execution/` (`ModeRecord`, `RestProtocol.restRecord`, `MovingRecord.lightRecord`, `CompositeExecution`, `TransitionExecution`) |
-| One-tick unitary steps: limits of one hop, twins, the step of the six forward ticks | E8Action | `OneHop`, `TwinSheets`, `ForwardStep`, `StayStep` |
+| One-tick unitary steps: limits of one hop, twins, the step of the six forward ticks | E8Action | `OneHop`, `TwinSheets`, `ForwardStep`, `StayStep`; with a field `JointStep` |
 | Tree-level Compton scattering Ward identity | E8Action | `Compton` (`comptonAmplitude`, `compton_ward`) |
-| The rule of a link, and its six pillars | E8Action | `TickLight` (light, its price and its source), `WholeRate` (whole units of the rate, size of the charge), `LightPrice` (the price from persistence), `ShortestWave` (why the price is below `1/3`), `LinkRate` (the general rule), `LinkRecord`, `TriangleTime` |
+| The rule of a link, and its six pillars | E8Action | `TickLight` (light, its price and its source), `WholeRate` (whole units of the rate, size of the charge), `LightPrice` (the price from persistence), `ShortestWave` (why the price is below `1/3`), `JointStep` (matter and links in one step), `LinkRate` (the general rule), `LinkRecord`, `TriangleTime` |
 | Which meetings keep the charge; dark steps | ParticleAction | `ChargeMeeting`, `DarkStep` |
 | Vacuum constants: couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |
 | Transfer between E8 nodes: node elimination, reference routes, wall transfer and phase, transfer rates | E8Transfer | `NodeElimination`, `ReferenceRouting`, `WallTransfer`, `WallHopPhase`, `CertainTransferRate`; modes in PersistenceMechanics `InformationTransfer` |

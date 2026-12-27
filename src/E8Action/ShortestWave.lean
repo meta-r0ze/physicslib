@@ -20,7 +20,11 @@ So `b = 0` is not kept: one hop breaks it. A closed way leaves it only if it use
 
 **3. Finite and endless worlds** (`share_fades`, `share_runs`). At one place the shortest wave has the share `1/L³`. At a fixed time it goes to zero for long rings, and on each fixed ring it grows without bound. The two limits do not commute. All other waves together stay bounded (`LightPrice.local_start`). In time and place every closed world of D₄ has such a sign (`even_worlds`), so the wave fits on each of them.
 
-**4. Below `1/3` everything holds.** `all_held`: on **each** finite world, for **each** start, the rate stays bounded for all time if `0 ≤ g < 1/3`. `inside`: and matter with the rest phase `μ` still can not give off light if `cos² μ ≤ 3 g`. **So the prices that persist are `cos² μ / 3 ≤ g < 1/3`**, with `μ` the rest phase of the lightest charge (`window_holds`). There are such prices for each `μ` with mass. The end `1/3` is not one of them, for small phases on a closed world.
+**4. Below `1/3` the field alone holds.** `all_held`, `squares_held`: on **each** finite world, for **each** start, the rate and the phases around the squares stay bounded for all time if `0 < g < 1/3`. `inside`, `inside_strict`: and a wave of matter with the rest phase `μ` can not keep phase and momentum and give off one wave of light if `cos² μ ≤ 3 g`. **So the prices that pass both tests are `cos² μ / 3 ≤ g < 1/3`**, with `μ` the rest phase of the lightest charge (`window_holds`). There are such prices for each `μ` with mass. The end `1/3` is not one of them, for small phases on a closed world.
+
+**What these two do not say.**
+* `all_held` is for small phases, for the mean field, and with no charge that moves. A charge pushes the field in each tick, and no bound is proved with it. Nor for the cosine, nor for amplitudes on whole numbers. The phases of the links are not bounded, but they are frames.
+* `inside` compares phases. It is for one wave of matter and one wave of light, both free. It says nothing of two waves of light, of a wave that is not free, or of a time too short to have one phase. And it uses the wave of the free walk, for which there is no step with a field (`JointStep`). **So it shows that one road is closed and not that a charge gives off nothing.**
 
 **5. With the cosine** (`WholeRate`). The mean field then loses `g` times the sine of the phase around a square. `turn_bounded`: a rate changes by at most `4 g` in one tick. `alone`: the shortest wave alone is a map of two numbers. Numerically (`tools/shortest_wave.py`) small starts then stay bounded, near the root of the start, and large starts do not stay small, at `1/3` or below it. No proof is given for either.
 
@@ -28,7 +32,7 @@ So `b = 0` is not kept: one hop breaks it. A closed way leaves it only if it use
 
 **What is the growth?** Of small phases: proved, and without end. Of the field with the cosine: not seen from one unit. Of the cost `q n²/2` for each tick: for small phases it grows as the square of the time, so it passes each budget (`WholeRate.few`).
 
-**6. A gap in the step of matter** (`crossing`). In `ForwardStep.walk` the parts for two different axes are not orthogonal. They cancel only because two ways around a square have the same phase. So the walk loses norm where a square has a phase, and also if each hop is written on its link. The hop of a charge on the links is therefore a step that is not yet part of a full unitary rule. The facts on hops above are about what one hop writes.
+**6. A gap in the step of matter** (`crossing`). In `ForwardStep.walk` the parts for two different axes are not orthogonal. They cancel only because two ways around a square have the same phase. So the walk loses norm where a square has a phase, and also if each hop is written on its link. The facts on hops above are about what one hop writes. `JointStep` goes on from here: no step with parts on `Spin` or on the two walls mends it, and one that holds the direction does.
 
 **Premises.** Those of `TickLight`.
 -/
@@ -489,6 +493,22 @@ theorem all_held {g : ℝ} (g0 : 0 ≤ g) (g1 : g < 1 / 3) (u : (Fin 3 × X → 
   have := LinkRate.rate_bounded (around d) g g0 (Λ := 12) (around_top d) (by linarith) u n
   rwa [show g * 12 / 4 = 3 * g by ring] at this
 
+/-- **The phases around the squares stay bounded too**, for `0 < g < 1/3`. So what is held is the rate and the squares, for small phases. The phases of the links are not: the frames are free. -/
+theorem squares_held {g : ℝ} (g0 : 0 < g) (g1 : g < 1 / 3) (u : (Fin 3 × X → ℝ) × (Fin 3 × X → ℝ)) (n : ℕ) :
+    (around d *ᵥ ((LinkRate.step (around d) g)^[n] u).1) ⬝ᵥ (around d *ᵥ ((LinkRate.step (around d) g)^[n] u).1) ≤ LinkRate.energy (around d) g u / (g * (1 - 3 * g)) := by
+  have k : LinkRate.energy (around d) g ((LinkRate.step (around d) g)^[n] u) = LinkRate.energy (around d) g u := by
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [Function.iterate_succ_apply', LinkRate.energy_kept, ih]
+  rw [le_div_iff₀ (by nlinarith), ← k]
+  set v := (LinkRate.step (around d) g)^[n] u
+  have t := around_top d v.2
+  have p : 0 ≤ (around d *ᵥ v.2 + (6 * g) • (around d *ᵥ v.1)) ⬝ᵥ (around d *ᵥ v.2 + (6 * g) • (around d *ᵥ v.1)) := by
+    rw [dotProduct]; exact sum_nonneg fun i _ => mul_self_nonneg _
+  simp only [dotProduct_add, add_dotProduct, dotProduct_smul, smul_dotProduct, smul_eq_mul, dotProduct_comm (around d *ᵥ v.2) (around d *ᵥ v.1)] at p
+  unfold LinkRate.energy
+  nlinarith
+
 end below
 
 /-- **Matter can not give off light at any price from `cos² μ / 3` on.** So the lower end of the window belongs to it. -/
@@ -504,6 +524,18 @@ theorem inside {g μ : ℝ} (low : Real.cos μ ^ 2 ≤ 3 * g) (k K : Fin 3 → �
   rw [← Real.arccos_cos w0 w1]
   refine Real.arccos_le_arccos ?_
   nlinarith [Real.sin_sq_add_cos_sq μ]
+
+/-- **Strict above the lower end**, for each wave of light with a phase in it. So phase and momentum can not both be kept, for one wave of each. -/
+theorem inside_strict {g μ : ℝ} (low : Real.cos μ ^ 2 < 3 * g) {k K : Fin 3 → ℝ} (hK : ForwardStep.mean K < 1) {ω : ℝ} (w0 : 0 ≤ ω) (w1 : ω ≤ Real.pi) (light : 4 * Real.sin (ω / 2) ^ 2 = g * size K) :
+    ForwardStep.phase μ k < ForwardStep.phase μ (k - K) + ω := by
+  refine (LightPrice.room μ k K).trans_lt (add_lt_add_right ?_ _)
+  have h (x : ℝ) : 4 * Real.sin (x / 2) ^ 2 = 2 * (1 - Real.cos x) := by rw [Real.sin_sq_eq_half_sub]; ring_nf
+  have sz : size K = 6 * (1 - ForwardStep.mean K) := by
+    have h' (x : ℝ) : Real.sin (x / 2) ^ 2 = (1 - Real.cos x) / 2 := by linarith [h x]
+    rw [size, Fin.sum_univ_three, h', h', h', ForwardStep.mean]; ring
+  rw [h, sz] at light
+  rw [← Real.arccos_cos w0 w1]
+  refine Real.arccos_lt_arccos (Real.neg_one_le_cos ω) ?_ ?_ <;> nlinarith [Real.sin_sq_add_cos_sq μ, sq_nonneg (Real.cos μ)]
 
 /-- **The window is not empty** for a charge with a rest phase: the lower end itself is below `1/3`. -/
 theorem window_holds {μ : ℝ} (hμ : Real.sin μ ≠ 0) : Real.cos μ ^ 2 / 3 < 1 / 3 := by
