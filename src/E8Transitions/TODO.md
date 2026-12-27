@@ -34,7 +34,7 @@ These premises carry the rows, and each is in SCOPE:
 
 **The growth does not fit.** There are two kinds of test.
 
-*Numbers that others fitted, with models that have dark energy* (`e8p --growth`). The slowing of the supernovae is below the range by `21` of its errors. A sky as flat as measured asks for the rate times the age `2/3` (`LoadCurve.flat_age`), and the measured value is near `0.95`.
+*Numbers that others fitted, with models that have dark energy* (`e8p --growth`). The slowing of the supernovae is below the range by `21` of its errors. This is an error of a fit with another model, and not a test of E8. A sky as flat as measured asks for the rate times the age `2/3` (`LoadCurve.flat_age`), and the measured value is near `0.95`.
 
 *The measured distances themselves* (`tools/supernova_test.py`). A lower number is a better fit.
 
@@ -43,9 +43,13 @@ These premises carry the rows, and each is in SCOPE:
 | Standard model, one free number | `1386` | `11` | `6` |
 | E8, empty sky | `1435` | `585` | `135` |
 | E8, even matter, best amount | `1435`, with no matter | `232`, with `0.20` | `135`, with no matter |
-| E8, best of every sky in which matter only pulls | `1429` | not done | not done |
+| E8, best of every sky in which matter only pulls | `1418.5` | not done | not done |
 
-* **For the supernovae the misfit is `43` to `48`, which is between `6` and `7` errors and not `21`.** Matter does not help, in any arrangement (`LoadedLight.bends_down`). A drift of the brightness of the sources with age, by about a tenth of a magnitude, would remove it. If there is such a drift is disputed.
+* **For the supernovae the standard model is better by `48` with no matter or with even matter, and by `32` for the best arrangement that is allowed.** Matter helps by `16` at most, and not enough (`LoadedLight.never_up`, `falls_after`).
+  * The best is the lowest value of the whole class: a knot at each measured shift, and each place of the widest `D`. An earlier value here, `1429`, was too high. It had `41` knots and did not let `D` fall.
+  * **How sure is it?** The root of `32` is not a number of errors, since the two are not nested. So skies were made from the best allowed curve with the measured errors, and both were fitted. The gap was as large as the measured one in none of `1000`. It lies about `6` widths from their mean. With no matter it is about `7`.
+  * **Taken alone the best curve is not a bad fit**: `1418` for `1580` numbers. The standard model is a much better one. This rests on the errors that the survey gives.
+  * A drift of the brightness of the sources with age, by about a tenth of a magnitude, would remove the gap. If there is such a drift is disputed.
 * **The ruler is the harder test, and it does not depend on what the ruler is.** The last column compares the ruler along and across at one shift. Its length drops out (`Ruler.length_drops_out`), also if it is not one length for all time. No brightness is used. With even matter E8 allows no less than `(K² − 1)/2` (`empty_ratio`, `matter_raises`). All six measured values are below this, by `1` to `8` errors.
 
 **So one of the premises above is wrong, or light in the sky does not follow the metric of own clocks.** More work on the start, on the matter or on the ruler does not help. This is where the growth stands.

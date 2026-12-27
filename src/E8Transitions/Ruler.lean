@@ -10,7 +10,7 @@ Many pairs in the sky have one same distance `L`. It is seen in two ways: across
 **What if its length is not known, or not one length for all time?** Then compare the two ways at one shift. The angle is `L / (x sinh χ)` with `L` as it was then, and the difference of the shift is `L v K / x`.
 * `length_drops_out`: their ratio does not have `L`. It is `K v sinh χ` (`ratio`), and it is zero here and grows with the shift.
 * `empty_ratio`: with no load it is `(K² − 1)/2`, with no free number.
-* `matter_raises`: **with even matter it is larger, for each amount, at each shift up to `K = 3 + 2√2`**, which is `z = 4.8`. `dust`: the curve that is used is the solution of `OneLaw` in units where `E = 1`.
+* `matter_raises`: **with even matter it is larger, for each amount, at each shift up to `K = 3 + 2√2`**, which is `z = 4.8`. `dust`: the curve that is used is the solution of `OneLaw` in units where `E = 1`. `LoadedLight.dust_ray` gives the ray on it, with the angle `2 (a − b)`, for each amount and each source after the start.
 
 **So the least that E8 allows is `(K² − 1)/2`.** This test needs no length, no brightness and no rate now. The result is in the TODO (`tools/supernova_test.py`).
 

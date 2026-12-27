@@ -125,8 +125,9 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Light on the links goes `1/√3` of a hop for each tick on long waves, in every direction | Settled, at the price `1/3` | `LinkShift.light_pace` |
 | With the exact laws of light and matter an astronomer reads `q₀ = tan μ/μ − 1`, with `μ` the rest phase of the record. This is never negative, and near `0.0002` at one event for each refresh. So the law of light does not hide a speeding up | On the premises of `TickLight` and `ForwardStep.pair` | `LinkShift.link_shift`, `reads`, `never_speeds` |
 | The distance from brightness is `(K² − 1)/2` of the age | On the same premises, with no load | `Brightness.curve` |
-| **Matter makes a far light look brighter and never fainter.** The distance from brightness is at most that of an empty sky | On the same premises. Proved for an even sky, and for lumps if they only bend rays together | `LoadedLight.not_fainter`, `focus`, `ray_pulled` |
-| The size distance over `(1 − K⁻²)/2` never bends up, for each amount of matter. This tests the growth with no fitted slowing | On the same premises | `LoadedLight.bends_down`; `tools/supernova_test.py` |
+| **Matter makes a far light look brighter and never fainter.** The distance from brightness is at most that of an empty sky | On the same premises. For a source before the first focal point. Proved for an even sky, and for lumps if they only bend rays together and the speed does not fall along the ray | `LoadedLight.not_fainter`, `focus`, `ray_pulled`, `of_focus` |
+| Such rays exist with no load and with each load. Each one ends: its length times the rate now is less than `1/2` | Settled | `LoadedLight.empty_ray`, `dust_ray`, `Pulled.short` |
+| The size distance over `(1 − K⁻²)/2` does not bend up as long as it grows, for each amount of matter. Once it has stopped to grow it does not grow again. This tests the growth with no fitted slowing | On the same premises | `LoadedLight.never_up`, `falls_after`; `tools/supernova_test.py` |
 | A ruler in the sky grows with it. Seen along and across, its length drops out, and the ratio is `(K² − 1)/2` with no load. Even matter raises it, up to `z = 4.8` | On the same premises, for even matter | `Ruler.scaled`, `length_drops_out`, `empty_ratio`, `matter_raises` |
 
 ### 5. How fast, and does it speed up? — On a premise
@@ -140,7 +141,7 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Trades at a distance make it speed up | Ruled out. They keep `K` | `Ceiling.trades_keep_rate`, `Flow.no_push` |
 | New nodes make it speed up for good | Ruled out. They start one step from an old one | `Ceiling.births_no_faster` |
 | With a load and `Λ = 0`, the slowing is between `0` and `1/2`, and it fades | On a premise: nodes pull as the inverse square | `OneLaw.slowing_between`, `slowing_fades` |
-| Then the rate times the age is between `2/3` and `1`, from one place | On the same premise | `OneLaw.age_between` |
+| Then the rate times the age is between `2/3` and `1`, from one place | On the same premise. Such growths exist for each load with `E ≥ 0`, and for no load with `E < 0` | `OneLaw.age_between`; `LoadCurve.falls_open`, `falls_flat`, `ends` |
 | The four corners of a seed keep their shape under this pull | On the same premise | `OneLaw.equal_pull`, `tetra` |
 | The cost of an arrangement pushes | Ruled out. A load is the capacity that a site uses in a tick, and this cost passes each capacity | `Pull.cost_overflows` |
 | A load pushes only with a pressure below `−ρ/3` | Settled for this law. Nothing here has it | `Pull.push_needs_tension` |

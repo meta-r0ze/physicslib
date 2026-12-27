@@ -15,7 +15,7 @@ A push is the constant `Λ > 0` of the growth law. `Ceiling` left it out because
 
 **What excludes it: the capacity of a site is finite.** In the field law a push is one amount `c` by which `K` lies below the mean of its six neighbours, the same at each empty site.
 * `push_is_even`: `ν h²` in hops. `walk`: the mean of `K` over the walks of `n` hops then grows by `c` for each hop. `no_even_push`: `K` is between `0` and `ν`, so **`c = 0`.** This is for each lattice, closed or not. `no_push_below`: also `c ≤ 0` if it lies below by at least `c` at each site. So matter that is thinner than the push everywhere does not help.
-* `push_radius`: **and on the cubic lattice a push of the rate `h` reaches no farther than `1/h`.** Within that distance of each place there must be a site where it does not hold. So a push for the sky would need full sites, or a law that fails, that near to everyone.
+* `push_radius`: **and on the cubic lattice a push of the rate `h` reaches no farther than `1/h`.** Within that distance of each place there must be a site where it does not hold. `push_reached`: the bound is reached at one hop. So a push for the sky would need full sites, or a law that fails, that near to everyone.
 * It does not matter if `K` is seen from one place or from another: the theorem holds for each centre by itself.
 * What a closed lattice does add is the mean of the load, and it never pushes (`Neighbours.never_pushes`).
 
@@ -238,5 +238,18 @@ theorem push_radius {K : ℤ → ℤ → ℤ → ℝ} {ν h : ℝ} (hν : 0 < ν
     rcases le_or_gt c 0 with n | n
     · nlinarith [mul_nonneg (neg_nonneg.2 n) (Nat.cast_nonneg (α := ℝ) M)]
     · nlinarith [mul_le_mul_of_nonneg_left hr' n.le]
+
+/-- **The bound is reached**, so such a push exists: at `M = 1` with `h = 1`, one empty site among full ones. -/
+theorem push_reached {ν : ℝ} (hν : 0 < ν) : ∃ K : ℤ → ℤ → ℤ → ℝ, (∀ x y z, 0 ≤ K x y z) ∧ (∀ x y z, K x y z ≤ ν) ∧
+    (∀ x y z : ℤ, x ^ 2 + y ^ 2 + z ^ 2 < (1 : ℕ) → K x y z + ν * 1 ^ 2 ≤ six K x y z) := by
+  refine ⟨fun x y z => if x = 0 ∧ y = 0 ∧ z = 0 then 0 else ν, fun x y z => ?_, fun x y z => ?_, fun x y z h => ?_⟩
+  · dsimp only; split_ifs <;> linarith
+  · dsimp only; split_ifs <;> linarith
+  · push_cast at h
+    have a : x = 0 := sq_eq_zero_iff.1 (by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z])
+    have b : y = 0 := sq_eq_zero_iff.1 (by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z])
+    have c : z = 0 := sq_eq_zero_iff.1 (by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z])
+    subst a b c
+    norm_num [six]; linarith
 
 end E8Transitions.Horizon
