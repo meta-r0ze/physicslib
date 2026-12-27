@@ -611,4 +611,44 @@ theorem held_iff_rooms (x : H) : Held b U x ↔ ∀ ε > 0, ∃ W : Submodule �
     exact ⟨⟨after U n y, inW n⟩, by simp [after_norm], rfl⟩
 end core
 
+/-! ## Compact in place of finite -/
+
+section compact
+variable {E : Type*} [NormedAddCommGroup E] [ProperSpace E]
+
+/-- **A register of finitely many dimensions comes back as near as one wants**, for each rule that keeps the distances. -/
+theorem comes_near (f : E → E) (iso : Isometry f) (zero : f 0 = 0) (x : E) {ε : ℝ} (hε : 0 < ε) : ∃ n, 0 < n ∧ ‖f^[n] x - x‖ < ε := by
+  have it (n : ℕ) : Isometry f^[n] := by
+    induction n with
+    | zero => exact isometry_id
+    | succ n ih => exact ih.comp iso
+  have norm (n : ℕ) : ‖f^[n] x‖ = ‖x‖ := by
+    have z : f^[n] 0 = 0 := Function.iterate_fixed zero n
+    have := (it n).dist_eq x 0
+    rwa [z, dist_zero_right, dist_zero_right] at this
+  obtain ⟨a, -, φ, mono, lim⟩ := (isCompact_closedBall (0 : E) ‖x‖).tendsto_subseq (x := fun n => f^[n] x) fun n => by simp [norm n]
+  obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.1 lim.cauchySeq ε hε
+  have h := hN (N + 1) (by omega) N le_rfl
+  have l := mono (Nat.lt_succ_self N)
+  refine ⟨φ (N + 1) - φ N, Nat.sub_pos_of_lt l, ?_⟩
+  have := (it (φ N)).dist_eq (f^[φ (N + 1) - φ N] x) x
+  rw [← Function.iterate_add_apply, Nat.add_sub_cancel' l.le] at this
+  rw [← dist_eq_norm, ← this]
+  exact h
+
+/-- **And each continuous reading of it is bounded for all time.** -/
+theorem readings_bounded (f : E → E) (iso : Isometry f) (zero : f 0 = 0) (x : E) (F : E → ℝ) (hF : Continuous F) : ∃ C, ∀ n, |F (f^[n] x)| ≤ C := by
+  obtain ⟨C, hC⟩ := (isCompact_closedBall (0 : E) ‖x‖).exists_bound_of_continuousOn hF.continuousOn
+  have it (n : ℕ) : Isometry f^[n] := by
+    induction n with
+    | zero => exact isometry_id
+    | succ n ih => exact ih.comp iso
+  refine ⟨C, fun n => hC _ ?_⟩
+  have z : f^[n] 0 = 0 := Function.iterate_fixed zero n
+  have := (it n).dist_eq x 0
+  rw [z] at this
+  rw [Metric.mem_closedBall, this, dist_zero_right]
+
+end compact
+
 end PersistenceMechanics.CoherentRecord

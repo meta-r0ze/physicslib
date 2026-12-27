@@ -71,7 +71,7 @@ theorem move_injective : Function.Injective (move (ι := ι)) := by
   subst h2
   exact Prod.ext (add_right_cancel h1) rfl
 
-theorem mirror_twice (v : V) : mirror ClockPlane.cu (mirror ClockPlane.cu v) = v := SplitRecord.flip_twice (by decide +kernel) v
+theorem mirror_twice (v : V) : mirror ClockPlane.cu (mirror ClockPlane.cu v) = v := E8Substrate.Splitting.flip_twice (by decide +kernel) v
 
 theorem turn_injective : Function.Injective (turn (ι := ι)) := by
   rintro ⟨x, c⟩ ⟨y, d⟩ h

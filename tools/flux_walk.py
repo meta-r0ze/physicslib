@@ -1,4 +1,4 @@
-"""Numerical look, not a proof: one charge, its opposite at rest, and the numbers on the links (E8Transitions.PortPrice).
+"""Numerical look, not a proof: one charge, its opposite at rest, and the numbers on the links (E8Action.PortPrice).
 
 The smallest closed world: one place. Each hop ends where it starts and writes one unit on one of three links. There are no squares, so the price of
 the numbers, exp(-i q n^2 / 2) in each tick, is the whole price, and the three numbers are the three even parts of the flux (E8Action.FluxParts).

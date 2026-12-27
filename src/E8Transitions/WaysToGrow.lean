@@ -35,7 +35,7 @@ By a numerical count one start fills `2, 6, 12, 25, 36, 56, 80, 117` addresses a
 
 **What PM adds.** An update that merges no states comes back to the start or never repeats (`PersistenceMechanics.Growth.repeat_or_grow`). It does not say which (`ClosedStart.small_world`). So growth is allowed and not forced.
 
-**Premises:** finitely many contents at an address, and one blank. **A charge with its links has no such contents:** the number on a link has no bound, and in a closed world it can grow while nothing spreads (`PortWorld.straight_grows`). `PortPrice.three_forms` is the list without this premise: the third form is a cost at one address without a top. The phases of waves are real numbers and not such contents. For them this holds after they are written in whole units: with a budget for each tick a link has finitely many numbers (`E8Action.WholeRate.few`). The state is then an amplitude on worlds. `amplitude_spread`: each mean over such worlds is bounded as long as their spread is. `only_spread` is for a world with an edge. `few_readings` needs no edge.
+**Premises:** finitely many contents at an address, and one blank. `needs_finite`: the first can not be dropped. `three_forms` is the list without it: a history comes back, or it spreads past each bound for good, or **the cost at some address passes each bound.** `with_top`: with a top on that cost the third form is out. A model that has the third form is a charge on links with no top (`E8Action.PortWorld.straight_grows`). The phases of waves are real numbers and not such contents. For them this holds after they are written in whole units: with a budget for each tick a link has finitely many numbers (`E8Action.WholeRate.few`). The state is then an amplitude on worlds. `amplitude_spread`: each mean over such worlds is bounded as long as their spread is. `only_spread` is for a world with an edge. `few_readings` needs no edge.
 -/
 
 noncomputable section
@@ -288,5 +288,42 @@ theorem same_key {r₀ : V} (h₀ : r₀ ∈ ticks) (m₀ : place r₀ ≠ 0) (a
   have := congrFun e i
   simp only [Pi.smul_apply, smul_eq_mul] at this
   omega
+
+/-! ## The list of what can grow -/
+
+/-- **Three forms, for each kind of content.** Let the contents of an address have a cost with finitely many below each budget. Then a history comes back, or it spreads past each bound for good, or the cost at some address passes each bound. -/
+theorem three_forms {A : Type*} (o : A) (κ : A → ℝ) (few : ∀ c, {a | κ a ≤ c}.Finite) (s : ℕ → V → A) :
+    (∃ i j, i < j ∧ ∃ v, s j = moved v (s i)) ∨ (∀ R, ∃ N, ∀ n, N ≤ n → ¬Within o (s n) R) ∨ ∀ C, ∃ n x, C < κ (s n x) := by
+  by_cases h : ∀ C, ∃ n x, C < κ (s n x)
+  · exact .inr (.inr h)
+  push Not at h
+  obtain ⟨C, hC⟩ := h
+  let A' := {a // κ a ≤ max C (κ o)}
+  have : Finite A' := (few _).to_subtype
+  let s' : ℕ → V → A' := fun n x => ⟨s n x, (hC n x).trans (le_max_left _ _)⟩
+  rcases back_or_spread (o := (⟨o, le_max_right _ _⟩ : A')) s' with ⟨i, j, ij, v, e⟩ | w
+  · exact .inl ⟨i, j, ij, v, funext fun x => congrArg Subtype.val (congrFun e x)⟩
+  · refine .inr (.inl fun R => ?_)
+    obtain ⟨N, hN⟩ := w R
+    refine ⟨N, fun n hn k => hN n hn ?_⟩
+    obtain ⟨c, hc⟩ := k
+    exact ⟨c, fun x hx => hc x fun q => hx (Subtype.ext q)⟩
+
+/-- **With a top on the cost at each address the old list is whole again.** -/
+theorem with_top {A : Type*} (o : A) (κ : A → ℝ) (few : ∀ c, {a | κ a ≤ c}.Finite) (s : ℕ → V → A) {C : ℝ} (top : ∀ n x, κ (s n x) ≤ C) :
+    (∃ i j, i < j ∧ ∃ v, s j = moved v (s i)) ∨ ∀ R, ∃ N, ∀ n, N ≤ n → ¬Within o (s n) R := by
+  rcases three_forms o κ few s with h | h | h
+  · exact .inl h
+  · exact .inr h
+  · obtain ⟨n, x, k⟩ := h C; exact absurd (top n x) (not_le.2 k)
+
+/-- **`back_or_spread` needs its finite contents.** One number at one address that counts the ticks does not come back and does not spread. -/
+theorem needs_finite : ∃ s : ℕ → V → ℤ, (∀ n, Within 0 (s n) 0) ∧ ∀ i j, i < j → ¬∃ v, s j = moved v (s i) := by
+  refine ⟨fun n => Pi.single 0 (n : ℤ), fun n => ⟨0, fun x hx i => ?_⟩, fun i j ij ⟨v, h⟩ => ?_⟩
+  · have : x = 0 := by by_contra k; exact hx (by simp [k])
+    simp [this]
+  · have := congrFun h 0
+    simp only [moved, zero_add, Pi.single_eq_same, Pi.single_apply] at this
+    split_ifs at this <;> omega
 
 end E8Transitions.WaysToGrow

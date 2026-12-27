@@ -64,6 +64,11 @@ still holds for carrier permutations, but it does not exclude this spin action.
 | The least change of the field, and of a hop | `FieldMoves.goes_round`, `least_is_ring`, `square_least`, `triangle_least`, `square_only`, `two_phases`, `must_write`, `one_write` | A square on the three axes, a triangle on the slice of D₄. One angle is left. A hop must write, and its own link is the least |
 | One rule for the square and the hop | `FieldMoves.square_is_kept`, `hop_is_kept`, `all_even` | All parties go over if Gauss reads the same afterwards |
 | What routing can do | `SlotMoves.tick_even`, `two_even`, `square_not_even`, `carried_not_even`, `stream_breaks`, `stream_turn` | No routing of full and empty slots, and no chain of rules for two slots, turns a square or lets a charge hop only where there is a unit |
+| One charge on links with no top, a model | `PortWorld.straight_grows`, `straight_law`, `range_leaks`, `governor_reads_norm`, `cut_goes`, `cut_returns` | It obeys PM's three requirements and Gauss, and its cost passes each bound with nothing that spreads |
+| Its cost | `PortPrice.hop_bill`, `straight_price`, `no_finite_range`, `nothing_pays`, `far_history`, `record_fails`; `tools/flux_walk.py` | With a coin that does not read the links no finite range is kept, but for the bounce. The mean is open for coins that mix |
+| What of it lasts | `PortRecord.straight_keeps_nothing`, `bounce_holds`, `price_holds`, `far_moments`, `charged_clock` | The straight coin keeps no share of a state, the bounce keeps each |
+| Links with a top, a model | `FiniteWorld.not_all_ways`, `turn_returns`, `must_turn`, `tick_norm`, `both_back`, `agrees_amplitude`, `as_units` | A charge hops in each tick, keeps Gauss and a finite range, if a shut way turns it |
+| Steps of nodes that meet | `Exchange.words_straight`, `meets_asks`, `two_alone`, `sum_kept`, `exchange_is_hop`, `shares`; `tools/exchange_levels.py` | Fixed roots never look, a meeting does. Three messages exchange a step with the sum kept |
 | The three parts of the numbers on the links | `FluxParts.parts`, `rings_iff`, `even_iff`, `three_left`, `two_places` | Gauss fixes the slope, the squares reach the rounds, and **one number for each axis is left**. The three totals say it. Only hops change it |
 | Its price | `FluxParts.least_price`, `least_reached`, `whole_price`, `price_shift` | A total `N` costs at least `N²` over the number of places, and in whole numbers at least `N`. A density costs in proportion to the world |
 | What it is not | `FluxParts.not_a_slope`, `light_blind`, `no_direction`, `alike_in_square` | It is no slope of a load, light does not see it, and it has a direction. Only a mean square can be alike in all directions |
@@ -433,7 +438,19 @@ Five questions are kept apart. **Written down:** is there such a map? **On the r
 | Coins on six ways | `PortCoin`, `JointStep` | On `Way`, not on carriers | No | Two angles are free |
 | What routing can not do | `SlotMoves` (full and empty slots), `RegisterExchange.no_program` (amplitudes) | Limits | | |
 | The least change of links | `FieldMoves` | Any links between any places | | Not forced |
-| Messages that meet | `E8Transitions.Exchange` | On addresses of nodes and not on carriers | A meeting is (`SplitRecord.record_price`) | A premise |
+| Steps of nodes that meet | `Exchange`, with `RegisterExchange.exchange` on addresses | On addresses of nodes and not on carriers | A meeting is (`E8Transitions.SplitRecord.record_price`) | A premise |
+| One charge and its links | `PortWorld` (states, straight and bounce), `PortPrice` (cost, `tickAt`), `PortRecord` (what lasts), `FiniteWorld` (links with a top) | **No** | `q n²/2`, with a premise | No |
+
+**Which of the constructions with a charge are in the machine?**
+
+| Construction | Embedding in the machine | Status |
+| --- | --- | --- |
+| One pulse for a pair, an exchange that keeps a sum | Proved, on two banks with one full slot each (`RegisterExchange`) | Written down. Not chosen |
+| `JointStep.jointAt`: the hop with its unit, one formula for each coin | None. The six ways are addresses of carriers (`PortRegister.port_carrier`), and nothing puts a charge or a number of a link there | **Candidate** |
+| `PortWorld`, `PortPrice`, `PortRecord`: links with no top | None | **Candidate.** Kept for what they exclude: no finite range (`no_finite_range`), and a cost without a top that PM allows (`straight_grows`) |
+| `FiniteLink`, `UnitStock`, `FiniteWorld`: links with a top | None. Routing does not turn a square (`SlotMoves.square_not_even`) | **Candidate.** Kept since they show that finite links and a moving charge go together |
+| `Exchange`: nodes that meet | None. It is about nodes, and the machine is about carriers | **Candidate** |
+| `ForwardStep`, the walk of the six ticks | None. The certified walk of ParticleSubstrate is another one (`WilsonRoots`, `FixedWalk`), with another speed for all directions (`OneHop.diagonal_speed`). Which is the electron's is open (ParticleSubstrate TODO) | **Candidate**, and the matter of `LightPrice` and `E8Transitions.LinkShift` |
 
 **The shortest way from a root to an exchange of two carriers.**
 

@@ -235,6 +235,11 @@ theorem halves_card (h : Hyp A) {x : Fin 8 → ℤ} (hx : B A x x = 4) : Nat.car
 /-- The reflection of the lattice in the root `r`. -/
 def flip (A : Matrix (Fin 8) (Fin 8) ℤ) (r y : Fin 8 → ℤ) : Fin 8 → ℤ := y - B A y r • r
 
+/-- A reflection done twice does nothing. -/
+theorem flip_twice {r : Fin 8 → ℤ} (hr : B A r r = 2) (y : Fin 8 → ℤ) : flip A r (flip A r y) = y := by
+  simp only [Splitting.flip, sub_eq_add_neg, B_add_left, B_neg_left, B_smul_left, hr]
+  ext i; simp; ring
+
 /-- A reflection keeps every cost and every angle. -/
 theorem flip_keeps (h : Hyp A) {r : Fin 8 → ℤ} (hr : B A r r = 2) (y z : Fin 8 → ℤ) :
     B A (flip A r y) (flip A r z) = B A y z := by

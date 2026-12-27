@@ -12,7 +12,7 @@ The numbers on the links of a closed world are taken apart, first as real number
 | --- | --- | --- | --- |
 | Slope | Gauss: the charges (`parts`: it has the same `away`) | Hops | places less one |
 | Rounds, `rings` | Nothing | Squares and hops | the rest |
-| **Even**, one number for each axis | The totals `total m j`, divided by the number of places | **Hops only** (`E8Transitions.PortWorld.net_loop`) | **three** |
+| **Even**, one number for each axis | The totals `total m j`, divided by the number of places | **Hops only** (`E8Action.PortWorld.net_loop`) | **three** |
 
 * `parts`: each flow is the sum of the three, and the squares add up. `rings_iff`: the squares reach all flows that go out of no place and have no totals, and nothing more. So **the three totals say all that Gauss and the squares leave open** (`three_left`).
 * `even_iff`: the even part is what goes out of no place and round no square.

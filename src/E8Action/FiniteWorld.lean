@@ -1,5 +1,5 @@
-import E8Transitions.PortRecord
-import E8Action.FiniteLink
+import E8Action.PortRecord
+import E8Action.UnitStock
 
 /-!
 # A world whose links have a top
@@ -35,26 +35,29 @@ All states are in one finite set. So this world has a budget, a bounded mean, an
 noncomputable section
 open Finset Matrix
 open scoped Classical
-namespace E8Transitions.FiniteWorld
-open E8Action E8Action.JointStep E8Action.PortCoin E8Action.PortRegister PortWorld PortPrice PersistenceMechanics
+namespace E8Action.FiniteWorld
+open JointStep PortCoin PortRegister PortWorld PortPrice PersistenceMechanics
 
 variable {X : Type*} [AddCommGroup X] [DecidableEq X] (d : Fin 3 → X)
 
 /-- A place and all links. -/
 abbrev Site (X : Type*) := X × (Fin 3 → X → ℤ)
 
-/-- All numbers are from `-B` to `B`. -/
-def Within (B : ℕ) (p : Site X) : Prop := ∀ j x, |p.2 j x| ≤ B
-
 /-- There is a unit to take along this way. -/
 def Open (B : ℕ) (a : Way) (p : Site X) : Prop := -(B : ℤ) < ahead d a p
 
 instance (B : ℕ) (a : Way) (p : Site X) : Decidable (Open d B a p) := inferInstanceAs (Decidable (_ < _))
 
+/-- **The same as units held at the ends** (`UnitStock`): count from `-B` up, with `2B` units on each link. -/
+theorem as_units (B : ℕ) (p : Site X) : (InRange B p.2 ↔ UnitStock.Fits (2 * B) fun j x => p.2 j x + B) ∧ ∀ a, UnitStock.held d (2 * B) (fun j x => p.2 j x + B) p.1 a = B + ahead d a p := by
+  refine ⟨forall₂_congr fun j x => ?_, fun a => ?_⟩
+  · dsimp only; rw [abs_le]; constructor <;> rintro ⟨h, k⟩ <;> constructor <;> omega
+  · unfold UnitStock.held ahead; split_ifs <;> ring
+
 /-! ## What is open -/
 
 omit [DecidableEq X] in
-theorem ahead_bound {B : ℕ} {p : Site X} (h : Within B p) (a : Way) : |ahead d a p| ≤ B := by
+theorem ahead_bound {B : ℕ} {p : Site X} (h : InRange B p.2) (a : Way) : |ahead d a p| ≤ B := by
   unfold ahead; split_ifs
   · exact h _ _
   · rw [abs_neg]; exact h _ _
@@ -66,7 +69,7 @@ theorem ahead_back (a : Way) (p : Site X) : ahead d (JointStep.flip a) (go d a p
   cases b <;> simp [ahead, go, JointStep.flip, writes, hop, WholeRate.carry, ← sub_eq_add_neg] <;> ring
 
 /-- **A hop stays in the range exactly if its way is open.** -/
-theorem go_within {B : ℕ} {p : Site X} (h : Within B p) (a : Way) : Within B (go d a p) ↔ Open d B a p := by
+theorem go_within {B : ℕ} {p : Site X} (h : InRange B p.2) (a : Way) : InRange B (go d a p).2 ↔ Open d B a p := by
   constructor
   · intro k
     have := abs_le.1 (ahead_bound d k (JointStep.flip a))
@@ -91,13 +94,13 @@ theorem go_within {B : ℕ} {p : Site X} (h : Within B p) (a : Way) : Within B (
       · rw [sub_zero]; exact h j y
 
 /-- **The way that a charge came by is open.** -/
-theorem back_open {B : ℕ} {p : Site X} (h : Within B p) (a : Way) : Open d B (JointStep.flip a) (go d a p) := by
+theorem back_open {B : ℕ} {p : Site X} (h : InRange B p.2) (a : Way) : Open d B (JointStep.flip a) (go d a p) := by
   unfold Open; rw [ahead_back]
   have := abs_le.1 (ahead_bound d h a)
   omega
 
 /-- **Gauss leaves a way open.** All six ways are shut only if `6B` units go in. So a charge in a world without a large charge at its place always has a way. -/
-theorem some_open [Fintype X] {B : ℕ} {p : Site X} (h : Within B p) (g : -(6 * B : ℤ) < WholeRate.out d p.2 p.1) : ∃ a, Open d B a p := by
+theorem some_open [Fintype X] {B : ℕ} {p : Site X} (h : InRange B p.2) (g : -(6 * B : ℤ) < WholeRate.out d p.2 p.1) : ∃ a, Open d B a p := by
   by_contra no
   push Not at no
   have e (a : Way) : ahead d a p = -(B : ℤ) := le_antisymm (not_lt.1 (no a)) (abs_le.1 (ahead_bound d h a)).1
@@ -110,7 +113,7 @@ theorem some_open [Fintype X] {B : ℕ} {p : Site X} (h : Within B p) (g : -(6 *
 def turn (B : ℕ) (s : Charge X) : Charge X := (go d s.2 s.1, if Open d B s.2 (go d s.2 s.1) then s.2 else JointStep.flip s.2)
 
 /-- The states of the finite world: all numbers fit, and the way is open. -/
-def world (B : ℕ) : Set (Charge X) := {s | Within B s.1 ∧ Open d B s.2 s.1}
+def world (B : ℕ) : Set (Charge X) := {s | InRange B s.1.2 ∧ Open d B s.2 s.1}
 
 theorem turn_stays {B : ℕ} {s : Charge X} (h : s ∈ world d B) : turn d B s ∈ world d B := by
   refine ⟨(go_within d h.1 _).2 h.2, ?_⟩
@@ -151,7 +154,7 @@ section finite
 variable [Fintype X]
 
 omit [AddCommGroup X] [DecidableEq X] in
-theorem within_load {B : ℕ} {s : Charge X} (h : Within B s.1) : load s ≤ 3 * Fintype.card X * (B : ℝ) ^ 2 := by
+theorem within_load {B : ℕ} {s : Charge X} (h : InRange B s.1.2) : load s ≤ 3 * Fintype.card X * (B : ℝ) ^ 2 := by
   have one (j : Fin 3) (x : X) : (s.1.2 j x : ℝ) ^ 2 ≤ (B : ℝ) ^ 2 := by
     rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (by exact_mod_cast h j x) 2
   calc load s ≤ ∑ _j : Fin 3, ∑ _x : X, (B : ℝ) ^ 2 := sum_le_sum fun j _ => sum_le_sum fun x _ => one j x
@@ -177,7 +180,7 @@ theorem turn_returns {B : ℕ} {s : Charge X} (h : s ∈ world d B) : (∃ n > 0
   rw [← it, e]
 
 omit [AddCommGroup X] [DecidableEq X] in
-theorem net_within {B : ℕ} {s : Charge X} (h : Within B s.1) (j : Fin 3) : |net s j| ≤ Fintype.card X * B := by
+theorem net_within {B : ℕ} {s : Charge X} (h : InRange B s.1.2) (j : Fin 3) : |net s j| ≤ Fintype.card X * B := by
   refine (abs_sum_le_sum_abs _ _).trans ((sum_le_sum fun x _ => h j x).trans (by simp))
 
 /-- **The field turns the charge round.** In a closed world a charge can not go on for ever. -/
@@ -208,26 +211,26 @@ theorem must_turn {B : ℕ} {s : Charge X} (h : s ∈ world d B) : ∃ n, ((turn
 /-! ## No bound is seen in a short time -/
 
 omit [AddCommGroup X] [DecidableEq X] in
-theorem has_size (p : Site X) : ∃ M : ℕ, Within M p := by
+theorem has_size (p : Site X) : ∃ M : ℕ, InRange M p.2 := by
   refine ⟨(bill p.2).toNat, fun j x => ?_⟩
   have a : |p.2 j x| ≤ p.2 j x ^ 2 := by rw [← sq_abs]; exact Int.le_self_sq _
   have b : p.2 j x ^ 2 ≤ bill p.2 := (single_le_sum (f := fun x => p.2 j x ^ 2) (fun x _ => sq_nonneg _) (mem_univ x)).trans (single_le_sum (f := fun j => ∑ x, p.2 j x ^ 2) (fun j _ => sum_nonneg fun x _ => sq_nonneg _) (mem_univ j))
   exact (a.trans b).trans (Int.self_le_toNat _)
 end finite
 
-theorem go_size {M : ℕ} {p : Site X} (h : Within M p) (a : Way) : Within (M + 1) (go d a p) := by
-  have h' : Within (M + 1) p := fun j x => (h j x).trans (by push_cast; omega)
+theorem go_size {M : ℕ} {p : Site X} (h : InRange M p.2) (a : Way) : InRange (M + 1) (go d a p).2 := by
+  have h' : InRange (M + 1) p.2 := fun j x => (h j x).trans (by push_cast; omega)
   refine (go_within d h' a).2 ?_
   have := abs_le.1 (ahead_bound d h a)
   unfold Open; push_cast; omega
 
 omit [DecidableEq X] in
-theorem all_open {M B : ℕ} (hB : M < B) {p : Site X} (h : Within M p) (a : Way) : Open d B a p := by
+theorem all_open {M B : ℕ} (hB : M < B) {p : Site X} (h : InRange M p.2) (a : Way) : Open d B a p := by
   have := abs_le.1 (ahead_bound d h a)
   unfold Open; omega
 
 /-- **For each start and each time the finite world and the one without a bound agree**, if the bound is above the size of the start and the number of ticks. -/
-theorem agrees {M B n : ℕ} (hB : M + n < B) {s : Charge X} (h : Within M s.1) : ∀ k ≤ n, (turn d B)^[k] s = (straight d)^[k] s ∧ Within (M + k) ((straight d)^[k] s).1 := by
+theorem agrees {M B n : ℕ} (hB : M + n < B) {s : Charge X} (h : InRange M s.1.2) : ∀ k ≤ n, (turn d B)^[k] s = (straight d)^[k] s ∧ InRange (M + k) ((straight d)^[k] s).1.2 := by
   intro k
   induction k with
   | zero => exact fun _ => ⟨rfl, h⟩
@@ -252,10 +255,13 @@ structure OpenCoin (B : ℕ) where
   keeps : ∀ p a c, Open d B a p → Open d B c p → ∑ b, star (at' p b a) * at' p b c = if a = c then 1 else 0
 
 /-- One tick: the coin and the hop, and any phase of the state after it. -/
-def tickOpen {B : ℕ} (C : OpenCoin d B) (θ ψ : Charge X → ℂ) : Charge X → ℂ := fun t => θ t * ∑ c, C.at' (go d t.2 t.1) (JointStep.flip t.2) c * ψ (go d t.2 t.1, c)
+def tickOpen {B : ℕ} (C : OpenCoin d B) (θ ψ : Charge X → ℂ) : Charge X → ℂ := tickAt d C.at' θ ψ
+
+theorem tickOpen_eq {B : ℕ} (C : OpenCoin d B) (θ ψ : Charge X → ℂ) (t : Charge X) : tickOpen d C θ ψ t = θ t * ∑ c, C.at' (go d t.2 t.1) (JointStep.flip t.2) c * ψ (go d t.2 t.1, c) := tickAt_eq d _ _ _ _
 
 /-- **The states of the finite world are closed.** -/
 theorem tick_stays {B : ℕ} (C : OpenCoin d B) (θ : Charge X → ℂ) {ψ : Charge X → ℂ} (h : ∀ s, ψ s ≠ 0 → s ∈ world d B) (t : Charge X) (ht : tickOpen d C θ ψ t ≠ 0) : t ∈ world d B := by
+  rw [tickOpen_eq] at ht
   obtain ⟨c, -, hc⟩ := exists_ne_zero_of_sum_ne_zero (right_ne_zero_of_mul ht)
   have w := (h _ (right_ne_zero_of_mul hc)).1
   have o := C.opens _ _ _ (left_ne_zero_of_mul hc)
@@ -276,11 +282,11 @@ theorem tick_norm [Fintype X] {B : ℕ} (C : OpenCoin d B) {θ : Charge X → �
     refine sum_nbij' (bounce d) (bounce d) (fun t ht => ?_) (fun t ht => ?_) (fun t _ => bounce_returns d t) (fun t _ => bounce_returns d t) (fun t _ => ?_)
     · rw [mem] at ht ⊢; exact ⟨(go_within d ht.1 _).2 ht.2, back_open d ht.1 _⟩
     · rw [mem] at ht ⊢; exact ⟨(go_within d ht.1 _).2 ht.2, back_open d ht.1 _⟩
-    · rw [tickOpen, norm_mul, hθ, one_mul]; rfl
+    · rw [tickOpen_eq, norm_mul, hθ, one_mul]; rfl
   rw [hop']
   -- sort by the site
   let P := W.image Prod.fst
-  have split (f : Charge X → ℝ) (hf : ∀ s, f s ≠ 0 → Within B s.1 → s ∈ W) : ∑ s ∈ W, f s = ∑ p ∈ P, ∑ a, f (p, a) := by
+  have split (f : Charge X → ℝ) (hf : ∀ s, f s ≠ 0 → InRange B s.1.2 → s ∈ W) : ∑ s ∈ W, f s = ∑ p ∈ P, ∑ a, f (p, a) := by
     rw [← sum_product' (f := fun p a => f (p, a))]
     refine sum_subset (fun s hs => mem_product.2 ⟨mem_image_of_mem _ hs, mem_univ _⟩) fun s hs ns => ?_
     by_contra k
@@ -357,8 +363,8 @@ theorem openGrover_full {B : ℕ} {p : Site X} (h : ∀ a, Open d B a p) : (open
   norm_num
 
 /-- **A finite coin that is `G` where all ways are open gives the same amplitude as `G` with no bound**, for each start of finite size and each time, if the bound is large enough. -/
-theorem agrees_amplitude {M B n : ℕ} (hB : M + n < B) (C : OpenCoin d B) (G : Matrix Way Way ℂ) (full : ∀ p, (∀ a, Open d B a p) → C.at' p = G) (θ : Charge X → ℂ) {ψ : Charge X → ℂ} (h : ∀ s, ψ s ≠ 0 → Within M s.1) :
-    ∀ k ≤ n, (tickOpen d C θ)^[k] ψ = (tick d G θ)^[k] ψ ∧ ∀ s, (tick d G θ)^[k] ψ s ≠ 0 → Within (M + k) s.1 := by
+theorem agrees_amplitude {M B n : ℕ} (hB : M + n < B) (C : OpenCoin d B) (G : Matrix Way Way ℂ) (full : ∀ p, (∀ a, Open d B a p) → C.at' p = G) (θ : Charge X → ℂ) {ψ : Charge X → ℂ} (h : ∀ s, ψ s ≠ 0 → InRange M s.1.2) :
+    ∀ k ≤ n, (tickOpen d C θ)^[k] ψ = (tick d G θ)^[k] ψ ∧ ∀ s, (tick d G θ)^[k] ψ s ≠ 0 → InRange (M + k) s.1.2 := by
   intro k
   induction k with
   | zero => exact fun _ => ⟨rfl, h⟩
@@ -369,13 +375,14 @@ theorem agrees_amplitude {M B n : ℕ} (hB : M + n < B) (C : OpenCoin d B) (G : 
     set φ := (tick d G θ)^[k] ψ
     constructor
     · funext t
-      simp only [tickOpen, tick]
+      simp only [tickOpen_eq, tick, tickAt_eq]
       congr 1
       refine sum_congr rfl fun c _ => ?_
       by_cases z : φ (go d t.2 t.1, c) = 0
       · rw [z, mul_zero, mul_zero]
       · rw [full _ fun a => all_open d (by omega) (w _ z) a]
     · intro t ht
+      rw [tick, tickAt_eq] at ht
       obtain ⟨c, -, hc⟩ := exists_ne_zero_of_sum_ne_zero (right_ne_zero_of_mul ht)
       have := go_size d (w _ (right_ne_zero_of_mul hc)) (JointStep.flip t.2)
       rwa [go_back d t.2 t.1] at this
@@ -383,11 +390,11 @@ theorem agrees_amplitude {M B n : ℕ} (hB : M + n < B) (C : OpenCoin d B) (G : 
 /-! ## What has to give -/
 
 /-- **A coin that does not read the links leaves each range**, if it is not the bounce. So a finite store, Gauss in whole numbers, a hop in each tick and the same coin at each state can not all hold. -/
-theorem blind_leaves [Fintype X] {u e o : ℂ} (moves : ¬(u = e ∧ e = o)) (B : ℕ) (S : Set (Charge X)) (some : S.Nonempty) (within : ∀ s ∈ S, Within B s.1) (closed : ∀ s ∈ S, ∀ t, Next d (PortCoin.coin u e o) s t → t ∈ S) : False :=
+theorem blind_leaves [Fintype X] {u e o : ℂ} (moves : ¬(u = e ∧ e = o)) (B : ℕ) (S : Set (Charge X)) (some : S.Nonempty) (within : ∀ s ∈ S, InRange B s.1.2) (closed : ∀ s ∈ S, ∀ t, Next d (PortCoin.coin u e o) s t → t ∈ S) : False :=
   no_finite_range d moves S some closed ((load_finite _).subset fun s hs => within_load (within s hs))
 
 /-- **No finite set of states admits all six ways at each of its states.** Whole numbers and Gauss are in `go`. -/
-theorem not_all_ways [Fintype X] (B : ℕ) (S : Set (Site X)) (some : S.Nonempty) (within : ∀ p ∈ S, Within B p) : ∃ p ∈ S, ∃ a, go d a p ∉ S := by
+theorem not_all_ways [Fintype X] (B : ℕ) (S : Set (Site X)) (some : S.Nonempty) (within : ∀ p ∈ S, InRange B p.2) : ∃ p ∈ S, ∃ a, go d a p ∉ S := by
   by_contra no
   push Not at no
   obtain ⟨p, hp⟩ := some
@@ -450,4 +457,4 @@ theorem smallest : let d : Fin 3 → ZMod 1 := fun _ => 0; let s : Charge (ZMod 
   have := abs_le.1 (ahead_bound (fun _ => (0 : ZMod 1)) h a)
   unfold Open at k; push_cast at this k; omega
 
-end E8Transitions.FiniteWorld
+end E8Action.FiniteWorld

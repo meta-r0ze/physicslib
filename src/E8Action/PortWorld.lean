@@ -1,14 +1,14 @@
 import E8Action.PortCoin
 import E8Action.PortRegister
-import E8Transitions.WaysToGrow
+import PersistenceMechanics.Growth
 import PersistenceMechanics.Distinguishability
 
 /-!
-# The six ways in E8, and the world of one charge and its links
+# One charge and its links, with no top on a link
 
-**1. The six ways are the six forward roots** (`port_roots`). `rootEdge`: a place and a forward root are the same as an ordered pair of neighbours. `port_reflections`: the twelve slice roots are six reflections of them, and they keep the clock and all internal roots. `port_opposite`: two opposite ways add up to `RestTicks.rest`. `port_gram`: the pairings are two, zero for the opposite, and one for the other four. So **E8 tells the opposite way from the other four**, and no symmetry of E8 exchanges any two ways at will. `inversion_moves_labels`, `inversion_is`: the inversion of space is a symmetry only together with a change of internal labels.
+**This is a model beside the native machine.** Its states are a place, a way and a whole number on each link. No module puts them on the slots of `E8Action.Machine`. What is shown here holds for the model.
 
-**2. What is the state of one charge and its links?**
+**1. What is the state of one charge and its links?**
 
 | Part | Kind | Finite? |
 | --- | --- | --- |
@@ -18,16 +18,16 @@ import PersistenceMechanics.Distinguishability
 | Phase of a link | An angle | No, but compact. It is the partner of the number and not a second store |
 | Amplitude | Complex numbers with the norm one | No. Compact only if the numbers above are finitely many |
 
-**3. A closed world can grow and not spread** (`straight_grows`). Let a charge go straight on in a closed world. Each lap takes one unit off each link of its ring. `straightWorld`: this rule obeys the three requirements of PM: each budget holds finitely many states, nothing merges, each state is reached. `straight_law`: Gauss is exact. **The cost goes past each bound, with finitely many places.** This is the second form of `PersistenceMechanics.Growth.repeat_or_grow`.
+**2. A closed world can grow and not spread** (`straight_grows`). Let a charge go straight on in a closed world. Each lap takes one unit off each link of its ring. `straightWorld`: this rule obeys the three requirements of PM: each budget holds finitely many states, nothing merges, each state is reached. `straight_law`: Gauss is exact. **The cost goes past each bound, with finitely many places.** This is the second form of `PersistenceMechanics.Growth.repeat_or_grow`.
 * `net_go`, `net_loop`: the sum of the units along an axis changes only by hops. The squares do not change it. So the price of the squares can not bring it back.
-* `no_finite_code`: no finite set of contents holds this history. So `WaysToGrow.back_or_spread` and `only_spread` **do not apply to a charge with its links in a closed world**. `needs_finite`: their premise can not be dropped.
+* `no_finite_code`: no finite set of contents holds this history. So a list of the ways to grow that asks for finitely many contents at an address does not cover it (`E8Transitions.WaysToGrow`).
 * `range_leaks`: this is not special to the straight coin. For each coin, and with any phases of a price, no range of the numbers with one top for all links is kept by the joint step. (Two states of the bounce are closed, `PortPrice.bounce_range`.)
 * `governor_reads_norm`: the amplitude has the norm one all the time, and its numbers grow by one in each tick. So a Governor that is read as the norm does not bound the links. `ShortestWave.all_held` and `squares_held` are for the field alone and say nothing here.
 
-**4. What would close it.**
+**3. What would close it.**
 * A cost that is kept. Then finitely many states are left (`load_finite`) and the world comes back. The joint step alone does not keep the cost, and with the price a tick is a product of phases, which keeps a phase and not a cost.
 * Numbers that count up to `N` only. `cut_goes`: this goes with the rule for **each** `N`, and Gauss then holds up to multiples of `N`. `cut_returns`: then the world comes back. Nothing here chooses an `N`, and `WholeRate` has none.
-* `comes_near`, `readings_bounded`: with finitely many dimensions, compact is enough. The state comes back as near as one wants, and each continuous reading is bounded. With whole numbers without a bound this fails.
+* `PersistenceMechanics.CoherentRecord.comes_near`, `readings_bounded`: with finitely many dimensions, compact is enough. The state comes back as near as one wants, and each continuous reading is bounded. With whole numbers without a bound this fails.
 
 **Not covered here.** The price. `PortPrice` has it: the straight coin grows with each price, and for the other coins a finite range is out and a bounded mean is open.
 
@@ -36,65 +36,8 @@ import PersistenceMechanics.Distinguishability
 
 noncomputable section
 open Finset Filter Topology Matrix
-namespace E8Transitions.PortWorld
-open E8Substrate E8Substrate.Lattices E8Action E8Action.ClockRing E8Action.ClockAlignment RestTicks Space
-open E8Action.JointStep E8Action.PortCoin E8Action.PortRegister PersistenceMechanics
-
-/-! ## The six ports in E8 -/
-
-/-- The forward root of a way. -/
-def port : Way → V
-  | (0, true) => ![2, 2, 3, 4, 3, 2, 2, 1]
-  | (0, false) => ![0, -1, -1, -2, -2, -2, -2, -1]
-  | (1, true) => ![2, 2, 3, 4, 3, 2, 1, 1]
-  | (1, false) => ![0, -1, -1, -2, -2, -2, -1, -1]
-  | (2, true) => ![2, 2, 3, 4, 3, 2, 1, 0]
-  | (2, false) => ![0, -1, -1, -2, -2, -2, -1, 0]
-
-/-- **The six ways are the six forward roots**, one for one, and each root hops its way. -/
-theorem port_roots : Function.Injective port ∧ (∀ r, r ∈ spacetimeTicks ↔ ∃ a, port a = r) ∧ ∀ a j, Space.place (port a) j = if j = a.1 then (if a.2 then 2 else -2) else 0 := by
-  have inj : ∀ a b : Way, port a = port b → a = b := by decide +kernel
-  have onto : ∀ r ∈ spacetimeTicks, ∃ a, port a = r := by decide +kernel
-  have into : ∀ a : Way, port a ∈ spacetimeTicks := by decide +kernel
-  exact ⟨fun a b => inj a b, fun r => ⟨onto r, by rintro ⟨a, rfl⟩; exact into a⟩, by decide +kernel⟩
-
-/-- **A place and a forward root are a directed link.** -/
-def rootEdge {X : Type*} [AddCommGroup X] (d : Fin 3 → X) (inj : Function.Injective (hop d)) : X × {r : V // r ∈ spacetimeTicks} ≃ Dart d :=
-  (Equiv.prodCongrRight fun _ => (Equiv.ofBijective (fun a => (⟨port a, (port_roots.2.1 _).2 ⟨a, rfl⟩⟩ : {r : V // r ∈ spacetimeTicks}))
-    ⟨fun _ _ h => port_roots.1 (congrArg Subtype.val h), fun r => by obtain ⟨a, h⟩ := (port_roots.2.1 r.1).1 r.2; exact ⟨a, Subtype.ext h⟩⟩).symm).trans (dart d inj)
-
-/-- Opposite ways add up to rest, and to no other pair. -/
-theorem port_opposite : ∀ a b : Way, port a + port b = rest ↔ b = JointStep.flip a := by decide +kernel
-
-/-- **The pairings of the six roots are `PortCoin.gram`.** -/
-theorem port_gram (a b : Way) : ((pairing (port a) (port b) : ℤ) : ℂ) = PortCoin.gram a b := by
-  have h : ∀ a b : Way, pairing (port a) (port b) = if a = b then 2 else if a = JointStep.flip b then 0 else 1 := by decide +kernel
-  rw [h, PortCoin.gram]; split_ifs <;> norm_num
-
-/-- **The twelve slice roots are the six reflections `mir`.** They move no internal root, so they keep the labels, and they keep the clock. -/
-theorem port_reflections : (∀ r : Fin 3 × Bool, ∃ d ∈ sliceRoots, ∀ a, port (mir (some r) a) = port a - pairing (port a) d • d) ∧
-    (∀ d ∈ sliceRoots, ∃ r : Fin 3 × Bool, ∀ a, port (mir (some r) a) = port a - pairing (port a) d • d) ∧
-    (∀ d ∈ sliceRoots, clockReading d = 0 ∧ ∀ x ∈ internalRoots, pairing x d = 0) := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩
-
-/-- **The inversion moves labels.** No additive map of the E8 addresses turns each way to its opposite and keeps the internal roots. -/
-theorem inversion_moves_labels (g : V →+ V) (turns : ∀ a, g (port a) = port (JointStep.flip a)) : ¬∀ x ∈ internalRoots, g x = x := by
-  intro keep
-  have e : (2 : ℕ) • (![1, 0, 1, 1, 1, 1, 0, 0] : V) = port (1, true) + port (2, true) - port (0, true) - (2 : ℕ) • ![0, 1, 0, 0, 0, 0, 0, 0] - ![0, 0, 1, 0, 0, 0, 0, 0] - (2 : ℕ) • ![0, 0, 0, 1, 0, 0, 0, 0] - ![0, 0, 0, 0, 1, 0, 0, 0] := by decide +kernel
-  have h := congrArg g e
-  simp only [map_nsmul, map_sub, map_add, turns] at h
-  rw [keep ![0, 1, 0, 0, 0, 0, 0, 0] (by decide +kernel), keep ![0, 0, 1, 0, 0, 0, 0, 0] (by decide +kernel), keep ![0, 0, 0, 1, 0, 0, 0, 0] (by decide +kernel), keep ![0, 0, 0, 0, 1, 0, 0, 0] (by decide +kernel)] at h
-  have c := congrFun h 1
-  have v : (port (JointStep.flip (1, true)) + port (JointStep.flip (2, true)) - port (JointStep.flip (0, true)) - (2 : ℕ) • ![0, 1, 0, 0, 0, 0, 0, 0] - ![0, 0, 1, 0, 0, 0, 0, 0] - (2 : ℕ) • ![0, 0, 0, 1, 0, 0, 0, 0] - ![0, 0, 0, 0, 1, 0, 0, 0] : V) 1 = -3 := by decide +kernel
-  rw [v, Pi.smul_apply, nsmul_eq_mul] at c
-  push_cast at c; omega
-
-/-- An inversion of space that is a symmetry of E8. -/
-def inversion : Matrix (Fin 8) (Fin 8) ℤ := !![1, 0, 0, 0, 0, -1, 0, 0; 1, 1, -1, 0, 0, -1, 0, 0; 2, 0, -1, 0, 0, -1, 0, 0; 2, 0, -2, 1, 0, -2, 0, 0; 1, 0, -1, 0, 1, -2, 0, 0; 0, 0, 0, 0, 0, -1, 0, 0; 0, 0, 0, 0, 0, 0, -1, 0; 0, 0, 0, 0, 0, 0, 0, -1]
-
-/-- **With other labels it is there.** It keeps all pairings and turns the six ways round. It keeps `12` of the `24` internal roots. -/
-theorem inversion_is : inversionᵀ * Lattices.gram * inversion = Lattices.gram ∧ (∀ a, inversion *ᵥ port a = port (JointStep.flip a)) ∧ (internalRoots.filter fun x => inversion *ᵥ x = x).length = 12 := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩
+namespace E8Action.PortWorld
+open JointStep PortCoin PortRegister PersistenceMechanics
 
 /-! ## A closed world that grows and does not spread -/
 
@@ -107,8 +50,11 @@ abbrev Charge (X : Type*) := (X × (Fin 3 → X → ℤ)) × Way
 /-- Always the same way. -/
 def straight (s : Charge X) : Charge X := (go d s.2 s.1, s.2)
 
-/-- There and back. -/
-def bounce (s : Charge X) : Charge X := (go d s.2 s.1, JointStep.flip s.2)
+/-- The same state for `JointStep`, with nothing else at the node. -/
+def bare : Charge X ≃ All X Unit := (Equiv.refl _).prodCongr (Equiv.prodPUnit Way).symm
+
+/-- There and back: `JointStep.swap`, with nothing else at the node. -/
+def bounce (s : Charge X) : Charge X := bare.symm (swap d (bare s))
 
 /-- The square of all numbers on the links. The price of `WholeRate` is `q/2` times this. -/
 def load (s : Charge X) : ℝ := ∑ j, ∑ x, (s.1.2 j x : ℝ) ^ 2
@@ -199,7 +145,7 @@ theorem no_finite_code {A : Type*} [Finite A] (s : Charge X) (code : Charge X �
 
 omit [Fintype X] in
 /-- **The other coin that does not mix comes back**, after two ticks. -/
-theorem bounce_returns (s : Charge X) : bounce d (bounce d s) = s := Prod.ext (go_back d s.2 s.1) (JointStep.flip_flip s.2)
+theorem bounce_returns (s : Charge X) : bounce d (bounce d s) = s := by simp only [bounce, Equiv.apply_symm_apply, swap_swap, Equiv.symm_apply_apply]
 
 /-! ### The amplitude -/
 
@@ -250,7 +196,7 @@ theorem range_leaks {G : Matrix (Way × Unit) (Way × Unit) ℂ} (hG : G ≠ 0) 
     · have := k i 0
       simp [swap, writes, m, WholeRate.carry] at this
       have := neg_le_abs (-(B : ℤ) - 1); omega
-  · rw [joint, swap_swap]
+  · rw [joint, jointAt, swap_swap]
     change ∑ e, G (b, ()) e * (if (((0 : X), m), e) = ((0, m), (c, ())) then (1 : ℂ) else 0) ≠ 0
     rw [sum_eq_single (c, ()) (fun e _ h => by rw [ite_eq_right fun k => h (Prod.mk.inj k).2, mul_zero]) (by simp), ite_eq_left rfl, mul_one]
     exact h
@@ -289,53 +235,4 @@ theorem cut_returns (N : ℕ) [NeZero N] (s : (X × (Fin 3 → X → ZMod N)) ×
 
 end closed
 
-/-! ## Compact in place of finite -/
-
-section compact
-variable {E : Type*} [NormedAddCommGroup E] [ProperSpace E]
-
-/-- **A register of finitely many dimensions comes back as near as one wants**, for each rule that keeps the distances. -/
-theorem comes_near (f : E → E) (iso : Isometry f) (zero : f 0 = 0) (x : E) {ε : ℝ} (hε : 0 < ε) : ∃ n, 0 < n ∧ ‖f^[n] x - x‖ < ε := by
-  have it (n : ℕ) : Isometry f^[n] := by
-    induction n with
-    | zero => exact isometry_id
-    | succ n ih => exact ih.comp iso
-  have norm (n : ℕ) : ‖f^[n] x‖ = ‖x‖ := by
-    have z : f^[n] 0 = 0 := Function.iterate_fixed zero n
-    have := (it n).dist_eq x 0
-    rwa [z, dist_zero_right, dist_zero_right] at this
-  obtain ⟨a, -, φ, mono, lim⟩ := (isCompact_closedBall (0 : E) ‖x‖).tendsto_subseq (x := fun n => f^[n] x) fun n => by simp [norm n]
-  obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.1 lim.cauchySeq ε hε
-  have h := hN (N + 1) (by omega) N le_rfl
-  have l := mono (Nat.lt_succ_self N)
-  refine ⟨φ (N + 1) - φ N, Nat.sub_pos_of_lt l, ?_⟩
-  have := (it (φ N)).dist_eq (f^[φ (N + 1) - φ N] x) x
-  rw [← Function.iterate_add_apply, Nat.add_sub_cancel' l.le] at this
-  rw [← dist_eq_norm, ← this]
-  exact h
-
-/-- **And each continuous reading of it is bounded for all time.** -/
-theorem readings_bounded (f : E → E) (iso : Isometry f) (zero : f 0 = 0) (x : E) (F : E → ℝ) (hF : Continuous F) : ∃ C, ∀ n, |F (f^[n] x)| ≤ C := by
-  obtain ⟨C, hC⟩ := (isCompact_closedBall (0 : E) ‖x‖).exists_bound_of_continuousOn hF.continuousOn
-  have it (n : ℕ) : Isometry f^[n] := by
-    induction n with
-    | zero => exact isometry_id
-    | succ n ih => exact ih.comp iso
-  refine ⟨C, fun n => hC _ ?_⟩
-  have z : f^[n] 0 = 0 := Function.iterate_fixed zero n
-  have := (it n).dist_eq x 0
-  rw [z] at this
-  rw [Metric.mem_closedBall, this, dist_zero_right]
-
-end compact
-
-/-- **`WaysToGrow.back_or_spread` needs its finite contents.** One number at one address that counts the ticks does not come back and does not spread. -/
-theorem needs_finite : ∃ s : ℕ → V → ℤ, (∀ n, WaysToGrow.Within 0 (s n) 0) ∧ ∀ i j, i < j → ¬∃ v, s j = WaysToGrow.moved v (s i) := by
-  refine ⟨fun n => Pi.single 0 (n : ℤ), fun n => ⟨0, fun x hx i => ?_⟩, fun i j ij ⟨v, h⟩ => ?_⟩
-  · have : x = 0 := by by_contra k; exact hx (by simp [k])
-    simp [this]
-  · have := congrFun h 0
-    simp only [WaysToGrow.moved, zero_add, Pi.single_eq_same, Pi.single_apply] at this
-    split_ifs at this <;> omega
-
-end E8Transitions.PortWorld
+end E8Action.PortWorld

@@ -29,7 +29,7 @@ These two are on the wide lattice. A closed world has more ways round, straight 
 
 **5. One rule for both** (`PersistenceMechanics.KeptMove`). `square_is_kept`: the turn of a square is this: **all four units go over to the other end, if each corner reads the same afterwards.** `hop_is_kept`: the hop of a charge with its unit is the same, with the two ends of the link. `all_even`: to go over without a question is a rule for each slot alone, which routing can do. **So what is missing is only the question, and the question is the law of Gauss itself.**
 
-**What is forced?** That a hop writes: yes, by Gauss. That it can be refused: yes, if links have a top and each tick has a hop (`E8Transitions.FiniteWorld.not_all_ways`). That squares turn at all: **no.** A world in which none does obeys Gauss and loses nothing. Light needs them (`TickLight`), and this is then a premise.
+**What is forced?** That a hop writes: yes, by Gauss. That it can be refused: yes, if links have a top and each tick has a hop (`E8Action.FiniteWorld.not_all_ways`). That squares turn at all: **no.** A world in which none does obeys Gauss and loses nothing. Light needs them (`TickLight`), and this is then a premise.
 -/
 
 noncomputable section

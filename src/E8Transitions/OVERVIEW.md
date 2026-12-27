@@ -18,23 +18,36 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 | Nodes | What is at an address and takes a step at each tick | A node keeps its step until it meets another. The distance between two nodes changes if their steps differ in space |
 | Records | Waves and groups on top of the nodes. Mass is here | Yes, smoothly. They drift at a mean speed |
 
+## What the modules are
+
+No result here on growth, shift, brightness or rulers imports a model of a charge on links. Those models are in E8Action.
+
+| Kind | Modules |
+| --- | --- |
+| PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
+| E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
+| Limits of the native machine | `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
+| Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |
+| Loads and pushes, on the field law | `Pull`, `Neighbours`, `NewNodes`, `Horizon`, `MovingPull` |
+| What does not grow, or need not | `Still`, `ClosedStart.small_world`, `WaysToGrow.needs_finite` |
+
+| What is concluded about the sky | Rests on |
+| --- | --- |
+| Rate times age between `2/3` and `1`, slowing between `0` and `1/2` (`OneLaw`, `LoadCurve`) | One start, kept steps of slow records (`KeptStep`), and the inverse square law of the load (`E8Action.CapacityMetric`) |
+| No push (`Horizon`, `MovingPull`) | The field law at each site, one `Λ`, a site with a finite capacity |
+| `q₀` with no slowing (`LinkShift`) | Free waves of light and matter, a price in the window |
+| Brightness (`Brightness`, `LoadedLight`) | Energy is phase, a source with no preferred direction, light by the metric of own clocks |
+| Along and across (`Ruler`) | Light and rulers by the metric of own clocks, even matter. **Not** on the length or on brightness |
+
 ## All the ways to grow
 
 | Result | Theorem |
 | --- | --- |
 | A world comes back, perhaps at another place, or it spreads past every bound for good | `WaysToGrow.back_or_spread` |
 | With finitely many contents at an address, nothing grows without end unless the spread does | `WaysToGrow.only_spread` |
-| **A charge with its links has no such finite contents.** One that goes straight on in a closed world takes one unit off each link of its ring in each lap. It obeys PM and Gauss, nothing spreads, and the cost goes past each bound | `PortWorld.straightWorld`, `straight_grows`, `straight_law`, `no_finite_code`, `needs_finite` |
-| No range of the numbers on the links is kept by the joint step, for any coin. A Governor that reads the norm does not bound them | `PortWorld.range_leaks`, `governor_reads_norm`, `net_go`, `net_loop` |
-| **The list without the premise:** a world comes back, or it spreads past every bound, or the cost at some address passes every bound. A top on that cost gives the old list back | `PortPrice.three_forms`, `with_top` |
-| The straight coin fills the links with each price, in each history, as the square of the time. PM's three requirements allow it. As a record that has to stay in a bound it fails | `PortPrice.straight_price`, `neutral_grows`, `record_fails` |
-| For each coin but the bounce no finite set of states is closed, there are histories without a top, and the rule keeps no cost. The mean of the price can still be bounded. This is seen by number for a coin with a mass angle and not proved | `PortPrice.no_finite_range`, `far_history`, `nothing_pays`, `bounce_range`; `tools/flux_walk.py` |
-| The even flux is no push. It changes no free light, no address and no record without charge. A charge sees it, so a clock made of charges is open. The laws against a push say nothing about it, since they are about second differences of a number at each place | `PortPrice.even_wave_free`, `even_load_free`; `PortRecord.charged_clock`; `E8Action.FluxParts.not_a_slope`, `light_blind` |
-| **The record of a charge and its links is an amplitude.** It lasts exactly if it is made of states that only turn their phase. The straight coin keeps no share of any state, the bounce keeps each state. For the coins that mix this is open | `PortRecord.straight_keeps_nothing`, `bounce_holds`, `price_holds`, `both_exist`; `PersistenceMechanics.CoherentRecord.held_iff_still` |
-| **Links with a top.** A charge can hop in each tick, keep Gauss in whole numbers and stay in a finite range, if a way is shut where the store ahead is empty. In a closed world the field then turns the charge round. Up to each time this agrees with links without a top | `FiniteWorld.not_all_ways`, `turn_returns`, `must_turn`, `tick_norm`, `some_open`, `both_back`, `agrees_amplitude`; `E8Action.FiniteLink.only_completion` |
-| The history that goes straight on adds nothing in the end to any moment of the price of a coin that mixes | `PortRecord.far_moments`, `going_sizes`, `history_price` |
-| A finite register comes back. One of finitely many dimensions comes back as near as one wants, and each continuous reading of it is bounded | `PortWorld.cut_goes`, `cut_returns`, `comes_near`, `readings_bounded` |
-| The six ways are the six forward roots. The slice roots are six reflections of them and keep all labels. The inversion of space moves labels | `PortWorld.port_roots`, `rootEdge`, `port_reflections`, `port_gram`, `inversion_moves_labels`, `inversion_is` |
+| **Without finitely many contents there is a third form:** the cost at some address passes every bound. A top on that cost gives the old list back. The premise can not be dropped | `WaysToGrow.three_forms`, `with_top`, `needs_finite` |
+| A model with the third form: a charge that goes straight on, on links with no top. It obeys PM's three requirements and Gauss, and nothing spreads. With a top on each link it does not | `E8Action.PortWorld.straight_grows`, `straightWorld`, `no_finite_code`; `E8Action.FiniteWorld.turn_returns` |
+| The laws against a push say nothing about an even pattern | `MovingPull.even_wave_free`, `Horizon.even_load_free` |
 | The spread is at most in proportion to time, and each total at most a power of it | `WaysToGrow.reach`, `totals` |
 | What is read at one address has finitely many values, so it has a top | `WaysToGrow.few_readings`, `reading_top` |
 | The common rest phase does not grow: it was never smaller, and it cannot drift | `RestScale.never_smaller`, `no_drift` |
@@ -133,8 +146,8 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Their clock is own time, to the order that is needed | On a premise: light is the wave without mass of the same Hamiltonian | `ParticleSubstrate.Packet.clock_slow`, `packet_shift` |
 | The law of tick counts | Ruled out for packets, on the same premise | `Redshift.tick_law` |
 | Brightness makes the distance look `K²` times as large, so `p = 2`. With no slowing an astronomer reads `q₀ = 0` | On the same premise, and a source that has no preferred direction at rest | `Brightness.weaker`, `spread_out`, `reads_zero` |
-| Light on the links goes `1/√3` of a hop for each tick on long waves, in every direction | Settled, at the price `1/3` | `LinkShift.light_pace` |
-| With the exact laws of light and matter an astronomer reads `q₀ = tan μ/μ − 1`, with `μ` the rest phase of the record. This is never negative at the price `1/3`, and near `0.0002` at one event for each refresh. A price just below `1/3` changes it by the same order. So the law of light does not hide a speeding up | On the premises of `TickLight` and `ForwardStep.pair`, for free waves of both. A step of matter with a field is open (`E8Action.JointStep`) | `LinkShift.link_shift`, `reads`, `never_speeds` |
+| Light on the links goes `√g` of a hop for each tick on long waves, in every direction | Settled, for each price `0 < g ≤ 1/3` | `LinkShift.ray_is_light`, `light_speed`; `light_pace` for `1/3` |
+| With the laws of light and matter an astronomer reads `q₀ = 3g tan μ/μ − 1`, with `μ` the rest phase of the record that sends. In the window of prices this is between `cos² ν · tan μ/μ − 1` and `tan μ/μ − 1`, with `ν` that of the lightest charge. Both signs occur if the two are the same. The size is of the order `μ²`, below `0.0004` at one event for each refresh. So the law of light does not hide a speeding up | On the premises of `TickLight` and `ForwardStep.pair`, for free waves of both. A step of matter with a field is open (`E8Action.JointStep`) | `LinkShift.reads`, `seen_range`, `seen_own`, `both_signs`, `heavy_never`, `seen_small`; `never_speeds` for `1/3` alone |
 | The distance from brightness is `(K² − 1)/2` of the age | On the same premises, with no load | `Brightness.curve` |
 | **Matter makes a far light look brighter and never fainter.** The distance from brightness is at most that of an empty sky | On the same premises. For a source before the first focal point. Proved for an even sky, and for lumps if they only bend rays together and the speed does not fall along the ray | `LoadedLight.not_fainter`, `focus`, `ray_pulled`, `of_focus` |
 | Such rays exist with no load and with each load. Each one ends: its length times the rate now is less than `1/2` | Settled | `LoadedLight.empty_ray`, `dust_ray`, `Pulled.short` |
@@ -241,7 +254,6 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 
 | Result | Theorem |
 | --- | --- |
-| **A meeting looks, a fixed root does not.** Two messages alone do nothing new. Three can exchange a step with the sum kept, and this is the hop of a charge with its unit | `Exchange.words_straight`, `meets_asks`, `two_conditions`, `two_alone`, `sum_kept`, `exchange_is_hop`, `shares`; `tools/exchange_levels.py` |
 | The relative step keeps its size. Two nodes do not fall in step by themselves | `Meeting.kept_rate`, `never_in_step` |
 | Joining needs a step across both D₄s | `Meeting.fuse_needs_bridge` |
 | Two nodes that trade at each tick hold each other | `Space.swing_returns` |
@@ -329,7 +341,7 @@ There are two systems here: the whole that grows, and one new record. The first 
 | Nodes change their steps only where they are together | 3 |
 | A carrier acts by the reflection in its own root, and gives off a copy | `SplitRecord`, `OwnTurn` |
 | A record is where its phase is stationary, and a spectral line follows its phase | 4 |
-| Light and matter move by `TickLight` and `ForwardStep.pair`, at the price `1/3`. The prices that hold end just below it (`E8Action.ShortestWave.all_held`) | `LinkShift` |
+| Light and matter move as free waves by `TickLight` and `ForwardStep.pair`. The price is in the window `cos² ν/3 ≤ g < 1/3` (`E8Action.LightPrice.gives_off`, `ShortestWave.all_held`) | `LinkShift` |
 | All nodes start at one place | 5 |
 | Nodes pull each other as the inverse square. The static round load of `E8Action.CapacityMetric` has such a potential | `OneLaw` |
 | Volume counts events | Account B, and the gravity law of `E8Action` |

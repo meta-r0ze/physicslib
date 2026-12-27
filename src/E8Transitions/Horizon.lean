@@ -252,4 +252,8 @@ theorem push_reached {ν : ℝ} (hν : 0 < ν) : ∃ K : ℤ → ℤ → ℤ →
     subst a b c
     norm_num [six]; linarith
 
+/-- **An even used capacity passes `no_even_push`**, with nothing left over, at each size. -/
+theorem even_load_free {X : Type*} (e : Fin 3 → Equiv.Perm X) (K : ℝ) (x : X) : mean e (fun _ => K) x = K + 0 := by
+  simp [mean, Fin.sum_univ_three]; try ring
+
 end E8Transitions.Horizon

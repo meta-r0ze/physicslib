@@ -1,6 +1,6 @@
 """Two messages of the least cost that share one sum, and the exchanges between them.
 
-E8Transitions.Exchange: p and q both meet a third step r, and the sum p + q is kept.
+E8Action.Exchange: p and q both meet a third step r, and the sum p + q is kept.
 The table has one entry for each r (r and -r are one reflection) that takes one ordered pair to another.
 Its levels are whole numbers. In a coherent rule they are phases per tick in units of one angle.
 All r in one table: that they count alike is a premise if they are not one orbit (for the sum zero they are two).

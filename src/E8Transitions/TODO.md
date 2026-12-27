@@ -6,9 +6,9 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md). Repo-wide na
 
 ## All the ways
 
-E8 is fixed. A world either comes back or spreads past every bound, and nothing grows without end unless the spread does (`WaysToGrow.back_or_spread`, `only_spread`). So this table is complete, on the premise that an address has finitely many contents. **For charges and links without a top this premise fails** (`PortWorld.no_finite_code`): in a closed world the numbers on the links are one more thing that can grow. With a top on each link it holds, and a charge still moves (`FiniteWorld`). The top is not derived. The corrected list is `PortPrice.three_forms`.
+E8 is fixed. A world either comes back or spreads past every bound, and nothing grows without end unless the spread does (`WaysToGrow.back_or_spread`, `only_spread`). So this table is complete, on the premise that an address has finitely many contents. Without the premise there is a third form, a cost at one address without a top (`WaysToGrow.three_forms`).
 
-**What of the results on the sky needs a top on the cost at an address** (`PortPrice.with_top`): that only the spread has no top (`WaysToGrow.back_or_spread`, `only_spread`), that a reading at one address has a top (`few_readings`, `reading_top`), and what is built on them: that a clock has a slowest rate, so that a push does not last for good (`Horizon.no_floor`). **What does not need it:** the top of a stretch (`Fill.stretch_has_top`, from the services of a refresh), the speed of the spread (`reach`, `Ceiling.births_no_faster`), no push (`Horizon.no_even_push`), the law of the growth and its curve (`OneLaw`, `LoadCurve`), the hidden directions, the phase that pays for records (`KeptStep.few_records`), and the comparison with the data.
+**What of the results on the sky needs a top on the cost at an address** (`WaysToGrow.with_top`): that only the spread has no top (`WaysToGrow.back_or_spread`, `only_spread`), that a reading at one address has a top (`few_readings`, `reading_top`), and what is built on them: that a clock has a slowest rate, so that a push does not last for good (`Horizon.no_floor`). **What does not need it:** the top of a stretch (`Fill.stretch_has_top`, from the services of a refresh), the speed of the spread (`reach`, `Ceiling.births_no_faster`), no push (`Horizon.no_even_push`), the law of the growth and its curve (`OneLaw`, `LoadCurve`), the hidden directions, the phase that pays for records (`KeptStep.few_records`), and the comparison with the data.
 
 | What | Can it grow? | Top | Status |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ E8 is fixed. A world either comes back or spreads past every bound, and nothing 
 | **The hidden spread**, 3 directions | Yes | In proportion to time | Closed for each record that keeps its generation at each tick (`WaysToGrow.label_ticks`, `one_hidden`). Single nodes can do it |
 | Totals: nodes, volume, cost, history | Yes, only with the spread | A power of the time | The top is closed (`WaysToGrow.totals`). New matter comes in pairs, by the hop on a link (`PairBirth`), and is paid with phase, so its number has a top (`KeptStep.few_records`) |
 | What is read at one address: load, length of a cell, rest phase | For a time | A fixed ratio (`WaysToGrow.reading_top`) | Closed for the length of a cell (`Fill.stretch_has_top`) and for the common rest phase (`RestScale.never_smaller`, `no_drift`) |
-| The even flux on the links of a closed world, by a charge that goes round | Yes, for the straight coin, as the square of the time in the price | None in the rule. A capacity that pays for the links would give one | Open for coins that mix. By number a large mass angle holds it (`PortPrice`). What to bound is a reading (`PortRecord`). It is no stretch and no push, so it does not enter the growth below |
+| The cost at one address, if its contents have no top | Yes, in a model of a charge on links with no top (`E8Action.PortWorld`) | A top on that cost | Conditional. It is no stretch and no push, so it does not enter the growth below. The open part is in the [E8Action TODO](../E8Action/TODO.md) |
 | How fast the spread goes | It can fall, or rise once | One hop for each tick | A load slows it, by `1/2` at most (`OneLaw.slowing_between`). Events leave it, or speed it up once (`KeptStep.same_kinds`, `only_once`). The amount is a part of the start (`LoadCurve.any_load`) |
 
 **Forced or allowed?** Allowed. A small world that comes back obeys PM (`ClosedStart.small_world`).
@@ -59,8 +59,14 @@ These premises carry the rows, and each is in SCOPE:
 
 ## Open
 
-1. **Light on the links with a load.** `LoadedLight` takes the metric of own clocks for light. Derive it from the links: the speed of light on a loaded refresh (`LightShare.block_speed`). The dimming `K²` also uses a source with no preferred direction at rest (`Brightness.spread_out`).
-2. **The shift with a price below `1/3`.** `LinkShift.reads` uses the exact cone. The prices that hold are from `cos² μ / 3` up to `1/3` without the end (`E8Action.ShortestWave`). Redo `reads` for a price in that window. The change is of the order `μ²`, so it is far too small for the misfit above.
+In the order in which they depend on each other. None of them needs the step of a charge with its field.
+
+1. **Light on the links with a load.** `LoadedLight` takes the metric of own clocks for light. Derive it from the links: the speed of light on a loaded refresh (`LightShare.block_speed`), for free light. This is one of the two things that the misfit leaves.
+2. **The premise of the field law.** `Horizon` and `MovingPull` use the law at each site with one `Λ`. The misfit says that this or 1 is wrong. Say which, from the capacity of a site and not from the sky.
+3. **A finite top on the cost at an address.** It closes the list of the ways to grow (`WaysToGrow.with_top`). The cells of the native machine have finite alphabets, so there it holds. For links it waits for E8Action.
+4. **An event of heavy records that reads its place in the refresh** (`KeptStep.kept_slot`). Exclude it, or say what it does to the kept steps.
+
+What waits for the field of a charge: only the top for links in 3, and a derivation of the price of light. The price changes `q₀` only by the order `μ²` (`LinkShift.seen_range`), so it is not needed for the comparison with the sky.
 
 ## Not needed for the growth
 
@@ -74,9 +80,3 @@ A world that grows starts with a relative step in space. PM permits it and does 
 ## A lead that is not used
 
 A length that counts addresses is not held to the line of a distance. By a numerical count the ticks open six directions at one tick count, so such a length would go as `t²`, with the slowing `−1/2` and the rate times age `2` (`Ceiling.power_slowing`). Nothing says that an observer reads it.
-
-## Nodes that meet
-
-`Exchange` acts on the steps of nodes. The machine acts on carriers at a place (`E8Action.RegisterExchange`). The premise is the same in both: a tick acts on a pair, and only if the sum stays. It is open in E8Action, and nothing here should be built on it before that.
-
-The levels of two messages with one sum (`tools/exchange_levels.py`) are numbers of a table. They are no particles: those are in ParticleAction and ParticleConstants, and do not use this.

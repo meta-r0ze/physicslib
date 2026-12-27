@@ -41,11 +41,6 @@ theorem only_moves {X V : Type*} [Fintype X] [DecidableEq X] [DecidableEq V] (o 
 
 variable {A : Matrix (Fin 8) (Fin 8) ℤ} {x a c p : Fin 8 → ℤ}
 
-/-- A reflection done twice does nothing. -/
-theorem flip_twice {r : Fin 8 → ℤ} (hr : B A r r = 2) (y : Fin 8 → ℤ) : flip A r (flip A r y) = y := by
-  simp only [Splitting.flip, sub_eq_add_neg, B_add_left, B_neg_left, B_smul_left, hr]
-  ext i; simp; ring
-
 /-- `p` meets both ends. -/
 def meet (A : Matrix (Fin 8) (Fin 8) ℤ) (a b p : Fin 8 → ℤ) : Fin 8 → ℤ := flip A a (flip A b p)
 

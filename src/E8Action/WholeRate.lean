@@ -34,7 +34,7 @@ import E8Substrate.Impedance
 
 So the size of the charge is no second test against data: it is the same `α`. **Not derived here:** a reason inside the rule of links for this value of `q`.
 
-**No top is asked here.** That `n` runs over all whole numbers comes from the phase being a free angle, and not from PM or E8. A link with a top does the same hop with nothing lost (`FiniteLink`), and the two agree up to each time for a large enough top (`E8Transitions.FiniteWorld.agrees_amplitude`).
+**No top is asked here.** That `n` runs over all whole numbers comes from the phase being a free angle, and not from PM or E8. A link with a top does the same hop with nothing lost (`FiniteLink`), and the two agree up to each time for a large enough top (`E8Action.FiniteWorld.agrees_amplitude`).
 
 **Premises.** The price of `n` is `q n²/2`: it is the only even price of second order, and higher orders are left out. That the hop has the phase of its own link only, once for one unit of charge.
 -/

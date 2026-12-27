@@ -12,7 +12,7 @@ A region where every site is alike has one clock factor `N` and one length facto
 * `clock_and_length`: the count fixes `N b³ = 1`. If light also moves at the free share `f`, then `b⁴ f = 1` and
   `N⁴ = f³`. `null_speed`: `N = v b` is the light cone for the speed `v`.
 * `empty_unit`: with no load `N = b = 1`. So empty space grows as more addresses come into use, and not by a stretch.
-* `kept_share`: more general, **the length of a step changes only if the free share changes.** On the links light goes a fixed part of a cell for each tick (`LinkShift.light_pace`), so a sky whose nodes keep their places and their load does not grow at all.
+* `kept_share`: more general, **the length of a step changes only if the free share changes.** On the links light goes a fixed part of a cell for each tick (`LinkShift.light_speed`), so a sky whose nodes keep their places and their load does not grow at all.
 * `stretch_has_top`: to stretch, the capacity in use has to rise everywhere. A site with one service left in a refresh, of `16 · 43`, is stretched by less than `5.2`. **So a sky that grows by more than this does not grow by a stretch. It grows by motion.**
 * `load_sets_length`: a loaded site has a volume between `1` and `1 + 2K/ν`, up to half load.
 * `events_are_volume`: a region has `V` events per unit of its own time, however it is divided into sites.

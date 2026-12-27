@@ -610,8 +610,11 @@ def swapEquiv : All X I ≃ All X I := ⟨swap d, swap d, swap_swap d, swap_swap
 /-- The unitary at the place. -/
 def coin (G : Matrix (Way × I) (Way × I) ℂ) (ψ : All X I → ℂ) : All X I → ℂ := fun s => (G *ᵥ fun c => ψ (s.1, c)) s.2
 
-/-- **One tick of matter and links together.** -/
-def joint (G : Matrix (Way × I) (Way × I) ℂ) (ψ : All X I → ℂ) : All X I → ℂ := fun s => coin G ψ (swap d s)
+/-- **One tick of matter and links together**, with a unitary at each place that may read the links. -/
+def jointAt (G : X × (Fin 3 → X → ℤ) → Matrix (Way × I) (Way × I) ℂ) (ψ : All X I → ℂ) : All X I → ℂ := fun s => coin (G (swap d s).1) ψ (swap d s)
+
+/-- The same with one unitary for all places and all states of the links. -/
+def joint (G : Matrix (Way × I) (Way × I) ℂ) (ψ : All X I → ℂ) : All X I → ℂ := jointAt d (fun _ => G) ψ
 
 /-- The whole norm, squared. -/
 def weight (ψ : All X I → ℂ) : ℝ≥0∞ := ∑' s, ENNReal.ofReal (‖ψ s‖ ^ 2)
@@ -638,7 +641,7 @@ theorem joint_norm {G : Matrix (Way × I) (Way × I) ℂ} (hG : Gᴴ * G = 1) (�
 /-- **It can be undone.** -/
 theorem joint_back {G : Matrix (Way × I) (Way × I) ℂ} (hG : Gᴴ * G = 1) (ψ : All X I → ℂ) : coin Gᴴ (fun s => joint d G ψ (swap d s)) = ψ := by
   funext s
-  simp only [joint, swap_swap, coin, mulVec_mulVec]
+  simp only [joint, jointAt, swap_swap, coin, mulVec_mulVec]
   change ((Gᴴ * G) *ᵥ fun c => ψ (s.1, c)) s.2 = _
   rw [hG, one_mulVec]
 
@@ -897,7 +900,7 @@ theorem joint_runs : let ψ : All Six Unit → ℂ := fun s => if s = ((0, 0), (
       have := swap_swap sixHop (((0, 0), (a, ())) : All Six Unit)
       rw [show swap sixHop (((0, 0), (a, ())) : All Six Unit) = ((hop sixHop a, writes sixHop a 0 0), (flip a, ())) by simp [swap]] at this
       exact this
-    rw [joint, e, coin]
+    rw [joint, jointAt, e, coin]
     simp only [Matrix.mulVec, dotProduct]
     rw [sum_eq_single ((0, true), ()) (fun c _ h => by simp [ψ, h]) (by simp)]
     simp [ψ, Matrix.kroneckerMap_apply]
@@ -911,9 +914,9 @@ theorem three_ways {X : Type*} [AddCommGroup X] [DecidableEq X] (d : Fin 3 → X
     joint d 1 (joint d 1 ψ) = ψ ∧ (∀ s, joint d (onward ⊗ₖ (1 : Matrix I I ℂ)) ψ s = ψ ((s.1.1 + hop d s.2.1, writes d s.2.1 s.1.1 s.1.2), s.2)) ∧
     onwardᴴ * onward = 1 ∧ ∀ σ : Equiv.Perm Way, (∀ a, σ (flip a) = flip (σ a)) → ∀ a b, onward (σ a) (σ b) = onward a b := by
   refine ⟨?_, fun s => ?_, ?_, fun σ h a b => ?_⟩
-  · have c (φ : All X I → ℂ) (s : All X I) : joint d 1 φ s = φ (swap d s) := by simp only [joint, coin, one_mulVec]
+  · have c (φ : All X I → ℂ) (s : All X I) : joint d 1 φ s = φ (swap d s) := by simp only [joint, jointAt, coin, one_mulVec]
     funext s; rw [c, c, swap_swap]
-  · simp only [joint, coin, swap, Matrix.mulVec, dotProduct]
+  · simp only [joint, jointAt, coin, swap, Matrix.mulVec, dotProduct]
     rw [sum_eq_single (s.2.1, s.2.2) (fun c _ h => ?_) (by simp)]
     · simp [onward, Matrix.kroneckerMap_apply]
     · have : ¬(flip s.2.1 = flip c.1 ∧ s.2.2 = c.2) := fun g => h (Prod.ext (by rw [← flip_flip c.1, ← g.1, flip_flip]) g.2.symm)

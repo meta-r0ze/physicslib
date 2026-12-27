@@ -1,6 +1,4 @@
-import E8Transitions.PortWorld
-import E8Transitions.MovingPull
-import E8Transitions.Horizon
+import E8Action.PortWorld
 import E8Action.FluxParts
 import PersistenceMechanics.PillarNecessity
 
@@ -38,21 +36,15 @@ import PersistenceMechanics.PillarNecessity
 * The six pillars (`PillarNecessity.Persists`) ask that a record stays within a bound. `record_fails`: with the price number as the record the straight coin fails for each bound. **So a world that has to persist as a record does not use it.**
 * Which of a mean, a moment or each history is the record is not said in PM. `PersistenceMechanics.RecordBounds` has the list and how the entries hang together, and `PortRecord` applies it.
 
-**6. Is it covered by what was proved on growth?** No, and it is no push either.
-* `Horizon.no_even_push` and `MovingPull.load_now` are about a number at each place, the used capacity. An even flux is no slope of such a number (`E8Action.FluxParts.not_a_slope`), and its price is in no law of the pull in the repo.
-* `even_wave_free`, `even_load_free`: at zero momentum these laws say nothing: an even size of the ripple or of the used capacity passes them. They forbid a push, which is a second difference, and a pattern.
-* **It changes no free light, no address and no record without charge.** What a clock or a ruler made of charges does is open: a charge sees the flux (`PortRecord.charged_clock`). Light sees no even angle (`E8Action.FluxParts.light_blind`). The price is a phase that all states with the same totals share (`price_shift`). Addresses stay. What it does change is the motion of charges, along the flux.
-* If its price were a part of the used capacity of a site, the capacity would bound it. Then the straight coin comes to a state where its rule fails. That a site pays for its links in this way is a premise of nobody yet.
-
-**7. The list of the ways to grow, corrected.** `three_forms`: a history comes back, or it spreads past each bound for good, **or the cost at some address passes each bound.** `with_top`: with a top on the cost at each address the third form is out, and `WaysToGrow.back_or_spread` and all that follows holds as before.
+**6. It is no push.** An even flux is no slope of a number at the places (`FluxParts.not_a_slope`), light does not see it (`FluxParts.light_blind`), and its price is a phase that all states with the same totals share (`FluxParts.price_shift`). A charge sees it (`PortRecord.charged_clock`). What it says of the growth of the whole is in `E8Transitions.WaysToGrow`.
 
 **Premises.** Those of `E8Action.PortRegister` and `E8Action.WholeRate`. One charge moves.
 -/
 
 noncomputable section
 open Finset Filter Topology Matrix
-namespace E8Transitions.PortPrice
-open E8Action E8Action.JointStep E8Action.PortCoin E8Action.PortRegister PortWorld PersistenceMechanics
+namespace E8Action.PortPrice
+open JointStep PortCoin PortRegister PortWorld PersistenceMechanics
 
 variable {X : Type*} [AddCommGroup X] [Fintype X] [DecidableEq X] (d : Fin 3 → X)
 
@@ -126,6 +118,10 @@ theorem root_grows (a : Way) (s : X × (Fin 3 → X → ℤ)) : √(bill (go d a
   nlinarith [Real.sq_sqrt n0, neg_le_of_abs_le c]
 
 /-! ## The total rules the bill -/
+
+omit [AddCommGroup X] [DecidableEq X] in
+/-- `net` is `FluxParts.total` in whole numbers. -/
+theorem net_is_total (s : Charge X) (j : Fin 3) : (net s j : ℝ) = FluxParts.total (WithLp.toLp 2 fun p => (s.1.2 p.1 p.2 : ℝ)) j := by simp [net, FluxParts.total]
 
 omit [AddCommGroup X] [DecidableEq X] in
 theorem net_bill (s : Charge X) (j : Fin 3) : (net s j : ℝ) ^ 2 ≤ Fintype.card X * load s := by
@@ -297,15 +293,19 @@ theorem bounce_range {z : ℂ} (s : Charge X) : let B : Set (Charge X) := {s, bo
 
 /-! ## The far history of one start -/
 
-/-- One tick of the amplitude: coin, hop, and phases of the state. It is `JointStep.joint` with nothing else at the node (`tick_joint`). -/
-def tick (G : Matrix Way Way ℂ) (θ : Charge X → ℂ) (ψ : Charge X → ℂ) : Charge X → ℂ := fun t => θ t * ∑ c, G (JointStep.flip t.2) c * ψ (go d t.2 t.1, c)
+/-- One tick of the amplitude: a coin that may read the links, the hop, and phases of the state. It is `JointStep.jointAt` with nothing else at the node. -/
+def tickAt (G : X × (Fin 3 → X → ℤ) → Matrix Way Way ℂ) (θ ψ : Charge X → ℂ) : Charge X → ℂ := fun t => θ t * jointAt d (fun p => kroneckerMap (· * ·) (G p) (1 : Matrix Unit Unit ℂ)) (fun s => ψ (bare.symm s)) (bare t)
 
 omit [Fintype X] in
-theorem tick_joint (G : Matrix Way Way ℂ) (ψ : Charge X → ℂ) (t : Charge X) : tick d G (fun _ => 1) ψ t = joint d (kroneckerMap (· * ·) G (1 : Matrix Unit Unit ℂ)) (fun s : All X Unit => ψ (s.1, s.2.1)) (t.1, (t.2, ())) := by
-  rw [tick, one_mul, joint]
-  change _ = ∑ c : Way × Unit, kroneckerMap (· * ·) G (1 : Matrix Unit Unit ℂ) (JointStep.flip t.2, ()) c * ψ (go d t.2 t.1, c.1)
-  refine (Fintype.sum_equiv (Equiv.prodPUnit Way) _ _ fun c => ?_).symm
+theorem tickAt_eq (G : X × (Fin 3 → X → ℤ) → Matrix Way Way ℂ) (θ ψ : Charge X → ℂ) (t : Charge X) : tickAt d G θ ψ t = θ t * ∑ c, G (go d t.2 t.1) (JointStep.flip t.2) c * ψ (go d t.2 t.1, c) := by
+  rw [tickAt]
+  congr 1
+  change ∑ c : Way × Unit, kroneckerMap (· * ·) (G (go d t.2 t.1)) (1 : Matrix Unit Unit ℂ) (JointStep.flip t.2, ()) c * ψ (go d t.2 t.1, c.1) = _
+  refine Fintype.sum_equiv (Equiv.prodPUnit Way) _ _ fun c => ?_
   simp [Matrix.kroneckerMap_apply]
+
+/-- The same with one coin for all states of the links. -/
+def tick (G : Matrix Way Way ℂ) : (Charge X → ℂ) → (Charge X → ℂ) → Charge X → ℂ := tickAt d fun _ => G
 
 /-- **At each time there is a history that went straight on all the time**, and nothing cancels it. Its amplitude has the size `‖t‖ⁿ`, with `t` the entry of the coin for going on. So the numbers have no top, and the share of the far ones is small. -/
 theorem far_history (G : Matrix Way Way ℂ) (θ : ℕ → Charge X → ℂ) (hθ : ∀ n s, ‖θ n s‖ = 1) (s : Charge X) :
@@ -335,7 +335,7 @@ theorem far_history (G : Matrix Way Way ℂ) (θ : ℕ → Charge X → ℂ) (h�
       subst this; simp [p]
     | succ n ih =>
       intro r h
-      obtain ⟨c, -, hc⟩ := exists_ne_zero_of_sum_ne_zero (right_ne_zero_of_mul (show θ n r * ∑ c, G (JointStep.flip r.2) c * ψ n (go d r.2 r.1, c) ≠ 0 from h))
+      obtain ⟨c, -, hc⟩ := exists_ne_zero_of_sum_ne_zero (right_ne_zero_of_mul (show θ n r * ∑ c, G (JointStep.flip r.2) c * ψ n (go d r.2 r.1, c) ≠ 0 from by rw [← tickAt_eq d (fun _ => G) (θ n) (ψ n) r]; exact h))
       obtain ⟨a, b⟩ := ih _ (right_ne_zero_of_mul hc)
       have g : net ((go d r.2 r.1, c) : Charge X) s.2.1 = net r s.2.1 - if s.2.1 = r.2.1 then (if r.2.2 then 1 else -1) else 0 := net_go d r.2 r.1 s.2.1
       rw [g] at a b
@@ -365,6 +365,8 @@ theorem far_history (G : Matrix Way Way ℂ) (θ : ℕ → Charge X → ℂ) (h�
   induction n with
   | zero => simp [ψ, p]
   | succ n ih =>
+    change ‖tick d G (θ n) (ψ n) (p (n + 1))‖ = _
+    rw [tick, tickAt_eq]
     change ‖θ n (p (n + 1)) * ∑ c, G (JointStep.flip s.2) c * ψ n (go d s.2 (p (n + 1)).1, c)‖ = _
     rw [norm_mul, hθ, one_mul, back, sum_eq_single s.2]
     · rw [norm_mul]
@@ -395,42 +397,4 @@ theorem silent_price (n : ℤ) : WholeRate.price (4 * Real.pi) n = 1 := by
   rw [WholeRate.price, Complex.exp_eq_one_iff]
   exact ⟨-n ^ 2, by push_cast; ring⟩
 
-/-! ## The wave with no pattern in space -/
-
-/-- **The law that forbids a wave of the pull says nothing at zero momentum.** Any size of an even ripple passes it (`MovingPull.no_scalar_wave` asks for a pattern in space). -/
-theorem even_wave_free {p : E8Action.LinearGravity.Vector} (h1 : p 1 = 0) (h2 : p 2 = 0) (h3 : p 3 = 0) (ψ : ℝ) : E8Action.LinearGravity.einstein (E8Action.LinearGravity.signs (-1)) (MovingPull.slow (fun μ ν => p μ * p ν * ψ) fun μ ν => p μ * p ν * ψ) 0 0 = 0 := by
-  rw [(MovingPull.two_potentials _ _ (fun _ _ => by ring) (fun _ _ => by ring)).1, h1, h2, h3]; ring
-
-/-- **An even used capacity passes `Horizon.no_even_push`**, with nothing left over, at each size. -/
-theorem even_load_free (e : Fin 3 → Equiv.Perm X) (K : ℝ) (x : X) : Horizon.mean e (fun _ => K) x = K + 0 := by
-  simp [Horizon.mean, Fin.sum_univ_three]; try ring
-
-/-! ## The list of what can grow -/
-
-/-- **Three forms, for each kind of content.** Let the contents of an address have a cost with finitely many below each budget. Then a history comes back, or it spreads past each bound for good, or the cost at some address passes each bound. -/
-theorem three_forms {A : Type*} (o : A) (κ : A → ℝ) (few : ∀ c, {a | κ a ≤ c}.Finite) (s : ℕ → E8Action.ClockRing.V → A) :
-    (∃ i j, i < j ∧ ∃ v, s j = WaysToGrow.moved v (s i)) ∨ (∀ R, ∃ N, ∀ n, N ≤ n → ¬WaysToGrow.Within o (s n) R) ∨ ∀ C, ∃ n x, C < κ (s n x) := by
-  by_cases h : ∀ C, ∃ n x, C < κ (s n x)
-  · exact .inr (.inr h)
-  push Not at h
-  obtain ⟨C, hC⟩ := h
-  let A' := {a // κ a ≤ max C (κ o)}
-  have : Finite A' := (few _).to_subtype
-  let s' : ℕ → E8Action.ClockRing.V → A' := fun n x => ⟨s n x, (hC n x).trans (le_max_left _ _)⟩
-  rcases WaysToGrow.back_or_spread (o := (⟨o, le_max_right _ _⟩ : A')) s' with ⟨i, j, ij, v, e⟩ | w
-  · exact .inl ⟨i, j, ij, v, funext fun x => congrArg Subtype.val (congrFun e x)⟩
-  · refine .inr (.inl fun R => ?_)
-    obtain ⟨N, hN⟩ := w R
-    refine ⟨N, fun n hn k => hN n hn ?_⟩
-    obtain ⟨c, hc⟩ := k
-    exact ⟨c, fun x hx => hc x fun q => hx (Subtype.ext q)⟩
-
-/-- **With a top on the cost at each address the old list is whole again.** -/
-theorem with_top {A : Type*} (o : A) (κ : A → ℝ) (few : ∀ c, {a | κ a ≤ c}.Finite) (s : ℕ → E8Action.ClockRing.V → A) {C : ℝ} (top : ∀ n x, κ (s n x) ≤ C) :
-    (∃ i j, i < j ∧ ∃ v, s j = WaysToGrow.moved v (s i)) ∨ ∀ R, ∃ N, ∀ n, N ≤ n → ¬WaysToGrow.Within o (s n) R := by
-  rcases three_forms o κ few s with h | h | h
-  · exact .inl h
-  · exact .inr h
-  · obtain ⟨n, x, k⟩ := h C; exact absurd (top n x) (not_le.2 k)
-
-end E8Transitions.PortPrice
+end E8Action.PortPrice

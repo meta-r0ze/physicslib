@@ -107,4 +107,8 @@ theorem no_scalar_wave {p : Vector} (hp : p 1 ^ 2 + p 2 ^ 2 + p 3 ^ 2 ≠ 0) (ψ
 
 end Now
 
+/-- **The law that forbids a wave of the pull says nothing at zero momentum.** Any size of an even ripple passes it (`no_scalar_wave` asks for a pattern in space). -/
+theorem even_wave_free {p : E8Action.LinearGravity.Vector} (h1 : p 1 = 0) (h2 : p 2 = 0) (h3 : p 3 = 0) (ψ : ℝ) : E8Action.LinearGravity.einstein (E8Action.LinearGravity.signs (-1)) (slow (fun μ ν => p μ * p ν * ψ) fun μ ν => p μ * p ν * ψ) 0 0 = 0 := by
+  rw [(two_potentials _ _ (fun _ _ => by ring) (fun _ _ => by ring)).1, h1, h2, h3]; ring
+
 end E8Transitions.MovingPull

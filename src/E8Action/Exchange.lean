@@ -1,6 +1,7 @@
-import E8Transitions.Meeting
-import E8Transitions.SplitRecord
 import E8Action.FieldMoves
+import E8Action.Machine.RegisterExchange
+import E8Action.ClockAlignment
+import E8Substrate.Splitting
 
 /-!
 # Does E8 have a move that looks?
@@ -13,7 +14,7 @@ import E8Action.FieldMoves
 | **A meeting: `p` is reflected in the step that another message `r` holds** | **Yes.** An empty place does nothing, a step that `p` overlaps moves it | `meets_asks`, `meets_not_straight` |
 | Four meetings in turn, with `a, b, a, b` | It looks at two places at once. Both are as before, and no clean place is needed | `two_conditions` |
 
-**So E8 has the condition, if one message can act on another as its root.** This is the premise of `SplitRecord`, and no module derives it. The machine reflects in roots that are fixed or that a clock switches.
+**So E8 has the condition, if one message can act on another as its root.** This is the premise of `E8Transitions.SplitRecord`, and no module derives it. The machine reflects in roots that are fixed or that a clock switches.
 
 **What it costs.** A meeting takes the overlap times `r` from `p`, and `r` stays. So the sum of the steps is not kept.
 * `two_alone`: two messages of the least cost that keep their sum and their cost do nothing or change places, if what comes out is made of what went in. **So two are not enough.** To get another pair with the same sum something has to choose it.
@@ -38,9 +39,8 @@ The ratios have no free number in them. That the exchanges run at all, and at on
 
 noncomputable section
 open Matrix
-namespace E8Transitions.Exchange
+namespace E8Action.Exchange
 open E8Substrate E8Substrate.Lattices E8Substrate.E8Unique E8Substrate.Splitting E8Action.ClockRing E8Action.ClockAlignment
-open SplitRecord (flip_twice)
 
 variable {A : Matrix (Fin 8) (Fin 8) ℤ} {a b p q r : Fin 8 → ℤ}
 
@@ -144,13 +144,14 @@ theorem sum_kept (h : Hyp A) (hr : B A r r = 2) (s : (Fin 8 → ℤ) × (Fin 8 �
   refine or_iff_left fun z => ?_
   rw [z] at hr; simp [B] at hr
 
-open PersistenceMechanics.KeptMove Classical in
-/-- **The exchange**: both meet `r` if the sum is kept, and nothing happens if not. -/
-def exchange (A : Matrix (Fin 8) (Fin 8) ℤ) (r : Fin 8 → ℤ) : (Fin 8 → ℤ) × (Fin 8 → ℤ) → (Fin 8 → ℤ) × (Fin 8 → ℤ) := kept (bothMeet A r) fun s => s.1 + s.2
+/-- **The exchange**: both meet `r` if the sum is kept, and nothing happens if not. This is `RegisterExchange.exchange`, with addresses as labels. -/
+def exchange (hr : B A r r = 2) : Equiv.Perm ((Fin 8 → ℤ) × (Fin 8 → ℤ)) :=
+  let e : Equiv.Perm (Fin 8 → ℤ) := Function.Involutive.toPerm (Splitting.flip A r) (flip_twice hr)
+  RegisterExchange.exchange e e (flip_twice hr) (flip_twice hr) id id
 
 /-- **It is the hop of a charge with its unit.** Let `p` overlap `r` by `−1` and `q` by `1`. The charge is at `p` or at `p + r`, the unit at `q` or at `q − r`. If both are at the start they go over together, if both are at the end they come back, and if one of them is missing nothing happens. -/
 theorem exchange_is_hop (h : Hyp A) (hr : B A r r = 2) (hp : B A p r = -1) (hq : B A q r = 1) :
-    exchange A r (p, q) = (p + r, q - r) ∧ exchange A r (p + r, q - r) = (p, q) ∧ exchange A r (p + r, q) = (p + r, q) ∧ exchange A r (p, q - r) = (p, q - r) := by
+    exchange hr (p, q) = (p + r, q - r) ∧ exchange hr (p + r, q - r) = (p, q) ∧ exchange hr (p + r, q) = (p + r, q) ∧ exchange hr (p, q - r) = (p, q - r) := by
   have p' : B A (p + r) r = 1 := by rw [B_add_left, hp, hr]; rfl
   have q' : B A (q - r) r = -1 := by rw [sub_eq_add_neg, B_add_left, B_neg_left, hq, hr]; rfl
   have fp : Splitting.flip A r p = p + r := by simp only [Splitting.flip, hp]; module
@@ -158,7 +159,8 @@ theorem exchange_is_hop (h : Hyp A) (hr : B A r r = 2) (hp : B A p r = -1) (hq :
   have fp' : Splitting.flip A r (p + r) = p := by simp only [Splitting.flip, p']; module
   have fq' : Splitting.flip A r (q - r) = q := by simp only [Splitting.flip, q']; module
   have k (s : (Fin 8 → ℤ) × (Fin 8 → ℤ)) := (sum_kept h hr s).1
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> unfold exchange PersistenceMechanics.KeptMove.kept
+  have ex (s : (Fin 8 → ℤ) × (Fin 8 → ℤ)) : exchange hr s = if (bothMeet A r s).1 + (bothMeet A r s).2 = s.1 + s.2 then bothMeet A r s else s := rfl
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> rw [ex]
   · rw [ite_eq_left ((k _).2 (by simp only [hp, hq]; rfl))]; exact Prod.ext fp fq
   · rw [ite_eq_left ((k _).2 (by simp only [p', q']; rfl))]; exact Prod.ext fp' fq'
   · rw [ite_eq_right fun z => absurd ((k _).1 z) (by simp only [p', hq]; decide)]
@@ -202,4 +204,4 @@ def second : Fin 3 → V := ![![-1, -3, -3, -5, -4, -3, -2, -1], ![-2, -3, -4, -
 theorem shares : ∀ i : Fin 3, pairing first first = 2 ∧ pairing (second i) (second i) = 2 ∧ pairing first (second i) = ![1, 0, -1] i ∧ (pairs first (second i)).length = ![2, 14, 56] i ∧ (movers first (second i)).length = ![2, 24, 54] i ∧
     ∀ c ∈ pairs first (second i), c = first ∨ c = second i ∨ ∃ r ∈ movers first (second i), Splitting.flip gram r first = c ∨ Splitting.flip gram r (second i) = c := by decide +kernel
 
-end E8Transitions.Exchange
+end E8Action.Exchange

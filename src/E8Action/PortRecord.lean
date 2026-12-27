@@ -1,4 +1,4 @@
-import E8Transitions.PortPrice
+import E8Action.PortPrice
 import PersistenceMechanics.RecordBounds
 
 /-!
@@ -39,8 +39,8 @@ import PersistenceMechanics.RecordBounds
 noncomputable section
 open Finset Filter Topology
 open scoped InnerProductSpace
-namespace E8Transitions.PortRecord
-open E8Action E8Action.JointStep E8Action.PortCoin E8Action.PortRegister PortWorld PortPrice PersistenceMechanics CoherentRecord RecordBounds
+namespace E8Action.PortRecord
+open JointStep PortCoin PortRegister PortWorld PortPrice PersistenceMechanics CoherentRecord RecordBounds
 
 variable {X : Type*} [AddCommGroup X] [Fintype X] [DecidableEq X] (d : Fin 3 → X)
 
@@ -118,4 +118,4 @@ theorem history_price (p : ℕ → X × (Fin 3 → X → ℤ)) (start : bill (p 
 theorem charged_clock {μ : ℝ} (h0 : 0 ≤ μ) (h1 : μ < Real.pi / 2) {θ : Fin 3 → ℝ} (hθ : ForwardStep.mean θ < 1) : ForwardStep.phase μ 0 < ForwardStep.phase μ (0 + θ) := by
   rw [zero_add]; exact ForwardStep.pair_rises h0 h1 hθ
 
-end E8Transitions.PortRecord
+end E8Action.PortRecord

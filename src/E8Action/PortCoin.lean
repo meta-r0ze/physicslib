@@ -6,7 +6,7 @@ import E8Action.InvolutionSpectral
 
 `PortRegister`: a charge that hops holds one of six ways. At the place a unitary acts on them. Norm, Gauss and the symmetry of the axes leave several (`JointStep.three_ways`). This module gives all of them.
 
-**1. The symmetry.** The twelve slice roots act on the six ways as the six reflections `mir` (`E8Transitions.PortWorld.port_reflections`). They keep the clock, the opposite pairs and all internal labels. They make a group of `24`. The inversion of space would make it `48`. It is a symmetry of E8 only if it moves internal labels (`PortWorld.inversion_moves_labels`, `inversion_is`).
+**1. The symmetry.** The twelve slice roots act on the six ways as the six reflections `mir` (`E8Transitions.PortRoots.port_reflections`). They keep the clock, the opposite pairs and all internal labels. They make a group of `24`. The inversion of space would make it `48`. It is a symmetry of E8 only if it moves internal labels (`PortWorld.inversion_moves_labels`, `inversion_is`).
 
 **2. The family** (`by_symmetry`, `by_cube`). What commutes with the reflections is `coin u e o`: one number for the sum of all six ways (`u`), one for what is even under the opposite and has no sum (`e`), one for what is odd (`o`). The inversion takes nothing away. `unitary_iff`: for a unitary these are three phases. One is common to all, so **two angles are free.** `by_all`: only if any two ways could be exchanged would `e = o` hold. **E8 has no such exchange:** opposite roots have the pairing zero, others have one (`PortWorld.port_gram`).
 
