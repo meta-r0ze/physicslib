@@ -19,7 +19,7 @@ import E8Action.ShortestWave
 * `six_runs`, `joint_runs`: such steps exist, and a charge at rest next to its opposite moves to the six next places and leaves one unit behind it.
 * `grover_square`, `grover_symmetric`: the unitary that treats all six directions alike.
 
-**5. The free waves survive as a sector** (`carries`). With this unitary there is a map `J(k)` of a few hops from the old register with `U(k) J(k) = J(k) w(k)`, for the massless walk and for the one with mass (which needs one more side with two values). So the waves have **the same phase at each momentum**: `cos ω = cos μ · mean k`. `J` has no zero if the mass is not zero. It is not a fixed map, as `no_copy` says. So the spectrum survives and the operator does not.
+**5. The free waves survive as a sector** (`carries`). With this unitary there is a map `J(k)` of a few hops from the old register with `U(k) J(k) = J(k) w(k)`, for the massless walk and for the one with mass (here with one more side of two values, which is not needed: `PortCoin.carries_mass_slim`). So the waves have **the same phase at each momentum**: `cos ω = cos μ · mean k`. `J` has no zero if the mass is not zero. It is not a fixed map, as `no_copy` says. So the spectrum survives and the operator does not.
 * `sector_first`, `sector_second`: with phases on the links that do not change, the sector is kept exactly.
 * **`kick_leaves`: a change of the phases takes the carrier out of the sector.** Light changes the phases in each tick. The other waves of the register have the phases `0` and `π` at every momentum, so they do not move (`idle`). A slow charge with a small mass is near them in phase.
 
@@ -28,11 +28,11 @@ import E8Action.ShortestWave
 **6. It is not the only one.** `three_ways`: three unitaries that treat all axes alike and keep norm and Gauss, for a carrier that stays between two places, one that goes straight on, and one that has the cone. `dressed_keeps`: a step may be followed by any phase at the place that reads the squares and is `1` where they have none. This changes nothing without a field. `axis_keeps`: on `Spin` itself a step with **one axis for each tick** keeps the norm for all phases, by `(1 ± αⱼ)/2`. It has another cone and it reads the tick (`tools/joint_step.py`).
 
 **What is not derived.**
-* That a node holds the direction. `Spin` has four dimensions and the two walls eight, and `E8Constants.CarrierDirectionRegister` has the five directions of a composite, three lines of space and two of time. The six values have a name in E8: they are the six forward roots (`ParticleSubstrate.ForwardTicks.six_ticks`), one for each way. So the register would say which root fired last. That a carrier keeps this is a new premise. A hop that is steered by a part of the node is a premise in the repo already (`E8Transfer.SelectiveCarrierRouting`), there for one axis.
-* Which unitary acts at the node. Norm, Gauss, one hop, and the symmetry of the axes do not choose (`three_ways`). The free cone chooses `grover`, but the free cone comes from the walk that fails.
+* That a node holds the direction. `PortRegister` shows that a charge that writes on its links must hold it, and that no reading of the links replaces it. Not derived is where E8 keeps it. `Spin` has four dimensions and the two walls eight, and `E8Constants.CarrierDirectionRegister` has the five directions of a composite, three lines of space and two of time. The six values have a name in E8: they are the six forward roots (`ParticleSubstrate.ForwardTicks.six_ticks`), one for each way. So the register would say which root fired last. That a carrier keeps this is a new premise. A hop that is steered by a part of the node is a premise in the repo already (`E8Transfer.SelectiveCarrierRouting`), there for one axis.
+* Which unitary acts at the node (`PortCoin` has all of them). Norm, Gauss, one hop, and the symmetry of the axes do not choose (`three_ways`). The free cone chooses `grover`, but the free cone comes from the walk that fails.
 * So no result of the repo is replaced here. **The free walk is a law for matter with no field.** What a charge does while a field acts on it has no rule yet.
 
-**Premises.** The six hops, one for each tick. That the parts of the step are the same at each place and do not read the field, but for the phase of the hop. A part that reads the squares is not excluded for `Spin`.
+**Premises.** The six hops, one for each tick. That the parts of the step are the same at each place and do not read the field, but for the phase of the hop. A part that reads the numbers on the links is excluded for `Spin` too (`PortRegister.record_forces`). One that also changes the numbers of other links is not.
 -/
 
 noncomputable section

@@ -6,9 +6,9 @@ import E8Transitions.Region
 
 E8 is fixed (`Stretch`). So a world is a content for each address: `s : V → A`, with finitely many contents and one of them blank. What can grow without end?
 
-**Only the spread of the world.** `Within s R`: all that is not blank is within `R` of some centre, in each of the eight coordinates.
+**Only the spread of the world, if the contents are finitely many.** `Within s R`: all that is not blank is within `R` of some centre, in each of the eight coordinates.
 * `back_or_spread`: a history of any rule has one of two forms. Some earlier state comes back, perhaps at another place, or **the world spreads past every bound for good.** There is no third form.
-* `only_spread`: a number that is read from the world and does not depend on where it is stays bounded as long as the spread does. **So nothing grows without end unless the spread does.** This holds for each number: sizes, counts, costs, a common scale.
+* `only_spread`: a number that is read from the world and does not depend on where it is stays bounded as long as the spread does. **So, with finitely many contents, nothing grows without end unless the spread does.** This holds for each number: sizes, counts, costs, a common scale.
 
 **How fast?** Something that is not blank comes from a neighbour.
 * `reach`: then the spread is at most `R + k n` after `n` ticks.
@@ -35,7 +35,7 @@ By a numerical count one start fills `2, 6, 12, 25, 36, 56, 80, 117` addresses a
 
 **What PM adds.** An update that merges no states comes back to the start or never repeats (`PersistenceMechanics.Growth.repeat_or_grow`). It does not say which (`ClosedStart.small_world`). So growth is allowed and not forced.
 
-**Premises:** finitely many contents at an address, and one blank. The phases of waves are real numbers and not such contents. For them this holds after they are written in whole units: with a budget for each tick a link has finitely many numbers (`E8Action.WholeRate.few`). The state is then an amplitude on worlds. `amplitude_spread`: each mean over such worlds is bounded as long as their spread is. `only_spread` is for a world with an edge. `few_readings` needs no edge.
+**Premises:** finitely many contents at an address, and one blank. **A charge with its links has no such contents:** the number on a link has no bound, and in a closed world it can grow while nothing spreads (`PortWorld.straight_grows`). The phases of waves are real numbers and not such contents. For them this holds after they are written in whole units: with a budget for each tick a link has finitely many numbers (`E8Action.WholeRate.few`). The state is then an amplitude on worlds. `amplitude_spread`: each mean over such worlds is bounded as long as their spread is. `only_spread` is for a world with an edge. `few_readings` needs no edge.
 -/
 
 noncomputable section

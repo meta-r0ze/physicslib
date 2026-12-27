@@ -23,7 +23,11 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 | Result | Theorem |
 | --- | --- |
 | A world comes back, perhaps at another place, or it spreads past every bound for good | `WaysToGrow.back_or_spread` |
-| Nothing grows without end unless the spread does | `WaysToGrow.only_spread` |
+| With finitely many contents at an address, nothing grows without end unless the spread does | `WaysToGrow.only_spread` |
+| **A charge with its links has no such finite contents.** One that goes straight on in a closed world takes one unit off each link of its ring in each lap. It obeys PM and Gauss, nothing spreads, and the cost goes past each bound | `PortWorld.straightWorld`, `straight_grows`, `straight_law`, `no_finite_code`, `needs_finite` |
+| No range of the numbers on the links is kept by the joint step, for any coin. A Governor that reads the norm does not bound them | `PortWorld.range_leaks`, `governor_reads_norm`, `net_go`, `net_loop` |
+| A finite register comes back. One of finitely many dimensions comes back as near as one wants, and each continuous reading of it is bounded | `PortWorld.cut_goes`, `cut_returns`, `comes_near`, `readings_bounded` |
+| The six ways are the six forward roots. The slice roots are six reflections of them and keep all labels. The inversion of space moves labels | `PortWorld.port_roots`, `rootEdge`, `port_reflections`, `port_gram`, `inversion_moves_labels`, `inversion_is` |
 | The spread is at most in proportion to time, and each total at most a power of it | `WaysToGrow.reach`, `totals` |
 | What is read at one address has finitely many values, so it has a top | `WaysToGrow.few_readings`, `reading_top` |
 | The common rest phase does not grow: it was never smaller, and it cannot drift | `RestScale.never_smaller`, `no_drift` |
