@@ -20,10 +20,19 @@ import Mathlib.Analysis.Real.Pi.Bounds
 * This does not contradict `Z`. `Z` counts the expected transitions of another object. Nothing here changes it.
 * `index_over_line`: `Z` is a little more than one line gives in one refresh, and less than two give. So **if** `Z` were a demand of phase, one line could not pay it (`index_needs_two`). The rest record is on one line and lasts.
 
+**What the zero of the background means.** Three things are kept apart.
+
+| | Status |
+| --- | --- |
+| No excitation above the background | Derived. The background is a zero mode, and the update leaves it as it is (`ModeRecord.stationary_fixed`) |
+| No extra bill for the background | Put in. The demand of `VacuumCell.model` is a free number (`demand_is_given`), and `1 0` sets it to zero |
+| No work of the whole node | **Not derived.** `zero_is_relative`: a common rate `c` for all states adds `c` to each bill and changes no state but by a common phase. So the model can not see it |
+
 **What a turn of the clock gives.** Room for `π` of phase on each line at each tick, which is a limit of what can be told apart (`AlignedRestPhase.line_phase_bound`). It is no work and no fuel.
 
 **What is not used is not saved.**
 * `reserve_is_clock`: the reserve of the rest record reads the count of ticks and not the amplitude.
+* `clock_unread`: the update of the amplitude does not read this count. So the reserve is a reading that nothing uses, and no provision.
 * `amplitude_keeps_none`: no continuous reading of the amplitude gains the same amount at each tick. So the amplitude has no store in it.
 * `clock_no_way_back`: the count of ticks starts at zero, and this state has no state before it. So it is a count that an observer keeps, and no register of a world that loses nothing.
 -/
@@ -82,7 +91,24 @@ theorem index_needs_two (n : ℕ) : StationaryNecessity.Persists (VacuumCell.mod
     have : (2 : ℝ) ≤ n := by exact_mod_cast h
     nlinarith
 
+/-! ## What the zero means -/
+
+/-- **The demand of the vacuum cell is what is put in.** -/
+theorem demand_is_given (n : ℕ) (w : ℝ) : (VacuumCell.model n w).demand = w := rfl
+
+/-- **A common rate for all states does not show.** It adds `c` to the rate of each mode, also to the rate zero of the background, and the state changes by a common phase only. -/
+theorem zero_is_relative {ι : Type} [Fintype ι] [DecidableEq ι] (H : Matrix ι ι ℂ) (v : ι → ℂ) (E c τ : ℝ) (hv : H *ᵥ v = (E : ℂ) • v) :
+    (H + (c : ℂ) • 1) *ᵥ v = ((E + c : ℝ) : ℂ) • v ∧
+    ModeRecord.modeUpdate (H + (c : ℂ) • 1) τ *ᵥ v = Complex.exp (((-(c * τ) : ℝ) : ℂ) * Complex.I) • (ModeRecord.modeUpdate H τ *ᵥ v) := by
+  have a : (H + (c : ℂ) • 1) *ᵥ v = ((E + c : ℝ) : ℂ) • v := by rw [add_mulVec, hv, smul_mulVec, one_mulVec, ← add_smul]; push_cast; rfl
+  refine ⟨a, ?_⟩
+  rw [ModeRecord.modeUpdate_mode _ _ _ _ a, ModeRecord.modeUpdate_mode _ _ _ _ hv, smul_smul, ← Complex.exp_add]
+  congr 2; push_cast; ring
+
 /-! ## The reserve is a count of ticks -/
+
+/-- **The update does not read the count.** -/
+theorem clock_unread (d : ℝ) (hd : d ≠ 0) (τ : ℝ) (hτ : 0 < τ) (n m : ℕ) (ψ : ConcreteFermion.Sites → ℂ) : ((restRecord d hd τ hτ).tick (n, ψ)).2 = ((restRecord d hd τ hτ).tick (m, ψ)).2 := rfl
 
 /-- **The reserve reads the clock**, and is the same for each amplitude. -/
 theorem reserve_is_clock (d : ℝ) (hd : d ≠ 0) (τ : ℝ) (hτ : 0 < τ) (n : ℕ) (ψ : ConcreteFermion.Sites → ℂ) :

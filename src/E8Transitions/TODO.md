@@ -8,14 +8,15 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md). Repo-wide na
 
 What is known is in [What a transition is](OVERVIEW.md#what-a-transition-is). In the order in which they depend on each other:
 
-1. **Make the test of a node a part of the definition.** The test is: an occupied carrier, each possible state of it turns at one rate under the update of its own site, and this update couples its pair (`PersistenceMechanics.JointParts.Held`). It holds for the rest record and for two entangled ones (`E8Action.Execution.JointRest`). `AdmittedExecution` does not ask for it. Then check the records of the other libraries with it.
-2. **An event that makes two whole nodes.** It has to bring in a second carrier and the rate `√(d² + 1)` once more (`JointRest.no_free_division`). The second hop is there. `PairBirth` has a rate that comes in from light, and makes a full wave and an empty place. Test first if each of these two is held at a site of its own.
-3. **Binding.** A saving needs a term in the update that acts on both nodes, since entanglement alone gives none (`JointParts.bill_adds`). Find such a term among the existing composites, with a rate of the whole below the sum. `PersistenceMechanics.Execution.CompositeExecution` holds one state for each part, so an entangled whole has to be read as in `JointRest.view`.
-4. **Decay.** In a finite closed world nothing ends for good (`Region.fixed_no_decay`). A decay hands weight to fresh room. Say what the fresh room is on E8, and who owns the rest (`Population.fusion`).
+1. **What holds one record at one place?** No free step does (`OneToTwo.walk_not_at_a_place`, `wall_not_at_a_place`), and the reading of the rest record puts the position in by hand (`place_is_given`). So Margin is not tested by the state. Look for a state of matter and links with one rate that is not on all places. Then read the position from the state. Until then there is no population of nodes in space.
+2. **A step of links and matter that keeps the waves of matter.** This is what a pair from light waits for (`PairRecords.goes_up` takes the phases of the links as given). `E8Action.JointStep.joint` is a joint step, but a change of the links takes the carrier out of the waves (`kick_leaves`). The work on this step is in the [E8Action TODO](../E8Action/TODO.md).
+3. **Make the test of a record a part of the definition**: an occupied carrier, each possible state of it turns at one rate, and the update couples its pair (`PersistenceMechanics.JointParts.Held`). `AdmittedExecution` does not ask for it (`Division.definition_counts_nothing`). Then check the other libraries with it. A pair at rest on the walk has no unequal drives (`PairRecords.rest_same_drive`). Say what Protocol asks of it.
+4. **Binding.** A saving needs a term in the update that acts on both, since entanglement alone gives none (`JointParts.bill_adds`). This is likely the same question as 1. `PersistenceMechanics.Execution.CompositeExecution` holds one state for each part, so an entangled whole has to be read as in `JointRest.view`.
+5. **Decay.** The way back of a pair is there (`PairRecords.goes_down`). Say what the fresh room is on E8 in which a decay does not come back (`Region.fixed_no_decay`).
 
-Not before 1: a population law for nodes, and rates.
+Closed: one carrier into two (`OneToTwo.one_never_two`, `matter_no_room`).
 
-**A lead from cellular automata.** Reversible rules on changing networks do not make a node without help. Either new names are parts of the old name, or each node has a hidden store of blank nodes (Arrighi, Durbec, Emmanuel, arXiv 1805.10330). For E8 this asks: is the blank store the empty addresses (`Region`), or the lower waves (`PairBirth.least_filling`)?
+**A lead from cellular automata.** Reversible rules on changing networks do not make a node without help. Either new names are parts of the old name, or each node has a hidden store of blank nodes (Arrighi, Durbec, Emmanuel, arXiv 1805.10330). For E8 the lower waves are such a store (`PairRecords.goes_up`). It holds carriers and no phase.
 
 ## Consequence: all the ways to grow
 

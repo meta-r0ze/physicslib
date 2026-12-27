@@ -5,7 +5,11 @@ import PersistenceMechanics.JointParts
 /-!
 # Two whole nodes in one entangled state
 
-Two carriers rest at two sites, each on the two walls of its own site. The rest update `ReferenceDetuning.Hw d 0` has two modes with the rate `√(d² + 1)`, one for each spin (`modes_rate`). `joint d c` puts the first carrier in the mode `i` and the second in the mode `j` with the amplitude `c i j`.
+Two carriers rest, each on the two walls. The rest update `ReferenceDetuning.Hw d 0` has two modes with the rate `√(d² + 1)`, one for each spin (`modes_rate`). `joint d c` puts the first carrier in the mode `i` and the second in the mode `j` with the amplitude `c i j`.
+
+**Where are they?** `Hw d 0` is the block with the momentum zero. It has no hop in space. So there are two readings.
+* **In the lattice with its hops** a rest record is a wave on all places alike (`E8Transitions.OneToTwo.wall_not_at_a_place`), and the two carriers share it. For carriers `c` is then the singlet (`Entanglement.shared_mode`).
+* **At two sites** only on a premise: that nothing hops between the sites, or that something holds each carrier at its site. Below, "its own site" is on this premise. It is not derived.
 
 **Both ends are whole nodes, also when they are entangled.**
 * `both_held`: for each `c` both ends are held, each by the hop of its own site.
@@ -25,7 +29,7 @@ Two carriers rest at two sites, each on the two walls of its own site. The rest 
 
 **One carrier on two sites is one node.** `spread_bill`: an amplitude that is spread over sites in any way takes `√(d² + 1)` once. So the bill tells one node on two sites from two nodes, and the number of sites does not.
 
-**What a division has to supply.** `no_free_division`: an update that keeps the generator of the whole takes no state with the rate `√(d² + 1)` to one with twice this rate. So for two nodes at rest out of one, two things have to come in: a second carrier, since the number of full cells is kept (`NativeCarrierState.occupation_preserved`), and the rate `√(d² + 1)` once more. A second hop does not have to be supplied. It is a part of the update at each site.
+**What a division has to supply.** `no_free_division`: an update that keeps the generator of the whole takes no state with the rate `√(d² + 1)` to one with twice this rate. So for two nodes at rest out of one, two things have to come in: a second carrier, since the number of full cells is kept (`NativeCarrierState.occupation_preserved`), and the rate `√(d² + 1)` once more. A second hop between the walls does not have to be supplied. It is a part of the update.
 
 **Not shown here:** an event that brings them in.
 -/

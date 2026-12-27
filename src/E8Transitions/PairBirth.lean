@@ -4,7 +4,7 @@ import Mathlib.Analysis.PSeries
 /-!
 # How a pair of occupied waves is made
 
-**What changes here** is which waves are occupied. The carriers are the same before and after. That each of the two waves is a record that persists by itself is not shown. `Birth` looked for an event that copies a node, and found none. **None is needed. The hop on a link is the event.** It acts on two addresses and on the link between them, and it loses nothing.
+**What changes here** is which waves are occupied. The carriers are the same before and after. That each of the two is a record that persists, in motion, is in `PairRecords`. `Birth` looked for an event that copies a node, and found none. **None is needed. The hop on a link is the event.** It acts on two addresses and on the link between them, and it loses nothing.
 
 **The two branches.** A step with `U + Uᴴ = 2 cos ω` has waves with the phase `ω` and waves with `−ω`. `split`: `U = cos ω − i sin ω N`, with a direction `N` that is Hermitian and has the square one. The upper waves have `N = 1` and the lower ones `N = −1`. Let the lower waves all be taken. Then a carrier that goes from the lower branch to the upper one leaves an empty place behind. **This is two changes in the spectrum, one full place above and one empty place below, and no carrier was made.** So the number of carriers is kept, as `Birth.number_kept` asks, and nothing is copied.
 

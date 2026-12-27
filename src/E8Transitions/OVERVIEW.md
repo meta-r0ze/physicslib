@@ -48,7 +48,7 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 
 | Object | Demand for one refresh | Lasts? |
 | --- | --- | --- |
-| Vacuum node with its background | `0` | Yes. It owes Capacity and Toll only |
+| Vacuum node with its background | `0` above the background. The total is not derived: a common rate does not show (`zero_is_relative`) | Yes. It owes Capacity and Toll only |
 | Rest record that a vacuum node carries | `√(d² + 1)` | Yes, up to `43 π` on one line |
 | Minimal defect of the six-term sum | `Z`, on PM-1's reading | Not built as a state |
 
@@ -67,7 +67,33 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 * **Upkeep is no fuel.** In a closed world a bill that uses up a stock is not paid for good (`Upkeep.closed_bill`).
 * **What two nodes can pass on** is what the update keeps: carriers, and phase rate through a term that acts on both. Room can not be passed on, and phase itself is no stock.
 
-**Entangled nodes** (`JointEnds`, `E8Action.Execution.JointRest`). Two ends can be entangled and each a whole node. Each is held by the hop of its own site, so no reference has to be shared or sent. The common state costs nothing and saves nothing. A division has to supply a second carrier and the rate `√(d² + 1)` once more (`no_free_division`). A label alone is no node (`JointEnds.ends_alike`), and neither are the two cells that part on the ring (`JointEnds.apart_no_mode`).
+**Entangled records** (`JointEnds`, `E8Action.Execution.JointRest`). Two carriers can be entangled and each a whole record, each held by its own two walls. The common state costs nothing and saves nothing. That they are at two places is a premise: the rest update has no hop in space.
+
+**No free record stays at a place** (`OneToTwo.walk_not_at_a_place`, `wall_not_at_a_place`). A state at one place has all momenta, and the rate depends on the momentum. So a record that lasts is a wave on all places. The position in the reading of the rest record is put in and not read (`place_is_given`). **So a persisting node in space is not built yet, not even one.** It needs something that holds a record at a place.
+
+## Three ways from one to two
+
+| | Division of one | Separation of two | A pair from the lower waves |
+| --- | --- | --- | --- |
+| What is there before | One carrier | Two carriers in one place wave, with the two spins (`OneToTwo.two_at_one_place`) | The lower waves, all taken. This is chosen by selection and not forced |
+| Is there an event? | **No, at no rate.** A full turn is `−1` for one carrier and `1` for two (`one_never_two`) | **Not in the existing moves.** A move that does not read the spin keeps the two together (`same_move`), and so does each native program (`Division.lines_never_part`) | **Yes, if the links are driven.** One tick with the phases `θ` takes the share `1 − (mean θ)²` up (`PairRecords.goes_up`) |
+| Where the phase comes from | Nowhere. A free wave of matter has less than two of its kind, at each momentum (`matter_no_room`) | None is needed | The links. Two waves of light have enough at each price in the window (`two_enough`). That they give it is not derived |
+| What the two can keep | – | Each has all six pillars | Each has all six pillars in motion (`both_last`). At rest the two sectors have no unequal drives (`rest_same_drive`) |
+| Narrowest missing premise | None. It is closed | A move that reads the spin | A step of links and matter together that keeps the waves of matter |
+
+* **A whole turn of phase helps in none of them** (`OneToTwo.no_wrap`). The bill reads the phase that is not wrapped.
+* **Rates of the rest update and phases of the walk are not to be added.** They are two steps, and no change of the basis makes them one (`OneToTwo.different_steps`).
+* **The empty place is a record of the many** (`PairRecords.vacancy`, `vacancy_wave`). It turns with the conjugate step. With no other carriers there is nothing to read.
+
+**The way back.** The inverse step takes the same share down (`goes_down`). The phase and the momentum go to the links, and the number of carriers is as before. The two are no longer read apart, and the whole has lost nothing. So a record can end while the whole can be undone. That it stays ended needs room without end (`PersistenceMechanics.DecayRoom.finite_no_law`). An open supply is not needed for this.
+
+| What is counted | Division | Separation | Pair |
+| --- | --- | --- | --- |
+| Vacuum sites | Same | Same | Same |
+| Occupied carriers | Same | Same | Same |
+| Held excitations | Same | Same | Two more |
+| Records at a place | None is built | None is built | None is built |
+| Needs a second vacuum site | – | Yes, to part | Yes. A momentum needs more than one site |
 
 **What the events do.** Before this table was made some of them were called births.
 
@@ -79,13 +105,13 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 | `Birth.copy_by_meeting`, `SplitRecord` | Two messages, and two with a rest. Or a third one that comes out changed | A change of what a message holds, on the premise of a meeting |
 | `Reproduction.root_writes` | One address, and the same address | A write inside one node |
 | `NewNodes` | What a new node would do | No event |
-| `PairBirth` | One set of occupied waves, and another | A change in the spectrum, with the carriers kept |
+| `PairBirth`, `PairRecords` | All lower waves, and an upper wave with an empty lower place | **Two held excitations more**, with the carriers kept, if the links are driven |
 | `Opening`, `OwnRoute`, `CoherentOpening` | Four channels at one site, and at four sites | A change of occupied sites, with the cells kept |
 | `ClosedStart`, `Spread`, `Meeting.never_in_step` | A fixed number of nodes | Motion. No birth |
 | `Meeting.fuse_iff` | Two steps, and one with their sum | A way to write it. No event |
 | `Division.smallest` | One site with a live and a record channel, and two sites with one each | A record parted from its reference. Neither half has a pair for Protocol (`live_alone_none`) |
 
-**So no module of this library shows a node that becomes two nodes, or one that ends for good, in a closed world.** What is shown is how carriers, waves and places change.
+**So no module of this library shows one record that becomes two records of its kind, or one that ends for good, in a closed world.** What is shown is how carriers, waves and places change, and that a driven tick makes a pair.
 
 **The way back.** If two records become one and nothing is lost, a rest has to hold what is missing (`Population.fusion`). A division is this event backwards, and it uses up the rest.
 
@@ -107,7 +133,8 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 | --- | --- |
 | PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
-| Limits of the native machine | `Division`, `JointEnds`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
+| From one record to two | `OneToTwo`, `JointEnds`, `PairRecords` |
+| Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |
 | Loads and pushes, on the field law | `Pull`, `Neighbours`, `NewNodes`, `Horizon`, `MovingPull` |
 | What does not grow, or need not | `Still`, `ClosedStart.small_world`, `WaysToGrow.needs_finite` |
@@ -390,7 +417,7 @@ These were closed and nothing uses them. The proofs are in git at `371d6d5a`.
 
 There are two systems here: the whole that grows, and one new pair of occupied waves. The first set, of 24 December 2026, was about new sites of the lattice. It was removed because E8 is fixed (git: `2a28737e`, removed in `f60b5be8`). These two take its place.
 
-**A pair of occupied waves** is made by a transition (`PairBirth`). The hop on a link takes a carrier from a lower wave to an upper one, and the empty place it leaves is the second. That each of them persists by itself is not shown. No carrier is made and nothing is copied.
+**A pair of occupied waves** is made by a transition (`PairBirth`). The hop on a link takes a carrier from a lower wave to an upper one, and the empty place it leaves is the second. That each of them persists by itself, in motion, is in `PairRecords.both_last`. No carrier is made and nothing is copied.
 
 | Requirement | Pillar | In the birth | Status |
 | --- | --- | --- | --- |

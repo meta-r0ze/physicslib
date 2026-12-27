@@ -7,7 +7,7 @@ import E8Action.Execution.JointRest
 
 **The label of an end is no node by itself.** `ends_alike`: each half has the same cost. So the label gives no two unequal drives, and Protocol has nothing to hold together. The label just stays, in all of its ways at once.
 
-**With the walls of its own site an end is a node.** `dressed`: put each end in a rest mode of its site and let the labels be entangled as in the split. Then each end is held by its own hop, for each amplitude of the labels. `dressed_entangled`: and the whole is still entangled.
+**With two walls of its own an end is a node.** (That it stays at its site is a premise: `E8Action.Execution.JointRest`.) `dressed`: put each end in a rest mode of its site and let the labels be entangled as in the split. Then each end is held by its own hop, for each amplitude of the labels. `dressed_entangled`: and the whole is still entangled.
 * So the reference need not be shared, sent or kept in common. Each site has its second wall, and the update there has the hop.
 * What the two ends keep in common is the sum of the labels. `one_end_breaks`: a change of one end alone breaks it. It costs nothing while no update reads the label (`E8Action.Execution.JointRest.joint_bill`).
 * This is about two occupied ends. That one occupied node becomes two is not shown (`E8Action.Execution.JointRest.no_free_division`).
@@ -23,7 +23,7 @@ import E8Action.Execution.JointRest
 | Live and record channel, just parted | A motion that comes back. It is no node, and no two |
 | The background on all sites | One record that is spread |
 | Two ends with labels only | One relation. The ends have no Protocol |
-| Two ends, each on the two walls of its site | Two nodes, entangled or not |
+| Two ends, each on two walls of its own | Two held records, entangled or not. Two places only if something keeps each at its place |
 -/
 
 noncomputable section
