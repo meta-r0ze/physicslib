@@ -27,6 +27,8 @@ import E8Action.JointStep
 import E8Action.PortRegister
 import E8Action.PortCoin
 import E8Action.FiniteLink
+import E8Action.UnitStock
+import E8Action.SlotMoves
 import E8Action.FluxParts
 import E8Action.AppendixChecks
 import E8Action.D4Gauge

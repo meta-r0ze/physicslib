@@ -394,6 +394,7 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `RequirementRows` | Which frame rows the electroweak refreshes cover |
 | `RequirementComplement` | The rest of the requirement table: complement and per-channel routing |
 | `TableConsequences` | Canonical owner, coverage and reach contract (`Premises`), derived resource partition (`assignment`) and `end_to_end` |
+| `StockCharge` | The electric charge is a reading of a carrier label and no surplus of units on the links (`opposite_differ`, `no_surplus`). In thirds it needs three units or more for each link (`thirds`, `least_units`) |
 | `SubstrateCharge` | The winding charge from the substrate's transfer count, continuous on invertible histories; `θ = 0` without Lüscher's construction; the unit-transfer history is certified outside Lean (`tools/unit_transfer_certificate.py`) |
 | `WeakLocality` | Weak's events do not move: they reach the clock row only, miss the wires, and are restored with the reference |
 | `WeakConfinement` | Clock-owner coverage and the weak reach test used by `TableConsequences.assignment` |

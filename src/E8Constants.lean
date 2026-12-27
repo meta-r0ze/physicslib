@@ -159,6 +159,7 @@ import E8Constants.GaugeWalkBudget
 import E8Constants.NoiseShare
 import E8Constants.VacuumModulus
 import E8Constants.WindingWeights
+import E8Constants.StockCharge
 import E8Constants.SubstrateCharge
 import E8Constants.UnitTransferWitness
 import E8Constants.ThetaBarSelection
