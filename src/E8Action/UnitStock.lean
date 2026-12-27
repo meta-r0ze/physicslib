@@ -1,12 +1,12 @@
 import E8Action.FiniteLink
 import E8Action.PortRegister
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+import E8Action.StateIdentification
 import Mathlib.Algebra.Polynomial.BigOperators
 
 /-!
 # Charge as what a place holds too much
 
-`FiniteLink`: a link holds a fixed number `N` of units, some at one end and the rest at the other. `E8Transitions.FiniteWorld.place_stores` adds up what a place holds. This module drops the charge as a thing of its own and asks how far the units alone go. **It is a model. `E8Constants.StockCharge` and `SlotMoves` say what of it E8 has.**
+`FiniteLink`: a link holds a fixed number `N` of units, some at one end and the rest at the other. This module adds up what a place holds, drops the charge as a thing of its own and asks how far the units alone go. **It is a model. `E8Constants.StockCharge` and `SlotMoves` say what of it E8 has.**
 
 **1. Charge.**
 
@@ -20,7 +20,7 @@ import Mathlib.Algebra.Polynomial.BigOperators
 **2. Which shares are there?**
 * `shares`: the shares of `T` units among six ways are counted by the coefficient of `z^T` in `(1 + z + … + z^N)⁶`. `counts`: for `N = 2` and `T = 5, 6, 7` they are `126, 141, 126`, and for `N = 1` and `T = 2, 3, 4` they are `15, 20, 15`.
 * One unit for each link: `neutral_extends`: **each of the 20 neutral shares belongs to a world that is neutral everywhere.** `charged_extends`: each of the 15 shares with one unit more belongs to a world with the opposite charge next to it. This needs two kinds of places that each hop exchanges.
-* **The way of a hop is not in the shares** (`histories`): a state of all links has one history for each way that holds a unit. This is `PortRegister.field_blind` again. With one unit for each link a charge `+1` has four, so four levels more are needed at a place and not six. `counts`: that makes 60 pairs of a share and a way. If the charge is only the surplus and a schedule says which link moves, no way has to be held.
+* **The way of a hop is not in the shares** : by `unit_moves` and `move_fits` a state of all links has one history for each way that holds a unit. This is `PortRegister.field_blind` again. With one unit for each link a charge `+1` has four, so four levels more are needed at a place and not six. `counts`: that makes 60 pairs of a share and a way. If the charge is only the surplus and a schedule says which link moves, no way has to be held.
 
 **3. One unit on each link.** Each link points one way. `ways`: a place with the surplus `Q` has `3 + Q` ways to give a unit and `3 − Q` ways to take one. A neutral place holds three.
 
@@ -216,10 +216,6 @@ def arrivals (N T : ℕ) : ℕ := (univ.filter fun s : (Fin 6 → Fin (N + 1)) �
 theorem counts : (count 2 5, count 2 6, count 2 7) = (126, 141, 126) ∧ (count 1 2, count 1 3, count 1 4) = (15, 20, 15) ∧ arrivals 1 4 = 60 := by
   refine ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩
 
-/-- **The shares do not tell the way.** Each place where a charge ends has as many histories as ways that hold a unit, and all have this one state of all links after the hop. -/
-theorem histories {N : ℤ} {u : Units X} (h : Fits N u) (x : X) (a : Way) (has : 1 ≤ held d N u x a) : Fits N (writes d a x u) ∧ writes d (JointStep.flip a) (x + hop d a) (writes d a x u) = u :=
-  ⟨(move_fits d h a x).2 has, writes_back d a x u⟩
-
 /-! ## The square -/
 
 /-- The four links go round: the unit of each is at its rear end. -/
@@ -337,30 +333,20 @@ theorem no_shift {S : Type*} [Fintype S] [DecidableEq S] (U M : Matrix S S ℂ) 
 /-- The two directions of a step, as a table on the states that there are. -/
 def both {S : Type*} (R : S → S → Prop) [DecidableRel R] : Matrix S S ℂ := of fun s t => if R s t ∨ R t s then 1 else 0
 
-open scoped Matrix.Norms.Operator in
-/-- **Each step has a finite rule that loses nothing.** Let the step join some states of a finite register, and let no step change the reading `g`. Then for each time `θ` the exponential of the table is unitary, and it goes only between states with one reading. With `R` the hop or the turn of a square, cut to the states that fit, `g` is what Gauss reads. -/
+/-- **Each step has a finite rule that loses nothing.** Let the step join some states of a finite register, and let no step change the reading `g`. Then the evolution by the table (`NativeObservation.exp_unitary`) is unitary for each time, and it goes only between states with one reading. With `R` the hop or the turn of a square, cut to the states that fit, `g` is what Gauss reads. -/
 theorem cut_step {S : Type*} [Fintype S] [DecidableEq S] (R : S → S → Prop) [DecidableRel R] {G : Type*} [DecidableEq G] (g : S → G) (keeps : ∀ s t, R s t → g s = g t) (θ : ℝ) :
-    let U := NormedSpace.exp ((Complex.I * θ) • both R); U * Uᴴ = 1 ∧ ∀ s t, g s ≠ g t → U s t = 0 := by
+    let U := NormedSpace.exp ((-Complex.I * (θ : ℂ)) • both R); U ∈ unitary (Matrix S S ℂ) ∧ ∀ s t, g s ≠ g t → U s t = 0 := by
   intro U
-  have herm : (both R)ᴴ = both R := by
-    ext s t; simp only [both, conjTranspose_apply, of_apply, or_comm]; split_ifs <;> simp
-  constructor
-  · have : Uᴴ = NormedSpace.exp (-((Complex.I * θ) • both R)) := by
-      rw [← Matrix.exp_conjTranspose, conjTranspose_smul, herm]; congr 1; simp
-    have c : Commute ((Complex.I * θ) • both R) (-((Complex.I * θ) • both R)) := (Commute.refl ((Complex.I * θ) • both R)).neg_right
-    rw [this, ← Matrix.exp_add_of_commute _ _ c, add_neg_cancel, NormedSpace.exp_zero]
-  · intro s t ne
-    let D : Matrix S S ℂ := diagonal fun r => if g r = g s then 1 else 0
-    have c : Commute D ((Complex.I * θ) • both R) := by
-      refine Commute.smul_right ?_ _
-      ext a b
-      simp only [D, diagonal_mul, mul_diagonal, both, of_apply]
-      by_cases r : R a b ∨ R b a
-      · have : g a = g b := r.elim (keeps a b) fun k => (keeps b a k).symm
-        simp only [this, r, ite_true, mul_one, one_mul]
-      · simp only [r, ite_false, mul_zero, zero_mul]
-    have := congrFun (congrFun (c.exp_right).eq s) t
-    simp only [D, diagonal_mul, mul_diagonal] at this
-    simpa only [ite_true, one_mul, Ne.symm ne, ite_false, mul_zero] using this
+  refine ⟨NativeObservation.exp_unitary _ (by ext s t; simp only [both, conjTranspose_apply, of_apply, or_comm]; split_ifs <;> simp) θ, fun s t ne => ?_⟩
+  have c := RectangularEvolution.scaled (both R) (both R) (diagonal fun r => if g r = g s then (1 : ℂ) else 0) (by
+    ext a b
+    simp only [diagonal_mul, mul_diagonal, both, of_apply]
+    by_cases r : R a b ∨ R b a
+    · have : g a = g b := r.elim (keeps a b) fun k => (keeps b a k).symm
+      simp only [this, r, ite_true, mul_one, one_mul]
+    · simp only [r, ite_false, mul_zero, zero_mul]) (-Complex.I * (θ : ℂ))
+  have := congrFun (congrFun c s) t
+  simp only [diagonal_mul, mul_diagonal] at this
+  simpa only [ite_true, one_mul, Ne.symm ne, ite_false, mul_zero] using this.symm
 
 end E8Action.UnitStock

@@ -82,6 +82,7 @@ import E8Action.Machine.RegisterInteraction
 import E8Action.Machine.ChiralRegisterCurrent
 import E8Action.Machine.ClockDynamics
 import E8Action.Machine.RegisterControl
+import E8Action.Machine.RegisterExchange
 import E8Action.Machine.RootOrderComparison
 import E8Action.Machine.CoherentGate
 import E8Action.Machine.GluedRegister

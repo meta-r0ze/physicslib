@@ -63,7 +63,6 @@ still holds for carrier permutations, but it does not exclude this spin action.
 | The square on finite links | `UnitStock.reverse_gauss`, `reverse_back`, `squares_turn`, `even_stuck`, `reads_four`, `need_order`, `apart_commute`, `no_shift`, `cut_step` | An act of the field alone. It has to read four links, and squares with a common link need an order |
 | The least change of the field, and of a hop | `FieldMoves.goes_round`, `least_is_ring`, `square_least`, `triangle_least`, `square_only`, `two_phases`, `must_write`, `one_write` | A square on the three axes, a triangle on the slice of D₄. One angle is left. A hop must write, and its own link is the least |
 | One rule for the square and the hop | `FieldMoves.square_is_kept`, `hop_is_kept`, `all_even` | All parties go over if Gauss reads the same afterwards |
-| One pulse for two carriers | `JointPulse.each_alone`, `condition_ties`, `pulse_ties` | Pulses of each carrier alone never make a condition |
 | What routing can do | `SlotMoves.tick_even`, `two_even`, `square_not_even`, `carried_not_even`, `stream_breaks`, `stream_turn` | No routing of full and empty slots, and no chain of rules for two slots, turns a square or lets a charge hop only where there is a unit |
 | The three parts of the numbers on the links | `FluxParts.parts`, `rings_iff`, `even_iff`, `three_left`, `two_places` | Gauss fixes the slope, the squares reach the rounds, and **one number for each axis is left**. The three totals say it. Only hops change it |
 | Its price | `FluxParts.least_price`, `least_reached`, `whole_price`, `price_shift` | A total `N` costs at least `N²` over the number of places, and in whole numbers at least `N`. A density costs in proportion to the world |
@@ -411,6 +410,42 @@ The native machine files are in [E8Action/Machine](../E8Action/Machine.lean).
 They share the E8Action build layer. The downstream
 [transport library](../ParticleSubstrate/OVERVIEW.md) owns the node handoff and its
 record lifecycle.
+
+### Who owns what: two carriers, links and conditions
+
+Five questions are kept apart. **Written down:** is there such a map? **On the registers:** does it act on full and empty slots with an exact readout? **Allowed:** does `Admission` let it in? **Priced:** is its cost given? **Chosen:** does PM or E8 say that the tick runs it? `Admission` lets in each unitary that is local, so "allowed" says little.
+
+| Concept | Owner | On the registers | Priced | Chosen |
+| --- | --- | --- | --- | --- |
+| Slots, full or empty, and their tick | `NativeCarrierState`, `NativeCarrierProtocol` | Yes | Counted by events (`CarrierCost`) | The routing is supplied |
+| Two banks with a label each | `IndependentRegisters` | Yes | No | Supplied |
+| Any table on one bank | `RegisterHamiltonian` | Yes | No | Supplied |
+| Sums and products of relabelings | `RegisterPrograms` | Yes | No | Supplied |
+| A product act on two banks | `RegisterInteraction` | Yes | No | Supplied |
+| Any permutation of pairs, and its phases | `RegisterControl` | Yes | No | Supplied |
+| One root pulse on one carrier | `CarrierRootGate`, `RootTransferPhase` | Yes | `RootPulseEvents`, `RootTransferAccounting` | The rate is not |
+| **One root pulse on a pair** | `RegisterExchange.root_pulse`, on `RegisterInteraction` | Yes | No | **No** |
+| **An exchange that keeps a sum** | `RegisterExchange.exchange`, on `RegisterControl` and `PersistenceMechanics.KeptMove` | Yes | No | **No**. No program gives it (`carrier_exchange`) |
+| A root that is switched | `ClockControlledRoot` (by the clock), `InBandRootReadout` (parity of one address) | On lattice addresses | The read is | The schedule is supplied |
+| Coherent links of a packet | `NativeCoherentLinks`, `NativePacketLinks`, `NativePacketUpdate`, `ConfigurationControls` | Yes, on carrier labels | By the action | The controls are supplied. **They turn what crosses, and hold no number** |
+| The number on a link, and its hop | `WholeRate`, `FiniteLink`, `UnitStock` | **No register is named for it** | `q n²/2`, with a premise | No |
+| What a charge must hold when it hops | `PortRegister` | Six addresses are there, no rule puts a charge on them | No | No |
+| Coins on six ways | `PortCoin`, `JointStep` | On `Way`, not on carriers | No | Two angles are free |
+| What routing can not do | `SlotMoves` (full and empty slots), `RegisterExchange.no_program` (amplitudes) | Limits | | |
+| The least change of links | `FieldMoves` | Any links between any places | | Not forced |
+| Messages that meet | `E8Transitions.Exchange` | On addresses of nodes and not on carriers | A meeting is (`SplitRecord.record_price`) | A premise |
+
+**The shortest way from a root to an exchange of two carriers.**
+
+| Step | Status |
+| --- | --- |
+| 1. A root of E8 is a relabeling of the eight carriers | Proved (`CarrierWeyl.simple_is_root`) |
+| 2. It runs as a pulse on one carrier | Written down and unitary (`CarrierRootGate`). That it runs in part of a turn is a premise |
+| 3. Two carriers sit in two banks at one place | Premise (`IndependentRegisters`) |
+| 4. Both turn in one act, by the same root | On the registers (`RegisterExchange.root_pulse`). **That the tick does this, and not a turn of each alone, is not derived** |
+| 5. Only pairs that keep their sum turn | On the registers (`exchange_realized`). It does not follow from step 4 (`carrier_exchange`). **That a pair that breaks the sum is refused is not derived** |
+
+Steps 4 and 5 are one question: **why does a tick act on a pair, and only if the sum stays?** No new hardware answers it.
 
 The canonical placement is ParticleSubstrate `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in E8Action. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
 

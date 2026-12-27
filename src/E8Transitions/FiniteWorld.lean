@@ -10,9 +10,9 @@ import E8Action.FiniteLink
 
 | Statement | Where |
 | --- | --- |
-| A hop stays in the range exactly if its near store has a unit | `go_within`, `open_iff_unit` |
+| A hop stays in the range exactly if its near store has a unit | `go_within` |
 | The way that a charge came by is always open | `back_open` |
-| A charge has an open way, unless `6B` units come in at its place. This is Gauss | `some_open`, `place_stores` |
+| A charge has an open way, unless `6B` units come in at its place. This is Gauss | `some_open`; `E8Action.UnitStock.surplus` |
 | **Straight on, and back where the way is shut:** one hop in each tick, nothing merges, Gauss is kept | `turn`, `turn_stays`, `turn_inj`, `turn_law` |
 | Each history of it comes back exactly, and its price has a top | `turn_returns` |
 | **In a closed world the field turns the charge round** | `must_turn` |
@@ -103,14 +103,6 @@ theorem some_open [Fintype X] {B : ℕ} {p : Site X} (h : Within B p) (g : -(6 *
   have e (a : Way) : ahead d a p = -(B : ℤ) := le_antisymm (not_lt.1 (no a)) (abs_le.1 (ahead_bound d h a)).1
   rw [← ahead_sum, sum_congr rfl fun a _ => e a] at g
   simp at g
-
-/-- **What a place holds.** Give each way the store of its near end. The six stores less the charge are kept, and this is Gauss. -/
-theorem place_stores [Fintype X] (B : ℕ) (p : Site X) : ∑ a, (B + ahead d a p) = 6 * B + WholeRate.out d p.2 p.1 := by
-  rw [sum_add_distrib, ahead_sum]; simp
-
-omit [DecidableEq X] in
-/-- A way is open exactly if its near store has a unit. -/
-theorem open_iff_unit (B : ℕ) (a : Way) (p : Site X) : Open d B a p ↔ 1 ≤ B + ahead d a p := by unfold Open; omega
 
 /-! ## Straight on, and back where there is no unit -/
 

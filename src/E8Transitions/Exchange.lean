@@ -21,7 +21,7 @@ import E8Action.FieldMoves
 * `exchange`: do this if the sum is kept, and nothing if not. `exchange_is_hop`: **this is the hop of a charge with its unit, state for state** (`E8Action.SlotMoves.carried`). `there_are`: the roots hold such steps.
 * For a square each corner has to be kept and not only one sum. `labels_tell`: four steps that overlap by one each do for labels of the corners. `places_do_not_tell`: the places of the corners do not.
 
-**What is still missing: who asks if the sum is kept?** In `exchange` the question is put in. A meeting does not ask it.
+**What is still missing: who asks if the sum is kept?** In `exchange` the question is put in. A meeting does not ask it. The machine has the same exchange on carriers, and the same gap (`E8Action.RegisterExchange`).
 
 **A system of two messages** (`shares`). Fix the sum of two messages that overlap by `0` or `−1`. There are `14` or `56` ordered ways to share it, and from the pair each other way is reached in one exchange, up to a change of places. So which way the sum is shared does not last. What can last is a pattern over all ways. If all exchanges count alike, the levels of the patterns are whole numbers in units of one angle (`tools/exchange_levels.py`, by number):
 
@@ -31,7 +31,7 @@ import E8Action.FieldMoves
 | `0` | 14 | `12` (1), `0` (7), `−2` (6) |
 | `−1` | 56 | `27` (1), `9` (7), `−1` (27), `−3` (21) |
 
-The ratios have no free number in them. That the exchanges run at all, and at one place, is a premise. What such a system is in the world is open.
+The ratios have no free number in them. That the exchanges run at all, and at one place, is a premise. These are no particles: the particles of the repo are in ParticleAction and do not use this.
 
 **Premises.** A message that is met acts as the root of the reflection. Messages that meet are at one place.
 -/
