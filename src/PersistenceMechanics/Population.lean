@@ -12,6 +12,8 @@ A record of a closed world is a reading of its state. It follows its own rule if
 * `shared`: two records that both hold one part that changes are not separate. **So two records with one common reference are parts of one record, unless the reference is a value that never differs** (`shared_fixed`). Two executions that each get a copy of the same service are separate, since each has its own copy in its state.
 * `fusion`: if two become one with fewer values and nothing is lost, a rest has to hold what is missing. The way back is a division, and it uses up this rest.
 
+**What this does not count.** These are readings with definite values. The parts of an entangled state can each be held and are not separate in this sense (`JointParts.not_separate`). So this is a limit on information and not on the number of held parts.
+
 So a closed world does not make a record out of nothing and does not lose one. What can change is where its records are and which of them are read.
 
 No substrate is assumed here.

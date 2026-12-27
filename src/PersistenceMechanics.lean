@@ -37,6 +37,8 @@ import PersistenceMechanics.Growth
 import PersistenceMechanics.CoherentRecord
 import PersistenceMechanics.KeptMove
 import PersistenceMechanics.Population
+import PersistenceMechanics.Upkeep
+import PersistenceMechanics.JointParts
 import PersistenceMechanics.RecordBounds
 import PersistenceMechanics.Capture
 import PersistenceMechanics.Turning

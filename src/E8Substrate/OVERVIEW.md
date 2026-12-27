@@ -181,7 +181,8 @@ of the generic necessity result.
 
 ## Six-pillar presence audit
 
-`Impedance` prices a minimal defect's pillars per cycle; the necessity of those pillars for a
+`Impedance` prices a minimal defect's pillars per cycle. It is not what a vacuum node or a rest record
+takes for one refresh (E8Action `Execution/NodeBill`); the necessity of those pillars for a
 record is E8Action `Execution/`. The two meet in E8Action OVERVIEW, "Necessity and price"
 (Capacity: `pi Delta` two ways). `RequirementMap` is the bridge from PM's requirements to these
 theorems, not a system.

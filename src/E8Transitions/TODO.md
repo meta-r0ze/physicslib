@@ -8,12 +8,14 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md). Repo-wide na
 
 What is known is in [What a transition is](OVERVIEW.md#what-a-transition-is). In the order in which they depend on each other:
 
-1. **When is a reading a node?** `AdmittedExecution` takes the reading and the pair of its Protocol from outside (`Division.definition_counts_nothing`). Say what makes them belong to the update. A first form: the record is a state that only turns its phase under the update, and its pair are two parts of this state that the update couples. `restRecord` is of this form. Then the number of nodes is a number of the update.
-2. **A division with two whole outputs.** The native machine parts a line from its reference and never its two lines (`Division.live_alone_none`, `lines_never_part`). Look at the wall record: can an existing update take one state on the two walls of one site to states on two sites that each have both walls (`ParticleSubstrate.TwoSiteHandoff`, `E8Action.Execution.HandoffUpdate`)?
-3. **Binding.** Two nodes with one common part that changes are one record (`Population.shared`). Find a whole of this kind among the existing composites, with a level that its parts do not have.
+1. **Make the test of a node a part of the definition.** The test is: an occupied carrier, each possible state of it turns at one rate under the update of its own site, and this update couples its pair (`PersistenceMechanics.JointParts.Held`). It holds for the rest record and for two entangled ones (`E8Action.Execution.JointRest`). `AdmittedExecution` does not ask for it. Then check the records of the other libraries with it.
+2. **An event that makes two whole nodes.** It has to bring in a second carrier and the rate `√(d² + 1)` once more (`JointRest.no_free_division`). The second hop is there. `PairBirth` has a rate that comes in from light, and makes a full wave and an empty place. Test first if each of these two is held at a site of its own.
+3. **Binding.** A saving needs a term in the update that acts on both nodes, since entanglement alone gives none (`JointParts.bill_adds`). Find such a term among the existing composites, with a rate of the whole below the sum. `PersistenceMechanics.Execution.CompositeExecution` holds one state for each part, so an entangled whole has to be read as in `JointRest.view`.
 4. **Decay.** In a finite closed world nothing ends for good (`Region.fixed_no_decay`). A decay hands weight to fresh room. Say what the fresh room is on E8, and who owns the rest (`Population.fusion`).
 
 Not before 1: a population law for nodes, and rates.
+
+**A lead from cellular automata.** Reversible rules on changing networks do not make a node without help. Either new names are parts of the old name, or each node has a hidden store of blank nodes (Arrighi, Durbec, Emmanuel, arXiv 1805.10330). For E8 this asks: is the blank store the empty addresses (`Region`), or the lower waves (`PairBirth.least_filling`)?
 
 ## Consequence: all the ways to grow
 

@@ -23,6 +23,7 @@ import E8Transitions.StepCharge
 import E8Transitions.Spread
 import E8Transitions.Birth
 import E8Transitions.Division
+import E8Transitions.JointEnds
 import E8Transitions.Volume
 import E8Transitions.Reproduction
 import E8Transitions.Seed

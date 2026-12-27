@@ -27,7 +27,7 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 | Occupied cells | Full carrier labels | No (`E8Action.NativeCarrierState.occupation_preserved`) |
 | Occupied sites | Sites with a full cell | Yes, up to the number of cells (`Division.sites_le_cells`, `E8Action.SiteSeparation.separates`) |
 | Separate records | Readings that follow their own rule and do not limit each other | No, if nothing is lost (`PersistenceMechanics.Population.same_number`). At most `2ᵏ ≤ C(8V, N)` for `N` full cells on `V` sites (`Division.records_room`) |
-| Persisting nodes | `AdmittedExecution` with `Persists` | **Open.** The definition takes the reading from outside, so it fits each update, also an empty one (`Division.definition_counts_nothing`) |
+| Persisting nodes | Occupied carriers whose every possible state turns at one rate under the update of its own site, with a pair that this update couples (`PersistenceMechanics.JointParts.Held`, `E8Action.Execution.JointRest`) | **Open.** `AdmittedExecution` alone does not ask for this and fits each update, also an empty one (`Division.definition_counts_nothing`) |
 
 **The node.** The one that is worked out is `E8Action.Execution.RestProtocol.restRecord`:
 
@@ -41,8 +41,33 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 | Protocol | One component of each wall, coupled by the hop. Without the hop it fails (`restProtocol_needs_hop`) |
 | Governor | The norm, which the update keeps |
 | Toll | One tick |
-| What makes two of them two | Separate states. A common part that changes makes them parts of one (`Population.shared`) |
+| What makes two of them two | Two occupied carriers, each held by its own site. The bill shows it: `2 √(d² + 1)` and not `√(d² + 1)` (`JointRest.joint_bill`, `spread_bill`). They may be entangled (`singlet_two_nodes`) |
 | When it ends | A pillar fails. In a closed finite world it then comes back (`Region.fixed_no_decay`, `PersistenceMechanics.DecayRoom.finite_no_law`) |
+
+**What a node costs** (`E8Action.Execution.NodeBill`, `PersistenceMechanics.Upkeep`). Three objects, and only the last has the price `Z = α⁻¹`.
+
+| Object | Demand for one refresh | Lasts? |
+| --- | --- | --- |
+| Vacuum node with its background | `0` | Yes. It owes Capacity and Toll only |
+| Rest record that a vacuum node carries | `√(d² + 1)` | Yes, up to `43 π` on one line |
+| Minimal defect of the six-term sum | `Z`, on PM-1's reading | Not built as a state |
+
+| Quantity | Value | What it is |
+| --- | --- | --- |
+| `Δ` | `43` | Length of one refresh in ticks |
+| `N` | `32` | Channels at a node: how many values, not how much work |
+| `M = Δ − N` | `11` | Ticks of a refresh that are over the channels: a count of slots |
+| `πΔ` | `135.1` | Capacity of one line for one refresh: the most phase that can be told apart |
+| `Z` | `137.04` | Expected transitions of a minimal defect for one refresh: impedance |
+| `α` | `1/Z` | The admittance. A probability on PM-1's reading |
+| One event | `1` | One radian of rest phase for one refresh: a unit, by convention |
+
+* **A turn of the clock gives room and no work.** What is not used is gone. A reserve that adds up reads the count of ticks (`reserve_is_clock`). On finitely many states there is none (`Upkeep.finite_saturated`).
+* **The threshold is `demand ≤ intake` at each tick** (`Upkeep.regimes`), and not `Z`. A record falls below it if its phase for each tick is more than its lines hold.
+* **Upkeep is no fuel.** In a closed world a bill that uses up a stock is not paid for good (`Upkeep.closed_bill`).
+* **What two nodes can pass on** is what the update keeps: carriers, and phase rate through a term that acts on both. Room can not be passed on, and phase itself is no stock.
+
+**Entangled nodes** (`JointEnds`, `E8Action.Execution.JointRest`). Two ends can be entangled and each a whole node. Each is held by the hop of its own site, so no reference has to be shared or sent. The common state costs nothing and saves nothing. A division has to supply a second carrier and the rate `√(d² + 1)` once more (`no_free_division`). A label alone is no node (`JointEnds.ends_alike`), and neither are the two cells that part on the ring (`JointEnds.apart_no_mode`).
 
 **What the events do.** Before this table was made some of them were called births.
 
@@ -82,7 +107,7 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 | --- | --- |
 | PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
-| Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
+| Limits of the native machine | `Division`, `JointEnds`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |
 | Loads and pushes, on the field law | `Pull`, `Neighbours`, `NewNodes`, `Horizon`, `MovingPull` |
 | What does not grow, or need not | `Still`, `ClosedStart.small_world`, `WaysToGrow.needs_finite` |
