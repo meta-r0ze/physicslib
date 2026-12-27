@@ -35,6 +35,7 @@ import PersistenceMechanics.Distinguishability
 import PersistenceMechanics.CausalityReadings
 import PersistenceMechanics.Growth
 import PersistenceMechanics.CoherentRecord
+import PersistenceMechanics.KeptMove
 import PersistenceMechanics.RecordBounds
 import PersistenceMechanics.Capture
 import PersistenceMechanics.Turning

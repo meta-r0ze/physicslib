@@ -241,6 +241,7 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 
 | Result | Theorem |
 | --- | --- |
+| **A meeting looks, a fixed root does not.** Two messages alone do nothing new. Three can exchange a step with the sum kept, and this is the hop of a charge with its unit | `Exchange.words_straight`, `meets_asks`, `two_conditions`, `two_alone`, `sum_kept`, `exchange_is_hop`, `shares`; `tools/exchange_levels.py` |
 | The relative step keeps its size. Two nodes do not fall in step by themselves | `Meeting.kept_rate`, `never_in_step` |
 | Joining needs a step across both D₄s | `Meeting.fuse_needs_bridge` |
 | Two nodes that trade at each tick hold each other | `Space.swing_returns` |

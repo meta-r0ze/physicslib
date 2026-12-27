@@ -74,3 +74,11 @@ A world that grows starts with a relative step in space. PM permits it and does 
 ## A lead that is not used
 
 A length that counts addresses is not held to the line of a distance. By a numerical count the ticks open six directions at one tick count, so such a length would go as `t²`, with the slowing `−1/2` and the rate times age `2` (`Ceiling.power_slowing`). Nothing says that an observer reads it.
+
+## Systems of messages
+
+**Two messages with one sum are a system with levels** (`Exchange.shares`, `tools/exchange_levels.py`). The levels are whole numbers in units of one angle, so their ratios are a prediction with no free number. Open:
+1. The premise: a message acts as the root of another, and only events that keep the sum run. Who holds the third step?
+2. Do systems of three messages have levels that no split into parts has? Then some are bound. This is the test for a system that lasts.
+3. Which systems can break up with the sum kept, and into how many ways? The rates then have ratios with no free number (`PersistenceMechanics.DecayChannel`).
+4. Only then compare with a particle. No name is given before that.
