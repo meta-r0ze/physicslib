@@ -103,3 +103,7 @@ operation word (SCOPE). The proton's `−1` is solved since: it was half of a do
   `MagneticShare.part_share` is conditional on `Equiv.Perm (Fin 3)`, while the moment formulas
   hard-code `M/3` and `/6` without a symmetry proof. These are the missing physical transitivity
   premises; no values were changed. See `tools/premise_audit.md` §2.
+
+## The test of a held record
+
+- **The test of a held record.** `PersistenceMechanics.HeldRecord.Held` reads the state and the update alone. In `MesonLines` a record is an argument and is not built. Build it, or say what is missing.

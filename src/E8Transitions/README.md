@@ -5,7 +5,7 @@ E8Transitions → E8Transfer).
 
 **The question:** what makes a persisting node of E8 form, divide, bind or decay?
 
-**The answer so far:** two waves of light can turn into a pair of records, and the pair parts for good. The step that does this keeps an exact bill (conservation of energy) and advances the clock by one. **The light pays. The clock does not.** Not proved: that E8 takes this step, and that light acts on the links in this way.
+**The answer so far:** two waves of light can turn into a pair of records, and the pair parts for good. The step that does this keeps an exact bill (conservation of energy) and advances the clock by one. **The light pays. The clock does not.** What is still open is in the [TODO](TODO.md).
 
 E8 is the set of addresses, and it does not grow. What changes is what is at the addresses.
 
@@ -83,34 +83,12 @@ The names here come from what a thing does on E8. These are the usual words for 
 | In step | Phase coherence |
 | Protocol, Margin and the other pillars | See [PersistenceMechanics](../PersistenceMechanics/README.md) |
 
-## What this does not show
-
-| Not shown | Do we need it? | State |
-| --- | --- | --- |
-| **That E8 takes this step** | **Yes.** All of the chain stands on it. The forced hop is out: it keeps no bill if light can act on matter ([`no_bill`](WhichHop.lean#L82)). **If a hop changes the place and nothing else, only the twelve are left** ([`only_twelve`](WhichHop.lean#L168), [`place_is_all`](OwnCount.lean#L97)). All other hops give matter a fourth direction to go ([`other_address`](OwnCount.lean#L83), [`drifts`](OwnCount.lean#L69)), and it is not the own clock of a record that moves ([`no_own_clock`](OwnCount.lean#L54)). That a hop changes only the place is a reading | [TODO](TODO.md) 1 |
-| **That light acts on the links in this way** | **Yes**, for 11 to 13. The counting of light follows from the whole numbers of a link, for weak light and one phase ([`exact_weight`](LinkLadder.lean#L63)). For a wave on many links it is left | [TODO](TODO.md) 2 |
-| **The event with all of the light and matter** | **Not for the chain.** 13 has the event in the pulse to all orders, in a model of four states. What is left out is other waves and more pairs | [TODO](TODO.md) 3 |
-| **Parting in three directions, with a force between the two** | **Later.** One axis shows that it can happen. A force could bind a slow pair, and that is a result of its own | [TODO](TODO.md) 4 |
-| **That light falls in step** | **Not for one into two.** It decides if growth can run away | [TODO](TODO.md) 5 |
-| **The mass, the price of a hop and the price of light** | **Not here.** The chain holds for each mass above zero and below `π`. The values belong to the [constants](../E8Constants/README.md). That light needs the speed of matter is by number, and why is open | [TODO](TODO.md) 6 |
-| **Where the first light comes from** | **No.** A step with a kept bill can not make it, so it is a part of the start and not a gap in the proof | A start condition |
-| **That it is the matter of the constants** | **Yes**, to join the two libraries. That matter has all 24 roots of spacetime. For waves that are even along the fourth direction it looks the same but for its rates. With the twelve alone the Wilson point is `3/√2` and not `1 + √2` ([`twelve_point`](OwnCount.lean#L120)) | [TODO](TODO.md) 1 |
-
-## Two halves
-
-| Half | Question | State |
-| --- | --- | --- |
-| **Records** | How does one become more? | The chain above |
-| **Distances** | How do things get far apart? | Things part in proportion to time, and a load slows this. **This does not fit the measured sky** ([Against the data](OVERVIEW.md#against-the-data)) |
-
-The number of records says nothing on the distances, and the other way round.
-
 ## Read on
 
 | File | Purpose |
 | --- | --- |
-| [OVERVIEW](OVERVIEW.md) | All results by question, with their status |
-| [TODO](TODO.md) | Open work, in order |
+| [OVERVIEW](OVERVIEW.md) | All results by question, with their status. Part 2 is on how far things get apart, which is another question than how many there are |
+| [TODO](TODO.md) | What is not shown yet, in order. Also what is a start condition and no task |
 | [`one_pulse.py`](../../tools/one_pulse.py) | A forced hop against one pulse |
 | [`silent_hops.py`](../../tools/silent_hops.py), [`silent_light.py`](../../tools/silent_light.py) | Matter and light on the twelve hops, and light to a pair |
 | [`readme_links.py`](../../tools/readme_links.py) | Puts the links of this page back on the right lines after an edit |

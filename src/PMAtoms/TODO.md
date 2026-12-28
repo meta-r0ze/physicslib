@@ -85,3 +85,7 @@ Layers: `DecayInstantiation` is transitions (`TransitionExecution`; Decay `MuonT
 | `ShellSystem` | `orbital_capacity`, `protocol_deterministic`, shell/emission/background identities. | Margin: background coefficient is not a robust viable distance. Map: shell boundary is not reference-relative record correction. Ordered orbitals do not give Protocol reading; resource, duration-floor and feedback evolutions remain open. |
 | `System` | Unified level, mass, charge and binding dispatch. | Map and Margin: no record/reference dynamics or admitted viable set. The static sum type supplies no reserve, replica, duration-floor or feedback execution. |
 | `SystemTower` | `LevelBudget`, footprints and additive binding-budget identities. | Capacity: no reserve/intake/demand trajectory. Supplied binding amounts do not establish Margin, corrected-record Map, Protocol reading, duration-floor Toll or feedback Governor. |
+
+## The test of a held record
+
+- **The test of a held record.** `PersistenceMechanics.HeldRecord.Held` reads the state and the update alone. In `NucleusInterface`, `AtomInterface` and `HydrogenInterface` a record is an argument and is not built. Build it, or say what is missing.

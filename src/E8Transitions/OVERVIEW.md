@@ -123,6 +123,8 @@ For light this adds up. A wave of matter that is taken takes no more, so full ne
 
 **These are no births:** `Birth`, `Split` and `Meeting.fuse_iff` write one sum in two ways. `Reproduction.root_writes` acts inside one node. `Opening`, `OwnRoute` and `CoherentOpening` change which sites are taken. `Spread` and `ClosedStart` have a fixed number of nodes.
 
+**From the study of cellular automata.** Reversible rules on changing networks do not make a node without help. Either new names are parts of the old name, or each node has a hidden store of blank nodes (Arrighi, Durbec, Emmanuel, arXiv 1805.10330). For E8 the lower waves are such a store (`PairRecords.goes_up`). It holds carriers and no phase.
+
 **A closed flow** is the one record that stays at a few places (`E8Action.Circulation.square_held`). It does not move, flux ends it, and it needs a step that matter near a charge can not have (`square_iff`).
 
 # Part 2. Distances

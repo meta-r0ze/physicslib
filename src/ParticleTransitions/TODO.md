@@ -34,3 +34,7 @@ When the hadron spectral function exists, read the muon midpoint residual as a t
 
 Related outside Decay: E8Action's polarization continuum matching (B1, B6) and E8Constants' W/Z
 remainder (about `+0.009` in `Δr`) use the same machinery at one loop.
+
+## The test of a held record
+
+- **The test of a held record.** `PersistenceMechanics.HeldRecord.Held` reads the state and the update alone. In `MuonTransition` a record is an argument and is not built. Build it, or say what is missing.

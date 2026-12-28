@@ -91,3 +91,7 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   hadronic loop terms or strong dressing. A list of mass poles does not select current weights.
   `tools/hadron_spectral_test.py` gives hadronic Δα = 0.0282 with measured pole residues; the vector
   residues are the missing input, and E8Constants `WZOnShell` needs the result.
+
+## The test of a held record
+
+- **The test of a held record.** `PersistenceMechanics.HeldRecord.Held` reads the state and the update alone. In `PionTransition`, `KaonTransition` and `NeutronTransition` a record is an argument and is not built. Build it, or say what is missing.

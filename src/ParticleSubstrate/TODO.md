@@ -73,6 +73,10 @@ premises of records that run on the automaton, not open pillars of the automaton
   3. its angle `μ`. One radian for each refresh would be `μ = 1/43` for each tick. That is a reading and not a derivation;
   4. the speed: `1/√3` of a hop for each tick. `FixedWalk` asks for `1`. Light must have the same speed (E8Action TODO, **Speed of light and of the fermion**).
   Then compare the gap, the light and heavy clock and the generation index. Stop before a value changes.
+- **The twelve silent roots alone.** On E8 forward and backward hops give matter a fourth direction (`E8Transitions.OwnCount`), and `WilsonRoots` has them. 74 declarations use `FixedWalk.fixedRates`, directly or through others, in 15 files here and 5 in ParticleConstants. None of them reaches e8p.
+  * **The coin goes away.** The coin `1` of the electron does nothing but cancel the forward and backward roots (`ElectronCoin.clock_roots_unit`, `coin_one_leaves_silent`). What is left is `12 · √2/12 = √2`, and its light level is `1`. So the twelve alone, at the same price `√2/12` and with no coin, have the electron at rest with the bill `1`. This would close the premise "coin one" (SCOPE, Serial realization of the electron). Prove it.
+  * **What it does not repair.** The coefficient of motion is negative there too: `−4/9`, and `(1 − 2√2)/9` now. So the electron at rest is not the lowest wave, and the chain of E8Transitions needs it to be (`RootHop.least`). The other sign has the coin `2√2`, the same rest bill and the coefficient `4/3`. Say which.
+  * The speed is `2/3` at this price and not `1`, and matter is not round to the next order (`tools/which_hop.py`).
 - **Units of the electron's walk.** `ElectronAudit`: the coin `1` reads the lattice step as one electron unit, and `ClockAxis` with `recordTick` reads it as `1/43`. Derive the step of the lattice in
   electron units. No value depends on it: the row `1` comes from `RowTemplate.row_e`, and `RowRecord.serial_unit_iff` fixes only the phase for each tick. On the ordered tick
   (`tools/serial_curvature.py`) the negative coefficient stays, and at the gap `1/43` with a tick of one hop the rest level is `0.318`. The coins found there with the phase `1/43` have `c²` below `0.2`.
@@ -82,7 +86,6 @@ premises of records that run on the automaton, not open pillars of the automaton
   (`RecordMotion.electron_speed`) and a hop that is 43 times too slow for light (`record_tick`). The gap `1/43` agrees with light in one tick (`one_tick`) but is
   not the coin. Derive which one the record has, or a coin that changes with the momentum so that `c² = 1` with a gap.
   `RecordWays.walk_holds_record` shows what such a coin has to do: keep the detuning fixed as the momentum changes. Then the walk is the two-wall record.
-- **A record with a place.** See E8Transitions TODO.
 
 ## Named premises (not worked unless a value needs them)
 

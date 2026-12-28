@@ -110,3 +110,7 @@ These are services on the refresh; see ParticleSubstrate TODO "Registration step
   hypothesis for the four colour rows. `PionLink` (and `PionMaintenance`) use `unitShare`
   as a mode coupling with no group premise. See `tools/premise_audit.md` §2; no values
   changed.
+
+## The test of a held record
+
+- **The test of a held record.** `PersistenceMechanics.HeldRecord.Held` reads the state and the update alone. In `NucleonInterface` a record is an argument and is not built. Build it, or say what is missing.
