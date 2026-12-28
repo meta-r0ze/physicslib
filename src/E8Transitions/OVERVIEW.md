@@ -91,7 +91,17 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 | Limit of one hop for each tick | Strict (`Space.one_hop`) | Not strict. The speed is a rate |
 
 * **No order of the slice reflections is fair**, but for the one that does nothing (`only_idle`). So if nothing from outside may choose, they act at once.
-* **Which of the two E8 takes is not proved.** That a vacuum lasts speaks for the second. Light has still to be put on it.
+* **Which of the two E8 takes is not proved.** That a vacuum lasts speaks for the second.
+
+**Light on the twelve** (`SilentLight`, `tools/silent_light.py`). The links are those that matter hops, and the least loops are triangles.
+
+| Question | Answer |
+| --- | --- |
+| How many waves of light go to rest? | Two, and they are round by number. Of six numbers at a place three cost nothing (`flat_iff`), and one of these is a change of frame. Three more waves do not go to rest |
+| Do two waves of light go over to a pair? | **Yes**, by number. At long waves it is the amplitude of smooth space, to `0.4 %` |
+| Does the vacuum last? | Yes. The bill is kept (`ClockStep.on_e8`) |
+| What sets the speed of light? | Slower than matter, and fast charges give it off. Faster, and one wave of it breaks up into a pair. So for light matter the two are the same, up to a part of the order of `m` |
+| What fails? | At the short end not all last. With the link of `E8Action.LocalUnitary` very fast charges slow down. With a smaller even term short light breaks up |
 
 ## Which way does it go?
 
@@ -176,7 +186,7 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 | --- | --- |
 | PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
-| What the clock asks of a step | `ClockStep` |
+| What the clock asks of a step, and light on it | `ClockStep`, `SilentLight` |
 | From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn`, `WholeTurnSlip` |
 | Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |
