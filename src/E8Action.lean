@@ -32,6 +32,7 @@ import E8Action.UnitStock
 import E8Action.SlotMoves
 import E8Action.FieldMoves
 import E8Action.PortWorld
+import E8Action.PulseBalance
 import E8Action.PortPrice
 import E8Action.PortRecord
 import E8Action.FiniteWorld
