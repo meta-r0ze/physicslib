@@ -11,8 +11,8 @@ In this order.
 3. **Does E8 take the silent step?** The clock allows it. Look for what excludes the forward hop from PM, and not from a vacuum that lasts by number.
 4. **Do the prices of the links act in the same pulse?** For the reflections no order is fair (`ClockStep.only_idle`). In order and with small turns a whole-turn slip is rare and not gone.
 5. **Why has light the speed of matter?** By number it has to, for light matter. One price for light and matter together would say why. Then the mass is left.
-6. **Escape in an infinite volume.** Specify a packet, a meeting observable and the order of limits before seeking a summable return bound.
-7. **Transient alignment.** Can a specified interaction with matter increase a gauge-invariant coherent drive over a finite interval?
+6. **Join the event and the parting.** `SilentPair` makes a pair at rest. `OpenRoom.parts` needs one that moves. Take light with more than the least cost, so that the two leave with `q` and `−q`, and use the amplitude as the packet. Then in three directions.
+7. **Does a wave of light that is there favour itself?** A pair that ends gives light. Is the share into a wave that has `n` of light already larger by `n + 1`? This is the usual way for light to come in step, and it needs no settling and no loss. It needs light that is counted, which is in the joint generator of 2.
 
 **Smaller:**
 

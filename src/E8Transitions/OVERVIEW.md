@@ -75,7 +75,7 @@ The clock asks that its reading goes on by one at each tick. It does not ask for
 
 ## Which way does it go?
 
-A common pulse alone cannot make phases agree permanently. In midpoint coordinates the y+z transverse mode gives opposite drives on links 1 and 5 of triangle 0 (`SilentReturn.opposite_links`). The mode has positive triangle stiffness. The signed link comparison uses the stated transverse gauge. More generally a continuous mismatch initially above zero cannot vanish asymptotically in a finite closed unitary, even with matter. This leaves temporary coherence and open systems possible.
+**A shared bill does not bring light in step.** Two links of one triangle can stay opposite in a free wave (`SilentReturn.opposite_links`, in the transverse gauge). In a finite closed world a mismatch that is there at the start never goes away for good (`no_thinning`). Agreement for a time is left open.
 
 **Making and ending a pair are one event, run in two ways**, with the same share (`PairRecords.goes_up`, `goes_down`). What goes back and forth is no held record. The even mix of the two is one, and in it nothing goes either way (`PersistenceMechanics.Direction.mix_held`, `mix_still`).
 
@@ -83,7 +83,7 @@ A common pulse alone cannot make phases agree permanently. In midpoint coordinat
 | --- | --- | --- |
 | **Step with the neighbours** | The strongest, in first order. It can force each way, and the phase between them says which (`even_weights`). `n` neighbours in step drive `n²` times as much as one (`in_step`) | Protocol |
 | **Room** | In second order. With no phase to go by, the flow is from the fuller part to the emptier one (`no_phase`). An empty part can only gain (`from_empty`) | Capacity |
-| **Whether it comes back** | Two parts alone go back and forth without end. To go on in one way needs new room at each tick (`PersistenceMechanics.DecayRoom.one_slot_each_tick`). A cubic tail would suffice (`PairBirth.undone_tail`). On the finite addresses `SilentReturn.silent_no_tail` excludes it whenever the continuous meeting probability starts positive | Margin |
+| **Whether it comes back** | Two parts alone go back and forth without end, and so does each finite closed world (`SilentReturn.returns`). To go on in one way needs new room at each tick (`PersistenceMechanics.DecayRoom.one_slot_each_tick`). On open E8 a pair that moves has it (`OpenRoom.parts`) | Margin |
 
 For light this adds up. A wave of matter that is taken takes no more, so full neighbours block and do not push. **Open:** if light on E8 comes in step by itself.
 
@@ -368,7 +368,7 @@ These premises carry the growth of the distances, and each is in SCOPE:
 1. **The rule of an event is the same at each place.** At each tick too, or it reads the clock and its records are light (`KeptStep.kept_slot`, `kept_light`). Left is one case: an event of heavy records that reads the place in the refresh could trade `2π` events of phase with the clock. The laws of light and matter do not read it.
 2. **The state is the one of least phase** (`PairBirth.least_filling`), by selection.
 3. **The count of the vacuum is the same at all times.** It fixes the size of an event (`RestScale.event_fixed`).
-4. **A summable meeting tail** needs separate room assumptions. On a closed finite step both outputs return arbitrarily close together along a subsequence. This need not be a first-return probability under repeated detection.
+4. **What parted does not meet again.** Proved for a pair that moves on open E8 (`OpenRoom.parts`). In a finite closed world it comes back (`SilentReturn.returns`).
 5. **The field law holds at each site, with one `Λ` for all, and a site has a finite capacity.** Then nothing pushes (`Horizon.no_even_push`), and the slowing is not below zero. A field that changes with time does not change this (`MovingPull.load_now`, for small ripples). A push of the rate `h` would need a site where the law fails within `1/h` of each place (`Horizon.push_radius`). This is the premise that the supernovae test.
 
 ## Against the data
@@ -413,7 +413,7 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 | --- | --- |
 | PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
-| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop` |
+| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `SilentReturn`, `OpenRoom` |
 | From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn`, `WholeTurnSlip` |
 | Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |

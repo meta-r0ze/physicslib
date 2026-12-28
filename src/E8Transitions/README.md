@@ -5,7 +5,7 @@ E8Transitions → E8Transfer).
 
 **The question:** what makes a persisting node of E8 form, divide, bind or decay?
 
-The silent matter step keeps its bill and advances the clock. Two incident waves of rate m each have a nonzero second-order amplitude to promote a carrier across the rest gap 2m. The occupied lower branch, the coupling to light and the choice of this step remain readings. A finite closed step allows returns.
+**The answer so far:** E8 has a step in which the clock ticks, a bill is kept, and two waves of light that are already there go over to a pair of records. On open E8 the two part for good, if they move. **The light pays. The clock does not.** That E8 takes this step is not proved, and the way light acts on the links is put in.
 
 E8 is the set of addresses, and it does not grow. What changes is what is at the addresses.
 
@@ -57,16 +57,17 @@ flowchart LR
 | 12 | Each wave of matter is a held record: it turns at one rate, and the step couples its two walls | Proved, for waves with a mass and a rate below `π` for each tick | `RootHop.matter_held` |
 | 13 | The empty place that a carrier leaves turns as a record too | Proved | `PairRecords.vacancy_wave` |
 | 14 | Making and ending a pair are one event. The phase to the neighbours says which way it goes, and then room does | Proved, for any two parts that exchange | `PersistenceMechanics.Direction.even_weights`, `no_phase` |
-| 15 | Meeting probability tends to zero | Fails for a continuous, initially positive reading of the finite closed step. The propagator returns arbitrarily close to identity | `SilentReturn.returns`, `silent_no_tail` |
+| 15 | A pair that moves parts for good. The sum of all chances to meet is finite, and what is left of it goes to zero | Proved, for places without end and a packet along one axis. In a finite closed world each pair comes back near its start | `OpenRoom.parts`; `SilentReturn.returns` |
 | 16 | The number of records has a top. It is the phase that is there over the least mass | Proved | `KeptStep.few_records` |
 | 17 | `n` neighbours in step drive `n²` times as much as one | Proved | `PersistenceMechanics.Direction.in_step` |
-| 18 | A common bill forces neighbouring light phases to align | False in the free triangle model. Two links can remain opposite. Any finite-dimensional closed unitary also rules out permanent alignment from nonzero continuous mismatch | `SilentReturn.opposite_links`, `no_thinning` |
+| 18 | Light falls in step by itself, so that growth can run away in one region | **Not from a shared bill alone.** Two links of one free wave can stay opposite, and in a finite closed world no agreement is for good. If making light favours the wave that is there is **open** | `SilentReturn.opposite_links`, `no_thinning`; [TODO](TODO.md) |
 
 ## What this does not show
 
 * **Where the first light comes from.** It is part of the start. No step with a kept bill makes it.
 * **That E8 takes the silent step.** The clock allows it, and a vacuum lasts in it. The step with forward hops keeps no bill once light goes over to a pair (`E8Action.OnePulse.forced_or_kept`).
-* **A full interacting pulse.** Step 11 computes the resonant coefficient. Following depletion of the light and back-reaction of matter requires a joint generator.
+* **A full interacting pulse.** 11 is the amplitude at the exact cost, to second order. It does not follow how the light is used up.
+* **One pair through 11 and 15.** 11 makes the pair at rest, and 15 needs a pair that moves. Light with more than the least cost has to join the two.
 * **The mass and the two prices**, of a hop and of light. They are put in.
 * **That it is the matter of the constants.** `ParticleSubstrate.WilsonRoots` uses forward, backward and silent roots together, and this does not keep the clock.
 
