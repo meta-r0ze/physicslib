@@ -6,7 +6,11 @@ The chain is in the [README](README.md), and what was tried in the [OVERVIEW](OV
 
 In this order.
 
-1. **Which hops does E8 take?** Two totals keep a bill beside the common tick. One has the twelve silent roots alone (`RootHop.matter_step`). The other has forward and backward hops too (`MixedStep.mixed_step`), and this is the form of `ParticleSubstrate.WilsonRoots`. A silent hop is one root and a hop beside the tick is two (`MixedStep.beside_cost`). Say what PM takes, and if the forced hop can be excluded with no number. With forward hops: does light still go over to a pair, and is the even term still forced (`RootHop.even_forced`)?
+1. **The twelve, or all twenty-four?** The forced hop is out, if a bill is kept (`WhichHop.no_bill`). With an exact clock and one root for each act only the twelve silent roots are left (`only_twelve`). The matter of the constants (`ParticleSubstrate.WilsonRoots`) has all 24 roots of spacetime. Left to say:
+   * **Does PM ask for an exact clock in each part of the state**, or only for the common tick? With all 24 a part of the state can be ahead of the tick or behind it. If this is allowed, see if it is the own clock of a record that moves (`Redshift`, `PersistenceMechanics.OperationalClock`).
+   * **Does anything ask for round matter past long waves?** The 24 are round to the next order and the twelve are not (`tools/which_hop.py`). Data may not decide this.
+   * **What do the constants become with the twelve alone?** The Wilson point is `1 + √2` with the 24. A test on paper first. No certified value changes.
+   * Redo light to a pair on the 24, if they are the ones.
 2. **Derive the oscillator rule from the links.** `LightMatter.stimulated` takes it as given. A link has a phase and a whole number, and the phase raises the number by one. That much is there (`E8Action.FiniteLink`). For weak light this should be the oscillator, with a correction from the whole numbers. Give both.
 3. **The event inside the pulse.** Put a weak price `g` on the light of `LightMatter.generator`. Show that the pulse itself takes a share from two waves of light to the pair that is not zero, and bound what is left out.
 4. **Parting in three directions**, with a packet that is narrow across. Then with a force between the two: a slow pair may bind.

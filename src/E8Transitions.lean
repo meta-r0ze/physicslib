@@ -61,6 +61,7 @@ import E8Transitions.OpenRoom
 import E8Transitions.LightMatter
 import E8Transitions.MovingLight
 import E8Transitions.MixedStep
+import E8Transitions.WhichHop
 import E8Transitions.RestScale
 import E8Transitions.PairBirth
 import E8Transitions.LoadCurve

@@ -52,7 +52,17 @@ The clock asks that its reading goes on by one at each tick. It does not ask for
 | Limit of one hop for each tick | Strict (`Space.one_hop`) | Not strict. The speed is a rate |
 | Results that rest on it | `PairBirth`, `PairRecords.both_last`, `LinkShift`, `FullTurn`, `WholeTurnSlip`, and the top on the speed of the spread in Part 2 | `RootHop`, `SilentLight` |
 
-**Which of the two E8 takes is not proved.** That a vacuum lasts speaks for the second.
+**The forced hop is out, if a bill is kept** (`WhichHop.no_bill`). Let the links be anything with finitely many states, with any rule and any bill of their own. If the sum with the phase of matter is kept, no state of the links moves matter. This takes no number.
+
+**What is left beside the common tick:**
+
+| | Exact clock | One root for each act | Round to the next order, by number |
+| --- | --- | --- | --- |
+| The twelve silent roots (`only_twelve`) | Yes | Yes | No |
+| With forward and backward hops beside the tick (`MixedStep.mixed_step`) | Yes | No (`not_one_act`, `no_word`) | Yes |
+| All 24 roots of spacetime (`spacetime_step`) | No | Yes | Yes |
+
+The twelve alone keep the parity of a place, so they leave space in two halves that never meet (`parity`).
 
 **Forward hops without force.** Beside the common tick a forward hop is a move that does not touch the clock, and so is its opposite (`MixedStep.beside_silent`). So forward, backward and silent hops fit in one pulse with a kept bill (`mixed_step`), if a hop and its way back have one price (`rates_equal`). `ParticleSubstrate.WilsonRoots` is of this form.
 
@@ -419,7 +429,7 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 | --- | --- |
 | PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
-| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `LightMatter`, `MovingLight`, `SilentReturn`, `OpenRoom`, `MixedStep` |
+| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `LightMatter`, `MovingLight`, `SilentReturn`, `OpenRoom`, `MixedStep`, `WhichHop` |
 | From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn`, `WholeTurnSlip` |
 | Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |

@@ -86,14 +86,14 @@ The names here come from what a thing does on E8. These are the usual words for 
 
 | Not shown | Do we need it? | State |
 | --- | --- | --- |
-| **That E8 takes this step** | **Yes.** All of the chain stands on it. The clock allows it. The step with forced hops keeps no bill once light turns into a pair ([`forced_or_kept`](../E8Action/OnePulse.lean#L45)) | [TODO](TODO.md) 1 |
+| **That E8 takes this step** | **Yes.** All of the chain stands on it. The forced hop is out: it keeps no bill if light can act on matter, whatever the links do ([`no_bill`](WhichHop.lean#L82)). If the clock is exact, and each act is one root that keeps the inner address, only the twelve are left ([`only_twelve`](WhichHop.lean#L168)). These two readings are open | [TODO](TODO.md) 1 |
 | **That light acts on the links in this way, and is counted by the oscillator rule** | **Yes**, for 11, 12 and 20 | [TODO](TODO.md) 2 |
 | **The event inside the full pulse** | **Partly.** 11 is the amplitude to second order, and 12 keeps only four states. For the chain it is enough to show that a share of the light goes over in the pulse itself, for weak light. All orders are not needed | [TODO](TODO.md) 3 |
 | **Parting in three directions, with a force between the two** | **Later.** One axis shows that it can happen. A force could bind a slow pair, and that is a result of its own | [TODO](TODO.md) 4 |
 | **That light falls in step** | **Not for one into two.** It decides if growth can run away | [TODO](TODO.md) 5 |
 | **The mass, the price of a hop and the price of light** | **Not here.** The chain holds for each mass above zero and below `π`. The values belong to the [constants](../E8Constants/README.md). That light needs the speed of matter is by number, and why is open | [TODO](TODO.md) 6 |
 | **Where the first light comes from** | **No.** A step with a kept bill can not make it, so it is a part of the start and not a gap in the proof | A start condition |
-| **That it is the matter of the constants** | **Partly settled.** That matter also has forward and backward hops. Beside the common tick they keep the clock too, if both have one price, and they do ([`mixed_step`](MixedStep.lean#L44) [`rates_equal`](MixedStep.lean#L64)). Which mix E8 takes is part of the first row | [TODO](TODO.md) 1 |
+| **That it is the matter of the constants** | **Yes**, to join the two libraries. That matter has forward and backward hops as well. Beside the common tick they keep a bill too ([`mixed_step`](MixedStep.lean#L44), [`spacetime_step`](WhichHop.lean#L199)). But they give up the exact clock, or one root for each act. No word of silent roots makes them ([`no_word`](WhichHop.lean#L177)) | [TODO](TODO.md) 1 |
 
 ## Two halves
 
