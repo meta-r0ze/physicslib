@@ -82,6 +82,8 @@ The twelve alone keep the parity of a place, so they leave space in two halves t
 | What is the even term of matter? | As large as the odd one, if a root that moves is still a reflection (`RootHop.even_forced`) |
 | How many waves of light go to rest? | Two, and they are round by number. Three of six numbers at a place cost nothing (`SilentLight.flat_iff`), and one of these is a change of frame. Three more waves do not go to rest |
 | Do two waves of light go over to a pair? | For ±q on x with y and z polarization, `SilentPair.formula` gives −iγ times 2A²·4√2 sin(q)/ω² for the specified link amplitudes. The contact vanishes. The two mass terms cancel. For 0 < m < π the initial and promoted spin pass the wall test (`held_channel`). When sin(m) vanishes the pulse loses wall coupling (`half_turn`). The triangle eigenvalue is 4(1−cos(q/2)). The script’s light normalization gives m² = 64 times that eigenvalue on shell |
+| Does the pulse do it, past second order? | **Yes**, in the four sectors of `LightMatter`, for each strength of the light but zero (`PulseShare.some_tick`). The third power of the total has the part exactly, with no higher power of the strength (`cube`). The rates have to be below `π` for each tick |
+| Is light counted as an oscillator counts? | For weak light. A link counts in whole numbers, so the weight of a step up is `n + 1` less the spring of the levels below (`LinkLadder.exact_weight`, `ladder`). By number it has a ceiling |
 | What sets the speed of light? | If it is slower than matter, fast charges give it off. If it is faster, one wave of it breaks up into a pair. So for light matter the two are the same, up to a part of the order of `m`, by number |
 | What does not hold? | Very fast charges. They give off light until they are slower. They are still there, and so is the bill |
 
@@ -429,7 +431,7 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 | --- | --- |
 | PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
-| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `LightMatter`, `MovingLight`, `SilentReturn`, `OpenRoom`, `MixedStep`, `WhichHop` |
+| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `LightMatter`, `LinkLadder`, `PulseShare`, `MovingLight`, `SilentReturn`, `OpenRoom`, `MixedStep`, `WhichHop` |
 | From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn`, `WholeTurnSlip` |
 | Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |

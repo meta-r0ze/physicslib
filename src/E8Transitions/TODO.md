@@ -11,8 +11,8 @@ In this order.
    * **Does anything ask for round matter past long waves?** The 24 are round to the next order and the twelve are not (`tools/which_hop.py`). Data may not decide this.
    * **What do the constants become with the twelve alone?** The Wilson point is `1 + √2` with the 24. A test on paper first. No certified value changes.
    * Redo light to a pair on the 24, if they are the ones.
-2. **Derive the oscillator rule from the links.** `LightMatter.stimulated` takes it as given. A link has a phase and a whole number, and the phase raises the number by one. That much is there (`E8Action.FiniteLink`). For weak light this should be the oscillator, with a correction from the whole numbers. Give both.
-3. **The event inside the pulse.** Put a weak price `g` on the light of `LightMatter.generator`. Show that the pulse itself takes a share from two waves of light to the pair that is not zero, and bound what is left out.
+2. **The counting of light on many links.** For one link phase the rule is exact, and it has a ceiling (`LinkLadder`). Do the same for a transverse wave on the triangles (`LinkLadder.loop_commutator` is the start). Is the ceiling one for the light at a place? Then runaway growth has a top at each place, and the question is how fast it fills.
+3. **More than four states.** `PulseShare.some_tick` has the event in the pulse, to all orders, in the sectors of `LightMatter`. By number the share swings up to less than one half and back, since light also shifts the two rates by different amounts. With outgoing waves of all momenta it should not come back (`OpenRoom.parts`). Put the two together.
 4. **Parting in three directions**, with a packet that is narrow across. Then with a force between the two: a slow pair may bind.
 5. **Does light fall in step?** If 2 holds, a wave that has light gets more of it. Does this bring phases in line past second order?
 6. **Why has light the speed of matter?** By number it has to, for light matter. One price for both would say why.

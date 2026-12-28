@@ -58,8 +58,10 @@ import E8Transitions.RootHop
 import E8Transitions.SilentPair
 import E8Transitions.SilentReturn
 import E8Transitions.OpenRoom
+import E8Transitions.LinkLadder
 import E8Transitions.LightMatter
 import E8Transitions.MovingLight
+import E8Transitions.PulseShare
 import E8Transitions.MixedStep
 import E8Transitions.WhichHop
 import E8Transitions.RestScale

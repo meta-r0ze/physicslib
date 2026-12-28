@@ -57,11 +57,12 @@ def interaction (q k : ℝ) (n l : ℕ) : Joint :=
   let D : Joint := Matrix.of fun i j => absorb q k n l i.1 j.1 i.2 j.2
   D + Dᴴ
 
-def generator (m q k r : ℝ) (n l : ℕ) : Joint :=
-  light n l r + matter m q k + interaction q k n l
+/-- g scales each single-light vertex. The mixed contact vanishes here. -/
+def generator (m q k r g : ℝ) (n l : ℕ) : Joint :=
+  light n l r + matter m q k + (g : ℂ) • interaction q k n l
 
-theorem self_adjoint (m q k r : ℝ) (n l : ℕ) :
-    (generator m q k r n l)ᴴ = generator m q k r n l := by
+theorem self_adjoint (m q k r g : ℝ) (n l : ℕ) :
+    (generator m q k r g n l)ᴴ = generator m q k r g n l := by
   have diag (f : Fin 4 → Spin) (h : ∀ i, (f i)ᴴ = f i) :
       (diagBill f)ᴴ = diagBill f := by
     ext ⟨i,a⟩ ⟨j,b⟩
@@ -74,30 +75,30 @@ theorem self_adjoint (m q k r : ℝ) (n l : ℕ) :
       conjTranspose_smul, beta_hermitian.eq, Complex.star_def, Complex.conj_ofReal]
   have V : (interaction q k n l)ᴴ = interaction q k n l := by
     dsimp only [interaction]; rw [conjTranspose_add, conjTranspose_conjTranspose, add_comm]
-  rw [generator, conjTranspose_add, conjTranspose_add, L, M, V]
+  rw [generator, conjTranspose_add, conjTranspose_add, L, M, conjTranspose_smul, V, Complex.star_def, Complex.conj_ofReal]
 
-theorem kept (m q k r : ℝ) (n l : ℕ) :
-    let G := generator m q k r n l
+theorem kept (m q k r g : ℝ) (n l : ℕ) :
+    let G := generator m q k r g n l
     (pulse G)ᴴ * pulse G = 1 ∧ G * pulse G = pulse G * G :=
   ⟨pulse_unitary (self_adjoint ..), pulse_keeps _⟩
 
 /-- Exact at every duration in ticks. Free matter alone gains the light
 loss whenever the mean interaction returns to its initial value. -/
-theorem balance (m q k r : ℝ) (n l : ℕ) (v : Fin 4 × Fin 4 → ℂ) (t : ℕ) :
-    let u := (pulse (generator m q k r n l) ^ t) *ᵥ v
+theorem balance (m q k r g : ℝ) (n l : ℕ) (v : Fin 4 × Fin 4 → ℂ) (t : ℕ) :
+    let u := (pulse (generator m q k r g n l) ^ t) *ᵥ v
     mean (light n l r) v - mean (light n l r) u =
       mean (matter m q k) u - mean (matter m q k) v +
-      (mean (interaction q k n l) u - mean (interaction q k n l) v) := by
+      (g : ℂ) * (mean (interaction q k n l) u - mean (interaction q k n l) v) := by
   intro u
-  have h : mean (generator m q k r n l) u = mean (generator m q k r n l) v :=
+  have h : mean (generator m q k r g n l) u = mean (generator m q k r g n l) v :=
     mean_kept (self_adjoint ..) v t
-  simp only [generator, mean, add_mulVec, dotProduct_add] at h
+  simp only [generator, mean, add_mulVec, dotProduct_add, smul_mulVec, dotProduct_smul, smul_eq_mul] at h
   unfold mean
   linear_combination -h
 
 /-- Every strictly lowering block can be read back from the total. -/
-theorem read_vertex (m q k r : ℝ) (n l : ℕ) (i j : Fin 4) (h : j < i) (a b : Fin 4) :
-    generator m q k r n l (i,a) (j,b) = absorb q k n l i j a b := by
+theorem read_vertex (m q k r g : ℝ) (n l : ℕ) (i j : Fin 4) (h : j < i) (a b : Fin 4) :
+    generator m q k r g n l (i,a) (j,b) = (g : ℂ) * absorb q k n l i j a b := by
   have z : absorb q k n l j i = 0 := by
     fin_cases i <;> fin_cases j <;> first | rfl | exact False.elim (by revert h; decide)
   simp [generator, light, matter, diagBill, interaction, h.ne', z]
@@ -123,16 +124,16 @@ theorem definite (q k : ℝ) (n l : ℕ) (i : Fin 4)
 
 /-- Exact transfer between definite input and output occupations. This does
 not require that every initial state converts completely at some tick. -/
-theorem paid (m q k r : ℝ) (n l : ℕ) (v : Fin 4 × Fin 4 → ℂ) (t : ℕ)
+theorem paid (m q k r g : ℝ) (n l : ℕ) (v : Fin 4 × Fin 4 → ℂ) (t : ℕ)
     (initial : ∀ x, v x ≠ 0 → x.1 = 0) :
-    let u := (pulse (generator m q k r n l) ^ t) *ᵥ v
+    let u := (pulse (generator m q k r g n l) ^ t) *ᵥ v
     (∀ x, u x ≠ 0 → x.1 = 3) →
     mean (light n l r) v - mean (light n l r) u =
       mean (matter m q k) u - mean (matter m q k) v := by
   intro u final
-  have h := balance m q k r n l v t
+  have h := balance m q k r g n l v t
   dsimp only at h
-  rw [definite q k n l 0 v initial, definite q k n l 3 u final, sub_zero, add_zero] at h
+  rw [definite q k n l 0 v initial, definite q k n l 3 u final, sub_zero, mul_zero, add_zero] at h
   exact h
 
 /-- The two endpoint light bills differ by precisely the electron plus

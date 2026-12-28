@@ -49,21 +49,22 @@ flowchart LR
 | 9 | Light is a phase on the links of the twelve hops (a lattice gauge field). Of six numbers at a place three cost nothing. This gives two polarizations of light, equally fast in all directions | The count is proved, and the two waves along an axis. The same speed in all directions is by number | [`flat_iff`](SilentLight.lean#L52) [`light_mode`](SilentPair.lean#L206) [`silent_light.py`](../../tools/silent_light.py) |
 | 10 | A pair costs two masses at least | Proved | [`pair_least`](RootHop.lean#L204) |
 | 11 | **Two waves of light that meet head on turn into a pair** (pair production) | Proved to second order, along an axis, for the way light acts on the links here | [`formula`](SilentPair.lean#L136) [`conversion`](SilentPair.lean#L160) |
-| 12 | The light loses just what the pair gains | Proved, in a model of the four states that take part in 11 | [`kept`](LightMatter.lean#L79) [`paid`](LightMatter.lean#L126) [`on_shell`](LightMatter.lean#L140) |
+| 12 | The light loses just what the pair gains | Proved, in a model of the four states that take part in 11 | [`kept`](LightMatter.lean#L80) [`paid`](LightMatter.lean#L127) [`on_shell`](LightMatter.lean#L141) |
+| 13 | **The pulse itself does it**, and not only its second order. At some tick both waves of light are gone and the matter is in the upper wave. This holds for each strength of the light but zero | Proved, in the same model, if no rate of the whole passes `π` for each tick | [`some_tick`](PulseShare.lean#L211) [`cube`](PulseShare.lean#L173) |
 
 ### From something to two, and to many
 
 | | Claim | Status | Where |
 | --- | --- | --- | --- |
-| 13 | Each wave of matter is a held record: it turns at one rate, and the step couples its two walls | Proved, for a mass above zero and a rate below `π` for each tick | [`matter_held`](RootHop.lean#L280) [`held_channel`](SilentPair.lean#L260) |
-| 14 | The empty place that a carrier leaves turns as a record too (a hole) | Proved | [`vacancy_wave`](PairRecords.lean#L82) |
-| 15 | **The two are entangled.** They leave with opposite momenta, as one state that is no product | Proved, for a packet with more than one momentum | [`entangled`](MixedStep.lean#L76) [`moving_entangled`](MixedStep.lean#L86) |
-| 16 | **The two part for good.** The sum of all chances to meet is finite, and what is left of it goes to zero | Proved on open E8, along one axis, if they do not act on each other after the event. In a finite closed world each pair comes back near its start (Poincaré recurrence) | [`moving_parts`](MovingLight.lean#L158) [`parts`](OpenRoom.lean#L135); [`returns`](SilentReturn.lean#L61) |
-| 17 | Making and ending a pair are one event. The phase to the neighbours says which way it goes, and then room does | Proved, for any two parts that exchange | [`even_weights`](../PersistenceMechanics/Direction.lean#L55) [`no_phase`](../PersistenceMechanics/Direction.lean#L69) |
-| 18 | The number of records has a top. It is the phase that is there over the least mass | Proved | [`few_records`](KeptStep.lean#L163) |
-| 19 | `n` neighbours in step drive `n²` times as much as one (coherence) | Proved | [`in_step`](../PersistenceMechanics/Direction.lean#L78) |
-| 20 | A wave with `n` units of light already in it gets `n + 1` times the share (stimulated emission) | On a reading: light is counted by the oscillator rule | [`stimulated`](LightMatter.lean#L164) [`oscillator`](LightMatter.lean#L20) |
-| 21 | Light falls in step by itself, so that growth can run away in one region | **Open.** A shared bill alone does not do it | [`no_thinning`](SilentReturn.lean#L79) [`opposite_links`](SilentReturn.lean#L127) |
+| 14 | Each wave of matter is a held record: it turns at one rate, and the step couples its two walls | Proved, for a mass above zero and a rate below `π` for each tick | [`matter_held`](RootHop.lean#L280) [`held_channel`](SilentPair.lean#L260) |
+| 15 | The empty place that a carrier leaves turns as a record too (a hole) | Proved | [`vacancy_wave`](PairRecords.lean#L82) |
+| 16 | **The two are entangled.** They leave with opposite momenta, as one state that is no product | Proved, for a packet with more than one momentum | [`entangled`](MixedStep.lean#L76) [`moving_entangled`](MixedStep.lean#L86) |
+| 17 | **The two part for good.** The sum of all chances to meet is finite, and what is left of it goes to zero | Proved on open E8, along one axis, if they do not act on each other after the event. In a finite closed world each pair comes back near its start (Poincaré recurrence) | [`moving_parts`](MovingLight.lean#L158) [`parts`](OpenRoom.lean#L135); [`returns`](SilentReturn.lean#L61) |
+| 18 | Making and ending a pair are one event. The phase to the neighbours says which way it goes, and then room does | Proved, for any two parts that exchange | [`even_weights`](../PersistenceMechanics/Direction.lean#L55) [`no_phase`](../PersistenceMechanics/Direction.lean#L69) |
+| 19 | The number of records has a top. It is the phase that is there over the least mass | Proved | [`few_records`](KeptStep.lean#L163) |
+| 20 | `n` neighbours in step drive `n²` times as much as one (coherence) | Proved | [`in_step`](../PersistenceMechanics/Direction.lean#L78) |
+| 21 | A wave with `n` units of light already in it gets about `n + 1` times the share (stimulated emission), and **this has a ceiling**, since a link counts in whole numbers | The exact rule for one link phase is proved: `n + 1` less the spring of the levels below. The ceiling is by number. For a wave on many links it is open | [`exact_weight`](LinkLadder.lean#L63) [`ladder`](LinkLadder.lean#L94) [`ladder_limit`](LinkLadder.lean#L164) [`stimulated`](LightMatter.lean#L165) [`link_ladder.py`](../../tools/link_ladder.py) |
+| 22 | Light falls in step by itself, so that growth can run away in one region | **Open.** A shared bill alone does not do it | [`no_thinning`](SilentReturn.lean#L79) [`opposite_links`](SilentReturn.lean#L127) |
 
 ## In the words of physics
 
@@ -87,8 +88,8 @@ The names here come from what a thing does on E8. These are the usual words for 
 | Not shown | Do we need it? | State |
 | --- | --- | --- |
 | **That E8 takes this step** | **Yes.** All of the chain stands on it. The forced hop is out: it keeps no bill if light can act on matter, whatever the links do ([`no_bill`](WhichHop.lean#L82)). If the clock is exact, and each act is one root that keeps the inner address, only the twelve are left ([`only_twelve`](WhichHop.lean#L168)). These two readings are open | [TODO](TODO.md) 1 |
-| **That light acts on the links in this way, and is counted by the oscillator rule** | **Yes**, for 11, 12 and 20 | [TODO](TODO.md) 2 |
-| **The event inside the full pulse** | **Partly.** 11 is the amplitude to second order, and 12 keeps only four states. For the chain it is enough to show that a share of the light goes over in the pulse itself, for weak light. All orders are not needed | [TODO](TODO.md) 3 |
+| **That light acts on the links in this way** | **Yes**, for 11 to 13. The counting of light follows from the whole numbers of a link, for weak light and one phase ([`exact_weight`](LinkLadder.lean#L63)). For a wave on many links it is left | [TODO](TODO.md) 2 |
+| **The event with all of the light and matter** | **Not for the chain.** 13 has the event in the pulse to all orders, in a model of four states. What is left out is other waves and more pairs | [TODO](TODO.md) 3 |
 | **Parting in three directions, with a force between the two** | **Later.** One axis shows that it can happen. A force could bind a slow pair, and that is a result of its own | [TODO](TODO.md) 4 |
 | **That light falls in step** | **Not for one into two.** It decides if growth can run away | [TODO](TODO.md) 5 |
 | **The mass, the price of a hop and the price of light** | **Not here.** The chain holds for each mass above zero and below `π`. The values belong to the [constants](../E8Constants/README.md). That light needs the speed of matter is by number, and why is open | [TODO](TODO.md) 6 |
