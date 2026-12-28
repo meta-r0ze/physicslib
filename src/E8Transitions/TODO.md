@@ -8,7 +8,11 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md). Repo-wide na
 
 What is known is in [What a transition is](OVERVIEW.md#what-a-transition-is). In the order in which they depend on each other:
 
-1. **What binds?** A closed flow on given links is held at `μ` and is no current (`E8Action.Circulation.no_current`), and no given field takes a rate below `μ` (`rate_floor`). With its own light, to first order and by number, the lowest state is a flow with a momentum, `0.02 q` below the wave at rest, and flows at one place spread in some `300` ticks (`tools/loop_light.py`). So one carrier does not hold itself at a place. Next: **two carriers of opposite charge.** Their field is `q G(r)` (`WholeRate.rest_far`), with no top on the reach. Test if a pair of flows has a rate below that of two free waves, and if light then lets it go. Not checked: second order in `q`, and a price at the end of the window.
+1. **The pair of flows.** By number two flows of opposite charge bind to first order in `q`, stay within one hop, and move as a whole (`E8Action.Circulation`, `tools/two_loops.py`). This is the first node in space whose parts hold each other. It stands on the six ways and the unitary of `PortCoin`, on the rule of light of `TickLight`, and on first order. Open:
+   * **Does the free carrier fall into it?** The pair is lower than two free waves by some `0.2` of the phase of one event. An orbit of free waves is lower by `α²/4` only. If the carrier with charge that is seen had these flows, its atoms would be bound far more. So either E8 does not have the six ways with this unitary, or something keeps matter out of the flows. Settle this first.
+   * Prove it. A trial state gives a bound from above for the pair. The bound from below for one carrier needs its own light.
+   * What is given off when a pair forms, and does a kick break it (`leak`)?
+   * More than two: flows have no cost of motion, so many of them may clump. Look for a top.
 2. **What a kick does after the first tick.** One kick takes nothing from a wave at rest (`Circulation.rest_keeps`), and a known share from a moving one (`leak`). The share does not go away for a register with fewer than six dimensions (`kept_needs_six`). Follow it for many ticks: how much of the matter that a pair is made of ends in flows?
 3. **Use the test of a held record.** `PersistenceMechanics.HeldRecord.Held` reads the state and the update alone. The rest record and the light record pass (`rest_held`, `light_held`). `ModeRecord.modeRecord` takes its Protocol pair as an argument that is not tied to its update, so each use owes this test. In these modules a record is an argument and is not built: `HadronAction.NucleonInterface`, `HadronTransitions` (`PionTransition`, `KaonTransition`, `NeutronTransition`), `HadronConstants.MesonLines`, `ParticleTransitions.MuonTransition`, `PMAtoms` (`NucleusInterface`, `AtomInterface`, `HydrogenInterface`). The test asks for a coupling and not for unequal drives, so a pair at rest can pass (`PairRecords.rest_same_drive`). Say which of the two PM asks for.
 4. **Binding.** A saving needs a term in the update that acts on both, since entanglement alone gives none (`JointParts.bill_adds`). This is likely the same question as 1. `PersistenceMechanics.Execution.CompositeExecution` holds one state for each part, so an entangled whole has to be read as in `JointRest.view`.
@@ -18,7 +22,7 @@ Closed: one carrier into two (`OneToTwo.one_never_two`, `matter_no_room`).
 
 **A lead from cellular automata.** Reversible rules on changing networks do not make a node without help. Either new names are parts of the old name, or each node has a hidden store of blank nodes (Arrighi, Durbec, Emmanuel, arXiv 1805.10330). For E8 the lower waves are such a store (`PairRecords.goes_up`). It holds carriers and no phase.
 
-## Consequence: all the ways to grow
+## Consequence: all the ways to grow (distances, and not the number of nodes)
 
 E8 is fixed. A world either comes back or spreads past every bound, and nothing grows without end unless the spread does (`WaysToGrow.back_or_spread`, `only_spread`). So this table is complete, on the premise that an address has finitely many contents. Without the premise there is a third form, a cost at one address without a top (`WaysToGrow.three_forms`).
 

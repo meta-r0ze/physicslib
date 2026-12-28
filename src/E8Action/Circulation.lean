@@ -38,6 +38,13 @@ import PersistenceMechanics.HeldRecord
 * By number (`tools/loop_light.py`, first order in the unit `q` of `WholeRate`, with the rule of light of `TickLight` and the lower waves taken): the answer of the light lowers all rates. The wave at rest goes down by `0.156 q`, and the flows by `0.116 q` to `0.176 q`, on `12³` places at `μ = 0.03`. **So the lowest state of a carrier with its light is a flow**, with the momentum `(π, π, 0)`, lower than the wave at rest by `0.02 q`.
 * But the flows no longer have one rate. They spread, over a time of the order `1 / (0.06 q)`, some `300` ticks. **So its own light lets the flow go.** A flow with one momentum is held and is on all places.
 
+**7. Two flows of opposite charge bind** (by number, `tools/two_loops.py`, first order in `q`). `no_exchange`: they give each other no light, so what is between them is the pull `q G(r)` of `WholeRate.rest_far`. A flow has no cost of motion that works against it.
+* The lowest state of the pair is `0.105 q` below two carriers apart, each in its lowest state. That is `0.0056` for each tick, or `0.24` of the phase of one event. It is of first order in the coupling. An orbit of free waves is of second order.
+* The two stay together: they are at one place or one hop apart with the weight `0.82`.
+* The pair can move. Its rate depends on its momentum, over a range of `0.03 q`. So what is held is the relation of the two, and not a place.
+* Two like charges do not bind.
+* This is no result for a carrier and its own empty place, which can end in light.
+
 **Premises.** Those of `PortCoin`: that a node holds the way, and this unitary. The phases on the links are given and do not change by themselves, and they are `1` around the square.
 -/
 
@@ -177,6 +184,10 @@ theorem flux_ends {v w p : Fin 4 → ℂ} (link : ∀ c, w (c + 1) = -(p c * v c
 omit [DecidableEq X] in
 /-- **A held flow is no current.** On each link the weight at the two ends is the same, and the hop exchanges them. -/
 theorem no_current (f : Fin 3 → X → ℂ) (x : X) (j : Fin 3) : ‖ends d f (x, (j, true))‖ = ‖ends d f (x + d j, (j, false))‖ := by simp [ends]
+
+omit [DecidableEq X] in
+/-- **Two flows have no current between them.** The part of the hop that is odd in the phase of a link reads the difference of the two ends, and it is zero for each pair of flows. So to first order two carriers in flows give each other no light. -/
+theorem no_exchange (f g : Fin 3 → X → ℂ) (x : X) (j : Fin 3) : star (ends d f (x, (j, true))) * ends d g (x, (j, true)) - star (ends d f (x + d j, (j, false))) * ends d g (x + d j, (j, false)) = 0 := by simp [ends]
 
 /-- **No given phases on the links take a rate below `μ`.** `S` is the hop with any phases, and `P` reads the sum of the six ways. -/
 theorem rate_floor {n : Type*} [Fintype n] [DecidableEq n] {S P : Matrix n n ℂ} (s : S * S = 1) (sh : Sᴴ = S) (p : P * P = P) (ph : Pᴴ = P) {μ ω : ℝ} {v : n → ℂ} (hv : v ≠ 0)
