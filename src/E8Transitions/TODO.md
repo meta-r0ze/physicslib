@@ -6,11 +6,10 @@ The chain is in the [README](README.md), and what was tried in the [OVERVIEW](OV
 
 In this order.
 
-1. **The pair in the full pulse leaves.** `PulseShare.some_tick` has the event in the pulse, to all orders, in the four sectors of `LightMatter`. By number the share swings up to less than one half and back, since light also shifts the two rates by different amounts. With outgoing waves of all momenta it should not come back (`OpenRoom.parts`). Put the two together.
-2. **Parting in three directions**, with a packet that is narrow across. Then with a force between the two: a slow pair may bind.
-3. **Does light fall in step?** A wave that has light gets more of it, up to a ceiling (`LinkLadder`). Does this bring phases in line, and how fast does a place fill up to its ceiling? This decides if growth can run away. It waits for the counting of light on many links ([E8Action](../E8Action/TODO.md)).
-4. **Several pairs** that share the same waves of light.
-5. **Binding.** A saving needs a term in the update that acts on both, since entanglement alone gives none (`JointParts.bill_adds`). `PersistenceMechanics.Execution.CompositeExecution` holds one state for each part, so an entangled whole has to be read as in `JointRest.view`.
+1. **Parting in three directions**, with a packet that is narrow across, and with light that moves too (`OutForGood` has the light as one state). Then with a force between the two: a slow pair may bind.
+2. **Does light fall in step?** A wave that has light gets more of it, up to a ceiling (`LinkLadder`). Does this bring phases in line, and how fast does a place fill up to its ceiling? This decides if growth can run away. The ceiling is no obstacle to a large region: it is one for the light at a place, and a wave on more places holds more (`ManyLinks.per_place`, `room`).
+3. **Several pairs** that share the same waves of light.
+4. **Binding.** A saving needs a term in the update that acts on both, since entanglement alone gives none (`JointParts.bill_adds`). `PersistenceMechanics.Execution.CompositeExecution` holds one state for each part, so an entangled whole has to be read as in `JointRest.view`.
 
 ## Distances
 

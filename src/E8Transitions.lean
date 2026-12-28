@@ -68,6 +68,8 @@ import E8Transitions.OwnCount
 import E8Transitions.EvenCount
 import E8Transitions.Reach
 import E8Transitions.LightSpeed
+import E8Transitions.ManyLinks
+import E8Transitions.OutForGood
 import E8Transitions.RestScale
 import E8Transitions.PairBirth
 import E8Transitions.LoadCurve
