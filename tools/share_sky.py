@@ -2,6 +2,7 @@
 
 The clock goes as exp(-3 y) and the size as exp(-5 y) / y, with y = c / tau. The amount of the load, y now, is the one free number.
 law of small ripples: the check that the ratio 3 : 5 solves it. With h = (alpha U U + beta P) / tau in flat space, all second differences by symbols.
+If the ruler of the galaxies may change, `needed` prints the length (in the size of the sky) that the data ask for at each shift, against the first one.
 Data as in supernova_test.py. Usage: share_sky.py DATA COVARIANCE. With no arguments only the check is done. Numerical; a comparison and not an input.
 """
 import sys
@@ -39,6 +40,17 @@ def model(now):
     return (lambda t: np.interp(t, z, rate)), 1 / speed(now) ** 2
 
 
+def needed(now, sky):
+    rate, bend = sky(now)
+    out = [(0.295, (0.295 * float(test.curve(rate, bend, 0.295)) ** 2 / float(rate(0.295))) ** (1 / 3) / 7.942, 0.075 / 7.942)]
+    for z, across, da, along, dh, c in test.RULER:
+        w = np.linalg.inv(np.array([[da**2, c * da * dh], [c * da * dh, dh**2]]))
+        v = np.array([float(test.curve(rate, bend, z)), 1 / float(rate(z))])
+        k = v @ w @ np.array([across, along]) / (v @ w @ v)
+        out.append((z, 1 / k, (v @ w @ v) ** -0.5 / k))
+    return ", ".join(f"{z:.2f}: {length / out[0][1]:.3f} +- {length / out[0][1] * miss:.3f}" for z, length, miss in out)
+
+
 def main():
     check()
     if len(sys.argv) != 3:
@@ -50,6 +62,8 @@ def main():
         v = [f(y, model) for y in g]
         i = int(np.argmin(v))
         print(f"{name}: standard {s[0]:.1f}, empty sky {v[0]:.1f}, best with the law of shares {v[i]:.1f} at the depth y = {g[i]:.3f}, and the other tests there:", ", ".join(f"{k(g[i], model):.0f}" for k in (sky.model, test.ruler, test.ruler_free)))
+    print("the length of the ruler that is asked for, by shift. Law of shares at its best without a length:", needed(0.6, model))
+    print("standard model:", needed(0.298, test.standard))
 
 
 if __name__ == "__main__":
