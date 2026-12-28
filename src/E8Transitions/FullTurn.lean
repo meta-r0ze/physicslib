@@ -16,7 +16,7 @@ A tick is a step and not a flow. So it keeps the phase of the whole only up to `
 * The bill is right, and a tick may not use the wrap. Then **the clock gives nothing.**
 * The wrap is used. Then the lower waves are not safe: from the state with no excitation there is a way to one with four that no kept number closes.
 
-**So this is a condition on each interaction that is added, and no source that is there.** It is the known heating of a system that is driven in steps.
+**So this is a condition on each interaction that is added, and no source that is there.** `WholeTurnSlip` takes the rule of links with it: there the slip is used in second order by waves of matter, and in first order by flows, and it is not rare.
 -/
 
 noncomputable section

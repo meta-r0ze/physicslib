@@ -75,7 +75,7 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 
 **Held or moving, and not both** (`PersistenceMechanics.HeldRecord`). A state with one rate has the same weight at each place for all time. So for a record that can move, what is held is the relation of its parts. For the rest record these are the two walls.
 
-**Does the clock give phase?** (`FullTurn`) A tick keeps the phase only up to `2π`. Four waves can close a full turn with no momentum (`four_close`). Two can not, and slow records would need more than `190` at once (`rest_needs`). No step that exists does it (`free_never`). The bill counts the phase that is not wrapped. So this is no source that is there, and a condition on each interaction that is added. A process with only four waves would be of low order in the coupling and so not rare.
+**Does the clock pay for records?** (`FullTurn`, `WholeTurnSlip`) A tick keeps the phase only up to `2π`. An event that gains one whole turn is a **whole-turn slip**. The three requirements allow it (`requirements_allow`). Each event has a mirror that is a slip with the same amplitude, since a carrier hops at each tick (`mirror`). So waves of matter would use it with two waves of light and not with one (`one_light_never`, `two_lights_slip`), and flows with one. This is not rare, and a vacuum does not last with it. **So the slip has to be closed, and then the clock pays for nothing.** The phase for new records comes from light that is there: two waves of light go over to a pair, by number, with nothing driven by hand (`tools/whole_turn_slip.py`).
 
 ## Three ways from one to two
 
@@ -83,9 +83,9 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 | --- | --- | --- | --- |
 | What is there before | One carrier | Two carriers in one place wave, with the two spins (`OneToTwo.two_at_one_place`) | The lower waves, all taken. This is chosen by selection and not forced |
 | Is there an event? | **No, at no rate.** A full turn is `−1` for one carrier and `1` for two (`one_never_two`) | **Not in the existing moves.** A move that does not read the spin keeps the two together (`same_move`), and so does each native program (`Division.lines_never_part`) | **Yes, if the links are driven.** One tick with the phases `θ` takes the share `1 − (mean θ)²` up (`PairRecords.goes_up`) |
-| Where the phase comes from | Nowhere. A free wave of matter has less than two of its kind, at each momentum (`matter_no_room`) | None is needed | The links. Two waves of light have enough at each price in the window (`two_enough`). That they give it is not derived |
+| Where the phase comes from | Nowhere. A free wave of matter has less than two of its kind, at each momentum (`matter_no_room`) | None is needed | The links. Two waves of light have enough at each price in the window (`two_enough`). By number they do, in second order (`WholeTurnSlip`) |
 | What the two can keep | – | Each has all six pillars | Each has all six pillars in motion (`both_last`). At rest the two sectors have no unequal drives (`rest_same_drive`) |
-| Narrowest missing premise | None. It is closed | A move that reads the spin | A step of links and matter together that keeps the waves of matter |
+| Narrowest missing premise | None. It is closed | A move that reads the spin | Which step of links and matter E8 has. With the six ways of `PortCoin` the event is there, by number |
 
 * **A whole turn of phase helps in none of them** (`OneToTwo.no_wrap`). The bill reads the phase that is not wrapped.
 * **Rates of the rest update and phases of the walk are not to be added.** They are two steps, and no change of the basis makes them one (`OneToTwo.different_steps`).
@@ -139,7 +139,7 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 | --- | --- |
 | PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
-| From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn` |
+| From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn`, `WholeTurnSlip` |
 | Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |
 | Loads and pushes, on the field law | `Pull`, `Neighbours`, `NewNodes`, `Horizon`, `MovingPull` |

@@ -8,6 +8,16 @@ What was tried and what came out is in the [OVERVIEW](OVERVIEW.md). Repo-wide na
 
 What is known is in [What a transition is](OVERVIEW.md#what-a-transition-is). In the order in which they depend on each other:
 
+**The chain from nothing to two records** (`WholeTurnSlip`): light, then an entangled pair, then the two part.
+
+| Step | State |
+| --- | --- |
+| Clock to light, by a whole-turn slip | The requirements allow it. It would be used much, and a vacuum does not last then. **So it is closed, or made rare by a law that is not found** |
+| Light to a pair | Yes, by number, in second order in `q`, with nothing driven by hand, also for the pulse of E8 near `t = π/4` |
+| Each lasts | Yes, in motion |
+| They part | Yes, for good only with room without end |
+
+0. **Which law closes the slip?** A vacuum that lasts asks for it. `E8Action.PulseBalance`: the step with links as it is keeps no additive bill, and an exact bill gives the slip the amplitude zero. Two ways: the update of the whole commutes with a bill, or no excitation takes more than a small part of a turn in one tick. Find which of them E8 has. If the second, the count of excitations that a slip needs gives how rare it is.
 1. **Which step has E8 by itself?** Flows and exact waves of the walk come together (`e = o`, `E8Action.Circulation.square_iff`, `tools/six_ways.py`), and matter that is seen can not have them: near a charge the carrier or its opposite would fall into a flow. So the exact cone of the walk is not to be asked of the step with links. The pulse of the six reflections has no flows (`pulse_no_flow`). By number it has light matter with a round cone at long waves near `t = π/4`. Test this step: the price of light, what a kick takes, and if its slow odd waves still bind too much. Then ask what gives `t`.
    * If `e = o` belongs to something else than matter that is seen: the pair of opposite flows binds by `0.095 q` (`tools/two_loops.py`, by number), a third is held by little, and a clump has a floor (`pull_has_floor`). Two flows at rest give no light to first order (`no_exchange`), so a pair forms from waves, and one wave of light goes out.
 2. **What a kick does after the first tick.** One kick takes nothing from a wave at rest (`Circulation.rest_keeps`), and a known share from a moving one (`leak`). The share does not go away for a register with fewer than six dimensions (`kept_needs_six`). Follow it for many ticks: how much of the matter that a pair is made of ends in flows?

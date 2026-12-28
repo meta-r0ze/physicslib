@@ -27,6 +27,7 @@ import E8Transitions.JointEnds
 import E8Transitions.OneToTwo
 import E8Transitions.PairRecords
 import E8Transitions.FullTurn
+import E8Transitions.WholeTurnSlip
 import E8Transitions.Volume
 import E8Transitions.Reproduction
 import E8Transitions.Seed
