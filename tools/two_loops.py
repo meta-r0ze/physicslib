@@ -1,6 +1,8 @@
 """Two carriers of opposite charge in closed flows (E8Action.Circulation), to first order in the unit q of a link.
 
-One carrier: the shift by its own light, as in tools/loop_light.py.
+One carrier: the shift by its own light, second order of a step (kick after free turn),
+sum |V|^2 cot((E0 - En - W)/2)/2, with 4 sin^2(W/2) = g size(K) (TickLight), variance q/(2 sin W), the lower waves taken.
+The part of the field along K (Coulomb) is the same for each state and left out.
 Between the two: the pull -q G(r) of the cubic lattice (WholeRate.rest_far). Flows have no current between them, so no light.
 On a ring of length L the pull is less by about 0.2257/L. Add this to compare with an open lattice.
 All shifts are in units of q, from two carriers at rest with the phase mu each.
@@ -27,7 +29,7 @@ def flat(ks):
 def selfen(k,mu,g,Lp):
     G=(np.array(list(np.ndindex(Lp,Lp,Lp)))+.5)*2*np.pi/Lp
     size=4*np.sum(np.sin(G/2)**2,1); Om=2*np.arcsin(np.sqrt(g*size/4))
-    wn,V,Vi,C=spec(k-G,mu); f=np.where(wn<0,.5/np.tan((mu-wn+Om[:,None])/2),.5/np.tan((mu-wn-Om[:,None])/2))/(2*np.sin(Om))[:,None]/Lp**3
+    wn,V,Vi,C=spec(k+G,mu); f=np.where(wn<0,.5/np.tan((mu-wn+Om[:,None])/2),.5/np.tan((mu-wn-Om[:,None])/2))/(2*np.sin(Om))[:,None]/Lp**3
     Sig=np.einsum('nab,nb,nbc->nac',V,f,Vi)       # function of unitary (normal), basis independent
     d=1-np.exp(-1j*G); P=np.eye(3)-np.einsum('ni,nj->nij',d.conj(),d)/np.sum(abs(d)**2,1)[:,None,None]  # sum eps eps^+
     jj=np.array([j for j,s in ways]); ph=np.array([[1 if s>0 else 0 for j,s in ways]])+np.array([0 if s>0 else 1 for j,s in ways])*(-np.exp(1j*G[:,jj]))
@@ -50,8 +52,10 @@ def pair(L,Q,F,SE,sign,light=True):
     return H,A,lab
 if __name__=="__main__":
     mu,g=.03,.3332
-    k0=np.array([1e-3,2e-3,1.5e-3]); f=flat([k0])[0]; print("check rest flat",np.linalg.eigvalsh(f.conj().T@selfen(k0,mu,g,6)@f), "expect -.1492")
-    k1=np.array([np.pi,np.pi,.01]); f=flat([k1])[0]; print("check pipi0",np.linalg.eigvalsh(f.conj().T@selfen(k1,mu,g,6)@f),"expect -.1683 -.1133")
+    # one carrier: at rest, and at (pi, pi, 0), for finer grids of light
+    for Lp in (8,12,16,20):
+        for k in ([1e-3,2e-3,1.5e-3],[np.pi,np.pi,.01]):
+            f=flat([np.array(k)])[0]; print("light grid",Lp,"k",np.round(k,2),np.linalg.eigvalsh(f.conj().T@selfen(np.array(k),mu,g,Lp)@f).round(4))
     for L in (4,6,8,10):
         idx=np.array(list(np.ndindex(L,L,L))); ks=idx*2*np.pi/L; F=flat(ks); SE=[selfen(k+1e-3*np.array([1,.7,.4]),mu,g,8) for k in ks]
         band=np.concatenate([np.linalg.eigvalsh(F[i].conj().T@SE[i]@F[i]) for i in range(L**3)]); g0=green(L).sum()/L**3

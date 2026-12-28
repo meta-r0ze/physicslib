@@ -35,15 +35,23 @@ import PersistenceMechanics.HeldRecord
 **6. The flow and its own field.**
 * `no_current`: **a held flow is no current.** The amplitude goes around, but on each link the same weight goes both ways. So by itself it makes no flux, and it does not end itself.
 * `rate_floor`: **phases on the links that are given never take a rate below `μ`**, for each field. The rates `ω` of the step have `|cos ω| ≤ cos μ`. So no field that stands still binds the carrier. A binding needs links that answer.
-* By number (`tools/loop_light.py`, first order in the unit `q` of `WholeRate`, with the rule of light of `TickLight` and the lower waves taken): the answer of the light lowers all rates. The wave at rest goes down by `0.156 q`, and the flows by `0.116 q` to `0.176 q`, on `12³` places at `μ = 0.03`. **So the lowest state of a carrier with its light is a flow**, with the momentum `(π, π, 0)`, lower than the wave at rest by `0.02 q`.
-* But the flows no longer have one rate. They spread, over a time of the order `1 / (0.06 q)`, some `300` ticks. **So its own light lets the flow go.** A flow with one momentum is held and is on all places.
+* By number (`tools/two_loops.py`, first order in the unit `q` of `WholeRate`, with the rule of light of `TickLight` and the lower waves taken): the answer of the light lowers all rates. At `μ = 0.03` the wave at rest goes down by `0.153 q`, and the flows by `0.118 q` to `0.190 q`. **So the lowest state of a carrier with its light is a flow**, with the momentum `(π, π, 0)`, lower than the wave at rest by `0.037 q`.
+* But the flows no longer have one rate. They spread, over a time of the order `1 / (0.07 q)`, some `300` ticks. **So its own light lets the flow go.** A flow with one momentum is held and is on all places.
 
 **7. Two flows of opposite charge bind** (by number, `tools/two_loops.py`, first order in `q`). `no_exchange`: they give each other no light, so what is between them is the pull `q G(r)` of `WholeRate.rest_far`. A flow has no cost of motion that works against it.
-* The lowest state of the pair is `0.105 q` below two carriers apart, each in its lowest state. That is `0.0056` for each tick, or `0.24` of the phase of one event. It is of first order in the coupling. An orbit of free waves is of second order.
-* The two stay together: they are at one place or one hop apart with the weight `0.82`.
+* The lowest state of the pair is `0.095 q` below two carriers apart, each in its lowest state. That is `0.0050` for each tick, or `0.22` of the phase of one event. It is of first order in the coupling. An orbit of free waves is of second order.
+* The two stay together: they are at one place or one hop apart with the weight `0.80`.
 * The pair can move. Its rate depends on its momentum, over a range of `0.03 q`. So what is held is the relation of the two, and not a place.
-* Two like charges do not bind.
+* Two like charges do not bind. A third carrier is held only by `0.006 q`, on `6³` places.
+* `pull_has_floor`: **a clump has a floor.** The pull of any number of carriers is not below `−q G(0)/2` for each. So it grows with the number and not faster, and the pair has more than half of it.
 * This is no result for a carrier and its own empty place, which can end in light.
+
+**8. Which unitary has flows?** The symmetry of E8 leaves three phases `u`, `e`, `o` (`PortCoin.by_symmetry`).
+* `square_iff`: **a flow around a square is held exactly if `e = o`.** The symmetry does not ask for this.
+* By computer algebra (`tools/six_ways.py`): **the waves of the walk ask for it.** If `x² − 2a (mean k) x + b` divides the characteristic polynomial at each momentum with `a ≠ 0`, then `e = o`. And for `e = o` the rest of the polynomial is `(x − e)² (x + e)²`, which is the flows. So exact waves of the walk and flows come together, or not at all.
+* `pulse_no_flow`: the pulse that E8 has by itself, all six reflections at one price, never holds a flow while it mixes. By number it has light matter with a round cone at long waves near `t = π/4`, with the mass `|4t − π|/2`. There the other odd waves are not flat, but along the axes.
+
+**9. Is ordinary matter safe from the flows?** Next to a fixed opposite charge the lowest flow is `0.125 q` below a free carrier, by number. An orbit of the free wave is only lower by `α²/2` of the rest phase. The sign of `z` decides who can fall. With `z = e^{iμ}` the flows have the rate `μ` of the carrier at rest (`flow_turns`). With `z = e^{−iμ}` they have `−μ` and are taken, so exclusion keeps the carrier out. But then the empty place has them, with `+μ`. **So in each case the carrier or its opposite can fall.** Matter and its opposite are seen to be alike to high precision. So a carrier that is seen can not have `e = o`.
 
 **Premises.** Those of `PortCoin`: that a node holds the way, and this unitary. The phases on the links are given and do not change by themselves, and they are `1` around the square.
 -/
@@ -178,6 +186,63 @@ theorem flux_ends {v w p : Fin 4 → ℂ} (link : ∀ c, w (c + 1) = -(p c * v c
   have z : v 0 = 0 := (mul_eq_zero.1 e).resolve_right (sub_ne_zero.2 flux)
   rw [z, mul_zero] at a1; rw [a1, mul_zero] at a2; rw [a2, mul_zero] at a3
   funext c; fin_cases c <;> assumption
+
+/-! ## Which unitary has flows -/
+
+/-- One tick with any unitary that has the symmetry of E8. -/
+def stepBy (u e o : ℂ) (ψ : X × Way → ℂ) : X × Way → ℂ := fun s => ∑ b, coin u e o (JointStep.flip s.2) b * ψ (s.1 + hop d s.2, b)
+
+omit [DecidableEq X] in
+theorem stepBy_eq (u e o : ℂ) (ψ : X × Way → ℂ) (s : X × Way) :
+    stepBy d u e o ψ s = (u - e) / 6 * ∑ b, ψ (s.1 + hop d s.2, b) + (e + o) / 2 * ψ (s.1 + hop d s.2, JointStep.flip s.2) + (e - o) / 2 * ψ (s.1 + hop d s.2, s.2) := by
+  have (b : Way) : coin u e o (JointStep.flip s.2) b * ψ (s.1 + hop d s.2, b) =
+      (u - e) / 6 * ψ (s.1 + hop d s.2, b) + (if JointStep.flip s.2 = b then (e + o) / 2 * ψ (s.1 + hop d s.2, b) else 0) + if s.2 = b then (e - o) / 2 * ψ (s.1 + hop d s.2, b) else 0 := by
+    have h : coin u e o (JointStep.flip s.2) b = (u - e) / 6 + (if JointStep.flip s.2 = b then (e + o) / 2 else 0) + if JointStep.flip s.2 = JointStep.flip b then (e - o) / 2 else 0 := rfl
+    have g : JointStep.flip s.2 = JointStep.flip b ↔ s.2 = b := ⟨fun h => by rw [← JointStep.flip_flip s.2, h, JointStep.flip_flip], fun h => by rw [h]⟩
+    rw [h]; simp only [g]; split_ifs <;> ring
+  simp only [stepBy, this, sum_add_distrib, ← mul_sum, sum_ite_eq, mem_univ, ite_true]
+
+/-- **A flow around a square is held exactly if the unitary treats what is even and what is odd alike.** -/
+theorem square_iff (u e o : ℂ) {i j : Fin 3} (ij : i ≠ j) (x : X) (hi : d i ≠ 0) (hj : d j ≠ 0) (hs : d i + d j ≠ 0) :
+    (∃ l : ℂ, stepBy d u e o (ends d (square d i j x)) = l • ends d (square d i j x)) ↔ e = o := by
+  have zero (y : X) : ∑ b, ends d (square d i j x) (y, b) = 0 := by
+    rw [Fintype.sum_prod_type]; simpa [ends, sub_eq_add_neg] using square_closed d i j x y
+  constructor
+  · rintro ⟨l, h⟩
+    have := congrFun h (x - d i, (i, true))
+    rw [stepBy_eq] at this
+    have a : x - d i ≠ x := fun h => hi (sub_eq_self.1 h)
+    have b : x - d i ≠ x + d j := fun h => hs (by rw [sub_eq_iff_eq_add, add_assoc] at h; rw [add_comm]; exact left_eq_add.1 h)
+    simp only [hop, JointStep.flip, zero, mul_zero, zero_add, ite_true, sub_add_cancel, square_there d ij x hj, Pi.smul_apply, smul_eq_mul, Bool.not_true] at this
+    simp [ends, square, ij, a, b] at this
+    linear_combination this
+  · rintro rfl
+    refine ⟨-e, funext fun s => ?_⟩
+    obtain ⟨y, l, b⟩ := s
+    rw [stepBy_eq, zero]
+    cases b <;> simp [ends, JointStep.flip, hop, sub_eq_add_neg]
+
+/-- **The pulse of the six reflections holds no flow while it mixes.** If it holds one, it is the unit. -/
+theorem pulse_no_flow (t : ℝ) {i j : Fin 3} (ij : i ≠ j) (x : X) (hi : d i ≠ 0) (hj : d j ≠ 0) (hs : d i + d j ≠ 0)
+    (held : ∃ l : ℂ, stepBy d (Complex.exp (-(6 * Complex.I * t))) 1 (Complex.exp (-(2 * Complex.I * t))) (ends d (square d i j x)) = l • ends d (square d i j x)) :
+    coin (Complex.exp (-(6 * Complex.I * t))) 1 (Complex.exp (-(2 * Complex.I * t))) = 1 := by
+  have h := ((square_iff d _ _ _ ij x hi hj hs).1 held).symm
+  have six : Complex.exp (-(6 * Complex.I * t)) = 1 := by
+    rw [show -(6 * Complex.I * (t : ℂ)) = (3 : ℕ) * (-(2 * Complex.I * t)) by push_cast; ring, Complex.exp_nat_mul, h, one_pow]
+  rw [h, six, coin_one]
+
+/-- **A clump has a floor.** `s` are the charges, `±1`, and `G` is a pull whose energy is never below zero for any charges at these places, with the same `G₀` at one place. The sum over the ordered pairs is not below `−G₀` for each carrier, so the pull of a clump is not below `−G₀/2` for each. -/
+theorem pull_has_floor {n : ℕ} (G : Fin n → Fin n → ℝ) (G₀ : ℝ) (own : ∀ a, G a a = G₀) (pos : ∀ c : Fin n → ℝ, 0 ≤ ∑ a, ∑ b, c a * c b * G a b) (s : Fin n → ℝ) (unit : ∀ a, s a * s a = 1) :
+    -(n * G₀) ≤ ∑ a, ∑ b, if a = b then 0 else s a * s b * G a b := by
+  have h := pos s
+  have e : ∑ a, ∑ b, s a * s b * G a b = (∑ a, ∑ b, if a = b then 0 else s a * s b * G a b) + n * G₀ := by
+    have (a b : Fin n) : s a * s b * G a b = (if a = b then 0 else s a * s b * G a b) + if a = b then G₀ else 0 := by
+      split_ifs with k
+      · subst k; rw [unit, own]; ring
+      · ring
+    calc _ = ∑ a, ∑ b, ((if a = b then 0 else s a * s b * G a b) + if a = b then G₀ else 0) := sum_congr rfl fun a _ => sum_congr rfl fun b _ => this a b
+      _ = _ := by simp [sum_add_distrib]
+  linarith
 
 /-! ## The flow and a field -/
 
