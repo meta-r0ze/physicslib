@@ -6,11 +6,10 @@ The chain is in the [README](README.md), and what was tried in the [OVERVIEW](OV
 
 In this order.
 
-1. **The twelve, or all twenty-four?** The forced hop is out, if a bill is kept (`WhichHop.no_bill`). With an exact clock and one root for each act only the twelve silent roots are left (`only_twelve`). The matter of the constants (`ParticleSubstrate.WilsonRoots`) has all 24 roots of spacetime. Left to say:
-   * **Does PM ask for an exact clock in each part of the state**, or only for the common tick? With all 24 a part of the state can be ahead of the tick or behind it. If this is allowed, see if it is the own clock of a record that moves (`Redshift`, `PersistenceMechanics.OperationalClock`).
-   * **Does anything ask for round matter past long waves?** The 24 are round to the next order and the twelve are not (`tools/which_hop.py`). Data may not decide this.
-   * **What do the constants become with the twelve alone?** The Wilson point is `1 + √2` with the 24. A test on paper first. No certified value changes.
-   * Redo light to a pair on the 24, if they are the ones.
+1. **The matter of the constants and the twelve.** With all 24 roots of spacetime matter has a fourth direction to go, and it is no own clock (`OwnCount`). So the chain takes the twelve, on the reading that a hop changes only the place. `ParticleSubstrate.WilsonRoots` takes the 24, with waves that are even along the count. Left to say:
+   * **Which rows of the constants use a forward or backward rate?** `ParticleSubstrate.FixedWalk.fixedRates` and `ElectronCoin.clock_roots_unit` do. List what rests on them, and what each becomes with the twelve alone (`OwnCount.twelve_point`). On paper only. No certified value changes.
+   * **Can such an even wave be held?** It is spread over the whole count, which has no end. If two of them can not act on each other, that reading of the 24 is closed.
+   * **Does anything ask for round matter past long waves?** The 24 have it and the twelve do not (`tools/which_hop.py`). Data may not decide this.
 2. **The counting of light on many links.** For one link phase the rule is exact, and it has a ceiling (`LinkLadder`). Do the same for a transverse wave on the triangles (`LinkLadder.loop_commutator` is the start). Is the ceiling one for the light at a place? Then runaway growth has a top at each place, and the question is how fast it fills.
 3. **More than four states.** `PulseShare.some_tick` has the event in the pulse, to all orders, in the sectors of `LightMatter`. By number the share swings up to less than one half and back, since light also shifts the two rates by different amounts. With outgoing waves of all momenta it should not come back (`OpenRoom.parts`). Put the two together.
 4. **Parting in three directions**, with a packet that is narrow across. Then with a force between the two: a slow pair may bind.

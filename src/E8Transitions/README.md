@@ -87,14 +87,14 @@ The names here come from what a thing does on E8. These are the usual words for 
 
 | Not shown | Do we need it? | State |
 | --- | --- | --- |
-| **That E8 takes this step** | **Yes.** All of the chain stands on it. The forced hop is out: it keeps no bill if light can act on matter, whatever the links do ([`no_bill`](WhichHop.lean#L82)). If the clock is exact, and each act is one root that keeps the inner address, only the twelve are left ([`only_twelve`](WhichHop.lean#L168)). These two readings are open | [TODO](TODO.md) 1 |
+| **That E8 takes this step** | **Yes.** All of the chain stands on it. The forced hop is out: it keeps no bill if light can act on matter ([`no_bill`](WhichHop.lean#L82)). **If a hop changes the place and nothing else, only the twelve are left** ([`only_twelve`](WhichHop.lean#L168), [`place_is_all`](OwnCount.lean#L97)). All other hops give matter a fourth direction to go ([`other_address`](OwnCount.lean#L83), [`drifts`](OwnCount.lean#L69)), and it is not the own clock of a record that moves ([`no_own_clock`](OwnCount.lean#L54)). That a hop changes only the place is a reading | [TODO](TODO.md) 1 |
 | **That light acts on the links in this way** | **Yes**, for 11 to 13. The counting of light follows from the whole numbers of a link, for weak light and one phase ([`exact_weight`](LinkLadder.lean#L63)). For a wave on many links it is left | [TODO](TODO.md) 2 |
 | **The event with all of the light and matter** | **Not for the chain.** 13 has the event in the pulse to all orders, in a model of four states. What is left out is other waves and more pairs | [TODO](TODO.md) 3 |
 | **Parting in three directions, with a force between the two** | **Later.** One axis shows that it can happen. A force could bind a slow pair, and that is a result of its own | [TODO](TODO.md) 4 |
 | **That light falls in step** | **Not for one into two.** It decides if growth can run away | [TODO](TODO.md) 5 |
 | **The mass, the price of a hop and the price of light** | **Not here.** The chain holds for each mass above zero and below `π`. The values belong to the [constants](../E8Constants/README.md). That light needs the speed of matter is by number, and why is open | [TODO](TODO.md) 6 |
 | **Where the first light comes from** | **No.** A step with a kept bill can not make it, so it is a part of the start and not a gap in the proof | A start condition |
-| **That it is the matter of the constants** | **Yes**, to join the two libraries. That matter has forward and backward hops as well. Beside the common tick they keep a bill too ([`mixed_step`](MixedStep.lean#L44), [`spacetime_step`](WhichHop.lean#L199)). But they give up the exact clock, or one root for each act. No word of silent roots makes them ([`no_word`](WhichHop.lean#L177)) | [TODO](TODO.md) 1 |
+| **That it is the matter of the constants** | **Yes**, to join the two libraries. That matter has all 24 roots of spacetime. For waves that are even along the fourth direction it looks the same but for its rates. With the twelve alone the Wilson point is `3/√2` and not `1 + √2` ([`twelve_point`](OwnCount.lean#L120)) | [TODO](TODO.md) 1 |
 
 ## Two halves
 

@@ -36,7 +36,7 @@ Three candidates: a hop by a forward root at each tick, the twelve silent roots 
 | The twelve, and forward and backward hops beside the tick | Yes | No | Yes |
 | All 24 roots of spacetime, one act each | No. A forward root goes one ahead and a backward one back | Yes | Yes |
 
-**So:** the forced hop is out, if a bill is kept and light can act on matter. **If the clock is exact, and each act is one root that keeps the inner address, then E8 takes the twelve and nothing else.** The matter of the constants gives up one of the first two. That is the open question now.
+**So:** the forced hop is out, if a bill is kept and light can act on matter. **If the clock is exact, and each act is one root that keeps the inner address, then E8 takes the twelve and nothing else.** The matter of the constants gives up one of the first two. `OwnCount` says what this costs: a fourth direction to go.
 -/
 
 noncomputable section

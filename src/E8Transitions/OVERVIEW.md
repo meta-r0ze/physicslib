@@ -64,6 +64,8 @@ The clock asks that its reading goes on by one at each tick. It does not ask for
 
 The twelve alone keep the parity of a place, so they leave space in two halves that never meet (`parity`).
 
+**The other two give matter a fourth direction to go** (`OwnCount`). A carrier goes out and comes back to its place at another address (`other_address`), and a record at rest in space still moves along the extra count (`drifts`). It is not the own clock of a record: its mean stands still beside the tick, however the record moves (`no_own_clock`). With the twelve the place is the whole address (`place_is_all`). **So E8 takes the twelve, on the reading that a hop changes only the place.**
+
 **Forward hops without force.** Beside the common tick a forward hop is a move that does not touch the clock, and so is its opposite (`MixedStep.beside_silent`). So forward, backward and silent hops fit in one pulse with a kept bill (`mixed_step`), if a hop and its way back have one price (`rates_equal`). `ParticleSubstrate.WilsonRoots` is of this form.
 
 **The whole-turn slip.** A tick keeps the phase only up to `2π`. So an event can gain a whole turn from the clock, or lose one (`WholeTurnSlip.requirements_allow`).
@@ -431,7 +433,7 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 | --- | --- |
 | PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
-| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `LightMatter`, `LinkLadder`, `PulseShare`, `MovingLight`, `SilentReturn`, `OpenRoom`, `MixedStep`, `WhichHop` |
+| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `LightMatter`, `LinkLadder`, `PulseShare`, `MovingLight`, `SilentReturn`, `OpenRoom`, `MixedStep`, `WhichHop`, `OwnCount` |
 | From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn`, `WholeTurnSlip` |
 | Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |
