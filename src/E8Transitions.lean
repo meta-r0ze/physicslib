@@ -74,6 +74,7 @@ import E8Transitions.NewNodes
 import E8Transitions.QuietNode
 import E8Transitions.AllAxes
 import E8Transitions.MovingPull
+import E8Transitions.RoundLight
 
 /-! E8Transitions: how the substrate as a whole changes. Particles and hadrons decay. The vacuum has
 nothing cheaper to decay to, so its transition is growth. -/
