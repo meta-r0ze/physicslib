@@ -17,6 +17,16 @@ in the two orientations `(b,c)` and `(c,b)`, the midpoint flux is
 * `sum_link_sq`: the sum of `(p·r)²` over the six links is `4 |p|²`.
 * `flux_ratio`: for `p ⟂ k` and `p ≠ 0`, the ratio is `|k|²/2` in every
   direction.
+* `no_mixing`: the leading flux has opposite signs on the two orientations,
+  and the flux of any link phases at rest has the same sign. So the two do
+  not overlap, and the three waves that do not go to rest leave the ratio as
+  it is to this order.
+
+**So long waves of light have one speed in all directions, for both
+polarizations.** The square of the rate is `64 · |k|²/2 = 32 |k|²`, as along
+an axis (`OpenRoom.light_square`) and as for matter with no mass. That the
+exact eigenvalue goes to this ratio, with a bound for the rest, is not
+written out.
 -/
 
 noncomputable section
@@ -385,6 +395,18 @@ theorem flux_ratio (k p : V3) (hperp : dot k p = 0) (hp : p ≠ 0) :
     ring
   rw [hpc]
   field_simp [hp0]
+  ring
+
+/-- **The other link phases do not mix in to this order.** Any phases `h` on the six links have at rest one
+flux for both orientations of a triangle, and the leading flux of a long wave has opposite ones. -/
+theorem no_mixing (k p : V3) (h : Fin 6 → ℂ) :
+    ∑ t : Fin 4 × Bool, leadFlux k p (oriented t).1 (oriented t).2 *
+      (h (triangle t.1).2.1 + h (triangle t.1).2.2 - h (triangle t.1).1) = 0 := by
+  rw [Fintype.sum_prod_type]
+  refine Finset.sum_eq_zero fun t _ => ?_
+  rw [Fintype.sum_bool]
+  simp only [oriented, ↓reduceIte, Bool.false_eq_true]
+  rw [leadFlux_swap k p (root (triangle t).2.1)]
   ring
 
 end E8Transitions.RoundLight

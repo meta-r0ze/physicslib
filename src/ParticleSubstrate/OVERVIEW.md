@@ -475,6 +475,8 @@ rest has energy exactly 1, one radian per refresh. The coin cancels the twelve c
 (`clock_roots_unit`) and leaves the silent roots, √2. Premise: the coin is 1 (SCOPE, Serial realization
 of the electron).
 
+**The electron on the twelve silent roots.** `SilentElectron`: with no coin the wave at rest has the bill 1 at the price `√2/12` (`rest_unit`), but a wave with `π/2` along each axis costs nothing (`zero_wave`). So the twelve need a coin. With `2√2` the bill at rest is 1 as well (`mirror_unit`), and the rest wave is the lowest near it (`mirror_rises`).
+
 **Total inversion (CPT).** `Inversion.total_inversion`: chirality, inverted sites and reversed links turn
 the walk into itself run backwards, in every gauge field and for couplings that act on one wall only.
 The inversion is four root reflections (`four_roots`).

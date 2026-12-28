@@ -49,7 +49,7 @@ The clock asks that its reading goes on by one at each tick. It does not ask for
 | Which roots | Six, one for each way along an axis | The twelve slice roots, `√2` hops each (`ClockStep.silent_moves`) |
 | What moves the clock | The hop itself, so it is forced | One step that stands still and that all take. It costs nothing (`TickCount.in_step`) |
 | Is a bill kept? | No, if light goes over to a pair (`E8Action.OnePulse.forced_or_kept`) | Yes, for one pulse (`ClockStep.on_e8`, `RootHop.matter_step`) |
-| Limit of one hop for each tick | Strict (`Space.one_hop`) | Not strict. The speed is a rate |
+| Limit of one hop for each tick | Strict (`Space.one_hop`) | Not strict. The speed is a rate. What gets past `n` places falls off as `(B t)ⁿ/n!`, so there is a top speed all the same (`Reach.far_pulse`, `edge`) |
 | Results that rest on it | `PairBirth`, `PairRecords.both_last`, `LinkShift`, `FullTurn`, `WholeTurnSlip`, and the top on the speed of the spread in Part 2 | `RootHop`, `SilentLight` |
 
 **The forced hop is out, if a bill is kept** (`WhichHop.no_bill`). Let the links be anything with finitely many states, with any rule and any bill of their own. If the sum with the phase of matter is kept, no state of the links moves matter. This takes no number.
@@ -64,7 +64,7 @@ The clock asks that its reading goes on by one at each tick. It does not ask for
 
 The twelve alone keep the parity of a place, so they leave space in two halves that never meet (`parity`).
 
-**The other two give matter a fourth direction to go** (`OwnCount`). A carrier goes out and comes back to its place at another address (`other_address`), and a record at rest in space still moves along the extra count (`drifts`). It is not the own clock of a record: its mean stands still beside the tick, however the record moves (`no_own_clock`). With the twelve the place is the whole address (`place_is_all`). **So E8 takes the twelve, on the reading that a hop changes only the place.**
+**The other two give matter a fourth direction to go** (`OwnCount`). A carrier goes out and comes back to its place at another address (`other_address`), and a record at rest in space still moves along the extra count (`drifts`). It is not the own clock of a record: its mean stands still beside the tick, however the record moves (`no_own_clock`). With the twelve the place is the whole address (`place_is_all`). **So E8 takes the twelve, if a hop changes only the place, or if two charges can act on each other** (`EvenCount`). Waves that are even along the fourth direction do not show it, but on a count with no end they do not act on each other (`EvenCount.gone`).
 
 **Forward hops without force.** Beside the common tick a forward hop is a move that does not touch the clock, and so is its opposite (`MixedStep.beside_silent`). So forward, backward and silent hops fit in one pulse with a kept bill (`mixed_step`), if a hop and its way back have one price (`rates_equal`). `ParticleSubstrate.WilsonRoots` is of this form.
 
@@ -82,11 +82,11 @@ The twelve alone keep the parity of a place, so they leave space in two halves t
 | --- | --- |
 | Do the roots act in an order? | No order of the slice reflections is fair, but for the one that does nothing (`ClockStep.only_idle`). For the prices of the links this is not shown |
 | What is the even term of matter? | As large as the odd one, if a root that moves is still a reflection (`RootHop.even_forced`) |
-| How many waves of light go to rest? | Two, and they are round by number. Three of six numbers at a place cost nothing (`SilentLight.flat_iff`), and one of these is a change of frame. Three more waves do not go to rest |
+| How many waves of light go to rest? | Two, and at long waves they have one speed in all directions (`RoundLight.flux_ratio`, `no_mixing`). Three of six numbers at a place cost nothing (`SilentLight.flat_iff`), and one of these is a change of frame. Three more waves do not go to rest |
 | Do two waves of light go over to a pair? | For ±q on x with y and z polarization, `SilentPair.formula` gives −iγ times 2A²·4√2 sin(q)/ω² for the specified link amplitudes. The contact vanishes. The two mass terms cancel. For 0 < m < π the initial and promoted spin pass the wall test (`held_channel`). When sin(m) vanishes the pulse loses wall coupling (`half_turn`). The triangle eigenvalue is 4(1−cos(q/2)). The script’s light normalization gives m² = 64 times that eigenvalue on shell |
 | Does the pulse do it, past second order? | **Yes**, in the four sectors of `LightMatter`, for each strength of the light but zero (`PulseShare.some_tick`). The third power of the total has the part exactly, with no higher power of the strength (`cube`). The rates have to be below `π` for each tick |
 | Is light counted as an oscillator counts? | For weak light. A link counts in whole numbers, so the weight of a step up is `n + 1` less the spring of the levels below (`LinkLadder.exact_weight`, `ladder`). By number it has a ceiling |
-| What sets the speed of light? | If it is slower than matter, fast charges give it off. If it is faster, one wave of it breaks up into a pair. So for light matter the two are the same, up to a part of the order of `m`, by number |
+| What sets the speed of light? | **That things last.** If it is slower than matter, fast charges give it off (`LightSpeed.sheds_slow`). If it is faster, one wave of it breaks up into a pair (`long_breaks`). So in the limit of light matter the two are the same. At the same speed no wave of light breaks, for each mass (`equal_whole`), and a charge holds itself up to a momentum that grows as the third root of its mass (`equal_holds`). All along an axis |
 | What does not hold? | Very fast charges. They give off light until they are slower. They are still there, and so is the bill |
 
 `LightMatter` keeps light, matter and interaction together. At definite occupations the mean interaction vanishes. Absorbing one unit from each opposite wave at rate E(q) pays E(q)+E(−q). The reverse squared coefficient gains (n+1)(l+1) for distinct modes holding n and l units under the normalized oscillator rule. This compares emission into different initial occupations.
@@ -103,7 +103,7 @@ For 0 < m < π, `MovingLight.moving_parts` gives an interval above threshold wit
 | --- | --- | --- |
 | **Step with the neighbours** | The strongest, in first order. It can force each way, and the phase between them says which (`even_weights`). `n` neighbours in step drive `n²` times as much as one (`in_step`) | Protocol |
 | **Room** | In second order. With no phase to go by, the flow is from the fuller part to the emptier one (`no_phase`). An empty part can only gain (`from_empty`) | Capacity |
-| **Whether it comes back** | Two parts alone go back and forth without end, and so does each finite closed world (`SilentReturn.returns`). To go on in one way needs new room at each tick (`PersistenceMechanics.DecayRoom.one_slot_each_tick`). On open E8 a pair that moves has it (`OpenRoom.parts`) | Margin |
+| **Whether it comes back** | Two parts alone go back and forth without end, and so does each finite closed world (`SilentReturn.returns`). To go on in one way needs new room at each tick (`PersistenceMechanics.DecayRoom.one_slot_each_tick`). On open E8 a pair that moves has it (`OpenRoom.parts`), and so has the light of a pair that ends (`light_parts`) | Margin |
 
 For light this adds up. A wave of matter that is taken takes no more, so full neighbours block and do not push. **Open:** if light on E8 comes in step by itself.
 
@@ -118,7 +118,7 @@ For light this adds up. A wave of matter that is taken takes no more, so full ne
 | Held records | Same | Same | Two more. The number of carriers is the same |
 
 * **The empty place is a record of the many** (`PairRecords.vacancy`, `vacancy_wave`).
-* **The way back** gives phase and momentum to the light, and the whole has lost nothing. That a record stays ended needs room without end (`PersistenceMechanics.DecayRoom.finite_no_law`).
+* **The way back** gives phase and momentum to the light, and the whole has lost nothing. That a record stays ended needs room without end (`PersistenceMechanics.DecayRoom.finite_no_law`). Open E8 has it: the two waves of light part for good (`OpenRoom.light_parts`).
 * **If two become one**, a rest has to hold what is missing (`PersistenceMechanics.Population.fusion`).
 
 **These are no births:** `Birth`, `Split` and `Meeting.fuse_iff` write one sum in two ways. `Reproduction.root_writes` acts inside one node. `Opening`, `OwnRoute` and `CoherentOpening` change which sites are taken. `Spread` and `ClosedStart` have a fixed number of nodes.
@@ -194,7 +194,7 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 
 | Result | Theorem |
 | --- | --- |
-| Three directions, one hop at most for each tick | `Space.axis_right`, `one_hop`, `spread` |
+| Three directions, one hop at most for each tick | `Space.axis_right`, `one_hop`, `spread`. For silent hops: in proportion to time, with an edge that is not sharp (`Reach.edge`) |
 | Nodes that start together part in proportion to their distance. This is Hubble's law | `Space.scaling_in_space`, `Relative.scaling` |
 | Some differences grow in E8 and not in space | `Space.hidden_growth` |
 | `size = I + 2nJ + n²K`. The rate `K` is kept, whatever turns there are | `Spread.spread_law`, `ticks_spread` |
@@ -435,7 +435,7 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 | --- | --- |
 | PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
-| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `LightMatter`, `LinkLadder`, `PulseShare`, `MovingLight`, `SilentReturn`, `OpenRoom`, `MixedStep`, `WhichHop`, `OwnCount` |
+| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `LightMatter`, `LinkLadder`, `PulseShare`, `MovingLight`, `SilentReturn`, `OpenRoom`, `MixedStep`, `WhichHop`, `OwnCount`, `EvenCount`, `Reach`, `RoundLight`, `OneWave`, `LightSpeed` |
 | From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn`, `WholeTurnSlip` |
 | Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |
