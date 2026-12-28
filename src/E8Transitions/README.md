@@ -19,7 +19,8 @@ flowchart LR
   D --> E[Two lights make a pair]
   E --> F[Two held records, entangled]
   F --> G[They part]
-  G --> H[Many]
+  F --> H[They stay together]
+  F --> I[They end as light]
 ```
 
 | Mark | Meaning |
@@ -53,7 +54,7 @@ flowchart LR
 | 13 | The light loses just what the pair gains | Proved, in a model of the four states that take part in 12 | [`kept`](LightMatter.lean#L80) [`paid`](LightMatter.lean#L127) [`on_shell`](LightMatter.lean#L141) |
 | 14 | **The pulse itself does it**, and not only its second order. At some tick both waves of light are gone and the matter is in the upper wave. This holds for each strength of the light but zero | Proved, in the same model, if no rate of the whole passes `π` for each tick | [`some_tick`](PulseShare.lean#L211) [`cube`](PulseShare.lean#L173) |
 
-### From something to two, and to many
+### From something to two
 
 | | Claim | Status | Where |
 | --- | --- | --- | --- |
@@ -61,12 +62,21 @@ flowchart LR
 | 16 | The empty place that a carrier leaves turns as a record too (a hole) | Proved | [`vacancy_wave`](PairRecords.lean#L82) |
 | 17 | **The two are entangled.** They leave with opposite momenta, as one state that is no product | Proved, for a packet with more than one momentum | [`entangled`](MixedStep.lean#L76) [`moving_entangled`](MixedStep.lean#L86) |
 | 18 | **The two part for good.** The sum of all chances to meet is finite, and what is left of it goes to zero. This holds with the pulse going on all the time: a part of the light ends as a free pair and never comes back (scattering state) | Proved on open E8, in all three directions, to all orders in the coupling, if the two do not act on each other and the light is one state. How much leaves is by number: all of it, if the light has enough. In a finite closed world each pair comes back near its start (Poincaré recurrence) | [`matter_leaves`](InSpace.lean#L202) [`pair_leaves`](OutForGood.lean#L454) [`moving_parts`](MovingLight.lean#L158) [`parts`](OpenRoom.lean#L155); [`returns`](SilentReturn.lean#L61) [`pair_leaves.py`](../../tools/pair_leaves.py) |
-| 19 | **A slow pair can stay together** (bound state). Each takes free sites from the other, so the two cost less than two free ones. Then there is a lowest state, and the pulse only turns its phase | Proved, on two premises: the saving goes as one over the distance, and to hold a pair of the width `L` costs `A/L²` | [`stays`](StaysTogether.lean#L76) [`lowest_is_there`](BoundPair.lean#L66) [`wide_pair`](BoundPair.lean#L272) [`bound_pair.py`](../../tools/bound_pair.py) |
+| 19 | **A slow pair can stay together** (bound state). Each takes free sites from the other, so the two cost less than two free ones. Then there is a lowest state, and the pulse only turns its phase | Proved for matter of any mass, in all three directions, on one premise: the saving goes as one over the distance | [`stays`](StaysTogether.lean#L76) [`lowest_is_there`](BoundPair.lean#L66) [`matter_bound`](WidePair.lean#L420) [`wide_pair`](BoundPair.lean#L272) [`bound_pair.py`](../../tools/bound_pair.py) |
 | 20 | Making and ending a pair are one event (creation and annihilation). The phase to the neighbours says which way it goes, and then room does. **A pair that ends stays ended**: its light parts for good too | Proved, for any two parts that exchange. The light on open E8, along one axis | [`even_weights`](../PersistenceMechanics/Direction.lean#L55) [`no_phase`](../PersistenceMechanics/Direction.lean#L69) [`into_light`](OutForGood.lean#L463) [`light_parts`](OpenRoom.lean#L177) |
-| 21 | The number of records has a top. It is the phase that is there over the least mass | Proved | [`few_records`](KeptStep.lean#L191) |
-| 22 | `n` neighbours in step drive `n²` times as much as one (coherence) | Proved | [`in_step`](../PersistenceMechanics/Direction.lean#L78) |
-| 23 | A wave with `n` units of light already in it gets about `n + 1` times the share (stimulated emission), and **this has a ceiling**, since a link counts in whole numbers | The exact rule for one link phase is proved: `n + 1` less the spring of the levels below. The ceiling is by number. On many links the exact rule holds for all steps up together, and the loss is that of the light at a place. So a large region can hold more | [`exact_weight`](LinkLadder.lean#L63) [`ladder`](LinkLadder.lean#L94) [`ladder_limit`](LinkLadder.lean#L164) [`exact_weight`](ManyLinks.lean#L63) [`per_place`](ManyLinks.lean#L88) [`stimulated`](LightMatter.lean#L165) [`link_ladder.py`](../../tools/link_ladder.py) |
-| 24 | **Light does not fall in step by itself**, so growth does not run away. Bright waves feed dim ones over the matter that they make (no population inversion, so no laser) | Proved for events that keep no memory of the phase, from an empty vacuum. Proved for weak light if the events do keep it. **Open** for many full places that keep it. A shared bill alone does not do it | [`brightest_loses`](FallInStep.lean#L74) [`never_brighter`](Brightest.lean#L35) [`for_ever`](FallInStep.lean#L79) [`no_thinning`](SilentReturn.lean#L79) [`opposite_links`](SilentReturn.lean#L127) |
+
+**The chain ends here.** One thing has become two, and the two part, stay together, or end as light. That is the question at the top.
+
+## What follows for many
+
+These are no steps of the chain. They say how far it goes when there are many.
+
+| Claim | Status | Where |
+| --- | --- | --- |
+| The number of records has a top. It is the phase that is there over the least mass | Proved | [`few_records`](KeptStep.lean#L191) |
+| `n` neighbours in step drive `n²` times as much as one (coherence) | Proved | [`in_step`](../PersistenceMechanics/Direction.lean#L78) |
+| A wave with `n` units of light already in it gets about `n + 1` times the share (stimulated emission), and **this has a ceiling**, since a link counts in whole numbers | The exact rule for one link phase is proved: `n + 1` less the spring of the levels below. The ceiling is by number. On many links the exact rule holds for all steps up together, and the loss is that of the light at a place. So a large region can hold more | [`exact_weight`](LinkLadder.lean#L63) [`ladder`](LinkLadder.lean#L94) [`ladder_limit`](LinkLadder.lean#L164) [`exact_weight`](ManyLinks.lean#L63) [`per_place`](ManyLinks.lean#L88) [`stimulated`](LightMatter.lean#L165) [`link_ladder.py`](../../tools/link_ladder.py) |
+| **Light does not fall in step by itself**, so growth does not run away. Bright waves feed dim ones over the matter that they make (no population inversion, so no laser) | Proved for events that keep no memory of the phase, from an empty vacuum. Proved for weak light if the events do keep it. **Open** for many full places that keep it. A shared bill alone does not do it | [`brightest_loses`](FallInStep.lean#L74) [`never_brighter`](Brightest.lean#L35) [`for_ever`](FallInStep.lean#L79) [`no_thinning`](SilentReturn.lean#L79) [`opposite_links`](SilentReturn.lean#L127) |
 
 ## In the words of physics
 

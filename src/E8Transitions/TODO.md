@@ -4,16 +4,18 @@ The chain is in the [README](README.md), and what was tried in the [OVERVIEW](OV
 
 ## Records
 
-1. **The bound pair on the registers.** The lowest state is there (`BoundPair.lowest_is_there`), on two premises: the saving goes as one over the distance, and a wide state costs `A/L²`. Derive the second for the matter of `RootHop` in space (by number it holds, `tools/bound_pair.py`). Then read the entangled whole as in `JointRest.view`, since `PersistenceMechanics.Execution.CompositeExecution` holds one state for each part.
+The chain of the [README](README.md) is complete. These items make it sharper, and none of them holds it up.
+
+1. **The bound pair on the registers.** For matter it is there (`WidePair.matter_bound`), on the premise that the saving goes as one over the distance. Read the entangled whole as in `JointRest.view`, since `PersistenceMechanics.Execution.CompositeExecution` holds one state for each part.
 2. **Light that moves, in the same pulse as the pair.** In `OutForGood` and `InSpace` the light is one state with a given coupling. Take two waves of light with all momenta, the coupling of the links, and what the two do to each other after the event.
-3. **Many full places that keep the phase.** Weak light does not fall in step (`Brightest`), and one place with no memory of the phase does not bring it in step (`FallInStep`). What is left is many places at once that are often full. This decides if growth can run away.
+3. **Many full places that keep the phase.** Weak light does not fall in step (`Brightest`), and one place with no memory of the phase does not bring it in step (`FallInStep`). What is left is many places at once that are often full. The counts and the bill alone do not forbid it: a step that takes one unit in each of two alike waves to two units in one of them keeps both. So this needs the coupling of the links, and it decides if growth can run away.
 
 ## Distances
 
-**The growth of the distances does not fit the sky** ([Against the data](OVERVIEW.md#against-the-data)). Light on loaded links (`LoadedHop`), the field law at rest (`ShareLaw`) and the depth of the whole sky (`EvenDepth`) were tried, and none of them mends it.
+**This line of work is at its end.** The growth of the distances does not fit the sky, and the misfit is with the main result: nothing here pushes an even sky ([Against the data](OVERVIEW.md#against-the-data)). The side premises were tried one by one: light on loaded links (`LoadedHop`), the field law (`ShareLaw`), the depth of the whole sky (`EvenDepth`), the ruler, the one place (`OnePlace`) and the bend of space. More changes to fit the sky would be fitting. It is open again if one of these changes for a reason of its own:
 
-1. **Which premise is wrong?** The ones that are left are in [What the answer rests on](OVERVIEW.md#what-the-answer-rests-on), and that all nodes start at one place. A ruler that changes its length is no way out: kept steps carry it, and the change that the data ask for is no simple one (`tools/share_sky.py`).
-2. **The law of loads that move is on a premise**: that depths add up in the names of the lattice also where they are not small ([E8Action](../E8Action/TODO.md)).
+* **The mean step at a place is kept** (`KeptStep`, `Flow.same_rate`).
+* **Depths of moving loads add up** in the names of the lattice also where they are large ([E8Action](../E8Action/TODO.md)).
 
 ## Not tasks
 

@@ -12,14 +12,14 @@ import Mathlib.Analysis.InnerProductSpace.l2Space
 * `fades_compact`: what fades far away can act on the pair only in as good as finitely many ways.
 * `lowest_is_there`: **so if any state has a mean bill below two free ones, there is a lowest state.** It is a state and no limit of states, and it has one bill, below `least`.
 * `only_turns`: **the pulse only turns its phase.** So it is a held record: it stays as it is at each time, and the two never part.
-* `wide_pair`: a pair whose saving falls off as one over the distance has such a state, **however small the saving is**, if a state of the width `L` costs `A/L²` at most to hold.
+* `wide_pair`: a pair whose saving falls off as one over the distance has such a state, **however small the saving is**, if a state of the width `L` costs `A/L²` at most to hold. For the matter of `RootHop` it does (`WidePair.matter_bound`).
 * `how_near`: it is not spread without end. Its mean saving is at least what is missing to two free ones.
 
 **How large it is**, by hand for a small saving: matter of `RootHop` has the bill `m + (16/m + 4) k²` at long waves. For a saving `s/r` the pair is then `(64/m + 16)/s` hops wide, and `s²/(128/m + 32)` below two free records. `tools/bound_pair.py` finds the lowest state with the whole rate in three directions, and it is there.
 
 **Does it turn into light?** Its bill is near `2 m`, and this is in the band of two waves of light. So if light can take the pair up, a part of it goes off for good (`OutForGood.into_light`), and by number all of it does (`tools/pair_leaves.py`). Light takes up only a record and its empty place, since the charge is kept (`E8Action.OnePulse`, `PairBirth.neutral`). **So a pair of opposite records made by light decays, and a pair that can not end as light lasts.**
 
-**Limits.** `H₀` is any bill with a least value, and that a wide state costs `A/L²` is a premise. The saving is a number for each place, given from outside. The two together are at rest.
+**Limits.** `H₀` is any bill with a least value. That a wide state costs `A/L²` is a premise here, and `WidePair` derives it for matter. The saving is a number for each place, given from outside. The two together are at rest.
 -/
 
 noncomputable section
