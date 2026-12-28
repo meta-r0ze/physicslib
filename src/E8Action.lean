@@ -26,6 +26,7 @@ import E8Action.ShortestWave
 import E8Action.JointStep
 import E8Action.PortRegister
 import E8Action.PortCoin
+import E8Action.Circulation
 import E8Action.FiniteLink
 import E8Action.UnitStock
 import E8Action.SlotMoves

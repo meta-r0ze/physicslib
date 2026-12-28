@@ -28,7 +28,7 @@ If they part, these are two records that were there before.
 
 ## No free record stays at a place
 
-`walk_not_at_a_place`, `wall_not_at_a_place`: a state with one place has all momenta with the same weight. The rate depends on the momentum, so it is no state with one rate, on the walk or on the two walls. **So the rest record is the wave with the momentum zero, and it is on all places alike.** `Hw d 0` is that block and has no hop in space. A record that lasts at one place needs something that holds it there, and no free step has this.
+`walk_not_at_a_place`, `wall_not_at_a_place`: a state with one place has all momenta with the same weight. The rate depends on the momentum, so it is no state with one rate, on the walk or on the two walls. **So the rest record is the wave with the momentum zero, and it is on all places alike.** `Hw d 0` is that block and has no hop in space. A record that lasts at one place needs something that holds it there, and no free step of the walk has this. In the ways of a node there is one: `E8Action.Circulation`.
 `place_is_given`: the position in the reading of the rest record is the number `0`, for each amplitude. It is not read from the state.
 -/
 

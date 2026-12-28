@@ -69,7 +69,13 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 
 **Entangled records** (`JointEnds`, `E8Action.Execution.JointRest`). Two carriers can be entangled and each a whole record, each held by its own two walls. The common state costs nothing and saves nothing. That they are at two places is a premise: the rest update has no hop in space.
 
-**No free record stays at a place** (`OneToTwo.walk_not_at_a_place`, `wall_not_at_a_place`). A state at one place has all momenta, and the rate depends on the momentum. So a record that lasts is a wave on all places. The position in the reading of the rest record is put in and not read (`place_is_given`). **So a persisting node in space is not built yet, not even one.** It needs something that holds a record at a place.
+**No free record stays at a place** (`OneToTwo.walk_not_at_a_place`, `wall_not_at_a_place`). A state at one place has all momenta, and the rate depends on the momentum. So a record that lasts is a wave on all places. The position in the reading of the rest record is put in and not read (`place_is_given`). It needs something that holds it.
+
+**On the ways of a node there is one: a closed flow** (`E8Action.Circulation.square_held`). A carrier that goes around a square is on four places, turns at the rest phase `μ` and does not spread. It is not bound, since a free wave at rest has the same rate. It does not move, and flux through the square ends it. It stands on the premises of `PortCoin`, and the phases on the links are given.
+
+**Held or moving, and not both** (`PersistenceMechanics.HeldRecord`). A state with one rate has the same weight at each place for all time. So for a record that can move, what is held is the relation of its parts. For the rest record these are the two walls.
+
+**Does the clock give phase?** (`FullTurn`) A tick keeps the phase only up to `2π`. Four waves can close a full turn with no momentum (`four_close`). Two can not, and slow records would need more than `190` at once (`rest_needs`). No step that exists does it (`free_never`). The bill counts the phase that is not wrapped. So this is no source that is there, and a condition on each interaction that is added.
 
 ## Three ways from one to two
 
@@ -92,7 +98,7 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 | Vacuum sites | Same | Same | Same |
 | Occupied carriers | Same | Same | Same |
 | Held excitations | Same | Same | Two more |
-| Records at a place | None is built | None is built | None is built |
+| Records at a place | Same | Same | Not shown. A kick can take moving matter to a closed flow (`Circulation.leak`) |
 | Needs a second vacuum site | – | Yes, to part | Yes. A momentum needs more than one site |
 
 **What the events do.** Before this table was made some of them were called births.
@@ -133,7 +139,7 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 | --- | --- |
 | PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
-| From one record to two | `OneToTwo`, `JointEnds`, `PairRecords` |
+| From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn` |
 | Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |
 | Loads and pushes, on the field law | `Pull`, `Neighbours`, `NewNodes`, `Horizon`, `MovingPull` |
