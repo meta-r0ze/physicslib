@@ -65,7 +65,7 @@ flowchart LR
 | 20 | The number of records has a top. It is the phase that is there over the least mass | Proved | [`few_records`](KeptStep.lean#L163) |
 | 21 | `n` neighbours in step drive `n²` times as much as one (coherence) | Proved | [`in_step`](../PersistenceMechanics/Direction.lean#L78) |
 | 22 | A wave with `n` units of light already in it gets about `n + 1` times the share (stimulated emission), and **this has a ceiling**, since a link counts in whole numbers | The exact rule for one link phase is proved: `n + 1` less the spring of the levels below. The ceiling is by number. On many links the exact rule holds for all steps up together, and the loss is that of the light at a place. So a large region can hold more | [`exact_weight`](LinkLadder.lean#L63) [`ladder`](LinkLadder.lean#L94) [`ladder_limit`](LinkLadder.lean#L164) [`exact_weight`](ManyLinks.lean#L63) [`per_place`](ManyLinks.lean#L88) [`stimulated`](LightMatter.lean#L165) [`link_ladder.py`](../../tools/link_ladder.py) |
-| 23 | Light falls in step by itself, so that growth can run away in one region | **Open.** A shared bill alone does not do it | [`no_thinning`](SilentReturn.lean#L79) [`opposite_links`](SilentReturn.lean#L127) |
+| 23 | **Light does not fall in step by itself**, so growth does not run away. Bright waves feed dim ones over the matter that they make (no population inversion, so no laser) | Proved for events that keep no memory of the phase, from an empty vacuum. **Open** for events that keep it. A shared bill alone does not do it | [`brightest_loses`](FallInStep.lean#L74) [`for_ever`](FallInStep.lean#L79) [`no_thinning`](SilentReturn.lean#L79) [`opposite_links`](SilentReturn.lean#L127) |
 
 ## In the words of physics
 

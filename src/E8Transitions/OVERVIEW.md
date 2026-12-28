@@ -106,7 +106,9 @@ For 0 < m < π, `MovingLight.moving_parts` gives an interval above threshold wit
 | **Room** | In second order. With no phase to go by, the flow is from the fuller part to the emptier one (`no_phase`). An empty part can only gain (`from_empty`) | Capacity |
 | **Whether it comes back** | Two parts alone go back and forth without end, and so does each finite closed world (`SilentReturn.returns`). To go on in one way needs new room at each tick (`PersistenceMechanics.DecayRoom.one_slot_each_tick`). On open E8 a pair that moves has it (`OpenRoom.parts`), and so has the light of a pair that ends (`light_parts`) | Margin |
 
-For light this adds up. A wave of matter that is taken takes no more, so full neighbours block and do not push. **Open:** if light on E8 comes in step by itself.
+For light this adds up. A wave of matter that is taken takes no more, so full neighbours block and do not push.
+
+**Light that starts from an empty vacuum does not fall in step by chance events** (`FallInStep`). Two waves with light gain more when a pair of matter ends, but they also lose more when one is made. The second wins as long as a place is not fuller than light can make it (`gains_iff`, `stays_under`). So the brightest waves never gain, and light goes over matter from bright waves to dim ones (`brightest_loses`). A place is never more than half full (`for_ever`). **Open:** events that keep the phase.
 
 ## Can one become two?
 
@@ -436,7 +438,7 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 | --- | --- |
 | PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
-| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `LightMatter`, `LinkLadder`, `PulseShare`, `MovingLight`, `SilentReturn`, `OpenRoom`, `MixedStep`, `WhichHop`, `OwnCount`, `EvenCount`, `Reach`, `RoundLight`, `OneWave`, `LightSpeed`, `ManyLinks`, `OutForGood` |
+| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `LightMatter`, `LinkLadder`, `PulseShare`, `MovingLight`, `SilentReturn`, `OpenRoom`, `MixedStep`, `WhichHop`, `OwnCount`, `EvenCount`, `Reach`, `RoundLight`, `OneWave`, `LightSpeed`, `ManyLinks`, `OutForGood`, `FallInStep` |
 | From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn`, `WholeTurnSlip` |
 | Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |

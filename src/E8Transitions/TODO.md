@@ -7,7 +7,7 @@ The chain is in the [README](README.md), and what was tried in the [OVERVIEW](OV
 In this order.
 
 1. **Parting in three directions**, with a packet that is narrow across, and with light that moves too (`OutForGood` has the light as one state). Then with a force between the two: a slow pair may bind.
-2. **Does light fall in step?** A wave that has light gets more of it, up to a ceiling (`LinkLadder`). Does this bring phases in line, and how fast does a place fill up to its ceiling? This decides if growth can run away. The ceiling is no obstacle to a large region: it is one for the light at a place, and a wave on more places holds more (`ManyLinks.per_place`, `room`).
+2. **Can phases bring light in step?** With events that keep no memory of the phase it does not fall in step: bright waves feed dim ones (`FallInStep.brightest_loses`). What is left is an exchange that keeps the phase, over many places at once. A shared bill alone does not do it (`SilentReturn.no_thinning`). This decides if growth can run away.
 3. **Several pairs** that share the same waves of light.
 4. **Binding.** A saving needs a term in the update that acts on both, since entanglement alone gives none (`JointParts.bill_adds`). `PersistenceMechanics.Execution.CompositeExecution` holds one state for each part, so an entangled whole has to be read as in `JointRest.view`.
 
