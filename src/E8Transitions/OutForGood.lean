@@ -113,35 +113,39 @@ theorem ends_as {H H₀ : K →L[ℂ] K} (h : IsSelfAdjoint H) {ψ : ℝ → K} 
   refine this.congr fun t => ?_
   rw [← turn_norm h t, map_sub, turn_back]
 
+/-- **A history that ends as a free path met the light.** `P` reads the light. If the two bills differ only where `P` or its change reads something, and the free path is seen at the start, then `P` reads something at some time. -/
+theorem must_meet {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] {H H₀ : K →L[ℂ] K} (h₀ : IsSelfAdjoint H₀) {ψ : ℝ → K} (free : ∀ t, HasDerivAt ψ ((-Complex.I) • H₀ (ψ t)) t) {φ : K}
+    (hφ : Tendsto (fun t => ‖turn H t φ - ψ t‖) atTop (𝓝 0)) (P : K →L[ℂ] F) (only : ∀ ξ, P ξ = 0 → P (H ξ) = 0 → (H - H₀) ξ = 0) (seen : (H - H₀) (ψ 0) ≠ 0) : ∃ t₀, P (turn H t₀ φ) ≠ 0 := by
+  by_contra none
+  push Not at none
+  have bill : ∀ t, P (H (turn H t φ)) = 0 := fun t => by
+    have d := (P.restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt t (path_deriv H φ t)
+    have z : HasDerivAt (fun t => P (turn H t φ)) 0 t := by simpa only [none] using hasDerivAt_const t (0 : F)
+    have : P ((-Complex.I) • H (turn H t φ)) = 0 := d.unique z
+    simpa using this
+  have same : ∀ t, H (turn H t φ) = H₀ (turn H t φ) := fun t => sub_eq_zero.1 (by simpa using only _ (none t) (bill t))
+  have both : ∀ t, HasDerivAt (fun t => turn H t φ - ψ t) ((-Complex.I) • H₀ (turn H t φ - ψ t)) t := fun t => by
+    refine ((path_deriv H φ t).sub (free t)).congr_deriv ?_
+    rw [same, map_sub, smul_sub]
+  have still : ∀ t, turn H₀ (-t) (turn H t φ - ψ t) = φ - ψ 0 := fun t => by
+    have flat := is_const_of_deriv_eq_zero (f := fun t => turn H₀ (-t) (turn H t φ - ψ t)) (fun t => (seen_deriv H₀ H₀ both t).differentiableAt) (fun t => by
+      rw [(seen_deriv H₀ H₀ both t).deriv]; simp) t 0
+    simpa [turn_zero] using flat
+  have size : ∀ t, ‖turn H t φ - ψ t‖ = ‖φ - ψ 0‖ := fun t => by rw [← still t, turn_norm h₀]
+  have zero : ‖φ - ψ 0‖ = 0 := by
+    simp_rw [size] at hφ
+    exact tendsto_nhds_unique tendsto_const_nhds hφ
+  have e : φ = ψ 0 := sub_eq_zero.1 (norm_eq_zero.1 zero)
+  have := same 0
+  rw [turn_zero, one_apply_eq_self, e] at this
+  exact seen (by simpa using sub_eq_zero.2 this)
+
 /-- **What starts as light has a part that goes off for good.** `l` is the light. If the two bills differ only where `l` takes part, and the free path is seen by `l` at some time, then `l` has at all late times an overlap with a free path that goes to a number that is not zero. -/
 theorem gets_away {H H₀ : K →L[ℂ] K} (h : IsSelfAdjoint H) (h₀ : IsSelfAdjoint H₀) {ψ : ℝ → K} (free : ∀ t, HasDerivAt ψ ((-Complex.I) • H₀ (ψ t)) t) {C : ℝ}
     (thin : ∀ t, 1 ≤ t → ‖(H - H₀) (ψ t)‖ ≤ C / t ^ 2) (l : K) (only : ∀ ξ, inner ℂ l ξ = 0 → inner ℂ l (H ξ) = 0 → (H - H₀) ξ = 0) (seen : (H - H₀) (ψ 0) ≠ 0) :
     ∃ t₀ : ℝ, ∃ c : ℂ, c ≠ 0 ∧ Tendsto (fun s => inner ℂ (turn H s l) (ψ (s + t₀))) atTop (𝓝 c) := by
   obtain ⟨φ, hφ⟩ := ends_as h free thin
-  have some : ∃ t₀, inner ℂ l (turn H t₀ φ) ≠ 0 := by
-    by_contra none
-    push Not at none
-    have bill : ∀ t, inner ℂ l (H (turn H t φ)) = 0 := fun t => by
-      have d := ((innerSL ℂ l).restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt t (path_deriv H φ t)
-      have z : HasDerivAt (fun t => inner ℂ l (turn H t φ)) 0 t := by simpa only [none] using hasDerivAt_const t (0 : ℂ)
-      have : inner ℂ l ((-Complex.I) • H (turn H t φ)) = 0 := d.unique z
-      simpa [inner_smul_right] using this
-    have same : ∀ t, H (turn H t φ) = H₀ (turn H t φ) := fun t => sub_eq_zero.1 (by simpa using only _ (none t) (bill t))
-    have both : ∀ t, HasDerivAt (fun t => turn H t φ - ψ t) ((-Complex.I) • H₀ (turn H t φ - ψ t)) t := fun t => by
-      refine ((path_deriv H φ t).sub (free t)).congr_deriv ?_
-      rw [same, map_sub, smul_sub]
-    have still : ∀ t, turn H₀ (-t) (turn H t φ - ψ t) = φ - ψ 0 := fun t => by
-      have flat := is_const_of_deriv_eq_zero (f := fun t => turn H₀ (-t) (turn H t φ - ψ t)) (fun t => (seen_deriv H₀ H₀ both t).differentiableAt) (fun t => by
-        rw [(seen_deriv H₀ H₀ both t).deriv]; simp) t 0
-      simpa [turn_zero] using flat
-    have size : ∀ t, ‖turn H t φ - ψ t‖ = ‖φ - ψ 0‖ := fun t => by rw [← still t, turn_norm h₀]
-    have zero : ‖φ - ψ 0‖ = 0 := by
-      simp_rw [size] at hφ
-      exact tendsto_nhds_unique tendsto_const_nhds hφ
-    have e : φ = ψ 0 := sub_eq_zero.1 (norm_eq_zero.1 zero)
-    have := same 0
-    rw [turn_zero, one_apply_eq_self, e] at this
-    exact seen (by simpa using sub_eq_zero.2 this)
+  have some := must_meet h₀ free hφ (innerSL ℂ l) only seen
   obtain ⟨t₀, c0⟩ := some
   refine ⟨t₀, _, c0, ?_⟩
   have inn : ∀ s, inner ℂ (turn H s l) (turn H (s + t₀) φ) = inner ℂ l (turn H t₀ φ) := fun s => by

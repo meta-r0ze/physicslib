@@ -28,9 +28,10 @@
   Closed roads: a small price times a triangle cost cannot keep messages whole (`LinkRecord.no_whole_rule`), the triangle action with a sign for time does not persist (`TriangleTime.no_weight`), phases on the links of space make light slower than matter (`TickLight.slice_falls_behind`), and single vector carriers have no transverse waves (`E8Transitions.AllAxes.no_transverse`). Light as a pair of a carrier and an empty line (git `5337fb0a`, `CarrierPair` to `LinkField`): two charged particles have a rest phase of twice their mass, and the record alone has ten numbers too many and leaves marks in short waves.
 
 - **Light and matter on the twelve silent roots** (`E8Transitions.SilentLight`, `RootHop`, `LinkLadder`). The chain from the clock to two records takes its light from here ([README](../E8Transitions/README.md)). In this order:
-  1. **A wave with light in it, on many links.** The weight of all steps up together is exact there (`E8Transitions.ManyLinks.exact_weight`). Show that they go up to one state, as an oscillator does, or say what else takes a part.
-  2. **Do the prices of the links act in the same pulse as the hops?** For the reflections no order is fair (`E8Transitions.ClockStep.only_idle`). In order and with small turns a whole-turn slip is rare and not gone.
-  3. What the three waves of light that do not go to rest go over to.
+  The total is `LinkWorld`: a hop has to write its link, and the pulse keeps the law of Gauss to all orders. The speed of light leaves one of the prices free, the strength `α` (`E8Transitions.OneNumber`). Open:
+  1. **The size of `α`.** `E8Constants` has it as an impedance. Here it is the pull of two unit charges over the speed. Show that the two are one number, or where they part. The value stays as it is.
+  2. **A wave with light in it, on many links.** The weight of all steps up together is exact there (`E8Transitions.ManyLinks.exact_weight`). Show that they go up to one state, as an oscillator does, or say what else takes a part.
+  3. **Do the prices of the links act in the same pulse as the hops?** `LinkWorld` takes it so. For the reflections no order is fair (`E8Transitions.ClockStep.only_idle`). In order and with small turns a whole-turn slip is rare and not gone.
   4. Very fast charges give off light until they are slower. Say if PM allows this. The record is still there.
 
 - **Compton external states and full polarization vertex.** `Compton.compton_ward` proves the tree-level Ward cancellation for any block `H` with on-shell external vectors and invertible intermediate propagators. Identifying the external substrate spinors and the two independent photon polarizations, and moving beyond the contracted finite-difference vertex to the full polarization tensor, remain open.

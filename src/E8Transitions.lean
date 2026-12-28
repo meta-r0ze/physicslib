@@ -78,6 +78,9 @@ import E8Transitions.StaysTogether
 import E8Transitions.BoundPair
 import E8Transitions.WidePair
 import E8Transitions.OnePlace
+import E8Transitions.OneNumber
+import E8Transitions.MovingLights
+import E8Transitions.HeavyLight
 import E8Transitions.InSpace
 import E8Transitions.Brightest
 import E8Transitions.RestScale
