@@ -50,6 +50,8 @@ flowchart LR
 | 10 | A pair costs two masses at least | Proved | `RootHop.pair_least` |
 | 11 | Two head-on transverse waves of rate m each make a pair at rest | Proved to second order for the specified link fields, 0 < q < π. Held endpoints for 0 < m < π | `SilentPair.formula`, `conversion`, `held_channel` |
 
+The two absorption orders share one total in `LightMatter.kept`. For a resonant transition the light loses exactly the pair rate (`on_shell`). During the pulse the interaction also carries energy (`balance`).
+
 ### From something to two, and to many
 
 | | Claim | Status | Where |
@@ -57,17 +59,17 @@ flowchart LR
 | 12 | Each wave of matter is a held record: it turns at one rate, and the step couples its two walls | Proved, for waves with a mass and a rate below `π` for each tick | `RootHop.matter_held` |
 | 13 | The empty place that a carrier leaves turns as a record too | Proved | `PairRecords.vacancy_wave` |
 | 14 | Making and ending a pair are one event. The phase to the neighbours says which way it goes, and then room does | Proved, for any two parts that exchange | `PersistenceMechanics.Direction.even_weights`, `no_phase` |
-| 15 | A pair that moves parts for good. The sum of all chances to meet is finite, and what is left of it goes to zero | Proved, for places without end and a packet along one axis. In a finite closed world each pair comes back near its start | `OpenRoom.parts`; `SilentReturn.returns` |
+| 15 | A smooth outgoing packet above threshold has summable squared amplitudes at each fixed separation | Proved, for places without end and a packet along one axis. In a finite closed world each pair comes back near its start | `MovingLight.moving_parts`, `OpenRoom.parts`; `SilentReturn.returns` |
 | 16 | The number of records has a top. It is the phase that is there over the least mass | Proved | `KeptStep.few_records` |
 | 17 | `n` neighbours in step drive `n²` times as much as one | Proved | `PersistenceMechanics.Direction.in_step` |
-| 18 | Light falls in step by itself, so that growth can run away in one region | **Not from a shared bill alone.** Two links of one free wave can stay opposite, and in a finite closed world no agreement is for good. If making light favours the wave that is there is **open** | `SilentReturn.opposite_links`, `no_thinning`; [TODO](TODO.md) |
+| 18 | Light falls in step by itself, so that growth can run away in one region | **Not from a shared bill alone.** Two links of one free wave can stay opposite, and in a finite closed world no agreement is for good. The oscillator rule enhances the squared emission coefficient by n+1 for one occupied mode at second order (`LightMatter.stimulated`). Phase alignment remains open | `SilentReturn.opposite_links`, `no_thinning`; [TODO](TODO.md) |
 
 ## What this does not show
 
 * **Where the first light comes from.** It is part of the start. No step with a kept bill makes it.
 * **That E8 takes the silent step.** The clock allows it, and a vacuum lasts in it. The step with forward hops keeps no bill once light goes over to a pair (`E8Action.OnePulse.forced_or_kept`).
-* **A full interacting pulse.** 11 is the amplitude at the exact cost, to second order. It does not follow how the light is used up.
-* **One pair through 11 and 15.** 11 makes the pair at rest, and 15 needs a pair that moves. Light with more than the least cost has to join the two.
+* **Full field dynamics.** The pulse keeps four occupation sectors for two modes. Other channels and higher orders remain open.
+* **Free escape from the pulse.** Step 15 takes the second-order output with a smooth envelope and propagates it freely on an infinite axis.
 * **The mass and the two prices**, of a hop and of light. They are put in.
 * **That it is the matter of the constants.** `ParticleSubstrate.WilsonRoots` uses forward, backward and silent roots together, and this does not keep the clock.
 

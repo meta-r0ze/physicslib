@@ -73,6 +73,10 @@ The clock asks that its reading goes on by one at each tick. It does not ask for
 | What sets the speed of light? | If it is slower than matter, fast charges give it off. If it is faster, one wave of it breaks up into a pair. So for light matter the two are the same, up to a part of the order of `m`, by number |
 | What does not hold? | Very fast charges. They give off light until they are slower. They are still there, and so is the bill |
 
+`LightMatter` keeps light, matter and interaction together. At definite occupations the mean interaction vanishes. Absorbing one unit from each opposite wave at rate E(q) pays E(q)+E(−q). The reverse squared coefficient gains (n+1)(l+1) for distinct modes holding n and l units under the normalized oscillator rule. This compares emission into different initial occupations.
+
+For 0 < m < π, `MovingLight.moving_parts` gives an interval above threshold with nonzero band transition. A smooth spectrum of incident momenta feeds that coefficient into `OpenRoom.parts` on the infinite axis. The squared amplitude remaining in the tail at each fixed separation tends to zero under free propagation.
+
 ## Which way does it go?
 
 **A shared bill does not bring light in step.** Two links of one triangle can stay opposite in a free wave (`SilentReturn.opposite_links`, in the transverse gauge). In a finite closed world a mismatch that is there at the start never goes away for good (`no_thinning`). Agreement for a time is left open.
@@ -413,7 +417,7 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 | --- | --- |
 | PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
-| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `SilentReturn`, `OpenRoom` |
+| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `LightMatter`, `MovingLight`, `SilentReturn`, `OpenRoom` |
 | From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn`, `WholeTurnSlip` |
 | Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |
