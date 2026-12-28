@@ -7,12 +7,12 @@ The chain is in the [README](README.md), and what was tried in the [OVERVIEW](OV
 In this order.
 
 1. **Does the matter of the constants keep the clock?** `ParticleSubstrate.WilsonRoots` has forward, backward and silent roots in one total, with the rates `1/12`, `1/12` and `√2/12` (`FixedWalk.fixedRates`). Such a total does not keep the clock reading, and `RootHop.matter_step` has the silent roots alone. Say if the first is the second read for many ticks, or if they are two steps. This is first since both can not be the step of E8.
-2. **Make the event a theorem.** Two waves of light go over to a pair by number (`tools/silent_light.py`). Start with one case: head on, at the least cost, and show that the amplitude of second order is not zero.
+2. **Follow the pair event.** Construct the joint light and matter generator giving the vertices of `SilentPair`. Track how the light loses the phase that the pair gains.
 3. **Does E8 take the silent step?** The clock allows it. Look for what excludes the forward hop from PM, and not from a vacuum that lasts by number.
 4. **Do the prices of the links act in the same pulse?** For the reflections no order is fair (`ClockStep.only_idle`). In order and with small turns a whole-turn slip is rare and not gone.
 5. **Why has light the speed of matter?** By number it has to, for light matter. One price for light and matter together would say why. Then the mass is left.
-6. **Do the two part for good in the silent step?** `PairBirth.undone_tail` takes a chance of at most one over the volume. Derive it for the waves of `RootHop`.
-7. **Does light fall in step by itself?** Then many links push pairs the same way, with `n²` (`PersistenceMechanics.Direction.in_step`). Start: many links with one total, and see if the phase of one is drawn to that of the others. If yes, growth can run away in one region. If no, only room gives a way.
+6. **Escape in an infinite volume.** Specify a packet, a meeting observable and the order of limits before seeking a summable return bound.
+7. **Transient alignment.** Can a specified interaction with matter increase a gauge-invariant coherent drive over a finite interval?
 
 **Smaller:**
 

@@ -69,11 +69,13 @@ The clock asks that its reading goes on by one at each tick. It does not ask for
 | Do the roots act in an order? | No order of the slice reflections is fair, but for the one that does nothing (`ClockStep.only_idle`). For the prices of the links this is not shown |
 | What is the even term of matter? | As large as the odd one, if a root that moves is still a reflection (`RootHop.even_forced`) |
 | How many waves of light go to rest? | Two, and they are round by number. Three of six numbers at a place cost nothing (`SilentLight.flat_iff`), and one of these is a change of frame. Three more waves do not go to rest |
-| Do two waves of light go over to a pair? | **Yes**, by number. At long waves it is the amplitude of smooth space, to `0.4 %` (`tools/silent_light.py`) |
+| Do two waves of light go over to a pair? | For ±q on x with y and z polarization, `SilentPair.formula` gives −iγ times 2A²·4√2 sin(q)/ω² for the specified link amplitudes. The contact vanishes. The two mass terms cancel. For 0 < m < π the initial and promoted spin pass the wall test (`held_channel`). When sin(m) vanishes the pulse loses wall coupling (`half_turn`). The triangle eigenvalue is 4(1−cos(q/2)). The script’s light normalization gives m² = 64 times that eigenvalue on shell |
 | What sets the speed of light? | If it is slower than matter, fast charges give it off. If it is faster, one wave of it breaks up into a pair. So for light matter the two are the same, up to a part of the order of `m`, by number |
 | What does not hold? | Very fast charges. They give off light until they are slower. They are still there, and so is the bill |
 
 ## Which way does it go?
+
+A common pulse alone cannot make phases agree permanently. In midpoint coordinates the y+z transverse mode gives opposite drives on links 1 and 5 of triangle 0 (`SilentReturn.opposite_links`). The mode has positive triangle stiffness. The signed link comparison uses the stated transverse gauge. More generally a continuous mismatch initially above zero cannot vanish asymptotically in a finite closed unitary, even with matter. This leaves temporary coherence and open systems possible.
 
 **Making and ending a pair are one event, run in two ways**, with the same share (`PairRecords.goes_up`, `goes_down`). What goes back and forth is no held record. The even mix of the two is one, and in it nothing goes either way (`PersistenceMechanics.Direction.mix_held`, `mix_still`).
 
@@ -81,7 +83,7 @@ The clock asks that its reading goes on by one at each tick. It does not ask for
 | --- | --- | --- |
 | **Step with the neighbours** | The strongest, in first order. It can force each way, and the phase between them says which (`even_weights`). `n` neighbours in step drive `n²` times as much as one (`in_step`) | Protocol |
 | **Room** | In second order. With no phase to go by, the flow is from the fuller part to the emptier one (`no_phase`). An empty part can only gain (`from_empty`) | Capacity |
-| **Whether it comes back** | Two parts alone go back and forth without end. To go on in one way needs new room at each tick (`PersistenceMechanics.DecayRoom.one_slot_each_tick`). A pair that parts has it (`PairBirth.undone_tail`) | Margin |
+| **Whether it comes back** | Two parts alone go back and forth without end. To go on in one way needs new room at each tick (`PersistenceMechanics.DecayRoom.one_slot_each_tick`). A cubic tail would suffice (`PairBirth.undone_tail`). On the finite addresses `SilentReturn.silent_no_tail` excludes it whenever the continuous meeting probability starts positive | Margin |
 
 For light this adds up. A wave of matter that is taken takes no more, so full neighbours block and do not push. **Open:** if light on E8 comes in step by itself.
 
@@ -366,7 +368,7 @@ These premises carry the growth of the distances, and each is in SCOPE:
 1. **The rule of an event is the same at each place.** At each tick too, or it reads the clock and its records are light (`KeptStep.kept_slot`, `kept_light`). Left is one case: an event of heavy records that reads the place in the refresh could trade `2π` events of phase with the clock. The laws of light and matter do not read it.
 2. **The state is the one of least phase** (`PairBirth.least_filling`), by selection.
 3. **The count of the vacuum is the same at all times.** It fixes the size of an event (`RestScale.event_fixed`).
-4. **The chance to meet again is at most one over the volume** (`PairBirth.undone_tail`).
+4. **A summable meeting tail** needs separate room assumptions. On a closed finite step both outputs return arbitrarily close together along a subsequence. This need not be a first-return probability under repeated detection.
 5. **The field law holds at each site, with one `Λ` for all, and a site has a finite capacity.** Then nothing pushes (`Horizon.no_even_push`), and the slowing is not below zero. A field that changes with time does not change this (`MovingPull.load_now`, for small ripples). A push of the rate `h` would need a site where the law fails within `1/h` of each place (`Horizon.push_radius`). This is the premise that the supernovae test.
 
 ## Against the data

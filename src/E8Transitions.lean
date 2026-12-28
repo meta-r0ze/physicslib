@@ -55,6 +55,8 @@ import E8Transitions.PortRoots
 import E8Transitions.ClockStep
 import E8Transitions.SilentLight
 import E8Transitions.RootHop
+import E8Transitions.SilentPair
+import E8Transitions.SilentReturn
 import E8Transitions.RestScale
 import E8Transitions.PairBirth
 import E8Transitions.LoadCurve

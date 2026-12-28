@@ -5,7 +5,7 @@ E8Transitions → E8Transfer).
 
 **The question:** what makes a persisting node of E8 form, divide, bind or decay?
 
-**The answer so far:** E8 has a step in which the clock ticks, a bill is kept, and light that is already there goes over to a pair of records. **The light pays. The clock does not.** That E8 has such a step is proved. The event is shown by number. That E8 takes this step is not proved.
+The silent matter step keeps its bill and advances the clock. Two incident waves of rate m each have a nonzero second-order amplitude to promote a carrier across the rest gap 2m. The occupied lower branch, the coupling to light and the choice of this step remain readings. A finite closed step allows returns.
 
 E8 is the set of addresses, and it does not grow. What changes is what is at the addresses.
 
@@ -48,7 +48,7 @@ flowchart LR
 | 8 | A vacuum is the state with all lower waves taken. It has the least phase | On a reading: selection takes the least | `PairBirth.least_filling`, `only_filling` |
 | 9 | Light lives on the links of the twelve hops. Of six numbers at a place three cost nothing. This gives two waves of light, equally fast in all directions | The count is proved. The rest is by number | `SilentLight.flat_iff`, `tools/silent_light.py` |
 | 10 | A pair costs two masses at least | Proved | `RootHop.pair_least` |
-| 11 | **Two waves of light go over to a pair** | By number, to second order | `tools/silent_light.py` |
+| 11 | Two head-on transverse waves of rate m each make a pair at rest | Proved to second order for the specified link fields, 0 < q < π. Held endpoints for 0 < m < π | `SilentPair.formula`, `conversion`, `held_channel` |
 
 ### From something to two, and to many
 
@@ -57,16 +57,16 @@ flowchart LR
 | 12 | Each wave of matter is a held record: it turns at one rate, and the step couples its two walls | Proved, for waves with a mass and a rate below `π` for each tick | `RootHop.matter_held` |
 | 13 | The empty place that a carrier leaves turns as a record too | Proved | `PairRecords.vacancy_wave` |
 | 14 | Making and ending a pair are one event. The phase to the neighbours says which way it goes, and then room does | Proved, for any two parts that exchange | `PersistenceMechanics.Direction.even_weights`, `no_phase` |
-| 15 | The two part, and the chance to be undone goes to zero | On a reading: the chance falls as one over the volume | `PairBirth.undone_tail` |
+| 15 | Meeting probability tends to zero | Fails for a continuous, initially positive reading of the finite closed step. The propagator returns arbitrarily close to identity | `SilentReturn.returns`, `silent_no_tail` |
 | 16 | The number of records has a top. It is the phase that is there over the least mass | Proved | `KeptStep.few_records` |
 | 17 | `n` neighbours in step drive `n²` times as much as one | Proved | `PersistenceMechanics.Direction.in_step` |
-| 18 | Light on E8 falls in step by itself, so that growth can run away in one region | **Open** | [TODO](TODO.md) |
+| 18 | A common bill forces neighbouring light phases to align | False in the free triangle model. Two links can remain opposite. Any finite-dimensional closed unitary also rules out permanent alignment from nonzero continuous mismatch | `SilentReturn.opposite_links`, `no_thinning` |
 
 ## What this does not show
 
 * **Where the first light comes from.** It is part of the start. No step with a kept bill makes it.
 * **That E8 takes the silent step.** The clock allows it, and a vacuum lasts in it. The step with forward hops keeps no bill once light goes over to a pair (`E8Action.OnePulse.forced_or_kept`).
-* **The event as a theorem.** 11 is the narrowest link of the chain.
+* **A full interacting pulse.** Step 11 computes the resonant coefficient. Following depletion of the light and back-reaction of matter requires a joint generator.
 * **The mass and the two prices**, of a hop and of light. They are put in.
 * **That it is the matter of the constants.** `ParticleSubstrate.WilsonRoots` uses forward, backward and silent roots together, and this does not keep the clock.
 
