@@ -77,6 +77,27 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 
 **Does the clock pay for records?** (`FullTurn`, `WholeTurnSlip`) A tick keeps the phase only up to `2π`. An event that gains one whole turn is a **whole-turn slip**. The three requirements allow it (`requirements_allow`). Each event has a mirror that is a slip with the same amplitude, since a carrier hops at each tick (`mirror`). So waves of matter would use it with two waves of light and not with one (`one_light_never`, `two_lights_slip`), and flows with one. This is not rare, and a vacuum does not last with it. It also runs back: a whole turn of light and matter can go out to nothing, with the same amplitude. This is for the step that must hop. **For a vacuum that lasts the slip has to be closed or rare.** One pulse of one total closes it, and then the clock pays for nothing (`E8Action.OnePulse`). Which step E8 has is open. The phase for new records comes from light that is there: two waves of light go over to a pair, by number, with nothing driven by hand (`tools/whole_turn_slip.py`).
 
+## Which way does it go?
+
+**Making and ending a pair are one event, run in two ways.** Each has the same share (`PairRecords.goes_up`, `goes_down`). What differs is who pays or is paid.
+
+| Event | More records | Fewer records | Who is on the other side |
+| --- | --- | --- | --- |
+| Light and a pair | Two waves of light go over to a pair | A pair goes over to light | Light |
+| Whole-turn slip | Nothing goes over to light and matter | Light and matter go over to nothing | The clock. Only if the step of E8 allows it (`E8Action.OnePulse`) |
+
+**The event is not a node.** What goes back and forth is no held record. A held record keeps its weights (`PersistenceMechanics.HeldRecord.never_moves`). Where two parts go back and forth, the even mix of them is held, and in it nothing goes either way (`PersistenceMechanics.Direction.mix_held`, `mix_still`). A pair that gets out and parts is two held records (`PairRecords.both_last`).
+
+**What decides the way** (`PersistenceMechanics.Direction`, for any two parts that exchange):
+
+| What | What it does | Pillar, as a reading |
+| --- | --- | --- |
+| **Step with the neighbours** | The strongest. It works in first order, and it can force each way. Neighbours in step with each other add up: `n` of them drive `n²` times as much as one (`in_step`). The phase between them and the part says which way (`even_weights`) | Protocol |
+| **Room** | It works in second order. With no phase to go by, the net flow is from the fuller part to the emptier one (`no_phase`). An empty part can only gain (`from_empty`) | Capacity |
+| **Whether it comes back** | Two parts alone go back and forth without end. To go on in one way needs new room at each tick (`PersistenceMechanics.DecayRoom.one_slot_each_tick`), and a pair that parts has it (`PairBirth.undone_tail`) | Margin |
+
+So neighbours in step can start growth or decay, and room makes it last. For light this adds up. For carriers there is a limit: a wave that is taken takes no more, so full neighbours block and do not push. **Not shown:** that light on E8 comes in step by itself.
+
 ## Three ways from one to two
 
 | | Division of one | Separation of two | A pair from the lower waves |
