@@ -77,6 +77,22 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 
 **Does the clock pay for records?** (`FullTurn`, `WholeTurnSlip`) A tick keeps the phase only up to `2π`. An event that gains one whole turn is a **whole-turn slip**. The three requirements allow it (`requirements_allow`). Each event has a mirror that is a slip with the same amplitude, since a carrier hops at each tick (`mirror`). So waves of matter would use it with two waves of light and not with one (`one_light_never`, `two_lights_slip`), and flows with one. This is not rare, and a vacuum does not last with it. It also runs back: a whole turn of light and matter can go out to nothing, with the same amplitude. This is for the step that must hop. **For a vacuum that lasts the slip has to be closed or rare.** One pulse of one total closes it, and then the clock pays for nothing (`E8Action.OnePulse`). Which step E8 has is open. The phase for new records comes from light that is there: two waves of light go over to a pair, by number, with nothing driven by hand (`tools/whole_turn_slip.py`).
 
+## Does a tick have to be a hop?
+
+**No** (`ClockStep`). The clock asks that its reading goes on by one at each tick.
+
+| | Hop by a forward root | Hop by a silent root |
+| --- | --- | --- |
+| Which roots | Six, one for each way along an axis | The twelve slice roots, `√2` hops each (`silent_moves`) |
+| What moves the clock | The hop itself | One step that stands still and that all take. It costs nothing (`TickCount.in_step`) |
+| Can the field refuse the hop? | No | Yes |
+| Is a bill kept? | No, if light goes over to a pair (`E8Action.OnePulse.forced_or_kept`) | Yes, for one pulse (`on_e8`) |
+| Whole-turn slip | Much, by number | Never, for one pulse |
+| Limit of one hop for each tick | Strict (`Space.one_hop`) | Not strict. The speed is a rate |
+
+* **No order of the slice reflections is fair**, but for the one that does nothing (`only_idle`). So if nothing from outside may choose, they act at once.
+* **Which of the two E8 takes is not proved.** That a vacuum lasts speaks for the second. Light has still to be put on it.
+
 ## Which way does it go?
 
 **Making and ending a pair are one event, run in two ways.** Each has the same share (`PairRecords.goes_up`, `goes_down`). What differs is who pays or is paid.
@@ -160,6 +176,7 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 | --- | --- |
 | PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
+| What the clock asks of a step | `ClockStep` |
 | From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn`, `WholeTurnSlip` |
 | Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |
@@ -404,6 +421,7 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | Of the 22 ticks two stand still in space, eight go `√3/2` of a hop, twelve go one hop | `TickSpeeds.speeds` |
 | A node at rest needs two of the six spacetime ticks | `RestTicks.rest_ways` |
 | Nodes in step have no distinction in their tick | `TickCount.in_step` |
+| The clock does not ask for a hop. Twelve roots move in space and do not move the clock | `ClockStep.silent_moves`, `on_e8` |
 | One tick stands still and is at a right angle to all of spacetime. Light on the spacetime D₄ passes it with no change on either side. No other tick has this. If each reflection is allowed it turns quarks into leptons. A meeting that is blind to the local frames keeps the charge, and then matter passes it with no event too. It keeps its place for ever, and no wave carries it. So it cannot go with a sky, and it is not the dark matter of galaxies | `QuietNode.quiet_tick`, `light_passes`, `only_quiet`; `ParticleAction.DarkStep.quiet_changes`, `ParticleAction.ChargeMeeting.quiet_passes`; `QuietNode.keeps_place`, `no_phase`, `no_sky` |
 | A rule that is the same for each half turn serves the three axes of space and never the axis of rest | `AllAxes.three_axes`, `own_axis`, `rest_stays` |
 | Single vector carriers have no transverse wave along an axis, for any mixing at a site. | `AllAxes.no_transverse` |

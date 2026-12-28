@@ -52,6 +52,7 @@ import E8Transitions.KeptStep
 import E8Transitions.CellReadings
 import E8Transitions.WaysToGrow
 import E8Transitions.PortRoots
+import E8Transitions.ClockStep
 import E8Transitions.RestScale
 import E8Transitions.PairBirth
 import E8Transitions.LoadCurve
