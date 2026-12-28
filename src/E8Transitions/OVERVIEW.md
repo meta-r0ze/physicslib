@@ -36,7 +36,7 @@ All results by question, and how firm each is. The chain from the clock to many 
 | Which one is worked out in full? | The rest record of the two walls of one site (`E8Action.Execution.RestProtocol.restRecord`). Without the hop between the walls it fails (`restProtocol_needs_hop`) |
 | Which are there in the silent step? | Each wave of matter with a mass (`RootHop.matter_held`) |
 | Does it stay at a place? | No. A state at one place has all momenta, and each has its own rate (`OneToTwo.walk_not_at_a_place`, `wall_not_at_a_place`). The place of the rest record is put in (`place_is_given`). What is held is the relation of its parts (`PersistenceMechanics.HeldRecord.never_moves`) |
-| Can two be entangled? | Yes, and each is a whole record. This costs nothing and saves nothing (`JointEnds`, `E8Action.Execution.JointRest`) |
+| Can two be entangled? | Yes, and each is a whole record. This costs nothing and saves nothing (`JointEnds`, `E8Action.Execution.JointRest`). The two of a pair are entangled if the packet has more than one momentum (`MixedStep.entangled`) |
 | What does it cost? | `√(d² + 1)` for one refresh at rest. This is not `Z = α⁻¹`, which is the price of a minimal defect. An empty node has no price above the background (`E8Action.Execution.NodeBill`) |
 | When does it fail? | If its phase for each tick is more than its lines hold (`PersistenceMechanics.Upkeep.regimes`). A turn of the clock gives room and no work, and room that is not used is gone (`reserve_is_clock`) |
 
@@ -53,6 +53,8 @@ The clock asks that its reading goes on by one at each tick. It does not ask for
 | Results that rest on it | `PairBirth`, `PairRecords.both_last`, `LinkShift`, `FullTurn`, `WholeTurnSlip`, and the top on the speed of the spread in Part 2 | `RootHop`, `SilentLight` |
 
 **Which of the two E8 takes is not proved.** That a vacuum lasts speaks for the second.
+
+**Forward hops without force.** Beside the common tick a forward hop is a move that does not touch the clock, and so is its opposite (`MixedStep.beside_silent`). So forward, backward and silent hops fit in one pulse with a kept bill (`mixed_step`), if a hop and its way back have one price (`rates_equal`). `ParticleSubstrate.WilsonRoots` is of this form.
 
 **The whole-turn slip.** A tick keeps the phase only up to `2π`. So an event can gain a whole turn from the clock, or lose one (`WholeTurnSlip.requirements_allow`).
 
@@ -417,7 +419,7 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 | --- | --- |
 | PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
-| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `LightMatter`, `MovingLight`, `SilentReturn`, `OpenRoom` |
+| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `LightMatter`, `MovingLight`, `SilentReturn`, `OpenRoom`, `MixedStep` |
 | From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn`, `WholeTurnSlip` |
 | Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |

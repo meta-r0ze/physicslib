@@ -6,13 +6,13 @@ The chain is in the [README](README.md), and what was tried in the [OVERVIEW](OV
 
 In this order.
 
-1. **Does the matter of the constants keep the clock?** `ParticleSubstrate.WilsonRoots` has forward, backward and silent roots in one total, with the rates `1/12`, `1/12` and `√2/12` (`FixedWalk.fixedRates`). Such a total does not keep the clock reading, and `RootHop.matter_step` has the silent roots alone. Say if the first is the second read for many ticks, or if they are two steps. This is first since both can not be the step of E8.
-2. **Full field pulse.** Include all occupations and intermediate momenta. Derive the outgoing free packet from that evolution and bound the higher orders.
-3. **Does E8 take the silent step?** The clock allows it. Look for what excludes the forward hop from PM, and not from a vacuum that lasts by number.
-4. **Do the prices of the links act in the same pulse?** For the reflections no order is fair (`ClockStep.only_idle`). In order and with small turns a whole-turn slip is rare and not gone.
-5. **Why has light the speed of matter?** By number it has to, for light matter. One price for light and matter together would say why. Then the mass is left.
-6. **Parting in three directions.** Prove a return bound for the outgoing pair with transverse localization and residual interactions.
-7. **Oscillator rule.** Derive the commutator from the link update. Does stimulation survive beyond second order, and can it align phases?
+1. **Which hops does E8 take?** Two totals keep a bill beside the common tick. One has the twelve silent roots alone (`RootHop.matter_step`). The other has forward and backward hops too (`MixedStep.mixed_step`), and this is the form of `ParticleSubstrate.WilsonRoots`. A silent hop is one root and a hop beside the tick is two (`MixedStep.beside_cost`). Say what PM takes, and if the forced hop can be excluded with no number. With forward hops: does light still go over to a pair, and is the even term still forced (`RootHop.even_forced`)?
+2. **Derive the oscillator rule from the links.** `LightMatter.stimulated` takes it as given. A link has a phase and a whole number, and the phase raises the number by one. That much is there (`E8Action.FiniteLink`). For weak light this should be the oscillator, with a correction from the whole numbers. Give both.
+3. **The event inside the pulse.** Put a weak price `g` on the light of `LightMatter.generator`. Show that the pulse itself takes a share from two waves of light to the pair that is not zero, and bound what is left out.
+4. **Parting in three directions**, with a packet that is narrow across. Then with a force between the two: a slow pair may bind.
+5. **Does light fall in step?** If 2 holds, a wave that has light gets more of it. Does this bring phases in line past second order?
+6. **Why has light the speed of matter?** By number it has to, for light matter. One price for both would say why.
+7. **Do the prices of the links act in the same pulse?** For the reflections no order is fair (`ClockStep.only_idle`). In order and with small turns a whole-turn slip is rare and not gone.
 
 **Smaller:**
 

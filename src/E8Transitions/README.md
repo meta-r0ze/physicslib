@@ -5,7 +5,7 @@ E8Transitions → E8Transfer).
 
 **The question:** what makes a persisting node of E8 form, divide, bind or decay?
 
-**The answer so far:** E8 has a step in which the clock ticks, a bill is kept, and two waves of light that are already there go over to a pair of records. On open E8 the two part for good, if they move. **The light pays. The clock does not.** That E8 takes this step is not proved, and the way light acts on the links is put in.
+**The answer so far:** two waves of light can turn into a pair of records, and the pair parts for good. The step that does this keeps an exact bill (conservation of energy) and advances the clock by one. **The light pays. The clock does not.** Not proved: that E8 takes this step, and that light acts on the links in this way.
 
 E8 is the set of addresses, and it does not grow. What changes is what is at the addresses.
 
@@ -17,7 +17,7 @@ flowchart LR
   B --> C[A step with a kept bill]
   C --> D[Light on the links]
   D --> E[Two lights make a pair]
-  E --> F[Two held records]
+  E --> F[Two held records, entangled]
   F --> G[They part]
   G --> H[Many]
 ```
@@ -33,45 +33,67 @@ flowchart LR
 
 | | Claim | Status | Where |
 | --- | --- | --- | --- |
-| 1 | Each tick moves the clock by one, and no history comes back to its start | Proved | `TickCount.forward_one`, `ticks`, `never_home` |
-| 2 | Nodes that take the same tick have no distinction in it. So a tick that all take costs nothing | Proved | `TickCount.in_step` |
-| 3 | Twelve roots move in space and do not move the clock. So a hop does not have to be a tick | Proved | `ClockStep.silent_moves` |
-| 4 | Their reflections have no fair order, but for the one that does nothing. So they act at once | On a reading: nothing from outside chooses an order | `ClockStep.only_idle` |
-| 5 | A hop turns and moves in one act, and the act undoes itself. This fixes the even term of matter | On a reading: a root that moves is still a reflection | `RootHop.even_forced` |
-| 6 | **So E8 has this step:** one common tick, and the twelve hops as one pulse. The clock goes on by one, nothing is lost, and the bill is kept | Proved | `RootHop.matter_step` |
+| 1 | Each tick moves the clock by one, and no history comes back to its start | Proved | [`forward_one`](TickCount.lean#L49) [`ticks`](TickCount.lean#L52) [`never_home`](TickCount.lean#L101) |
+| 2 | Nodes that take the same tick have no distinction in it. So a tick that all take costs nothing | Proved | [`in_step`](TickCount.lean#L159) |
+| 3 | Twelve roots move in space and do not move the clock. So a hop does not have to be a tick | Proved | [`silent_moves`](ClockStep.lean#L49) |
+| 4 | Their reflections have no fair order, but for the one that does nothing. So they act at once | On a reading: nothing from outside chooses an order | [`only_idle`](ClockStep.lean#L204) |
+| 5 | A hop turns the spin and moves in one act, and the act undoes itself. This fixes the even term of matter (the Wilson term, which lifts the doublers) | On a reading: a root that moves is still a reflection | [`even_forced`](RootHop.lean#L104) |
+| 6 | **So E8 has this step:** one common tick, and the twelve hops as one pulse `exp(−iH)`. The clock goes on by one, nothing is lost (the step is unitary, so it can be run back), and the bill `H` is kept | Proved | [`matter_step`](RootHop.lean#L160) |
 
 ### From a step to something
 
 | | Claim | Status | Where |
 | --- | --- | --- | --- |
-| 7 | The clock pays for nothing. An event that gains or loses a whole turn of the bill has the amplitude zero | Proved | `E8Action.OnePulse.no_whole_turn`, `E8Action.PulseBalance.full_turn_zero` |
-| 8 | A vacuum is the state with all lower waves taken. It has the least phase | On a reading: selection takes the least | `PairBirth.least_filling`, `only_filling` |
-| 9 | Light lives on the links of the twelve hops. Of six numbers at a place three cost nothing. This gives two waves of light, equally fast in all directions | The count is proved. The rest is by number | `SilentLight.flat_iff`, `tools/silent_light.py` |
-| 10 | A pair costs two masses at least | Proved | `RootHop.pair_least` |
-| 11 | Two head-on transverse waves of rate m each make a pair at rest | Proved to second order for the specified link fields, 0 < q < π. Held endpoints for 0 < m < π | `SilentPair.formula`, `conversion`, `held_channel` |
-
-The two absorption orders share one total in `LightMatter.kept`. For a resonant transition the light loses exactly the pair rate (`on_shell`). During the pulse the interaction also carries energy (`balance`).
+| 7 | The clock pays for nothing. An event that gains or loses a whole turn of the bill has the amplitude zero (no Floquet heating) | Proved | [`no_whole_turn`](../E8Action/OnePulse.lean#L75) [`full_turn_zero`](../E8Action/PulseBalance.lean#L166) |
+| 8 | The vacuum is the state with all lower waves taken (a Dirac sea). It has the least phase | On a reading: selection takes the least | [`least_filling`](PairBirth.lean#L194) [`only_filling`](PairBirth.lean#L201) |
+| 9 | Light is a phase on the links of the twelve hops (a lattice gauge field). Of six numbers at a place three cost nothing. This gives two polarizations of light, equally fast in all directions | The count is proved, and the two waves along an axis. The same speed in all directions is by number | [`flat_iff`](SilentLight.lean#L52) [`light_mode`](SilentPair.lean#L206) [`silent_light.py`](../../tools/silent_light.py) |
+| 10 | A pair costs two masses at least | Proved | [`pair_least`](RootHop.lean#L204) |
+| 11 | **Two waves of light that meet head on turn into a pair** (pair production) | Proved to second order, along an axis, for the way light acts on the links here | [`formula`](SilentPair.lean#L136) [`conversion`](SilentPair.lean#L160) |
+| 12 | The light loses just what the pair gains | Proved, in a model of the four states that take part in 11 | [`kept`](LightMatter.lean#L79) [`paid`](LightMatter.lean#L126) [`on_shell`](LightMatter.lean#L140) |
 
 ### From something to two, and to many
 
 | | Claim | Status | Where |
 | --- | --- | --- | --- |
-| 12 | Each wave of matter is a held record: it turns at one rate, and the step couples its two walls | Proved, for waves with a mass and a rate below `π` for each tick | `RootHop.matter_held` |
-| 13 | The empty place that a carrier leaves turns as a record too | Proved | `PairRecords.vacancy_wave` |
-| 14 | Making and ending a pair are one event. The phase to the neighbours says which way it goes, and then room does | Proved, for any two parts that exchange | `PersistenceMechanics.Direction.even_weights`, `no_phase` |
-| 15 | A smooth outgoing packet above threshold has summable squared amplitudes at each fixed separation | Proved, for places without end and a packet along one axis. In a finite closed world each pair comes back near its start | `MovingLight.moving_parts`, `OpenRoom.parts`; `SilentReturn.returns` |
-| 16 | The number of records has a top. It is the phase that is there over the least mass | Proved | `KeptStep.few_records` |
-| 17 | `n` neighbours in step drive `n²` times as much as one | Proved | `PersistenceMechanics.Direction.in_step` |
-| 18 | Light falls in step by itself, so that growth can run away in one region | **Not from a shared bill alone.** Two links of one free wave can stay opposite, and in a finite closed world no agreement is for good. The oscillator rule enhances the squared emission coefficient by n+1 for one occupied mode at second order (`LightMatter.stimulated`). Phase alignment remains open | `SilentReturn.opposite_links`, `no_thinning`; [TODO](TODO.md) |
+| 13 | Each wave of matter is a held record: it turns at one rate, and the step couples its two walls | Proved, for a mass above zero and a rate below `π` for each tick | [`matter_held`](RootHop.lean#L280) [`held_channel`](SilentPair.lean#L260) |
+| 14 | The empty place that a carrier leaves turns as a record too (a hole) | Proved | [`vacancy_wave`](PairRecords.lean#L82) |
+| 15 | **The two are entangled.** They leave with opposite momenta, as one state that is no product | Proved, for a packet with more than one momentum | [`entangled`](MixedStep.lean#L76) [`moving_entangled`](MixedStep.lean#L86) |
+| 16 | **The two part for good.** The sum of all chances to meet is finite, and what is left of it goes to zero | Proved on open E8, along one axis, if they do not act on each other after the event. In a finite closed world each pair comes back near its start (Poincaré recurrence) | [`moving_parts`](MovingLight.lean#L158) [`parts`](OpenRoom.lean#L135); [`returns`](SilentReturn.lean#L61) |
+| 17 | Making and ending a pair are one event. The phase to the neighbours says which way it goes, and then room does | Proved, for any two parts that exchange | [`even_weights`](../PersistenceMechanics/Direction.lean#L55) [`no_phase`](../PersistenceMechanics/Direction.lean#L69) |
+| 18 | The number of records has a top. It is the phase that is there over the least mass | Proved | [`few_records`](KeptStep.lean#L163) |
+| 19 | `n` neighbours in step drive `n²` times as much as one (coherence) | Proved | [`in_step`](../PersistenceMechanics/Direction.lean#L78) |
+| 20 | A wave with `n` units of light already in it gets `n + 1` times the share (stimulated emission) | On a reading: light is counted by the oscillator rule | [`stimulated`](LightMatter.lean#L164) [`oscillator`](LightMatter.lean#L20) |
+| 21 | Light falls in step by itself, so that growth can run away in one region | **Open.** A shared bill alone does not do it | [`no_thinning`](SilentReturn.lean#L79) [`opposite_links`](SilentReturn.lean#L127) |
+
+## In the words of physics
+
+The names here come from what a thing does on E8. These are the usual words for the same idea. They help to find things, and **no result here takes the Standard Model as an input**.
+
+| Here | Usual word |
+| --- | --- |
+| Bill | Energy, the generator of the step (Hamiltonian). It is counted as phase for each tick |
+| Pulse, tick | Unitary time step. The whole is a quantum walk, or a quantum cellular automaton |
+| Whole-turn slip | Energy taken from the drive of a periodic system, a multiple of `2π` for each tick (Floquet heating, umklapp) |
+| Carrier, record, held record | Fermion mode, excitation, stable eigenstate |
+| Lower waves, empty place | Dirac sea, hole or antiparticle |
+| Links with a phase, change of frame | Lattice gauge field, gauge transformation |
+| Light to a pair, and back | Pair production, annihilation |
+| Even term | Wilson term, against fermion doubling |
+| In step | Phase coherence |
+| Protocol, Margin and the other pillars | See [PersistenceMechanics](../PersistenceMechanics/README.md) |
 
 ## What this does not show
 
-* **Where the first light comes from.** It is part of the start. No step with a kept bill makes it.
-* **That E8 takes the silent step.** The clock allows it, and a vacuum lasts in it. The step with forward hops keeps no bill once light goes over to a pair (`E8Action.OnePulse.forced_or_kept`).
-* **Full field dynamics.** The pulse keeps four occupation sectors for two modes. Other channels and higher orders remain open.
-* **Free escape from the pulse.** Step 15 takes the second-order output with a smooth envelope and propagates it freely on an infinite axis.
-* **The mass and the two prices**, of a hop and of light. They are put in.
-* **That it is the matter of the constants.** `ParticleSubstrate.WilsonRoots` uses forward, backward and silent roots together, and this does not keep the clock.
+| Not shown | Do we need it? | State |
+| --- | --- | --- |
+| **That E8 takes this step** | **Yes.** All of the chain stands on it. The clock allows it. The step with forced hops keeps no bill once light turns into a pair ([`forced_or_kept`](../E8Action/OnePulse.lean#L45)) | [TODO](TODO.md) 1 |
+| **That light acts on the links in this way, and is counted by the oscillator rule** | **Yes**, for 11, 12 and 20 | [TODO](TODO.md) 2 |
+| **The event inside the full pulse** | **Partly.** 11 is the amplitude to second order, and 12 keeps only four states. For the chain it is enough to show that a share of the light goes over in the pulse itself, for weak light. All orders are not needed | [TODO](TODO.md) 3 |
+| **Parting in three directions, with a force between the two** | **Later.** One axis shows that it can happen. A force could bind a slow pair, and that is a result of its own | [TODO](TODO.md) 4 |
+| **That light falls in step** | **Not for one into two.** It decides if growth can run away | [TODO](TODO.md) 5 |
+| **The mass, the price of a hop and the price of light** | **Not here.** The chain holds for each mass above zero and below `π`. The values belong to the [constants](../E8Constants/README.md). That light needs the speed of matter is by number, and why is open | [TODO](TODO.md) 6 |
+| **Where the first light comes from** | **No.** A step with a kept bill can not make it, so it is a part of the start and not a gap in the proof | A start condition |
+| **That it is the matter of the constants** | **Partly settled.** That matter also has forward and backward hops. Beside the common tick they keep the clock too, if both have one price, and they do ([`mixed_step`](MixedStep.lean#L44) [`rates_equal`](MixedStep.lean#L64)). Which mix E8 takes is part of the first row | [TODO](TODO.md) 1 |
 
 ## Two halves
 
@@ -88,8 +110,9 @@ The number of records says nothing on the distances, and the other way round.
 | --- | --- |
 | [OVERVIEW](OVERVIEW.md) | All results by question, with their status |
 | [TODO](TODO.md) | Open work, in order |
-| `tools/one_pulse.py` | A forced hop against one pulse |
-| `tools/silent_hops.py`, `tools/silent_light.py` | Matter and light on the twelve hops, and light to a pair |
+| [`one_pulse.py`](../../tools/one_pulse.py) | A forced hop against one pulse |
+| [`silent_hops.py`](../../tools/silent_hops.py), [`silent_light.py`](../../tools/silent_light.py) | Matter and light on the twelve hops, and light to a pair |
+| [`readme_links.py`](../../tools/readme_links.py) | Puts the links of this page back on the right lines after an edit |
 
 This library uses no particle content and no measured value. What fills the universe (dark and ordinary
 matter, the baryon excess) is in [PMCosmology](../PMCosmology/README.md).
