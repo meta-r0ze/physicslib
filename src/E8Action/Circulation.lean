@@ -32,6 +32,12 @@ import PersistenceMechanics.HeldRecord
 
 **5. The test on known records.** `light_held`: the light record passes exactly if its mass is not zero. `rest_held`: the rest record passes.
 
+**6. The flow and its own field.**
+* `no_current`: **a held flow is no current.** The amplitude goes around, but on each link the same weight goes both ways. So by itself it makes no flux, and it does not end itself.
+* `rate_floor`: **phases on the links that are given never take a rate below `μ`**, for each field. The rates `ω` of the step have `|cos ω| ≤ cos μ`. So no field that stands still binds the carrier. A binding needs links that answer.
+* By number (`tools/loop_light.py`, first order in the unit `q` of `WholeRate`, with the rule of light of `TickLight` and the lower waves taken): the answer of the light lowers all rates. The wave at rest goes down by `0.156 q`, and the flows by `0.116 q` to `0.176 q`, on `12³` places at `μ = 0.03`. **So the lowest state of a carrier with its light is a flow**, with the momentum `(π, π, 0)`, lower than the wave at rest by `0.02 q`.
+* But the flows no longer have one rate. They spread, over a time of the order `1 / (0.06 q)`, some `300` ticks. **So its own light lets the flow go.** A flow with one momentum is held and is on all places.
+
 **Premises.** Those of `PortCoin`: that a node holds the way, and this unitary. The phases on the links are given and do not change by themselves, and they are `1` around the square.
 -/
 
@@ -165,6 +171,54 @@ theorem flux_ends {v w p : Fin 4 → ℂ} (link : ∀ c, w (c + 1) = -(p c * v c
   have z : v 0 = 0 := (mul_eq_zero.1 e).resolve_right (sub_ne_zero.2 flux)
   rw [z, mul_zero] at a1; rw [a1, mul_zero] at a2; rw [a2, mul_zero] at a3
   funext c; fin_cases c <;> assumption
+
+/-! ## The flow and a field -/
+
+omit [DecidableEq X] in
+/-- **A held flow is no current.** On each link the weight at the two ends is the same, and the hop exchanges them. -/
+theorem no_current (f : Fin 3 → X → ℂ) (x : X) (j : Fin 3) : ‖ends d f (x, (j, true))‖ = ‖ends d f (x + d j, (j, false))‖ := by simp [ends]
+
+/-- **No given phases on the links take a rate below `μ`.** `S` is the hop with any phases, and `P` reads the sum of the six ways. -/
+theorem rate_floor {n : Type*} [Fintype n] [DecidableEq n] {S P : Matrix n n ℂ} (s : S * S = 1) (sh : Sᴴ = S) (p : P * P = P) (ph : Pᴴ = P) {μ ω : ℝ} {v : n → ℂ} (hv : v ≠ 0)
+    (wave : (S * (Complex.exp (Complex.I * μ) • P - Complex.exp (-(Complex.I * μ)) • (1 - P))) *ᵥ v = Complex.exp (-(Complex.I * ω)) • v) : Real.cos ω ^ 2 ≤ Real.cos μ ^ 2 := by
+  have square (Q : Matrix n n ℂ) (q : Q * Q = Q) (qh : Qᴴ = Q) : ∃ a : ℝ, 0 ≤ a ∧ star v ⬝ᵥ (Q *ᵥ v) = a := by
+    refine ⟨∑ i, ‖(Q *ᵥ v) i‖ ^ 2, by positivity, ?_⟩
+    rw [← JointStep.dot_norm, star_mulVec, qh, ← dotProduct_mulVec, mulVec_mulVec, q]
+  obtain ⟨a, a0, ha⟩ := square P p ph
+  obtain ⟨b, b0, hb⟩ := square (1 - P) (by rw [mul_sub, mul_one, sub_mul, one_mul, p]; abel) (by rw [conjTranspose_sub, conjTranspose_one, ph])
+  have whole : 0 < a + b := by
+    have t : star v ⬝ᵥ v = ((a + b : ℝ) : ℂ) := by
+      push_cast; rw [← ha, ← hb, sub_mulVec, one_mulVec, dotProduct_sub]; ring
+    rw [JointStep.dot_norm] at t
+    have t' : ∑ c, ‖v c‖ ^ 2 = a + b := by exact_mod_cast t
+    rw [← t']
+    obtain ⟨i, hi⟩ := Function.ne_iff.1 hv
+    exact sum_pos' (fun _ _ => by positivity) ⟨i, mem_univ _, by have := norm_pos_iff.2 hi; positivity⟩
+  -- the overlap of `v` with `S v` is a real number
+  have back : S *ᵥ v = Complex.exp (Complex.I * ω) • ((Complex.exp (Complex.I * μ) • P - Complex.exp (-(Complex.I * μ)) • (1 - P)) *ᵥ v) := by
+    have := congrArg (S *ᵥ ·) wave
+    simp only [mulVec_mulVec, ← Matrix.mul_assoc, s, Matrix.one_mul, mulVec_smul] at this
+    rw [this, smul_smul, ← Complex.exp_add, add_neg_cancel, Complex.exp_zero, one_smul]
+  have h1 : star v ⬝ᵥ (S *ᵥ v) = Complex.exp (Complex.I * ω) * (Complex.exp (Complex.I * μ) * a - Complex.exp (-(Complex.I * μ)) * b) := by
+    rw [back, dotProduct_smul, sub_mulVec, smul_mulVec, smul_mulVec, dotProduct_sub, dotProduct_smul, dotProduct_smul, ha, hb]; simp only [smul_eq_mul]
+  have h2 : star (star v ⬝ᵥ (S *ᵥ v)) = star v ⬝ᵥ (S *ᵥ v) := by
+    have t := star_dotProduct v (S *ᵥ v)
+    rw [star_mulVec, sh, ← dotProduct_mulVec] at t
+    exact t.symm
+  have im : Real.sin (ω + μ) * a = Real.sin (ω - μ) * b := by
+    have e : star v ⬝ᵥ (S *ᵥ v) = Complex.exp (((ω + μ : ℝ) : ℂ) * Complex.I) * a - Complex.exp (((ω - μ : ℝ) : ℂ) * Complex.I) * b := by
+      rw [h1, mul_sub, ← mul_assoc, ← mul_assoc, ← Complex.exp_add, ← Complex.exp_add]; push_cast; ring_nf
+    have z := Complex.conj_eq_iff_im.1 h2
+    rw [e] at z
+    simp only [Complex.sub_im, Complex.mul_im, Complex.ofReal_im, Complex.ofReal_re, mul_zero, zero_add, Complex.exp_ofReal_mul_I_im] at z
+    linarith
+  have prod : 0 ≤ Real.sin (ω + μ) * Real.sin (ω - μ) := by
+    have e : Real.sin (ω + μ) * Real.sin (ω - μ) * (a + b) = Real.sin (ω - μ) ^ 2 * b + Real.sin (ω + μ) ^ 2 * a - (Real.sin (ω + μ) - Real.sin (ω - μ)) * (Real.sin (ω + μ) * a - Real.sin (ω - μ) * b) := by ring
+    rw [im, sub_self, mul_zero, sub_zero] at e
+    have : 0 ≤ Real.sin (ω + μ) * Real.sin (ω - μ) * (a + b) := by rw [e]; positivity
+    exact nonneg_of_mul_nonneg_left this whole
+  rw [Real.sin_add, Real.sin_sub] at prod
+  nlinarith [Real.sin_sq_add_cos_sq ω, Real.sin_sq_add_cos_sq μ]
 
 /-! ## What a kick does -/
 

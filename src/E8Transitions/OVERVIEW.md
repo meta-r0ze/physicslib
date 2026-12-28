@@ -71,11 +71,11 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 
 **No free record stays at a place** (`OneToTwo.walk_not_at_a_place`, `wall_not_at_a_place`). A state at one place has all momenta, and the rate depends on the momentum. So a record that lasts is a wave on all places. The position in the reading of the rest record is put in and not read (`place_is_given`). It needs something that holds it.
 
-**On the ways of a node there is one: a closed flow** (`E8Action.Circulation.square_held`). A carrier that goes around a square is on four places, turns at the rest phase `μ` and does not spread. It is not bound, since a free wave at rest has the same rate. It does not move, and flux through the square ends it. It stands on the premises of `PortCoin`, and the phases on the links are given.
+**On the ways of a node there is one: a closed flow** (`E8Action.Circulation.square_held`). A carrier that goes around a square is on four places, turns at the rest phase `μ` and does not spread. It is not bound, since a free wave at rest has the same rate. It does not move, and flux through the square ends it. It stands on the premises of `PortCoin`, and the phases on the links are given. It is no current (`no_current`), and no given field takes a rate below `μ` (`rate_floor`). By number its own light lets it spread in some `300` ticks.
 
 **Held or moving, and not both** (`PersistenceMechanics.HeldRecord`). A state with one rate has the same weight at each place for all time. So for a record that can move, what is held is the relation of its parts. For the rest record these are the two walls.
 
-**Does the clock give phase?** (`FullTurn`) A tick keeps the phase only up to `2π`. Four waves can close a full turn with no momentum (`four_close`). Two can not, and slow records would need more than `190` at once (`rest_needs`). No step that exists does it (`free_never`). The bill counts the phase that is not wrapped. So this is no source that is there, and a condition on each interaction that is added.
+**Does the clock give phase?** (`FullTurn`) A tick keeps the phase only up to `2π`. Four waves can close a full turn with no momentum (`four_close`). Two can not, and slow records would need more than `190` at once (`rest_needs`). No step that exists does it (`free_never`). The bill counts the phase that is not wrapped. So this is no source that is there, and a condition on each interaction that is added. A process with only four waves would be of low order in the coupling and so not rare.
 
 ## Three ways from one to two
 
