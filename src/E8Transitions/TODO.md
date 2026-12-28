@@ -7,7 +7,7 @@ The chain is in the [README](README.md), and what was tried in the [OVERVIEW](OV
 The chain of the [README](README.md) is complete. These items make it sharper, and none of them holds it up.
 
 1. **The bound pair on the registers.** For matter it is there (`WidePair.matter_bound`), on the premise that the saving goes as one over the distance. Read the entangled whole as in `JointRest.view`, since `PersistenceMechanics.Execution.CompositeExecution` holds one state for each part.
-2. **The coupling as it is on the links, off the bill too.** Light and pair move in one pulse (`MovingLights`), with a coupling that is given. `SilentPair.formula` has it where the bills agree, and `OneNumber` its strength. Take it from the total of `E8Action.LinkWorld` for all momenta.
+2. **The coupling of the links, put into the moving world.** `SecondOrder.onLinks` has it for all momenta, up to the third power of one unit. Read it between the vectors of light and pair, show that it is smooth in the momentum of the pair, and give it to `MovingLights.light_waves_leave`. Then bound what the third power adds up to over many ticks.
 3. **Many full places that keep the phase.** Weak light does not fall in step (`Brightest`), and one place with no memory of the phase does not bring it in step (`FallInStep`). What is left is many places at once that are often full. The counts and the bill alone do not forbid it: a step that takes one unit in each of two alike waves to two units in one of them keeps both. So this needs the coupling of the links, and it decides if growth can run away.
 
 ## Distances

@@ -8,6 +8,8 @@ import E8Action.WholeRate
 
 **What the strength says, in a form that `Z` can be held against.** `crossings`: while light goes once from one charge to the other, the pull turns their phase by `α`, at each distance. So it takes `1/α` crossings for one whole event, a phase of one. `as_impedance`: if `α` is `1/Z`, this is `Z` crossings. **So the reading is: one event of the pull costs as many crossings as a minimal defect takes transitions.** Both count what one registration takes. This is a reading and no proof.
 
+**One line-up, and why it is no proof.** `own_length`: at the own length of a minimal defect two unit charges pull each other by `α Z` events in a refresh. A charged record pays one event for a refresh for its electric reading (HadronConstants, `CompositeTemplate`). If this is that pull, then `α = 1/Z`. **But it is not exact.** At this distance the vacuum yields less than far away, and the pull is `1.0055` events and not `1` (`tools/link_screening.py`, one kind of light matter). The far pull is what the measured strength fits, to nine places. So this reading is good to half a percent, and it can not be the reason. No single term of `Z` names a link or a distance: each is a count for one defect in one cycle.
+
 **No proof is in the repo.** Each place that puts them together does it by the line `e² = 4π α` (`E8Constants.ChainCouplings.chain_calibration`, `E8Action.WholeRate.unit_of`, `OneNumber.alpha`). `same_reading`: the step in order and the one pulse take it in the same way. `natural`: with the speed as the unit the number has the price `8π α` and the flux `1/(4π α)`, which is the `1/e²` of `ChainCouplings`.
 
 **There are two strengths, and only one can be `1/Z`.** The lower waves of matter are full. A field mixes the upper waves in, so the vacuum yields a little, and far away a charge pulls less than the price on its links says.
@@ -38,6 +40,13 @@ theorem crossings {e c r : ℝ} (hc : 0 < c) (hr : 0 < r) : e / (8 * π * r) * (
 theorem as_impedance {e c r : ℝ} (hc : 0 < c) (hr : 0 < r) (reading : alpha e c = E8Substrate.causalCoupling) : E8Substrate.geometricIndex * (e / (8 * π * r) * (r / pace c)) = 1 := by
   have g : E8Substrate.geometricIndex ≠ 0 := by have := E8Substrate.geometricIndex_bounds.1; intro h; rw [h] at this; norm_num at this
   rw [crossings hc hr, reading, E8Substrate.causalCoupling, mul_one_div, div_self g]
+
+/-- **At the own length of a minimal defect.** Let a defect have the bill `Z` for a refresh of `Δ` ticks. Its own length is how far light goes while its phase turns by one. Two unit charges at this distance pull each other by `α Z` in a refresh. So this is one event exactly if `α = 1/Z`. -/
+theorem own_length {e c Z Δ : ℝ} (hc : 0 < c) (hZ : 0 < Z) (hΔ : 0 < Δ) : Δ * (e / (8 * π * (pace c / (Z / Δ)))) = alpha e c * Z ∧ (Δ * (e / (8 * π * (pace c / (Z / Δ)))) = 1 ↔ alpha e c = 1 / Z) := by
+  have p := (pace_pos hc).ne'
+  have k : Δ * (e / (8 * π * (pace c / (Z / Δ)))) = alpha e c * Z := by
+    unfold alpha; unfold pace at *; field_simp
+  exact ⟨k, by rw [k, eq_div_iff hZ.ne']⟩
 
 /-- **The prices with the speed as the unit.** -/
 theorem natural {e b c : ℝ} (he : 0 < e) (fast : e * b = 64 * c ^ 2) (unit : pace c = 1) : e = 8 * π * alpha e c ∧ b = 1 / (4 * π * alpha e c) := by

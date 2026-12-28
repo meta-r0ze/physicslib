@@ -80,6 +80,7 @@ import E8Transitions.WidePair
 import E8Transitions.OnePlace
 import E8Transitions.OneNumber
 import E8Transitions.TwoStrengths
+import E8Transitions.SecondOrder
 import E8Transitions.MovingLights
 import E8Transitions.HeavyLight
 import E8Transitions.InSpace

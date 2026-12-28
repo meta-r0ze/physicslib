@@ -61,9 +61,17 @@ def shift(m, n=14):
     return 4 * np.pi * 4 * 2**.5 * total
 
 
+def near(mr, z=137.036):
+    """The pull at the distance r over the far pull, in smooth space, for the far strength 1 / z and light matter of the mass m."""
+    x = 1 + np.geomspace(1e-9, 60 / mr, 200001)
+    f = np.exp(-2 * mr * x) * (1 + 1 / (2 * x**2)) * np.sqrt(x**2 - 1) / x**2
+    return 1 + 2 / (3 * np.pi * z) * ((f[1:] + f[:-1]) / 2 * np.diff(x)).sum()
+
+
 if __name__ == "__main__":
     k = np.array([.3, .5, -.2])
     print("check of the weight:", np.isclose(slow(k, .4), weight(k[None], .4)[0]))
     for m in (1.0, .1, .01, .001, 1e-4, 1e-6):
         s = shift(m)
         print(f"m {m:g}: 1/alpha far less 1/alpha on the links {s:.4f}, less (2 / 3 pi) log (1 / m): {s - 2 / (3 * np.pi) * np.log(1 / m):.4f}")
+    print(f"the pull at the own length of a minimal defect, 1 / 137 of the length of the lightest charge: {near(1 / 137.036):.5f} times the far one")
