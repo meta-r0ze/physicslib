@@ -24,7 +24,7 @@ import E8Transitions.LoadCurve
 
 **So matter on the way does not turn a slowing into a speeding up.** It goes the other way.
 
-**The test** is in `tools/supernova_test.py`, and its result is in the TODO. It uses the measured brightness itself and no fitted `q₀`.
+**The test** is in `tools/supernova_test.py`, and its result is in the OVERVIEW. It uses the measured brightness itself and no fitted `q₀`.
 
 **Premises.** Light and rulers follow the metric of the own clocks, with a load as without. For matter in lumps, `Pulled` is the reading: a load in the ray bends it together, a load beside the ray shears it, and both make `D''` smaller, before the first focal point. Also that the speed `v` does not fall along such a ray is proved only for an even sky. The brightness of a source at rest does not depend on its age.
 -/

@@ -18,7 +18,7 @@ import E8Transitions.ClockStep
 * **Two waves of light go over to a pair.** At long waves the amplitude is that of smooth space, to `0.4 %` for waves of some hundred hops. A change of frame does nothing.
 * **With the link of `E8Action.LocalUnitary` the even term is as large as the odd one** (`w = 1`). Then the short waves of matter are lifted, and light as fast as matter never has enough for a pair with one wave, for the masses that were tried. But a charge above some speed gives off light until it is slower: from a momentum (as a rate) of `9 m` for `m = 0.05`, and of `2.5 m` for `m = 0.5`.
 * With a smaller even term, near `0.7`, each charge holds itself, and short waves of light break up.
-* **No price and no even term that were tried hold both**, for light matter. So this is the open question of this step. It does not touch a vacuum: the bill is kept.
+* **No price and no even term that were tried hold both**, for light matter. `RootHop.even_forced` gives `w = 1`, if a root that moves is still a reflection. It does not touch a vacuum: the bill is kept.
 
 **The law for the price is new.** In one pulse light does not run away at any price, so `E8Action.ShortestWave` is no bound here. The two tests that are left act from two sides. Slower light: fast charges give it off. Faster light: one wave of it has enough for a pair, since `(a² − 1)` times the square of its momentum passes `4 m²`, and at the corner from `a = w + m / 8` on (`corner_breaks`). **So for light matter the two speeds have to be the same**, up to a part of the order of `m`.
 

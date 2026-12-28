@@ -12,7 +12,7 @@ Many pairs in the sky have one same distance `L`. It is seen in two ways: across
 * `empty_ratio`: with no load it is `(K² − 1)/2`, with no free number.
 * `matter_raises`: **with even matter it is larger, for each amount, at each shift up to `K = 3 + 2√2`**, which is `z = 4.8`. `dust`: the curve that is used is the solution of `OneLaw` in units where `E = 1`. `LoadedLight.dust_ray` gives the ray on it, with the angle `2 (a − b)`, for each amount and each source after the start.
 
-**So the least that E8 allows is `(K² − 1)/2`.** This test needs no length, no brightness and no rate now. The result is in the TODO (`tools/supernova_test.py`).
+**So the least that E8 allows is `(K² − 1)/2`.** This test needs no length, no brightness and no rate now. The result is in the OVERVIEW (`tools/supernova_test.py`).
 
 **Premises.** The ruler has the same length along and across. Light follows the metric of own clocks (`LoadedLight`). The matter is even.
 -/

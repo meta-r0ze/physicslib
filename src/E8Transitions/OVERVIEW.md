@@ -1,22 +1,22 @@
 # E8Transitions — overview
 
-This page says what was asked, what the answer is, and how firm it is. The header of each module has its full list of results.
+All results by question, and how firm each is. The chain from the clock to many records is in the [README](README.md). The header of each module has its full list of results.
 
 | Status | Meaning |
 | --- | --- |
 | **Settled** | Proved, on E8 or on PM alone |
 | **On a premise** | Proved, if the named premise holds. The premises are at the end |
+| **By number** | A calculation with checks, and no theorem |
 | **Ruled out** | Tried, and shown not to work |
-| **Set aside** | Correct, but another result does the job |
 | **Open** | In [TODO](TODO.md) |
-
-## Three layers
 
 | Layer | What it is | Does it change? |
 | --- | --- | --- |
 | Addresses | E8, the pattern of the differences | No. It is fixed |
-| Nodes | What is at an address and takes a step at each tick | A node keeps its step until it meets another. The distance between two nodes changes if their steps differ in space |
-| Records | Waves and groups on top of the nodes. Mass is here | Yes, smoothly. They drift at a mean speed |
+| Nodes | What is at an address and takes a step at each tick | A node keeps its step until it meets another |
+| Records | Waves and groups on top of the nodes. Mass is here | Yes, smoothly |
+
+# Part 1. Records
 
 ## What a transition is
 
@@ -26,203 +26,86 @@ This page says what was asked, what the answer is, and how firm it is. The heade
 | --- | --- | --- |
 | Occupied cells | Full carrier labels | No (`E8Action.NativeCarrierState.occupation_preserved`) |
 | Occupied sites | Sites with a full cell | Yes, up to the number of cells (`Division.sites_le_cells`, `E8Action.SiteSeparation.separates`) |
-| Separate records | Readings that follow their own rule and do not limit each other | No, if nothing is lost (`PersistenceMechanics.Population.same_number`). At most `2ᵏ ≤ C(8V, N)` for `N` full cells on `V` sites (`Division.records_room`) |
-| Persisting nodes | Occupied carriers whose every possible state turns at one rate under the update of its own site, with a pair that this update couples (`PersistenceMechanics.JointParts.Held`, `E8Action.Execution.JointRest`) | **Open.** `AdmittedExecution` alone does not ask for this and fits each update, also an empty one (`Division.definition_counts_nothing`) |
+| Separate records | Readings that follow their own rule and do not limit each other | No, if nothing is lost (`PersistenceMechanics.Population.same_number`, `Division.records_room`) |
+| Held records | States that turn at one rate under their own update, with two parts that this update couples (`PersistenceMechanics.HeldRecord.Held`) | **Yes.** Light goes over to two of them, by number. `AdmittedExecution` alone does not count them (`Division.definition_counts_nothing`) |
 
-**The node.** The one that is worked out is `E8Action.Execution.RestProtocol.restRecord`:
-
-| What | Its owner |
-| --- | --- |
-| What occupies it | An amplitude on the two walls of one site |
-| What makes it one record | It is one state that only turns its phase |
-| Capacity | One line, `π` of phase for each tick |
-| Margin | The cell of its site |
-| Map | The phase, held to a reference |
-| Protocol | One component of each wall, coupled by the hop. Without the hop it fails (`restProtocol_needs_hop`) |
-| Governor | The norm, which the update keeps |
-| Toll | One tick |
-| What makes two of them two | Two occupied carriers, each held by its own site. The bill shows it: `2 √(d² + 1)` and not `√(d² + 1)` (`JointRest.joint_bill`, `spread_bill`). They may be entangled (`singlet_two_nodes`) |
-| When it ends | A pillar fails. In a closed finite world it then comes back (`Region.fixed_no_decay`, `PersistenceMechanics.DecayRoom.finite_no_law`) |
-
-**What a node costs** (`E8Action.Execution.NodeBill`, `PersistenceMechanics.Upkeep`). Three objects, and only the last has the price `Z = α⁻¹`.
-
-| Object | Demand for one refresh | Lasts? |
-| --- | --- | --- |
-| Vacuum node with its background | `0` above the background. The total is not derived: a common rate does not show (`zero_is_relative`) | Yes. It owes Capacity and Toll only |
-| Rest record that a vacuum node carries | `√(d² + 1)` | Yes, up to `43 π` on one line |
-| Minimal defect of the six-term sum | `Z`, on PM-1's reading | Not built as a state |
-
-| Quantity | Value | What it is |
-| --- | --- | --- |
-| `Δ` | `43` | Length of one refresh in ticks |
-| `N` | `32` | Channels at a node: how many values, not how much work |
-| `M = Δ − N` | `11` | Ticks of a refresh that are over the channels: a count of slots |
-| `πΔ` | `135.1` | Capacity of one line for one refresh: the most phase that can be told apart |
-| `Z` | `137.04` | Expected transitions of a minimal defect for one refresh: impedance |
-| `α` | `1/Z` | The admittance. A probability on PM-1's reading |
-| One event | `1` | One radian of rest phase for one refresh: a unit, by convention |
-
-* **A turn of the clock gives room and no work.** What is not used is gone. A reserve that adds up reads the count of ticks (`reserve_is_clock`). On finitely many states there is none (`Upkeep.finite_saturated`).
-* **The threshold is `demand ≤ intake` at each tick** (`Upkeep.regimes`), and not `Z`. A record falls below it if its phase for each tick is more than its lines hold.
-* **Upkeep is no fuel.** In a closed world a bill that uses up a stock is not paid for good (`Upkeep.closed_bill`).
-* **What two nodes can pass on** is what the update keeps: carriers, and phase rate through a term that acts on both. Room can not be passed on, and phase itself is no stock.
-
-**Entangled records** (`JointEnds`, `E8Action.Execution.JointRest`). Two carriers can be entangled and each a whole record, each held by its own two walls. The common state costs nothing and saves nothing. That they are at two places is a premise: the rest update has no hop in space.
-
-**No free record stays at a place** (`OneToTwo.walk_not_at_a_place`, `wall_not_at_a_place`). A state at one place has all momenta, and the rate depends on the momentum. So a record that lasts is a wave on all places. The position in the reading of the rest record is put in and not read (`place_is_given`). It needs something that holds it.
-
-**On the ways of a node there is one: a closed flow** (`E8Action.Circulation.square_held`). A carrier that goes around a square is on four places, turns at the rest phase `μ` and does not spread. It is not bound, since a free wave at rest has the same rate. It does not move, and flux through the square ends it. It stands on the premises of `PortCoin`, and the phases on the links are given. It is no current (`no_current`), and no given field takes a rate below `μ` (`rate_floor`). By number its own light lets it spread in some `300` ticks. **Two of opposite charge bind** by number: they stay within one hop of each other and move as a whole (`tools/two_loops.py`). But flows need a unitary with `e = o` (`square_iff`), and matter that is seen can not have it: the carrier or its opposite would fall into a flow near a charge.
-
-**Held or moving, and not both** (`PersistenceMechanics.HeldRecord`). A state with one rate has the same weight at each place for all time. So for a record that can move, what is held is the relation of its parts. For the rest record these are the two walls.
-
-**Does the clock pay for records?** (`FullTurn`, `WholeTurnSlip`) A tick keeps the phase only up to `2π`. An event that gains one whole turn is a **whole-turn slip**. The three requirements allow it (`requirements_allow`). Each event has a mirror that is a slip with the same amplitude, since a carrier hops at each tick (`mirror`). So waves of matter would use it with two waves of light and not with one (`one_light_never`, `two_lights_slip`), and flows with one. This is not rare, and a vacuum does not last with it. It also runs back: a whole turn of light and matter can go out to nothing, with the same amplitude. This is for the step that must hop. **For a vacuum that lasts the slip has to be closed or rare.** One pulse of one total closes it, and then the clock pays for nothing (`E8Action.OnePulse`). Which step E8 has is open. The phase for new records comes from light that is there: two waves of light go over to a pair, by number, with nothing driven by hand (`tools/whole_turn_slip.py`).
-
-## Does a tick have to be a hop?
-
-**No** (`ClockStep`). The clock asks that its reading goes on by one at each tick.
-
-| | Hop by a forward root | Hop by a silent root |
-| --- | --- | --- |
-| Which roots | Six, one for each way along an axis | The twelve slice roots, `√2` hops each (`silent_moves`) |
-| What moves the clock | The hop itself | One step that stands still and that all take. It costs nothing (`TickCount.in_step`) |
-| Can the field refuse the hop? | No | Yes |
-| Is a bill kept? | No, if light goes over to a pair (`E8Action.OnePulse.forced_or_kept`) | Yes, for one pulse (`on_e8`) |
-| Whole-turn slip | Much, by number | Never, for one pulse |
-| Limit of one hop for each tick | Strict (`Space.one_hop`) | Not strict. The speed is a rate |
-
-* **No order of the slice reflections is fair**, but for the one that does nothing (`only_idle`). So if nothing from outside may choose, they act at once.
-* **Which of the two E8 takes is not proved.** That a vacuum lasts speaks for the second.
-
-**Light on the twelve** (`SilentLight`, `tools/silent_light.py`). The links are those that matter hops, and the least loops are triangles.
+**What is known of a held record:**
 
 | Question | Answer |
 | --- | --- |
-| How many waves of light go to rest? | Two, and they are round by number. Of six numbers at a place three cost nothing (`flat_iff`), and one of these is a change of frame. Three more waves do not go to rest |
-| Do two waves of light go over to a pair? | **Yes**, by number. At long waves it is the amplitude of smooth space, to `0.4 %` |
-| Does the vacuum last? | Yes. The bill is kept (`ClockStep.on_e8`) |
-| What sets the speed of light? | Slower than matter, and fast charges give it off. Faster, and one wave of it breaks up into a pair. So for light matter the two are the same, up to a part of the order of `m` |
-| What fails? | At the short end not all last. With the link of `E8Action.LocalUnitary` very fast charges slow down. With a smaller even term short light breaks up |
+| Which one is worked out in full? | The rest record of the two walls of one site (`E8Action.Execution.RestProtocol.restRecord`). Without the hop between the walls it fails (`restProtocol_needs_hop`) |
+| Which are there in the silent step? | Each wave of matter with a mass (`RootHop.matter_held`) |
+| Does it stay at a place? | No. A state at one place has all momenta, and each has its own rate (`OneToTwo.walk_not_at_a_place`, `wall_not_at_a_place`). The place of the rest record is put in (`place_is_given`). What is held is the relation of its parts (`PersistenceMechanics.HeldRecord.never_moves`) |
+| Can two be entangled? | Yes, and each is a whole record. This costs nothing and saves nothing (`JointEnds`, `E8Action.Execution.JointRest`) |
+| What does it cost? | `√(d² + 1)` for one refresh at rest. This is not `Z = α⁻¹`, which is the price of a minimal defect. An empty node has no price above the background (`E8Action.Execution.NodeBill`) |
+| When does it fail? | If its phase for each tick is more than its lines hold (`PersistenceMechanics.Upkeep.regimes`). A turn of the clock gives room and no work, and room that is not used is gone (`reserve_is_clock`) |
+
+## Which step?
+
+The clock asks that its reading goes on by one at each tick. It does not ask for a hop (`ClockStep`).
+
+| | Hop by a forward root | Hop by a silent root |
+| --- | --- | --- |
+| Which roots | Six, one for each way along an axis | The twelve slice roots, `√2` hops each (`ClockStep.silent_moves`) |
+| What moves the clock | The hop itself, so it is forced | One step that stands still and that all take. It costs nothing (`TickCount.in_step`) |
+| Is a bill kept? | No, if light goes over to a pair (`E8Action.OnePulse.forced_or_kept`) | Yes, for one pulse (`ClockStep.on_e8`, `RootHop.matter_step`) |
+| Limit of one hop for each tick | Strict (`Space.one_hop`) | Not strict. The speed is a rate |
+| Results that rest on it | `PairBirth`, `PairRecords.both_last`, `LinkShift`, `FullTurn`, `WholeTurnSlip`, and the top on the speed of the spread in Part 2 | `RootHop`, `SilentLight` |
+
+**Which of the two E8 takes is not proved.** That a vacuum lasts speaks for the second.
+
+**The whole-turn slip.** A tick keeps the phase only up to `2π`. So an event can gain a whole turn from the clock, or lose one (`WholeTurnSlip.requirements_allow`).
+
+| Step | What the slip does |
+| --- | --- |
+| A hop is forced at each tick | It happens much: each event has a mirror that is a slip with the same amplitude (`WholeTurnSlip.mirror`). A vacuum does not last |
+| Ordered parts with small turns | It is rare, by number on a chain that is not E8 (`tools/one_pulse.py`) |
+| One pulse | It never happens (`E8Action.OnePulse.no_whole_turn`) |
+
+**The silent step:**
+
+| Question | Answer |
+| --- | --- |
+| Do the roots act in an order? | No order of the slice reflections is fair, but for the one that does nothing (`ClockStep.only_idle`). For the prices of the links this is not shown |
+| What is the even term of matter? | As large as the odd one, if a root that moves is still a reflection (`RootHop.even_forced`) |
+| How many waves of light go to rest? | Two, and they are round by number. Three of six numbers at a place cost nothing (`SilentLight.flat_iff`), and one of these is a change of frame. Three more waves do not go to rest |
+| Do two waves of light go over to a pair? | **Yes**, by number. At long waves it is the amplitude of smooth space, to `0.4 %` (`tools/silent_light.py`) |
+| What sets the speed of light? | If it is slower than matter, fast charges give it off. If it is faster, one wave of it breaks up into a pair. So for light matter the two are the same, up to a part of the order of `m`, by number |
+| What does not hold? | Very fast charges. They give off light until they are slower. They are still there, and so is the bill |
 
 ## Which way does it go?
 
-**Making and ending a pair are one event, run in two ways.** Each has the same share (`PairRecords.goes_up`, `goes_down`). What differs is who pays or is paid.
+**Making and ending a pair are one event, run in two ways**, with the same share (`PairRecords.goes_up`, `goes_down`). What goes back and forth is no held record. The even mix of the two is one, and in it nothing goes either way (`PersistenceMechanics.Direction.mix_held`, `mix_still`).
 
-| Event | More records | Fewer records | Who is on the other side |
-| --- | --- | --- | --- |
-| Light and a pair | Two waves of light go over to a pair | A pair goes over to light | Light |
-| Whole-turn slip | Nothing goes over to light and matter | Light and matter go over to nothing | The clock. Only if the step of E8 allows it (`E8Action.OnePulse`) |
-
-**The event is not a node.** What goes back and forth is no held record. A held record keeps its weights (`PersistenceMechanics.HeldRecord.never_moves`). Where two parts go back and forth, the even mix of them is held, and in it nothing goes either way (`PersistenceMechanics.Direction.mix_held`, `mix_still`). A pair that gets out and parts is two held records (`PairRecords.both_last`).
-
-**What decides the way** (`PersistenceMechanics.Direction`, for any two parts that exchange):
-
-| What | What it does | Pillar, as a reading |
+| What decides (`PersistenceMechanics.Direction`) | What it does | Pillar, as a reading |
 | --- | --- | --- |
-| **Step with the neighbours** | The strongest. It works in first order, and it can force each way. Neighbours in step with each other add up: `n` of them drive `n²` times as much as one (`in_step`). The phase between them and the part says which way (`even_weights`) | Protocol |
-| **Room** | It works in second order. With no phase to go by, the net flow is from the fuller part to the emptier one (`no_phase`). An empty part can only gain (`from_empty`) | Capacity |
-| **Whether it comes back** | Two parts alone go back and forth without end. To go on in one way needs new room at each tick (`PersistenceMechanics.DecayRoom.one_slot_each_tick`), and a pair that parts has it (`PairBirth.undone_tail`) | Margin |
+| **Step with the neighbours** | The strongest, in first order. It can force each way, and the phase between them says which (`even_weights`). `n` neighbours in step drive `n²` times as much as one (`in_step`) | Protocol |
+| **Room** | In second order. With no phase to go by, the flow is from the fuller part to the emptier one (`no_phase`). An empty part can only gain (`from_empty`) | Capacity |
+| **Whether it comes back** | Two parts alone go back and forth without end. To go on in one way needs new room at each tick (`PersistenceMechanics.DecayRoom.one_slot_each_tick`). A pair that parts has it (`PairBirth.undone_tail`) | Margin |
 
-So neighbours in step can start growth or decay, and room makes it last. For light this adds up. For carriers there is a limit: a wave that is taken takes no more, so full neighbours block and do not push. **Not shown:** that light on E8 comes in step by itself.
+For light this adds up. A wave of matter that is taken takes no more, so full neighbours block and do not push. **Open:** if light on E8 comes in step by itself.
 
-## Three ways from one to two
+## Can one become two?
 
-| | Division of one | Separation of two | A pair from the lower waves |
+| | Division of one | Separation of two | A pair |
 | --- | --- | --- | --- |
-| What is there before | One carrier | Two carriers in one place wave, with the two spins (`OneToTwo.two_at_one_place`) | The lower waves, all taken. This is chosen by selection and not forced |
-| Is there an event? | **No, at no rate.** A full turn is `−1` for one carrier and `1` for two (`one_never_two`) | **Not in the existing moves.** A move that does not read the spin keeps the two together (`same_move`), and so does each native program (`Division.lines_never_part`) | **Yes, if the links are driven.** One tick with the phases `θ` takes the share `1 − (mean θ)²` up (`PairRecords.goes_up`) |
-| Where the phase comes from | Nowhere. A free wave of matter has less than two of its kind, at each momentum (`matter_no_room`) | None is needed | The links. Two waves of light have enough at each price in the window (`two_enough`). By number they do, in second order (`WholeTurnSlip`) |
-| What the two can keep | – | Each has all six pillars | Each has all six pillars in motion (`both_last`). At rest the two sectors have no unequal drives (`rest_same_drive`) |
-| Narrowest missing premise | None. It is closed | A move that reads the spin | Which step of links and matter E8 has. With the six ways of `PortCoin` the event is there, by number |
+| Before | One carrier | Two carriers in one place wave, with the two spins (`OneToTwo.two_at_one_place`) | All lower waves taken, and light |
+| Is there an event? | **No, at no rate.** A full turn is `−1` for one carrier and `1` for two (`OneToTwo.one_never_two`) | **Not in the moves we have.** They do not read the spin and keep the two together (`same_move`, `Division.lines_never_part`) | **Yes**, by number. For links that are driven by hand it is proved (`PairRecords.goes_up`) |
+| Who pays | – | – | The light. One wave has not enough (`PairBirth.one_light`), two have (`PairRecords.two_enough`), both for forward hops |
+| What the two keep | – | All six pillars each | All six pillars each, in motion (`PairRecords.both_last`, for forward hops). A rate and a coupling (`RootHop.matter_held`, for silent hops) |
+| Held records | Same | Same | Two more. The number of carriers is the same |
 
-* **A whole turn of phase helps in none of them** (`OneToTwo.no_wrap`). The bill reads the phase that is not wrapped.
-* **Rates of the rest update and phases of the walk are not to be added.** They are two steps, and no change of the basis makes them one (`OneToTwo.different_steps`).
-* **The empty place is a record of the many** (`PairRecords.vacancy`, `vacancy_wave`). It turns with the conjugate step. With no other carriers there is nothing to read.
+* **The empty place is a record of the many** (`PairRecords.vacancy`, `vacancy_wave`).
+* **The way back** gives phase and momentum to the light, and the whole has lost nothing. That a record stays ended needs room without end (`PersistenceMechanics.DecayRoom.finite_no_law`).
+* **If two become one**, a rest has to hold what is missing (`PersistenceMechanics.Population.fusion`).
 
-**The way back.** The inverse step takes the same share down (`goes_down`). The phase and the momentum go to the links, and the number of carriers is as before. The two are no longer read apart, and the whole has lost nothing. So a record can end while the whole can be undone. That it stays ended needs room without end (`PersistenceMechanics.DecayRoom.finite_no_law`). An open supply is not needed for this.
+**These are no births:** `Birth`, `Split` and `Meeting.fuse_iff` write one sum in two ways. `Reproduction.root_writes` acts inside one node. `Opening`, `OwnRoute` and `CoherentOpening` change which sites are taken. `Spread` and `ClosedStart` have a fixed number of nodes.
 
-| What is counted | Division | Separation | Pair |
-| --- | --- | --- | --- |
-| Vacuum sites | Same | Same | Same |
-| Occupied carriers | Same | Same | Same |
-| Held excitations | Same | Same | Two more |
-| Records at a place | Same | Same | Not shown. A kick can take moving matter to a closed flow (`Circulation.leak`) |
-| Needs a second vacuum site | – | Yes, to part | Yes. A momentum needs more than one site |
+**A closed flow** is the one record that stays at a few places (`E8Action.Circulation.square_held`). It does not move, flux ends it, and it needs a step that matter near a charge can not have (`square_iff`).
 
-**What the events do.** Before this table was made some of them were called births.
+# Part 2. Distances
 
-| Module | Before and after | Kind |
-| --- | --- | --- |
-| `Birth.number_kept`, `clocks_le` | Lists of messages with one sum | Conservation of a sum |
-| `Birth.rest_splits`, `Split` | One message, and two with its sum | A way to write it. No event |
-| `Birth.native_cannot_copy` | Values in cells | Conservation of cells |
-| `Birth.copy_by_meeting`, `SplitRecord` | Two messages, and two with a rest. Or a third one that comes out changed | A change of what a message holds, on the premise of a meeting |
-| `Reproduction.root_writes` | One address, and the same address | A write inside one node |
-| `NewNodes` | What a new node would do | No event |
-| `PairBirth`, `PairRecords` | All lower waves, and an upper wave with an empty lower place | **Two held excitations more**, with the carriers kept, if the links are driven |
-| `Opening`, `OwnRoute`, `CoherentOpening` | Four channels at one site, and at four sites | A change of occupied sites, with the cells kept |
-| `ClosedStart`, `Spread`, `Meeting.never_in_step` | A fixed number of nodes | Motion. No birth |
-| `Meeting.fuse_iff` | Two steps, and one with their sum | A way to write it. No event |
-| `Division.smallest` | One site with a live and a record channel, and two sites with one each | A record parted from its reference. Neither half has a pair for Protocol (`live_alone_none`) |
-
-**So no module of this library shows one record that becomes two records of its kind, or one that ends for good, in a closed world.** What is shown is how carriers, waves and places change, and that a driven tick makes a pair.
-
-**The way back.** If two records become one and nothing is lost, a rest has to hold what is missing (`Population.fusion`). A division is this event backwards, and it uses up the rest.
-
-| What seems to end | What it is |
-| --- | --- |
-| A cell gets empty | Its content is in another cell |
-| A record can no longer be found at its place | It is read somewhere else. Its number is the same |
-| Its reference is parted from it | Protocol fails (`Division.live_alone_none`) |
-| Two become one | A rest holds the difference |
-| It decays | It gives weight to fresh room, one slot for each tick (`E8Action.Execution.HandoffUpdate`). With finite room it comes back. What lasts needs a loss (`PersistenceMechanics.Capture.lasting_needs_loss`) |
-
-**More nodes, or more distance?** `Spread` and `OneLaw` need a fixed number of nodes and no birth. `WaysToGrow` bounds the total of anything at addresses by the spread. More records need more room, and the update makes none. So the growth of the distances says nothing on the number of nodes, and the other way round.
-
-## What the modules are
-
-No result here on growth, shift, brightness or rulers imports a model of a charge on links. Those models are in E8Action.
-
-| Kind | Modules |
-| --- | --- |
-| PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
-| E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
-| What the clock asks of a step, and light on it | `ClockStep`, `SilentLight` |
-| From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn`, `WholeTurnSlip` |
-| Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
-| Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |
-| Loads and pushes, on the field law | `Pull`, `Neighbours`, `NewNodes`, `Horizon`, `MovingPull` |
-| What does not grow, or need not | `Still`, `ClosedStart.small_world`, `WaysToGrow.needs_finite` |
-
-| What is concluded about the sky | Rests on |
-| --- | --- |
-| Rate times age between `2/3` and `1`, slowing between `0` and `1/2` (`OneLaw`, `LoadCurve`) | One start, kept steps of slow records (`KeptStep`), and the inverse square law of the load (`E8Action.CapacityMetric`) |
-| No push (`Horizon`, `MovingPull`) | The field law at each site, one `Λ`, a site with a finite capacity |
-| `q₀` with no slowing (`LinkShift`) | Free waves of light and matter, a price in the window |
-| Brightness (`Brightness`, `LoadedLight`) | Energy is phase, a source with no preferred direction, light by the metric of own clocks |
-| Along and across (`Ruler`) | Light and rulers by the metric of own clocks, even matter. **Not** on the length or on brightness |
-
-## All the ways to grow
-
-| Result | Theorem |
-| --- | --- |
-| A world comes back, perhaps at another place, or it spreads past every bound for good | `WaysToGrow.back_or_spread` |
-| With finitely many contents at an address, nothing grows without end unless the spread does | `WaysToGrow.only_spread` |
-| **Without finitely many contents there is a third form:** the cost at some address passes every bound. A top on that cost gives the old list back. The premise can not be dropped | `WaysToGrow.three_forms`, `with_top`, `needs_finite` |
-| A model with the third form: a charge that goes straight on, on links with no top. It obeys PM's three requirements and Gauss, and nothing spreads. With a top on each link it does not | `E8Action.PortWorld.straight_grows`, `straightWorld`, `no_finite_code`; `E8Action.FiniteWorld.turn_returns` |
-| The laws against a push say nothing about an even pattern | `MovingPull.even_wave_free`, `Horizon.even_load_free` |
-| The spread is at most in proportion to time, and each total at most a power of it | `WaysToGrow.reach`, `totals` |
-| What is read at one address has finitely many values, so it has a top | `WaysToGrow.few_readings`, `reading_top` |
-| The common rest phase does not grow: it was never smaller, and it cannot drift | `RestScale.never_smaller`, `no_drift` |
-| New records of matter are paid with phase, so their number has a top | `KeptStep.few_records` |
-| Nothing fixes the amount of matter. It is a part of the start | `LoadCurve.any_load` |
-| **The two numbers of the growth lie on one curve, whatever the load is** | `LoadCurve.one_curve`, `curve_point`, `curve_falls`; `e8p --growth` |
-| The share of curvature is one less twice the slowing. A flat sky has the slowing `1/2` and the rate times the age `2/3` | `LoadCurve.curved_share`, `flat_iff`, `flat_age` |
-| Heavy records that turn into lighter ones speed the spread up once and not for good | `KeptStep.only_once` |
-| The spread has three directions in space and three that space does not see | `WaysToGrow.hidden_iff`, `hidden_reached`, `ticks_hidden` |
-| A record that keeps its generation at each tick can take only the six hops and the stay. The other 15 ticks change it. No known step mixes hops and stays, so no such record spreads in the hidden directions | `WaysToGrow.label_ticks`, `one_hidden`; `E8Action.StayStep.one_sector_no_stay`, `addressed_iff` |
-| What hops with the 24 roots of spacetime, as light, matter and the walk of the particles do, has no hidden spread | `WaysToGrow.matter_stays` |
-
-**Premise:** an address has finitely many contents, and one of them is blank. The table with the status of each way is in [TODO](TODO.md).
+How far things are apart says nothing on how many they are, and the other way round. More records need more room, and the update makes none.
 
 ## Two accounts of growth
 
@@ -260,7 +143,7 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 
 **So for nodes that move apart, a load slows the growth, and nothing found here speeds it up.** The rate times the age is between `2/3` and `1` (`OneLaw.age_between`), and it is `1` with no load.
 
-## Status by question
+## Distances, by question
 
 ### 1. Does E8 itself grow? — Settled: no
 
@@ -296,7 +179,7 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Volume grows as `n³` with four nodes. No new node is needed | `Volume.volume_law`, `events_thin` |
 | The squared step in space is kept in E8. Each kind of tick has an address that counts it | `Space.charge`, `StepCharge.kinds_kept` |
 
-**Premise:** nodes change their steps only where they are together (TODO, Not needed for the growth).
+**Premise:** nodes change their steps only where they are together.
 
 ### 4. What does an observer see? — On a premise
 
@@ -337,7 +220,7 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | The `43` ticks of a refresh do not spoil this. The momentum does not see them. The phase is kept for changes of less than `6` events, also if a rule reads the clock | Settled, for slow records | `KeptStep.with_clock`, `kept_slot`, `kept_light` |
 | Records that turn into lighter ones push the sky | True, but the gain is at most `tan μ/μ` in all. It is `1.0002` at one event for each refresh | `KeptStep.parts_push`, `push_bound` |
 
-`e8p --growth` prints the curve beside the measured values. The rows are not scored. **It does not fit the data** (TODO, Against the data). The premises are in SCOPE (Cosmology).
+`e8p --growth` prints the curve beside the measured values. The rows are not scored. **It does not fit the data** ([Against the data](#against-the-data)). The premises are in SCOPE (Cosmology).
 
 ### 6. How large is `Λ`? — On a premise
 
@@ -390,7 +273,7 @@ A seed is one sum that comes apart into the four ticks of a tetrahedron.
 
 **Open:** why the four channels are at one site at the start.
 
-### 9. Can one node become two? — Partly settled
+### 9. Can one node of the lattice become two? — Ruled out, or no event known
 
 | Result | Status | Theorem |
 | --- | --- | --- |
@@ -401,7 +284,6 @@ A seed is one sum that comes apart into the four ticks of a tetrahedron.
 | PM asks for more nodes | Ruled out | `Birth.closed_world` |
 | PM forbids more nodes | Ruled out | `Reproduction.more_nodes_obey` |
 | A new node is linked at its birth, since it lands on a site with its links. If it is paid inside a region, nothing changes outside | Settled | `NewNodes.born_linked`, `paid_inside` |
-| An event of E8 on two addresses | The hop on a link. It makes a pair of records, and no new carrier | `PairBirth.opens`, `two_lights` |
 
 ### 10. What happens when nodes meet? — On a premise
 
@@ -438,8 +320,111 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | A node loads its place by the same amount at rest and in motion. Its field moves with it. The load fixes the pull at the same tick, whatever moved before | `MovingPull.field_moves`, `load_now`, `two_potentials` |
 | The pull has no wave of its own. Only the two waves across travel. A pull that travels by itself would be a third | `MovingPull.no_scalar_wave`; `E8Action.LinearGravity.null_waves` |
 | Charges of both signs cancel on a closed lattice, so the electric force does not act on the growth of the whole | `E8Action.ResponseLaw.response_source_neutral`, `Pull.even_is_flat` |
-| Light is a phase and a rate on the links that ticks use, one hop along an axis, and not on the links of space. There it has the cone of matter, at the price `1/3`, which is the end of the prices that hold (`E8Action.ShortestWave`) | `E8Action.TickLight.same_cone`, `slice_falls_behind` |
+| For forward hops: light is a phase and a rate on the links that ticks use, one hop along an axis, and not on the links of space. There it has the cone of matter, at the price `1/3`, which is the end of the prices that hold (`E8Action.ShortestWave`) | `E8Action.TickLight.same_cone`, `slice_falls_behind` |
 | A split of twice the least cost is free, in 7 ways that are alike | `Splitting.free_iff`, `Split.even_split`, `split_entangled` |
+
+## All the ways to grow
+
+| Result | Theorem |
+| --- | --- |
+| A world comes back, perhaps at another place, or it spreads past every bound for good | `WaysToGrow.back_or_spread` |
+| With finitely many contents at an address, nothing grows without end unless the spread does | `WaysToGrow.only_spread` |
+| **Without finitely many contents there is a third form:** the cost at some address passes every bound. A top on that cost gives the old list back. The premise can not be dropped | `WaysToGrow.three_forms`, `with_top`, `needs_finite` |
+| A model with the third form: a charge that goes straight on, on links with no top. It obeys PM's three requirements and Gauss, and nothing spreads. With a top on each link it does not | `E8Action.PortWorld.straight_grows`, `straightWorld`, `no_finite_code`; `E8Action.FiniteWorld.turn_returns` |
+| The laws against a push say nothing about an even pattern | `MovingPull.even_wave_free`, `Horizon.even_load_free` |
+| The spread is at most in proportion to time, and each total at most a power of it | `WaysToGrow.reach`, `totals` |
+| What is read at one address has finitely many values, so it has a top | `WaysToGrow.few_readings`, `reading_top` |
+| The common rest phase does not grow: it was never smaller, and it cannot drift | `RestScale.never_smaller`, `no_drift` |
+| New records of matter are paid with phase, so their number has a top | `KeptStep.few_records` |
+| Nothing fixes the amount of matter. It is a part of the start | `LoadCurve.any_load` |
+| **The two numbers of the growth lie on one curve, whatever the load is** | `LoadCurve.one_curve`, `curve_point`, `curve_falls`; `e8p --growth` |
+| The share of curvature is one less twice the slowing. A flat sky has the slowing `1/2` and the rate times the age `2/3` | `LoadCurve.curved_share`, `flat_iff`, `flat_age` |
+| Heavy records that turn into lighter ones speed the spread up once and not for good | `KeptStep.only_once` |
+| The spread has three directions in space and three that space does not see | `WaysToGrow.hidden_iff`, `hidden_reached`, `ticks_hidden` |
+| A record that keeps its generation at each tick can take only the six hops and the stay. The other 15 ticks change it. No known step mixes hops and stays, so no such record spreads in the hidden directions | `WaysToGrow.label_ticks`, `one_hidden`; `E8Action.StayStep.one_sector_no_stay`, `addressed_iff` |
+| What hops with the 24 roots of spacetime, as light, matter and the walk of the particles do, has no hidden spread | `WaysToGrow.matter_stays` |
+
+**Premise:** an address has finitely many contents, and one of them is blank.
+
+| What | Can it grow? | Top | Status |
+| --- | --- | --- | --- |
+| **The spread in space**, 3 directions | Yes | One hop for each tick, so in proportion to time | Closed (`Ceiling.births_no_faster`) |
+| **The hidden spread**, 3 directions | Yes | In proportion to time | Closed for each record that keeps its generation at each tick (`WaysToGrow.label_ticks`, `one_hidden`). Single nodes can do it |
+| Totals: nodes, volume, cost, history | Yes, only with the spread | A power of the time | The top is closed (`WaysToGrow.totals`). New matter comes in pairs, by the hop on a link (`PairBirth`), and is paid with phase, so its number has a top (`KeptStep.few_records`) |
+| What is read at one address: load, length of a cell, rest phase | For a time | A fixed ratio (`WaysToGrow.reading_top`) | Closed for the length of a cell (`Fill.stretch_has_top`) and for the common rest phase (`RestScale.never_smaller`, `no_drift`) |
+| The cost at one address, if its contents have no top | Yes, in a model of a charge on links with no top (`E8Action.PortWorld`) | A top on that cost | Conditional. It is no stretch and no push, so it does not enter the growth below. The open part is in the [E8Action TODO](../E8Action/TODO.md) |
+| How fast the spread goes | It can fall, or rise once | One hop for each tick | A load slows it, by `1/2` at most (`OneLaw.slowing_between`). Events leave it, or speed it up once (`KeptStep.same_kinds`, `only_once`). The amount is a part of the start (`LoadCurve.any_load`) |
+
+**Forced or allowed?** Allowed. A small world that comes back obeys PM (`ClosedStart.small_world`).
+
+**So the answer, for records:** E8 grows in one way without end. Things part in space in proportion to time, and a load slows this. The rate times the age is between `2/3` and `1` and the slowing between `0` and `1/2`, for each load (`OneLaw.age_between`, `slowing_between`). The two lie on one curve with no free number (`LoadCurve.one_curve`). This is the prediction.
+
+## What the answer rests on
+
+These premises carry the growth of the distances, and each is in SCOPE:
+
+1. **The rule of an event is the same at each place.** At each tick too, or it reads the clock and its records are light (`KeptStep.kept_slot`, `kept_light`). Left is one case: an event of heavy records that reads the place in the refresh could trade `2π` events of phase with the clock. The laws of light and matter do not read it.
+2. **The state is the one of least phase** (`PairBirth.least_filling`), by selection.
+3. **The count of the vacuum is the same at all times.** It fixes the size of an event (`RestScale.event_fixed`).
+4. **The chance to meet again is at most one over the volume** (`PairBirth.undone_tail`).
+5. **The field law holds at each site, with one `Λ` for all, and a site has a finite capacity.** Then nothing pushes (`Horizon.no_even_push`), and the slowing is not below zero. A field that changes with time does not change this (`MovingPull.load_now`, for small ripples). A push of the rate `h` would need a site where the law fails within `1/h` of each place (`Horizon.push_radius`). This is the premise that the supernovae test.
+
+## Against the data
+
+**The growth does not fit.** There are two kinds of test.
+
+*Numbers that others fitted, with models that have dark energy* (`e8p --growth`). The slowing of the supernovae is below the range by `21` of its errors. This is an error of a fit with another model, and not a test of E8. A sky as flat as measured asks for the rate times the age `2/3` (`LoadCurve.flat_age`), and the measured value is near `0.95`.
+
+*The measured distances themselves* (`tools/supernova_test.py`). A lower number is a better fit.
+
+| | Supernovae, 1580 | Ruler of the galaxies, 13 | The same with no length, 6 |
+| --- | --- | --- | --- |
+| Standard model, one free number | `1386` | `11` | `6` |
+| E8, empty sky | `1435` | `585` | `135` |
+| E8, even matter, best amount | `1435`, with no matter | `232`, with `0.20` | `135`, with no matter |
+| E8, best of every sky in which matter only pulls | `1418.5` | not done | not done |
+
+* **For the supernovae the standard model is better by `48` with no matter or with even matter, and by `32` for the best arrangement that is allowed.** Matter helps by `16` at most, and not enough (`LoadedLight.never_up`, `falls_after`).
+  * The best is the lowest value of the whole class: a knot at each measured shift, and each place of the widest `D`. An earlier value here, `1429`, was too high. It had `41` knots and did not let `D` fall.
+  * **How sure is it?** The root of `32` is not a number of errors, since the two are not nested. So skies were made from the best allowed curve with the measured errors, and both were fitted. The gap was as large as the measured one in none of `1000`. It lies about `6` widths from their mean. With no matter it is about `7`.
+  * **Taken alone the best curve is not a bad fit**: `1418` for `1580` numbers. The standard model is a much better one. This rests on the errors that the survey gives.
+  * A drift of the brightness of the sources with age, by about a tenth of a magnitude, would remove the gap. If there is such a drift is disputed.
+* **The ruler is the harder test, and it does not depend on what the ruler is.** The last column compares the ruler along and across at one shift. Its length drops out (`Ruler.length_drops_out`), also if it is not one length for all time. No brightness is used. With even matter E8 allows no less than `(K² − 1)/2` (`empty_ratio`, `matter_raises`). All six measured values are below this, by `1` to `8` errors.
+
+**So one of the premises above is wrong, or light in the sky does not follow the metric of own clocks.** More work on the start, on the matter or on the ruler does not help. This is where the growth stands.
+
+## A start condition, not a task
+
+A world that grows starts with a relative step in space. PM permits it and does not force it (`Still.lasting_iff`, `ClosedStart.small_world`). No more geometry of E8 is expected to give it.
+
+## A lead that is not used
+
+A length that counts addresses is not held to the line of a distance. By a numerical count the ticks open six directions at one tick count, so such a length would go as `t²`, with the slowing `−1/2` and the rate times age `2` (`Ceiling.power_slowing`). Nothing says that an observer reads it.
+
+# Part 3. Lists
+
+## What the modules are
+
+No result here on growth, shift, brightness or rulers imports a model of a charge on links. Those models are in E8Action.
+
+| Kind | Modules |
+| --- | --- |
+| PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
+| E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
+| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop` |
+| From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn`, `WholeTurnSlip` |
+| Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
+| Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |
+| Loads and pushes, on the field law | `Pull`, `Neighbours`, `NewNodes`, `Horizon`, `MovingPull` |
+| What does not grow, or need not | `Still`, `ClosedStart.small_world`, `WaysToGrow.needs_finite` |
+
+| What is concluded about the sky | Rests on |
+| --- | --- |
+| Rate times age between `2/3` and `1`, slowing between `0` and `1/2` (`OneLaw`, `LoadCurve`) | One start, kept steps of slow records (`KeptStep`), and the inverse square law of the load (`E8Action.CapacityMetric`) |
+| No push (`Horizon`, `MovingPull`) | The field law at each site, one `Λ`, a site with a finite capacity |
+| `q₀` with no slowing (`LinkShift`) | Free waves of light and matter, a price in the window |
+| Brightness (`Brightness`, `LoadedLight`) | Energy is phase, a source with no preferred direction, light by the metric of own clocks |
+| Along and across (`Ruler`) | Light and rulers by the metric of own clocks, even matter. **Not** on the length or on brightness |
 
 ## Tried and removed
 
@@ -472,7 +457,7 @@ These were closed and nothing uses them. The proofs are in git at `371d6d5a`.
 
 There are two systems here: the whole that grows, and one new pair of occupied waves. The first set, of 24 December 2026, was about new sites of the lattice. It was removed because E8 is fixed (git: `2a28737e`, removed in `f60b5be8`). These two take its place.
 
-**A pair of occupied waves** is made by a transition (`PairBirth`). The hop on a link takes a carrier from a lower wave to an upper one, and the empty place it leaves is the second. That each of them persists by itself, in motion, is in `PairRecords.both_last`. No carrier is made and nothing is copied.
+**A pair of occupied waves** is made by a transition (`PairBirth`). This table is for the step with forward hops. For the silent step see [Which step?](#which-step). The hop on a link takes a carrier from a lower wave to an upper one, and the empty place it leaves is the second. That each of them persists by itself, in motion, is in `PairRecords.both_last`. No carrier is made and nothing is copied.
 
 | Requirement | Pillar | In the birth | Status |
 | --- | --- | --- | --- |
