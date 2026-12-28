@@ -71,6 +71,8 @@ import E8Transitions.LightSpeed
 import E8Transitions.ManyLinks
 import E8Transitions.OutForGood
 import E8Transitions.FallInStep
+import E8Transitions.LoadedHop
+import E8Transitions.ShareLaw
 import E8Transitions.RestScale
 import E8Transitions.PairBirth
 import E8Transitions.LoadCurve

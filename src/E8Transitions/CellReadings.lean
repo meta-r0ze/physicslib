@@ -23,7 +23,7 @@ So to give up the count does not open the way to a stretch. **What closes it is 
 * `sideways`: the solution of `E8Action.CapacityMetric` is not stretched alike. There light goes the share `f` along the radius, and `√f` across it. With this the count of volume gives the exact solution (`CountedEvents.metric_of_count`, `CapacityMetric.schwarzschild`).
 * The count of lines in alike cells is right at first order, and wrong at the next: `N² = f` has no second-order part, which gives `4/3` of the turn of an orbit. This number is by hand and not proved here.
 
-**So the count of volume stands, if a load stretches a cell along the radius only.** What is not derived is why: the free share of a site has no direction.
+**So the count of volume stands only if a load stretches a cell along the radius**, and the free share of a site has no direction. `LoadedHop` gives the other way out, the count of lines: a rest term needs one free site and a hop needs two. The second order is then set by `ShareLaw`, where shares multiply (`N = e^{−φ}`), so `N² = 1 − 2φ + 2φ²`.
 -/
 
 noncomputable section

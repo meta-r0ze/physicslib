@@ -249,6 +249,21 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 
 `e8p --growth` prints the curve beside the measured values. The rows are not scored. **It does not fit the data** ([Against the data](#against-the-data)). The premises are in SCOPE (Cosmology).
 
+### 5b. What does a load do? — On a premise
+
+**A term of the bill can act only if each site that it needs is free.** Loads that do not depend on each other then give each term the free share `f` once for each site.
+
+| Result | Status | Theorem |
+| --- | --- | --- |
+| Rest needs one site, a hop two. So a clock slows by `f`, what moves slows by `f²`, and a hop is `1/f` long in own units | On the premise above | `LoadedHop.all_free`, `rest_needs`, `hop_needs`, `loaded_is`, `clock_slows` |
+| This is the one alike stretch that bends light as measured. No direction is needed | Follows | `LoadedHop.two_ends`, `CellReadings.bend_one_iff` |
+| **Light on loaded links slows as a hop does**, so it goes by the same metric. This asks that one site holds the number of a link. With none light breaks up, and with two or more charges shed it | On the premise above, in the limit of light matter, if charges and light are to last | `LoadedHop.one_owner`, `loaded_whole`, `no_owner`, `two_owners` |
+| Shares of many loads multiply. So the depth `φ = −log f` adds up, and a site never gets full | On the premise that far loads do not depend on each other | `ShareLaw.free_of_all`, `depth_adds`, `never_full`, `ledger_overflows` |
+| **The field law at a site**: the sum of the differences of `φ` to the neighbours is the load there | Follows from the sum, alike hops, and that an even depth is no difference | `ShareLaw.rule_forced` |
+| At first order it is the law of small ripples, found in another way | Settled | `ShareLaw.ripple_iff` |
+| **It gives no push** | Settled for this law | `ShareLaw.depth_top`, `no_push`, `still_pulls` |
+| In a strong field it is not General Relativity. The two part by `φ²/4` | Settled. Which one is right is open | `ShareLaw.parts_at_second` |
+
 ### 6. How large is `Λ`? — On a premise
 
 | Result | Status | Theorem |
@@ -279,7 +294,7 @@ All of this rests on `Growth.expansion_law` or on a factor `a`. That is the case
 | Small differences grow with `a` in the matter era, and freeze after it | `Differences.difference_growth`, `grows_with_size`, `frozen` |
 | Flat slices, a load and a clock that never stops allow no smooth smallest size | `Smallest.no_turn`, `stopped_turn` |
 | The top does not come from the count of volume. For any count a cell stretches by `688` at most, and by nothing if the rest phases and light are the same at each tick | `CellReadings.fixed_length`, `top_any_count` |
-| The count of volume gives the measured gravity if a load stretches a cell along the radius only. Stretched alike in all directions it bends light by `1.17″` at the sun, and the measured bend is `1.75″` | `CellReadings.volume_iff`, `not_both`, `sideways`; `E8Action.CountedEvents.metric_of_count` |
+| The count of volume gives the measured gravity if a load stretches a cell along the radius only. Stretched alike in all directions with that count it bends light by `1.17″` at the sun, and the measured bend is `1.75″`. The rule of free sites does not count volume, and gives the measured bend with no direction ([5b](#5b-what-does-a-load-do--on-a-premise)) | `CellReadings.volume_iff`, `not_both`, `sideways`; `E8Action.CountedEvents.metric_of_count` |
 | Empty space has the factor `1`. A load changes it, by `5.2` at most | `Fill.empty_unit`, `load_sets_length`, `stretch_has_top` |
 
 ### 8. How can a seed open? — On a premise
@@ -394,7 +409,7 @@ These premises carry the growth of the distances, and each is in SCOPE:
 2. **The state is the one of least phase** (`PairBirth.least_filling`), by selection.
 3. **The count of the vacuum is the same at all times.** It fixes the size of an event (`RestScale.event_fixed`).
 4. **What parted does not meet again.** Proved for a pair that moves on open E8 (`OpenRoom.parts`). In a finite closed world it comes back (`SilentReturn.returns`).
-5. **The field law holds at each site, with one `Λ` for all, and a site has a finite capacity.** Then nothing pushes (`Horizon.no_even_push`), and the slowing is not below zero. A field that changes with time does not change this (`MovingPull.load_now`, for small ripples). A push of the rate `h` would need a site where the law fails within `1/h` of each place (`Horizon.push_radius`). This is the premise that the supernovae test.
+5. **The field law holds at each site, with one `Λ` for all, and a site has a finite capacity.** Then nothing pushes (`Horizon.no_even_push`), and the slowing is not below zero. A field that changes with time does not change this (`MovingPull.load_now`, for small ripples). A push of the rate `h` would need a site where the law fails within `1/h` of each place (`Horizon.push_radius`). This is the premise that the supernovae test. `ShareLaw` derives this law for loads at rest, for the depth `−log f`, and it gives no push either.
 
 ## Against the data
 
@@ -418,7 +433,7 @@ These premises carry the growth of the distances, and each is in SCOPE:
   * A drift of the brightness of the sources with age, by about a tenth of a magnitude, would remove the gap. If there is such a drift is disputed.
 * **The ruler is the harder test, and it does not depend on what the ruler is.** The last column compares the ruler along and across at one shift. Its length drops out (`Ruler.length_drops_out`), also if it is not one length for all time. No brightness is used. With even matter E8 allows no less than `(K² − 1)/2` (`empty_ratio`, `matter_raises`). All six measured values are below this, by `1` to `8` errors.
 
-**So one of the premises above is wrong, or light in the sky does not follow the metric of own clocks.** More work on the start, on the matter or on the ruler does not help. This is where the growth stands.
+**So one of the premises above is wrong.** That light follows the metric of own clocks is no longer a free reading (`LoadedHop`), and the field law at a site gives no push (`ShareLaw`). What is left on the side of the load is the depth of the whole sky, which is not small ([TODO](TODO.md#distances)). More work on the start, on the matter or on the ruler does not help. This is where the growth stands.
 
 ## A start condition, not a task
 
@@ -442,7 +457,7 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 | From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn`, `WholeTurnSlip` |
 | Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |
-| Loads and pushes, on the field law | `Pull`, `Neighbours`, `NewNodes`, `Horizon`, `MovingPull` |
+| Loads and pushes, on the field law | `Pull`, `Neighbours`, `NewNodes`, `Horizon`, `MovingPull`, `LoadedHop`, `ShareLaw` |
 | What does not grow, or need not | `Still`, `ClosedStart.small_world`, `WaysToGrow.needs_finite` |
 
 | What is concluded about the sky | Rests on |

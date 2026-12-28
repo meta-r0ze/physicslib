@@ -13,9 +13,9 @@ In this order.
 
 ## Distances
 
-**The growth of the distances does not fit the sky** ([Against the data](OVERVIEW.md#against-the-data)). So one of its premises is wrong, or light in the sky does not follow the metric of own clocks.
+**The growth of the distances does not fit the sky** ([Against the data](OVERVIEW.md#against-the-data)). There were two suspects, and neither is it. Light on loaded links goes by the metric of clocks and hops (`LoadedHop`), and the field law at a site gives no push (`ShareLaw.no_push`, `still_pulls`). So one of the premises that are left is wrong.
 
-1. **Redo the comparison** when light on loaded links and the field law at a site are derived. Both are in [E8Action](../E8Action/TODO.md), and one of them has to change.
+1. **The depth of the whole sky.** For the sky it is no small number, and there the two field laws part (`ShareLaw.parts_at_second`). In a strong field the pull is weaker than the inverse square. Work out the growth and the path of light with the law of shares. This needs the law for loads that move ([E8Action](../E8Action/TODO.md)). Then redo the comparison.
 2. **An event of heavy records that reads its place in the refresh** (`KeptStep.kept_slot`). Exclude it, or say what it does to the kept steps.
 
 ## Not tasks
