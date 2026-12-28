@@ -36,7 +36,10 @@ operation word (SCOPE). The proton's `−1` is solved since: it was half of a do
   * Not the difference of the d and u rows less the electric work, as far as this can be seen. That difference is `4π − 8 = 4.566`, so the electric part would have to be `2.035`. A charge cloud with the radius of the proton gives `1.56` to `1.81`, by its shape. The sign and the size are right and the number is not. The colour rows are also compared only as ratios (`ReadoutScale`).
 
   **What is found** (HadronAction `OddQuark`). Summed over the five directions, the clock moves `σ/2` with the hops of d and `−σ/2` with those of u. A u and a d can hop together with no step of the clock, and the third quark is left over. So the odd d of the neutron has `σ/2`, and the first d has none.
-  **What is open.** The odd u of the proton has `−σ/2`, and its row needs `0`. Derive three things or drop the reading: that the five directions have the same weight, that the hop from left to right is counted and the hop back is not, and that a step back is no credit. The second is against the mirror of u and d (`JointRoutine.mirror`).
+  **What is open.** The odd u of the proton has `−σ/2`, and its row needs `0`. This is one question now:
+  * **Why is the pair of walls read one way?** There and back no price at all tells u from d (`OddQuark.there_and_back`), so what pays has to see the way. Derive this from what the whole reads, or drop the reading.
+  * That a step back is no credit is one rule for each hop, and then it is `σ/2` and `0` with no choice of an average (`no_credit`). For both rows no other price fits, if standing still costs nothing (`rows_ask`).
+  * That the five directions have the same weight is a premise.
   The line of s (`strangeStep = (σ/2) · G`) is not the same half: the link of s has the sum `σ` (`strange_advance`).
   A lead that is not used: with the half-step, Λ still asks for `4.563 ± 0.012`, and the d and u rows differ by `4π − 8 = 4.566`. It was found with the data in view. Against it: the neutron has a d in place of a u too, and its row has `2.5` and not `4.566`.
 - **Toll legs and Margin divisors (S).** The cell and particle currencies differ
@@ -96,13 +99,9 @@ operation word (SCOPE). The proton's `−1` is solved since: it was half of a do
 
 ## Uniform-share audit follow-up (2026-12-21)
 
-- `CompositeTemplate.proposed` uses `ChannelShares.unitShare` / `halfTurnShare` directly, and
-  `Units.inverseD` hard-codes the singlet reference share `-1/D`; neither use carries the required
-  transitive colour-channel or quark-channel group. `NucleonLedger.reference_eq_share` and
-  `NucleonBooking.row_from_operations` only pass the full-permutation `hsym` premise forward.
-  `MagneticShare.part_share` is conditional on `Equiv.Perm (Fin 3)`, while the moment formulas
-  hard-code `M/3` and `/6` without a symmetry proof. These are the missing physical transitivity
-  premises; no values were changed. See `tools/premise_audit.md` §2.
+- **The pion and the kaons.** `CompositeTemplate.proposed` uses `ChannelShares.unitShare` / `halfTurnShare` directly. Neither has a move that goes through the 14 quark channels.
+- **The reference.** `Units.inverseD` writes the share `−1/D` as a number. The premise behind it is now only that the step from one direction to the next does not change the allocation (`SingletReference.rows_equal`). Show it for the nucleon.
+- **The moments.** For p and n each quark has one third of each reading, proved from the state (`EqualParts.nucleon_share`). Open: that the inertia of a probe is such a reading, and the share of the s in Λ and Ω, which is written as a number.
 
 ## The test of a held record
 

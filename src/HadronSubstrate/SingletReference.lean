@@ -33,18 +33,27 @@ theorem cell_cost {α : Type*} [DecidableEq α] (r : α) :
 
 theorem D_pos : 0 < D := by simp [D_eq]
 
+/-- The step from one direction to the next goes through all four rows (`AvailabilityAudit.dir_cycle_transitive`). -/
+theorem rows_through (i j : Fin D) : ∃ k : ℕ, (finRotate D)^[k] i = j := E8Constants.AvailabilityAudit.dir_cycle_transitive i j
+
+/-- **One step from row to row is enough** to share alike. It is the step `AvailabilityAudit.dirTick` of the same grid. -/
+theorem rows_equal (f : Fin D → ℝ) (v : ℝ) (hsym : ∀ i, f (finRotate D i) = f i) (htot : ∑ i, f i = v) (i : Fin D) : f i = v / (D : ℝ) := by
+  have : Nonempty (Fin D) := ⟨i⟩
+  have := PersistenceMechanics.CapacityPartitioning.move_share (finRotate D) rows_through f v hsym htot i
+  rwa [Fintype.card_fin] at this
+
 /-- **The singlet reference share.** The colour record's one reference cell `r`, shared by the
 `D` colour rows and counted once, allocated with no row distinguished, leaves each row `1/D`;
 A's ledger (one row) carries it as the credit `Units.inverseD = −1/D`.
-The row allocation uses `PersistenceMechanics.CapacityPartitioning.symmetric_share`. -/
+The premise is only that the step from one direction to the next does not change the allocation (`rows_equal`). -/
 theorem singlet_reference_share (r : E8Constants.General.ReferenceCapacity.Grid) (f : Fin D → ℝ)
-    (hsym : ∀ σ : Equiv.Perm (Fin D), ∀ i, f (σ i) = f i)
+    (hsym : ∀ i, f (finRotate D i) = f i)
     (htot : ∑ i, f i = (ParticleConstants.Localization.unitEventCost).value
       ((univ : Finset (Fin D)).biUnion fun _ => {r}))
     (i : Fin D) : f i = 1 / (D : ℝ) ∧ -f i = inverseD := by
   rw [ParticleConstants.SectorMap.shared_once D D_pos ParticleConstants.Localization.unitEventCost r,
     cell_cost] at htot
-  have h := PersistenceMechanics.CapacityPartitioning.symmetric_share D_pos f 1 hsym htot i
+  have h := rows_equal f 1 hsym htot i
   exact ⟨h, by rw [h]; rfl⟩
 
 end HadronSubstrate.SingletReference

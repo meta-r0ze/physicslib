@@ -43,7 +43,7 @@ interface prices stay explicit in binding and boundary. -/
 theorem row_from_operations (n : Nucleon) {X : Type} [Fintype X]
     (B : Cycle X Owner 43) (t : Fin 43) (s : Bool × Bool → Fin 43)
     (f : Fin D → ℝ) (i : Fin D)
-    (hs : ∀ σ : Equiv.Perm (Fin D), ∀ j, f (σ j) = f j)
+    (hs : ∀ j, f (finRotate D j) = f j)
     (ht : ∑ j, f j = ∑ r, (referenceVisit t).workAt r)
     (gross : ∑ r, ((B.append (referenceVisit t)).append (independentCover s)).workAt r =
       hold n.toComposite) :

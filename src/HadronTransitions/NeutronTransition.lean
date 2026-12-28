@@ -27,8 +27,9 @@ the open channel is a coordinate of the whole with viable set `{0}`
 (`HadronTransitions.Particle.neutron_beta`) and weak (`HadronTransitions.ChannelClass.neutron_beta_weak`); its rate
 is `NeutronContinuum`'s.
 
-Open: the proton product as a composite of its own (here its whole's record), and the carry's
-weight (one channel, weight one).
+**Built** (`built`, `built_holds`): the neutron and the proton are here the two nucleons of `NucleonInterface.slotNucleon`, from the same u and d, each with the whole that its three slots induce. No record of a nucleon is an argument. The neutron holds up to each handoff. This does not make it decay: its whole persists in this model, since the open channel is not in the update of the slots.
+
+Open: that channel in the update of the whole, and the carry's weight (one channel, weight one).
 -/
 
 noncomputable section
@@ -77,5 +78,29 @@ theorem neutronTransition_holds {Q : Type*} [ProtocolReading Q] (q : Fin 3 → L
   · exact E8Action.Execution.RestExecution.restExecution_persists _
       (movingProtocol_coherent (leptons 1).ε (leptons 1).m _ (leptons 1).hε _ _ (leptons 1).hm)
       _ _ (hl 1)
+
+section
+open HadronAction.NucleonInterface
+variable (q : Quark → LightParams) (τ : ℝ) (hτ : 0 < τ) (cap reserve d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) (leptons : Fin 2 → LightParams)
+
+/-- **Neutron decay with both nucleons built** from the same u and d. -/
+def built (n : ℕ) : CompositeTransition ℝ UnitaryProtocol ParticleSubstrate.WallRestPhase.StreamBinding 3 (ZMod 3) 3 where
+  before := slotNucleon .neutron q τ hτ cap reserve d hd θ hθ
+  products := neutronProducts τ hτ (slotNucleon .proton q τ hτ cap reserve d hd θ hθ).whole leptons
+  handoff := n
+  carry := fun _ j => (neutronProducts τ hτ (slotNucleon .proton q τ hτ cap reserve d hd θ hθ).whole leptons j).start
+  carry_start := fun _ => rfl
+
+/-- **It holds**, for each handoff. The proton is a whole that its own three quarks induce. -/
+theorem built_holds (n : ℕ) (hπ : θ ≤ Real.pi) (hq : ∀ k, lightEnergy (q k).ε (q k).m * τ ≤ Real.pi) (hcap : (E8Substrate.E8Values.Delta : ℝ) ≤ cap + 3 * Real.pi) (hr : 0 ≤ reserve)
+    (hl : ∀ j, lightEnergy (leptons j).ε (leptons j).m * τ ≤ Real.pi) :
+    (built q τ hτ cap reserve d hd θ hθ leptons n).Holds ∧ (slotNucleon .proton q τ hτ cap reserve d hd θ hθ).Persists ∧ (slotNucleon .proton q τ hτ cap reserve d hd θ hθ).WholeLinked := by
+  obtain ⟨hp, hn⟩ := proton_neutron_persist_at_rest q τ hτ cap reserve d hd θ hθ hπ hq hcap hr
+  refine ⟨CompositeTransition.holds_of_persists _ hn fun j => ?_, hp, slot_linked .proton q τ hτ cap reserve d hd θ hθ⟩
+  fin_cases j
+  · exact RestProtocol.rest_record_persists d hd θ hθ hπ
+  · exact RestExecution.restExecution_persists _ (movingProtocol_coherent (leptons 0).ε (leptons 0).m _ (leptons 0).hε _ _ (leptons 0).hm) _ _ (hl 0)
+  · exact RestExecution.restExecution_persists _ (movingProtocol_coherent (leptons 1).ε (leptons 1).m _ (leptons 1).hε _ _ (leptons 1).hm) _ _ (hl 1)
+end
 
 end HadronTransitions.NeutronTransition

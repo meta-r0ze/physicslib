@@ -1,4 +1,5 @@
 import HadronSubstrate.AxialCount
+import HadronSubstrate.EqualParts
 import HadronSubstrate.CausalCone
 import HadronSubstrate.ChannelShares
 import HadronSubstrate.Composite

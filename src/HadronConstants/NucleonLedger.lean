@@ -82,7 +82,7 @@ theorem hold_eq_held {x : Composite} (hc : Closes x) (hl : lineParts x = 0)
   rw [ClosedHold.closed_hold_card shape]
 
 theorem reference_eq_share {x : Composite} (hc : Closes x) (r : E8Constants.General.ReferenceCapacity.Grid) (f : Fin D → ℝ)
-    (hsym : ∀ σ : Equiv.Perm (Fin D), ∀ i, f (σ i) = f i)
+    (hsym : ∀ i, f (finRotate D i) = f i)
     (htot : ∑ i, f i = (ParticleConstants.Localization.unitEventCost).value
       ((Finset.univ : Finset (Fin D)).biUnion fun _ => {r}))
     (i : Fin D) : reference x = -f i := by

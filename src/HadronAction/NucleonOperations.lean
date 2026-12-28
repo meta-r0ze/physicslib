@@ -50,13 +50,13 @@ def referenceVisit (t : Fin 43) : Cycle Unit Owner 43 :=
   ⟨fun _ => t, fun _ => .inr true, fun _ => 1, fun _ => zero_le_one⟩
 
 theorem reference_funding (t : Fin 43) (f : Fin D → ℝ)
-    (hs : ∀ σ : Equiv.Perm (Fin D), ∀ i, f (σ i) = f i) :
+    (hs : ∀ i, f (finRotate D i) = f i) :
     (∑ i, f i) = (∑ s, (referenceVisit t).workAt s) ↔
       ∀ i, -f i = Units.inverseD := by
   rw [Cycle.workAt_total, show (∑ x, (referenceVisit t).price x) = 1 by simp [referenceVisit]]
   constructor
   · intro h i
-    rw [CapacityPartitioning.symmetric_share SingletReference.D_pos f 1 hs h i]
+    rw [SingletReference.rows_equal f 1 hs h i]
     rfl
   · intro h
     have he (i : Fin D) : f i = 1 / (D : ℝ) := neg_injective (h i)

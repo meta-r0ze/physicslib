@@ -94,4 +94,5 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 ## The test of a held record
 
-- **The test of a held record.** `PersistenceMechanics.HeldRecord.Held` reads the state and the update alone. In `PionTransition`, `KaonTransition` and `NeutronTransition` a record is an argument and is not built. Build it, or say what is missing.
+- **The test of a held record.** In `PionTransition` and `KaonTransition` a record is an argument and is not built. For the neutron both nucleons are built (`NeutronTransition.built`), and `HadronAction.HeldNucleon` has them as held records.
+- **The open channel in the update.** In `NeutronTransition.built` the whole of the neutron persists, since its update does not have the channel to `p e ν̄`. Put it in: the state of the whole is then no longer held at one rate, and its loss is the rate of the decay.

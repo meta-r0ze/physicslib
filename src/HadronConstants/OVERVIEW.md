@@ -13,7 +13,7 @@ Open work is in [TODO](TODO.md); decays are in [HadronTransitions](../HadronTran
 | `NucleonLedger` | proposed rows sum to the nucleon ledgers; split-pricing identities; proposed Delta spin increment | primitive ownership, joint spin service and boundary/binding dynamics |
 | `MesonLines` | ceilings of mass phases, conditional binding fits, pi0 phase partition, π⁰ refresh row identity, π⁺/K⁺ interface line prices, kaon seven-line binding fits, K⁺ row-vs-charged-line bound | actual line modes, mass equalities and reservation ownership; timing of the nine returns and refresh-landing convention; shared-term recheck for the kaon content gap |
 | `SpinFlip` | algebra of the proposed signed pair-price spectrum | joint spin dynamics and environment dependence; absolute rests |
-| `MagneticShare` | magnetic operator counts; equal shares under explicit permutation symmetry; proposed core moments | probe-response operator, symmetry and effective inertia |
+| `MagneticShare` | magnetic operator counts; each quark of p and n has one third of each reading, from their state (`part_share`); proposed core moments | probe-response operator and effective inertia |
 | `SpinFlavorMasses` | positive mass differences against selected finals | a dynamical margin model |
 | `ColemanGlashow` | identities for supplied one-body plus pairwise accounts | these identities do not validate a universal pair mechanism |
 | `StrongDressing` | comparison-only interval bound for a supplied perturbative polynomial and explicit coefficient/input intervals | derivation of QCD coefficients from PM, certified physical running/threshold solution, common colour scale or model uncertainty bounds |

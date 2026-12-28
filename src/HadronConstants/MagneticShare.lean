@@ -1,7 +1,7 @@
 import HadronSubstrate.AxialCount
 import HadronSubstrate.Units
 import HadronConstants.CompositeMasses
-import PersistenceMechanics.CapacityPartitioning
+import HadronSubstrate.EqualParts
 
 /-!
 # Magnetic moments: each part read at its share of the whole
@@ -9,8 +9,8 @@ import PersistenceMechanics.CapacityPartitioning
 An external probe (a magnetic field) reaches a composite through its interface (Impedance
 Matching). The parts have no isolated mass reading (colour rows are read only as ratios, FC `ReadoutScale`). This alone
 does not determine a probe response or its effective inertia. The proposed reading assigns
-each part a share of the whole's mass. Capacity Partitioning with no part distinguished
-gives each of the three parts `M/3` (`part_share`, from `PersistenceMechanics.CapacityPartitioning.symmetric_share`).
+each part a share of the whole's mass, as a reading of one quark in the state of the whole. The state
+of a nucleon does not change if two quarks change places, so each of the three has `M/3` (`part_share`, from `HadronSubstrate.EqualParts`).
 
 * `magSigma`: the one-carrier magnetic operator `Q σ_z` (charge `2/3` for `u`, `−1/3` for `d`;
   carrier states as in `AxialCount`: `st = 2·spin + label`).
@@ -50,13 +50,10 @@ theorem magnetic_ratio :
     inner neutron (total magSigma neutron) / inner proton (total magSigma proton) = -2 / 3 := by
   rw [magnetic_counts.1, magnetic_counts.2]; norm_num
 
-/-- **Each part's share of the whole is `M/3`.** This applies
-`PersistenceMechanics.CapacityPartitioning.symmetric_share`. -/
-theorem part_share (f : Fin 3 → ℝ) (M : ℝ)
-    (hsym : ∀ σ : Equiv.Perm (Fin 3), ∀ i, f (σ i) = f i) (htot : ∑ i, f i = M) (i : Fin 3) :
-    f i = M / 3 := by
-  have h := PersistenceMechanics.CapacityPartitioning.symmetric_share (by norm_num) f M hsym htot i
-  simpa using h
+/-- **Each part's share of the nucleon is `M/3`**, if the share is a reading `O` of one quark in the state of the nucleon. That no quark gets more is proved from the state (`EqualParts.nucleon_share`). -/
+theorem part_share {v : Vec} (hv : v = proton ∨ v = neutron) (O : Fin 4 → Fin 4 → ℝ) (M : ℝ)
+    (htot : ∑ i, EqualParts.reading (fun x => (EqualParts.amplitude v x : ℝ)) O i = M) (i : Fin 3) :
+    EqualParts.reading (fun x => (EqualParts.amplitude v x : ℝ)) O i = M / 3 := EqualParts.nucleon_share hv O htot i
 
 /-- The core moment in nuclear magnetons: spin–flavor count times `m_p/(M/3)`. -/
 def coreMoment (count : ℚ) (M : ℝ) : ℝ := (count : ℝ) * (CompositeMasses.proton / (M / 3))

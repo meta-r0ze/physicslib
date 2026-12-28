@@ -22,7 +22,8 @@ A count is not a price. A register cardinality is not an occupation law.
 | `Units` | One line πΔ; cell budget α⁻¹ = line + upkeep (the node's other five pillar terms); the largest line phase per cycle; the reference share −1/D | That a record occupies the cell |
 | `StrangeCarrier` | Direction-register footprint σ and complement R_M − σ = 167; meson cell coefficient χ + σℓ (π: 2, K: 7) | The register's occupation |
 | `ChannelShares` | 14 type-preserving quark channels; unit and half-turn shares; the half-turn share equals the CKM s12 expression | The occupation and signed multiplicity in meson rests |
-| `SingletReference` | Equal 1/D reference share under a stated symmetry and total | Funding and execution (HadronAction TODO) |
+| `EqualParts` | If a change of places of the parts turns only the sign of the state, each reading of one part is the same for all (`same_reading`). So each quark of p and n has one third of it (`nucleon_share`) | The state of Λ |
+| `SingletReference` | Equal 1/D reference share, if the step from one direction to the next does not change the allocation (`rows_equal`) | Funding and execution (HadronAction TODO) |
 | `AxialCount`, `SpinFlavor` | Vector and axial spin-flavour counts and ratios; spin-flavour states and coefficients | The current and the joint spin record |
 | `ColourReturns` | With one axis exchange per payload, a q q̄ pair reaches all 9 colour states in one step; a common exchange keeps c = c′ and splits them 3 + 6 | Whether a held reading registers once per reachable landing |
 | `TollGovernor` | Emission boundary of χ·167 = 334 addresses with weight tollTerm; self-aliasing fraction σ/R_M; uniform χ/Δ per-slot credit | A duration floor and a feedback recurrence |

@@ -1,9 +1,9 @@
 # HadronTransfer — open work
 
-Scope is in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
+Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 [SCOPE](../../SCOPE.md#named-premises).
 
-- **Transfer between two nucleons.** Write the three transfer modes (conduction, promotion, jump)
-  for a record that leaves one nucleon and enters another, from `HadronAction.NucleonInterface`
-  and `ParticleTransfer`. Lead: the link is binding read as work that keeps the coarse labels
-  (`CompositeExecution.ofCoarse`). This is the input for PMAtoms N1.
+- **The size of one step.** `NucleonExchange.crossing` has the size `v` of a step, in which a nucleon gives off a pion, as an input. Derive it from the slots and the states of `HadronSubstrate.AxialCount`, with the spins and the momentum `k`.
+- **The neutral pion.** `NucleonExchange` has the charged pion. Add the `π⁰`, which keeps p and n in their places, and say what the three give together for a pair with the spins alike and opposite. This is the input for the nuclear spin term of PMAtoms.
+- **Which mode of transfer it is.** Conduction, promotion or jump (`PersistenceMechanics.InformationTransfer`). The state between holds one more record than the two nucleons for a time. Say if this is what promotion means there.
+- **Moving nucleons.** The nucleons stand still while the pion crosses. Let them take the momentum `k`.

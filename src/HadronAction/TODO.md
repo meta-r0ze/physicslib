@@ -50,7 +50,7 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 - **Nucleon items below (parked 2026-12-21, lessons rule).** They need the sub-visit
   operation word (SCOPE): the local operations inside one stationary mode visit
   (`NucleonGross.fractional_visit`, `owner_obstruction`). Work them after that object exists.
-- **Neutron content.** No count of ticks gives it (`JointRoutine.nucleon_ticks`, `RestTotal.nucleon_rest`), and electricity does not (`ElectricSplit`). The extra orientation costs `π`, not `2π`: the boundary step
+- **Neutron content.** No count of ticks gives it (`JointRoutine.nucleon_ticks`, `RestTotal.nucleon_rest`), electricity does not (`ElectricSplit`), and no price of the steps of the clock that counts there and back (`OddQuark.there_and_back`). The extra orientation costs `π`, not `2π`: the boundary step
   (`WallRestPhase.step`) reads position and direction and no spin, so both spin inputs share one phase
   (`ExchangePhase.spin_blind_phase`). Still open: which visit carries it, and the changed gross work or
   saving beyond the fixed cone that produces a net price.
@@ -106,11 +106,10 @@ These are services on the refresh; see ParticleSubstrate TODO "Registration step
 
 - `PionExecution.openPairBinding` and `KaonExecution.strangeExchangeBinding` take the numeric
   shares `unitShare` / `halfTurnShare` as couplings without a transitive group proof on the 14
-  quark channels. `NucleonOperations.reference_funding` relies on the full-permutation `hsym`
-  hypothesis for the four colour rows. `PionLink` (and `PionMaintenance`) use `unitShare`
+  quark channels. `PionLink` (and `PionMaintenance`) use `unitShare`
   as a mode coupling with no group premise. See `tools/premise_audit.md` §2; no values
   changed.
 
-## The test of a held record
+## The held nucleon
 
-- **The test of a held record.** `PersistenceMechanics.HeldRecord.Held` reads the state and the update alone. In `NucleonInterface` a record is an argument and is not built. Build it, or say what is missing.
+- **The strength of the exchange of colours.** `HeldNucleon` has the nucleon as one held record, with the exchange of colours at a strength `c` that is put in. The nucleon is held as a whole exactly if `c` is not zero (`needs_exchange`). Derive `c`. This is the same open number as the binding generator above, for colour in the place of spin.

@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Analysis.Complex.Basic
 
 /-!
@@ -19,6 +20,8 @@ import Mathlib.Analysis.Complex.Basic
 * **It asks for a coupling and not for unequal drives.** `UnitaryPillars.UnitaryProtocol` asks for both. A pair with equal drives can pass here and has no model there.
 
 **Held at one place, or moving?** `never_moves`: a state with one rate has the same weight at each index for all time. `shifted`: if the update is the same at each place, each shift of a held state is held at the same rate. **So a held state that is at one place does not move at all, and nothing in the update chooses its place.** What moves is a wave on many places. So for a record that can move, "held" can only be about its parts, and not about where it is.
+
+**Parts side by side** (`Held.left`, `Held.right`): the rates add, and a pair inside one part holds as before. So parts that only stand side by side make no pair between them.
 
 No substrate is assumed here.
 -/
@@ -102,5 +105,69 @@ theorem shifted {M : Matrix ι ι ℂ} {z : ℂ} {ψ : ι → ℂ} {s : ι → B
   · rw [go, h.turns]; rfl
   · rw [c, go] at k
     funext i; simpa using congrFun k (e.symm i)
+
+/-! ## Parts side by side -/
+
+section beside
+variable {κ : Type*} [Fintype κ] [DecidableEq κ]
+
+/-- Two updates side by side, as generators: each acts on its own part. -/
+def both (A : Matrix ι ι ℂ) (B : Matrix κ κ ℂ) : Matrix (ι × κ) (ι × κ) ℂ := kroneckerMap (· * ·) A 1 + kroneckerMap (· * ·) 1 B
+
+/-- The state of two parts, each with its own. -/
+def pair (ψ : ι → ℂ) (φ : κ → ℂ) : ι × κ → ℂ := fun x => ψ x.1 * φ x.2
+
+theorem both_pair (A : Matrix ι ι ℂ) (B : Matrix κ κ ℂ) (ψ : ι → ℂ) (φ : κ → ℂ) : both A B *ᵥ pair ψ φ = pair (A *ᵥ ψ) φ + pair ψ (B *ᵥ φ) := by
+  have one : kroneckerMap (· * ·) A (1 : Matrix κ κ ℂ) *ᵥ pair ψ φ = pair (A *ᵥ ψ) φ := by
+    funext ⟨i, k⟩
+    simp only [mulVec, dotProduct, pair, kroneckerMap_apply, Fintype.sum_prod_type, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [Finset.sum_eq_single k (fun l _ h => by simp [Matrix.one_apply_ne h.symm]) (by simp), Matrix.one_apply_eq]; ring
+  have two : kroneckerMap (· * ·) (1 : Matrix ι ι ℂ) B *ᵥ pair ψ φ = pair ψ (B *ᵥ φ) := by
+    funext ⟨i, k⟩
+    simp only [mulVec, dotProduct, pair, kroneckerMap_apply, Fintype.sum_prod_type]
+    rw [Finset.sum_eq_single i (fun l _ h => by simp [Matrix.one_apply_ne h.symm]) (by simp), Finset.mul_sum]
+    exact Finset.sum_congr rfl fun l _ => by rw [Matrix.one_apply_eq]; ring
+  rw [both, add_mulVec, one, two]
+
+omit [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] in
+theorem pair_zero {ψ : ι → ℂ} {φ : κ → ℂ} : pair ψ φ = 0 ↔ ψ = 0 ∨ φ = 0 := by
+  constructor
+  · intro h
+    by_contra n
+    obtain ⟨a, b⟩ := not_or.1 n
+    obtain ⟨i, hi⟩ := Function.ne_iff.1 a
+    obtain ⟨k, hk⟩ := Function.ne_iff.1 b
+    exact mul_ne_zero hi hk (congrFun h (i, k))
+  · rintro (h | h) <;> funext x <;> simp [pair, h]
+
+/-- **A held record next to a part that turns at one rate is held**, by the same pair. The rates add. -/
+theorem Held.left {A : Matrix ι ι ℂ} {B : Matrix κ κ ℂ} {y z : ℂ} {ψ : ι → ℂ} {φ : κ → ℂ} {s : ι → Bool} (h : Held A y ψ s) (there : φ ≠ 0) (turns : B *ᵥ φ = z • φ) :
+    Held (both A B) (y + z) (pair ψ φ) (fun x => s x.1) where
+  there := fun e => (pair_zero.1 e).elim h.there there
+  turns := by rw [both_pair, h.turns, turns]; funext x; simp [pair]; ring
+  joined := fun e => by
+    have c : cut (fun x : ι × κ => s x.1) (pair ψ φ) = pair (cut s ψ) φ := by funext x; simp only [cut, pair]; split_ifs <;> simp
+    rw [c, both_pair, turns] at e
+    refine (pair_zero.1 (?_ : pair (A *ᵥ cut s ψ - y • cut s ψ) φ = 0)).elim (fun k => h.joined (sub_eq_zero.1 k)) there
+    funext x
+    have := congrFun e x
+    simp only [pair, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at this ⊢
+    linear_combination this
+
+/-- The same for the second part. -/
+theorem Held.right {A : Matrix ι ι ℂ} {B : Matrix κ κ ℂ} {y z : ℂ} {ψ : ι → ℂ} {φ : κ → ℂ} {s : κ → Bool} (h : Held B z φ s) (there : ψ ≠ 0) (turns : A *ᵥ ψ = y • ψ) :
+    Held (both A B) (y + z) (pair ψ φ) (fun x => s x.2) where
+  there := fun e => (pair_zero.1 e).elim there h.there
+  turns := by rw [both_pair, h.turns, turns]; funext x; simp [pair]; ring
+  joined := fun e => by
+    have c : cut (fun x : ι × κ => s x.2) (pair ψ φ) = pair ψ (cut s φ) := by funext x; simp only [cut, pair]; split_ifs <;> simp
+    rw [c, both_pair, turns] at e
+    refine (pair_zero.1 (?_ : pair ψ (B *ᵥ cut s φ - z • cut s φ) = 0)).elim there fun k => h.joined (sub_eq_zero.1 k)
+    funext x
+    have := congrFun e x
+    simp only [pair, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at this ⊢
+    linear_combination this
+end beside
 
 end PersistenceMechanics.HeldRecord

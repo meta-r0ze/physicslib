@@ -47,6 +47,17 @@ theorem symmetric_share {N : ℕ} (hN : 0 < N) (f : Fin N → ℝ) (v : ℝ)
   rw [eq_div_iff (by exact_mod_cast hN.ne')]
   linear_combination -hsum
 
+/-- **One move is enough.** If one move that goes through all rows does not change the allocation, each row gets the same. So the full group is not needed. -/
+theorem move_share {ι : Type*} [Fintype ι] [Nonempty ι] (next : ι → ι) (through : ∀ i j, ∃ k : ℕ, next^[k] i = j) (f : ι → ℝ) (v : ℝ)
+    (same : ∀ i, f (next i) = f i) (htot : ∑ i, f i = v) (i : ι) : f i = v / Fintype.card ι := by
+  have it : ∀ (k : ℕ) (j : ι), f (next^[k] j) = f j := fun k => by
+    induction k with
+    | zero => exact fun j => rfl
+    | succ k ih => exact fun j => by rw [Function.iterate_succ_apply, ih, same]
+  have hall : ∀ j, f j = f i := fun j => by obtain ⟨k, rfl⟩ := through i j; exact it k i
+  rw [Finset.sum_congr rfl fun j _ => hall j, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at htot
+  rw [eq_div_iff (by exact_mod_cast Fintype.card_ne_zero), mul_comm]; exact htot
+
 /-- One unit shared without a distinguished row gives each row `1/N`. -/
 theorem symmetric_share_unit {N : ℕ} (hN : 0 < N) (f : Fin N → ℝ)
     (hsym : ∀ σ : Equiv.Perm (Fin N), ∀ i, f (σ i) = f i)
