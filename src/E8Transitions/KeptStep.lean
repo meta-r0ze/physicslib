@@ -16,7 +16,7 @@ import E8Transitions.LinkShift
 * The phase is weaker. `kept_slot`: a rule that repeats after `m` ticks keeps the phase for each tick up to whole parts `2π/m`, and not up to whole turns. For `m = 43` this part is `2π` events (`slot_events`). `kept_light`: **if the change is less than `6` events, the phase is kept.** So for electrons and for light the pattern does nothing.
 * The laws of light (`TickLight`) and matter (`ForwardStep`) do not read the clock. For them `kept_turn` holds as it is.
 
-So what is left open is an event of heavy records that reads the clock. It could give `2π` events of phase to the clock or take them from it.
+An event of heavy records that reads the clock could give `2π` events of phase to the clock or take them from it. **A step with a kept bill has no such event.** `no_slot`: the common tick moves the place in the refresh by one. A bill that is kept does not change with this tick, so it is the same bill at each place of the refresh, and reads none of them. The silent step of `RootHop` is of this kind. Then the phase is kept in full, for heavy records too (`E8Action.OnePulse.no_whole_turn`).
 
 **From momentum to steps.** `weight`: the momentum of a slow record is `3 tan μ` times its speed, with `μ` its rest phase (`ForwardStep.pair`). So the kept sum is that of the steps, each with the weight `tan μ`. But the kept phase is the sum of the `μ`. **The two weights are not the same number.**
 * `rate_ratio`: an event that changes the sum of the weights from `M` to `M'` at each place changes the rate to `H' = H · M / M'`.
@@ -32,7 +32,7 @@ So what is left open is an event of heavy records that reads the clock. It could
 
 So **a sky of records with small rest phases does not speed up.** A push of a size that matters needs records whose rest phase is near one radian for each tick, and that turn into lighter ones everywhere at the same time.
 
-**Premises:** the rule of an event is the same at each place. It is the same at each tick, or it reads the clock and its records are light. Records are slow, so their speed is used to the first order and their phase is the rest phase. The rest phase is below a quarter turn. That an event does not change a total by a whole turn is `kept_small` for small phases only. For a node that is a single tick and not a record, a rule can still be the same everywhere and change its steps (`Reproduction.more_nodes_obey`).
+**Premises:** the rule of an event is the same at each place. It is the same at each tick (which follows for a step with a kept bill, `no_slot`), or it reads the clock and its records are light. Records are slow, so their speed is used to the first order and their phase is the rest phase. The rest phase is below a quarter turn. That an event does not change a total by a whole turn is `kept_small` for small phases only. For a node that is a single tick and not a record, a rule can still be the same everywhere and change its steps (`Reproduction.more_nodes_obey`).
 -/
 
 noncomputable section
@@ -82,6 +82,34 @@ theorem kept_slot {S : Type*} {m : ℕ} (hm : 0 < m) {P : S → ℝ} {M : S → 
   obtain ⟨z, hz⟩ := kept_turn h hM
   have m0 : (m : ℝ) ≠ 0 := by exact_mod_cast hm.ne'
   exact ⟨z, by field_simp; linarith⟩
+
+/-- The common tick: the place in the refresh goes on by one, and nothing else changes. -/
+def tick (m : ℕ) (S : Type*) [DecidableEq S] : Matrix (ZMod m × S) (ZMod m × S) ℂ := Matrix.of fun p q => if p.1 = q.1 + 1 ∧ p.2 = q.2 then 1 else 0
+
+/-- A bill that may read the place in the refresh. -/
+def reads {m : ℕ} {S : Type*} (H : ZMod m → Matrix S S ℂ) : Matrix (ZMod m × S) (ZMod m × S) ℂ := Matrix.of fun p q => if p.1 = q.1 then H p.1 p.2 q.2 else 0
+
+/-- **A bill that the common tick keeps reads no place in the refresh.** -/
+theorem no_slot {m : ℕ} [NeZero m] {S : Type*} [Fintype S] [DecidableEq S] {H : ZMod m → Matrix S S ℂ} (kept : tick m S * reads H = reads H * tick m S) (c : ZMod m) : H c = H 0 := by
+  have next : ∀ c, H (c + 1) = H c := fun c => by
+    ext s t
+    have e := congrFun (congrFun kept (c + 1, s)) (c, t)
+    rw [Matrix.mul_apply, Matrix.mul_apply, Fintype.sum_eq_single (c, s), Fintype.sum_eq_single (c + 1, t)] at e
+    · simpa [tick, reads] using e.symm
+    · rintro ⟨d, u⟩ h
+      by_cases k : d = c + 1 ∧ u = t
+      · exact absurd (by rw [k.1, k.2]) h
+      · simp [tick, k]
+    · rintro ⟨d, u⟩ h
+      by_cases k : d = c ∧ u = s
+      · exact absurd (by rw [k.1, k.2]) h
+      · have : tick m S (c + 1, s) (d, u) = 0 := ite_eq_right fun j => k ⟨(add_right_cancel j.1).symm, j.2.symm⟩
+        rw [this, zero_mul]
+  have all : ∀ n : ℕ, H n = H 0 := fun n => by
+    induction n with
+    | zero => simp
+    | succ n ih => rw [Nat.cast_succ, next, ih]
+  simpa using all c.val
 
 /-- **The part is `2π` events**, more than six. -/
 theorem slot_events : E8Substrate.OccupancyCost.massEvents (2 * Real.pi / E8Substrate.E8Values.Delta) = 2 * Real.pi ∧ 6 < 2 * Real.pi := by

@@ -196,93 +196,81 @@ theorem once {E v v' : ℝ → ℝ} {G G' : ℝ → ℂ} {a b : ℝ} (rise : ∀
   simp only [zero_div, zero_mul, sub_zero, zero_sub] at parts
   exact neg_injective parts
 
-/-- **The amplitude falls off as the square of the time**, for a packet that is smooth and has no waves that stand still. -/
-theorem thin_twice {E v : ℝ → ℝ} {G : ℝ → ℂ} {a b : ℝ} (rise : ∀ q, HasDerivAt E (v q) q) (vs : ContDiff ℝ 2 v) (hab : a ≤ b) (up : ∀ q ∈ Set.Icc a b, 0 < v q) (Gs : ContDiff ℝ 2 G)
-    (ga : G a = 0) (gb : G b = 0) (ga' : deriv G a = 0) (gb' : deriv G b = 0) : ∃ C : ℝ, ∀ t : ℝ, 1 ≤ t → ‖wave E a b G t‖ ≤ C / t ^ 2 := by
-  have v1 : ContDiff ℝ 1 (deriv v) := ((contDiff_succ_iff_deriv (n := 1)).1 vs).2.2
-  have G1 : ContDiff ℝ 1 (deriv G) := ((contDiff_succ_iff_deriv (n := 1)).1 Gs).2.2
+/-- What two integrations by parts make of a packet. -/
+def twice (G G₁ G₂ : ℝ → ℂ) (v v₁ v₂ : ℝ → ℝ) (q : ℝ) : ℂ :=
+  next (next G G₁ v v₁) (fun q => (((G₂ q * v q + G₁ q * v₁ q) - (G₁ q * v₁ q + G q * v₂ q)) * (v q : ℂ) ^ 2 - (G₁ q * v q - G q * v₁ q) * (2 * (v q : ℂ) * v₁ q)) / ((v q : ℂ) ^ 2) ^ 2) v v₁ q
+
+/-- **Two factors of the time**, with the number written out. -/
+theorem thin_by {E v v₁ v₂ : ℝ → ℝ} {G G₁ G₂ : ℝ → ℂ} {a b : ℝ} (rise : ∀ q, HasDerivAt E (v q) q) (dv : ∀ q, HasDerivAt v (v₁ q) q) (ddv : ∀ q, HasDerivAt v₁ (v₂ q) q) (c₂ : Continuous v₂)
+    (dG : ∀ q, HasDerivAt G (G₁ q) q) (ddG : ∀ q, HasDerivAt G₁ (G₂ q) q) (C₂ : Continuous G₂) (hab : a ≤ b) (up : ∀ q ∈ Set.Icc a b, 0 < v q)
+    (ga : G a = 0) (gb : G b = 0) (ga' : G₁ a = 0) (gb' : G₁ b = 0) {t : ℝ} (ht : 1 ≤ t) : ‖wave E a b G t‖ ≤ (∫ q in a..b, ‖twice G G₁ G₂ v v₁ v₂ q‖) / t ^ 2 := by
   have v0 : ∀ q ∈ Set.uIcc a b, v q ≠ 0 := fun q hq => by rw [Set.uIcc_of_le hab] at hq; exact (up q hq).ne'
-  have dv : ∀ q, HasDerivAt v (deriv v q) q := fun q => (vs.differentiable two_ne_zero q).hasDerivAt
-  have dG : ∀ q, HasDerivAt G (deriv G q) q := fun q => (Gs.differentiable two_ne_zero q).hasDerivAt
-  have ddv : ∀ q, HasDerivAt (deriv v) (deriv (deriv v) q) q := fun q => (v1.differentiable one_ne_zero q).hasDerivAt
-  have ddG : ∀ q, HasDerivAt (deriv G) (deriv (deriv G) q) q := fun q => (G1.differentiable one_ne_zero q).hasDerivAt
-  let u := next G (deriv G) v (deriv v)
-  let top : ℝ → ℂ := fun q => deriv G q * v q - G q * deriv v q
-  let top' : ℝ → ℂ := fun q => (deriv (deriv G) q * v q + deriv G q * deriv v q) - (deriv G q * deriv v q + G q * deriv (deriv v) q)
-  let bot : ℝ → ℂ := fun q => (v q : ℂ) ^ 2
-  let bot' : ℝ → ℂ := fun q => 2 * (v q : ℂ) * deriv v q
-  have dtop : ∀ q, HasDerivAt top (top' q) q := fun q => ((ddG q).mul (dv q).ofReal_comp).sub ((dG q).mul (ddv q).ofReal_comp)
-  have dbot : ∀ q, HasDerivAt bot (bot' q) q := fun q => ((dv q).ofReal_comp.pow 2).congr_deriv (by simp [bot'])
-  have b0 : ∀ q ∈ Set.uIcc a b, bot q ≠ 0 := fun q hq => pow_ne_zero 2 (by exact_mod_cast v0 q hq)
-  let u' : ℝ → ℂ := fun q => (top' q * bot q - top q * bot' q) / bot q ^ 2
-  have du : ∀ q ∈ Set.uIcc a b, HasDerivAt u (u' q) q := fun q hq => (dtop q).div (dbot q) (b0 q hq)
-  have c1 := vs.continuous
-  have c2 := v1.continuous
-  have c3 := v1.continuous_deriv le_rfl
-  have c4 := Gs.continuous
-  have c5 := G1.continuous
-  have c6 := G1.continuous_deriv le_rfl
-  have cu : ContinuousOn u' (Set.uIcc a b) := by
-    refine ContinuousOn.div (Continuous.continuousOn ?_) (Continuous.continuousOn ?_) fun q hq => pow_ne_zero 2 (b0 q hq)
-    · simp only [top, top', bot, bot']; fun_prop
-    · simp only [bot]; fun_prop
-  refine ⟨∫ q in a..b, ‖next u u' v (deriv v) q‖, fun t ht => ?_⟩
-  have o1 := once (G' := deriv G) rise (fun q _ => dv q) c2.continuousOn c1 (fun q _ => dG q) c5.continuousOn v0 ga gb t
-  have o2 := once (G := u) rise (fun q _ => dv q) c2.continuousOn c1 du cu v0 (by simp [u, next, ga, ga']) (by simp [u, next, gb, gb']) t
-  have both : (t * Complex.I) * ((t * Complex.I) * wave E a b G t) = wave E a b (next u u' v (deriv v)) t := by rw [o1]; exact o2
-  have size := wave_le E hab (next u u' v (deriv v)) t
+  have b0 : ∀ q ∈ Set.uIcc a b, (v q : ℂ) ^ 2 ≠ 0 := fun q hq => pow_ne_zero 2 (by exact_mod_cast v0 q hq)
+  have c0 : Continuous v := continuous_iff_continuousAt.2 fun q => (dv q).continuousAt
+  have c1 : Continuous v₁ := continuous_iff_continuousAt.2 fun q => (ddv q).continuousAt
+  have C0 : Continuous G := continuous_iff_continuousAt.2 fun q => (dG q).continuousAt
+  have C1 : Continuous G₁ := continuous_iff_continuousAt.2 fun q => (ddG q).continuousAt
+  have dbot : ∀ q, HasDerivAt (fun q => (v q : ℂ) ^ 2) (2 * (v q : ℂ) * v₁ q) q := fun q => ((dv q).ofReal_comp.pow 2).congr_deriv (by simp)
+  have dtop : ∀ q, HasDerivAt (fun q => G₁ q * v q - G q * v₁ q) ((G₂ q * v q + G₁ q * v₁ q) - (G₁ q * v₁ q + G q * v₂ q)) q := fun q => ((ddG q).mul (dv q).ofReal_comp).sub ((dG q).mul (ddv q).ofReal_comp)
+  have du : ∀ q ∈ Set.uIcc a b, HasDerivAt (next G G₁ v v₁) (_ / ((v q : ℂ) ^ 2) ^ 2) q := fun q hq => (dtop q).div (dbot q) (b0 q hq)
+  have o1 := once (G' := G₁) rise (fun q _ => dv q) c1.continuousOn c0 (fun q _ => dG q) C1.continuousOn v0 ga gb t
+  have o2 := once rise (fun q _ => dv q) c1.continuousOn c0 du (ContinuousOn.div (Continuous.continuousOn (by fun_prop)) (Continuous.continuousOn (by fun_prop)) fun q hq => pow_ne_zero 2 (b0 q hq)) v0
+    (by simp [next, ga, ga']) (by simp [next, gb, gb']) t
+  have both : (t * Complex.I) * ((t * Complex.I) * wave E a b G t) = wave E a b (twice G G₁ G₂ v v₁ v₂) t := by rw [o1]; exact o2
+  have size := wave_le E hab (twice G G₁ G₂ v v₁ v₂) t
   have t0 : 0 < t := by linarith
   rw [← both, norm_mul, norm_mul (_ * _), norm_mul (t : ℂ) Complex.I, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_of_nonneg t0.le] at size
   rw [le_div_iff₀ (by positivity)]
   have : t * (t * ‖wave E a b G t‖) = ‖wave E a b G t‖ * t ^ 2 := by ring
   linarith
 
+/-- **The amplitude falls off as the square of the time**, for a packet that is smooth and has no waves that stand still. -/
+theorem thin_twice {E v : ℝ → ℝ} {G : ℝ → ℂ} {a b : ℝ} (rise : ∀ q, HasDerivAt E (v q) q) (vs : ContDiff ℝ 2 v) (hab : a ≤ b) (up : ∀ q ∈ Set.Icc a b, 0 < v q) (Gs : ContDiff ℝ 2 G)
+    (ga : G a = 0) (gb : G b = 0) (ga' : deriv G a = 0) (gb' : deriv G b = 0) : ∃ C : ℝ, ∀ t : ℝ, 1 ≤ t → ‖wave E a b G t‖ ≤ C / t ^ 2 := by
+  have v1 : ContDiff ℝ 1 (deriv v) := ((contDiff_succ_iff_deriv (n := 1)).1 vs).2.2
+  have G1 : ContDiff ℝ 1 (deriv G) := ((contDiff_succ_iff_deriv (n := 1)).1 Gs).2.2
+  exact ⟨_, fun t ht => thin_by rise (fun q => (vs.differentiable two_ne_zero q).hasDerivAt) (fun q => (v1.differentiable one_ne_zero q).hasDerivAt) (v1.continuous_deriv le_rfl)
+    (fun q => (Gs.differentiable two_ne_zero q).hasDerivAt) (fun q => (G1.differentiable one_ne_zero q).hasDerivAt) (G1.continuous_deriv le_rfl) hab up ga gb ga' gb' ht⟩
 
 section Pair
-variable (lo hi : ℝ)
+-- What the pair can be: any compact set `X` of momenta (and of kinds), with a measure.
+variable {X : Type*} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsFiniteMeasure μ]
 
-/-- The momenta of the pair, and its states. -/
-abbrev Band := Set.Icc lo hi
-def evenly : Measure (Band lo hi) := Measure.comap Subtype.val volume
+abbrev Pair := Lp ℂ 2 μ
 
-instance : IsFiniteMeasure (evenly lo hi) := ⟨by
-  rw [evenly, (MeasurableEmbedding.subtype_coe measurableSet_Icc).comap_apply, Set.image_univ, Subtype.range_coe, Real.volume_Icc]
-  exact ENNReal.ofReal_lt_top⟩
+variable {μ}
 
-abbrev Pair := Lp (α := Band lo hi) ℂ 2 (evenly lo hi)
-
-variable {lo hi}
-
+variable (μ) in
 /-- What acts at each momentum by itself. -/
-def each : C(Band lo hi, ℂ) →L[ℂ] (Pair lo hi →L[ℂ] Pair lo hi) :=
-  (ContinuousLinearMap.mul ℂ ℂ).holderL (evenly lo hi) ⊤ 2 2 ∘L ContinuousMap.toLp ⊤ (evenly lo hi) ℂ
+def each : C(X, ℂ) →L[ℂ] (Pair μ →L[ℂ] Pair μ) :=
+  (ContinuousLinearMap.mul ℂ ℂ).holderL μ ⊤ 2 2 ∘L ContinuousMap.toLp ⊤ μ ℂ
 
-theorem each_apply (f : C(Band lo hi, ℂ)) (ξ : Pair lo hi) : each f ξ =ᵐ[evenly lo hi] fun q => f q * ξ q := by
-  have a := (ContinuousLinearMap.mul ℂ ℂ).coeFn_holder (r := 2) (ContinuousMap.toLp ⊤ (evenly lo hi) ℂ f) ξ
-  have b := ContinuousMap.coeFn_toLp (p := ⊤) (𝕜 := ℂ) (evenly lo hi) f
+theorem each_apply (f : C(X, ℂ)) (ξ : Pair μ) : each μ f ξ =ᵐ[μ] fun q => f q * ξ q := by
+  have a := (ContinuousLinearMap.mul ℂ ℂ).coeFn_holder (r := 2) (ContinuousMap.toLp ⊤ μ ℂ f) ξ
+  have b := ContinuousMap.coeFn_toLp (p := ⊤) (𝕜 := ℂ) μ f
   filter_upwards [a, b] with q h1 h2
   exact h1.trans (by rw [h2]; rfl)
 
-theorem each_one : each (1 : C(Band lo hi, ℂ)) = 1 := by
+theorem each_one : each μ (1 : C(X, ℂ)) = 1 := by
   ext1 ξ; refine Lp.ext ((each_apply _ _).trans (.of_forall fun q => by simp))
 
-theorem each_mul (f g : C(Band lo hi, ℂ)) : each (f * g) = each f * each g := by
+theorem each_mul (f g : C(X, ℂ)) : each μ (f * g) = each μ f * each μ g := by
   ext1 ξ; refine Lp.ext ?_
-  filter_upwards [each_apply (f * g) ξ, each_apply f (each g ξ), each_apply g ξ] with q h1 h2 h3
+  filter_upwards [each_apply (f * g) ξ, each_apply f (each μ g ξ), each_apply g ξ] with q h1 h2 h3
   rw [h1, mul_apply_eq_comp, h2, h3, ContinuousMap.mul_apply, mul_assoc]
 
 /-- As a map of rings. -/
-def eachHom : C(Band lo hi, ℂ) →+* (Pair lo hi →L[ℂ] Pair lo hi) where
-  toFun := each
+def eachHom : C(X, ℂ) →+* (Pair μ →L[ℂ] Pair μ) where
+  toFun := each μ
   map_one' := each_one
   map_mul' := each_mul
   map_zero' := map_zero _
   map_add' := map_add _
 
-theorem each_adjoint (f : C(Band lo hi, ℂ)) (real : ∀ q, star (f q) = f q) : IsSelfAdjoint (each f) := by
+theorem each_adjoint (f : C(X, ℂ)) (real : ∀ q, star (f q) = f q) : IsSelfAdjoint (each μ f) := by
   rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric]
   intro ξ η
-  change inner ℂ (each f ξ) η = inner ℂ ξ (each f η)
+  change inner ℂ (each μ f ξ) η = inner ℂ ξ (each μ f η)
   rw [L2.inner_def, L2.inner_def]
   refine integral_congr_ae ?_
   filter_upwards [each_apply f ξ, each_apply f η] with q h1 h2
@@ -290,62 +278,66 @@ theorem each_adjoint (f : C(Band lo hi, ℂ)) (real : ∀ q, star (f q) = f q) :
   rw [h1, h2]; simp only [RCLike.inner_apply, map_mul, r]; ring
 
 /-- **The free pulse turns each momentum at its own rate.** -/
-theorem turn_each (f : C(Band lo hi, ℂ)) (t : ℝ) : turn (each f) t = each (NormedSpace.exp (t • ((-Complex.I) • f))) := by
-  have e : t • ((-Complex.I) • each f) = eachHom (t • ((-Complex.I) • f)) := by
-    change _ = each _
+theorem turn_each (f : C(X, ℂ)) (t : ℝ) : turn (each μ f) t = each μ (NormedSpace.exp (t • ((-Complex.I) • f))) := by
+  have e : t • ((-Complex.I) • each μ f) = eachHom (t • ((-Complex.I) • f)) := by
+    change _ = each μ _
     rw [← map_smul]
-    exact ((each.restrictScalars ℝ).map_smul t ((-Complex.I) • f)).symm
-  let _ : NormedAlgebra ℚ (Pair lo hi →L[ℂ] Pair lo hi) := NormedAlgebra.restrictScalars ℚ ℂ _
-  let _ : NormedAlgebra ℚ C(Band lo hi, ℂ) := NormedAlgebra.restrictScalars ℚ ℂ _
-  exact (congrArg NormedSpace.exp e).trans (NormedSpace.map_exp (eachHom (lo := lo) (hi := hi)) each.continuous _).symm
+    exact (((each μ).restrictScalars ℝ).map_smul t ((-Complex.I) • f)).symm
+  let _ : NormedAlgebra ℚ (Pair μ →L[ℂ] Pair μ) := NormedAlgebra.restrictScalars ℚ ℂ _
+  let _ : NormedAlgebra ℚ C(X, ℂ) := NormedAlgebra.restrictScalars ℚ ℂ _
+  exact (congrArg NormedSpace.exp e).trans (NormedSpace.map_exp (eachHom (μ := μ)) (each μ).continuous _).symm
 
-theorem exp_at (f : C(Band lo hi, ℂ)) (q : Band lo hi) : NormedSpace.exp f q = Complex.exp (f q) := by
-  let _ : NormedAlgebra ℚ C(Band lo hi, ℂ) := NormedAlgebra.restrictScalars ℚ ℂ _
+omit [MeasurableSpace X] [BorelSpace X] in
+theorem exp_at (f : C(X, ℂ)) (q : X) : NormedSpace.exp f q = Complex.exp (f q) := by
+  let _ : NormedAlgebra ℚ C(X, ℂ) := NormedAlgebra.restrictScalars ℚ ℂ _
   have := NormedSpace.map_exp (ContinuousMap.evalAlgHom ℂ ℂ q) (continuous_eval_const q) f
   rw [Complex.exp_eq_exp_ℂ]; exact this
 
 /-- A continuous packet as a state of the pair. -/
-def packet (g : C(Band lo hi, ℂ)) : Pair lo hi := ContinuousMap.toLp 2 (evenly lo hi) ℂ g
+def packet (g : C(X, ℂ)) : Pair μ := ContinuousMap.toLp 2 μ ℂ g
 
 /-- **The free path of a packet**: each momentum turns at its rate. -/
-theorem free_path (E : C(Band lo hi, ℂ)) (g : C(Band lo hi, ℂ)) (t : ℝ) : turn (each E) t (packet g) =ᵐ[evenly lo hi] fun q => Complex.exp (-(t * E q) * Complex.I) * g q := by
+theorem free_path (E : C(X, ℂ)) (g : C(X, ℂ)) (t : ℝ) : turn (each μ E) t (packet g) =ᵐ[μ] fun q => Complex.exp (-(t * E q) * Complex.I) * g q := by
   rw [turn_each]
-  filter_upwards [each_apply (NormedSpace.exp (t • ((-Complex.I) • E))) (packet g), ContinuousMap.coeFn_toLp (p := 2) (𝕜 := ℂ) (evenly lo hi) g] with q h1 h2
+  filter_upwards [each_apply (NormedSpace.exp (t • ((-Complex.I) • E))) (packet g), ContinuousMap.coeFn_toLp (p := 2) (𝕜 := ℂ) μ g] with q h1 h2
   rw [h1, packet, h2, exp_at]
   congr 2
   simp; ring
 
-variable (lo hi) in
+variable (μ) in
 /-- The world: the two waves of light in one wave of their own, or the pair with any momentum. -/
-abbrev World := WithLp 2 (ℂ × Pair lo hi)
+abbrev World := WithLp 2 (ℂ × Pair μ)
 
-def pack (A : ℂ × Pair lo hi →L[ℂ] ℂ × Pair lo hi) : World lo hi →L[ℂ] World lo hi :=
-  (WithLp.prodContinuousLinearEquiv 2 ℂ ℂ (Pair lo hi)).symm.toContinuousLinearMap ∘L A ∘L (WithLp.prodContinuousLinearEquiv 2 ℂ ℂ (Pair lo hi)).toContinuousLinearMap
+def pack (A : ℂ × Pair μ →L[ℂ] ℂ × Pair μ) : World μ →L[ℂ] World μ :=
+  (WithLp.prodContinuousLinearEquiv 2 ℂ ℂ (Pair μ)).symm.toContinuousLinearMap ∘L A ∘L (WithLp.prodContinuousLinearEquiv 2 ℂ ℂ (Pair μ)).toContinuousLinearMap
 
+variable (μ) in
 /-- The bill with no meeting: light has `ε`, and each momentum of the pair its own rate. -/
-def alone (ε : ℝ) (E : C(Band lo hi, ℂ)) : World lo hi →L[ℂ] World lo hi :=
-  pack (((ε : ℂ) • ContinuousLinearMap.fst ℂ ℂ (Pair lo hi)).prod (each E ∘L ContinuousLinearMap.snd ℂ ℂ (Pair lo hi)))
+def alone (ε : ℝ) (E : C(X, ℂ)) : World μ →L[ℂ] World μ :=
+  pack (((ε : ℂ) • ContinuousLinearMap.fst ℂ ℂ (Pair μ)).prod (each μ E ∘L ContinuousLinearMap.snd ℂ ℂ (Pair μ)))
 
 /-- The meeting: light goes over to the pair with the amplitude `h` at each momentum, and back. -/
-def meet (h : Pair lo hi) : World lo hi →L[ℂ] World lo hi :=
-  pack ((innerSL ℂ h ∘L ContinuousLinearMap.snd ℂ ℂ (Pair lo hi)).prod ((ContinuousLinearMap.fst ℂ ℂ (Pair lo hi)).smulRight h))
+def meet (h : Pair μ) : World μ →L[ℂ] World μ :=
+  pack ((innerSL ℂ h ∘L ContinuousLinearMap.snd ℂ ℂ (Pair μ)).prod ((ContinuousLinearMap.fst ℂ ℂ (Pair μ)).smulRight h))
 
-theorem alone_apply (ε : ℝ) (E : C(Band lo hi, ℂ)) (x : World lo hi) : alone ε E x = WithLp.toLp 2 ((ε : ℂ) * x.fst, each E x.snd) := rfl
-theorem meet_apply (h : Pair lo hi) (x : World lo hi) : meet h x = WithLp.toLp 2 (inner ℂ h x.snd, x.fst • h) := rfl
+theorem alone_apply (ε : ℝ) (E : C(X, ℂ)) (x : World μ) : alone μ ε E x = WithLp.toLp 2 ((ε : ℂ) * x.fst, each μ E x.snd) := rfl
+omit [TopologicalSpace X] [CompactSpace X] [BorelSpace X] [IsFiniteMeasure μ] in
+theorem meet_apply (h : Pair μ) (x : World μ) : meet h x = WithLp.toLp 2 (inner ℂ h x.snd, x.fst • h) := rfl
 
-theorem alone_adjoint (ε : ℝ) (E : C(Band lo hi, ℂ)) (real : ∀ q, star (E q) = E q) : IsSelfAdjoint (alone ε E) := by
+theorem alone_adjoint (ε : ℝ) (E : C(X, ℂ)) (real : ∀ q, star (E q) = E q) : IsSelfAdjoint (alone μ ε E) := by
   rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric]
   intro x y
-  change inner ℂ (alone ε E x) y = inner ℂ x (alone ε E y)
+  change inner ℂ (alone μ ε E x) y = inner ℂ x (alone μ ε E y)
   have m := (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.1 (each_adjoint E real)) x.snd y.snd
-  change inner ℂ (each E x.snd) y.snd = inner ℂ x.snd (each E y.snd) at m
+  change inner ℂ (each μ E x.snd) y.snd = inner ℂ x.snd (each μ E y.snd) at m
   rw [alone_apply, alone_apply, WithLp.prod_inner_apply, WithLp.prod_inner_apply]
   refine congrArg₂ (· + ·) ?_ m
   simp only [RCLike.inner_apply, map_mul]
   change y.fst * ((starRingEnd ℂ) (ε : ℂ) * (starRingEnd ℂ) x.fst) = (ε : ℂ) * y.fst * (starRingEnd ℂ) x.fst
   rw [Complex.conj_ofReal]; ring
 
-theorem meet_adjoint (h : Pair lo hi) : IsSelfAdjoint (meet h) := by
+omit [TopologicalSpace X] [CompactSpace X] [BorelSpace X] [IsFiniteMeasure μ] in
+theorem meet_adjoint (h : Pair μ) : IsSelfAdjoint (meet h) := by
   rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric]
   intro x y
   change inner ℂ (meet h x) y = inner ℂ x (meet h y)
@@ -355,15 +347,58 @@ theorem meet_adjoint (h : Pair lo hi) : IsSelfAdjoint (meet h) := by
   simp only [RCLike.inner_apply]; ring
 
 /-- The state with light only, and the free path of a pair. -/
-def light : World lo hi := WithLp.toLp 2 (1, 0)
-def out (E g : C(Band lo hi, ℂ)) (t : ℝ) : World lo hi := WithLp.toLp 2 (0, turn (each E) t (packet g))
+def light : World μ := WithLp.toLp 2 (1, 0)
+def out (E g : C(X, ℂ)) (t : ℝ) : World μ := WithLp.toLp 2 (0, turn (each μ E) t (packet g))
 
-theorem out_deriv (ε : ℝ) (E g : C(Band lo hi, ℂ)) (t : ℝ) : HasDerivAt (out E g) ((-Complex.I) • alone ε E (out E g t)) t := by
-  let j : Pair lo hi →L[ℂ] World lo hi := (WithLp.prodContinuousLinearEquiv 2 ℂ ℂ (Pair lo hi)).symm.toContinuousLinearMap ∘L ContinuousLinearMap.inr ℂ ℂ (Pair lo hi)
-  have d := (j.restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt t (path_deriv (each E) (packet g) t)
+theorem out_deriv (ε : ℝ) (E g : C(X, ℂ)) (t : ℝ) : HasDerivAt (out E g) ((-Complex.I) • alone μ ε E (out E g t)) t := by
+  let j : Pair μ →L[ℂ] World μ := (WithLp.prodContinuousLinearEquiv 2 ℂ ℂ (Pair μ)).symm.toContinuousLinearMap ∘L ContinuousLinearMap.inr ℂ ℂ (Pair μ)
+  have d := (j.restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt t (path_deriv (each μ E) (packet g) t)
   refine d.congr_deriv ?_
-  change WithLp.toLp 2 ((0 : ℂ), (-Complex.I) • each E (turn (each E) t (packet g))) = (-Complex.I) • WithLp.toLp 2 ((ε : ℂ) * 0, each E (turn (each E) t (packet g)))
+  change WithLp.toLp 2 ((0 : ℂ), (-Complex.I) • each μ E (turn (each μ E) t (packet g))) = (-Complex.I) • WithLp.toLp 2 ((ε : ℂ) * 0, each μ E (turn (each μ E) t (packet g)))
   rw [mul_zero, ← WithLp.toLp_smul, Prod.smul_mk, smul_zero]
+
+omit [TopologicalSpace X] [CompactSpace X] [BorelSpace X] [IsFiniteMeasure μ] in
+theorem light_sees (x : World μ) : inner ℂ (light : World μ) x = x.fst := by
+  rw [WithLp.prod_inner_apply]
+  change inner ℂ (1 : ℂ) x.fst + inner ℂ (0 : Pair μ) x.snd = _
+  simp
+
+theorem differ (ε : ℝ) (E : C(X, ℂ)) (k : Pair μ) (x : World μ) : (alone μ ε E + meet k - alone μ ε E) x = meet k x := by rw [add_sub_cancel_left]
+
+theorem meet_size (E g : C(X, ℂ)) (k : Pair μ) (t : ℝ) : ‖meet k (out E g t)‖ = ‖inner ℂ k (turn (each μ E) t (packet g))‖ := by
+  rw [meet_apply]
+  change ‖WithLp.toLp 2 (inner ℂ k (turn (each μ E) t (packet g)), (0 : ℂ) • k)‖ = _
+  rw [zero_smul, WithLp.norm_toLp_fst]
+
+theorem only_light (ε : ℝ) (E : C(X, ℂ)) (k : Pair μ) (ξ : World μ) (h1 : inner ℂ (light : World μ) ξ = 0) (h2 : inner ℂ (light : World μ) ((alone μ ε E + meet k) ξ) = 0) :
+    (alone μ ε E + meet k - alone μ ε E) ξ = 0 := by
+  rw [light_sees] at h1 h2
+  have e : ((alone μ ε E + meet k) ξ).fst = (ε : ℂ) * ξ.fst + inner ℂ k ξ.snd := rfl
+  rw [e, h1, mul_zero, zero_add] at h2
+  rw [differ, meet_apply, h1, h2, zero_smul]; rfl
+
+/-- The same for any rates and any coupling, if the overlap of the two falls off as the square of the time. -/
+theorem leaves_of (ε : ℝ) (E g : C(X, ℂ)) (real : ∀ q, star (E q) = E q) (k : Pair μ) {C : ℝ} (thin : ∀ t, 1 ≤ t → ‖inner ℂ k (turn (each μ E) t (packet g))‖ ≤ C / t ^ 2)
+    (seen : inner ℂ k (turn (each μ E) 0 (packet g)) ≠ 0) :
+    ∃ t₀ : ℝ, ∃ c : ℂ, c ≠ 0 ∧ Tendsto (fun s => inner ℂ (turn (alone μ ε E + meet k) s (light : World μ)) (out E g (s + t₀))) atTop (𝓝 c) := by
+  have sa := alone_adjoint (μ := μ) ε E real
+  have thin' : ∀ t, 1 ≤ t → ‖(alone μ ε E + meet k - alone μ ε E) (out E g t)‖ ≤ C / t ^ 2 := fun t ht => by rw [differ, meet_size]; exact thin t ht
+  have seen' : (alone μ ε E + meet k - alone μ ε E) (out E g 0) ≠ 0 := by rw [differ, ← norm_ne_zero_iff, meet_size]; exact norm_ne_zero_iff.2 seen
+  exact gets_away (sa.add (meet_adjoint k)) sa (out_deriv ε E g) thin' light (only_light ε E k) seen'
+
+/-! ## Momenta along a line -/
+
+/-- The momenta along a line. -/
+abbrev Band (lo hi : ℝ) := Set.Icc lo hi
+
+/-- All momenta alike. -/
+def evenly (lo hi : ℝ) : Measure (Band lo hi) := Measure.comap Subtype.val volume
+
+instance (lo hi : ℝ) : IsFiniteMeasure (evenly lo hi) := ⟨by
+  rw [evenly, (MeasurableEmbedding.subtype_coe measurableSet_Icc).comap_apply, Set.image_univ, Subtype.range_coe, Real.volume_Icc]
+  exact ENNReal.ofReal_lt_top⟩
+
+variable {lo hi : ℝ}
 
 /-- What a function on the line is on the band. -/
 def on (f : ℝ → ℂ) (cf : Continuous f) : C(Band lo hi, ℂ) := ⟨fun q => f q, cf.comp continuous_subtype_val⟩
@@ -371,9 +406,9 @@ def on (f : ℝ → ℂ) (cf : Continuous f) : C(Band lo hi, ℂ) := ⟨fun q =>
 /-- The overlap of a coupling with the free path of a packet is an integral over the packet. -/
 theorem lap {E : ℝ → ℝ} (cE : Continuous fun q => (E q : ℂ)) {a b : ℝ} (hlo : lo ≤ a) (hab : a ≤ b) (hhi : b ≤ hi) {g h : ℝ → ℂ} (cg : Continuous g) (ch : Continuous h)
     (inside : ∀ q, q ∉ Set.Ioo a b → g q = 0) (t : ℝ) :
-    inner ℂ (packet (on h ch) : Pair lo hi) (turn (each (on (fun q => (E q : ℂ)) cE)) t (packet (on g cg))) = wave E a b (fun q => star (h q) * g q) t := by
+    inner ℂ (packet (on h ch) : Pair (evenly lo hi)) (turn (each (evenly lo hi) (on (fun q => (E q : ℂ)) cE)) t (packet (on g cg))) = wave E a b (fun q => star (h q) * g q) t := by
   rw [L2.inner_def]
-  have e : ∫ q, inner ℂ ((packet (on h ch) : Pair lo hi) q) ((turn (each (on (fun q => (E q : ℂ)) cE)) t (packet (on g cg)) : Pair lo hi) q) ∂(evenly lo hi) =
+  have e : ∫ q, inner ℂ ((packet (on h ch) : Pair (evenly lo hi)) q) ((turn (each (evenly lo hi) (on (fun q => (E q : ℂ)) cE)) t (packet (on g cg)) : Pair (evenly lo hi)) q) ∂(evenly lo hi) =
       ∫ q : Band lo hi, (fun q : ℝ => star (h q) * g q * Complex.exp (((-t * E q : ℝ) : ℂ) * Complex.I)) q ∂(evenly lo hi) := by
     refine integral_congr_ae ?_
     filter_upwards [free_path (on (fun q => (E q : ℂ)) cE) (on g cg) t, ContinuousMap.coeFn_toLp (p := 2) (𝕜 := ℂ) (evenly lo hi) (on h ch)] with q h1 h2
@@ -385,39 +420,11 @@ theorem lap {E : ℝ → ℝ} (cE : Continuous fun q => (E q : ℂ)) {a b : ℝ}
   refine setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Icc (Set.Icc_subset_Icc hlo hhi) fun q hq => ?_
   rw [inside q fun k => hq.2 (Set.Ioo_subset_Icc_self k), mul_zero, zero_mul]
 
-theorem light_sees (x : World lo hi) : inner ℂ (light : World lo hi) x = x.fst := by
-  rw [WithLp.prod_inner_apply]
-  change inner ℂ (1 : ℂ) x.fst + inner ℂ (0 : Pair lo hi) x.snd = _
-  simp
-
-theorem differ (ε : ℝ) (E : C(Band lo hi, ℂ)) (k : Pair lo hi) (x : World lo hi) : (alone ε E + meet k - alone ε E) x = meet k x := by rw [add_sub_cancel_left]
-
-theorem meet_size (E g : C(Band lo hi, ℂ)) (k : Pair lo hi) (t : ℝ) : ‖meet k (out E g t)‖ = ‖inner ℂ k (turn (each E) t (packet g))‖ := by
-  rw [meet_apply]
-  change ‖WithLp.toLp 2 (inner ℂ k (turn (each E) t (packet g)), (0 : ℂ) • k)‖ = _
-  rw [zero_smul, WithLp.norm_toLp_fst]
-
-theorem only_light (ε : ℝ) (E : C(Band lo hi, ℂ)) (k : Pair lo hi) (ξ : World lo hi) (h1 : inner ℂ (light : World lo hi) ξ = 0) (h2 : inner ℂ (light : World lo hi) ((alone ε E + meet k) ξ) = 0) :
-    (alone ε E + meet k - alone ε E) ξ = 0 := by
-  rw [light_sees] at h1 h2
-  have e : ((alone ε E + meet k) ξ).fst = (ε : ℂ) * ξ.fst + inner ℂ k ξ.snd := rfl
-  rw [e, h1, mul_zero, zero_add] at h2
-  rw [differ, meet_apply, h1, h2, zero_smul]; rfl
-
-/-- The same for any rates and any coupling, if the overlap of the two falls off as the square of the time. -/
-theorem leaves_of (ε : ℝ) (E g : C(Band lo hi, ℂ)) (real : ∀ q, star (E q) = E q) (k : Pair lo hi) {C : ℝ} (thin : ∀ t, 1 ≤ t → ‖inner ℂ k (turn (each E) t (packet g))‖ ≤ C / t ^ 2)
-    (seen : inner ℂ k (turn (each E) 0 (packet g)) ≠ 0) :
-    ∃ t₀ : ℝ, ∃ c : ℂ, c ≠ 0 ∧ Tendsto (fun s => inner ℂ (turn (alone ε E + meet k) s (light : World lo hi)) (out E g (s + t₀))) atTop (𝓝 c) := by
-  have sa := alone_adjoint ε E real
-  have thin' : ∀ t, 1 ≤ t → ‖(alone ε E + meet k - alone ε E) (out E g t)‖ ≤ C / t ^ 2 := fun t ht => by rw [differ, meet_size]; exact thin t ht
-  have seen' : (alone ε E + meet k - alone ε E) (out E g 0) ≠ 0 := by rw [differ, ← norm_ne_zero_iff, meet_size]; exact norm_ne_zero_iff.2 seen
-  exact gets_away (sa.add (meet_adjoint k)) sa (out_deriv ε E g) thin' light (only_light ε E k) seen'
-
 /-- **Two waves of light turn into a pair that leaves for good, in the whole pulse and to all orders.** The free path `out` of the pair is reached with an amplitude that goes to a number `c`, and `c` is not zero. -/
 theorem light_leaves {E v : ℝ → ℝ} (rise : ∀ q, HasDerivAt E (v q) q) (cE : Continuous fun q => (E q : ℂ)) (vs : ContDiff ℝ 2 v) {a b : ℝ} (hlo : lo ≤ a) (hab : a ≤ b) (hhi : b ≤ hi) (up : ∀ q ∈ Set.Icc a b, 0 < v q)
     {g h : ℝ → ℂ} (gs : ContDiff ℝ 2 g) (hs : ContDiff ℝ 2 h) (inside : ∀ q, q ∉ Set.Ioo a b → g q = 0) (seen : ∫ q in a..b, star (h q) * g q ≠ 0) (ε : ℝ) :
     ∃ t₀ : ℝ, ∃ c : ℂ, c ≠ 0 ∧ Tendsto (fun s => inner ℂ
-      (turn (alone ε (on (fun q => (E q : ℂ)) cE) + meet (packet (on h hs.continuous))) s (light : World lo hi))
+      (turn (alone _ ε (on (fun q => (E q : ℂ)) cE) + meet (packet (on h hs.continuous))) s (light : World (evenly lo hi)))
       (out (on (fun q => (E q : ℂ)) cE) (on g gs.continuous) (s + t₀))) atTop (𝓝 c) := by
   have smooth : ContDiff ℝ 2 fun q => star (h q) * g q := (Complex.conjCLE.contDiff.comp hs).mul gs
   have ga : g a = 0 := inside a (by simp)
@@ -447,7 +454,7 @@ theorem speed_smooth {m : ℝ} (hm : 0 < m) : ContDiff ℝ 2 (OpenRoom.speed m) 
 theorem pair_leaves {m : ℝ} (hm : 0 < m) {a b : ℝ} (h0 : 0 < a) (hab : a ≤ b) (h1 : b < Real.pi) {g h : ℝ → ℂ} (gs : ContDiff ℝ 2 g) (hs : ContDiff ℝ 2 h)
     (inside : ∀ q, q ∉ Set.Ioo a b → g q = 0) (seen : ∫ q in a..b, star (h q) * g q ≠ 0) (ε : ℝ) :
     ∃ cE : Continuous fun q => ((2 * SilentPair.omega m q : ℝ) : ℂ), ∃ t₀ : ℝ, ∃ c : ℂ, c ≠ 0 ∧ Tendsto (fun s => inner ℂ
-      (turn (alone ε (on _ cE) + meet (packet (on h hs.continuous))) s (light : World (-Real.pi) Real.pi)) (out (on _ cE) (on g gs.continuous) (s + t₀))) atTop (𝓝 c) := by
+      (turn (alone _ ε (on _ cE) + meet (packet (on h hs.continuous))) s (light : World (evenly (-Real.pi) Real.pi))) (out (on _ cE) (on g gs.continuous) (s + t₀))) atTop (𝓝 c) := by
   have rise : ∀ q, HasDerivAt (fun q => 2 * SilentPair.omega m q) (2 * OpenRoom.speed m q) q := fun q => (OpenRoom.rate_deriv hm q).const_mul 2
   have c : Continuous fun q => ((2 * SilentPair.omega m q : ℝ) : ℂ) := Complex.continuous_ofReal.comp (continuous_iff_continuousAt.2 fun q => (rise q).continuousAt)
   exact ⟨c, light_leaves rise c (contDiff_const.mul (speed_smooth hm)) (by linarith [Real.pi_pos]) hab h1.le (fun q hq => mul_pos two_pos (OpenRoom.faster hm (by linarith [hq.1]) (by linarith [hq.2]))) gs hs inside seen ε⟩
@@ -456,7 +463,7 @@ theorem pair_leaves {m : ℝ} (hm : 0 < m) {a b : ℝ} (h0 : 0 < a) (hab : a ≤
 theorem into_light {a b : ℝ} (h0 : 0 < a) (hab : a ≤ b) (h1 : b < Real.pi) {g h : ℝ → ℂ} (gs : ContDiff ℝ 2 g) (hs : ContDiff ℝ 2 h)
     (inside : ∀ q, q ∉ Set.Ioo a b → g q = 0) (seen : ∫ q in a..b, star (h q) * g q ≠ 0) (ε : ℝ) :
     ∃ cE : Continuous fun k => ((2 * OpenRoom.lightRate k : ℝ) : ℂ), ∃ t₀ : ℝ, ∃ c : ℂ, c ≠ 0 ∧ Tendsto (fun s => inner ℂ
-      (turn (alone ε (on _ cE) + meet (packet (on h hs.continuous))) s (light : World (-Real.pi) Real.pi)) (out (on _ cE) (on g gs.continuous) (s + t₀))) atTop (𝓝 c) := by
+      (turn (alone _ ε (on _ cE) + meet (packet (on h hs.continuous))) s (light : World (evenly (-Real.pi) Real.pi))) (out (on _ cE) (on g gs.continuous) (s + t₀))) atTop (𝓝 c) := by
   have rise : ∀ k, HasDerivAt (fun k => 2 * OpenRoom.lightRate k) (2 * (4 * Real.sqrt 2 * Real.cos (k / 4))) k := fun k => (OpenRoom.light_deriv k).const_mul 2
   have c : Continuous fun k => ((2 * OpenRoom.lightRate k : ℝ) : ℂ) := Complex.continuous_ofReal.comp (continuous_iff_continuousAt.2 fun k => (rise k).continuousAt)
   refine ⟨c, light_leaves rise c (by fun_prop) (by linarith [Real.pi_pos]) hab h1.le (fun k hk => ?_) gs hs inside seen ε⟩

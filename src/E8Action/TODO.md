@@ -44,7 +44,7 @@
 - Establish the prices and exposures in **Action comparisons**, **Coherent phase and workload** and **Receiver workload**. Identify the occupied branch and vacuum, prove line additivity, and account for packet delivery beyond a phase advance.
 - Prove the **Bulk gauge estimates**, **Field limits and polarization**, and **Carrier spectral certificate** in SCOPE. These are extensions beyond the finite statements.
 - **The field law at a site.** Derived for a load at rest, given that loads at far places do not depend on each other (`E8Transitions.ShareLaw`). Shares multiply, so the depth `−log f` adds up, and one linear rule is left for it. Open:
-  * **A load that moves**, with the speed of the hops and the two waves across (`LinearGravity.null_waves`). The rule at rest does not say what the depth does then.
+  * **A load that moves.** For small depths the law is that of `LinearGravity`. For large ones `E8Transitions.EvenDepth` takes it that the depths still add up, in the names of the lattice. Derive this.
   * **Which law is right in a strong field.** The count of `CountedEvents` and the rule of free sites part at the second order (`ShareLaw.parts_at_second`). One of these is wrong there: volume counts events, relabelling is free in a strong field, or loads are independent.
   * That the depth is passed on with none lost is a premise. Derive it from the hops.
   * A finite top on the cost at an address closes the list of the ways to grow (`E8Transitions.WaysToGrow.with_top`). The cells of the native machine have it, and links do not yet.

@@ -1,13 +1,14 @@
 import E8Transitions.LoadedHop
 import E8Transitions.Horizon
 import E8Action.LinearGravity
+import PersistenceMechanics.HazardForm
 
 /-!
 # The field law at a site, from its capacity
 
 `LoadedHop` says what a free share does. This module asks how the shares of many loads go together, and which rule a site can have for them.
 
-**Shares multiply.** Loads at far places have no common order. So at a site they do not depend on each other, and it is free if it is free of each of them (`free_of_all`). What adds up is the **depth** `φ = −log f` (`depth_adds`). `many_small`: a load `K` of many small parts leaves the share `e^{−K/ν}`.
+**Shares multiply.** Loads at far places have no common order. So at a site they do not depend on each other, and it is free if it is free of each of them (`free_of_all`). What adds up is the **depth** `φ = −log f` (`depth_adds`). `only_power`: if the share falls with the load and the shares of two loads multiply, it is `e^{−β K}` (`PersistenceMechanics.HazardForm.continuous_form`, the same law as for survival).
 * `ledger_overflows`: the simple ledger `ν − K` can not hold for loads that do not know of each other. Two loads of `2/3` would leave less than nothing. `never_full`: a product never does.
 
 **The rule at a site.** The depths of two loads add up, so the rule is linear in the depth. All twelve silent hops are alike, and an even depth is no difference (`PersistenceMechanics`: only differences are states).
@@ -15,7 +16,7 @@ import E8Action.LinearGravity
 
 **It is the law of small ripples.** `ripple_iff`: slow the clocks by `a φ` and stretch space by `c φ`. Without a load there the law of `E8Action.LinearGravity` holds exactly if `a = c`. One end and two ends give just that. So two roads that do not use each other meet: costs that see no names, and sites that have to be free.
 
-**It gives no push.** `depth_top`: a site with one service left has the depth `log 688` at most. `no_push`: so an even push of the depth is zero, as for `K` (`Horizon.no_even_push`). `still_pulls`: a thing that falls is pulled in at each depth, and by no more than the inverse square.
+**A load at rest gives no push.** `depth_top`: a site with one service left has the depth `log 688` at most. `no_push`: so an even push of the depth is zero, as for `K` (`Horizon.no_even_push`). `still_pulls`: a thing that falls is pulled in at each depth, and by no more than the inverse square. This is for loads at rest. An even sky of loads that move is `EvenDepth`, and there the growth can speed up for a time.
 
 **Where the two roads part.** `parts_at_second`: for the exact round solution of General Relativity, with space stretched alike in all directions, clock times length is `1 − φ²/4`, and two ends give `1`. So in a strong field the count of `E8Action.CountedEvents` and this rule are two laws. One of them is wrong there. At the sun `φ²/4` is `10⁻¹²`. This law has no place where light stops.
 
@@ -39,8 +40,9 @@ theorem depth_adds {I : Type*} (S : Finset I) {f : I → ℝ} (hf : ∀ i ∈ S,
 
 theorem share_of (φ : ℝ) : depth (Real.exp (-φ)) = φ := by simp [depth]
 
-/-- **Many small loads.** -/
-theorem many_small (K ν : ℝ) : Tendsto (fun n : ℕ => (1 + -(K / ν) / n) ^ n) atTop (𝓝 (Real.exp (-(K / ν)))) := Real.tendsto_one_add_div_pow_exp _
+/-- **The share as a function of the load**, for loads that do not depend on each other. -/
+theorem only_power {F : ℝ → ℝ} (pos : ∀ K, 0 ≤ K → 0 < F K) (free : ∀ K K', 0 ≤ K → 0 ≤ K' → F (K + K') = F K * F K') (falls : ∀ K K', 0 ≤ K → K ≤ K' → F K' ≤ F K) :
+    ∃ β, 0 ≤ β ∧ ∀ K, 0 ≤ K → F K = Real.exp (-β * K) := PersistenceMechanics.HazardForm.continuous_form F pos free falls
 
 /-- **The ledger overflows**: two loads that each fit leave less than nothing. -/
 theorem ledger_overflows {ν : ℝ} (hν : 0 < ν) : ∃ K, 0 < K ∧ K < ν ∧ ν - (K + K) < 0 := ⟨2 / 3 * ν, by positivity, by linarith, by linarith⟩
@@ -94,7 +96,7 @@ theorem no_push {X : Type*} [Fintype X] [DecidableEq X] [Nonempty X] (e : Fin 3 
     (h : ∀ x, Horizon.mean e (fun x => depth (f x)) x = depth (f x) + c) : c = 0 :=
   Horizon.no_even_push e (fun x => by have := Real.log_nonpos (pos x).le (full x); unfold depth; linarith) (fun x => depth_top (one x)) h
 
-/-- **It pulls at each depth.** A thing that falls in the depth `μ/r` has `r'² + e^{−2μ/r}` kept, since clock times length is one. So `r''` is half the slope of `−e^{−2μ/r}`. -/
+/-- **A load at rest pulls at each depth.** A thing that falls in the depth `μ/r` has `r'² + e^{−2μ/r}` kept, since clock times length is one. So `r''` is half the slope of `−e^{−2μ/r}`. -/
 theorem still_pulls {μ r : ℝ} (hμ : 0 < μ) (hr : 0 < r) : ∃ g, HasDerivAt (fun r => -Real.exp (-2 * μ / r) / 2) g r ∧ -(μ / r ^ 2) ≤ g ∧ g < 0 := by
   have d : HasDerivAt (fun r : ℝ => -2 * μ / r) (2 * μ / r ^ 2) r := by
     have := (hasDerivAt_inv hr.ne').const_mul (-2 * μ)

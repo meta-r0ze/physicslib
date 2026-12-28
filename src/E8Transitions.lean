@@ -73,6 +73,10 @@ import E8Transitions.OutForGood
 import E8Transitions.FallInStep
 import E8Transitions.LoadedHop
 import E8Transitions.ShareLaw
+import E8Transitions.EvenDepth
+import E8Transitions.StaysTogether
+import E8Transitions.InSpace
+import E8Transitions.Brightest
 import E8Transitions.RestScale
 import E8Transitions.PairBirth
 import E8Transitions.LoadCurve

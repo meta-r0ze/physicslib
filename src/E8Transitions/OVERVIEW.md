@@ -86,6 +86,8 @@ The twelve alone keep the parity of a place, so they leave space in two halves t
 | Do two waves of light go over to a pair? | For ±q on x with y and z polarization, `SilentPair.formula` gives −iγ times 2A²·4√2 sin(q)/ω² for the specified link amplitudes. The contact vanishes. The two mass terms cancel. For 0 < m < π the initial and promoted spin pass the wall test (`held_channel`). When sin(m) vanishes the pulse loses wall coupling (`half_turn`). The triangle eigenvalue is 4(1−cos(q/2)). The script’s light normalization gives m² = 64 times that eigenvalue on shell |
 | Does the pulse do it, past second order? | **Yes**, in the four sectors of `LightMatter`, for each strength of the light but zero (`PulseShare.some_tick`). The third power of the total has the part exactly, with no higher power of the strength (`cube`). The rates have to be below `π` for each tick |
 | Does the pair come back in the full pulse? | **A part of it never does** (`OutForGood.pair_leaves`). The pulse goes on all the time, the pair can have any momentum, and the result holds to all orders. By number all of the light leaves if it has enough for the pair, and it stays but for a small part if not (`tools/pair_leaves.py`). The light is one state there, with a given coupling |
+| And in three directions? | **Yes**, for a packet around each momentum along an axis, with room in all directions (`InSpace.matter_leaves`). If the light can go over to several pairs, each gets a part that does not come back (`leaves_in_space`) |
+| When do two stay together? | If their mean bill is below that of two free ones (`StaysTogether.stays`). Free sites give a term that acts on both, and it saves (`saves`). For a wide state the saving wins (`spread_wins`), on the premise that it goes as one over the distance |
 | Is light counted as an oscillator counts? | For weak light. A link counts in whole numbers, so the weight of a step up is `n + 1` less the spring of the levels below (`LinkLadder.exact_weight`, `ladder`). By number it has a ceiling. On many links the loss is that of the light at a place, so a wave on twice as many places holds twice as much (`ManyLinks.exact_weight`, `per_place`, `room`) |
 | What sets the speed of light? | **That things last.** If it is slower than matter, fast charges give it off (`LightSpeed.sheds_slow`). If it is faster, one wave of it breaks up into a pair (`long_breaks`). So in the limit of light matter the two are the same. At the same speed no wave of light breaks, for each mass (`equal_whole`), and a charge holds itself up to a momentum that grows as the third root of its mass (`equal_holds`). All along an axis |
 | What does not hold? | Very fast charges. They give off light until they are slower. They are still there, and so is the bill |
@@ -108,7 +110,9 @@ For 0 < m < π, `MovingLight.moving_parts` gives an interval above threshold wit
 
 For light this adds up. A wave of matter that is taken takes no more, so full neighbours block and do not push.
 
-**Light that starts from an empty vacuum does not fall in step by chance events** (`FallInStep`). Two waves with light gain more when a pair of matter ends, but they also lose more when one is made. The second wins as long as a place is not fuller than light can make it (`gains_iff`, `stays_under`). So the brightest waves never gain, and light goes over matter from bright waves to dim ones (`brightest_loses`). A place is never more than half full (`for_ever`). **Open:** events that keep the phase.
+**Light that starts from an empty vacuum does not fall in step by chance events** (`FallInStep`). Two waves with light gain more when a pair of matter ends, but they also lose more when one is made. The second wins as long as a place is not fuller than light can make it (`gains_iff`, `stays_under`). So the brightest waves never gain, and light goes over matter from bright waves to dim ones (`brightest_loses`). A place is never more than half full (`for_ever`).
+
+**If the events keep the phase**, weak light does not fall in step either. No mix of waves ever holds more than the brightest mix held before (`Brightest.never_brighter`). **Open:** many places that are often full and keep the phase.
 
 ## Can one become two?
 
@@ -244,7 +248,7 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | New nodes push | Only if they are not paid for and their number grows faster than the length. In a fixed space they only pull more | `NewNodes.pushes_iff`, `kept_never`, `unpaid_pulls` |
 | Something raises `K`, in one law for all distances | Ruled out for births, meetings and steps that are not ticks, if the mean step at a place is kept. A kick would have to grow with the distance | `Flow.parts_at`, `same_rate`, `needs_kick` |
 | The mean step at a place is kept | Settled for slow records, if the rule of an event is the same at each place and tick. The weight of a step is `tan μ`, with `μ` the rest phase | `KeptStep.kept_turn`, `weight`, `same_kinds` |
-| The `43` ticks of a refresh do not spoil this. The momentum does not see them. The phase is kept for changes of less than `6` events, also if a rule reads the clock | Settled, for slow records | `KeptStep.with_clock`, `kept_slot`, `kept_light` |
+| The `43` ticks of a refresh do not spoil this. The momentum does not see them. A step with a kept bill reads no place in the refresh, so the phase is kept in full. If a rule did read it, the phase would be kept for changes of less than `6` events | Settled, for slow records | `KeptStep.no_slot`, `with_clock`, `kept_slot`, `kept_light` |
 | Records that turn into lighter ones push the sky | True, but the gain is at most `tan μ/μ` in all. It is `1.0002` at one event for each refresh | `KeptStep.parts_push`, `push_bound` |
 
 `e8p --growth` prints the curve beside the measured values. The rows are not scored. **It does not fit the data** ([Against the data](#against-the-data)). The premises are in SCOPE (Cosmology).
@@ -261,7 +265,8 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Shares of many loads multiply. So the depth `φ = −log f` adds up, and a site never gets full | On the premise that far loads do not depend on each other | `ShareLaw.free_of_all`, `depth_adds`, `never_full`, `ledger_overflows` |
 | **The field law at a site**: the sum of the differences of `φ` to the neighbours is the load there | Follows from the sum, alike hops, and that an even depth is no difference | `ShareLaw.rule_forced` |
 | At first order it is the law of small ripples, found in another way | Settled | `ShareLaw.ripple_iff` |
-| **It gives no push** | Settled for this law | `ShareLaw.depth_top`, `no_push`, `still_pulls` |
+| **A load at rest gives no push** | Settled for this law | `ShareLaw.depth_top`, `no_push`, `still_pulls` |
+| An even sky of loads that move slows late, by the law of `OneLaw`. **While it is deep it speeds up** | On the premise that depths of moving loads add up too | `EvenDepth.speed_is`, `late`, `speeds_up_iff`, `starts_still` |
 | In a strong field it is not General Relativity. The two part by `φ²/4` | Settled. Which one is right is open | `ShareLaw.parts_at_second` |
 
 ### 6. How large is `Λ`? — On a premise
@@ -405,7 +410,7 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 
 These premises carry the growth of the distances, and each is in SCOPE:
 
-1. **The rule of an event is the same at each place.** At each tick too, or it reads the clock and its records are light (`KeptStep.kept_slot`, `kept_light`). Left is one case: an event of heavy records that reads the place in the refresh could trade `2π` events of phase with the clock. The laws of light and matter do not read it.
+1. **The rule of an event is the same at each place.** At each tick too: a step with a kept bill reads no place in the refresh (`KeptStep.no_slot`), so the phase is kept for heavy records as well.
 2. **The state is the one of least phase** (`PairBirth.least_filling`), by selection.
 3. **The count of the vacuum is the same at all times.** It fixes the size of an event (`RestScale.event_fixed`).
 4. **What parted does not meet again.** Proved for a pair that moves on open E8 (`OpenRoom.parts`). In a finite closed world it comes back (`SilentReturn.returns`).
@@ -433,7 +438,7 @@ These premises carry the growth of the distances, and each is in SCOPE:
   * A drift of the brightness of the sources with age, by about a tenth of a magnitude, would remove the gap. If there is such a drift is disputed.
 * **The ruler is the harder test, and it does not depend on what the ruler is.** The last column compares the ruler along and across at one shift. Its length drops out (`Ruler.length_drops_out`), also if it is not one length for all time. No brightness is used. With even matter E8 allows no less than `(K² − 1)/2` (`empty_ratio`, `matter_raises`). All six measured values are below this, by `1` to `8` errors.
 
-**So one of the premises above is wrong.** That light follows the metric of own clocks is no longer a free reading (`LoadedHop`), and the field law at a site gives no push (`ShareLaw`). What is left on the side of the load is the depth of the whole sky, which is not small ([TODO](TODO.md#distances)). More work on the start, on the matter or on the ruler does not help. This is where the growth stands.
+**So one of the premises above is wrong.** That light follows the metric of own clocks is no longer a free reading (`LoadedHop`), and the field law at a site gives no push (`ShareLaw`). The depth of the whole sky is not small, and there the law of shares lets it speed up for a time (`EvenDepth`). This was tried too (`tools/share_sky.py`): the best is `1419` for the supernovae, and the ruler with one length is missed by more than in an empty sky. What is left is in the [TODO](TODO.md#distances). More work on the start, on the matter or on the ruler does not help. This is where the growth stands.
 
 ## A start condition, not a task
 
@@ -453,11 +458,11 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 | --- | --- |
 | PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
-| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `LightMatter`, `LinkLadder`, `PulseShare`, `MovingLight`, `SilentReturn`, `OpenRoom`, `MixedStep`, `WhichHop`, `OwnCount`, `EvenCount`, `Reach`, `RoundLight`, `OneWave`, `LightSpeed`, `ManyLinks`, `OutForGood`, `FallInStep` |
+| What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `LightMatter`, `LinkLadder`, `PulseShare`, `MovingLight`, `SilentReturn`, `OpenRoom`, `MixedStep`, `WhichHop`, `OwnCount`, `EvenCount`, `Reach`, `RoundLight`, `OneWave`, `LightSpeed`, `ManyLinks`, `OutForGood`, `InSpace`, `StaysTogether`, `FallInStep`, `Brightest` |
 | From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn`, `WholeTurnSlip` |
 | Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |
-| Loads and pushes, on the field law | `Pull`, `Neighbours`, `NewNodes`, `Horizon`, `MovingPull`, `LoadedHop`, `ShareLaw` |
+| Loads and pushes, on the field law | `Pull`, `Neighbours`, `NewNodes`, `Horizon`, `MovingPull`, `LoadedHop`, `ShareLaw`, `EvenDepth` |
 | What does not grow, or need not | `Still`, `ClosedStart.small_world`, `WaysToGrow.needs_finite` |
 
 | What is concluded about the sky | Rests on |
