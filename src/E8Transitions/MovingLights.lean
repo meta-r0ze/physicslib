@@ -9,7 +9,7 @@ In `OutForGood` and `InSpace` the light is one state that stays. Here the two wa
 * `waves_leave`: for light and pairs on any momenta.
 * `light_waves_leave`: **so there are two waves of light, with no matter at all, a part of which ends as a pair that never comes back.** This is in all three directions of space, for each coupling that the packet sees.
 
-**What it says and what not.** There is such light, for each packet of pairs that the coupling sees. It is not said for each packet of light: most of it goes by with no event. How much goes over is not said. The coupling `h` is given and continuous. Its size comes from the one number of `OneNumber`, and `SilentPair.formula` has it to second order where the bills agree.
+**What it says and what not.** There is such light, for each packet of pairs that the coupling sees. It is not said for each packet of light: most of it goes by with no event. How much goes over is not said. The coupling `h` is given and continuous. `LinkPair.links_make_pairs` puts in that of the links.
 -/
 
 noncomputable section
