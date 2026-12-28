@@ -29,7 +29,7 @@
 
 - **Light and matter on the twelve silent roots** (`E8Transitions.SilentLight`, `RootHop`, `LinkLadder`). The chain from the clock to two records takes its light from here ([README](../E8Transitions/README.md)). In this order:
   The total is `LinkWorld`: a hop has to write its link, and the pulse keeps the law of Gauss to all orders. The speed of light leaves one of the prices free, the strength `α` (`E8Transitions.OneNumber`). Open:
-  1. **The size of `α`.** `E8Constants` has it as an impedance. Here it is the pull of two unit charges over the speed. Show that the two are one number, or where they part. The value stays as it is.
+  1. **Why does one event of the pull take `Z` crossings?** This is what `α = 1/Z` says in the pulse (`E8Transitions.TwoStrengths.as_impedance`). It holds for the pull far away, and not for the price on the links. Each place in the repo puts the two together by the line `e² = 4π α`. Derive it from what a minimal defect does in the pulse. The value stays as it is.
   2. **A wave with light in it, on many links.** The weight of all steps up together is exact there (`E8Transitions.ManyLinks.exact_weight`). Show that they go up to one state, as an oscillator does, or say what else takes a part.
   3. **Do the prices of the links act in the same pulse as the hops?** `LinkWorld` takes it so. For the reflections no order is fair (`E8Transitions.ClockStep.only_idle`). In order and with small turns a whole-turn slip is rare and not gone.
   4. Very fast charges give off light until they are slower. Say if PM allows this. The record is still there.

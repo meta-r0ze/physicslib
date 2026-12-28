@@ -16,7 +16,7 @@ The total of charges and light on the silent links (`E8Action.LinkWorld`) has fo
 
 **How strong is one unit of light?** `one_unit`: a wave with the rate `ω` has its least bill where the phase has the mean square `e/(2ω)`. On `N` places this is shared by the links of the wave, `4 N` in all (`sharing`), so the `g` of `LightMatter` is `√(e/(8 ω N))`. The more places, the weaker each link.
 
-**What is not said.** The size of `α` is not derived here and not changed. `E8Constants` has its value as an impedance. That the two are the same number is a reading: here `α` is what the pull of two unit charges has over the speed.
+**What is not said.** The size of `α` is not derived here and not changed. `E8Constants` has its value as an impedance. How the two go together is in `TwoStrengths`: the price on the links is a little stronger than the pull far away, and only one of the two can be that value.
 -/
 
 noncomputable section

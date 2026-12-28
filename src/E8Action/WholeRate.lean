@@ -32,7 +32,7 @@ import E8Substrate.Impedance
 * `unit_of`: so `q = 4π α/√3`. `unit_bounds`: with the `α` of `E8Substrate.causalCoupling` one hop writes between `0.0529` and `0.0530` of a radian for each tick.
 * `weight`: the weights of time and of space, `1/q` and `g/q`, have the mean `1/(4πα)`. This is the `1/e²` that `E8Constants.ChainCouplings` reads from the priced links.
 
-So the size of the charge is no second test against data: it is the same `α`. **Not derived here:** a reason inside the rule of links for this value of `q`.
+So the size of the charge is no second test against data: it is the same `α`. This leaves out that the vacuum yields a little: `α` is the pull far away, and the unit on the links is somewhat larger than `unitOf α` (`E8Transitions.TwoStrengths`). **Not derived here:** a reason inside the rule of links for this value of `q`.
 
 **No top is asked here.** That `n` runs over all whole numbers comes from the phase being a free angle, and not from PM or E8. A link with a top does the same hop with nothing lost (`FiniteLink`), and the two agree up to each time for a large enough top (`E8Action.FiniteWorld.agrees_amplitude`).
 
