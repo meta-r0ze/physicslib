@@ -12,12 +12,16 @@ What is known is in [What a transition is](OVERVIEW.md#what-a-transition-is). In
 
 | Step | State |
 | --- | --- |
-| Clock to light, by a whole-turn slip | The requirements allow it. It would be used much, and a vacuum does not last then. **So it is closed, or made rare by a law that is not found** |
+| Clock to light, by a whole-turn slip | It depends on the step (item 0). **With a hop forced at each tick it happens much. In ordered parts with small turns it is rare. In one pulse it never happens** |
 | Light to a pair | Yes, by number, in second order in `q`, with nothing driven by hand, also for the pulse of E8 near `t = π/4` |
 | Each lasts | Yes, in motion |
 | They part | Yes, for good only with room without end |
 
-0. **Which law closes the slip?** A vacuum that lasts asks for it. `E8Action.PulseBalance`: the step with links as it is keeps no additive bill, and an exact bill gives the slip the amplitude zero. Two ways: the update of the whole commutes with a bill, or no excitation takes more than a small part of a turn in one tick. Find which of them E8 has. If the second, the count of excitations that a slip needs gives how rare it is.
+0. **Does E8 take its tick as one pulse, or in order?** This decides the whole-turn slip (`E8Action.OnePulse`). One pulse of one total keeps a bill and never slips. A step that must hop each tick keeps none (`forced_or_kept`). Ordered parts with small turns and no forced hop are between: slips are there and get rare fast as the turns get small (`tools/one_pulse.py`, on a chain that is not E8). To settle:
+   * **Does each tick have to take exactly one root?** The clock reading of a root is one, and only opposite hops come back (`ParticleSubstrate.ForwardTicks.only_hops_return`). In one pulse the number of hops in a tick is not fixed, so the clock can not be the count of hops.
+   * **What is left of the light cone?** The limit of one hop is no longer strict, and matter has the speed `|s|/√3`. Redo the window for the price of light.
+   * **What gives `t` and `s`?** Matter is light near `s = −2t`. Nothing here says why.
+   * **All links in one total.** The numbers so far have one carrier and one or two waves of light.
 1. **Which step has E8 by itself?** Flows and exact waves of the walk come together (`e = o`, `E8Action.Circulation.square_iff`, `tools/six_ways.py`), and matter that is seen can not have them: near a charge the carrier or its opposite would fall into a flow. So the exact cone of the walk is not to be asked of the step with links. The pulse of the six reflections has no flows (`pulse_no_flow`). By number it has light matter with a round cone at long waves near `t = π/4`. Test this step: the price of light, what a kick takes, and if its slow odd waves still bind too much. Then ask what gives `t`.
    * If `e = o` belongs to something else than matter that is seen: the pair of opposite flows binds by `0.095 q` (`tools/two_loops.py`, by number), a third is held by little, and a clump has a floor (`pull_has_floor`). Two flows at rest give no light to first order (`no_exchange`), so a pair forms from waves, and one wave of light goes out.
 2. **What a kick does after the first tick.** One kick takes nothing from a wave at rest (`Circulation.rest_keeps`), and a known share from a moving one (`leak`). The share does not go away for a register with fewer than six dimensions (`kept_needs_six`). Follow it for many ticks: how much of the matter that a pair is made of ends in flows?
