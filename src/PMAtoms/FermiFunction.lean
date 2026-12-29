@@ -1,4 +1,5 @@
 import E8Constants.Values
+import E8Transitions.PulledWave
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic
@@ -33,6 +34,10 @@ def coulombEta (Z E p : ℝ) : ℝ :=
 def fermiFunction (Z E p : ℝ) : ℝ :=
   let η := coulombEta Z E p
   2 * Real.pi * η / (1 - Real.exp (-(2 * Real.pi * η)))
+
+/-- It is the height of a pulled wave at the charge, which is derived (`E8Transitions.PulledWave.wave`). -/
+theorem fermiFunction_is (Z E p : ℝ) : fermiFunction Z E p = E8Transitions.PulledWave.height (coulombEta Z E p) := by
+  simp only [fermiFunction, E8Transitions.PulledWave.height]
 
 theorem alpha_pos : 0 < Values.alpha := by
   have h := Values.alpha_bounds

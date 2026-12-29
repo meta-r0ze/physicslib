@@ -96,7 +96,9 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 - **The test of a held record.** In `PionTransition` and `KaonTransition` a record is an argument and is not built. For the neutron both nucleons are built (`NeutronTransition.built`), and `HadronAction.HeldNucleon` has them as held records.
 - **What the pulse still leaves out of the neutron's rate.** `NeutronRate` has the exponential law and the phase integral from one pulse. Open:
-  * The pull of the proton on the electron, and the light that goes off (the Fermi factor and the outer correction of `neutronRadiativeIntegral`). Put the pull into the waves of the products.
+  * The light that goes off (the outer correction in `neutronRadiativeIntegral`). The pull is in now (`NeutronRate.pulled`), so this is the only part of that integral that is still supplied. A product with one wave of light more is one more way out.
+  * Certified bounds for `NeutronRate.pulledFactor`. Below is proved (`pulled_more`), above is open. By number it is `1.69167`.
+  * The spin in the pull. `PulledWave.wave` leaves out the square of the pull and the spin. Both are of second order in `α`.
   * The recoil of the proton. `OpenChannel.bill` has it, and `NeutronRate.bill` does not.
   * How far the law is off at the real strength. `HowFast.near_law` has a bound for each coupling, by the mean of `W` less its end. Bound this mean.
   * The strength. It is taken from `NeutronContinuum`, and `OpenChannel.neutron_not_held` still asks that it is weak enough.
