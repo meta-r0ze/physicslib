@@ -479,39 +479,20 @@ These premises carry the growth of the distances, and each is in SCOPE:
 | The rate of the stretch | The wait `1/f` that one tick adds at each site | `own_rate` |
 | **A steady push, `Λ`** | **Each tick adds the same small wait** | `steady_iff`, `steady_wait` |
 
-It is another set of names for an even stretch, so the sky does not tell it from `EvenSky`. It turns the question into one for E8: what adds the same wait to each site in each tick? With the bill of lines the added wait fades (`lines_fade`).
+It is another set of names for an even stretch, so the sky does not tell it from `EvenSky`.
 
-**What stands against it** (`ShareLimits`):
-
-| Test | Result | Theorem |
-| --- | --- | --- |
-| Can the price of the links be fixed? | **No.** An atom gets smaller against a hop, so the vacuum weakens the pull by another amount. `α` far away then changes by about `10⁻³`. Measured: `10⁻⁶` in the sky, and `10⁻⁸` at a load. So the far number is the fixed one, and the price of the links has to follow, if the flow by number is right. The rule for a hop can not be blamed: the measured bend of light asks for it | `far_drifts`, `price_follows`, `FreeShare.bend_or_mass` |
-| How far can it stretch? | There is no top. `688` would be one if each refresh kept a free service. But the share is a chance: a depth as at the sun is less than one service, and a refresh can be full | `whole_top`, `FreeShare.weak_no_count`, `floor_stays`, `all_used` |
-| Can it go on for ever? | **No** for sites that are exactly alike, with finitely many contents and nothing lost. A world that is even only on average is open. In a toy its share falls alike and then levels off (`tools/even_on_average.py`) | `comes_back`, `needs_contents` |
-| Does the rate of the push run away? | No. If a tick counts volume the rate goes to one number. If it counts lines it goes to zero | `settles`, `fades`, `FreeShare.gain` |
-| Does the stretch have a top? | Not with a steady push. So it can be a number between things for all time, and not a content of a site | `no_top` |
-
-**What a site of E8 does with load** (`LoadingAct`):
+**What a loaded place does** (`FreeShare`):
 
 | Question | Answer | Theorem |
 | --- | --- | --- |
-| Can the native moves make the share fall alike? | **No, or by next to nothing.** They keep the number of full slots, and a full slot takes one site at most. With `n < 1` for each site the wait is `1/(1 − n)` at most | `slots_kept`, `least_free`, `wait_top` |
-| If an act that needs **one** free site adds load | **A steady push**, the law of volume | `rate_of`, `one_site`, `steady_iff` |
-| If an act that needs **two** adds it, as a hop | No push, the law of lines | `two_sites` |
-| How much depth from the oldest light to now? | `7` in all | `total_depth` |
-| Can the links follow the hop by free sites? | **No**, for loads of any kind that are not large. A triangle needs three sites, and three are free less often than two | `three_less` |
-| Can the price of the links come from matter alone? | It would have the factor of a hop by itself (`matter_gives`). **But no**: `α` would then move by `17 %` for each unit of `log w`, and it would take some `110` light kinds | `LoadSource.part_moved` |
-| Can the vacuum add the load? | Not if it is at rest. Each tick leaves it as it is | `LoadSource.rest_adds_nothing` |
-| Can the loads add it, for example by a meeting? | Not at a steady rate. Such a source goes by the load that is there | `LoadSource.steady_source`, `breeds` |
-| What if a loaded place has more places? | It is the same metric as `f²` for a hop, for all long waves, and `α` does not move. **But E8 has no such places**: hidden steps do not move in space | `LoadSource.more_places`, `OneModel.same_long`, `no_longer`, `tools/more_places.py` |
-| What does the bend of light say about loads? | Neighbours are loaded with no regard to each other. If a load took them together, all would slow alike, and light would not be bent by space | `OneModel.apart`, `block` |
-| Can the empty sites pay a bill that pushes? | Not on a fixed set. An own volume has fewer and fewer sites, so the bill thins out as matter or light | `OneModel.site_bill` |
-| Then what can be a steady push? | What is kept from the start, if a tick counts volume. Each amount is allowed | `OneModel.each_push` |
-| And what does E8 say to that count, from the pull itself? | **Lines, and no push.** A pull that stays the same between atoms, and ripples of the depth that run with light, fix the cost of a change of `f`. The other count would make the pull stronger as the square of the stretch, and that is not measured | `ChangeOfShare.pull_stays`, `lines`, `steady`, `pull_grows` |
-| Which bill of a site would push? | One that goes by the square of the wait, and no other. The scatter of the wait is of this kind, and it is zero for an empty site. A lead that was found from its shape | `ChangeOfShare.steady_bill`, `scatter_bill` |
-| What does an even share that falls do to matter that moves? | It slows it, by the same number by which it reddens light | `ChangeOfShare.slows` |
+| What is the free share? | The chance that a site is free in a tick. The mean wait is `1/f`. It is no whole count in one refresh: the depth at the sun is less than one service | `mean_wait`, `weak_no_count` |
+| What does the bend of light say about loads? | A hop is free with `f²`, as for neighbours that do not depend on each other | `apart`, `hop_range`, `block` |
+| Can the links follow the hop by free sites? | No, for `f` above one half. A triangle needs three sites, and three are free less often than two | `three_less` |
+| Does the far pull stay at a load? | Not with a kept price of the links, if the flow by number of `tools/link_screening.py` is right. **Open** | `bend_or_mass`, `far_drifts`, `price_follows` |
+| What does an even share that falls do to matter that moves? | It slows it, by the same number by which it reddens light | `slows` |
+| What does a change of an even share cost? | The bill of lines, if the pull between atoms stays and ripples of the depth run with light. So there is no steady push from the start. The other count makes the pull stronger as the square of the stretch | `pull_stays`, `lines`, `steady`, `pull_grows` |
 
-**Where this leaves the push.** On a fixed set of sites added load, new places, a bill of the empty sites for each tick, and what is kept from the start are all out as a steady push, as far as they are covered here. The start is out because the pull between atoms stays (`ChangeOfShare`). Left is a bill that a site pays for its wait, as the square of it. Nothing on E8 is known to ask for one.
+**Tried as a steady push on a fixed set of sites, and closed** (proofs in git, commit `2d29805f`): load that is added by a vacuum at rest, or in proportion to the loads that are there. A bill of the empty sites for each tick. More places at a load, which the further addresses of E8 do not give. A price of the links from matter alone. No list of all sources is claimed.
 
 **Rest and inertia** (`RestAndInertia`):
 
@@ -520,15 +501,14 @@ It is another set of names for an even stretch, so the sky does not tell it from
 | Does a record resist a push by its rest rate? | **Not in the step of matter as it is.** The inertia is `m/(1 + m/4)`, with `m` in prices of a hop. So records of different `m` do not fall alike | `moving`, `resists`, `tools/spread_record.py` |
 | How large is this? | Free fall asks for an `m` of the electron below about `10⁻⁹`. The tick of `ClockScale` with light at one hop for a tick at most gives `0.1` | By hand |
 | Is there a way out in the same rule for a hop? | The even part of a hop can stand at a fifth matrix and not at that of rest. Then the inertia is the rest rate, exactly | `fifth_apart`, `fifth_undone`, `apart_square`, `moving_apart` |
-| Does E8 allow it? | **Not if the step is kept by mirrors.** Each lift of a reflection keeps one of the two matrices and turns the other. It is open only for a step that pairs of mirrors keep | `MirrorAndRest.first`, `second`, `one_line` |
-| Then what is left? | **A hop that is far smaller than the wave of a record.** The one root update of `ClockScale`, `1/43` of the time of the electron, can then not be the hop of space. Light says so too: one wave with a turn of `π` for each update has `69` MeV at most, and light of `10¹⁵` eV is seen | By hand, `E8Action.Execution.ModeRecord.single_line_iff` |
-| What is weight? | What it costs to keep the slow side of a record in step with the fast one. If nobody pays, it falls | `MirrorAndRest.falls_behind`, `in_step_iff`, `whole` |
+| Does E8 allow it? | **Not if a mirror keeps both terms.** Each lift of a reflection keeps one of the two matrices and turns the other. The cover of the walk (`WilsonRoots.link_covariant`) has single mirrors in it | `first`, `second`, `one_line` |
+| Then what is left? | **A hop that is far smaller than the wave of a record.** The one root update of `ClockScale`, `1/43` of the time of the electron, can then not be the hop of space. Light says so too: one wave on one line with a turn of `π` for each update has `69` MeV at most, and light of `1.4 · 10¹⁵` eV is seen | By hand, `E8Action.Execution.ModeRecord.single_line_iff` |
 
 **What others have guessed, against the rules of E8:**
 
 | Guess | On E8 | Why |
 | --- | --- | --- |
-| Atoms shrink, and masses grow (Wetterich) | **In part.** On the two conditions above it gives what is seen. As a content of a single site it can not go on for ever, and the price of the links has to follow | `OneShare`, `ShareLimits`, `FreeShare` |
+| Atoms shrink, and masses grow (Wetterich) | **In part.** On the two conditions above it gives what is seen. The price of the links has to follow, and nothing on E8 is known that drives it | `OneShare`, `FreeShare` |
 | `Λ` wanders by one over the root of the volume (causal sets) | **Does not hold** | It needs a count of events that scatters. A lattice has a fixed count in each region. What is left of the bill is kept (`EvenSky.bill_kept`), so it does not wander |
 | The gap between the count on a surface and in the bulk drives the growth (Padmanabhan) | **Adds nothing** | It is the usual law in other words, with `Λ` put in. A site of E8 has its own capacity, so the native count is that of the volume |
 | Distance is minus the logarithm of shared information (Cao, Carroll, Michalakis) | **In part**, by number | In the full lower waves of matter it grows along a line far beyond the size of a record, so it is a ruler of matter. For light records it goes as the logarithm of the distance |

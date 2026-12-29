@@ -13,15 +13,18 @@ A record of matter has two numbers that are both called mass. One is its rate at
 
 **Against the data.** Titanium and platinum fall alike to about `3 · 10⁻¹⁵` (MICROSCOPE). They have parts of their mass in electrons that differ by `3 · 10⁻⁵`. If the electron alone has this factor, its `m` is less than about `10⁻⁹` prices of a hop. With `43` ticks for one radian of rest and light at one hop for a tick at most, `m` is more than `0.1`. **So this step, this tick and a speed limit of one hop do not go together.**
 
-**2. A way out in the same rule.** `RootHop.even_forced` asks that the even part of a hop has the size of the odd part. It does not ask that it stands at the matrix of rest.
-* `fifth_apart`: there is a fifth matrix that is as independent of the three directions as `beta`, and independent of `beta` too.
-* `fifth_undone`: with it at the even part, a hop done twice is undone just as before.
-* `apart_square`: rest at `beta` and the even part at `fifth`: then the square of the rate is `|V|² + e² + m²`, with no cross term.
-* `moving_apart`: **then the inertia is the rest rate, exactly, for each `m`.** All records fall alike, and the level of a pair of `OneNumber` would have `4` for `4 + m`.
-* `between`: at an angle `θ` between the two the factor is `1 + (m/4) cos θ`. So only a right angle does it.
-* The price: a mirror that turns the three directions and keeps rest turns the sign of `fifth` (`mirror`). So the step then tells left from right in its short waves.
+**2. Another matrix would mend it, and mirrors do not allow it.** `RootHop.even_forced` asks for the size of the even part of a hop. It does not say that it stands at the matrix of rest.
+* `fifth_apart`, `fifth_undone`: there is a fifth matrix that would do as well. `apart_square`, `moving_apart`: with the even part there the inertia is the rest rate, exactly. `between`: at an angle `θ` the factor is `1 + (m/4) cos θ`.
+* `first`, `second`: a reflection of space has two lifts to the spin. Each keeps one of `beta` and `fifth` and turns the other. `one_line`: **so a mirror that keeps both terms puts them on one line, and the cross term is there in full.**
+* The cover `ParticleSubstrate.AlignedSpinLift.PositiveCover` has single mirrors in it (`generatorCover`), with the first lift, and `WilsonRoots.link_covariant` holds for all of it. So for that step the way out is closed.
 
-**What is not shown.** That E8 puts the two at a right angle. `MirrorAndRest.one_line` speaks against it: a mirror that keeps both puts them on one line. The step of matter in the other modules is not changed.
+**3. What is left is the size of a hop.** `E8Substrate.ClockScale` reads one root update as `1/43` of the time of the electron. Read the same update as one hop of space for light. Then the long waves of `RootHop` give `m = 4√2/43 = 0.13`. By hand, against what is measured:
+* The cross term asks for an `m` below about `10⁻⁹`, as above.
+* One wave of light on one line has at most `43 π` electron masses (`E8Action.Execution.ModeRecord.single_line_iff`), `69` MeV. Light with `1.4 · 10¹⁵` eV is seen. This takes a wave of light as one line. A heavy record can take more, and no theorem speaks of light.
+* The speed of light on a lattice shifts as the square of its energy. The limit is some `7 · 10¹¹` GeV (LHAASO, GRB 221009A).
+**So one update of a record and one hop of space can not both be read into the tick**, unless light or the hop is not as here. PM does not bound how far one update reaches (`PersistenceMechanics.Execution.UpdateReach.any_reach`). `ParticleSubstrate.Timeline` has the two readings as open. `Δ`, `Z` and `α` do not depend on this.
+
+The step of matter in the other modules is not changed.
 -/
 
 noncomputable section
@@ -148,5 +151,62 @@ theorem mirror : beta * beta * beta = beta ∧ beta * fifth * beta = -fifth ∧ 
   refine ⟨by rw [beta_square, one_mul], ?_, fun j => ?_⟩
   · ext i j; fin_cases i <;> fin_cases j <;> simp [fifth, beta]
   · fin_cases j <;> ext i k <;> fin_cases i <;> fin_cases k <;> simp [beta, alpha]
+
+/-! ## 3. The two lifts of a mirror -/
+
+/-- **The lift of `PinAction` keeps `beta` and turns `fifth`.** -/
+theorem first (n : Fin 3 → ℝ) : reflection n * beta = beta * reflection n ∧ reflection n * fifth = -(fifth * reflection n) := by
+  refine ⟨fixes_beta n, ?_⟩
+  have c : spatial n * fifth = -(fifth * spatial n) := eq_neg_of_add_eq_zero_left (fifth_cross n)
+  have f : beta * gamma * fifth = fifth * (beta * gamma) := by rw [fifth_is]; simp
+  rw [reflection, mul_assoc, c, mul_neg, ← mul_assoc, f, mul_assoc]
+
+/-- **The other lift turns `beta` and keeps `fifth`.** -/
+theorem second (n : Fin 3 → ℝ) : beta * spatial n * beta = -(beta * (beta * spatial n)) ∧ beta * spatial n * fifth = fifth * (beta * spatial n) := by
+  have c : spatial n * fifth = -(fifth * spatial n) := eq_neg_of_add_eq_zero_left (fifth_cross n)
+  have d : spatial n * beta = -(beta * spatial n) := eq_neg_of_add_eq_zero_left (RootHop.cross n)
+  have e : beta * fifth = -(fifth * beta) := eq_neg_of_add_eq_zero_right fifth_apart.2.2
+  constructor
+  · rw [mul_assoc, d, mul_neg]
+  · rw [mul_assoc, c, mul_neg, ← mul_assoc, e, neg_mul, neg_neg, mul_assoc]
+
+/-- It is a lift: it turns the direction `n` and keeps what is at a right angle. -/
+theorem second_lifts {n v : Fin 3 → ℝ} (right : spatial n * spatial v + spatial v * spatial n = 0) :
+    beta * spatial n * spatial n = -(spatial n * (beta * spatial n)) ∧ beta * spatial n * spatial v = spatial v * (beta * spatial n) := by
+  have d (w : Fin 3 → ℝ) : spatial w * beta = -(beta * spatial w) := eq_neg_of_add_eq_zero_left (RootHop.cross w)
+  constructor
+  · rw [← mul_assoc, d, neg_mul, neg_neg]
+  · rw [mul_assoc, eq_neg_of_add_eq_zero_left right, mul_neg, ← mul_assoc (spatial v), d, neg_mul, mul_assoc]
+
+/-- A term that is as independent of the three directions as `beta`. -/
+def term (x y : ℝ) : Spin := (x : ℂ) • beta + (y : ℂ) • fifth
+
+/-- **A mirror that keeps both puts them on one line.** -/
+theorem one_line {n : Fin 3 → ℝ} (unit : ∑ j, n j ^ 2 = 1) {x y x' y' : ℝ}
+    (kept : (reflection n * term x y = term x y * reflection n ∧ reflection n * term x' y' = term x' y' * reflection n) ∨
+      (beta * spatial n * term x y = term x y * (beta * spatial n) ∧ beta * spatial n * term x' y' = term x' y' * (beta * spatial n))) : x * y' = y * x' := by
+  have r2 : reflection n * reflection n = 1 := by rw [reflection_square, unit]; simp
+  have s2 : spatial n * spatial n = 1 := by rw [spatial_square, unit]; simp
+  have a {x y : ℝ} (h : reflection n * term x y = term x y * reflection n) : y = 0 := by
+    have e : (2 * y : ℂ) • (fifth * reflection n) = 0 := by
+      have := sub_eq_zero.2 h.symm
+      simp only [term, mul_add, add_mul, mul_smul_comm, smul_mul_assoc, (first n).1, (first n).2, smul_neg] at this
+      rw [← this]; module
+    have m : (fifth * reflection n) * (reflection n * fifth) = 1 := by rw [mul_assoc, ← mul_assoc (reflection n), r2, one_mul, fifth_apart.1]
+    have z : (2 * y : ℂ) • (1 : Spin) = 0 := by rw [← m, ← smul_mul_assoc, e, zero_mul]
+    have := congrFun (congrFun z 0) 0
+    simpa using this
+  have b {x y : ℝ} (h : beta * spatial n * term x y = term x y * (beta * spatial n)) : x = 0 := by
+    have e : (2 * x : ℂ) • (beta * (beta * spatial n)) = 0 := by
+      have := sub_eq_zero.2 h.symm
+      simp only [term, mul_add, add_mul, mul_smul_comm, smul_mul_assoc, (second n).1, (second n).2, smul_neg] at this
+      rw [← this]; module
+    rw [← mul_assoc, beta_square, one_mul] at e
+    have z : (2 * x : ℂ) • (1 : Spin) = 0 := by rw [← s2, ← smul_mul_assoc, e, zero_mul]
+    have := congrFun (congrFun z 0) 0
+    simpa using this
+  rcases kept with ⟨h, h'⟩ | ⟨h, h'⟩
+  · rw [a h, a h']; ring
+  · rw [b h, b h']; ring
 
 end E8Transitions.RestAndInertia
