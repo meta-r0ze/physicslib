@@ -21,7 +21,7 @@ A record of matter has two numbers that are both called mass. One is its rate at
 * `between`: at an angle `θ` between the two the factor is `1 + (m/4) cos θ`. So only a right angle does it.
 * The price: a mirror that turns the three directions and keeps rest turns the sign of `fifth` (`mirror`). So the step then tells left from right in its short waves.
 
-**What is not shown.** That E8 puts the two at a right angle. The step of matter in the other modules is not changed.
+**What is not shown.** That E8 puts the two at a right angle. `MirrorAndRest.one_line` speaks against it: a mirror that keeps both puts them on one line. The step of matter in the other modules is not changed.
 -/
 
 noncomputable section

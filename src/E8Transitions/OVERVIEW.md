@@ -519,8 +519,10 @@ It is another set of names for an even stretch, so the sky does not tell it from
 | --- | --- | --- |
 | Does a record resist a push by its rest rate? | **Not in the step of matter as it is.** The inertia is `m/(1 + m/4)`, with `m` in prices of a hop. So records of different `m` do not fall alike | `moving`, `resists`, `tools/spread_record.py` |
 | How large is this? | Free fall asks for an `m` of the electron below about `10⁻⁹`. The tick of `ClockScale` with light at one hop for a tick at most gives `0.1` | By hand |
-| Is there a way out in the same rule for a hop? | **Yes.** The even part of a hop can stand at a fifth matrix and not at that of rest. Then the inertia is the rest rate, exactly | `fifth_apart`, `fifth_undone`, `apart_square`, `moving_apart` |
-| What does it cost? | The step then tells left from right in short waves | `mirror` |
+| Is there a way out in the same rule for a hop? | The even part of a hop can stand at a fifth matrix and not at that of rest. Then the inertia is the rest rate, exactly | `fifth_apart`, `fifth_undone`, `apart_square`, `moving_apart` |
+| Does E8 allow it? | **Not if the step is kept by mirrors.** Each lift of a reflection keeps one of the two matrices and turns the other. It is open only for a step that pairs of mirrors keep | `MirrorAndRest.first`, `second`, `one_line` |
+| Then what is left? | **A hop that is far smaller than the wave of a record.** The one root update of `ClockScale`, `1/43` of the time of the electron, can then not be the hop of space. Light says so too: one wave with a turn of `π` for each update has `69` MeV at most, and light of `10¹⁵` eV is seen | By hand, `E8Action.Execution.ModeRecord.single_line_iff` |
+| What is weight? | What it costs to keep the slow side of a record in step with the fast one. If nobody pays, it falls | `MirrorAndRest.falls_behind`, `in_step_iff`, `whole` |
 
 **What others have guessed, against the rules of E8:**
 
