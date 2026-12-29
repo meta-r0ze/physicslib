@@ -112,6 +112,7 @@ classed `model`. The rows below are the readings that remain open.
 
 | Condition | Where it enters | What is needed | Limits |
 |---|---|---|---|
+| Stationary point proton and continuum radial equation | `PMAtoms.HeldHydrogen` | Obtain the isotropic electron kinetic operator, the potential −α/r with its normalization down to the origin, and the regular radial boundary from the lattice. | `CoulombKernel` provides a neutral-source equation. `axis_green_tail` is a far-field result. Use g = αm and energy −κ²/(2m) at leading order. No orbital motion, spin or recoil. |
 | Shell operator and filling | `ShellGaps`, `HundRule`, `Aufbau` | Specify the orbital energy law, fill order and spreading of the spacing budget over the packing side instead of the oscillator-shell count. A uniform spin–orbit coupling over the sector gives 1/ν. Charging the Governor uses χ/Δ. | Different gaps and hindrances follow. Hund multiplicities are conditional on occupancy. No comparison selects the operator. |
 | Common nuclear pair weights | `NuclearBinding.pairwise_binding` | Use the same pp, pn and nn weights for both mirror nuclei and helium-4. | Forces the mirror sum. An excess can also arise from changing the weights. It does not prove a particular four-body term. Diagnostic only. |
 

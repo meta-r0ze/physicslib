@@ -7,6 +7,12 @@ The map of what the atomic/composite extension proves. Open work is in
 
 The nuclear spin term remains open. `HadronTransfer.PionSpin.split_iff` rules out splitting the pn triplet and singlet by the direction average of one pion with equal component weights. Unequal ranges, the directional tensor and short-range physics need a nuclear calculation.
 
+## One electron and a stationary proton
+
+`HeldHydrogen.spectrum` gives both directions for the reduced radial wave without angular momentum. It vanishes at zero and infinity exactly at κ = g/n for a nonzero solution and a positive integer n. Two mean value estimates control the slope. Unless the derivative chain stops, a high derivative after rescaling would have an impossible interior extremum. Running the recurrence backwards builds every allowed level.
+
+`ground_unique` gives r exp(−gr) up to normalization. The radial probability peaks at 1/g. For g = αm the leading kinetic energy reading gives the existing Bohr radius, Rydberg energy and levels (`radius`, `rydberg`, `levels`). With the full bill in electron units, g = αw and κ² = 1−w² give w = 1/√(1+α²/n²). The first-order binding agrees. `full_error` isolates the order α⁴ difference. Spin and the square of the pull are missing at that order. Neither calculation includes recoil.
+
 ## Hierarchy
 
 ```
@@ -136,6 +142,7 @@ modules fix the structure, not the values.
 | `HundRule` | Hund's first rule from the persistence filter: same-spin pairs `C(up,2)+C(down,2)` are maximized by the aligned split (`hund_maximizes`), uniquely up to mirror (`hund_unique`), `2S = min(k, 2m−k)` (`hundSpin2_eq`). `groundMultiplicity_aufbau` gives the predictions. The observed table and exceptions live in e8p. | the fill order (`Aufbau`) |
 | `NuclearShells` | `e8ShellLadder`, `e8ShellOccupations` aliases; `nuclearMagic = [2,8,20,28,50,82,96,126,152,184]`, each closure proved as an E8 expression; `nuclearShellSizes = [2,6,12,8,22,32,14,30,26,32]` |
 | `Shells` | `orbitalCapacity l = 2(2l+1)`, `shellCapacity n = 2n²`, `shell_capacities : 2,8,18,32` | spin-1/2, angular-momentum degeneracy |
+| `HeldHydrogen` | `spectrum`, `ground_unique`, `levels` | continuum point pull, no orbital angular momentum |
 | `Hydrogen` | `rydbergEV_bounds : 13.6056930–13.6056931 eV`; `bohrRadius_bounds : 0.5291772–0.5291773 Å`; `hydrogenLevel_ratio`; `ground_is_lowest` | electron rest energy and `ħc` as unit inputs; certified `α` |
 | `NucleusInterface` | the nucleus as a `CompositeExecution` of `A` nucleon records: catalogue charge labels (`nucleon_charges`, `nucleonLabel`), total `Z` (`nuclide_charge`), read exactly (`nucleus_reads_charge`); a charged nucleus carries flux on every shell (`charged_nucleus_shells_carry`); a matched boundary admits any flux (`matched_admissible`); `nucleus_persists` | overhead, capacity, binding and whole are inputs |
 | `AtomInterface` | the atom as a `CompositeExecution` of the nucleus record and `Z` electron records: labels relative to the nucleus (`atomLabel`, `atom_labels`), neutral (`atom_neutral`), no flux out (`atom_admissible`); `atom_persists` | overhead, capacity, binding and whole are inputs |

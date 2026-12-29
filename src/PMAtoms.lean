@@ -17,6 +17,7 @@ import PMAtoms.ElectronCloud
 import PMAtoms.Aufbau
 import PMAtoms.PeriodicTable
 import PMAtoms.Hydrogen
+import PMAtoms.HeldHydrogen
 import PMAtoms.Hyperfine
 import PMAtoms.NucleusInterface
 import PMAtoms.AtomInterface
