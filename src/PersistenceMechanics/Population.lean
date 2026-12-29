@@ -68,6 +68,7 @@ theorem shared_fixed : Separate (S := Bool × Bool) (R := fun _ : Fin 2 => Bool 
 section parts
 variable {E P : Type*} [NormedAddCommGroup E] [ProtocolReading P] {n : ℕ} (part : Fin n → AdmittedExecution E P)
 
+omit [ProtocolReading P] in
 /-- **Executions side by side are separate, and each follows its own rule.** -/
 theorem side_by_side : Separate (fun i (s : JointState part) => s i) ∧ ∀ i, Lumpable (jointTick part) fun s => s i :=
   ⟨fun f => ⟨f, rfl⟩, fun i x y e => joint_tick_local part x y i e⟩

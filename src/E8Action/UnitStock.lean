@@ -165,7 +165,7 @@ theorem held_after (hd : ∀ j, d j ≠ 0) (N : ℤ) (u : Units X) (x : X) (a b 
   have := hd i
   have := hd j
   by_cases e : j = i
-  · subst e; cases p <;> cases q <;> simp [held, writes, JointStep.flip, hop, WholeRate.carry, sub_eq_add_neg, *] <;> try ring
+  · subst e; cases p <;> cases q <;> (simp [held, writes, JointStep.flip, hop, WholeRate.carry, sub_eq_add_neg, *]; try ring)
   · cases p <;> cases q <;> simp [held, writes, JointStep.flip, hop, WholeRate.carry, e]
 
 /-- **Each share of a positive unit belongs to a world** with its opposite next to it, and neutral elsewhere. Any of its four units can be the one that came. -/

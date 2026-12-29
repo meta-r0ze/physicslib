@@ -141,7 +141,7 @@ def ring (n : ℕ) (p : ℕ → Dart E) : E →₀ ℤ := ∑ i ∈ range n, sin
 theorem ring_out {n : ℕ} {p : ℕ → Dart E} (on : ∀ i, tail src tgt (p (i + 1)) = head src tgt (p i)) (close : p n = p 0) (v : V) : out src tgt (ring n p) v = 0 := by
   have one (q : Dart E) : out src tgt (single q.1 (sign q)) v = (if tail src tgt q = v then 1 else 0) - if head src tgt q = v then 1 else 0 := by
     rw [out_single]; obtain ⟨e, s⟩ := q
-    cases s <;> simp only [sign, tail, head, Bool.false_eq_true, ite_false, ite_true] <;> split_ifs <;> simp
+    cases s <;> (simp only [sign, tail, head, Bool.false_eq_true, ite_false, ite_true]; try split_ifs) <;> simp
   have : out src tgt (ring n p) v = ∑ i ∈ range n, ((if tail src tgt (p i) = v then (1 : ℤ) else 0) - if tail src tgt (p (i + 1)) = v then 1 else 0) := by
     change outHom src tgt v (ring n p) = _
     rw [ring, map_sum]
@@ -304,7 +304,7 @@ theorem square_least : (∀ v, out start (stop axes) square v = 0) ∧ square.su
     by_cases p : (0 : Fin 3 → ℤ) = v <;> by_cases q : (![1, 0, 0] : Fin 3 → ℤ) = v <;> by_cases r : (![0, 1, 0] : Fin 3 → ℤ) = v <;> by_cases t : (![1, 1, 0] : Fin 3 → ℤ) = v <;> simp only [p, q, r, t, ite_true, ite_false] <;> norm_num
   have n : square ≠ 0 := fun h => by
     have := DFunLike.congr_fun h (0, 0)
-    simp [square, Finsupp.single_apply] at this
+    simp [square] at this
   exact ⟨z, le_antisymm (card_le_four _ _ _ _ _ _ _ _) (low _ n z), low⟩
 
 /-- **On the twelve links of the slice it is three, a triangle.** -/
@@ -318,7 +318,7 @@ theorem triangle_least : (∀ v, out start (stop six) triangle v = 0) ∧ triang
     by_cases p : (0 : Fin 3 → ℤ) = v <;> by_cases q : (![1, 1, 0] : Fin 3 → ℤ) = v <;> by_cases r : (![1, 0, -1] : Fin 3 → ℤ) = v <;> simp only [p, q, r, ite_true, ite_false] <;> norm_num
   have n : triangle ≠ 0 := fun h => by
     have := DFunLike.congr_fun h (0, 0)
-    simp [triangle, Finsupp.single_apply] at this
+    simp [triangle] at this
   refine ⟨z, n, le_antisymm ?_ (low _ n z), low⟩
   have := Finsupp.support_add (g₁ := single ((0 : Fin 6), (0 : Fin 3 → ℤ)) (1 : ℤ) + single (3, 0) (-1)) (g₂ := single (4, ![1, 0, -1]) (-1))
   refine (card_le_card this).trans ((card_union_le _ _).trans ?_)
@@ -360,7 +360,7 @@ theorem one_write {f : E →₀ ℤ} {e : E} {k : ℤ} (hk : k ≠ 0) (loop : �
     apply single_link
     by_cases p : src a = src e <;> by_cases q : tgt a = src e <;> by_cases r : src a = tgt e <;> by_cases s : tgt a = tgt e <;> simp [p, q, r, s] at x y <;> first | exact Or.inl ⟨p, s⟩ | exact Or.inr ⟨r, q⟩ | omega
   subst this
-  simp only [ite_true, loop a, (loop a).symm, ite_false, sub_zero] at x
+  simp only [ite_true, (loop a).symm, ite_false, sub_zero] at x
   rw [x]
 
 /-! ## What the price prefers -/

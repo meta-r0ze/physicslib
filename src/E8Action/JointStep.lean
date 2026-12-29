@@ -62,7 +62,7 @@ def place (x : X) (v : n → ℂ) : X → n → ℂ := Pi.single x v
 /-- What the step does to the overlap of two places. -/
 def cross (x z : X) : Matrix n n ℂ := ∑ d, ∑ f, if x + e d = z + e f then (star (θ d x) * θ f z) • ((A d)ᴴ * A f) else 0
 
-omit [DecidableEq D] [DecidableEq n] in
+omit [Fintype X] [DecidableEq D] [DecidableEq n] in
 theorem step_place (x : X) (v : n → ℂ) (y : X) : step e θ A (place x v) y = ∑ d, if x + e d = y then θ d x • (A d *ᵥ v) else 0 := by
   refine sum_congr rfl fun d _ => ?_
   by_cases h : x + e d = y
@@ -103,6 +103,7 @@ theorem cross_of_keeps (h : Keeps e θ A) (x z : X) : cross e θ A x z = if x = 
     rw [sum_eq_single x (fun y _ g => by simp [g]) (by simp)]; simp
   · rw [sum_eq_single x (fun y _ g => by simp [g]) (by simp)]; simp [k]
 
+omit [Fintype X] [DecidableEq X] [DecidableEq D] [DecidableEq n] in
 /-- **Other frames, the same step.** -/
 theorem covariant (χ : X → ℂ) (u : ∀ x, star (χ x) * χ x = 1) (ψ : X → n → ℂ) :
     step e (fun d x => χ (x + e d) * θ d x * star (χ x)) A (fun x => χ x • ψ x) = fun x => χ x • step e θ A ψ x := by
@@ -139,6 +140,7 @@ theorem coin_and_shift [DecidableEq n] (o : ∀ a b, a ≠ b → (A a)ᴴ * A b 
   · subst h; conv_rhs => rw [q a, her a]
   · rw [← her a, z a b h]
 
+omit [DecidableEq X] [DecidableEq D] in
 /-- **Each such step keeps the norm, for all phases.** -/
 theorem coin_keeps (o : ∀ a b, a ≠ b → (A a)ᴴ * A b = 0) (s : ∑ d, (A d)ᴴ * A d = 1) (u : ∀ d x, star (θ d x) * θ d x = 1) : Keeps e θ A := by
   intro φ ψ
@@ -156,6 +158,7 @@ theorem coin_keeps (o : ∀ a b, a ≠ b → (A a)ᴴ * A b = 0) (s : ∑ d, (A 
   refine sum_congr rfl fun y _ => ?_
   rw [← dotProduct_sum, ← sum_mulVec, s, one_mulVec]
 
+omit [DecidableEq X] [DecidableEq D] [DecidableEq n] in
 /-- **A phase at the place that reads the field may follow.** So the step with a field is not fixed by the one without. -/
 theorem dressed_keeps (h : Keeps e θ A) (V : X → ℂ) (u : ∀ x, star (V x) * V x = 1) (φ ψ : X → n → ℂ) :
     overlap (fun x => V x • step e θ A φ x) (fun x => V x • step e θ A ψ x) = overlap φ ψ := by
@@ -165,7 +168,7 @@ theorem dressed_keeps (h : Keeps e θ A) (V : X → ℂ) (u : ∀ x, star (V x) 
 
 /-! ### Room -/
 
-omit [Fintype X] [DecidableEq X] [AddCommGroup X] [DecidableEq n] in
+omit [Fintype X] [DecidableEq X] [AddCommGroup X] [DecidableEq D] [DecidableEq n] in
 /-- **Each direction needs its own dimension.** -/
 theorem enough_room [DecidableEq n] (o : ∀ a b, a ≠ b → (A a)ᴴ * A b = 0) (nz : ∀ d, A d ≠ 0) : Fintype.card D ≤ Fintype.card n := by
   have ex (d : D) : ∃ v, A d *ᵥ v ≠ 0 := by
@@ -210,6 +213,7 @@ theorem sixfold (o : ∀ a b, a ≠ b → (A a)ᴴ * A b = 0) (s : ∑ d, (A d)�
   rw [Matrix.trace_sum, sum_congr rfl fun d _ => (like d a).trans hm, sum_const, card_univ, Matrix.trace_one, nsmul_eq_mul] at t
   exact ⟨m, by exact_mod_cast t.symm⟩
 
+omit [Fintype D] [DecidableEq D] [DecidableEq n] in
 /-- **No fixed copy.** If the parts `w` are not orthogonal, no register with orthogonal parts has them in a fixed place. -/
 theorem no_copy {m : Type*} [Fintype m] [DecidableEq m] (w : D → Matrix m m ℂ) (J : Matrix n m ℂ) (iso : Jᴴ * J = 1) (copy : ∀ d, A d * J = J * w d) (o : ∀ a b, a ≠ b → (A a)ᴴ * A b = 0) (a b : D) (ab : a ≠ b) : (w a)ᴴ * w b = 0 := by
   calc (w a)ᴴ * w b = (w a)ᴴ * (Jᴴ * J) * w b := by rw [iso, Matrix.mul_one]
@@ -258,6 +262,7 @@ variable {d : Fin 3 → X} (θ : Way → X → ℂ) (A : Way → Matrix n n ℂ)
 def first (d : Fin 3 → X) (a b : Way) (x : X) : ℂ := star (θ a x) * θ b (x + hop d a - hop d b)
 def second (d : Fin 3 → X) (a b : Way) (x : X) : ℂ := star (θ (flip b) x) * θ (flip a) (x + hop d a - hop d b)
 
+omit [Fintype X] [DecidableEq X] in
 /-- **Only the square is read.** A change of the frames changes both ways by the same phase. -/
 theorem flux_frame (χ : X → ℂ) (u : ∀ x, star (χ x) * χ x = 1) (a b : Way) (x : X) :
     let θ' := fun c y => χ (y + hop d c) * θ c y * star (χ y)
@@ -274,6 +279,7 @@ theorem flux_frame (χ : X → ℂ) (u : ∀ x, star (χ x) * χ x = 1) (a b : W
   calc _ = (star (θ a x) * θ b z * (θ (flip b) x * star (θ (flip a) z))) * (star (χ (x + hop d a)) * χ (x + hop d a)) * (star (χ (x + hop d (flip b))) * χ (x + hop d (flip b))) * (star (χ x) * χ x) * (star (χ z) * χ z) := by ring
     _ = _ := by rw [u1, u2, u3, u4]; ring
 
+omit [Fintype X] [DecidableEq X] in
 /-- **One square serves all four corners.** Read from the next corner, with the way `b` turned round, it has the conjugate phase. -/
 theorem other_corner (link : ∀ a x, θ (flip a) (x + hop d a) = star (θ a x)) (a b : Way) (x : X) :
     first θ d a (flip b) (x - hop d b) * star (second θ d a (flip b) (x - hop d b)) = star (first θ d a b x * star (second θ d a b x)) := by
@@ -288,6 +294,7 @@ theorem other_corner (link : ∀ a x, θ (flip a) (x + hop d a) = star (θ a x))
   simp only [first, second, p, flip_flip, l1, l2, l3, l4, star_mul', star_star]
   ring
 
+omit [Fintype X] [DecidableEq n] in
 theorem cross_two (W : Wide d) {a b : Way} (ab : a.1 ≠ b.1) (x : X) :
     cross (hop d) θ A x (x + hop d a - hop d b) = first θ d a b x • ((A a)ᴴ * A b) + second θ d a b x • ((A (flip b))ᴴ * A (flip a)) := by
   have ne : a ≠ b := fun h => ab (by rw [h])
@@ -303,7 +310,7 @@ theorem cross_two (W : Wide d) {a b : Way} (ab : a.1 ≠ b.1) (x : X) :
     by_cases h1 : c = a
     · subst h1
       by_cases h2 : f = b
-      · subst h2; simp [k, nf, first]
+      · subst h2; simp [nf, first]
       · simp [k, h2, nf]
     · by_cases h3 : c = flip b
       · subst h3
@@ -422,7 +429,7 @@ theorem parts_one : ∑ a, (walkPart a)ᴴ * walkPart a = 1 := by
   generalize ((√3 : ℝ) : ℂ)⁻¹ = r at a2 ca ⊢
   generalize ((√2 : ℝ) : ℂ)⁻¹ = b at b2 cb ⊢
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_four, side, alpha, beta, gamma, ca, cb, c2, c3] <;> ring_nf <;> (try simp only [Complex.I_sq, I3, Complex.I_pow_four, a2, b2]) <;> (try ring)
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_four, side, alpha, beta, gamma, ca, cb, c2, c3] <;> ring_nf <;> (try simp only [Complex.I_sq, Complex.I_pow_four, a2, b2]) <;> (try ring)
 
 section
 variable {X n : Type*} [AddCommGroup X] [Fintype X] [DecidableEq X] [Fintype n] [DecidableEq n] (d : Fin 3 → X) (θ : Way → X → ℂ) (A : Way → Matrix n n ℂ)
@@ -455,7 +462,7 @@ theorem pair_norm {X : Type*} [AddCommGroup X] [Fintype X] [DecidableEq X] (e : 
     overlap (step e θ A φ) (step e θ A φ) = 1 / 2 * (cross e θ A x x 0 0 + cross e θ A z z 0 0) + Complex.I / 2 * (cross e θ A x z 0 0 - cross e θ A z x 0 0) := by
   intro φ
   have en (M : Spin) (p q : ℂ) : star (Pi.single 0 p : Fin 4 → ℂ) ⬝ᵥ (M *ᵥ Pi.single 0 q) = star p * M 0 0 * q := by
-    simp [← Pi.single_star]; ring
+    simp; ring
   simp only [φ, step_add, (overlap_add _ _ _).1, (overlap_add _ _ _).2, overlap_places, en]
   simp only [star_mul', RCLike.star_def, sr, Complex.conj_I]
   linear_combination (cross e θ A x x 0 0 - Complex.I ^ 2 * cross e θ A z z 0 0 + Complex.I * (cross e θ A x z 0 0 - cross e θ A z x 0 0)) * h2 - 1 / 2 * cross e θ A z z 0 0 * Complex.I_sq
@@ -476,7 +483,7 @@ theorem walk_loses : let φ : Six → Fin 4 → ℂ := place 0 (Pi.single 0 (((�
   constructor
   · simp only [φ, (overlap_add _ _ _).1, (overlap_add _ _ _).2, o, ne, Ne.symm ne, ite_true, ite_false]
     generalize (((√2)⁻¹ : ℝ) : ℂ) = r at h2 sr
-    simp [← Pi.single_star, sr]
+    simp [sr]
     linear_combination (1 - Complex.I ^ 2) * h2 - (1 / 2) * Complex.I_sq
   · have u (a : Way) (x : Six) := (bent_link a x).2
     have c1 := cross_two bent walkPart six_wide (a := (0, true)) (b := (1, true)) (by decide) 0
@@ -527,6 +534,7 @@ variable [Fintype X] {n : Type*} [Fintype n] [DecidableEq n] (A : Way → Matrix
 /-- A carrier at `x` with the links in the state `m`, after one tick in which each hop writes on its link. -/
 def sent (x : X) (m : Fin 3 → X → ℤ) (v : n → ℂ) (s : X × (Fin 3 → X → ℤ)) : n → ℂ := ∑ a, if s = (x + hop d a, writes d a x m) then A a *ᵥ v else 0
 
+omit [DecidableEq n] in
 /-- **What two such states have in common** after the tick: only the ways that end at one place with one state of the links. -/
 theorem sent_overlap (x z : X) (m m' : Fin 3 → X → ℤ) (v w : n → ℂ) : ∑' s, star (sent d A x m v s) ⬝ᵥ sent d A z m' w s =
     ∑ a, ∑ b, if (x + hop d a, writes d a x m) = (z + hop d b, writes d b z m') then star v ⬝ᵥ (((A a)ᴴ * A b) *ᵥ w) else 0 := by
@@ -552,6 +560,7 @@ variable {d}
 /-- The state of the links for the second place: the two ways that go to `x + a` end alike. -/
 def other (d : Fin 3 → X) (x : X) (m : Fin 3 → X → ℤ) : Fin 3 → X → ℤ := fun i y => WholeRate.carry 0 x m i y + if i = 1 ∧ y = x + d 0 - d 1 then 1 else 0
 
+omit [Fintype X] in
 /-- **Both obey one law of Gauss**: the divergence less the charge is the same. -/
 theorem record_law (x y : X) (m : Fin 3 → X → ℤ) :
     WholeRate.out d (other d x m) y - (if y = x + d 0 - d 1 then 1 else 0) = WholeRate.out d m y - if y = x then 1 else 0 := by
@@ -560,6 +569,7 @@ theorem record_law (x y : X) (m : Fin 3 → X → ℤ) :
   rw [r, WholeRate.carry_gauss, sub_add_cancel] at h
   linarith
 
+omit [DecidableEq n] in
 /-- **A record does not mend it.** The two inputs have nothing in common, being at two places. After the tick they have in common the one part that was cancelled before. -/
 theorem record_breaks (W : Wide d) (x : X) (m : Fin 3 → X → ℤ) (v w : n → ℂ) :
     ∑' s, star (sent d A x m v s) ⬝ᵥ sent d A (x + d 0 - d 1) (other d x m) w s = star v ⬝ᵥ (((A (0, true))ᴴ * A (1, true)) *ᵥ w) := by
@@ -600,6 +610,7 @@ abbrev All (X I : Type*) := (X × (Fin 3 → X → ℤ)) × (Way × I)
 /-- **The hop with its record.** The carrier goes the way that it holds, writes on the link, and then holds the way back. -/
 def swap (s : All X I) : All X I := ((s.1.1 + hop d s.2.1, writes d s.2.1 s.1.1 s.1.2), (flip s.2.1, s.2.2))
 
+omit [Fintype I] [DecidableEq I] in
 /-- **It is its own inverse.** So no two states end alike. -/
 theorem swap_swap (s : All X I) : swap d (swap d s) = s := by
   obtain ⟨⟨x, m⟩, a, i⟩ := s
@@ -645,6 +656,7 @@ theorem joint_back {G : Matrix (Way × I) (Way × I) ℂ} (hG : Gᴴ * G = 1) (�
   change ((Gᴴ * G) *ᵥ fun c => ψ (s.1, c)) s.2 = _
   rw [hG, one_mulVec]
 
+omit [DecidableEq I] in
 /-- **Gauss is kept exactly.** `ρ` is the charge that does not move. -/
 theorem joint_gauss (G : Matrix (Way × I) (Way × I) ℂ) (ρ : X → ℤ) (ψ : All X I → ℂ) (law : ∀ s, ψ s ≠ 0 → ∀ y, WholeRate.out d s.1.2 y = ρ y + if y = s.1.1 then 1 else 0)
     (s : All X I) (h : joint d G ψ s ≠ 0) (y : X) : WholeRate.out d s.1.2 y = ρ y + if y = s.1.1 then 1 else 0 := by
@@ -683,6 +695,7 @@ def turn (S : Matrix R R ℂ) (T : Matrix R N ℂ) : Matrix R R ℂ := S * ((2 :
 theorem sector_first (t : Tᴴ * T = 1) : turn S T * T = S * T := by
   rw [turn, Matrix.mul_assoc, Matrix.sub_mul, Matrix.smul_mul, Matrix.mul_assoc, t, Matrix.mul_one, Matrix.one_mul, two_smul, add_sub_cancel_right]
 
+omit [DecidableEq N] in
 /-- and `S T` goes to the two of them. `Tᴴ S T` is the mean over the six neighbours, with the phases of the links. -/
 theorem sector_second (s : S * S = 1) : turn S T * (S * T) = (2 : ℂ) • (S * T * (Tᴴ * S * T)) - T := by
   rw [turn, Matrix.mul_assoc, Matrix.sub_mul, Matrix.smul_mul, Matrix.one_mul, Matrix.mul_sub, Matrix.mul_smul, ← Matrix.mul_assoc S S T, s, Matrix.one_mul]
@@ -744,7 +757,7 @@ theorem hopWave_self (μ : ℝ) (k : Fin 3 → ℝ) : hopWave m μ k * hopWave m
     fin_cases i <;> fin_cases j <;> simp only [bridge2, Matrix.mul_apply, Fin.sum_univ_two] <;> simp <;> first | linear_combination sc | ring
   have b2 : (bridge2 μ)ᴴ = bridge2 μ := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp only [bridge2, conjTranspose_apply] <;> simp [← Complex.ofReal_sin, ← Complex.ofReal_cos, -Complex.ofReal_sin, -Complex.ofReal_cos]
+    fin_cases i <;> fin_cases j <;> simp only [bridge2, conjTranspose_apply] <;> simp [-Complex.ofReal_sin, -Complex.ofReal_cos]
   constructor
   · rw [hopWave, ← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul, d1, b1, Matrix.one_mul, Matrix.one_kronecker_one, Matrix.one_kronecker_one]
   · rw [hopWave, Matrix.conjTranspose_kronecker, Matrix.conjTranspose_kronecker, d2, b2, conjTranspose_one]

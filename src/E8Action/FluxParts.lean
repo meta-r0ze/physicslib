@@ -76,6 +76,7 @@ def slope (φ : X → ℝ) : Flow X := WithLp.toLp 2 fun l => φ (l.2 + d l.1) -
 /-- What the squares can reach. -/
 def rings : Submodule ℝ (Flow X) := Submodule.span ℝ (Set.range fun t : Fin 3 × Fin 3 × X => ring d t.1 t.2.1 t.2.2)
 
+omit [AddCommGroup X] in
 theorem inner_one (m : Flow X) (j : Fin 3) (x : X) : inner ℝ (one j x) m = m (j, x) := by
   rw [one, EuclideanSpace.inner_single_left]; simp
 
@@ -91,7 +92,7 @@ theorem inner_slope (φ : X → ℝ) (m : Flow X) : inner ℝ (slope d φ) m = -
   simp only [mul_comm (φ _)]
   ring
 
-omit [DecidableEq X] in
+omit [AddCommGroup X] [DecidableEq X] in
 theorem inner_even (c : Fin 3 → ℝ) (m : Flow X) : inner ℝ (even c) m = ∑ j, c j * total m j := by
   simp only [PiLp.inner_apply, even, RCLike.inner_apply, conj_trivial, Fintype.sum_prod_type, total, mul_sum, mul_comm]
 
@@ -110,6 +111,7 @@ theorem slope_total (φ : X → ℝ) (j : Fin 3) : total (slope d φ) j = 0 := b
   simp only [total, slope, sum_sub_distrib]
   rw [sub_eq_zero]; exact Equiv.sum_comp (Equiv.addRight (d j)) φ
 
+omit [DecidableEq X] in
 /-- **What nobody sees who looks at one place or one square.** No number goes out of any place and none round any square exactly if each axis has the same number on all its links. The three steps have to reach all places. -/
 theorem even_iff (gen : AddSubgroup.closure (Set.range d) = ⊤) (m : Flow X) : ((∀ x, away d m x = 0) ∧ ∀ i j x, round d m i j x = 0) ↔ ∃ c, m = even c := by
   constructor
@@ -247,6 +249,7 @@ theorem parts (gen : AddSubgroup.closure (Set.range d) = ⊤) (m : Flow X) : ∃
     rw [norm_add_sq_real, norm_add_sq_real, o1, inner_add_left, real_inner_comm, o3, real_inner_comm, o2]
     ring
 
+omit [DecidableEq X] in
 /-- **Three numbers are left**, on each closed world that the three steps reach. -/
 theorem three_left (gen : AddSubgroup.closure (Set.range d) = ⊤) : ∃ E : (Fin 3 → ℝ) ≃ {m : Flow X // (∀ x, away d m x = 0) ∧ ∀ i j x, round d m i j x = 0}, ∀ c j, total (E c).1 j = Fintype.card X * c j := by
   have card : (Fintype.card X : ℝ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
@@ -256,6 +259,7 @@ theorem three_left (gen : AddSubgroup.closure (Set.range d) = ⊤) : ∃ E : (Fi
   · obtain ⟨c, h⟩ := (even_iff d gen m.1).1 m.2
     exact ⟨c, Subtype.ext h.symm⟩
 
+omit [DecidableEq X] in
 /-- **It is not a slope.** No number at the places has the same slope on all links of an axis, unless it is zero. -/
 theorem not_a_slope (φ : X → ℝ) (c : Fin 3 → ℝ) (h : slope d φ = even c) : c = 0 := by
   funext j

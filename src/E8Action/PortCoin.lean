@@ -439,7 +439,7 @@ theorem spinTurn_back (θ : ℝ) (a : Way) : spinTurn θ (JointStep.flip a) * sp
   obtain ⟨h, q⟩ := sigma_facts.1 j
   have sc : (Real.cos θ : ℂ) * Real.cos θ + (Real.sin θ : ℂ) * Real.sin θ = 1 := by exact_mod_cast (by nlinarith [Real.sin_sq_add_cos_sq θ] : Real.cos θ * Real.cos θ + Real.sin θ * Real.sin θ = 1)
   have key (x y : ℂ) (hx : x * x = -1) (e : (Real.cos θ : ℂ) * Real.cos θ + y * y = 1) : ((Real.cos θ : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) + (x * -y) • sigma j) * ((Real.cos θ : ℂ) • 1 + (x * y) • sigma j) = 1 := by
-    simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, q, smul_smul]
+    simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, q]
     linear_combination (norm := module) e • (1 : Matrix (Fin 2) (Fin 2) ℂ) - (y * y * hx) • (1 : Matrix (Fin 2) (Fin 2) ℂ)
   constructor
   · cases b
@@ -471,7 +471,7 @@ theorem spin_square (k : Fin 3 → ℝ) : (∑ j, (Real.sin (k j) : ℂ) • sig
   have c01 := c 1 0 (by decide)
   have c02 := c 2 0 (by decide)
   have c12 := c 2 1 (by decide)
-  simp only [Fin.sum_univ_three, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, (h _).2, c01, c02, c12, smul_smul]
+  simp only [Fin.sum_univ_three, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, (h _).2, c01, c02, c12]
   push_cast; module
 
 /-! ### The waves of the second mixer -/

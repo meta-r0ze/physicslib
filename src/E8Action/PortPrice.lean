@@ -80,6 +80,7 @@ theorem hop_bill (a : Way) (s : X × (Fin 3 → X → ℤ)) : bill (go d a s).2 
     simp only [e]
     rw [key]; simp [ahead]; ring
 
+omit [Fintype X] [DecidableEq X] in
 /-- **The six numbers around a place add up to its charge.** -/
 theorem ahead_sum (s : X × (Fin 3 → X → ℤ)) : ∑ a, ahead d a s = WholeRate.out d s.2 s.1 := by
   rw [Fintype.sum_prod_type, WholeRate.out]
@@ -256,6 +257,7 @@ theorem road {u e o : ℂ} (moves : ¬(u = e ∧ e = o)) (s : Charge X) : ∃ r 
       change ∑ j, net ((go d (w (f^[n] s).2) (f^[n] s).1, JointStep.flip (w (f^[n] s).2)) : Charge X) j = _
       rw [next_total, ih]; simp [w]; ring
 
+omit [AddCommGroup X] [DecidableEq X] in
 theorem road_new {r : ℕ → Charge X} {T : ℤ} (h : (∀ n : ℕ, ∑ j, net (r n) j = T - n) ∨ ∀ n : ℕ, ∑ j, net (r n) j = T + n) : Function.Injective r := by
   intro a b e
   rcases h with h | h <;> · have := h a; rw [e, h b] at this; omega
@@ -280,6 +282,7 @@ theorem nothing_pays {u e o : ℂ} (moves : ¬(u = e ∧ e = o)) (F : Charge X �
     | succ n ih => rw [kept _ _ (step n), ih]
   exact Set.infinite_range_of_injective (road_new tot) ((few (F (r 0))).subset (Set.range_subset_iff.2 fun n => (eq n).le))
 
+omit [Fintype X] in
 /-- **The bounce does it with two states.** -/
 theorem bounce_range {z : ℂ} (s : Charge X) : let B : Set (Charge X) := {s, bounce d s}; B.Finite ∧ ∀ s ∈ B, ∀ t, Next d (PortCoin.coin z z z) s t → t ∈ B := by
   refine ⟨Set.toFinite _, fun t ht r hr => ?_⟩

@@ -1,7 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Analysis.InnerProductSpace.LinearMap
-import Mathlib.Analysis.Normed.Operator.Compact
+import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Order.Filter.Ultrafilter.Basic
@@ -274,6 +274,7 @@ variable [CompleteSpace H]
 /-- The mean of `⟪x, ψₙ⟫⟪ψₙ, y⟫` over the first ticks. -/
 def avg (ψ : H) (N : ℕ) (x y : H) : ℂ := (∑ n ∈ range (N + 1), ⟪x, after U n ψ⟫_ℂ * ⟪after U n ψ, y⟫_ℂ) / (N + 1 : ℕ)
 
+omit [CompleteSpace H] in
 theorem avg_bound (ψ : H) (N : ℕ) (x y : H) : ‖avg U ψ N x y‖ ≤ ‖ψ‖ ^ 2 * ‖x‖ * ‖y‖ := by
   rw [avg, norm_div, Complex.norm_natCast, div_le_iff₀ (by positivity)]
   refine (norm_sum_le _ _).trans ((sum_le_sum fun n _ => (?_ : _ ≤ ‖ψ‖ ^ 2 * ‖x‖ * ‖y‖)).trans (by simp; ring_nf; rfl))
@@ -284,6 +285,7 @@ theorem avg_bound (ψ : H) (N : ℕ) (x y : H) : ‖avg U ψ N x y‖ ≤ ‖ψ�
   calc _ ≤ (‖x‖ * ‖ψ‖) * (‖ψ‖ * ‖y‖) := mul_le_mul a c (norm_nonneg _) (by positivity)
     _ = _ := by ring
 
+omit [CompleteSpace H] in
 theorem lim_exists (ψ x y : H) : ∃ z, Tendsto (fun N => avg U ψ N x y) (hyperfilter ℕ : Filter ℕ) (𝓝 z) := by
   have c : IsCompact (Metric.closedBall (0 : ℂ) (‖ψ‖ ^ 2 * ‖x‖ * ‖y‖)) := isCompact_closedBall _ _
   obtain ⟨z, -, hz⟩ := c.ultrafilter_le_nhds ((hyperfilter ℕ).map fun N => avg U ψ N x y) (by
@@ -294,8 +296,10 @@ theorem lim_exists (ψ x y : H) : ∃ z, Tendsto (fun N => avg U ψ N x y) (hype
 /-- A mean over all ticks. -/
 def lim (ψ x y : H) : ℂ := (lim_exists U ψ x y).choose
 
+omit [CompleteSpace H] in
 theorem lim_spec (ψ x y : H) : Tendsto (fun N => avg U ψ N x y) (hyperfilter ℕ : Filter ℕ) (𝓝 (lim U ψ x y)) := (lim_exists U ψ x y).choose_spec
 
+omit [CompleteSpace H] in
 theorem lim_unique {ψ x y : H} {z : ℂ} (h : Tendsto (fun N => avg U ψ N x y) (hyperfilter ℕ : Filter ℕ) (𝓝 z)) : lim U ψ x y = z := tendsto_nhds_unique (lim_spec U ψ x y) h
 
 /-- The operator of this mean. -/
@@ -309,11 +313,13 @@ def meanOp (ψ : H) : H →L[ℂ] H := InnerProductSpace.continuousLinearMapOfBi
 theorem meanOp_inner (ψ x y : H) : ⟪meanOp U ψ x, y⟫_ℂ = lim U ψ x y := by
   rw [meanOp, InnerProductSpace.continuousLinearMapOfBilin_apply]; rfl
 
+omit [CompleteSpace H] in
 theorem avg_conj (ψ : H) (N : ℕ) (x y : H) : avg U ψ N y x = starRingEnd ℂ (avg U ψ N x y) := by
   simp only [avg, map_div₀, map_sum, map_mul, inner_conj_symm, map_natCast]
   congr 1
   exact sum_congr rfl fun n _ => mul_comm _ _
 
+omit [CompleteSpace H] in
 theorem lim_conj (ψ x y : H) : lim U ψ y x = starRingEnd ℂ (lim U ψ x y) :=
   lim_unique U (((Complex.continuous_conj.tendsto _).comp (lim_spec U ψ x y)).congr fun N => (avg_conj U ψ N x y).symm)
 
@@ -321,6 +327,7 @@ theorem meanOp_symm (ψ : H) : (meanOp U ψ : H →ₗ[ℂ] H).IsSymmetric := fu
   change ⟪meanOp U ψ x, y⟫_ℂ = ⟪x, meanOp U ψ y⟫_ℂ
   rw [← inner_conj_symm x, meanOp_inner, meanOp_inner, ← lim_conj]
 
+omit [CompleteSpace H] in
 /-- The mean of the shares of `x`. -/
 theorem avg_self (ψ : H) (N : ℕ) (x : H) : avg U ψ N x x = (((∑ n ∈ range (N + 1), ‖⟪x, after U n ψ⟫_ℂ‖ ^ 2) / (N + 1 : ℕ) : ℝ) : ℂ) := by
   rw [avg]; push_cast
@@ -328,11 +335,13 @@ theorem avg_self (ψ : H) (N : ℕ) (x : H) : avg U ψ N x x = (((∑ n ∈ rang
   refine sum_congr rfl fun n _ => ?_
   rw [← inner_conj_symm (after U n ψ) x, Complex.mul_conj, Complex.normSq_eq_norm_sq]; push_cast; rfl
 
+omit [CompleteSpace H] in
 theorem lim_self (ψ x : H) : Tendsto (fun N => (∑ n ∈ range (N + 1), ‖⟪x, after U n ψ⟫_ℂ‖ ^ 2) / (N + 1 : ℕ)) (hyperfilter ℕ : Filter ℕ) (𝓝 (lim U ψ x x).re) := by
   have := (Complex.continuous_re.tendsto _).comp (lim_spec U ψ x x)
   refine this.congr fun N => ?_
   rw [Function.comp, avg_self, Complex.ofReal_re]
 
+omit [CompleteSpace H] in
 theorem lim_schwarz (ψ x y : H) : ‖lim U ψ x y‖ ^ 2 ≤ (lim U ψ x x).re * (lim U ψ y y).re := by
   refine le_of_tendsto_of_tendsto ((lim_spec U ψ x y).norm.pow 2) ((lim_self U ψ x).mul (lim_self U ψ y)) (Filter.Eventually.of_forall fun N => ?_)
   change ‖avg U ψ N x y‖ ^ 2 ≤ (∑ n ∈ range (N + 1), ‖⟪x, after U n ψ⟫_ℂ‖ ^ 2) / (N + 1 : ℕ) * ((∑ n ∈ range (N + 1), ‖⟪y, after U n ψ⟫_ℂ‖ ^ 2) / (N + 1 : ℕ))
@@ -342,6 +351,7 @@ theorem lim_schwarz (ψ x y : H) : ‖lim U ψ x y‖ ^ 2 ≤ (lim U ψ x x).re 
     (norm_sum_le _ _).trans (le_of_eq (sum_congr rfl fun n _ => by rw [norm_mul, norm_inner_symm (after U n ψ) y]))
   exact (pow_le_pow_left₀ (norm_nonneg _) a 2).trans (sum_mul_sq_le_sq_mul_sq _ _ _)
 
+omit [CompleteSpace H] in
 /-- The mean goes with the tick. -/
 theorem lim_step (ψ x y : H) : lim U ψ (U x) (U y) = lim U ψ x y := by
   refine lim_unique U ?_
@@ -371,6 +381,7 @@ theorem meanOp_step (ψ x : H) : meanOp U ψ (U x) = U (meanOp U ψ x) := by
   obtain ⟨y, rfl⟩ := U.surjective y
   rw [U.inner_map_map, meanOp_inner, meanOp_inner, lim_step]
 
+omit [CompleteSpace H] in
 /-- Orthonormal directions share at most the whole. -/
 theorem trace_le (ψ : H) (E : Finset H) (hE : Orthonormal ℂ (Subtype.val : E → H)) : ∑ e ∈ E, (lim U ψ e e).re ≤ ‖ψ‖ ^ 2 := by
   refine le_of_tendsto (tendsto_finsetSum E fun e _ => lim_self U ψ e) (Filter.Eventually.of_forall fun N => ?_)
@@ -380,6 +391,7 @@ theorem trace_le (ψ : H) (E : Finset H) (hE : Orthonormal ℂ (Subtype.val : E 
   rw [after_norm] at this
   rwa [← sum_coe_sort]
 
+omit [CompleteSpace H] in
 theorem lim_nonneg (ψ x : H) : 0 ≤ (lim U ψ x x).re := ge_of_tendsto (lim_self U ψ x) (Filter.Eventually.of_forall fun N => by positivity)
 
 /-- **The mean over all ticks is a compact operator.** -/
@@ -395,7 +407,7 @@ theorem meanOp_compact (ψ : H) : IsCompactOperator (meanOp U ψ) := by
   have small (k : ℕ) (x : H) (hx : ∀ e ∈ E k, ⟪e, x⟫_ℂ = 0) : (lim U ψ x x).re ≤ 1 / ((k : ℝ) + 1) * ‖x‖ ^ 2 := by
     by_cases x0 : x = 0
     · subst x0
-      have : lim U ψ 0 0 = 0 := lim_unique U (by simpa [avg] using tendsto_const_nhds)
+      have : lim U ψ 0 0 = 0 := lim_unique U (by simp [avg])
       rw [this]; simp
     have nx : (0 : ℝ) < ‖x‖ := norm_pos_iff.2 x0
     set u : H := ((‖x‖⁻¹ : ℝ) : ℂ) • x with hu
@@ -533,7 +545,7 @@ theorem partly_meets {ψ : H} (h : Partly b U ψ) : ∃ (v : H) (l : ℂ), U v =
       rw [ih, e1, inner_smul_left] at this
       rw [after_succ]
       exact (mul_eq_zero.1 this).resolve_left ((map_ne_zero _).2 l0)
-  have z : lim U ψ v v = 0 := lim_unique U (by simpa [avg, an] using tendsto_const_nhds)
+  have z : lim U ψ v v = 0 := lim_unique U (by simp [avg, an])
   have hv' : meanOp U ψ v = μ • v := Module.End.mem_eigenspace_iff.1 hv
   rw [← meanOp_inner, hv', inner_smul_left, mul_eq_zero, inner_self_eq_zero] at z
   rcases z with z | z
@@ -543,6 +555,7 @@ theorem partly_meets {ψ : H} (h : Partly b U ψ) : ∃ (v : H) (l : ℂ), U v =
 /-- The states that only turn their phase, their sums and limits. -/
 def still : Submodule ℂ H := (Submodule.span ℂ {v | ∃ l : ℂ, U v = l • v}).topologicalClosure
 
+omit [CompleteSpace H] in
 theorem still_held {x : H} (hx : x ∈ still U) : Held b U x := by
   refine held_limit b U fun ε hε => ?_
   obtain ⟨y, hy, d⟩ := Metric.mem_closure_iff.1 hx ε hε
@@ -550,6 +563,7 @@ theorem still_held {x : H} (hx : x ∈ still U) : Held b U x := by
   refine Submodule.span_induction (p := fun y _ => Held b U y) (fun v hv => by obtain ⟨l, hl⟩ := hv; exact turns_held b U hl) ?_ (fun _ _ _ _ h k => h.add b U k) (fun z _ _ h => h.smul b U z) hy
   exact turns_held b U (l := 1) (by simp)
 
+omit [CompleteSpace H] in
 theorem partly_of_held {x : H} (x0 : x ≠ 0) (h : Held b U x) : Partly b U x := by
   have n0 : 0 < ‖x‖ := norm_pos_iff.2 x0
   obtain ⟨F, hF⟩ := h (‖x‖ / 2) (by linarith)

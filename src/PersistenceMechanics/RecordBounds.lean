@@ -62,7 +62,7 @@ theorem mean_of_budget {κ : S → ℝ} {B : ℝ} (hB : 0 ≤ B) {x : H} (h : In
   · exact mul_le_mul_of_nonneg_right (h s k) (sq_nonneg _)
 
 /-- **A bounded mean needs a finite store only**, for each error, and the same one for all states with this mean. -/
-theorem store_of_mean {κ : S → ℝ} (pos : ∀ s, 0 ≤ κ s) (few : ∀ B, {s | κ s ≤ B}.Finite) (C : ℝ) {ε : ℝ} (hε : 0 < ε) : ∃ F : Finset S, ∀ x : H, MeanLe b κ C x → ‖x - cut b F x‖ < ε := by
+theorem store_of_mean {κ : S → ℝ} (_pos : ∀ s, 0 ≤ κ s) (few : ∀ B, {s | κ s ≤ B}.Finite) (C : ℝ) {ε : ℝ} (hε : 0 < ε) : ∃ F : Finset S, ∀ x : H, MeanLe b κ C x → ‖x - cut b F x‖ < ε := by
   obtain ⟨B, hB0, hB⟩ : ∃ B : ℝ, 0 < B ∧ C / B < ε ^ 2 := by
     refine ⟨(|C| + 1) / ε ^ 2, by positivity, ?_⟩
     rw [div_div_eq_mul_div, div_lt_iff₀ (by positivity)]
@@ -113,7 +113,7 @@ theorem reads_near (A : H →L[ℂ] H) {x y : H} (hx : ‖x‖ = 1) (hy : ‖y�
   nlinarith [norm_nonneg (x - y), mul_le_mul_of_nonneg_left a' (norm_nonneg (x - y))]
 
 /-- **A price without a top does not.** As near as one wants to a configuration there is a state with a mean above each bound. -/
-theorem price_far {κ : S → ℝ} (pos : ∀ s, 0 ≤ κ s) (high : ∀ B, ∃ s, B < κ s) (s₀ : S) {ε : ℝ} (hε : 0 < ε) (C : ℝ) : ∃ y : H, ‖b s₀ - y‖ < ε ∧ ¬MeanLe b κ C y := by
+theorem price_far {κ : S → ℝ} (_pos : ∀ s, 0 ≤ κ s) (high : ∀ B, ∃ s, B < κ s) (s₀ : S) {ε : ℝ} (hε : 0 < ε) (C : ℝ) : ∃ y : H, ‖b s₀ - y‖ < ε ∧ ¬MeanLe b κ C y := by
   obtain ⟨s, hs⟩ := high (max (κ s₀) (|C| / (ε / 2) ^ 2))
   have ne : s ≠ s₀ := fun h => by rw [h] at hs; exact absurd (le_max_left _ _) (not_le.2 hs)
   have o := orthonormal_iff_ite.1 b.orthonormal
@@ -218,11 +218,13 @@ theorem move_carries (σ : Equiv.Perm S) : Carries b (move b σ) σ := fun s => 
 
 /-! ## Models that tell the conditions apart -/
 
+omit [CompleteSpace H] in
 /-- A state with given amplitudes. -/
 theorem exists_state (c : S → ℂ) (h : Summable fun s => ‖c s‖ ^ 2) : ∃ x : H, ∀ s, ⟪b s, x⟫_ℂ = c s := by
   have m : Memℓp c 2 := memℓp_gen (by simpa using h)
   exact ⟨b.repr.symm ⟨c, m⟩, fun s => by rw [← b.repr_apply_apply]; simp⟩
 
+omit [CompleteSpace H] in
 /-- **A bounded mean and no top.** A state at rest with a share at each price. -/
 theorem no_top (b : HilbertBasis ℕ ℂ H) : ∃ x : H, (∀ n, after (LinearIsometryEquiv.refl ℂ H) n x = x) ∧ (∃ C, MeanLe b (fun n => (n : ℝ)) C x) ∧ ∀ B, ¬InBudget b (fun n => (n : ℝ)) B x := by
   have s2 : Summable fun n : ℕ => (n : ℝ) * (1 / 4 : ℝ) ^ n := by simpa using summable_pow_mul_geometric_of_norm_lt_one 1 (r := (1 / 4 : ℝ)) (by norm_num)
@@ -368,6 +370,7 @@ theorem partly_not_held (b : HilbertBasis (Option ℤ) ℂ H) : let σ : Equiv.P
     rw [c, share, sum_eq_zero fun s hs => by rw [o, ite_eq_right (fun e => hn (by rw [← e]; exact hs))]; simp] at this
     linarith
 
+omit [CompleteSpace H] in
 /-- **No classical price is kept, all roads are open, and each state comes back after two ticks.** The rule turns the sign of all that is at right angles to one state with a share everywhere. -/
 theorem mirror [Infinite S] {v : H} (hv : ∀ s, ⟪b s, v⟫_ℂ ≠ 0) : let U := (Submodule.span ℂ {v}).reflection
     (∀ s t, s ≠ t → ⟪b t, U (b s)⟫_ℂ ≠ 0) ∧ (∀ x, U (U x) = x) ∧ (∀ x, Held b U x) ∧

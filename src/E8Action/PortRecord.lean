@@ -52,9 +52,10 @@ abbrev Amplitude (X : Type*) := lp (fun _ : Charge X => ℂ) 2
 /-- The states themselves. -/
 def states (X : Type*) : HilbertBasis (Charge X) ℂ (Amplitude X) := HilbertBasis.ofRepr (LinearIsometryEquiv.refl ℂ _)
 
+omit [AddCommGroup X] [DecidableEq X] in
 /-- **The price number is a price in the sense of `RecordBounds`**: not negative, and few states below each budget. So for each rule on these amplitudes a bounded mean makes the record held. -/
 theorem price_holds (U : Amplitude X ≃ₗᵢ[ℂ] Amplitude X) {C : ℝ} {ψ : Amplitude X} (h : ∀ n, MeanLe (states X) load C (after U n ψ)) : Held (states X) U ψ :=
-  held_of_mean _ U (fun s => sum_nonneg fun _ _ => sum_nonneg fun _ _ => sq_nonneg _) load_finite h
+  held_of_mean _ U (fun _ => sum_nonneg fun _ _ => sum_nonneg fun _ _ => sq_nonneg _) load_finite h
 
 /-! ## The two coins that are settled -/
 
@@ -70,6 +71,7 @@ omit [Fintype X] in
 theorem bounce_holds {U : Amplitude X ≃ₗᵢ[ℂ] Amplitude X} (h : Carries (states X) U (bounce d)) (ψ : Amplitude X) : Held (states X) U ψ :=
   h.all_held (fun s => ⟨2, by norm_num, bounce_returns d s⟩) ψ
 
+omit [Fintype X] in
 /-- Both rules exist on these amplitudes. -/
 theorem both_exist : (∃ U : Amplitude X ≃ₗᵢ[ℂ] Amplitude X, Carries (states X) U (straightTurn d)) ∧ ∃ U : Amplitude X ≃ₗᵢ[ℂ] Amplitude X, Carries (states X) U (bounce d) :=
   ⟨⟨_, move_carries (states X) _⟩, ⟨_, move_carries (states X) (Function.Involutive.toPerm _ (bounce_returns d))⟩⟩

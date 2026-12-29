@@ -59,6 +59,7 @@ def bounce (s : Charge X) : Charge X := bare.symm (swap d (bare s))
 /-- The square of all numbers on the links. The price of `WholeRate` is `q/2` times this. -/
 def load (s : Charge X) : ℝ := ∑ j, ∑ x, (s.1.2 j x : ℝ) ^ 2
 
+omit [AddCommGroup X] [DecidableEq X] in
 /-- **Each budget holds finitely many states** of a closed world. -/
 theorem load_finite (c : ℝ) : {s : Charge X | load s ≤ c}.Finite := by
   obtain ⟨N, hN⟩ := exists_nat_ge c
@@ -123,6 +124,7 @@ theorem straight_new (s : Charge X) {n : ℕ} (hn : 0 < n) : (straight d)^[n] s 
 theorem straight_grows (s : Charge X) : Tendsto (fun n => load ((straight d)^[n] s)) atTop atTop :=
   (Growth.repeat_or_grow (straightWorld d) s).resolve_left fun ⟨_, hn, h⟩ => straight_new d s hn h
 
+omit [Fintype X] in
 /-- It obeys Gauss all the time. -/
 theorem straight_law (s : Charge X) (n : ℕ) (y : X) : (WholeRate.out d ((straight d)^[n] s).1.2 y - if y = ((straight d)^[n] s).1.1 then 1 else 0) = WholeRate.out d s.1.2 y - if y = s.1.1 then 1 else 0 := by
   induction n with
@@ -216,7 +218,7 @@ theorem cut_goes (N : ℕ) (s : Charge X) : cut N (straight d s) = straightMod d
   obtain ⟨⟨x, m⟩, i, b⟩ := s
   refine Prod.ext (Prod.ext rfl ?_) rfl
   funext j y
-  cases b <;> simp only [cut, straight, straightMod, go, writes, WholeRate.carry, ite_true, ite_false, Bool.false_eq_true] <;> by_cases h : j = i ∧ y = x <;> by_cases h' : j = i ∧ y = x - d i <;> simp [h, h', sub_eq_add_neg] <;> split_ifs <;> simp
+  cases b <;> simp only [cut, straight, straightMod, go, writes, WholeRate.carry, ite_true, ite_false, Bool.false_eq_true] <;> by_cases h : j = i ∧ y = x <;> by_cases h' : j = i ∧ y = x - d i <;> (simp [h, h', sub_eq_add_neg]; try split_ifs) <;> simp
 
 /-- **Then the world comes back.** -/
 theorem cut_returns (N : ℕ) [NeZero N] (s : (X × (Fin 3 → X → ZMod N)) × Way) : ∃ n, 0 < n ∧ (straightMod d N)^[n] s = s := by

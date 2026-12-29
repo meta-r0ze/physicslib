@@ -48,6 +48,7 @@ def Open (B : ℕ) (a : Way) (p : Site X) : Prop := -(B : ℤ) < ahead d a p
 
 instance (B : ℕ) (a : Way) (p : Site X) : Decidable (Open d B a p) := inferInstanceAs (Decidable (_ < _))
 
+omit [DecidableEq X] in
 /-- **The same as units held at the ends** (`UnitStock`): count from `-B` up, with `2B` units on each link. -/
 theorem as_units (B : ℕ) (p : Site X) : (InRange B p.2 ↔ UnitStock.Fits (2 * B) fun j x => p.2 j x + B) ∧ ∀ a, UnitStock.held d (2 * B) (fun j x => p.2 j x + B) p.1 a = B + ahead d a p := by
   refine ⟨forall₂_congr fun j x => ?_, fun a => ?_⟩
@@ -66,7 +67,7 @@ theorem ahead_bound {B : ℕ} {p : Site X} (h : InRange B p.2) (a : Way) : |ahea
 theorem ahead_back (a : Way) (p : Site X) : ahead d (JointStep.flip a) (go d a p) = 1 - ahead d a p := by
   obtain ⟨x, m⟩ := p
   obtain ⟨i, b⟩ := a
-  cases b <;> simp [ahead, go, JointStep.flip, writes, hop, WholeRate.carry, ← sub_eq_add_neg] <;> ring
+  cases b <;> (simp [ahead, go, JointStep.flip, writes, hop, WholeRate.carry, ← sub_eq_add_neg]; try ring)
 
 /-- **A hop stays in the range exactly if its way is open.** -/
 theorem go_within {B : ℕ} {p : Site X} (h : InRange B p.2) (a : Way) : InRange B (go d a p).2 ↔ Open d B a p := by
@@ -99,6 +100,7 @@ theorem back_open {B : ℕ} {p : Site X} (h : InRange B p.2) (a : Way) : Open d 
   have := abs_le.1 (ahead_bound d h a)
   omega
 
+omit [DecidableEq X] in
 /-- **Gauss leaves a way open.** All six ways are shut only if `6B` units go in. So a charge in a world without a large charge at its place always has a way. -/
 theorem some_open [Fintype X] {B : ℕ} {p : Site X} (h : InRange B p.2) (g : -(6 * B : ℤ) < WholeRate.out d p.2 p.1) : ∃ a, Open d B a p := by
   by_contra no
@@ -160,6 +162,7 @@ theorem within_load {B : ℕ} {s : Charge X} (h : InRange B s.1.2) : load s ≤ 
   calc load s ≤ ∑ _j : Fin 3, ∑ _x : X, (B : ℝ) ^ 2 := sum_le_sum fun j _ => sum_le_sum fun x _ => one j x
     _ = _ := by simp; ring
 
+omit [DecidableEq X] in
 theorem world_finite (B : ℕ) : (world d B).Finite := (load_finite _).subset fun _ h => within_load h.1
 
 /-- **Each history comes back**, exactly, and its price has a top. -/
@@ -359,7 +362,7 @@ theorem openGrover_full {B : ℕ} {p : Site X} (h : ∀ a, Open d B a p) : (open
   ext a c
   have : (univ.filter fun b => Open d B b p) = univ := filter_true_of_mem fun b _ => h b
   have six : (univ : Finset Way).card = 6 := by decide
-  simp only [openGrover, h, and_self, ite_true, this, six, grover]
+  simp only [openGrover, h, and_self, ite_true, grover]
   norm_num
 
 /-- **A finite coin that is `G` where all ways are open gives the same amplitude as `G` with no bound**, for each start of finite size and each time, if the bound is large enough. -/

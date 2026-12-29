@@ -69,7 +69,7 @@ theorem met (a : Way) (s : X × (Fin 3 → X → ℤ)) : go d a (before d a s) =
 /-- **All obey one law of Gauss.** -/
 theorem met_law (a : Way) (s : X × (Fin 3 → X → ℤ)) (y : X) :
     (WholeRate.out d (before d a s).2 y - if y = (before d a s).1 then 1 else 0) = WholeRate.out d s.2 y - if y = s.1 then 1 else 0 := by
-  simp only [before, go, writes_gauss, hop_flip, neg_add_cancel_right]
+  simp only [before, go, writes_gauss, hop_flip]
   split_ifs <;> ring
 
 /-- They start at six places. -/
@@ -120,7 +120,7 @@ theorem machine_runs (s : X × (Fin 3 → X → ℤ)) : let F : (X × (Fin 3 →
 
 variable [Fintype X] {n : Type*} [Fintype n] [DecidableEq n] (A : Way → Matrix n n ℂ)
 
-omit [DecidableEq n] in
+omit [Fintype X] [DecidableEq n] in
 /-- Two of the six histories end alike by one pair of hops only. -/
 theorem one_pair (W : Wide d) (s : X × (Fin 3 → X → ℤ)) {a b : Way} (ab : a ≠ b) (c f : Way) : go d c (before d a s) = go d f (before d b s) ↔ c = a ∧ f = b := by
   constructor
@@ -151,13 +151,13 @@ theorem one_pair (W : Wide d) (s : X × (Fin 3 → X → ℤ)) {a b : Way} (ab :
         have z (e : X) (ne : e ≠ 0) : ¬x + e = x := fun h => ne (by simpa using h)
         cases u <;> cases v <;> simp only [go, before, JointStep.flip, writes, hop, Bool.not_true, Bool.not_false, ite_true, ite_false, Bool.false_eq_true] at q
         · have := congrFun (congrFun q i) x
-          simp [WholeRate.carry, ij, na, nb] at this
+          simp [WholeRate.carry, ij, nb] at this
         · have := congrFun (congrFun q i) x
-          simp [WholeRate.carry, ij, na, nb] at this
+          simp [WholeRate.carry, ij, nb] at this
         · have := congrFun (congrFun q i) (x - d i)
           simp [WholeRate.carry, ij, na, nb, sub_eq_iff_eq_add] at this
         · have := congrFun (congrFun q i) (x - d i)
-          simp [WholeRate.carry, ij, na, nb, sub_eq_iff_eq_add] at this
+          simp [ij, nb, sub_eq_iff_eq_add] at this
   · rintro ⟨rfl, rfl⟩
     rw [met, met]
 
@@ -192,6 +192,7 @@ theorem record_forces (P : X × (Fin 3 → X → ℤ) → Way → Matrix n n ℂ
   rw [sum_eq_single a (fun c _ h => by simp [h]) (by simp), sum_eq_single b (fun f _ h => by simp [h]) (by simp)] at h
   simpa using h
 
+omit [DecidableEq n] in
 /-- **The premise can be met**: six orthogonal parts keep it, as `JointStep.sixPart` does. -/
 theorem record_kept (o : ∀ a b, a ≠ b → (A a)ᴴ * A b = 0) (p q : X × (Fin 3 → X → ℤ)) (v w : n → ℂ) (pq : p ≠ q) : ∑' t, star (sent d A p.1 p.2 v t) ⬝ᵥ sent d A q.1 q.2 w t = 0 := by
   rw [sent_overlap]
@@ -321,12 +322,12 @@ theorem part_square (a : Way) : ((3 : ℂ) • ((walkPart a)ᴴ * walkPart a)) *
     generalize ((√3 : ℝ) : ℂ)⁻¹ = r at a2 a3 a4 ca ⊢
     generalize ((√2 : ℝ) : ℂ)⁻¹ = c at b2 b3 b4 cb ⊢
     fin_cases j <;> cases b <;> ext i k <;> fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_four, side, alpha, beta, gamma, ca, cb, c2, c3] <;> ring_nf <;>
-      (try simp only [Complex.I_sq, Complex.I_pow_three, Complex.I_pow_four, I5, I6, I8, a2, b2, a3, b3, a4, b4]) <;> (try ring_nf) <;> (try simp only [Complex.I_sq, Complex.I_pow_three, Complex.I_pow_four, I5, I6, I8, a2, b2, a3, b3, a4, b4]) <;> (try ring)
+      (try simp only [Complex.I_sq, Complex.I_pow_three, Complex.I_pow_four, I5, I6, a2, b2, a3, b3]) <;> (try ring_nf)
   · simp only [walkPart, forward, back, mul_inv]
     generalize ((√3 : ℝ) : ℂ)⁻¹ = r at a2 a3 a4 ca ⊢
     generalize ((√2 : ℝ) : ℂ)⁻¹ = c at b2 b3 b4 cb ⊢
     fin_cases j <;> cases b <;> simp [Matrix.trace, Matrix.mul_apply, Fin.sum_univ_four, side, alpha, beta, gamma, ca, cb, c2, c3] <;> ring_nf <;>
-      (try simp only [Complex.I_sq, Complex.I_pow_three, Complex.I_pow_four, I5, I6, I8, a2, b2, a3, b3, a4, b4]) <;> (try ring)
+      (try simp only [Complex.I_sq, Complex.I_pow_four, a2, b2]) <;> (try ring)
 
 /-- **Each part of the walk has the rank two.** -/
 theorem part_rank (a : Way) : (walkPart a).rank = 2 := by

@@ -593,12 +593,12 @@ theorem crossing : ((2 : ℂ)⁻¹ • forward 0)ᴴ * ((2 : ℂ)⁻¹ • forwa
     generalize ((√3 : ℝ) : ℂ)⁻¹ = a at a2 ca ⊢
     generalize ((√2 : ℝ) : ℂ)⁻¹ = b at b2 cb ⊢
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_four, side, alpha, beta, gamma, ca, cb, c2, c3] <;> ring_nf <;> (try simp only [Complex.I_sq, I3, a2, b2]) <;> (try ring)
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_four, side, alpha, beta, gamma, ca, cb, c2, c3] <;> ring_nf <;> (try simp only [Complex.I_sq, b2]) <;> (try ring)
   have ne : P ≠ 0 := by
     intro z
     have e := congrFun (congrFun z 0) 0
     rw [hP] at e
-    simp only [forward, back, mul_inv] at e
+    simp only [forward, mul_inv] at e
     have pos : 0 < (√3)⁻¹ := by positivity
     generalize hr : (√3)⁻¹ = r at pos
     rw [← Complex.ofReal_inv, hr] at a2 ca e
