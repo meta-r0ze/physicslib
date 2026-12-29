@@ -45,6 +45,7 @@ import E8Transitions.Horizon
 import E8Transitions.EvenSky
 import E8Transitions.OneShare
 import E8Transitions.ShareLimits
+import E8Transitions.FreeShare
 import E8Transitions.Flow
 import E8Transitions.OneLaw
 import E8Transitions.Pull

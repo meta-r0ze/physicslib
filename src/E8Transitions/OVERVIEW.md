@@ -163,9 +163,9 @@ Most of this library belongs to one of two accounts. They are two systems (`TwoA
 | Law | `a` in proportion to time | `3H² = ρ + Λ` |
 | Modules | `Relative`, `Space`, `Spread`, `Quadratic`, `Volume`, `Observer`, `Flow`, `Ceiling` | `Growth`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Fill`, `Differences` |
 | `Λ` | Has no place | Zero, or the mean load of a closed lattice. Neither pushes (`Horizon.no_even_push`, `Neighbours.never_pushes`) |
-| Weak point | It has no load, so nothing pulls | E8 does not supply the sites that it counts. With a kept load nothing stretches, and a stretch has the top `5.2` (`Fill.kept_share`, `stretch_has_top`) |
+| Weak point | It has no load, so nothing pulls | E8 does not supply the sites that it counts. With a kept load nothing stretches, and a stretch has the top `5.2` if each refresh keeps a free service (`Fill.kept_share`, `stretch_has_top`), which a share that is a chance does not ask for (`FreeShare`) |
 
-**The sky is account A.** Light goes a fixed part of a cell for each tick, and volume counts events. Then a cell keeps its length while its load is kept. To stretch, each site has to use more and more capacity, and a full refresh ends this at `5.2`. The measured shifts go above `1000`. So account B is not the growth of the sky on E8. Its results stay correct for a factor `a` that is given.
+**Why account A was taken, and why the reason does not hold.** Light goes a fixed part of a cell for each tick, and volume counts events. Then a cell keeps its length while its load is kept. To stretch, each site has to use more and more capacity, and a full refresh was said to end this at `5.2`, while the measured shifts go above `1000`. **But the free share is a chance and no count in one refresh** (`FreeShare`): already the depth at the sun is less than one service. So a refresh can be full, there is no such top, and **account B is open again**. The measured ruler and the supernovae are on its side ([Against the data](#against-the-data)). Its results hold for a factor `a` that is given.
 
 **One law holds both.** If nodes pull each other as the inverse square, a length between them obeys `3H² = ρ + Λ + 3E/x²` (`OneLaw.one_law`). `E` is what is left of the steps after the pull, and it is kept (`energy_kept`).
 
@@ -314,9 +314,9 @@ All of this rests on `Growth.expansion_law` or on a factor `a`. That is the case
 | Lasting loss needs more sites, but only as the logarithm of time | `Region.decay_adds_sites`, `logarithmic_loss` |
 | Small differences grow with `a` in the matter era, and freeze after it | `Differences.difference_growth`, `grows_with_size`, `frozen` |
 | Flat slices, a load and a clock that never stops allow no smooth smallest size | `Smallest.no_turn`, `stopped_turn` |
-| The top does not come from the count of volume. For any count a cell stretches by `688` at most, and by nothing if the rest phases and light are the same at each tick | `CellReadings.fixed_length`, `top_any_count` |
+| The top does not come from the count of volume. For any count a cell stretches by `688` at most if each refresh keeps a free service, and by nothing if the rest phases and light are the same at each tick | `CellReadings.fixed_length`, `top_any_count` |
 | The count of volume gives the measured gravity if a load stretches a cell along the radius only. Stretched alike in all directions with that count it bends light by `1.17″` at the sun, and the measured bend is `1.75″`. The rule of free sites does not count volume, and gives the measured bend with no direction ([5b](#5b-what-does-a-load-do--on-a-premise)) | `CellReadings.volume_iff`, `not_both`, `sideways`; `E8Action.CountedEvents.metric_of_count` |
-| Empty space has the factor `1`. A load changes it, by `5.2` at most | `Fill.empty_unit`, `load_sets_length`, `stretch_has_top` |
+| Empty space has the factor `1`. A load changes it, by `5.2` at most if each refresh keeps a free service | `Fill.empty_unit`, `load_sets_length`, `stretch_has_top` |
 
 ### 8. How can a seed open? — On a premise
 
@@ -414,7 +414,7 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | **The spread in space**, 3 directions | Yes | One hop for each tick, so in proportion to time | Closed (`Ceiling.births_no_faster`) |
 | **The hidden spread**, 3 directions | Yes | In proportion to time | Closed for each record that keeps its generation at each tick (`WaysToGrow.label_ticks`, `one_hidden`). Single nodes can do it |
 | Totals: nodes, volume, cost, history | Yes, only with the spread | A power of the time | The top is closed (`WaysToGrow.totals`). New matter comes in pairs, by the hop on a link (`PairBirth`), and is paid with phase, so its number has a top (`KeptStep.few_records`) |
-| What is read at one address: load, length of a cell, rest phase | For a time | A fixed ratio (`WaysToGrow.reading_top`) | Closed for the length of a cell (`Fill.stretch_has_top`) and for the common rest phase (`RestScale.never_smaller`, `no_drift`) |
+| What is read at one address: load, length of a cell, rest phase | For a time | A fixed ratio (`WaysToGrow.reading_top`) | Closed for the length of a cell if each refresh keeps a free service (`Fill.stretch_has_top`), open for a mean over many (`FreeShare`), and closed for the common rest phase (`RestScale.never_smaller`, `no_drift`) |
 | The cost at one address, if its contents have no top | Yes, in a model of a charge on links with no top (`E8Action.PortWorld`) | A top on that cost | Conditional. It is no stretch and no push, so it does not enter the growth below. The open part is in the [E8Action TODO](../E8Action/TODO.md) |
 | How fast the spread goes | It can fall, or rise once | One hop for each tick | A load slows it, by `1/2` at most (`OneLaw.slowing_between`). Events leave it, or speed it up once (`KeptStep.same_kinds`, `only_once`). The amount is a part of the start (`LoadCurve.any_load`) |
 
@@ -466,7 +466,7 @@ These premises carry the growth of the distances, and each is in SCOPE:
 * A push that is even in time and the push of a field at rest are one thing in two sets of names (`same_push`). A full site at `1/h` belongs to the names that stand still.
 * **So the claim "nothing pushes an even sky" was too wide.** It holds for fields at rest, for motion, and for a tick that counts lines.
 * **This is no prediction of the push.** Its amount is a part of the start, as the amount of matter is. And the count is not derived: two readings of this library differ on it. `CountedEvents` was chosen for gravity near a mass, and `LoadedHop` for the bend of light. The sky was used for neither, and it is a test between them.
-* **The weak point** (`EvenSky.lasts`, `far_enough`). If light goes at the free share of a site, the stretch is below `5.2` in all time. The measured distances need `3.33`, and then a site has `6` of its `688` services left at most today. Light that is older than `5.2` is seen, and this law does not explain it.
+* **A weak point that is gone** (`EvenSky.lasts`, `far_enough`, `FreeShare`). If light goes at the free share of a site, and each refresh keeps a free service, the stretch is below `5.2` in all time. The measured distances need `3.33`, and then a site has `6` of its `688` services left at most today. Light that is older than `5.2` is seen. But the share is a chance, and then a refresh can be full and there is no such top.
 
 **The even stretch as one number** (`OneShare`). Let the free share `f` fall alike at all places. No node moves, and no place is added. Records shrink against a hop.
 
@@ -485,17 +485,17 @@ It is another set of names for an even stretch, so the sky does not tell it from
 
 | Test | Result | Theorem |
 | --- | --- | --- |
-| Can the price of the links be fixed? | **No.** An atom gets smaller against a hop, so the vacuum weakens the pull by another amount. `α` far away then changes by about `10⁻³`. Measured: `10⁻⁶` in the sky, and `10⁻⁸` at a load. So the far number is the fixed one, and the price of the links has to follow | `far_drifts`, `price_follows` |
-| How far can it stretch? | Less than `688`, if one of the `688` services is free in each refresh. The oldest light asks for `1090`. A mean share over many refreshes has no such limit | `whole_top` |
-| Can it go on for ever? | **No**, if a site has finitely many contents and nothing is lost. For the age of the sky `134` bits at a site are enough | `comes_back`, `needs_contents` |
-| Does the rate of the push run away? | No. If a tick counts volume the rate goes to one number. If it counts lines it goes to zero | `settles`, `fades` |
+| Can the price of the links be fixed? | **No.** An atom gets smaller against a hop, so the vacuum weakens the pull by another amount. `α` far away then changes by about `10⁻³`. Measured: `10⁻⁶` in the sky, and `10⁻⁸` at a load. So the far number is the fixed one, and the price of the links has to follow, if the flow by number is right. The rule for a hop can not be blamed: the measured bend of light asks for it | `far_drifts`, `price_follows`, `FreeShare.bend_or_mass` |
+| How far can it stretch? | There is no top. `688` would be one if each refresh kept a free service. But the share is a chance: a depth as at the sun is less than one service, and a refresh can be full | `whole_top`, `FreeShare.weak_no_count`, `floor_stays`, `all_used` |
+| Can it go on for ever? | **No** for sites that are exactly alike, with finitely many contents and nothing lost. A world that is even only on average is open. In a toy its share falls alike and then levels off (`tools/even_on_average.py`) | `comes_back`, `needs_contents` |
+| Does the rate of the push run away? | No. If a tick counts volume the rate goes to one number. If it counts lines it goes to zero | `settles`, `fades`, `FreeShare.gain` |
 | Does the stretch have a top? | Not with a steady push. So it can be a number between things for all time, and not a content of a site | `no_top` |
 
 **What others have guessed, against the rules of E8:**
 
 | Guess | On E8 | Why |
 | --- | --- | --- |
-| Atoms shrink, and masses grow (Wetterich) | **In part.** On the two conditions above it gives what is seen. As a content of a site it has a top, and the price of the links has to follow | `OneShare`, `ShareLimits` |
+| Atoms shrink, and masses grow (Wetterich) | **In part.** On the two conditions above it gives what is seen. As a content of a single site it can not go on for ever, and the price of the links has to follow | `OneShare`, `ShareLimits`, `FreeShare` |
 | `Λ` wanders by one over the root of the volume (causal sets) | **Does not hold** | It needs a count of events that scatters. A lattice has a fixed count in each region. What is left of the bill is kept (`EvenSky.bill_kept`), so it does not wander |
 | The gap between the count on a surface and in the bulk drives the growth (Padmanabhan) | **Adds nothing** | It is the usual law in other words, with `Λ` put in. A site of E8 has its own capacity, so the native count is that of the volume |
 | Distance is minus the logarithm of shared information (Cao, Carroll, Michalakis) | **In part**, by number | In the full lower waves of matter it grows along a line far beyond the size of a record, so it is a ruler of matter. For light records it goes as the logarithm of the distance |

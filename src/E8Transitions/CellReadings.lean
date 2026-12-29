@@ -7,7 +7,7 @@ A cell has a clock factor `N`, a length factor `b`, and light that goes the free
 
 **The growth does not depend on it.**
 * `fixed_length`: if light and the rest phases of records are the same at each tick, the length of a cell is too, for **any** count. A ruler and a clock that are made by a rule that does not change do not change.
-* `top_any_count`: if no record runs faster than in empty space, a cell is stretched by `688` at most, for any count. With the count it is `5.2` (`Fill.stretch_has_top`).
+* `top_any_count`: if no record runs faster than in empty space, a cell is stretched by `688` at most, for any count. With the count it is `5.2` (`Fill.stretch_has_top`). Both hold only if each refresh keeps a free service, and a share that is a chance does not ask for this (`FreeShare`).
 
 So to give up the count does not open the way to a stretch. **What closes it is that the rest phases do not rise.**
 
