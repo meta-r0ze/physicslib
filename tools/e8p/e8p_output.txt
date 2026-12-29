@@ -781,8 +781,8 @@ PMAtoms
   shell_capacity_n4  —  2 × 4²
     value   = [32.000000000000000000, 32.000000000000000000] states  (exact 32)
     basis   = derived
-    Lean    = ↑(PMAtoms.shellCapacity 4)
-    theorem = PMAtoms.shell_capacities
+    Lean    = ↑(AtomSubstrate.shellCapacity 4)
+    theorem = AtomSubstrate.shell_capacities
 
 
 === Physical units and conversions ===
@@ -1571,7 +1571,7 @@ Unknown correlations and omitted physical corrections are not supplied as fitted
 ==================== Nuclear graph (e8p --nuclear) ====================
 
 nuclear graph diagnostic
-counts are proved in PMAtoms.NuclearGraph; closure gap is the frozen mass comparison
+counts are proved in AtomSubstrate.NuclearGraph; closure gap is the frozen mass comparison
 H-3   Z=1 N=2 A=3  pp=0 pn=2 nn=1  tetrahedron=no
 He-3  Z=2 N=1 A=3  pp=1 pn=2 nn=0  tetrahedron=no
 He-4  Z=2 N=2 A=4  pp=1 pn=4 nn=1  tetrahedron=yes  closure gap=0.012985 u
@@ -1703,7 +1703,7 @@ Z   Sym  configuration                  K  L  M  N  2S+1  A   E8 ledger(u)  meas
 19  K  1s2 2s2 2p6 3s2 3p6 4s1  |  2  8  8  1  2  39  38.960919  38.963706  -5.08  -1.02 ~  -68.03  light
 20  Ca  1s2 2s2 2p6 3s2 3p6 4s2  |  2  8  8  2  1  40  39.955855  39.962590  -12.28  -2.46 !  -69.55  light
 
-configuration = PMAtoms.Aufbau.configuration: capacities 2(2ℓ+1) proved (PMAtoms.Shells); the fill order is a supplied input.
+configuration = PMAtoms.Aufbau.configuration: capacities 2(2ℓ+1) proved (AtomSubstrate.Shells); the fill order is a supplied input.
 2S+1 = PMAtoms.Hund.groundMultiplicity: Hund's first rule derived by counting same-spin pairs (PMAtoms.HundRule); g≠o marks an observed term o that differs; 20 of 20 match (misses are Aufbau configuration exceptions).
 Basis for all mass rows: PMAtoms.certifiedMass (packing and paired shell ledger), with data-selected p/n binding (CompositeTemplate.proposed). Inputs: mₑ=0.000548579909065 u (SIUnits), scatter=5 mₑ (stable-line RMS, score only). Masses use enclosure midpoints (— for A ≤ 4).
 cloud = hydrogenic electron binding Σ −R∞/n² (PMAtoms.ElectronCloud, certified R∞), no screening.

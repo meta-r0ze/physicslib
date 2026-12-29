@@ -1,6 +1,6 @@
+import AtomSubstrate.Labels
 import HadronAction.NucleonInterface
 import HadronTransitions.Particle
-import PMAtoms.Nucleus
 import HadronConstants.NucleonBase
 
 /-!
@@ -34,24 +34,9 @@ Protocol `b` and the whole `w` are inputs; this module fixes the structure, not 
 noncomputable section
 open HadronAction HadronConstants HadronTransitions
 namespace PMAtoms.NucleusInterface
+open AtomSubstrate
 open PersistenceMechanics.Execution PersistenceMechanics.UnitaryPillars
 open PersistenceMechanics.PillarNecessity HadronSubstrate
-
-/-- The catalogue charges of the two nucleons. -/
-theorem nucleon_charges : Species.charge .proton = 1 ∧ Species.charge .neutron = 0 :=
-  ⟨by decide +kernel, by decide +kernel⟩
-
-/-- A nucleon part's charge label: the proton's or the neutron's catalogue charge. -/
-def nucleonLabel {A : ℕ} (isProton : Fin A → Bool) : Fin A → ℚ :=
-  fun i => if isProton i then Species.charge .proton else Species.charge .neutron
-
-/-- The parts of a nuclide, protons first. -/
-def protonFirst (n : Nuclide) : Fin (n.Z + n.N) → Bool := fun i => decide (i.val < n.Z)
-
-/-- **The nucleus's charge is `Z`**: the sum of its parts' absolute labels. -/
-theorem nuclide_charge (n : Nuclide) : ∑ i, nucleonLabel (protonFirst n) i = n.Z := by
-  rw [Fin.sum_univ_add]
-  simp [nucleonLabel, protonFirst, nucleon_charges.1, nucleon_charges.2]
 
 /-- **A matched boundary admits any incident flux.** -/
 theorem matched_admissible (incident reserve : ℝ) (hr : 0 ≤ reserve) :

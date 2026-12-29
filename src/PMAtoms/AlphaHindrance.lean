@@ -1,3 +1,4 @@
+import AtomSubstrate.Nucleus
 import PMAtoms.AlphaFinite
 import PMAtoms.SingleParticle
 import Mathlib.Tactic
@@ -20,6 +21,7 @@ this can be called a prediction.
 noncomputable section
 open HadronAction HadronConstants
 namespace PMAtoms
+open AtomSubstrate
 open ParticleAction HadronSubstrate
 
 /-- Nuclear spin and parity.  `spin2` is twice the spin. -/

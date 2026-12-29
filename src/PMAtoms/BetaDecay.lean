@@ -1,6 +1,6 @@
 import PMAtoms.NuclearLedger
 import PMAtoms.CollectiveRegime
-import PMAtoms.Nucleus
+import AtomSubstrate.Nucleus
 import PersistenceMechanics.Rates
 import PMAtoms.FermiFunction
 import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -29,6 +29,7 @@ not insert measured half-lives.
 noncomputable section
 open HadronAction HadronConstants
 namespace PMAtoms
+open AtomSubstrate
 open ParticleAction HadronSubstrate
 
 /-- Daughter of `β⁻` decay. -/

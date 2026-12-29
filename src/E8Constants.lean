@@ -85,6 +85,7 @@ import E8Constants.VevHandoff
 import E8Constants.DepthEvents
 import E8Constants.CarrierRepresentation
 import E8Constants.BaryonNumber
+import E8Constants.AxisSplit
 import E8Constants.BetaUniversality
 import E8Constants.GravityAccounting
 import E8Constants.ScalarLedger

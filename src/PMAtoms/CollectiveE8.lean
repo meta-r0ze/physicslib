@@ -1,3 +1,4 @@
+import AtomSubstrate.Nucleus
 import PMAtoms.CollectiveRegime
 import PMAtoms.NuclearShells
 import PersistenceMechanics.Rates
@@ -21,6 +22,7 @@ barrier energies in `m_e` units.
 noncomputable section
 open HadronAction HadronConstants
 namespace PMAtoms
+open AtomSubstrate
 open ParticleAction HadronSubstrate
 
 /-- Fission barrier `shellWeight = Δ/(D+χ)`. -/

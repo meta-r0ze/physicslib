@@ -11,8 +11,8 @@ for dp,_,fs in os.walk(root):
       mods[m]=[l.split()[1] for l in open(p,errors='ignore') if l.startswith('import ')]
 order=[('PersistenceMechanics',0),('E8Substrate',1),('E8Action',2),('E8Constants',3),('E8Transitions',3.3),('E8Transfer',3.5),
  ('ParticleSubstrate',4),('ParticleTransitions',7),('ParticleAction',5),('ParticleConstants',6),('ParticleTransfer',8),
- ('HadronSubstrate',9),('HadronAction',10),('HadronConstants',11),('HadronTransitions',12),('HadronTransfer',13),('PMAtoms',14),('PMCosmology',15)]
-names={0:'PM',1:'E8.Substrate',2:'E8.Action(E8Action)',3:'E8.Constants',3.3:'E8.Transitions',3.5:'E8.Transfer',4:'Particle.Substrate(KA walk)',5:'Particle.Catalogue+Action(EP)',6:'Particle.Constants(FC)',7:'Particle.Transitions(EPDecay)',8:'Particle.Transitions(Flavor)',9:'Hadron.Substrate',10:'Hadron.Action',11:'Hadron.Constants',12:'Hadron.Transitions',13:'Hadron.Transfer',14:'Atoms',15:'Cosmology'}
+ ('HadronSubstrate',9),('HadronAction',10),('HadronConstants',11),('HadronTransitions',12),('HadronTransfer',13),('AtomSubstrate',14),('PMAtoms',15),('PMCosmology',16)]
+names={0:'PM',1:'E8.Substrate',2:'E8.Action(E8Action)',3:'E8.Constants',3.3:'E8.Transitions',3.5:'E8.Transfer',4:'Particle.Substrate(KA walk)',5:'Particle.Catalogue+Action(EP)',6:'Particle.Constants(FC)',7:'Particle.Transitions(EPDecay)',8:'Particle.Transitions(Flavor)',9:'Hadron.Substrate',10:'Hadron.Action',11:'Hadron.Constants',12:'Hadron.Transitions',13:'Hadron.Transfer',14:'Atom.Substrate',15:'Atoms',16:'Cosmology'}
 def rank(m):
   for p,r in order:
     if m==p or m.startswith(p+'.'): return r

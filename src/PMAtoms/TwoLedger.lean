@@ -1,3 +1,4 @@
+import AtomSubstrate.NuclearGraph
 import PMAtoms.LinkWeights
 import PMAtoms.LinkModes
 import PMAtoms.NuclearLine
@@ -21,6 +22,7 @@ Coulomb measurement.
 noncomputable section
 open HadronAction HadronConstants
 namespace PMAtoms
+open AtomSubstrate
 open ParticleAction HadronSubstrate
 open HadronConstants.CompositeMasses
 

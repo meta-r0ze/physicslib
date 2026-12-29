@@ -1,4 +1,3 @@
-import PMAtoms.Invariants
 import E8Constants.BaryonNumber
 import Mathlib.Tactic
 
@@ -7,11 +6,11 @@ import Mathlib.Tactic
 
 `BaryonNumber.axisB` assigns `0` to the lepton/reference axis and `1/3` to each
 colour axis. This proves the four channels split as three colour axes plus one
-reference axis — the origin of the `3 pn + 1 homo` channel rule.
+reference axis. No assignment to nuclear links follows here.
 -/
 
-namespace PMAtoms
-open E8Constants.BaryonNumber
+namespace E8Constants.AxisSplit
+open BaryonNumber
 
 /-- The reference axis is the unique axis with baryon weight zero. -/
 theorem lepton_axis_unique (i : Fin 4) : axisB i = 0 ↔ i = 0 := by
@@ -47,4 +46,4 @@ theorem three_plus_one_axes :
     ((Finset.univ.filter (fun i : Fin 4 => axisB i = 1/3)).card) + 1 = 4 := by
   rw [colour_axis_card]
 
-end PMAtoms
+end E8Constants.AxisSplit

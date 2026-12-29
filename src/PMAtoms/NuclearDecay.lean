@@ -1,3 +1,4 @@
+import PMAtoms.Nucleus
 import PMAtoms.NuclearLedger
 import PMAtoms.BetaDecay
 import PMAtoms.CollectiveRegime
@@ -8,7 +9,7 @@ import Mathlib.Tactic
 
 # Nuclear decay Q-values
 
-The existing `Nucleus.Decay` ledger proves charge, baryon and lepton
+The existing `AtomSubstrate.Decay` ledger proves charge, baryon and lepton
 conservation.  This module adds the mass comparison for the four nuclear
 channels:
 
@@ -24,6 +25,7 @@ layer is separate.
 noncomputable section
 open HadronAction HadronConstants
 namespace PMAtoms
+open AtomSubstrate
 open ParticleAction HadronSubstrate
 
 /-- `β⁺` Q-value: parent minus daughter minus the emitted positron. -/
@@ -102,6 +104,7 @@ def nuclearDecayRegime (p : Nuclide) : NuclearRegime :=
 end PMAtoms
 
 namespace PMAtoms
+open AtomSubstrate
 open ParticleAction HadronSubstrate
 
 theorem pb_nuclearDecayRegime :

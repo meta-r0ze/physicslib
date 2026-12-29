@@ -1,18 +1,11 @@
-import PMAtoms.AxisSplit
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Tactic
+import AtomSubstrate.NuclearGraph
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 
-/-!
-# Closed persistence selects the cycle
-
-A persistent closed system has no dangling ends: every nucleon keeps at least two
-links. By the handshake lemma, a graph on `A` vertices with minimum degree 2 has
-at least `A` edges. The triangle (`K3`) attains that bound, so the smallest closed
-system is a 3-cycle — the line/ring selection principle.
--/
-
+/-! # Counts on simple graphs
+Two distinct neighbours at every vertex is an explicit hypothesis. -/
 noncomputable section
-namespace PMAtoms
+namespace AtomSubstrate
 
 /-- **Closed-system lower bound.** Minimum degree 2 forces at least `A` edges. -/
 theorem closed_min_edges {A : Nat} (G : SimpleGraph (Fin A)) [DecidableRel G.Adj]
@@ -41,17 +34,17 @@ theorem triangle_degree (v : Fin 3) : (⊤ : SimpleGraph (Fin 3)).degree v = 2 :
 theorem triangle_edges : (⊤ : SimpleGraph (Fin 3)).edgeFinset.card = 3 := by
   decide
 
-/-- **The triangle is the minimal closed system.** It meets the lower bound
-`A ≤ edges` with equality at `A = 3`. -/
-theorem triangle_is_minimal_closed :
-    (⊤ : SimpleGraph (Fin 3)).edgeFinset.card = 3 ∧
-      (3 : Nat) ≤ (⊤ : SimpleGraph (Fin 3)).edgeFinset.card := by
-  constructor
-  · exact triangle_edges
-  · rw [triangle_edges]
+/-- Every nonempty simple graph of minimum degree two has at least
+three vertices. The triangle attains both the vertex and edge bounds. -/
+theorem triangle_is_minimal_closed {A : ℕ} (G : SimpleGraph (Fin A))
+    [DecidableRel G.Adj] (pos : 0 < A) (h : ∀ v, 2 ≤ G.degree v) :
+    3 ≤ A ∧ (⊤ : SimpleGraph (Fin 3)).edgeFinset.card ≤ G.edgeFinset.card := by
+  have b := lt_of_le_of_lt (h ⟨0,pos⟩) (G.degree_lt_card_verts _)
+  rw [Fintype.card_fin] at b
+  rw [triangle_edges]
+  exact ⟨b,le_trans b (closed_min_edges G h)⟩
 
-
-/-- First Betti number (independent cycles) of a finite simple graph. -/
+/-- First Betti number (independent cycles) for a connected finite simple graph. -/
 def cycleRank {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] : Nat :=
   G.edgeFinset.card + 1 - Fintype.card V
 
@@ -62,10 +55,10 @@ theorem triangle_cycleRank : cycleRank (⊤ : SimpleGraph (Fin 3)) = 1 := by
   norm_num
 
 /-- The tetrahedron has three independent cycles. -/
-theorem tetrahedron_edges_top : (⊤ : SimpleGraph (Fin 4)).edgeFinset.card = 6 := by
+theorem tetrahedron_edges_top : tetrahedron.edgeFinset.card = 6 := by
   decide
 
-theorem tetrahedron_cycleRank : cycleRank (⊤ : SimpleGraph (Fin 4)) = 3 := by
+theorem tetrahedron_cycleRank : cycleRank tetrahedron = 3 := by
   unfold cycleRank
   rw [tetrahedron_edges_top]
   norm_num
@@ -78,4 +71,4 @@ theorem tree_cycleRank {A : Nat} (G : SimpleGraph (Fin A)) [DecidableRel G.Adj]
   simp
   omega
 
-end PMAtoms
+end AtomSubstrate

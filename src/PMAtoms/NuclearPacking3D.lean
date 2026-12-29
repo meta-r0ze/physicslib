@@ -5,8 +5,7 @@ import Mathlib.Tactic
 /-!
 # 3D nuclear packing: the surface/volume link count
 
-A nucleus that persists in three dimensions is not a line/ring.  The simplest
-3D packing is an `n × n × n` simple-cubic block.  Its link count is
+Assume an `n × n × n` simple-cubic block.  Its link count is
 
 `E(n) = 3 n² (n − 1)`,
 

@@ -1,11 +1,11 @@
-import PMAtoms.NuclearGraph
+import AtomSubstrate.NuclearGraph
 import PMAtoms.Invariants
 import Mathlib.Tactic
 
 /-!
 # Nucleon coordination: 3 hetero + 1 homo channel
 
-The substrate link capacity is 4. Split it as
+Assume four exclusive links per nucleon and allocate them as
 
 * 3 **hetero** channels (connect to the other species),
 * 1 **homo** channel (connect to the same species).
@@ -16,10 +16,11 @@ So a proton has at most `3 pn` links plus `1 pp` link; a neutron has at most
 * one proton → at most 3 neutrons;
 * two protons → one `pp` link plus at most 6 neutrons.
 
-`he4_uses_three_channels` counts three channels per nucleon.
+`AtomSubstrate.tetrahedron_neighbors` counts neighbours. The axis split alone gives no exclusivity rule.
 -/
 
 namespace PMAtoms
+open AtomSubstrate
 
 /-- Total hetero (pn) capacity for `z` protons. -/
 def pnCapacity (z : Nat) : Nat := 3 * z
@@ -38,15 +39,6 @@ theorem pnCapacityE8_eq (z : Nat) : pnCapacityE8 z = pnCapacity z := by
 
 theorem homoCapacityE8_eq (z : Nat) : homoCapacityE8 z = homoCapacity z := by
   simp only [homoCapacityE8, homoCapacity, homo_pair]
-
-/-- Deuterium: one proton, one neutron. -/
-def dLabel : Fin 2 → NucleonLabel := fun i => if i = 0 then .proton else .neutron
-
-theorem deuteron_counts :
-    completeEdgeCount dLabel .pp = 0 ∧
-      completeEdgeCount dLabel .pn = 1 ∧
-      completeEdgeCount dLabel .nn = 0 := by
-  decide
 
 /-- One proton can host at most three `pn` links. -/
 theorem one_proton_max_neutrons : pnCapacity 1 = 3 := by
@@ -76,10 +68,5 @@ theorem he4_within_capacity :
       completeEdgeCount he4Label .pn ≤ pnCapacity 2 ∧
       completeEdgeCount he4Label .nn ≤ homoCapacity 2 := by
   decide
-
-/-- He-4 uses 3 of the 4 channels on every nucleon (K4 tetrahedron). -/
-theorem he4_uses_three_channels :
-    PMAtoms.neighborCount PMAtoms.tetrahedron 0 = 3 := by
-  exact PMAtoms.tetrahedron_neighbors 0
 
 end PMAtoms

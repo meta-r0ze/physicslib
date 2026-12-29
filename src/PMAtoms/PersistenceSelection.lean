@@ -1,3 +1,4 @@
+import AtomSubstrate.Nucleus
 import PMAtoms.NuclearDecay
 import PMAtoms.CollectiveRate
 import PMAtoms.PersistenceRate
@@ -16,6 +17,7 @@ the regime split (`NuclearRegime`) deciding which ledger supplies the Q-values.
 -/
 
 namespace PMAtoms.PersistenceSelection
+open AtomSubstrate
 
 /-- The exit-channel rate system of a nuclide (fission split supplied). -/
 noncomputable def nuclearExitRateSystem (p f1 f2 : Nuclide) : RateSystem :=

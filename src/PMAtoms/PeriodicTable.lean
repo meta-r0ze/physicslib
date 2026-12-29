@@ -1,12 +1,12 @@
 import PMAtoms.Aufbau
-import PMAtoms.Shells
+import AtomSubstrate.Shells
 import Mathlib.Tactic
 
 /-!
 # The periodic table from the E8 shell capacities
 
 The shapes of the periodic table follow from the Aufbau order and the E8 subshell
-capacities `2(2ℓ+1)` (`PMAtoms.Shells`). The periods partition the Aufbau order
+capacities `2(2ℓ+1)` (`AtomSubstrate.Shells`). The periods partition the Aufbau order
 into the conventional blocks; each period length is the sum of its block's
 capacities, and the cumulative ends are the noble-gas atomic numbers. The block
 partition and the conventional order are model inputs (as in `Aufbau`); the

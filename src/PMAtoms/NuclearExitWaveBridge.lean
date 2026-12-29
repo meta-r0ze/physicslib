@@ -1,3 +1,4 @@
+import AtomSubstrate.Nucleus
 import PMAtoms.NuclearDecay
 import PMAtoms.CollectiveWaveBridge
 import Mathlib.Tactic
@@ -13,6 +14,7 @@ No numerical lifetime is asserted here.
 noncomputable section
 open HadronAction HadronConstants
 namespace PMAtoms
+open AtomSubstrate
 open ParticleAction HadronSubstrate
 
 open PersistenceMechanics

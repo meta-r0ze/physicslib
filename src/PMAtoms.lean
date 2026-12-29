@@ -1,3 +1,4 @@
+import AtomSubstrate
 import HadronSubstrate
 import HadronAction
 import HadronConstants
@@ -12,7 +13,6 @@ import PMAtoms.ShellGaps
 import PMAtoms.IsospinLedger
 import PMAtoms.HundRule
 import PMAtoms.LinkWeights
-import PMAtoms.Shells
 import PMAtoms.ElectronCloud
 import PMAtoms.Aufbau
 import PMAtoms.PeriodicTable
@@ -73,13 +73,10 @@ import PMAtoms.FissionYield
 import PMAtoms.TwoLedger
 import PMAtoms.AlphaPersistence
 import PMAtoms.NuclearBinding
-import PMAtoms.NuclearPacking
 import PMAtoms.NuclearSelection
 import PMAtoms.SystemTower
 import PMAtoms.System
 import PMAtoms.LinkModes
 import PMAtoms.PersistenceRate
-import PMAtoms.AxisSplit
-import PMAtoms.NuclearTopology
 import PMAtoms.Values
 import PMAtoms.AlphaClockComparison

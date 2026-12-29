@@ -1,8 +1,7 @@
 import PMAtoms.TwoLedger
 import PMAtoms.NuclearLedger
 import PMAtoms.ShellSystem
-import PMAtoms.Shells
-import PersistenceMechanics.PairStates
+import AtomSubstrate.PairCounts
 
 /-! **Comparison module.** Not part of `certifiedMass`.
 
@@ -50,10 +49,10 @@ the substrate has no link potential separate from the net link cost, so that reb
 attempted (`TODO.md` §1 item 1).
 
 **The potential part: a persistence filter on like pairs.** A link joins two nucleons, each with
-`spinStates = 2` (`Shells.spinStates_eq_trace`, from `PL.trace`), so a link has `2² = 4` spin
+`spinStates = 2` (`HadronSubstrate.Nucleon.spinStates_eq_trace`, from `PL.trace`), so a link has `2² = 4` spin
 states. For two identical nucleons in the same link only the antisymmetric (singlet) state
 persists; the three symmetric (triplet) states are excluded. An unlike (`pn`) link persists in all
-four (`linkStates`, `likePersistingStates`). Weighting each link by its persisting states,
+four (`AtomSubstrate.pair_dimensions`). Weighting each link by its persisting states,
 normalized so a link averages `w` when half the pairs are unlike, gives unlike `8w/5` and like
 `2w/5` (`persistWeightUnlike`, `persistWeightLike`). The mean-field binding is then
 `L(A)·(l + (u − l)·(A² − (N−Z)²)/(2A(A−1)))` (`persistBinding_eq`): quadratic in `N − Z`, with
@@ -70,6 +69,9 @@ heavy on average, for the bulk reason above.
 
 noncomputable section
 namespace PMAtoms
+open AtomSubstrate
+open PersistenceMechanics.PairStates
+open HadronSubstrate.Nucleon (spinStates)
 
 /-- **Closed form of the typed link binding.** For `Z + N > 4`,
 `packingBindingTyped Z N = L(A)·(w + s·(N − Z)/A)`. -/
@@ -143,36 +145,18 @@ noncomputable def valleyMass (z n : Nat) : ℝ :=
 
 /-! ## The persistence filter on like pairs -/
 
-/-- Spin states of a two-nucleon link: `spinStates² = 4`. -/
-def linkStates : ℕ := spinStates * spinStates
-
-/-- Spin states in which two identical nucleons in one link persist: the antisymmetric one. -/
-def likePersistingStates : ℕ := spinStates * (spinStates - 1) / 2
-
-theorem linkStates_eq : linkStates = 4 := by decide
-theorem likePersistingStates_eq : likePersistingStates = 1 := by decide
-
-/-- The like-link count is the antisymmetric pair-state count of two spin-`2` parts, and the link
-count the unlike count (`PersistenceMechanics.PairStates`). -/
-theorem likePersistingStates_eq_antisymmetric :
-    likePersistingStates = PersistenceMechanics.PairStates.antisymmetricStates spinStates ∧
-      linkStates = PersistenceMechanics.PairStates.unlikeStates spinStates := by
-  constructor
-  · rw [PersistenceMechanics.PairStates.antisymmetricStates_eq]; rfl
-  · rfl
-
 /-- Unlike-link weight: persisting states `4`, normalized so the `N = Z` mean is `w`. -/
 noncomputable def persistWeightUnlike : ℝ :=
-  packingWeight * (2 * (linkStates : ℝ) / ((linkStates : ℝ) + (likePersistingStates : ℝ)))
+  packingWeight * (2 * (unlikeStates spinStates : ℝ) / ((unlikeStates spinStates : ℝ) + (antisymmetricStates spinStates : ℝ)))
 
 /-- Like-link weight: persisting states `1`, same normalization. -/
 noncomputable def persistWeightLike : ℝ :=
-  packingWeight * (2 * (likePersistingStates : ℝ) / ((linkStates : ℝ) + (likePersistingStates : ℝ)))
+  packingWeight * (2 * (antisymmetricStates spinStates : ℝ) / ((unlikeStates spinStates : ℝ) + (antisymmetricStates spinStates : ℝ)))
 
 theorem persistWeights_eq :
     persistWeightUnlike = packingWeight * (8 / 5) ∧ persistWeightLike = packingWeight * (2 / 5) := by
   constructor <;>
-    simp [persistWeightUnlike, persistWeightLike, linkStates_eq, likePersistingStates_eq] <;> norm_num
+    simp [persistWeightUnlike, persistWeightLike, pair_dimensions.2.2, pair_dimensions.1] <;> norm_num
 
 /-- Mean of the two persistence weights is the ledger weight `w`. -/
 theorem persistWeights_mean : (persistWeightUnlike + persistWeightLike) / 2 = packingWeight := by

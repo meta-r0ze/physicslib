@@ -1,3 +1,4 @@
+import AtomSubstrate.Nucleus
 import PMAtoms.FissionFissility
 import PMAtoms.FissionAsymmetry
 import PMAtoms.NuclearShells
@@ -22,6 +23,7 @@ numerical barrier surface is still a candidate.
 noncomputable section
 open HadronAction HadronConstants
 namespace PMAtoms
+open AtomSubstrate
 open ParticleAction HadronSubstrate
 
 /-- A two-fragment fission split. -/

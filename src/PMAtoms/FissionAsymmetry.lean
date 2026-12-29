@@ -1,3 +1,4 @@
+import AtomSubstrate.Nucleus
 import PMAtoms.CollectiveE8
 import PMAtoms.NuclearShells
 import Mathlib.Tactic
@@ -13,6 +14,7 @@ fragment (`Z=50`, `N=82`), the double E8 closure, plus its complement.
 noncomputable section
 open HadronAction HadronConstants
 namespace PMAtoms
+open AtomSubstrate
 open ParticleAction HadronSubstrate
 
 /-- `Sn-132`: `Z = magic50`, `N = magic82`. -/

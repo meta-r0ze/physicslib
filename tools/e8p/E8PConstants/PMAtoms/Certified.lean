@@ -267,7 +267,7 @@ def periodicTable (maxZ : Nat) : List String :=
     let shells := String.intercalate "  " ((shellCounts z).map toString)
     s!"{z}  {symbol z}  {configuration z}  |  {shells}  {multiplicityStr z}  {a}  {e8}  {isoStr z a}  {res}  {zStr z n}  {fixedDecimal (lowerScaled (cloudEnergyRat z) 2) 2}  {regimeStr z n}")
   let notes := [
-    "configuration = PMAtoms.Aufbau.configuration: capacities 2(2ℓ+1) proved (PMAtoms.Shells); the fill order is a supplied input.",
+    "configuration = PMAtoms.Aufbau.configuration: capacities 2(2ℓ+1) proved (AtomSubstrate.Shells); the fill order is a supplied input.",
     s!"2S+1 = PMAtoms.Hund.groundMultiplicity: Hund's first rule derived by counting same-spin pairs (PMAtoms.HundRule); g≠o marks an observed term o that differs; {(multiplicityScore maxZ).1} of {(multiplicityScore maxZ).2} match (misses are Aufbau configuration exceptions).",
     ledgerBasis ++ " Masses use enclosure midpoints (— for A ≤ 4).",
     "cloud = hydrogenic electron binding Σ −R∞/n² (PMAtoms.ElectronCloud, certified R∞), no screening.",

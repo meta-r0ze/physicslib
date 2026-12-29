@@ -1,5 +1,4 @@
-import PMAtoms.Shells
-import PMAtoms.Nucleus
+import AtomSubstrate.ElectronCloud
 import PMAtoms.Hydrogen
 import HadronConstants.CompositeMasses
 import Mathlib.Data.Finset.Basic
@@ -20,23 +19,9 @@ The cloud is the lepton/charge sector; an atom is the combination
 
 noncomputable section
 namespace PMAtoms
-
-/-- A spin-orbital: principal `n`, orbital `l`, magnetic `m`, spin up/down. -/
-structure SpinOrbital where
-  n : Nat
-  l : Nat
-  m : Int
-  spin : Bool
-  deriving DecidableEq, Repr
-
-/-- The cloud state: a set of occupied spin-orbitals (Pauli by construction). -/
-abbrev Cloud := Finset SpinOrbital
+open AtomSubstrate
 
 namespace Cloud
-
-def electrons (C : Cloud) : Nat := C.card
-
-def charge (C : Cloud) : Int := -(C.card : Int)
 
 /-- Hydrogenic orbital energy in eV: `−R∞/n²` per electron. -/
 def orbitalEnergyEV (o : SpinOrbital) : ℝ := -rydbergEV / (o.n : ℝ) ^ 2
@@ -106,30 +91,12 @@ theorem bindingEV_fillCloud (z : ℕ) :
         ring
   rw [hleft, hcast (List.take z orbitalList)]
 
-/-- The combined atom: nucleus (colour/baryon sector) + electron cloud
-(lepton/charge sector). -/
-structure AtomSystem where
-  nucleus : Nuclide
-  cloud : Cloud
-
 namespace AtomSystem
-
-def electrons (a : AtomSystem) : Nat := a.cloud.electrons
-
-def netCharge (a : AtomSystem) : Int := a.nucleus.charge - (a.electrons : Int)
-
-def neutral (a : AtomSystem) : Prop := a.electrons = a.nucleus.Z
-
-theorem neutral_net_zero (a : AtomSystem) (h : a.neutral) : a.netCharge = 0 := by
-  unfold netCharge neutral at *
-  rw [h]
-  simp [Nuclide.charge]
-
 /-- Combined mass in `m_e` units: nucleons + electrons + cloud binding/c². -/
 def massME (a : AtomSystem) : ℝ :=
   (a.nucleus.Z : ℝ) * HadronConstants.CompositeMasses.proton +
     (a.nucleus.N : ℝ) * HadronConstants.CompositeMasses.neutron +
-    (a.electrons : ℝ) + a.cloud.massCorrectionME
+    (a.electrons : ℝ) + PMAtoms.Cloud.massCorrectionME a.cloud
 
 end AtomSystem
 

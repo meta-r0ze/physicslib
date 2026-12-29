@@ -1,3 +1,4 @@
+import AtomSubstrate.Nucleus
 import PMAtoms.FissionSurface
 import Mathlib.Tactic
 
@@ -13,6 +14,7 @@ structural object.
 noncomputable section
 open HadronAction HadronConstants
 namespace PMAtoms
+open AtomSubstrate
 open ParticleAction HadronSubstrate
 
 /-- Split with an arbitrary light fragment. -/

@@ -7,7 +7,7 @@ import Mathlib.Tactic
 Two electrons of the same spin can persist together only in a spatially antisymmetric state, so
 they never share a point: same-spin pairs carry no coincidence events, and a configuration with
 more same-spin pairs has fewer distinction events and persists better. This is the filter that
-gives the nuclear like-pair weight (`IsospinLedger.likePersistingStates`), applied to electrons.
+gives the nuclear like-pair weight (`AtomSubstrate.pair_dimensions`, read in `IsospinLedger`), applied to electrons.
 
 Within a subshell of `m = 2ℓ+1` orbitals, `k` electrons split into `up` and `down` with
 `up, down ≤ m` (Pauli; `spinStates = 2` from `PL.trace`). The same-spin pair count

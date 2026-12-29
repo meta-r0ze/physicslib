@@ -1,5 +1,5 @@
 import Mathlib.Tactic
-import E8Action.WeakVertex
+import HadronSubstrate.Composite
 
 /-!
 # Atomic shell capacities from spin-1/2 and angular-momentum degeneracy
@@ -9,15 +9,9 @@ states, hence `2(2ℓ+1)` slots. Summing `ℓ = 0..n-1` gives the shell capacity
 `2n²`. This is combinatorics, not a fitted atomic model.
 -/
 
-namespace PMAtoms
+namespace AtomSubstrate
 
-/-- The spin factor is the rank of the PM-2 chiral projector, not an extra
-assumption: `PL.trace = 2`. -/
-def spinStates : ℕ := 2
-
-theorem spinStates_eq_trace : (spinStates : ℂ) = E8Action.WeakVertex.PL.trace := by
-  rw [E8Action.WeakVertex.PL_trace]
-  norm_num [spinStates]
+open HadronSubstrate.Nucleon (spinStates)
 
 /-- Number of states in an orbital with angular momentum `l`. The spin factor
 is derived from `PL.trace`; the `2l+1` magnetic degeneracy is the supplied
@@ -46,4 +40,4 @@ theorem shell_capacities :
       shellCapacity 3 = 18 ∧ shellCapacity 4 = 32 := by
   decide
 
-end PMAtoms
+end AtomSubstrate

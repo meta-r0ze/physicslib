@@ -1,18 +1,14 @@
-import PMAtoms.NuclearGraph
+import AtomSubstrate.NuclearGraph
 import Mathlib.Tactic
 
 /-!
 # Tetrahedron packing
 
 Two tetrahedra sharing a triangular face: 3 shared vertices, 3 shared edges,
-6 + 6 − 3 = 9 union edges. The shared closure is counted once, not twice.
+6 + 6 − 3 = 9 union edges.
 -/
 
-namespace PMAtoms
-
-/-- All edges of a vertex set (lower index first). -/
-def cliqueEdges {n : Nat} (s : Finset (Fin n)) : Finset (Fin n × Fin n) :=
-  (s.product s).filter (fun p => p.1 < p.2)
+namespace AtomSubstrate
 
 theorem tetrahedron_edges :
     (cliqueEdges (Finset.univ : Finset (Fin 4))).card = 6 := by
@@ -35,9 +31,6 @@ theorem shared_edges : (cliqueEdges tetA ∩ cliqueEdges tetB).card = 3 := by de
 
 /-- The union of two face-sharing tetrahedra has `6 + 6 − 3 = 9` edges. -/
 theorem union_edges : (cliqueEdges tetA ∪ cliqueEdges tetB).card = 9 := by decide
-
-/-- The shared closure is counted once: `2c − c = c`. -/
-theorem shared_closure_once (c : ℝ) : 2 * c - c = c := by ring
 
 /-! ## Other tetrahedron joins -/
 
@@ -64,4 +57,4 @@ theorem packing_laws :
       (cliqueEdges tetA6 ∪ cliqueEdges tetB6).card = 11 := by
   decide
 
-end PMAtoms
+end AtomSubstrate

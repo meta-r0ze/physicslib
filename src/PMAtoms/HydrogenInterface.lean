@@ -37,11 +37,11 @@ open PersistenceMechanics.PillarNecessity HadronSubstrate
 theorem charges : Species.charge .electron = -1 ∧ Species.charge .proton = 1 :=
   ⟨by decide +kernel, by decide +kernel⟩
 
-/-- The parts' charge labels: part `0` the proton, part `1` the electron (`AtomInterface.atomLabel 1`). -/
-def chargeLabel : Fin 2 → ℚ := AtomInterface.atomLabel 1
+/-- The parts' charge labels: part `0` the proton, part `1` the electron (`AtomSubstrate.atomLabel 1`). -/
+def chargeLabel : Fin 2 → ℚ := AtomSubstrate.atomLabel 1
 
 /-- **Hydrogen is neutral.** -/
-theorem hydrogen_neutral : ∑ i, chargeLabel i = 0 := AtomInterface.atom_neutral 1
+theorem hydrogen_neutral : ∑ i, chargeLabel i = 0 := AtomSubstrate.atom_neutral 1
 
 /-- **A neutral source forces no flux**: zero flux on every shell satisfies every shell's
 invariance. -/
@@ -56,7 +56,7 @@ theorem lone_part_shells_carry (j : Fin 2) {ι κ : Type*} (s : Finset ι) (b : 
     (hinv : chargeLabel j + ∑ i ∈ s, (a i - a i) + ∑ l ∈ b, bdry l = 0) :
     ∃ l ∈ b, bdry l ≠ 0 := by
   have hj : chargeLabel j ≠ 0 := by
-    fin_cases j <;> simp [chargeLabel, AtomInterface.atomLabel, AtomInterface.electron_charge]
+    fin_cases j <;> simp [chargeLabel, AtomSubstrate.atomLabel, AtomSubstrate.electron_charge]
   exact PersistenceMechanics.FluxShells.gauss_center s b _ a bdry hinv hj
 
 /-- **The binding fits in one line.** With `alpha < 1` and the electron's phase `m tau` within

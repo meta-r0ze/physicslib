@@ -15,7 +15,7 @@ label tells a coincident pair apart, the pair does not persist.
   `HundRule` (`sameSpinPairs`) read as this count.
 * Two nucleons in one link (PMAtoms `IsospinLedger`, downstream). A like pair coincides and only
   spin tells it apart: only the antisymmetric spin states persist, `C(2, 2) = 1` of `2·2 = 4`
-  (`IsospinLedger.likePersistingStates_eq_antisymmetric`, `PersistenceMechanics.PairStates`). An
+  (`AtomSubstrate.pair_dimensions`, `PersistenceMechanics.PairStates`). An
   unlike pair is told apart by isospin: all four persist.
 * The orientation orbit (HadronAction `HadronForm`, downstream): a closed composite's coherent binding
   reverses both cover orientations every refresh, so no held reading tells them apart

@@ -1,3 +1,4 @@
+import AtomSubstrate.Nucleus
 import PMAtoms.AlphaFinite
 import PMAtoms.ClockHierarchy
 import Mathlib.Tactic
@@ -26,6 +27,7 @@ Open: derive that the alpha channels share no gate (they are independent).
 
 noncomputable section
 namespace PMAtoms.AlphaClockComparison
+open AtomSubstrate
 open PMAtoms ParticleAction E8Constants
 
 /-- Capacity-convention period. -/

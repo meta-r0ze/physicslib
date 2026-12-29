@@ -1,5 +1,5 @@
-import PMAtoms.NuclearGraph
-import PMAtoms.NuclearPacking
+import AtomSubstrate.NuclearGraph
+import AtomSubstrate.NuclearPacking
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Tactic
 
@@ -13,6 +13,7 @@ vertices shows the tetrahedron (K4) is in the candidate set.
 
 noncomputable section
 namespace PMAtoms
+open AtomSubstrate
 
 /-- A finite graph candidate with its binding cost. -/
 structure GraphCandidate where

@@ -82,3 +82,86 @@ Layers: `DecayInstantiation` is transitions (`TransitionExecution`; Decay `MuonT
 ## The test of a held record
 
 - **The test of a held record.** `PersistenceMechanics.HeldRecord.Held` reads the state and the update alone. In `NucleusInterface`, `AtomInterface` and `HydrogenInterface` a record is an argument and is not built. Build it, or say what is missing.
+
+## Remaining library split
+
+Each row names the intended primary owner. Split mixed modules at that boundary before moving them. [AtomSubstrate](../AtomSubstrate/OVERVIEW.md) supplies the counts.
+
+| PMAtoms module | Destination | What still needs separating or justifying |
+| --- | --- | --- |
+| `AlphaClockComparison` | AtomTransitions | Resolve or retain the alpha channel, mixing and clock assumptions. |
+| `AlphaConfiguration` | AtomTransitions | Resolve or retain the alpha channel, mixing and clock assumptions. |
+| `AlphaFinite` | AtomTransitions | Resolve or retain the alpha channel, mixing and clock assumptions. |
+| `AlphaHindrance` | AtomTransitions | Resolve or retain the alpha channel, mixing and clock assumptions. |
+| `AlphaPersistence` | AtomTransitions | Resolve or retain the alpha channel, mixing and clock assumptions. |
+| `AtomInterface` | AtomAction | Composite updates require supplied parts, binding and reserve. |
+| `Aufbau` | AtomAction | Period structure uses the supplied filling order. |
+| `BetaDecay` | AtomTransitions | Separate conserved counts from mass thresholds and rates. |
+| `CertifiedEnclosure` | AtomConstants | Bounds require the complete numerical ledger. |
+| `CertifiedNumerics` | AtomConstants | Bounds require the complete numerical ledger. |
+| `ClockHierarchy` | AtomTransitions | Attempt clocks and hazards require a time reading. |
+| `CollectiveE8` | AtomTransitions | Collective rates use a supplied barrier or attempt scale. |
+| `CollectiveFinite` | AtomTransitions | Collective rates use a supplied barrier or attempt scale. |
+| `CollectiveRate` | AtomTransitions | Collective rates use a supplied barrier or attempt scale. |
+| `CollectiveRegime` | AtomConstants | Regime choices enter static mass comparisons. |
+| `CollectiveWaveBridge` | AtomTransitions | Connect outgoing modes to channel measures and rates. |
+| `DecayInstantiation` | AtomTransitions | Decay cohorts need a payload, admissibility and selection rule. |
+| `E8AtomValues` | AtomConstants | Reassemble exports after the component ledgers move. Split rate exports out. |
+| `ElectronCloud` | AtomConstants | Read energies and lengths from the held wave and fill model. |
+| `FermiFunction` | AtomTransfer | Outgoing electron transfer uses a Coulomb wave. |
+| `FissionAsymmetry` | AtomTransitions | Fragment selection and yields depend on barriers or shell preferences. |
+| `FissionFinite` | AtomTransitions | Fragment selection and yields depend on barriers or shell preferences. |
+| `FissionFissility` | AtomTransitions | Fragment selection and yields depend on barriers or shell preferences. |
+| `FissionSurface` | AtomTransitions | Fragment selection and yields depend on barriers or shell preferences. |
+| `FissionYield` | AtomTransitions | Fragment selection and yields depend on barriers or shell preferences. |
+| `FragmentOverlap` | AtomTransfer | Fragment coupling needs the overlap model. |
+| `HeldHydrogen` | AtomAction | State the continuum pull and separate the priced spectrum. |
+| `HundRule` | AtomConstants | Closures and multiplicities depend on spacing or occupation choices. |
+| `Hydrogen` | AtomConstants | Read energies and lengths from the held wave and fill model. |
+| `HydrogenInterface` | AtomAction | Composite updates require supplied parts, binding and reserve. |
+| `Hyperfine` | AtomConstants | Contact splitting needs the spin coupling. |
+| `Invariants` | AtomConstants | Identify which weights are supplied and which follow from operations. |
+| `IsospinLedger` | AtomConstants | Binding assumes pair weights or an occupation rule. |
+| `LatticeCharge` | AtomConstants | Charge prices require a geometry, kernel and normalization. |
+| `LatticeCharge3` | AtomConstants | Charge prices require a geometry, kernel and normalization. |
+| `LatticeCharge3Energy` | AtomConstants | Charge prices require a geometry, kernel and normalization. |
+| `LatticeGreen` | AtomTransfer | Specify the boundary for propagation of the pull. |
+| `LinkModes` | AtomAction | The overlap operator is a model for occupied links. |
+| `LinkWeights` | AtomConstants | Identify which weights are supplied and which follow from operations. |
+| `ListCohorts` | AtomTransitions | Decay cohorts need a payload, admissibility and selection rule. |
+| `NuclearBinding` | AtomConstants | Binding assumes pair weights or an occupation rule. |
+| `NuclearCharge` | AtomConstants | Charge prices require a geometry, kernel and normalization. |
+| `NuclearCoordination` | AtomAction | Justify or isolate the chosen link geometry and coordination. |
+| `NuclearDecay` | AtomTransitions | Separate conserved counts from mass thresholds and rates. |
+| `NuclearDeformation` | AtomConstants | Regime choices enter static mass comparisons. |
+| `NuclearExitWaveBridge` | AtomTransitions | Connect outgoing modes to channel measures and rates. |
+| `NuclearFolding` | AtomConstants | Charge prices require a geometry, kernel and normalization. |
+| `NuclearGraph` | AtomAction | Separate the proposed degree bound from weighted sums for AtomConstants. |
+| `NuclearLedger` | AtomConstants | Mass dispatch depends on binding and domain choices. |
+| `NuclearLine` | AtomAction | Justify or isolate the chosen link geometry and coordination. |
+| `NuclearMass` | AtomConstants | Mass dispatch depends on binding and domain choices. |
+| `NuclearOccupancy` | AtomAction | Occupancy and restoration depend on a chosen shell ladder. |
+| `NuclearPacking3D` | AtomAction | Justify or isolate the chosen link geometry and coordination. |
+| `NuclearRateUnit` | AtomTransitions | Attempt clocks and hazards require a time reading. |
+| `NuclearRegime` | AtomConstants | Regime choices enter static mass comparisons. |
+| `NuclearSelection` | AtomAction | Selection takes a cost and an allowed set. |
+| `NuclearShells` | AtomConstants | Closures and multiplicities depend on spacing or occupation choices. |
+| `Nucleus` | AtomAction | Selection takes a cost and an allowed set. |
+| `NucleusInterface` | AtomAction | Composite updates require supplied parts, binding and reserve. |
+| `PeriodicTable` | AtomAction | Period structure uses the supplied filling order. |
+| `PersistenceComplex` | AtomAction | Justify or isolate the chosen link geometry and coordination. |
+| `PersistenceRate` | AtomTransitions | Attempt clocks and hazards require a time reading. |
+| `PersistenceSelection` | AtomAction | Selection takes a cost and an allowed set. |
+| `ProtocolCandidates` | AtomTransitions | Decay cohorts need a payload, admissibility and selection rule. |
+| `ShellGaps` | AtomConstants | Closures and multiplicities depend on spacing or occupation choices. |
+| `ShellMass` | AtomConstants | Mass dispatch depends on binding and domain choices. |
+| `ShellSystem` | AtomAction | Occupancy and restoration depend on a chosen shell ladder. |
+| `SingleParticle` | AtomAction | Separate orbital ordering from the proposed energy operator. |
+| `SpectralDecoherenceInstances` | AtomTransitions | Connect outgoing modes to channel measures and rates. |
+| `SpectralMeasure` | AtomTransitions | Connect outgoing modes to channel measures and rates. |
+| `SpectralWaveBridge` | AtomTransitions | Connect outgoing modes to channel measures and rates. |
+| `System` | AtomConstants | Reassemble exports after the component ledgers move. Split rate exports out. |
+| `SystemTower` | AtomAction | Separate the level budgets from mass dispatch. |
+| `TransitionSelection` | AtomTransitions | Decay cohorts need a payload, admissibility and selection rule. |
+| `TwoLedger` | AtomConstants | Identify which weights are supplied and which follow from operations. |
+| `Values` | AtomConstants | Reassemble exports after the component ledgers move. Split rate exports out. |

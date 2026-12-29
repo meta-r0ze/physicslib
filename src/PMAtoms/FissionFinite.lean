@@ -1,3 +1,4 @@
+import AtomSubstrate.Nucleus
 import PMAtoms.FissionAsymmetry
 import PMAtoms.AlphaFinite
 import Mathlib.Tactic
@@ -18,6 +19,7 @@ This is only a scale test: it has no fissility/Q dependence yet.
 noncomputable section
 open HadronAction HadronConstants
 namespace PMAtoms
+open AtomSubstrate
 open ParticleAction HadronSubstrate
 
 def fissionCostScale : ℝ :=

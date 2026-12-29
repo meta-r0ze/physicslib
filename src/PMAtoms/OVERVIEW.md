@@ -1,5 +1,7 @@
 # PMAtoms — overview of checked results
 
+[AtomSubstrate](../AtomSubstrate/OVERVIEW.md) owns the constituent ledgers, charge sums, shell capacities, pair dimensions and graph counts. PMAtoms retains the proposed geometries, operations and prices.
+
 The map of what the atomic/composite extension proves. Open work is in
 [`TODO.md`](TODO.md); build instructions are in
 [`README.md`](README.md). Sources are under `PMAtoms/`, imported by
@@ -22,10 +24,10 @@ elementary protocols (ParticleAction)
      Nucleon            (uud / udd, Q = +1 / 0, B = 1)   [HadronSubstrate]
         │  Z protons + N neutrons
         ▼
-     Nucleus            ((Z,N), decay channels, persistence)
+     Nuclide            (Z and N)                       [AtomSubstrate]
         │  electrons = Z for a neutral atom
         ▼
-      Atom / Shells     (2n² capacities, hydrogen readouts)
+      Atom / Shells     (2n² capacities)                [AtomSubstrate]
         │  hazards / channels
         ▼
      Rates.meanLife     (τ = 1/λ for positive λ)
@@ -52,7 +54,7 @@ this way (A, B, C). This library reads the nucleus and the atom the same way.
 
 | Subsystem | Rule | Terms already in the library | Status |
 | --- | --- | --- | --- |
-| N1 Link packing | 1 Capacity Partitioning | link counts and coordination (`NuclearCoordination`, `NuclearPacking3D`, degree cap 4); alpha closures `Δ/D` (`TwoLedger`, `alphaCount_eq_budget`); shell closures (`NuclearShells`, `ShellSystem`) | weights are model identifications (below) |
+| N1 Link packing | 1 Capacity Partitioning | link counts and coordination (`NuclearCoordination`, `NuclearPacking3D`, assumed degree cap 4); alpha closures `Δ/D` (`TwoLedger`, `alphaCount_eq_budget`); shell closures (`NuclearShells`, `ShellSystem`) | weights are model identifications (below) |
 | N2 Isospin record | 2 Reversible Encoding | `pp/pn/nn` link weights `πD ± σ/2` (`LinkWeights`; `σ/2` is the neutron's boundary term); pairing (odd-A `3/4`) | the `πD` weight is the covering (`coveringWeight_eq_covering`) |
 | N3 Charge boundary | 3 Impedance Matching | the charge term (`TwoLedger.chargeTerm`, `NuclearFolding.e8ChargeCoupling = πD/(2σ)`) | coefficient open (TODO) |
 | The whole | six pillars | decays and exits (`NuclearDecay`, `PersistenceSelection`) | rates open |
@@ -61,7 +63,7 @@ this way (A, B, C). This library reads the nucleus and the atom the same way.
 
 | Subsystem | Rule | Terms already in the library | Status |
 | --- | --- | --- | --- |
-| A1 Shell capacity | 1 Capacity Partitioning | `2n²`, `2(2l+1)` (`Shells`); the Pauli cloud (`ElectronCloud`); the fill (`Aufbau`) | the fill order is open (TODO) |
+| A1 Shell capacity | 1 Capacity Partitioning | `2n²`, `2(2l+1)` (`AtomSubstrate.Shells`); the Pauli cloud (`AtomSubstrate.ElectronCloud`); the fill (`Aufbau`) | the fill order is open (TODO) |
 | A2 Configuration record | 2 Reversible Encoding | labels relative to the nucleus (`atom_labels`); the spin record (`HundRule`, `PairStates`) | derived for Z = 1–54 except four Aufbau exceptions |
 | A3 Neutral boundary | 3 Impedance Matching | no flux out (`atom_neutral`); the binding ladder `−R/n²` (`Hydrogen`); the contact share of a spin flip (`Hyperfine`) | screening is open (TODO) |
 | The whole | six pillars | `AtomSystem`, `PeriodicTable` | |
@@ -74,8 +76,8 @@ modules fix the structure, not the values.
 | Module | Checked result | Retained inputs |
 | --- | --- | --- |
 | `Values` | Re-exports the PMAtoms values used by e8p: nuclear types, hydrogen/cloud values, materials, shell ladder/closures, certified-mass enclosures, alpha/fission/e8 tick values | no new computation |
-| `Nucleus` | `Q=Z`, `B=Z+N` as sums of nucleon values (`charge_eq_nucleons`, `baryon_eq_nucleons`); `β⁻`, `β⁺`, capture, `α`, fission conserve `Q`/`B` with lepton number on the lepton side; conservation permits a channel from every `(Z,N) ≠ (0,0)` (`conservation_permits_all`); `Persists` is local minimality of a supplied cost; lower-cost daughters vanish by `PersistenceMechanics.Selection` | binding/cost order, allowed routes and rates |
-| `NuclearGraph` | `NucleonLabel`, `LinkType` (`pp/pn/nn`), `completeEdgeCount`; `h3_counts` (0,2,1), `he3_counts` (1,2,0), `he4_counts` (1,4,1); `tetrahedron`/degree cap 4; `bindingComplete` decomposition | link weights, tetrahedron closure, packing |
+| `Nucleus` | `Persists` and selection | supplied nuclide cost |
+| `NuclearGraph` | `bindingComplete`, `shared_closure_once` and `degreeCap` | supplied weights, closure and degree bound |
 | `NuclearFolding` | `Folding`, `coulombEnergy`, `coulombEnergy_scale`; `softenedKernel a r = 1/√(r²+a²)` with `softenedKernel_scale`, `softenedKernel_le_inv`; `e8ChargeCoupling = πD/(2σ)`; `sphereCoulomb`. `Folding (A)` positions in `Fin 3`; `dist`; `coulombEnergy`; `dist_scale`; `coulombEnergy_scale : E(λF)=E(F)/λ`; `coulombEnergy_folded` at radius `A^{1/3}` | absolute charge coupling |
 | `NuclearCharge` | `qH3/qHe3/qHe4`; `chargeEnergy3_H3 = 3/4`, `chargeEnergy3_He3 = 11/4`, `chargeEnergy4_He4 = 16/5`; `mirror_charge_difference = 2` | absolute coupling scale |
 | `NuclearLine` | `lineCounts` gives H-3 `(0,2,1)`, He-3 `(1,2,0)`, He-4 `(1,4,1)`, C-12 `(3,12,3)`, O-16 `(4,16,4)`; `lineBinding_*` decompositions | Coulomb valley, boundary term |
@@ -88,14 +90,11 @@ modules fix the structure, not the values.
 | `LatticeCharge` | `twoProtonEnergy` on the `2×2×2` cube; nearest pair `46/105`; `twoProtonEnergy_le_nearest`; `latticeChargeEnergy`, `latticeChargeEnergy_single`, `latticeChargeEnergy_zero`; `latticeChargeDifference_neg`; `latticeNormalization`/`normalizedTwoProtonEnergy`; `normalized_nearest_eq_sphere`; `latticeChargeDifferential` (zero at nearest, negative at body diagonal) |
 | `LatticeGreen` | `pathGreen N i j = min(i,j)(N+1−max)/(N+1)`; `pathGreen_diag` self-energy; `pathGreen_symm`; exact agreement with `green3`/`green4` | 3D folded lattice |
 | `NuclearPacking3D` | `cubeEdges n = 3n²(n−1)` via `cubeEdges_eq_card`; `cubeEdges_per_vertex` (`E/A=3−3/n`), monotonicity and `3/2 ≤ E/A ≤ 3`; typed partition `cubeEdges_channel_partition`, cardinality `cubeEdges_channel_card_sum`; `mixedPP/PN/NN`, `mixedChannelCounts_sum`; `packingClosureRank`, `packingClosureRank_cube`; the smallest volume-persistent cube `3×3×3` (`HadronSubstrate.MinimalCube.cube_interior_iff`) | 3D cubic packing + channel + closure counts |
-| `NuclearTopology` | `closed_min_edges` (handshake: min degree 2 ⇒ `A ≤ edges`), `triangle_degree`, `triangle_edges`, `triangle_is_minimal_closed`; `tree_edges`; `cycleRank`, `triangle_cycleRank = 1`, `tetrahedron_cycleRank = 3`, `tree_cycleRank = 0` |
-| `AxisSplit` | `axisB` split: reference axis unique (`reference_axis_card = 1`), three colour axes (`colour_axis_card = 3`), `axis_split`, `three_plus_one_axes` |
 | `LinkWeights` | `coveringWeight_eq_covering` ties the common weight to the nucleon's covering, with its sign reversed. `boundaryWeight_eq_boundary` ties the splitting to the neutron boundary. `ppWeight`, `pnWeight`, `nnWeight` reuse these terms. `base_eq` and `neutron_boundary` recover the mass formulas. The weight sits in N2 (Encoding), as the covering does in the nucleon. |
 | `E8AtomValues` | atom-ladder closure identities: `Δ+σ=(σ−χ)ν`, `2(Δ−χ)=82`, `(σ−χ)(Δ−1)=126`, `2(Δ+σ)=96`, `D(Δ+σ−χ)=184`, `(σ−χ)Δ+(ν+σ+χ)=152`, `(D+χ)(σ−χ)ν=288` |
 | `Invariants` | `Δ,ν,σ,χ,D`; `colour_axes`, `reference_axes`, `three_plus_one`, `homo_pair`, `radius_exponent`, `sphere_factor`, `charge_coupling` |
-| `NuclearCoordination` | 4 channels = 3 `pn` + 1 homo; `pnCapacity z = (σ−χ)z`, `homoCapacity z = z/χ`; `one_proton_max_neutrons = 3`, `two_proton_max_neutrons = 6`, H-3/He-3/He-4 within capacity |
+| `NuclearCoordination` | Capacity checks under a proposed channel allocation | three unlike and one like link per nucleon |
 | `NuclearBinding` | `pairwise_binding` gives the four-body sum and mirror difference for arbitrary mirror inputs. The numeric tests live in e8p. | Common pair weights |
-| `NuclearPacking` | `cliqueEdges`; face sharing `(3/3/9)`, vertex sharing `(7 vertices, 12 edges)`, edge sharing `(6 vertices, 11 edges)`; `packing_laws`; `shared_closure_once` | packing geometry |
 | `NuclearSelection` | `GraphCandidate`, `exists_least_graph_cost`, `selectedGraph_min`, `GraphPersists`; `graphs4` enumerates degree-≤4 graphs on 4 vertices, `tetrahedron_mem_graphs4` | cost weights |
 | `LinkModes` | `linkSpectrum = [4,1,1]`, row sum 4; `effectiveLinks A light = A + light/2`; `residual_eq_light` identifies the residual with half the light-mode weight | colour/generation light-mode occupation |
 | `SystemTower` | `Level` (particle/nucleon/nucleus/atom), `LevelBudget` (toll/margin/sharedLinks, positive cost magnitudes subtracted), `latticeSum`, `boundMass`; `boundFootprint` sums the constituent, nucleus and atom accounts via `OccupancyCost.cost_tower`. `gap_eq_level_budgets` identifies the periodic-table gap with the nucleus+atom budget | the numeric per-level budgets |
@@ -138,10 +137,9 @@ modules fix the structure, not the values.
 | `ShellSystem` | shell pillars: Capacity `2j+1` and the oscillator `2n+l` order (`orbital_capacity`, `oscillator_order`), the cumulative ladder carries the magic numbers (`closures_on_ladder`); Map `χ` is the closure boundary (`mapTerm_eq`); Protocol is the orbital successor (`protocol_deterministic`); Toll is emission (`shellEmissionWidth_eq_partialWidth`); Margin is the reference cone (`marginSpace_card = 343914`); `l2_ratio_forced` and `e8OrbitalOrder` for the recorded fine order with `κ = χ/Δ`; spacing `ℏω(A) = χ·m_p/(Δ·A^{1/3})` (`shellQuantum`, `shellQuantum_cube`, `shellQuantum_antitone`) — about 6% above `41 A^{-1/3}` MeV | the uniform-coupling reading of spin–orbit |
 | `ShellGaps` | closures as gaps: with `κ = χ/Δ` the largest gaps are `20, 40, 70` (`shellSystem_gaps`, `shellSystem_oscillator_closures_dominate`); with `κ = 1/ν`, `μ = χ/σ` in the standard Nilsson form they are `2, 8, 20, 28, 50, 82, 126` (`nilssonE8_gaps`, `nilssonE8_spinOrbit_closures`); smooth reference is the plain oscillator (`ho_degeneracy`, `l2_shell_average`, `spinOrbit_trace_zero`); `1/ν` is one over the channel count and one sector's symmetries reach all `16` channels (`nilssonKappa_eq_channel`, `sector_orbit`); `μ = χ/σ` is the quark latency ratio (`nilssonMu_eq_latency`); α level formulas compared (`nilssonEnergy_inverts_shells`, `alpha_standard_gaps`) | the reading of spin–orbit as a uniform coupling over the sector's channels |
 | `ShellMass` | `certifiedMassFull = certifiedMass + ℏω·(Strutinsky)` dependency edge with a rational enclosure; comparison only (the E8 shell term is 3–4× the ledger residual and uncorrelated, §Comparison) | not a published mass |
-| `IsospinLedger` | closed form of the typed link binding `L(A)·(w + s(N−Z)/A)` (`packingBindingTyped_closed`), constant per-step change `2sL(A)/A` (`packingBindingTyped_step`): the link ledger is linear in `N−Z`; like `1` and unlike `4` are `PersistenceMechanics.PairStates` at `k = 2` (`likePersistingStates_eq_antisymmetric`) | comparison with the stability valley (§Comparison) |
+| `IsospinLedger` | closed form of the typed link binding `L(A)·(w + s(N−Z)/A)` (`packingBindingTyped_closed`), constant per-step change `2sL(A)/A` (`packingBindingTyped_step`): the link ledger is linear in `N−Z`; like `1` and unlike `4` are `PersistenceMechanics.PairStates` at `k = 2` (`AtomSubstrate.pair_dimensions`) | comparison with the stability valley (§Comparison) |
 | `HundRule` | Hund's first rule from the persistence filter: same-spin pairs `C(up,2)+C(down,2)` are maximized by the aligned split (`hund_maximizes`), uniquely up to mirror (`hund_unique`), `2S = min(k, 2m−k)` (`hundSpin2_eq`). `groundMultiplicity_aufbau` gives the predictions. The observed table and exceptions live in e8p. | the fill order (`Aufbau`) |
 | `NuclearShells` | `e8ShellLadder`, `e8ShellOccupations` aliases; `nuclearMagic = [2,8,20,28,50,82,96,126,152,184]`, each closure proved as an E8 expression; `nuclearShellSizes = [2,6,12,8,22,32,14,30,26,32]` |
-| `Shells` | `orbitalCapacity l = 2(2l+1)`, `shellCapacity n = 2n²`, `shell_capacities : 2,8,18,32` | spin-1/2, angular-momentum degeneracy |
 | `HeldHydrogen` | `spectrum`, `ground_unique`, `levels` | continuum point pull, no orbital angular momentum |
 | `Hydrogen` | `rydbergEV_bounds : 13.6056930–13.6056931 eV`; `bohrRadius_bounds : 0.5291772–0.5291773 Å`; `hydrogenLevel_ratio`; `ground_is_lowest` | electron rest energy and `ħc` as unit inputs; certified `α` |
 | `NucleusInterface` | the nucleus as a `CompositeExecution` of `A` nucleon records: catalogue charge labels (`nucleon_charges`, `nucleonLabel`), total `Z` (`nuclide_charge`), read exactly (`nucleus_reads_charge`); a charged nucleus carries flux on every shell (`charged_nucleus_shells_carry`); a matched boundary admits any flux (`matched_admissible`); `nucleus_persists` | overhead, capacity, binding and whole are inputs |
@@ -185,7 +183,7 @@ These modules are exploratory. They are not part of `certifiedMass`. Each module
 
 | item | status |
 | --- | --- |
-| spin factor `2` | **derived** from PM-2 `PL.trace = 2` (`Shells.spinStates_eq_trace`); `Nucleon.spinStates` reuses it |
+| spin factor `2` | **derived** from PM-2 `PL.trace = 2` (`HadronSubstrate.Nucleon.spinStates_eq_trace`); `AtomSubstrate.Shells` reuses it |
 | orbital degeneracy `2l+1` | supplied angular-momentum representation, not derived from E8 |
 | `m_e`, `ħc` | supplied unit inputs |
 | isotope masses, standard mass numbers, Aufbau order | frozen comparison/display data |

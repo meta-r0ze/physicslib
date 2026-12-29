@@ -1,3 +1,4 @@
+import AtomSubstrate.Labels
 import PMAtoms.NucleusInterface
 import E8Action.Execution.MovingRecord
 
@@ -15,7 +16,7 @@ whole record (`NucleusInterface.nucleus`), parts `1..Z` are electron light recor
   `2n²`, `2(2l+1)` (`Shells`), the Pauli cloud (`ElectronCloud`), the fill (`Aufbau`).
 * **A2 Configuration record (Reversible Encoding).** The labels are read relative to the nucleus:
   charge is absolute, so the atom reads them exactly (`atom_labels`; the nucleus's `Z` is
-  `NucleusInterface.nuclide_charge`). Existing terms: the spin record of the shell (`HundRule`,
+  `AtomSubstrate.nuclide_charge`). Existing terms: the spin record of the shell (`HundRule`,
   same-spin pairs as `PersistenceMechanics.PairStates`).
 * **A3 Neutral boundary (Impedance Matching).** With `Z` electrons the total charge is `0`
   (`atom_neutral`), so no flux crosses the atom's boundary and the transfer is admissible
@@ -31,23 +32,9 @@ and the nucleus.
 noncomputable section
 open HadronAction HadronConstants HadronTransitions
 namespace PMAtoms.AtomInterface
+open AtomSubstrate
 open E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord
 open PersistenceMechanics.UnitaryPillars PersistenceMechanics.PillarNecessity HadronSubstrate
-
-/-- The electron's catalogue charge. -/
-theorem electron_charge : Species.charge .electron = -1 := by decide +kernel
-
-/-- An atom's charge labels: part `0` the nucleus (`Z`), parts `1..Z` the electrons. -/
-def atomLabel (Z : ℕ) : Fin (Z + 1) → ℚ :=
-  fun i => if i = 0 then (Z : ℚ) else Species.charge .electron
-
-/-- **An atom with `Z` electrons is neutral** (A3). -/
-theorem atom_neutral (Z : ℕ) : ∑ i, atomLabel Z i = 0 := by
-  rw [Fin.sum_univ_succ]
-  have h : ∀ j : Fin Z, atomLabel Z j.succ = -1 := fun j => by
-    simp [atomLabel, Fin.succ_ne_zero, electron_charge]
-  simp only [h]
-  simp [atomLabel]
 
 /-- The atom as a composite execution: the nucleus record `nuc`, the electrons `e`, binding `b`,
 whole `w`; overhead `ov`, capacity `cap`, labels relative to the nucleus, no incident flux. -/

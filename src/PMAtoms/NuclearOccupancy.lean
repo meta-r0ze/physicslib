@@ -1,4 +1,4 @@
-import PMAtoms.Nucleus
+import AtomSubstrate.Nucleus
 import PMAtoms.NuclearShells
 import PMAtoms.NuclearRegime
 import Mathlib.Tactic
@@ -21,9 +21,7 @@ nucleus past O-16 is over-bound by ≈`1.1–1.2 m_e` per alpha cluster, `OVERVI
 -/
 
 namespace PMAtoms.NuclearOccupancy
-
-/-- Nucleon occupancy `A = Z + N`. -/
-def occupancy (p : Nuclide) : ℕ := p.Z + p.N
+open AtomSubstrate
 
 /-- A proton closure: `Z` is a magic number. -/
 def ProtonClosed (p : Nuclide) : Prop := p.Z ∈ nuclearMagic
@@ -47,11 +45,11 @@ theorem pb208_doublyClosed : DoublyClosed ⟨82, 126⟩ := by
   · show (126 : ℕ) ∈ nuclearMagic; rw [nuclearMagic_eq]; decide
 
 /-- The nucleus occupancy of the frontier pair. -/
-theorem frontier_occupancy : occupancy ⟨96, 152⟩ = 248 := by
-  unfold occupancy; norm_num
+theorem frontier_occupancy : Nuclide.massNumber ⟨96, 152⟩ = 248 := by
+  unfold Nuclide.massNumber; norm_num
 
-theorem pb208_occupancy : occupancy ⟨82, 126⟩ = 208 := by
-  unfold occupancy; norm_num
+theorem pb208_occupancy : Nuclide.massNumber ⟨82, 126⟩ = 208 := by
+  unfold Nuclide.massNumber; norm_num
 
 /-! ## The frontier is the regime boundary
 

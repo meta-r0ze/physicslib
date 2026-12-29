@@ -1,4 +1,3 @@
-import PMAtoms.NuclearGraph
 import Mathlib.Tactic
 
 /-!

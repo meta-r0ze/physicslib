@@ -25,6 +25,7 @@ mass-only criterion is the first E8 layer, not the whole story.
 
 noncomputable section
 namespace PMAtoms
+open AtomSubstrate
 
 open HadronConstants.CompositeMasses
 

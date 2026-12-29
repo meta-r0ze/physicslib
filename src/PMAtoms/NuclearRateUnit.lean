@@ -1,3 +1,4 @@
+import AtomSubstrate.Nucleus
 import HadronSubstrate.TollGovernor
 import ParticleTransitions.RateModel
 import PMAtoms.CollectiveRate
@@ -21,6 +22,7 @@ foundation** (a candidate to test), not yet derived.
 -/
 
 namespace PMAtoms.NuclearRateUnit
+open AtomSubstrate
 
 open E8Substrate.E8Values
 

@@ -1,3 +1,4 @@
+import AtomSubstrate.NuclearGraph
 import PMAtoms.NuclearCoordination
 import PMAtoms.NuclearBinding
 import Mathlib.Tactic
@@ -12,6 +13,7 @@ Alternating `p/n` ring plus alpha diagonals:
 -/
 
 namespace PMAtoms
+open AtomSubstrate
 
 /-- `(pp, pn, nn)` counts for the line/ring + alpha-diagonal arrangement. -/
 def lineCounts (z n : Nat) : Nat × Nat × Nat :=

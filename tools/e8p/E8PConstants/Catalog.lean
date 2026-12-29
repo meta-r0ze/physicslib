@@ -425,7 +425,7 @@ def Key.theoremName : Key → String
   | .neutralPionFiniteLifetimeSeconds => "HadronTransitions.neutralPionFiniteLifetimeSeconds_bounds"
   | .rydbergEV => "PMAtoms.rydbergEV_bounds"
   | .bohrRadius => "PMAtoms.bohrRadius_bounds"
-  | .shell4 => "PMAtoms.shell_capacities"
+  | .shell4 => "AtomSubstrate.shell_capacities"
   | .generations => "E8Substrate.Generation.card"
 
 /-- Owning top-level module, read from the canonical theorem citation. -/
@@ -788,7 +788,7 @@ def Key.leanFormula : Key → String
   | .tauLifetimeDressed => "HadronTransitions.TauHadronic.BeDressed * ParticleTransitions.MuonDecay.muonLifetimeSeconds / ParticleTransitions.TauLeptonic.universality"
   | .rydbergEV => "Values.alpha ^ 2 * PMAtoms.electronMassEV / 2"
   | .bohrRadius => "PMAtoms.hbarCEVAngstrom / (Values.alpha * PMAtoms.electronMassEV)"
-  | .shell4 => "↑(PMAtoms.shellCapacity 4)"
+  | .shell4 => "↑(AtomSubstrate.shellCapacity 4)"
   | .generations => "↑(Fintype.card E8Substrate.Generation)"
 
 end E8PConstants

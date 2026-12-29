@@ -1,3 +1,4 @@
+import AtomSubstrate.Nucleus
 import PersistenceMechanics.DecayChannel
 import ParticleTransitions.BetaLattice
 import PMAtoms.AlphaFinite
@@ -28,6 +29,7 @@ Each factor found for the chains sits in its own pillar slot:
 noncomputable section
 open HadronAction HadronConstants
 namespace PMAtoms
+open AtomSubstrate
 open ParticleAction ParticleTransitions HadronSubstrate
 
 open PersistenceMechanics.Decay

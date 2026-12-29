@@ -1,3 +1,5 @@
+import AtomSubstrate.Nucleus
+import AtomSubstrate.ElectronCloud
 import PMAtoms.SystemTower
 import PMAtoms.NuclearLedger
 import PMAtoms.ElectronCloud
@@ -21,6 +23,7 @@ the certified nuclide mass sits below the free lattice sum by the binding.
 noncomputable section
 open HadronAction HadronConstants HadronTransitions
 namespace PMAtoms
+open AtomSubstrate
 open ParticleAction HadronSubstrate
 open HadronSubstrate
 
@@ -51,14 +54,14 @@ def mass : System → ℝ
   | .nuclide n => certifiedMass n.Z n.N
   | .atom a =>
       certifiedMass a.nucleus.Z a.nucleus.N +
-        ((a.electrons : ℝ) - (a.nucleus.Z : ℝ)) + a.cloud.massCorrectionME
+        ((a.electrons : ℝ) - (a.nucleus.Z : ℝ)) + PMAtoms.Cloud.massCorrectionME a.cloud
 
 /-- Electric charge. -/
 def charge : System → ℚ
   | .particle s => Species.charge s
   | .nucleon n => Nucleon.charge n
   | .nuclide n => (n.charge : ℚ)
-  | .atom a => (a.netCharge : ℚ)
+  | .atom a => (a.toAtom.netCharge : ℚ)
 
 /-- Baryon number. -/
 def baryon : System → ℚ
@@ -82,14 +85,14 @@ theorem mass_nuclide (n : Nuclide) :
 theorem mass_atom_decomp (a : AtomSystem) :
     mass (.atom a) =
       certifiedMass a.nucleus.Z a.nucleus.N +
-        ((a.electrons : ℝ) - (a.nucleus.Z : ℝ)) + a.cloud.massCorrectionME := rfl
+        ((a.electrons : ℝ) - (a.nucleus.Z : ℝ)) + PMAtoms.Cloud.massCorrectionME a.cloud := rfl
 
 /-- **The atom-minus-nucleus gap is the electron-count adjustment plus the cloud
 binding.** The certified ledger already carries `Z` electrons, so a neutral atom's
 atom-minus-nucleus gap is exactly the cloud binding. -/
 theorem atom_sub_nucleus (a : AtomSystem) :
     mass (.atom a) - mass (.nuclide a.nucleus) =
-      ((a.electrons : ℝ) - (a.nucleus.Z : ℝ)) + a.cloud.massCorrectionME := by
+      ((a.electrons : ℝ) - (a.nucleus.Z : ℝ)) + PMAtoms.Cloud.massCorrectionME a.cloud := by
   rw [mass_atom_decomp, mass_nuclide]; ring
 
 /-- Free-constituent lattice sum minus the certified mass: the nuclear binding. -/
@@ -110,10 +113,10 @@ theorem atomSystem_massME_eq (a : AtomSystem) :
   ring
 
 /-- A neutral atom has zero net charge. -/
-theorem atom_neutral_net_zero (a : AtomSystem) (h : a.neutral) :
+theorem atom_neutral_net_zero (a : AtomSystem) (h : a.toAtom.neutral) :
     charge (.atom a) = 0 := by
-  have hc : a.netCharge = 0 := AtomSystem.neutral_net_zero a h
-  show (a.netCharge : ℚ) = 0
+  have hc : a.toAtom.netCharge = 0 := Atom.neutral_net_zero a.toAtom h
+  show (a.toAtom.netCharge : ℚ) = 0
   rw [hc]; norm_num
 
 /-- The level of each constructor. -/

@@ -1,10 +1,10 @@
-import PMAtoms.Shells
+import AtomSubstrate.Shells
 import Mathlib.Tactic
 
 /-!
 # The Aufbau order and electron configuration
 
-The *capacities* are E8-derived (`PMAtoms.Shells`: `2ℓ+1` magnetic states times the
+The capacities count the supplied orbital labels (`AtomSubstrate.Shells`: `2ℓ+1` magnetic states times the
 spin-2 rank of the PM-2 chiral projector, giving the shell capacity `2n²`). The
 *order* in which subshells fill is the Madelung/Aufbau rule `(n+ℓ, n)`; it is a
 supplied model input here (the hydrogenic energy `−R∞/n²` carries no `ℓ`-dependence,
@@ -31,12 +31,12 @@ theorem aufbau_sorted :
 
 theorem aufbau_nodup : aufbau.Nodup := by decide
 
-/-- Subshell capacity `2(2ℓ+1)`, from `PMAtoms.Shells`. -/
-def subshellCapacity (nl : ℕ × ℕ) : ℕ := PMAtoms.orbitalCapacity nl.2
+/-- Subshell capacity `2(2ℓ+1)`, from `AtomSubstrate.Shells`. -/
+def subshellCapacity (nl : ℕ × ℕ) : ℕ := AtomSubstrate.orbitalCapacity nl.2
 
 theorem subshellCapacity_eq (nl : ℕ × ℕ) :
     subshellCapacity nl = 4 * nl.2 + 2 :=
-  PMAtoms.orbitalCapacity_eq nl.2
+  AtomSubstrate.orbitalCapacity_eq nl.2
 
 /-- Fill `z` electrons in the Aufbau order, returning `(subshell, occupation)`. -/
 def fill : List (ℕ × ℕ) → ℕ → List ((ℕ × ℕ) × ℕ)

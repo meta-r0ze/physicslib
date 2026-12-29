@@ -1,4 +1,5 @@
-import PMAtoms.Nucleus
+import AtomSubstrate.NuclearGraph
+import AtomSubstrate.Nucleus
 import PMAtoms.Hydrogen
 import PMAtoms.ElectronCloud
 import PMAtoms.Aufbau
@@ -9,7 +10,6 @@ import PMAtoms.ClockHierarchy
 import PMAtoms.CertifiedEnclosure
 import PMAtoms.NuclearRegime
 import PMAtoms.HundRule
-import PMAtoms.NuclearGraph
 import PMAtoms.NuclearLine
 import PMAtoms.NuclearCharge
 
@@ -17,7 +17,7 @@ import PMAtoms.NuclearCharge
 # PMAtoms canonical values
 
 Single import for the atomic and nuclear values used by `e8p`. These are
-re-exports of the owning PMAtoms definitions and theorems; no new computation
+re-exports of the owning AtomSubstrate and PMAtoms definitions and theorems; no new computation
 is introduced here.
 
 * Nuclear types and graph data: `Nuclide`, `h3Label`, `he3Label`, `he4Label`,
@@ -35,8 +35,9 @@ is introduced here.
 
 namespace PMAtoms.Values
 
+export AtomSubstrate (Nuclide h3Label he3Label he4Label completeEdgeCount)
 export PMAtoms
-  (Nuclide h3Label he3Label he4Label completeEdgeCount lineCounts
+  (lineCounts
     chargeEnergy3 chargeEnergy3_H3 chargeEnergy3_He3
     chargeEnergy4 chargeEnergy4_He4)
 export PMAtoms

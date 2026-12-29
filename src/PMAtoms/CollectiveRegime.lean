@@ -1,5 +1,5 @@
 import PMAtoms.NuclearRegime
-import PMAtoms.Nucleus
+import AtomSubstrate.Nucleus
 import Mathlib.Tactic
 
 /-! **Experimental/candidate module.** Not part of `certifiedMass`.
@@ -14,6 +14,7 @@ persists only if no allowed channel lowers the collective mass.
 
 open HadronAction HadronConstants
 namespace PMAtoms
+open AtomSubstrate
 open ParticleAction HadronSubstrate
 
 /-- A collective exit channel with its mass and barrier. -/

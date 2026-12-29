@@ -1,3 +1,4 @@
+import AtomSubstrate.Nucleus
 import PMAtoms.CollectiveE8
 import PMAtoms.Invariants
 import Mathlib.Tactic
@@ -20,6 +21,7 @@ lifetimes; its absolute E8 value is still open.
 noncomputable section
 open HadronAction HadronConstants
 namespace PMAtoms
+open AtomSubstrate
 open ParticleAction HadronSubstrate
 
 /-- Finite alpha channel rate for a supplied attempt frequency. -/

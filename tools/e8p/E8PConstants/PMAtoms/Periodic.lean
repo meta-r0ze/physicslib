@@ -7,7 +7,7 @@ import E8PConstants.Format
 
 Frozen comparison data (standard weights, isotope masses, element symbols) and the electron
 configuration, read from `PMAtoms.Values.configuration` (capacities `2(2ℓ+1)` proved in
-`PMAtoms.Shells`; the fill order is a supplied input there). No mass model lives here: the
+`AtomSubstrate.Shells`; the fill order is a supplied input there). No mass model lives here: the
 nuclear mass column of `--periodic-table` is `PMAtoms.certifiedMass` (`E8PConstants.Certified`).
 -/
 

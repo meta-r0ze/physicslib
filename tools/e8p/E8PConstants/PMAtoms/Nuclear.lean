@@ -1,11 +1,11 @@
-import PMAtoms.NuclearGraph
+import AtomSubstrate.NuclearGraph
 import PMAtoms.NuclearLine
 import PMAtoms.NuclearCharge
 
 /-!
 # Nuclear-graph diagnostic
 
-The typed link counts are computed from `PMAtoms.NuclearGraph`; the He-4
+The typed link counts are computed from `AtomSubstrate.NuclearGraph`; the He-4
 closure gap is the frozen mass-data comparison from `NuclearBinding`, not a
 fitted weight.
 -/
@@ -13,17 +13,17 @@ fitted weight.
 namespace E8PConstants
 
 def nuclearTable : List String :=
-  let h3 := PMAtoms.h3Label
-  let he3 := PMAtoms.he3Label
-  let he4 := PMAtoms.he4Label
+  let h3 := AtomSubstrate.h3Label
+  let he3 := AtomSubstrate.he3Label
+  let he4 := AtomSubstrate.he4Label
   let c12 := PMAtoms.lineCounts 6 6
   let o16 := PMAtoms.lineCounts 8 8
   [
     "nuclear graph diagnostic",
-    "counts are proved in PMAtoms.NuclearGraph; closure gap is the frozen mass comparison",
-    s!"H-3   Z=1 N=2 A=3  pp={PMAtoms.completeEdgeCount h3 .pp} pn={PMAtoms.completeEdgeCount h3 .pn} nn={PMAtoms.completeEdgeCount h3 .nn}  tetrahedron=no",
-    s!"He-3  Z=2 N=1 A=3  pp={PMAtoms.completeEdgeCount he3 .pp} pn={PMAtoms.completeEdgeCount he3 .pn} nn={PMAtoms.completeEdgeCount he3 .nn}  tetrahedron=no",
-    s!"He-4  Z=2 N=2 A=4  pp={PMAtoms.completeEdgeCount he4 .pp} pn={PMAtoms.completeEdgeCount he4 .pn} nn={PMAtoms.completeEdgeCount he4 .nn}  tetrahedron=yes  closure gap=0.012985 u",
+    "counts are proved in AtomSubstrate.NuclearGraph; closure gap is the frozen mass comparison",
+    s!"H-3   Z=1 N=2 A=3  pp={AtomSubstrate.completeEdgeCount h3 .pp} pn={AtomSubstrate.completeEdgeCount h3 .pn} nn={AtomSubstrate.completeEdgeCount h3 .nn}  tetrahedron=no",
+    s!"He-3  Z=2 N=1 A=3  pp={AtomSubstrate.completeEdgeCount he3 .pp} pn={AtomSubstrate.completeEdgeCount he3 .pn} nn={AtomSubstrate.completeEdgeCount he3 .nn}  tetrahedron=no",
+    s!"He-4  Z=2 N=2 A=4  pp={AtomSubstrate.completeEdgeCount he4 .pp} pn={AtomSubstrate.completeEdgeCount he4 .pn} nn={AtomSubstrate.completeEdgeCount he4 .nn}  tetrahedron=yes  closure gap=0.012985 u",
     "",
     "line/ring + alpha-diagonal counts (PMAtoms.NuclearLine):",
     s!"C-12  pp={c12.1} pn={c12.2.1} nn={c12.2.2}",

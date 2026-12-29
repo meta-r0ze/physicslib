@@ -24,6 +24,7 @@ import E8PConstants.E8Constants.ScalarAccounting
 import E8PConstants.ParticleTransfer.FlavorPulls
 import E8PConstants.HadronConstants.CompositeMassPulls
 import E8PConstants.E8Constants.HyperScope
+import AtomSubstrate.Shells
 import PMAtoms
 import E8PConstants
 
@@ -168,7 +169,7 @@ def value : Key → ℝ
   | .bRes => E8Constants.residual E8Constants.Values.alpha
   | .rydbergEV => PMAtoms.rydbergEV
   | .bohrRadius => PMAtoms.bohrRadiusAngstrom
-  | .shell4 => PMAtoms.shellCapacity 4
+  | .shell4 => AtomSubstrate.shellCapacity 4
   | .generations => (Fintype.card E8Substrate.Generation : ℝ)
 
 /-- Every runtime row is certified against the named current model definition. -/
@@ -352,7 +353,7 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | shell4 =>
-    have h := PMAtoms.shell_capacities
+    have h := AtomSubstrate.shell_capacities
     norm_num [bounds, value] at h ⊢
     exact ⟨h.2.2.2.le, h.2.2.2.le⟩
   | generations => norm_num [bounds, value, E8Substrate.Generation.card]

@@ -1,3 +1,4 @@
+import AtomSubstrate.Nucleus
 import PMAtoms.FissionFinite
 import PMAtoms.TwoLedger
 import PMAtoms.Invariants
@@ -21,6 +22,7 @@ per-nucleus fit.
 noncomputable section
 open HadronAction HadronConstants
 namespace PMAtoms
+open AtomSubstrate
 open ParticleAction HadronSubstrate
 
 /-- Leading E8 fissility cost. -/

@@ -1,3 +1,4 @@
+import AtomSubstrate.Nucleus
 import PMAtoms.AlphaHindrance
 import PMAtoms.SingleParticle
 import Mathlib.Data.Matrix.Basic
@@ -32,6 +33,7 @@ These comparisons leave the choice of orbital Hamiltonian open.
 noncomputable section
 open HadronAction HadronConstants
 namespace PMAtoms
+open AtomSubstrate
 open ParticleAction HadronSubstrate
 
 def alphaKappa : ℝ := 1 / (ν : ℝ)
