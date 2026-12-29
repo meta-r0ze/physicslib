@@ -50,6 +50,7 @@ import E8Transitions.SeenByAtoms
 import E8Transitions.LoadResponse
 import E8Transitions.OwnScale
 import E8Transitions.OneMeasure
+import E8Transitions.ClockAndLength
 import E8Transitions.Flow
 import E8Transitions.OneLaw
 import E8Transitions.Pull

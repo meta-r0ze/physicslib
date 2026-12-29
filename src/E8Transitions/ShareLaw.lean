@@ -8,7 +8,7 @@ import PersistenceMechanics.HazardForm
 
 `LoadedHop` says what a free share does. This module asks how the shares of many loads go together, and which rule a site can have for them.
 
-**Shares multiply.** Loads at far places have no common order. So at a site they do not depend on each other, and it is free if it is free of each of them (`free_of_all`). What adds up is the **depth** `φ = −log f` (`depth_adds`). `only_power`: if the share falls with the load and the shares of two loads multiply, it is `e^{−β K}` (`PersistenceMechanics.HazardForm.continuous_form`, the same law as for survival).
+**Shares multiply, on a premise.** Let loads at far places not depend on each other at a site. Then it is free if it is free of each of them (`free_of_all`). That such loads have no common order does **not** give this: two loads that take from one capacity have no order that matters, and their shares do not multiply (`ClockAndLength.order_free`, `shared_defect`, Codex). What adds up is the **depth** `φ = −log f` (`depth_adds`). `only_power`: if the share falls with the load and the shares of two loads multiply, it is `e^{−β K}` (`PersistenceMechanics.HazardForm.continuous_form`, the same law as for survival).
 * `ledger_overflows`: the simple ledger `ν − K` can not hold for loads that do not know of each other. Two loads of `2/3` would leave less than nothing. `never_full`: a product never does.
 
 **The rule at a site.** The depths of two loads add up, so the rule is linear in the depth. All twelve silent hops are alike, and an even depth is no difference (`PersistenceMechanics`: only differences are states).
@@ -18,9 +18,9 @@ import PersistenceMechanics.HazardForm
 
 **A load at rest gives no push.** `depth_top`: a site with one service left has the depth `log 688` at most. `no_push`: so an even push of the depth is zero, as for `K` (`Horizon.no_even_push`). `still_pulls`: a thing that falls is pulled in at each depth, and by no more than the inverse square. This is for loads at rest. An even sky of loads that move is `EvenDepth`, and there the growth can speed up for a time.
 
-**Where the two roads part.** `parts_at_second`: for the exact round solution of General Relativity, with space stretched alike in all directions, clock times length is `1 − φ²/4`, and two ends give `1`. So in a strong field the count of `E8Action.CountedEvents` and this rule are two laws. One of them is wrong there. At the sun `φ²/4` is `10⁻¹²`. This law has no place where light stops.
+**Where the two roads part.** `parts_at_second`: for the exact round solution of General Relativity, with space stretched alike in all directions, clock times length is `1 − φ²/4`, and two ends give `1`. So in a strong field the count of `E8Action.CountedEvents` and this rule are two laws. The bill of clock and length, each free, gives the first one (`ClockAndLength.product`, `round`). This rule is that bill with `N b = 1` put in by hand (`tied`). At the sun `φ²/4` is `10⁻¹²`. This law has no place where light stops.
 
-**Premises.** Loads at far places do not depend on each other. The depth is passed on by the silent hops, with none lost. The load is at rest.
+**Premises.** Loads at far places do not depend on each other. Nothing in the machine gives this yet. The depth is passed on by the silent hops, with none lost. The load is at rest.
 -/
 
 noncomputable section

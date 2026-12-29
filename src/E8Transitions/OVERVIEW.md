@@ -277,12 +277,12 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | This is the one alike stretch that bends light as measured. No direction is needed | Follows | `LoadedHop.two_ends`, `CellReadings.bend_one_iff` |
 | **Light on loaded links slows as a hop does**, so it goes by the same metric. This asks that one site holds the number of a link. With none light breaks up, and with two or more charges shed it | On the premise above, in the limit of light matter, if charges and light are to last | `LoadedHop.one_owner`, `loaded_whole`, `no_owner`, `two_owners` |
 | **The links follow the hop, and not the count of sites.** With the count (`f` for the number, `f³` for the flux) light has the right speed, but the pull `α` is `α/f` at a loaded place, and light is sent back where the load changes. Both are right exactly if the two have `f²` each. Measured: the count of sites asks for a change of `α` with the depth of the size `1`, and clocks allow about `10⁻⁸` | Follows, from light that lasts and one `α`. Or from light that passes a load with no loss, and its speed | `OneShare.links_follow`, `site_count`, `no_echo` |
-| Shares of many loads multiply. So the depth `φ = −log f` adds up, and a site never gets full | On the premise that far loads do not depend on each other | `ShareLaw.free_of_all`, `depth_adds`, `never_full`, `ledger_overflows` |
+| Shares of many loads multiply. So the depth `φ = −log f` adds up, and a site never gets full | On the premise that far loads do not depend on each other. That no order is preferred does not give it (`ClockAndLength.order_free`) | `ShareLaw.free_of_all`, `depth_adds`, `never_full`, `ledger_overflows` |
 | **The field law at a site**: the sum of the differences of `φ` to the neighbours is the load there | Follows from the sum, alike hops, and that an even depth is no difference | `ShareLaw.rule_forced` |
 | At first order it is the law of small ripples, found in another way | Settled | `ShareLaw.ripple_iff` |
 | **A load at rest gives no push** | Settled for this law | `ShareLaw.depth_top`, `no_push`, `still_pulls` |
 | An even sky of loads that move slows late, by the law of `OneLaw`. **While it is deep it speeds up** | On the premise that depths of moving loads add up too | `EvenDepth.speed_is`, `late`, `speeds_up_iff`, `starts_still` |
-| In a strong field it is not General Relativity. The two part by `φ²/4` | Settled. Which one is right is open | `ShareLaw.parts_at_second` |
+| In a strong field it is not General Relativity. The two part by `φ²/4` | Settled. The bill of clock and length, both free, is on the side of General Relativity (`ClockAndLength.product`) | `ShareLaw.parts_at_second` |
 
 ### 6. How large is `Λ`? — On a premise
 
@@ -533,8 +533,22 @@ Against the six ratios of DESI DR2 (`tools/seen_by_atoms.py`): `K log K` has `37
 | Light with the speed of matter | `μ = N b³` | `light_fixes` |
 | Depths of loads that add up | `μ = N b³`, for the bill of the depth | `adds_fixes`, `adds_is` |
 | A pull between atoms that stays | The same, so it stays if depths add up | `pull_fixes`, `one_measure` |
+| Do depths add up where they are large? | **Not from the bill.** See the next table | `ClockAndLength.product`, `tied` |
 | Who does the further work in a loaded cell? | Nobody. A record is smaller in sites and slower in ticks, so a site tick is a larger part of its update | `cell`, `native_count` |
 | Can a record tell its scale? | Yes, by short waves and by its inertia. For fine hops nothing of it is left | `scale_seen`, `blind_when_fine` |
+
+**The clock and the length of a site are two things** (`ClockAndLength`):
+
+| Question | Answer | Theorem |
+| --- | --- | --- |
+| Is a sum of depths forced, since no order is preferred? | **No.** Two loads that take from one capacity have no order that matters, and their shares do not multiply. They are off by `a c/ν²` | `order_free`, `shared_defect` |
+| Which operation uses up the capacity `K`? | None that is known. `E8Action.WeakField` takes `K` as given, and each later module does the same | No theorem |
+| What does add up, by the bill of clock and length? | `√b` and `N √b`, at rest and with no load there. This is the exact round solution of General Relativity | `both_bill`, `product`, `round`, `chart` |
+| Where does the sum of depths come from? | From `N b = 1`, put in by hand | `tied`, `parts` |
+| Is `N b = 1` a premise near a load? | To first order it is an outcome, if clock and length are both free. The bend of light is then right | `outcome`, `bend_by_tie` |
+| Can one rule `N b^n = 1`, for a site alike in all directions, give the bend of light and a steady push? | **No.** The bend asks for `n = 1` and the push for `n > 1` | `no_one_rule` |
+| What does an even sky do if the clock is free? | `3H² = ρ`, with nothing kept from the start | `clock_free`, `even_bill` |
+| What gives both? | The count of events with places that may shift (`E8Action.CountedEvents`). It is a premise, and hops near a load are then not alike in all directions | `EvenSky.volume_count` |
 
 **Tried as a steady push on a fixed set of sites, and closed** (proofs in git, commit `2d29805f`): load that is added by a vacuum at rest, or in proportion to the loads that are there. A bill of the empty sites for each tick. More places at a load, which the further addresses of E8 do not give. A price of the links from matter alone. No list of all sources is claimed.
 

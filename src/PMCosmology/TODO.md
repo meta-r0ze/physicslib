@@ -11,3 +11,8 @@ differences are in the [E8Transitions TODO](../E8Transitions/TODO.md).
    `pm3J` stays only as a comparison.
 3. **Matter and light equal.** `1075` is assigned. The equality needs the ratio of matter to light, which
    needs item 2 and the count of light.
+4. **What an observer measures along and across.** One ratio, `F = D_M/D_H`, at each red shift. Brightness, the
+   length of the ruler and the rate of today are not in it. `E8Transitions.SeenByAtoms.ratio_is` has it for a
+   generic pair. Do it with the atoms of the atom libraries, and say where each of these comes in: equal size
+   along and across, the geometry, the motion of the sources, the way of light. Then test each growth law that
+   is there. No new law, and no measured value in `src`.
