@@ -2,12 +2,7 @@
 
 Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
 
-- The nuclear spin term. A nucleon link holds its spin orientation on one colour state
-  (E8Action `PairSubRecord.singletPairStates`) and its binding does not fill a line, so its spin flip
-  is in the contact regime (`Hyperfine`), not whole lines: no line-scale spin term in nuclei, as the
-  deuteron's MeV-scale spin splitting shows. Derive the nuclear contact term (the pn spin-1 link
-  binds, the spin-0 one does not) and test it on the missing potential symmetry energy
-  (`IsospinLedger`: `14–15` MeV against `23.7`).
+- **Nuclear spin.** Compute the directional pion term on a coupled nuclear wave, keep the charged and neutral ranges separate and derive any short-range contribution. Determine whether the triplet binds and the singlet does not. Test the resulting symmetry energy in `IsospinLedger`.
 
 - Derive whole Toll and Margin counts and the shared-link residual from the nucleus and atom configurations (`LevelBudget.footprint`).
 

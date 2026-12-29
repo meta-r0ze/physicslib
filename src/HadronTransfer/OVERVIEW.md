@@ -14,7 +14,21 @@ own parts and binding are its action (HadronAction).
 | With what amplitude? | Two steps of one unit, in two orders: `−2 v² ω/(ω² − δ²)`. `ω` is the bill of the pion and `δ` that by which the neutron costs more | `crossing` |
 | How far? | The coupling is `−f²/(k² + M² − δ²)`, so it falls off over `1/√(M² − δ²)`, about the length of the pion | `as_range`, `range_real` |
 
-Put in: the size `f`, the pion as a free wave with `v² = f²/2ω`, and nucleons that do not move. The spins are not in it.
+Put in: the size `f`, the pion as a free wave with `v² = f²/2ω`, and nucleons that do not move.
+
+## Spin and pion labels (`PionSpin`)
+
+`states` checks both spins of p and n against `AxialCount`. Projecting the sum over the three quarks gives 5/3 times the nucleon operator for all nine components (`nine`). With a bare quark coupling this gives 25/9 for two vertices. A nucleon coupling already includes the projection.
+
+Assume a step proportional to (σ·k)τ. For a unit direction with component z along the spin axis, `directions` and `central` give these diagonal factors. The charged column sums X and Y, the neutral column uses Z.
+
+| Spin and pn label | Spin factor | Charged average | Neutral average | Sum |
+|---|---|---|---|---|
+| ↑↑, odd | z² | −2/3 | −1/3 | −1 |
+| Symmetric middle triplet, odd | 1−2z² | −2/3 | −1/3 | −1 |
+| Antisymmetric singlet, even | −1 | −2 | +1 | −1 |
+
+An isotropic second moment gives the axial average since the factors are quadratic. The two charged time orders in `crossing` give the full pn swap amplitude 2c. Both neutral orders have gap −ω₀ (`orders`). With radial weights c and h per component, the averages are (−2c−h)/3 and −2c+h. They agree exactly when c = h (`split_iff`). The directional part survives before averaging. Its effect on binding needs a nuclear wave.
 
 ## What is elsewhere
 

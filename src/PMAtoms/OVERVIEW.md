@@ -5,6 +5,8 @@ The map of what the atomic/composite extension proves. Open work is in
 [`README.md`](README.md). Sources are under `PMAtoms/`, imported by
 `PMAtoms.lean`.
 
+The nuclear spin term remains open. `HadronTransfer.PionSpin.split_iff` rules out splitting the pn triplet and singlet by the direction average of one pion with equal component weights. Unequal ranges, the directional tensor and short-range physics need a nuclear calculation.
+
 ## Hierarchy
 
 ```
