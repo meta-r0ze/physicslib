@@ -48,6 +48,7 @@ import E8Transitions.FreeShare
 import E8Transitions.RestAndInertia
 import E8Transitions.SeenByAtoms
 import E8Transitions.LoadResponse
+import E8Transitions.OwnScale
 import E8Transitions.Flow
 import E8Transitions.OneLaw
 import E8Transitions.Pull

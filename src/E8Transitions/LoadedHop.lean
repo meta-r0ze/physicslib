@@ -6,6 +6,8 @@ import E8Transitions.CellReadings
 
 A load takes services of a site. `f` is the free share of what is left. The step is one pulse of one bill (`RootHop`), and each term of this bill acts at some sites. **A term can act only if each site that it needs is free.**
 
+**This is a reading that no update in the repo has** (`OwnScale.never_waits`). `OwnScale.share_factors` gives the same factors for rest and hop, and the right ones for the links, from another premise: the bill counts the same for each own volume and own time.
+
 **One rule for all terms** (`all_free`). If the loads of different sites do not depend on each other, the mean of a term is what it was, times the free share of **each site that it needs**. A site that is needed twice counts once, since free is free.
 
 | Term | Sites | Factor |

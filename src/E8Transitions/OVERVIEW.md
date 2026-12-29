@@ -515,6 +515,16 @@ Against the six ratios of DESI DR2 (`tools/seen_by_atoms.py`): `K log K` has `37
 | When does the pull between atoms stay? | If the bill of a depth goes as the square of a mass, and not by the price of a hop | `stiffness` |
 | What holds the share? | Nothing in the native machine can change it alike everywhere. No register is named for it | `even_kept` |
 
+**A wait or a scale?** (`OwnScale`):
+
+| Question | Answer | Theorem |
+| --- | --- | --- |
+| Does anything in the machine wait at a loaded site? | **No.** Each content goes its way at each tick, whatever else is there. Two records with no coupling move as if each were alone | `never_waits`, `side_by_side` |
+| When can a step be refused, with nothing lost? | If a reading that has to stay would not stay. No module has such a step at a loaded site | `waits_iff` |
+| What else gives the factors of rest, hop and links? | One premise: the bill counts the same for each own volume and own time | `number_factor`, `flux_factor`, `share_factors` |
+| Why do both prices of a link go together? | **Because space has three directions.** In no other number do they | `together_iff`, `as_a_hop`, `alpha_stays` |
+| What is not touched? | The drift of the far pull, and what holds the scale | `mass_grows`, `common_blind` |
+
 **Tried as a steady push on a fixed set of sites, and closed** (proofs in git, commit `2d29805f`): load that is added by a vacuum at rest, or in proportion to the loads that are there. A bill of the empty sites for each tick. More places at a load, which the further addresses of E8 do not give. A price of the links from matter alone. No list of all sources is claimed.
 
 **Rest and inertia** (`RestAndInertia`):

@@ -77,14 +77,14 @@ premises of records that run on the automaton, not open pillars of the automaton
   * **With no coin they are not the electron** (`SilentElectron`). At the price `√2/12` the wave at rest has the bill `1` (`rest_unit`), but a wave at the momentum `π/2` along each axis costs nothing, at each price (`zero_wave`). The vacuum would fill with free pairs.
   * **They need the coin `2√2`.** It has the same bill at rest (`mirror_unit`), and the wave at rest is the lowest near it (`mirror_rises`). Derive it, or a coin that depends on the momentum. Twice the sum of the twelve is a hint: it is the same walk with the other sign of the sum.
   * The speed is `2/3` at this price and not `1`, and matter is not round to the next order (`tools/which_hop.py`).
-- **Units of the electron's walk.** `ElectronAudit`: the coin `1` reads the lattice step as one electron unit, and `ClockAxis` with `recordTick` reads it as `1/43`. Derive the step of the lattice in
+- **Units of the electron's walk.** `HopsPerUpdate` has it as one number `ρ`, the hops of light in an update. What fixes it is open. Do not take it from what is measured. `ElectronAudit`: the coin `1` reads the lattice step as one electron unit, and `ClockAxis` with `recordTick` reads it as `1/43`. Derive the step of the lattice in
   electron units. No value depends on it: the row `1` comes from `RowTemplate.row_e`, and `RowRecord.serial_unit_iff` fixes only the phase for each tick. On the ordered tick
   (`tools/serial_curvature.py`) the negative coefficient stays, and at the gap `1/43` with a tick of one hop the rest level is `0.318`. The coins found there with the phase `1/43` have `c²` below `0.2`.
 - **A clock of two states.** `RelativeClock`: derive that a record with the light and the heavy state is prepared, and what restores it after a reading. No passive reading exists
   (`ClockParts.no_passive_beat`). It would change the electron's bill from `1` to `1 + q` (ParticleConstants `UnitSources`).
 - **One Hamiltonian for rest, motion and clock.** The coin `1` gives the electron's phase with the tick `1/43`, but a negative coefficient of motion
   (`RecordMotion.electron_speed`) and a hop that is 43 times too slow for light (`record_tick`). The gap `1/43` agrees with light in one tick (`one_tick`) but is
-  not the coin. Derive which one the record has, or a coin that changes with the momentum so that `c² = 1` with a gap.
+  not the coin. Both are cases of one number, the hops in an update (`HopsPerUpdate.gap_is`), and for many hops the negative coefficient is gone (`fine`). Derive which one the record has, or a coin that changes with the momentum so that `c² = 1` with a gap.
   `RecordWays.walk_holds_record` shows what such a coin has to do: keep the detuning fixed as the momentum changes. Then the walk is the two-wall record.
 
 ## Named premises (not worked unless a value needs them)

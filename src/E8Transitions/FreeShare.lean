@@ -3,7 +3,7 @@ import E8Transitions.OneShare
 /-!
 # What the free share of a site is, and what a loaded place does
 
-`f` is **the chance that a site is free in a tick** (`LoadedHop`). It is no count of services in one refresh, and no rate. (In the demand `c K f` of `PersistenceMechanics.OperationalClock` the letter is a rate.)
+`f` is read here as **the chance that a site is free in a tick** (`LoadedHop`). `OwnScale` reads it as the scale of a site and shows that nothing in the machine waits. Parts 1 and 2 belong to the first reading, and 3 to 5 need the factors only. It is no count of services in one refresh, and no rate. (In the demand `c K f` of `PersistenceMechanics.OperationalClock` the letter is a rate.)
 
 **1. A chance.** `mean_wait`: if ticks do not depend on each other, a site is free after `1/f` ticks in the mean. So `w = 1/f` is the wait. `weak_no_count`: a depth of less than one part in `688` is no whole count of services in a refresh. At the sun it is `2 · 10⁻⁶`. So a refresh can be full, and the tops of `Fill.stretch_has_top` and `CellReadings.top_any_count` hold only if each refresh keeps a free service.
 

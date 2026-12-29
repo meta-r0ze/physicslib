@@ -51,6 +51,7 @@ import ParticleSubstrate.RefreshCost
 import ParticleSubstrate.ElectronCoin
 import ParticleSubstrate.SilentElectron
 import ParticleSubstrate.RecordMotion
+import ParticleSubstrate.HopsPerUpdate
 import ParticleSubstrate.Packet
 import ParticleSubstrate.RecordWays
 import ParticleSubstrate.RelativeClock

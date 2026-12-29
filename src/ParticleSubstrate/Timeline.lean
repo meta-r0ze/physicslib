@@ -21,6 +21,8 @@ import ParticleSubstrate.RelativeClock
 * `RefreshCost.serialTick` at `recordTick` has a pass at each tick. It is the second reading. `TollBooking.ordered_count` is the first. **Both are in the repo, and they are two different operators.** One pass with the
   argument `1` is not 43 passes with the argument `1/43`. At the coin `1` the first gives the rest phase `0.8612` for each refresh and the second `0.9999` (`tools/serial_curvature.py`).
 
+**An update and a hop.** The first row reads one update of a record as one hop of space at most. `HopsPerUpdate` keeps the two apart: `ρ` hops of light in an update. The row is the bound of `Space.one_hop` for forward messages, and it is no word on `ρ` for light on the silent roots.
+
 **Space.** `pass_reach`: in a pass, 12 of the 24 roots have a part along each axis, each of one step. So a pass moves at most 12 steps along an axis, and a refresh of ticks at most 43. The mean speed of the massless state of
 the Hamiltonian is one step for each unit of the argument, so one step for each refresh. The limit below is 43 times that. They are two speeds. On the exact pass with the argument `1` it is less, near a third of a
 step, and not the same in all directions (numerical): `FixedWalk` has its rates from the Hamiltonian.
