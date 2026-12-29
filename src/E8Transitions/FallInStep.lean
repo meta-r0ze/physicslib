@@ -14,7 +14,7 @@ A pair of waves that has light gets more of it when a pair of matter ends. With 
 
 **So light that starts from an empty vacuum does not fall in step in this way.** The exchange with matter spreads it. A bright wave gets brighter only if there are more pairs of matter than light can make.
 
-**Limits.** If the events do keep the phase, this does not apply. Then `n` neighbours that are in step already drive `n²` times as much (`Direction.in_step`), and a shared bill alone does not bring them in step (`SilentReturn.no_thinning`). The weights are those of an oscillator, so of weak light. A chance for one place, with the light of a tick given.
+**Limits.** If the events do keep the phase, this does not apply. Then `n` neighbours that are in step already drive `n²` times as much (`Direction.in_step`), and a shared bill alone does not bring them in step (`SilentReturn.no_thinning`). The weights are those of an oscillator, so of weak light. A chance for one place, with the light of a tick given. For many places and with all phases kept it is `RareBright`.
 -/
 
 noncomputable section

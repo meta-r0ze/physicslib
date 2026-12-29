@@ -19,7 +19,9 @@ A push is the constant `Λ > 0` of the growth law. `Ceiling` left it out because
 * It does not matter if `K` is seen from one place or from another: the theorem holds for each centre by itself.
 * What a closed lattice does add is the mean of the load, and it never pushes (`Neighbours.never_pushes`).
 
-**A field that changes with time is no way out.** The part of gravity that reads the load has no difference in time (`MovingPull.load_now`), and the pull has no wave of its own (`no_scalar_wave`). So the theorems here hold at each tick, for small ripples. For an even sky of any size the exact laws are `Growth.expansion_law` and `own_law`, with one `Λ` for all time.
+**This is for a field at rest.** A stretch that is the same at all places and goes on in time passes these theorems (`even_load_free`). `EvenSky` has its law.
+
+**A field that changes with time in a pattern is no way out.** The part of gravity that reads the load has no difference in time (`MovingPull.load_now`), and the pull has no wave of its own (`no_scalar_wave`). So the theorems here hold at each tick, for small ripples. For an even sky of any size the exact laws are `Growth.expansion_law` and `own_law`, with one `Λ` for all time.
 
 **Premises.** The field law at each site, with one `Λ` for all sites. The used capacity is between `0` and `ν`. The static metric of `E8Action.CapacityMetric`.
 -/

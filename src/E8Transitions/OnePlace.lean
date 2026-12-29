@@ -11,7 +11,7 @@ The growth of the distances asks for a start at one place. Is this a premise of 
 
 So to give up the one place means to give up that the sky is even, or that the steps are kept. Then we would be at a special place, and the sky at each distance could be anything. Such a sky fits what one wants, and says nothing.
 
-**What this leaves of the misfit with the sky** (OVERVIEW, Against the data). An even sky in which nothing speeds up does not fit, whatever its amount of matter, its bend or its start: matter that only pulls, any arrangement of it, the law of shares, and flat or less bent slices were all tried. **So the misfit is with the main result, that nothing pushes the sky, and not with a side premise.**
+**What this leaves of the misfit with the sky** (OVERVIEW, Against the data). An even sky in which nothing speeds up does not fit, whatever its amount of matter, its bend or its start: matter that only pulls, any arrangement of it, the law of shares, and flat or less bent slices were all tried. **So the misfit is with the account itself, on which things only move apart, and not with a side premise.** `EvenSky` has the other one.
 -/
 
 noncomputable section

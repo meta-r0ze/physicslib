@@ -42,6 +42,7 @@ import E8Transitions.OwnTurn
 import E8Transitions.Observer
 import E8Transitions.Ceiling
 import E8Transitions.Horizon
+import E8Transitions.EvenSky
 import E8Transitions.Flow
 import E8Transitions.OneLaw
 import E8Transitions.Pull
@@ -91,6 +92,7 @@ import E8Transitions.HowFast
 import E8Transitions.PulledWave
 import E8Transitions.SuddenLight
 import E8Transitions.Brightest
+import E8Transitions.RareBright
 import E8Transitions.RestScale
 import E8Transitions.PairBirth
 import E8Transitions.LoadCurve

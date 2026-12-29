@@ -13,7 +13,7 @@ import Mathlib.LinearAlgebra.Matrix.PosDef
 
 **So with weak light the phase does not help.** What one place does is in step with the light that was there, and only this. Light in many waves with no common phase stays so. Together with `FallInStep`: a wave gets brighter than all that was there only if places are often full, and then full places work against it.
 
-**Limits.** This is for exchanges that are linear in the amplitudes. Full places make them not linear. For one place with chances this is `FallInStep`. For many places that are often full and keep the phase it is open.
+**Limits.** This is for exchanges that are linear in the amplitudes. Full places make them not linear. For one place with chances this is `FallInStep`. For many places that are often full and keep the phase it is `RareBright`.
 -/
 
 noncomputable section

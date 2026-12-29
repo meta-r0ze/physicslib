@@ -124,7 +124,9 @@ For light this adds up. A wave of matter that is taken takes no more, so full ne
 
 **Light that starts from an empty vacuum does not fall in step by chance events** (`FallInStep`). Two waves with light gain more when a pair of matter ends, but they also lose more when one is made. The second wins as long as a place is not fuller than light can make it (`gains_iff`, `stays_under`). So the brightest waves never gain, and light goes over matter from bright waves to dim ones (`brightest_loses`). A place is never more than half full (`for_ever`).
 
-**If the events keep the phase**, weak light does not fall in step either. No mix of waves ever holds more than the brightest mix held before (`Brightest.never_brighter`). **Open:** many places that are often full and keep the phase.
+**If the events keep the phase**, weak light does not fall in step either. No mix of waves ever holds more than the brightest mix held before (`Brightest.never_brighter`).
+
+**With many full places that keep the phase, light does not run away either** (`RareBright`). There the waves are not linear, but the states of the whole world are, and nothing is lost. So a set of a few states never gets a great chance (`chance_kept`). Of all states with `k` units on `W` waves, the part with `b` or more in one wave is `r^b` at most, with `r = k/(k + W − 1)` (`bright_few`). So the chance for this is `s r^b` at most, at each time and each strength, and `s` says how special the start is (`never_runs`). What is left is in the start: for each bright state there is a start that leads to it, and it is as special as the bright state (`back`). By number: `tools/bright_states.py`.
 
 ## Can one become two?
 
@@ -287,9 +289,10 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | --- | --- | --- |
 | `3H² = ρ + Λ` with one constant | On the premise that volume counts events | `Growth.expansion_law` |
 | A price of the vacuum cannot set `Λ` | Settled | `Growth.vacuum_price_drops` |
+| **`Λ` is the kept bill of the even sky, if a tick counts volume.** If it counts lines, this bill is no push | On the premise that the even sky moves by the cost of `CountedEvents` | `EvenSky.bill_kept`, `law`, `volume_count`, `line_count`, `pushes_iff` |
 | `Λ ≥ 0` if the size passes every bound | Settled for this law | `Region.lambda_nonneg` |
 | `Λ = 0` if `a` grows as a power of the time at most, and the load thins out | Settled for this law | `Ceiling.lambda_zero`, `no_steady_rate` |
-| **A site has a finite capacity, so nothing pushes, for good or for a time.** On E8 a push is a used capacity that grows as the square of the distance, with no matter there | On a premise: the field law at each site, with one `Λ` for all sites | `Horizon.no_even_push`, `no_push_below`, `free_is_load` |
+| **A site has a finite capacity, so no field at rest pushes, for good or for a time.** On E8 a push is a used capacity that grows as the square of the distance, with no matter there | On a premise: the field law at each site, with one `Λ` for all sites | `Horizon.no_even_push`, `no_push_below`, `free_is_load` |
 | A push of the rate `h` reaches no farther than `1/h` | Settled, on the cubic lattice | `Horizon.push_radius` |
 | A field that changes with time does not help. The load fixes the pull at each tick | On the premises of `LinearGravity`, for small ripples. For an even sky the exact law has one `Λ` for all time | `MovingPull.load_now`; `Growth.expansion_law` |
 | Tame distances alone do not exclude a push for a time. In our gravity a thing can go away at a constant rate of its own time on a fixed lattice, with a clock that has no floor | Settled | `Horizon.own_rate`, `tame`, `no_floor` |
@@ -416,7 +419,7 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 
 **Forced or allowed?** Allowed. A small world that comes back obeys PM (`ClosedStart.small_world`).
 
-**So the answer, for records:** E8 grows in one way without end. Things part in space in proportion to time, and a load slows this. The rate times the age is between `2/3` and `1` and the slowing between `0` and `1/2`, for each load (`OneLaw.age_between`, `slowing_between`). The two lie on one curve with no free number (`LoadCurve.one_curve`). This is the prediction.
+**So the answer, for records that move:** E8 grows in one way without end. Things part in space in proportion to time, and a load slows this. The rate times the age is between `2/3` and `1` and the slowing between `0` and `1/2`, for each load (`OneLaw.age_between`, `slowing_between`). The two lie on one curve with no free number (`LoadCurve.one_curve`). This is the prediction of this account. If a tick counts volume, an even stretch is a second way, and it can push (`EvenSky`).
 
 ## What the answer rests on
 
@@ -426,7 +429,7 @@ These premises carry the growth of the distances, and each is in SCOPE:
 2. **The state is the one of least phase** (`PairBirth.least_filling`), by selection.
 3. **The count of the vacuum is the same at all times.** It fixes the size of an event (`RestScale.event_fixed`).
 4. **What parted does not meet again.** Proved for a pair that moves on open E8 (`OpenRoom.parts`). In a finite closed world it comes back (`SilentReturn.returns`).
-5. **The field law holds at each site, with one `Λ` for all, and a site has a finite capacity.** Then nothing pushes (`Horizon.no_even_push`), and the slowing is not below zero. A field that changes with time does not change this (`MovingPull.load_now`, for small ripples). A push of the rate `h` would need a site where the law fails within `1/h` of each place (`Horizon.push_radius`). This is the premise that the supernovae test. `ShareLaw` derives this law for loads at rest, for the depth `−log f`, and it gives no push either.
+5. **The field law holds at each site, with one `Λ` for all, and a site has a finite capacity.** Then no field at rest pushes (`Horizon.no_even_push`), and the slowing is not below zero. An even stretch in time is not covered by this (`EvenSky`). A field that changes with time does not change this (`MovingPull.load_now`, for small ripples). A push of the rate `h` would need a site where the law fails within `1/h` of each place (`Horizon.push_radius`). This is the premise that the supernovae test. `ShareLaw` derives this law for loads at rest, for the depth `−log f`, and it gives no push either.
 
 ## Against the data
 
@@ -450,7 +453,21 @@ These premises carry the growth of the distances, and each is in SCOPE:
   * A drift of the brightness of the sources with age, by about a tenth of a magnitude, would remove the gap. If there is such a drift is disputed.
 * **The ruler is the harder test, and it does not depend on what the ruler is.** The last column compares the ruler along and across at one shift. Its length drops out (`Ruler.length_drops_out`), also if it is not one length for all time. No brightness is used. With even matter E8 allows no less than `(K² − 1)/2` (`empty_ratio`, `matter_raises`). All six measured values are below this, by `1` to `8` errors.
 
-**So one of the premises above is wrong.** That light follows the metric of own clocks is no longer a free reading (`LoadedHop`), and the field law at a site gives no push (`ShareLaw`). The depth of the whole sky is not small, and there the law of shares lets it speed up for a time (`EvenDepth`). This was tried too (`tools/share_sky.py`): the best is `1419` for the supernovae, and the ruler with one length is missed by more than in an empty sky. **May the ruler change?** Not on this account: nodes that keep their steps carry it, so its share of the sky stays (`Ruler.scaled`). The data would ask for a ruler that keeps its length within `3 %` up to the shift `0.9` and is `27 %` longer at `2.3`. In the standard model they ask for one length, within `2 %`. **May the nodes start at more than one place?** Not in an even sky whose nodes keep their steps (`OnePlace.even_is_one_law`, `one_place`). **Is it the bend of space?** No. Flat slices with the same growth give `1491` for the supernovae and `194` for the ruler, and no part of the bend fits both. **So the misfit is with the main result itself, that nothing pushes an even sky.** What is left is in the [TODO](TODO.md#distances). More work on the start, on the matter or on the ruler does not help. This is where the growth stands.
+**Where the misfit comes from.** The curve has no push because of `Horizon.no_even_push`. **That theorem is for a field at rest.** It says nothing on a change that is the same at all places and goes on in time (`Horizon.even_load_free`, `MovingPull.even_wave_free`). `EvenSky` has the law of such a change:
+
+| A tick counts | Then the even sky obeys | Against the data |
+| --- | --- | --- |
+| Volume (`CountedEvents`). A cell keeps its number of events | `3H² = ρ + Λ` on flat slices, with `Λ` the kept bill (`EvenSky.volume_count`) | This is the law of the first row of the table above. It fits |
+| Lines (`LoadedHop`). Rest needs one free site and a hop two | `3H² = ρ + C/a²`. No push (`line_count`) | With no matter these are the flat slices with even growth, `1491` and `194`. It does not fit |
+| Nothing. Nodes move apart in a space that does not change (`OneLaw`) | `3H² = ρ + 3E/x²` | The other rows. It does not fit |
+
+* The growth speeds up exactly if a tick counts more than lines (`EvenSky.pushes_iff`).
+* A push that is even in time and the push of a field at rest are one thing in two sets of names (`same_push`). A full site at `1/h` belongs to the names that stand still.
+* **So the claim "nothing pushes an even sky" was too wide.** It holds for fields at rest, for motion, and for a tick that counts lines.
+* **This is no prediction of the push.** Its amount is a part of the start, as the amount of matter is. And the count is not derived: two readings of this library differ on it. `CountedEvents` was chosen for gravity near a mass, and `LoadedHop` for the bend of light. The sky was used for neither, and it is a test between them.
+* **The weak point** (`EvenSky.lasts`, `far_enough`). If light goes at the free share of a site, the stretch is below `5.2` in all time. The measured distances need `3.33`, and then a site has `6` of its `688` services left at most today. Light that is older than `5.2` is seen, and this law does not explain it.
+
+**What was tried before this, on the account that things move apart.** That light follows the metric of own clocks is no longer a free reading (`LoadedHop`), and the field law at a site gives no push (`ShareLaw`). The depth of the whole sky is not small, and there the law of shares lets it speed up for a time (`EvenDepth`). This was tried too (`tools/share_sky.py`): the best is `1419` for the supernovae, and the ruler with one length is missed by more than in an empty sky. **May the ruler change?** Not on this account: nodes that keep their steps carry it, so its share of the sky stays (`Ruler.scaled`). The data would ask for a ruler that keeps its length within `3 %` up to the shift `0.9` and is `27 %` longer at `2.3`. In the standard model they ask for one length, within `2 %`. **May the nodes start at more than one place?** Not in an even sky whose nodes keep their steps (`OnePlace.even_is_one_law`, `one_place`). **Is it the bend of space?** No. Flat slices with the same growth give `1491` for the supernovae and `194` for the ruler, and no part of the bend fits both. So more work on the start, on the matter or on the ruler does not help this account. What is left is in the [TODO](TODO.md#distances).
 
 ## A start condition, not a task
 

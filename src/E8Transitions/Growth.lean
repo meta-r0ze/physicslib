@@ -18,7 +18,7 @@ gives gravity's rule: events are counted, not named. This module applies it to `
 * `steady_rate_iff`: if every event leaves the same new volume `c`, the rate is `c/3` for all time, and conversely.
 
 Units `8πG = 1`. **Premises:** the start is alike at every site (`Alike` gives the metric below); the rule at a site
-is linear in second differences (`E8Action.FreeFall`). This law does not fix `Λ`. `Horizon.no_even_push` does, for the static field law: a site has a finite capacity, so nothing pushes.
+is linear in second differences (`E8Action.FreeFall`). This law does not fix `Λ`. `EvenSky` says what it is: the kept bill of the even sky, if a tick counts volume. `Horizon.no_even_push` is for a field at rest and does not fix it.
 -/
 
 noncomputable section
