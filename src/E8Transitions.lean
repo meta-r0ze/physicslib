@@ -86,6 +86,7 @@ import E8Transitions.MovingLights
 import E8Transitions.HeavyLight
 import E8Transitions.InSpace
 import E8Transitions.OpenOrClosed
+import E8Transitions.HowFast
 import E8Transitions.Brightest
 import E8Transitions.RestScale
 import E8Transitions.PairBirth

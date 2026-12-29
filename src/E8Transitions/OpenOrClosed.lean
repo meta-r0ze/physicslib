@@ -12,7 +12,7 @@ The world is that of `OutForGood`: one state with the bill `ε`, and products wi
 
 **What it says.** It is not the coupling that decides if a record can last, but the room: is there a product with its bill?
 
-**Limits.** That no state is held does not say how fast the state goes, and not that all of it goes. `InSpace.leaves_in_space` has that a part leaves for good.
+**Limits.** That no state is held does not say how fast the state goes. `HowFast` has this, and that all of it goes, for a weak coupling. `InSpace.leaves_in_space` has that a part leaves for good at each coupling.
 -/
 
 noncomputable section

@@ -21,7 +21,7 @@ So the same update holds the one and not the other. What tells them apart is not
 **Limits.**
 * The nucleon is one state at rest, and its inside is not in the update. The coupling is one number `f` for all momenta (a contact), with the weight `q⁵` of three-body momenta. The spins are left out.
 * Momenta go up to `hi`. At the top of this band a state may be held, which is of the cut and not of the neutron. "Weak enough" depends on `hi` and is not worked out for the real `f`.
-* The neutron's half-life is not here. That there is no held state does not say how fast it goes, and that all of it goes is not proved.
+* The time is not here. `NeutronRate` has the law and the rate, for a proton that does not recoil.
 * The masses are the rows of HadronConstants, and the moving bill `√(m² + p²)` is that of smooth space.
 -/
 
