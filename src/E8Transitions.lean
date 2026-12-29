@@ -49,6 +49,8 @@ import E8Transitions.FreeShare
 import E8Transitions.LoadingAct
 import E8Transitions.LoadSource
 import E8Transitions.OneModel
+import E8Transitions.ChangeOfShare
+import E8Transitions.RestAndInertia
 import E8Transitions.Flow
 import E8Transitions.OneLaw
 import E8Transitions.Pull

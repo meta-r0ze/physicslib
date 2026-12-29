@@ -507,8 +507,20 @@ It is another set of names for an even stretch, so the sky does not tell it from
 | What does the bend of light say about loads? | Neighbours are loaded with no regard to each other. If a load took them together, all would slow alike, and light would not be bent by space | `OneModel.apart`, `block` |
 | Can the empty sites pay a bill that pushes? | Not on a fixed set. An own volume has fewer and fewer sites, so the bill thins out as matter or light | `OneModel.site_bill` |
 | Then what can be a steady push? | What is kept from the start, if a tick counts volume. Each amount is allowed | `OneModel.each_push` |
+| And what does E8 say to that count, from the pull itself? | **Lines, and no push.** A pull that stays the same between atoms, and ripples of the depth that run with light, fix the cost of a change of `f`. The other count would make the pull stronger as the square of the stretch, and that is not measured | `ChangeOfShare.pull_stays`, `lines`, `steady`, `pull_grows` |
+| Which bill of a site would push? | One that goes by the square of the wait, and no other. The scatter of the wait is of this kind, and it is zero for an empty site. A lead that was found from its shape | `ChangeOfShare.steady_bill`, `scatter_bill` |
+| What does an even share that falls do to matter that moves? | It slows it, by the same number by which it reddens light | `ChangeOfShare.slows` |
 
-**Where this leaves the push.** On a fixed set of sites added load, a bill of the sites and new places are out as a steady push, as far as they are covered here. Left is what is kept from the start, and this is steady only if a tick counts volume. The free sites of `LoadedHop` give the count of lines. **So the question is back at the count of a tick, with the other ways closed.**
+**Where this leaves the push.** On a fixed set of sites added load, new places, a bill of the empty sites for each tick, and what is kept from the start are all out as a steady push, as far as they are covered here. The start is out because the pull between atoms stays (`ChangeOfShare`). Left is a bill that a site pays for its wait, as the square of it. Nothing on E8 is known to ask for one.
+
+**Rest and inertia** (`RestAndInertia`):
+
+| Question | Answer | Theorem |
+| --- | --- | --- |
+| Does a record resist a push by its rest rate? | **Not in the step of matter as it is.** The inertia is `m/(1 + m/4)`, with `m` in prices of a hop. So records of different `m` do not fall alike | `moving`, `resists`, `tools/spread_record.py` |
+| How large is this? | Free fall asks for an `m` of the electron below about `10⁻⁹`. The tick of `ClockScale` with light at one hop for a tick at most gives `0.1` | By hand |
+| Is there a way out in the same rule for a hop? | **Yes.** The even part of a hop can stand at a fifth matrix and not at that of rest. Then the inertia is the rest rate, exactly | `fifth_apart`, `fifth_undone`, `apart_square`, `moving_apart` |
+| What does it cost? | The step then tells left from right in short waves | `mirror` |
 
 **What others have guessed, against the rules of E8:**
 

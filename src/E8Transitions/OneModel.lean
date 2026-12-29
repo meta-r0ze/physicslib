@@ -22,7 +22,7 @@ The words "free share" were used for a site, for a service and for a mean over t
 * `each_push`: if a tick counts volume, each number `k` gives a sky with no load that obeys `EvenSky.Moves`, with the kept bill `k²/3`. **So no rule at a place fixes the amount, and then no act has to add anything: the push is what is kept from the start.**
 * `one_term`: a bill `ε` for each own volume and the kept bill `C` come into that law only as the sum. The sky can not tell them apart.
 * `site_bill`: **but a bill that the empty sites pay is no push, if the set of sites is fixed.** An atom gets smaller against a hop, so an own volume has fewer and fewer sites. The bill then thins out as matter does, or as light does.
-* So with a fixed set of sites one thing is left: the kept bill of the start, with a tick that counts volume. The free sites of `LoadedHop` give the law of lines instead. **This clash is the open point, and it is not settled here.**
+* So with a fixed set of sites one thing is left here: the kept bill of the start, with a tick that counts volume. The free sites of `LoadedHop` give the law of lines instead. `ChangeOfShare` settles it for lines, if ripples of the depth run with light.
 
 **What is left open.** On E8 the places are fixed, neighbours have loads that do not depend on each other, and so an atom gets smaller against a hop at a load. Then the pull far away drifts, if the price of the links stays and the flow of `tools/link_screening.py` is right. One of the two has to go.
 

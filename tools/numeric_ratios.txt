@@ -104,6 +104,7 @@ E8Substrate/SIUnits.electronMassU 548579909065/10^15
 E8Substrate/SIUnits.hbarcMeVFmRat 1973269804593024659/10^16
 E8Transfer/WallHopPhase.hop 1/2
 E8Transitions/FieldOfOne.root4 1/4
+E8Transitions/RestAndInertia.link 1/2
 E8Transitions/SecondOrder.second 1/2
 HadronAction/NucleonGross.book 1/43
 HadronAction/NucleonGross.update 1/43
