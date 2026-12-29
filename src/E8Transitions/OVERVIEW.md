@@ -491,6 +491,19 @@ It is another set of names for an even stretch, so the sky does not tell it from
 | Does the rate of the push run away? | No. If a tick counts volume the rate goes to one number. If it counts lines it goes to zero | `settles`, `fades`, `FreeShare.gain` |
 | Does the stretch have a top? | Not with a steady push. So it can be a number between things for all time, and not a content of a site | `no_top` |
 
+**What a site of E8 does with load** (`LoadingAct`):
+
+| Question | Answer | Theorem |
+| --- | --- | --- |
+| Can the native moves make the share fall alike? | **No, or by next to nothing.** They keep the number of full slots, and a full slot takes one site at most. With `n < 1` for each site the wait is `1/(1 − n)` at most | `slots_kept`, `least_free`, `wait_top` |
+| If an act that needs **one** free site adds load | **A steady push**, the law of volume | `rate_of`, `one_site`, `steady_iff` |
+| If an act that needs **two** adds it, as a hop | No push, the law of lines | `two_sites` |
+| How much depth from the oldest light to now? | `7` in all | `total_depth` |
+| Can the links follow the hop by free sites? | **No**, for loads of any kind that are not large. A triangle needs three sites, and three are free less often than two | `three_less` |
+| What would make them follow? | A price that comes from the matter in the vacuum has the factor of a hop with no further rule. A lead | `matter_gives` |
+
+So "does a tick count volume or lines" is now: **is load added at a place, or on the way between two?** No act that adds load is known on E8.
+
 **What others have guessed, against the rules of E8:**
 
 | Guess | On E8 | Why |
