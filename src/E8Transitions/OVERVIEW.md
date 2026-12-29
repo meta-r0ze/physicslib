@@ -500,9 +500,12 @@ It is another set of names for an even stretch, so the sky does not tell it from
 | If an act that needs **two** adds it, as a hop | No push, the law of lines | `two_sites` |
 | How much depth from the oldest light to now? | `7` in all | `total_depth` |
 | Can the links follow the hop by free sites? | **No**, for loads of any kind that are not large. A triangle needs three sites, and three are free less often than two | `three_less` |
-| What would make them follow? | A price that comes from the matter in the vacuum has the factor of a hop with no further rule. A lead | `matter_gives` |
+| Can the price of the links come from matter alone? | It would have the factor of a hop by itself (`matter_gives`). **But no**: `α` would then move by `17 %` for each unit of `log w`, and it would take some `110` light kinds | `LoadSource.part_moved` |
+| Can the vacuum add the load? | Not if it is at rest. Each tick leaves it as it is | `LoadSource.rest_adds_nothing` |
+| Can the loads add it, for example by a meeting? | Not at a steady rate. Such a source goes by the load that is there | `LoadSource.steady_source`, `breeds` |
+| What if a loaded place has more places? | Then a hop can slow as a clock does, light is bent as measured, and `α` does not move. A lead. E8 has the addresses, and no known record uses them | `LoadSource.more_places` |
 
-So "does a tick count volume or lines" is now: **is load added at a place, or on the way between two?** No act that adds load is known on E8.
+So "does a tick count volume or lines" is now: **is load added at a place, or on the way between two?** No act that adds load is known on E8, and with a vacuum at rest and a fixed set of sites none can give a steady push (`LoadSource`). **So one premise has to go. The fixed set of sites is the one that the drift of `α`, the store at a site and the count of volume have in common.**
 
 **What others have guessed, against the rules of E8:**
 
