@@ -17,6 +17,11 @@ The chain of the [README](README.md) is complete. These items make it sharper, a
 2. **The top of the stretch.** With light at the free share of a site the stretch is below `5.2`, and `6` services at most are left today. Older light is seen. Say if a full site is a fact or a matter of names here, as it is for the push at rest (`EvenSky.same_push`).
 3. **The amount.** It is the kept bill for each event, a part of the start. Say if anything bounds it.
 
+**Leads for item 1, not used:**
+
+* **All distances of the sky may be one number for each tick: the free share `f`.** By `LoadedHop.loaded_is` a record in a place with the share `f` is one of mass `m/f` on empty links. So if `f` falls everywhere alike, no node moves and no address is added. Records get smaller against a hop, and old light looks red by the factor of the two shares. An even stretch is then no new thing beside the lattice. This is the sky of C. Wetterich, "Universe without expansion" (arXiv 1303.6878), found from the other side. The question of item 1 becomes: **what uses up services at all places alike?**
+* **The even sky has not been read as a system of its own.** The third paper has the bulk as one, with six pillars, and `Λ` as its Margin (section Geometric Depth). Here the amount is a part of the start. Say for each pillar what the even sky has, and which one is missing. The number in the paper for `Λ` is a guess and not to be used.
+
 For the account that things move apart these are still premises: the mean step at a place is kept (`KeptStep`, `Flow.same_rate`), and depths of moving loads add up in the names of the lattice also where they are large ([E8Action](../E8Action/TODO.md)).
 
 ## Not tasks

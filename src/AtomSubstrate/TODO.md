@@ -8,3 +8,5 @@
 | Toll | Identify the distinct registered changes of a nuclear configuration before assigning prices. |
 | Margin | Which changes of a link or a constituent preserve the nucleus and can be reversed by repair? |
 | Governor | Which local checks keep the labels and occupied links mutually consistent under repeated updates? |
+
+Capacity and Protocol wait for "Two nucleons that overlap" in the [HadronTransfer TODO](../HadronTransfer/TODO.md).

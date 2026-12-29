@@ -85,6 +85,8 @@ Layers: `DecayInstantiation` is transitions (`TransitionExecution`; Decay `MuonT
 
 ## Remaining library split
 
+**Before AtomAction:** how close two nucleons can get and how many neighbours one can have. This is "Two nucleons that overlap" in the [HadronTransfer TODO](../HadronTransfer/TODO.md). Moving modules does not answer it.
+
 Each row names the intended primary owner. Split mixed modules at that boundary before moving them. [AtomSubstrate](../AtomSubstrate/OVERVIEW.md) supplies the counts.
 
 | PMAtoms module | Destination | What still needs separating or justifying |
