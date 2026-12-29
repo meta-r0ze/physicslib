@@ -27,9 +27,9 @@ the open channel is a coordinate of the whole with viable set `{0}`
 (`HadronTransitions.Particle.neutron_beta`) and weak (`HadronTransitions.ChannelClass.neutron_beta_weak`); its rate
 is `NeutronContinuum`'s.
 
-**Built** (`built`, `built_holds`): the neutron and the proton are here the two nucleons of `NucleonInterface.slotNucleon`, from the same u and d, each with the whole that its three slots induce. No record of a nucleon is an argument. The neutron holds up to each handoff. This does not make it decay: its whole persists in this model, since the open channel is not in the update of the slots.
+**Built** (`built`, `built_holds`): the neutron and the proton are here the two nucleons of `NucleonInterface.slotNucleon`, from the same u and d, each with the whole that its three slots induce. No record of a nucleon is an argument. The neutron holds up to each handoff. This does not make it decay: its whole persists in this model, since the open channel is not in the update of the slots. `OpenChannel` puts it in, and then the neutron is not held and the proton is.
 
-Open: that channel in the update of the whole, and the carry's weight (one channel, weight one).
+Open: the carry's weight (one channel, weight one).
 -/
 
 noncomputable section

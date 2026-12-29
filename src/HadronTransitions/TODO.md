@@ -95,4 +95,8 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 ## The test of a held record
 
 - **The test of a held record.** In `PionTransition` and `KaonTransition` a record is an argument and is not built. For the neutron both nucleons are built (`NeutronTransition.built`), and `HadronAction.HeldNucleon` has them as held records.
-- **The open channel in the update.** In `NeutronTransition.built` the whole of the neutron persists, since its update does not have the channel to `p e ν̄`. Put it in: the state of the whole is then no longer held at one rate, and its loss is the rate of the decay.
+- **How fast the neutron goes, from the update.** `OpenChannel` has the channel in the update, and no held state for the neutron. Three things are open:
+  * That all of it goes. Proved is that a part goes for good (`neutron_leaves`), and that no state is held at one rate (`neutron_not_held`).
+  * The rate. To second order it is the sum over the products with the bill of the neutron, which is the phase integral of `NeutronContinuum`. Derive this from `OpenChannel.update`.
+  * The strength `f`, and that it is weak enough for `neutron_not_held` with the real top of the band.
+- **The inside of the nucleon.** In `OpenChannel` the nucleon is one state. Put the held state of `HadronAction.HeldNucleon` there, so that the way out is one d that turns to u.
