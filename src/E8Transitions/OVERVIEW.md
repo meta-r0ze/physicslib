@@ -492,6 +492,18 @@ It is another set of names for an even stretch, so the sky does not tell it from
 | What does an even share that falls do to matter that moves? | It slows it, by the same number by which it reddens light | `slows` |
 | What does a change of an even share cost? | The bill of lines, if the pull between atoms stays and ripples of the depth run with light. So there is no steady push from the start. The other count makes the pull stronger as the square of the stretch | `pull_stays`, `lines`, `steady`, `pull_grows` |
 
+**What an observer made of atoms sees** (`SeenByAtoms`), for a share that falls alike:
+
+| Question | Answer | Theorem |
+| --- | --- | --- |
+| How does the line of an atom go with the share? | As `f²/(f + m/4)`. This is `f` for a light record. The part that differs is a part in `10⁹` at most, by the limit on `m` | `level_form`, `shift`, `shift_light`, `two_kinds` |
+| What happens to light on the way? | Its turn from place to place and its units are kept, exactly, for each history of the share. A changing share is only another count of time for it | `light_goes`, `units_kept` |
+| What is along over across? | `Δz/Δθ = H ∫ dK/H`. The size and the price of light drop out | `along`, `ratio_is` |
+| With the law of lines and no load | `K log K`, with no free number | `lines_ratio` |
+| With kept matter and light too, or any growth that only slows | Never below `K log K`. And no source is farther than in the coasting sky | `bound`, `kept_loads`, `distance_bound` |
+
+Against the six ratios of DESI DR2 (`tools/seen_by_atoms.py`): `K log K` has `37`, the best of lines with matter and light `26`, and the best curve of any shape that obeys the bound `9`. So the ratios are against the law of lines, and by themselves not against each sky that only slows. The `1580` supernovae are: the best of **all** skies that only slow has `1490`, as the coasting one, and the law with a push has `1386`. **If the places stay and the share falls alike, the growth has to speed up, whatever its law is.**
+
 **Tried as a steady push on a fixed set of sites, and closed** (proofs in git, commit `2d29805f`): load that is added by a vacuum at rest, or in proportion to the loads that are there. A bill of the empty sites for each tick. More places at a load, which the further addresses of E8 do not give. A price of the links from matter alone. No list of all sources is claimed.
 
 **Rest and inertia** (`RestAndInertia`):
