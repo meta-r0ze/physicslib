@@ -18,6 +18,7 @@ import HadronTransitions.NeutralPionWidth
 import HadronTransitions.NeutronContinuum
 import HadronTransitions.NeutronPrediction
 import HadronTransitions.NeutronRate
+import HadronTransitions.NeutronLight
 import HadronTransitions.NeutronTransition
 import HadronTransitions.OpenChannel
 import HadronTransitions.Particle

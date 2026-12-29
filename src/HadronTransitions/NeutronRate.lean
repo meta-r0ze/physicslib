@@ -23,7 +23,7 @@ import HadronTransitions.NeutronContinuum
 
 **By number** (`tools/neutron_law.py`): the pulse goes to this law as the coupling goes down.
 
-**Limits.** It is the limit of a weak coupling. The light that goes off is not here. No certified value changes.
+**Limits.** It is the limit of a weak coupling. The light that goes off is in `NeutronLight`. No certified value changes.
 -/
 
 noncomputable section
@@ -155,19 +155,18 @@ theorem at_bill (h1 : 1 ≤ E₀) (hA : E₀ ≤ A) (hB : E₀ - 1 ≤ B) : dens
   simp only [max_eq_left (sub_nonneg.2 hw.2)]
 
 /-- It is smooth enough there. -/
-theorem density_smooth (hB : E₀ - 1 < B) (h1 : 1 ≤ E₀) (x : ℝ) (hx : |x| ≤ B - (E₀ - 1)) : |density S A B E₀ x - density S A B E₀ 0| ≤ (∫ w in Set.Icc 1 A, S.at_ w * (2 * B)) * |x| := by
+theorem density_smooth (B0 : 0 < B) (x : ℝ) (hx : |x| ≤ B - (E₀ - 1)) : |density S A B E₀ x - density S A B E₀ 0| ≤ (∫ w in Set.Icc 1 A, S.at_ w * (2 * B)) * |x| := by
   have cS := S.smooth
-  have B0 : 0 < B := by linarith
   have x1 := (abs_le.1 hx).2
   have low : ∀ {y : ℝ}, y ≤ B - (E₀ - 1) → ∀ w ∈ Set.Icc 1 A, S.at_ w * neutrino B (y + E₀ - w) = S.at_ w * max (y + E₀ - w) 0 ^ 2 := fun hy w hw => by rw [neutrino_low (by linarith [hw.1])]
   have i : ∀ y : ℝ, Integrable (fun w => S.at_ w * max (y + E₀ - w) 0 ^ 2) (volume.restrict (Set.Icc 1 A)) := fun y => (Continuous.continuousOn (by fun_prop)).integrableOn_compact isCompact_Icc
   have j : Integrable (fun w => S.at_ w * (2 * B)) (volume.restrict (Set.Icc 1 A)) := (Continuous.continuousOn (by fun_prop)).integrableOn_compact isCompact_Icc
-  rw [density, density, setIntegral_congr_fun measurableSet_Icc (low x1), setIntegral_congr_fun measurableSet_Icc (low (y := 0) (by linarith)), ← integral_sub (i x) (i 0), ← integral_mul_const, ← Real.norm_eq_abs]
+  rw [density, density, setIntegral_congr_fun measurableSet_Icc (low x1), setIntegral_congr_fun measurableSet_Icc (low (y := 0) ((abs_nonneg x).trans hx)), ← integral_sub (i x) (i 0), ← integral_mul_const, ← Real.norm_eq_abs]
   refine norm_integral_le_of_norm_le (j.mul_const _) ((ae_restrict_iff' measurableSet_Icc).2 (ae_of_all _ fun w hw => ?_))
   have a0 : 0 ≤ max (x + E₀ - w) 0 := le_max_right _ _
   have b0 : 0 ≤ max (0 + E₀ - w) 0 := le_max_right _ _
   have a1 : max (x + E₀ - w) 0 ≤ B := max_le (by linarith [hw.1]) B0.le
-  have b1 : max (0 + E₀ - w) 0 ≤ B := max_le (by linarith [hw.1]) B0.le
+  have b1 : max (0 + E₀ - w) 0 ≤ B := max_le (by linarith [hw.1, (abs_nonneg x).trans hx]) B0.le
   have d : |max (x + E₀ - w) 0 - max (0 + E₀ - w) 0| ≤ |x| := by
     refine (abs_max_sub_max_le_abs _ _ _).trans_eq ?_
     congr 1; ring
@@ -235,7 +234,7 @@ include hA hB
 /-- **The neutron decays by an exponential law**, for each weighing of the electron. The rate is the sum over the products with its bill. -/
 theorem decays_by (S : Weighing) {τ : ℝ} (hτ : 0 ≤ τ) : Tendsto (fun f : ℝ => stays S A B f (τ / f ^ 2)) (𝓝[≠] 0) (𝓝 (Real.exp (-(2 * Real.pi * ∫ w in (1 : ℝ)..neutronCutoffExact, S.at_ w * (neutronCutoffExact - w) ^ 2) * τ))) := by
   rw [← at_bill S (by linarith [cutoff_bounds.1]) hA hB.le]
-  exact decays CompositeMasses.neutron _ _ (density_sums S A B neutronCutoffExact) (fun r => dense S _ A B _ r) (sub_pos.2 hB) (density_smooth S hB (by linarith [cutoff_bounds.1])) hτ
+  exact decays CompositeMasses.neutron _ _ (density_sums S A B neutronCutoffExact) (fun r => dense S _ A B _ r) (sub_pos.2 hB) (density_smooth S (by linarith [cutoff_bounds.1])) hτ
 
 /-- **With a free electron the rate is the phase integral.** -/
 theorem neutron_decays {τ : ℝ} (hτ : 0 ≤ τ) : Tendsto (fun f : ℝ => stays free A B f (τ / f ^ 2)) (𝓝[≠] 0) (𝓝 (Real.exp (-(2 * Real.pi * neutronPhaseSpace) * τ))) := by
@@ -247,7 +246,7 @@ theorem pulled_decays {τ : ℝ} (hτ : 0 ≤ τ) : Tendsto (fun f : ℝ => stay
 
 /-- **At the end nothing is left of it.** -/
 theorem neutron_goes {η : ℝ} (hη : 0 < η) : ∃ τ, 0 ≤ τ ∧ ∀ᶠ f : ℝ in 𝓝[≠] 0, stays free A B f (τ / f ^ 2) < η :=
-  all_goes CompositeMasses.neutron _ _ (density_sums free A B neutronCutoffExact) (fun r => dense free _ A B _ r) (sub_pos.2 hB) (density_smooth free hB (by linarith [cutoff_bounds.1]))
+  all_goes CompositeMasses.neutron _ _ (density_sums free A B neutronCutoffExact) (fun r => dense free _ A B _ r) (sub_pos.2 hB) (density_smooth free (by linarith [cutoff_bounds.1]))
     (by
       have e : density free A B neutronCutoffExact 0 = neutronPhaseSpace := by rw [at_bill free (by linarith [cutoff_bounds.1]) hA hB.le, neutronPhaseSpace_eq_integral]; rfl
       rw [e]; linarith [neutronPhaseSpace_bounds.1]) hη

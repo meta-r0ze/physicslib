@@ -96,7 +96,11 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 - **The test of a held record.** In `PionTransition` and `KaonTransition` a record is an argument and is not built. For the neutron both nucleons are built (`NeutronTransition.built`), and `HadronAction.HeldNucleon` has them as held records.
 - **What the pulse still leaves out of the neutron's rate.** `NeutronRate` has the exponential law and the phase integral from one pulse. Open:
-  * The light that goes off (the outer correction in `neutronRadiativeIntegral`). The pull is in now (`NeutronRate.pulled`), so this is the only part of that integral that is still supplied. A product with one wave of light more is one more way out.
+  * The outer correction in `neutronRadiativeIntegral`. The light that goes off is in now (`NeutronLight`), and it is a small part. What is still supplied, by size (`tools/neutron_light.py`):
+    - The very short waves, `3 ln(m_p/m_e) − 3/4`: `+2.53 %`. This is the largest. They do not go off. Say what the shortest wave is that the electron and the proton share, and connect it with `ShortDistanceRunning`, so that no wave is counted twice.
+    - The other terms of the electron: `−0.89 %`. This is the change of its own wave by light that it gives and takes back.
+    - Its recoil when light goes off: `+0.04 %`.
+  * The sum over all waves in `NeutronLight` to all orders. `shed_between` has any number of waves, and `taken` has the sum to first order.
   * Certified bounds for `NeutronRate.pulledFactor`. Below is proved (`pulled_more`), above is open. By number it is `1.69167`.
   * The spin in the pull. `PulledWave.wave` leaves out the square of the pull and the spin. Both are of second order in `α`.
   * The recoil of the proton. `OpenChannel.bill` has it, and `NeutronRate.bill` does not.
