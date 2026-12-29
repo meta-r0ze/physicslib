@@ -481,11 +481,21 @@ These premises carry the growth of the distances, and each is in SCOPE:
 
 It is another set of names for an even stretch, so the sky does not tell it from `EvenSky`. It turns the question into one for E8: what adds the same wait to each site in each tick? With the bill of lines the added wait fades (`lines_fade`).
 
+**What stands against it** (`ShareLimits`):
+
+| Test | Result | Theorem |
+| --- | --- | --- |
+| Can the price of the links be fixed? | **No.** An atom gets smaller against a hop, so the vacuum weakens the pull by another amount. `α` far away then changes by about `10⁻³`. Measured: `10⁻⁶` in the sky, and `10⁻⁸` at a load. So the far number is the fixed one, and the price of the links has to follow | `far_drifts`, `price_follows` |
+| How far can it stretch? | Less than `688`, if one of the `688` services is free in each refresh. The oldest light asks for `1090`. A mean share over many refreshes has no such limit | `whole_top` |
+| Can it go on for ever? | **No**, if a site has finitely many contents and nothing is lost. For the age of the sky `134` bits at a site are enough | `comes_back`, `needs_contents` |
+| Does the rate of the push run away? | No. If a tick counts volume the rate goes to one number. If it counts lines it goes to zero | `settles`, `fades` |
+| Does the stretch have a top? | Not with a steady push. So it can be a number between things for all time, and not a content of a site | `no_top` |
+
 **What others have guessed, against the rules of E8:**
 
 | Guess | On E8 | Why |
 | --- | --- | --- |
-| Atoms shrink, and masses grow (Wetterich) | **Holds**, on the two conditions above | `OneShare` |
+| Atoms shrink, and masses grow (Wetterich) | **In part.** On the two conditions above it gives what is seen. As a content of a site it has a top, and the price of the links has to follow | `OneShare`, `ShareLimits` |
 | `Λ` wanders by one over the root of the volume (causal sets) | **Does not hold** | It needs a count of events that scatters. A lattice has a fixed count in each region. What is left of the bill is kept (`EvenSky.bill_kept`), so it does not wander |
 | The gap between the count on a surface and in the bulk drives the growth (Padmanabhan) | **Adds nothing** | It is the usual law in other words, with `Λ` put in. A site of E8 has its own capacity, so the native count is that of the volume |
 | Distance is minus the logarithm of shared information (Cao, Carroll, Michalakis) | **In part**, by number | In the full lower waves of matter it grows along a line far beyond the size of a record, so it is a ruler of matter. For light records it goes as the logarithm of the distance |
