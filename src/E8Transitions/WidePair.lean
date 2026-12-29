@@ -12,10 +12,8 @@ import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order
 * `lift_costs`: the even part of a hop costs `‖far r v − v‖²`.
 * `square_costs`: **if each silent hop changes a state by the part `δ` at most, the square of its rate is `m² + (12 m + 576) δ²` at most.**
 * `rate_there`: there is a rate with this square, and it is `m` at least. `root_costs`: so it is `(rate² + m²)/(2 m)` at most, and the rate costs `δ²` too.
-* `wide_changes`: the state `e^{−n/L}`, with `n` the number of steps from the centre, has `δ = 16/L`. `wide_mean`: its mean of `1/(1 + n)` is `1/(9 L)` at least.
-* `matter_bound`: **so two records of any mass, with any saving that falls off as one over the distance, have a lowest state in which they never part.** No premise on the cost is left.
-
-**Premise left.** The saving falls off as one over the distance. For the depth of a load at rest this is the field of `ShareLaw.rule_forced`.
+* `wide_changes`: the state `e^{−n/L}`, with `n` the number of steps from the centre, has `δ = 16/L`. `widely_top`: its square adds up to `8 L³` at most.
+* `matter_bound`: **so two records of any mass have a lowest state in which they never part, if the mean of the saving over this state goes as one over `L`.** No premise on the cost is left, and `FieldOfOne` shows that the field of the links has this mean.
 -/
 
 noncomputable section
@@ -370,55 +368,32 @@ theorem wide_changes (a : Fin 6) : ‖far (hop a) (widely hL) - widely hL‖ ≤
   refine Summable.tsum_le_tsum (fun p => ?_) (sq_sum _) ((sq_sum _).mul_left _)
   rw [← mul_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (pt p) 2
 
-/-- **It is near enough**: the mean of one over the distance. -/
-theorem wide_mean : ‖widely hL‖ ^ 2 / (9 * L) ≤ ∑' p, (1 / (1 + (steps p : ℝ))) * ‖widely hL p‖ ^ 2 := by
+/-- How large it is, for a wide state. -/
+theorem widely_top : ‖widely hL‖ ^ 2 ≤ 8 * L ^ 3 := by
   have L0 : 0 < L := by linarith
   obtain ⟨u0, u1⟩ := left_over hL
-  have q0 := sq_sum (widely hL)
-  have cs := cloud_sum u0 u1
-  -- the mean distance is at most eight widths
-  have pt : ∀ p, (steps p : ℝ) * ‖widely hL p‖ ^ 2 ≤ L * cloud (Real.exp (-(1 / L))) p := fun p => by
-    rw [widely_sq, cloud_is, cloud_is, ← pow_mul, mul_comm 2, pow_mul, sq, ← mul_assoc]
-    refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+  have b : 0 < 1 - Real.exp (-(1 / L)) ^ 2 := by nlinarith
+  have e : Real.exp (-(1 / L)) ^ 2 * (1 + 2 / L) ≤ 1 := by
     rw [← Real.exp_nat_mul]
-    have := Real.add_one_le_exp ((steps p : ℝ) / L)
-    have m : Real.exp ((steps p : ℝ) / L) * Real.exp (steps p * -(1 / L)) = 1 := by rw [← Real.exp_add]; simp; ring
-    have e : (steps p : ℝ) ≤ L * Real.exp ((steps p : ℝ) / L) := by
-      have : (steps p : ℝ) / L ≤ Real.exp ((steps p : ℝ) / L) := by linarith
-      rw [div_le_iff₀ L0] at this; linarith
-    calc (steps p : ℝ) * Real.exp (steps p * -(1 / L)) ≤ L * Real.exp ((steps p : ℝ) / L) * Real.exp (steps p * -(1 / L)) := mul_le_mul_of_nonneg_right e (Real.exp_pos _).le
-      _ = L := by rw [mul_assoc, m, mul_one]
-  have ds : Summable fun p => (steps p : ℝ) * ‖widely hL p‖ ^ 2 := .of_nonneg_of_le (fun p => by positivity) pt (cs.summable.mul_left L)
-  have far_ : ∑' p, (steps p : ℝ) * ‖widely hL p‖ ^ 2 ≤ 8 * L * ‖widely hL‖ ^ 2 := by
-    refine (ds.tsum_le_tsum pt (cs.summable.mul_left L)).trans ?_
-    rw [tsum_mul_left, cs.tsum_eq, widely_norm]
-    nlinarith [mul_le_mul_of_nonneg_left (wider u0 u1) L0.le]
-  have tang : ∀ p, (2 / (9 * L) - (1 + (steps p : ℝ)) / (9 * L) ^ 2) * ‖widely hL p‖ ^ 2 ≤ 1 / (1 + (steps p : ℝ)) * ‖widely hL p‖ ^ 2 := fun p => by
-    refine mul_le_mul_of_nonneg_right ?_ (by positivity)
-    have n : 0 < 1 + (steps p : ℝ) := by positivity
-    rw [← sub_nonneg]
-    have : 1 / (1 + (steps p : ℝ)) - (2 / (9 * L) - (1 + (steps p : ℝ)) / (9 * L) ^ 2) = (1 + (steps p : ℝ) - 9 * L) ^ 2 / ((1 + (steps p : ℝ)) * (9 * L) ^ 2) := by field_simp; ring
-    rw [this]; positivity
-  have ws : Summable fun p => 1 / (1 + (steps p : ℝ)) * ‖widely hL p‖ ^ 2 := .of_nonneg_of_le (fun p => by positivity) (fun p => by
-    have : 1 / (1 + (steps p : ℝ)) ≤ 1 := (div_le_one (by positivity)).2 (by have := Nat.cast_nonneg (α := ℝ) (steps p); linarith)
-    nlinarith [sq_nonneg ‖widely hL p‖]) q0
-  have split : ∀ p, (2 / (9 * L) - (1 + (steps p : ℝ)) / (9 * L) ^ 2) * ‖widely hL p‖ ^ 2 = (2 / (9 * L) - 1 / (9 * L) ^ 2) * ‖widely hL p‖ ^ 2 - 1 / (9 * L) ^ 2 * ((steps p : ℝ) * ‖widely hL p‖ ^ 2) := fun p => by ring
-  have ls : Summable fun p => (2 / (9 * L) - (1 + (steps p : ℝ)) / (9 * L) ^ 2) * ‖widely hL p‖ ^ 2 := by
-    simp_rw [split]; exact (q0.mul_left _).sub (ds.mul_left _)
-  refine le_trans ?_ (ls.tsum_le_tsum tang ws)
-  simp_rw [split]
-  rw [(q0.mul_left _).tsum_sub (ds.mul_left _), tsum_mul_left, tsum_mul_left, ← sq_norm]
-  have k : 1 / (9 * L) ^ 2 * ∑' p, (steps p : ℝ) * ‖widely hL p‖ ^ 2 ≤ 1 / (9 * L) ^ 2 * (8 * L * ‖widely hL‖ ^ 2) := mul_le_mul_of_nonneg_left far_ (by positivity)
-  have g : ‖widely hL‖ ^ 2 / (9 * L) ≤ (2 / (9 * L) - 1 / (9 * L) ^ 2) * ‖widely hL‖ ^ 2 - 1 / (9 * L) ^ 2 * (8 * L * ‖widely hL‖ ^ 2) := by
-    have : (2 / (9 * L) - 1 / (9 * L) ^ 2) * ‖widely hL‖ ^ 2 - 1 / (9 * L) ^ 2 * (8 * L * ‖widely hL‖ ^ 2) - ‖widely hL‖ ^ 2 / (9 * L) = (L - 1) * ‖widely hL‖ ^ 2 / (9 * L) ^ 2 := by field_simp; ring
-    have h : 0 ≤ (L - 1) * ‖widely hL‖ ^ 2 / (9 * L) ^ 2 := by have := sub_nonneg.2 hL; positivity
-    linarith
-  linarith
+    have g := Real.add_one_le_exp (2 / L)
+    have m : Real.exp (((2 : ℕ) : ℝ) * -(1 / L)) * Real.exp (2 / L) = 1 := by
+      rw [← Real.exp_add, show ((2 : ℕ) : ℝ) * -(1 / L) + 2 / L = 0 by push_cast; ring, Real.exp_zero]
+    exact (mul_le_mul_of_nonneg_left (by linarith) (Real.exp_pos _).le).trans_eq m
+  have r : (1 + Real.exp (-(1 / L)) ^ 2) / (1 - Real.exp (-(1 / L)) ^ 2) ≤ 2 * L := by
+    rw [div_le_iff₀ b]
+    have : Real.exp (-(1 / L)) ^ 2 * (L + 2) ≤ L := by
+      have := mul_le_mul_of_nonneg_left e L0.le
+      rw [mul_one, show L * (Real.exp (-(1 / L)) ^ 2 * (1 + 2 / L)) = Real.exp (-(1 / L)) ^ 2 * (L + 2) by field_simp] at this
+      exact this
+    nlinarith
+  rw [widely_norm]
+  exact (pow_le_pow_left₀ (by positivity) r 3).trans_eq (by ring)
 end Wide
 
-/-- **Two records of any mass, with any saving that falls off as one over the distance, have a bound state.** `R` is the rate of one record of matter in space, and the pair has it twice. `s` can be as small as one likes. -/
+/-- **Two records of any mass have a bound state, if the mean of the saving over a wide state goes as one over its width.** `R` is the rate of one record of matter in space, and the pair has it twice. `s` can be as small as one likes. -/
 theorem matter_bound {m : ℝ} (hm : 0 < m) {R : S →L[ℂ] S} (self : IsSelfAdjoint R) (root : R * R = square m) (least : ∀ v, m * ‖v‖ ^ 2 ≤ (bill R v).re)
-    (w : Place → ℝ) {B : ℝ} (top : ∀ p, |w p| ≤ B) (fades : Tendsto w cofinite (𝓝 0)) {s : ℝ} (hs : 0 < s) (slowly : ∀ p, s / (1 + steps p) ≤ w p) :
+    (w : Place → ℝ) {B : ℝ} (top : ∀ p, |w p| ≤ B) (fades : Tendsto w cofinite (𝓝 0)) {s : ℝ} (hs : 0 < s)
+    (mean : ∀ L : ℝ, ∀ hL : 1 ≤ L, s / L * ‖widely hL‖ ^ 2 ≤ ∑' p, w p * ‖widely hL p‖ ^ 2) :
     ∃ φ : S, ∃ level : ℝ, ‖φ‖ = 1 ∧ level < 2 * m ∧ (∀ t, turn ((2 : ℂ) • R - saving w top) t φ = Complex.exp (-(t * level) * Complex.I) • φ) ∧ 2 * m - level ≤ (bill (saving w top) φ).re := by
   have two : ∀ v, bill ((2 : ℂ) • R) v = 2 * bill R v := fun v => by rw [bill, smul_apply, inner_smul_right]; rfl
   have self2 : IsSelfAdjoint ((2 : ℂ) • R) := by
@@ -426,7 +401,7 @@ theorem matter_bound {m : ℝ} (hm : 0 < m) {R : S →L[ℂ] S} (self : IsSelfAd
     rw [st_smul, show star R = R from self]; congr 1; simp
   have re2 : ∀ v, (bill ((2 : ℂ) • R) v).re = 2 * (bill R v).re := fun v => by
     rw [two, show (2 : ℂ) = ((2 : ℝ) : ℂ) by norm_num, Complex.re_ofReal_mul]
-  refine wide_pair (A := (12 * m + 576) * 256 / m) (s := s / 9) self2 (least := 2 * m) (fun v => by rw [re2]; linarith [least v]) w top fades (by positivity) (by positivity) fun L hL => ?_
+  refine wide_pair (A := (12 * m + 576) * 256 / m) (s := s) self2 (least := 2 * m) (fun v => by rw [re2]; linarith [least v]) w top fades (by positivity) (by positivity) fun L hL => ?_
   have L0 : 0 < L := by linarith
   have P := widely_pos hL
   have P' : 0 < ‖widely hL‖ := by by_contra h; rw [le_antisymm (not_lt.1 h) (norm_nonneg _)] at P; norm_num at P
@@ -453,21 +428,8 @@ theorem matter_bound {m : ℝ} (hm : 0 < m) {R : S →L[ℂ] S} (self : IsSelfAd
         rw [Complex.mul_conj']; push_cast; rfl
       rw [a, b, Complex.conj_mul', cn]; push_cast; ring
     rw [e, Complex.ofReal_re]
-    have ws : Summable fun p => w p * ‖widely hL p‖ ^ 2 := by
-      refine .of_norm_bounded ((sq_sum (widely hL)).mul_left B) fun p => ?_
-      rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (sq_nonneg ‖widely hL p‖)]
-      exact mul_le_mul_of_nonneg_right (top p) (by positivity)
-    have ns : Summable fun p => 1 / (1 + (steps p : ℝ)) * ‖widely hL p‖ ^ 2 := .of_nonneg_of_le (fun p => by positivity) (fun p => by
-      have : 1 / (1 + (steps p : ℝ)) ≤ 1 := (div_le_one (by positivity)).2 (by have := Nat.cast_nonneg (α := ℝ) (steps p); linarith)
-      nlinarith [sq_nonneg ‖widely hL p‖]) (sq_sum (widely hL))
-    have g : s * ∑' p, (1 / (1 + (steps p : ℝ))) * ‖widely hL p‖ ^ 2 ≤ ∑' p, w p * ‖widely hL p‖ ^ 2 := by
-      rw [← tsum_mul_left]
-      refine (ns.mul_left s).tsum_le_tsum (fun p => ?_) ws
-      rw [← mul_assoc, mul_one_div]
-      exact mul_le_mul_of_nonneg_right (slowly p) (by positivity)
-    have k := (mul_le_mul_of_nonneg_left (wide_mean hL) hs.le).trans g
-    have f : s / 9 / L = ‖widely hL‖⁻¹ ^ 2 * (s * (‖widely hL‖ ^ 2 / (9 * L))) := by field_simp
+    have f : s / L = ‖widely hL‖⁻¹ ^ 2 * (s / L * ‖widely hL‖ ^ 2) := by field_simp
     rw [f]
-    exact mul_le_mul_of_nonneg_left k (by positivity)
+    exact mul_le_mul_of_nonneg_left (mean L hL) (by positivity)
 
 end E8Transitions.WidePair

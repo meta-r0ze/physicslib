@@ -14,7 +14,7 @@ A pair that moves parts for good (`OpenRoom.parts`). A slow pair may bind. This 
 * `saves`: with the depths `φ` that they have at each other's places the bill at rest is `(m + m') e^{−φ}`, less than `m + m'`, by `(m + m') φ/(1 + φ)` at least.
 * `spread_wins`: to hold the two within the length `L` costs `A/L²` at most, and the saving goes as `B/L`. **So for a length that is large enough the saving wins, however small it is.** The same holds for two charges of opposite sign, with the field of a charge at rest (`E8Action.DipoleProbe`).
 
-**So two records at rest, far from all others, have a state in which they do not part.** This is on two premises of `spread_wins`: the depth falls off as one over the distance, and the cost of holding as one over its square.
+**So two records at rest, far from all others, have a state in which they do not part.** `spread_wins` asks two things: that the saving goes as one over the width, and the cost of holding as one over its square. `FieldOfOne` and `WidePair` prove them.
 
 **Limits.** This does not say which state it is, how large the bill is, or that it does not turn into light. For two records of opposite charge it does (`OutForGood.into_light`), if the bill of the two is in the band of light.
 -/

@@ -8,7 +8,7 @@ The total of charges and light on the silent links (`E8Action.LinkWorld`) has fo
 
 **Light has the speed of matter** (`LightSpeed`). Its rate squared is `e b` times the cost of the triangles (`SilentPair.light_mode`), and for matter of the price `c` it has to be `64 c²` times that. So `e b = 64 c²` (`same_speed`), and `b` is no free price.
 
-**The field of a charge at rest.** Of all numbers on the links that Gauss allows, the slope of one depth costs least (`least_field`). Two opposite charges with the field `G` of a unit cost `e (G 0 − G r)` (`pair_field`), so they save `e G r` against two that are far apart. On the twelve links `G` goes as `1/(8π r)`, by number (`tools/link_couplings.py`).
+**The field of a charge at rest.** Of all numbers on the links that Gauss allows, the slope of one depth costs least (`least_field`). Two opposite charges with the field `G` of a unit cost `e (G 0 − G r)` (`pair_field`), so they save `e G r` against two that are far apart. On the twelve links `G` goes as `1/(8π r)`, by number (`tools/link_couplings.py`). That there is such a field on open E8, and that it holds a pair, is `FieldOfOne`.
 
 **So one number is left**: how strong the pull is against the speed. This is `α = e/(8π · 4√2 c)`. `prices`: with the pace `c` as the unit, `α` gives `e` and `b`. The saving of the bound pair is then `4√2 c α` over the distance (`saving_is`).
 
