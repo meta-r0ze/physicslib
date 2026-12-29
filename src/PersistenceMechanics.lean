@@ -45,6 +45,7 @@ import PersistenceMechanics.RecordBounds
 import PersistenceMechanics.Capture
 import PersistenceMechanics.Turning
 import PersistenceMechanics.Room
+import PersistenceMechanics.TimeDirection
 import PersistenceMechanics.DecayRoom
 import PersistenceMechanics.RepresentationLimits
 import PersistenceMechanics.Execution.AdmittedExecution

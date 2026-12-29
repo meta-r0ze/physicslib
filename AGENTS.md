@@ -131,7 +131,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 
 | Concept | Owner | Canonical names |
 | --- | --- | --- |
-| Six pillars, persistence, selection, floors (substrate-free) | PersistenceMechanics | `PillarNecessity` (`Model`, `Persists`), `UnitaryPillars`, `StationaryNecessity`, `FloorSelection`, `DecayChannel`, `Capture`, `CoherentRecord` and `RecordBounds` (when an amplitude lasts), `KeptMove` (a step that is done only if a reading stays), `Population` (how many records a closed world holds) |
+| Six pillars, persistence, selection, floors (substrate-free) | PersistenceMechanics | `PillarNecessity` (`Model`, `Persists`), `UnitaryPillars`, `StationaryNecessity`, `FloorSelection`, `DecayChannel`, `Capture`, `CoherentRecord` and `RecordBounds` (when an amplitude lasts), `TimeDirection` (entropy and which way time goes), `KeptMove` (a step that is done only if a reading stays), `Population` (how many records a closed world holds) |
 | Paper III interface rules (substrate-free) | PersistenceMechanics | `CapacityPartitioning`, `ReversibleEncoding`, `ImpedanceMatching` |
 | E8 numbers (`D`, `Delta`, `sigma`, `chi`, `nu`), `alpha` | E8Substrate | `E8Values`, `causalCoupling` (`Impedance`) |
 | SI units, electron mass in eV/MeV/GeV/u | E8Substrate | `SIUnits` (exports: `E8Constants.Values.electronGeV`, PMAtoms `Hydrogen.electronMassEV`) |
