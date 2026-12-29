@@ -62,7 +62,7 @@ flowchart LR
 | 16 | The empty place that a carrier leaves turns as a record too (a hole) | Proved | [`vacancy_wave`](PairRecords.lean#L83) |
 | 17 | **The two are entangled.** They leave with opposite momenta, as one state that is no product | Proved | [`entangled`](MixedStep.lean#L76) [`moving_entangled`](MixedStep.lean#L86) |
 | 18 | **The two part for good.** The sum of all chances to meet is finite, and what is left of it goes to zero. This holds with the pulse going on all the time: a part of the light ends as a free pair and never comes back (scattering state) | Proved | [`links_make_pairs`](LinkPair.lean#L259) [`light_waves_leave`](MovingLights.lean#L171) [`matter_leaves`](InSpace.lean#L202) [`pair_leaves`](OutForGood.lean#L458) [`moving_parts`](MovingLight.lean#L158) [`parts`](OpenRoom.lean#L155); [`returns`](SilentReturn.lean#L61) [`pair_leaves.py`](../../tools/pair_leaves.py) |
-| 19 | **A slow pair can stay together** (bound state). Each takes free sites from the other, so the two cost less than two free ones. Then there is a lowest state, and the pulse only turns its phase | Proved | [`stays`](StaysTogether.lean#L75) [`lowest_is_there`](BoundPair.lean#L66) [`charges_held`](FieldOfOne.lean#L362) [`sites_held`](FieldOfOne.lean#L371) [`matter_bound`](WidePair.lean#L394) [`wide_pair`](BoundPair.lean#L272) [`bound_pair.py`](../../tools/bound_pair.py) |
+| 19 | **A slow pair can stay together** (bound state). Two opposite charges share their field, so the two cost less than two free ones. Then there is a lowest state, and the pulse only turns its phase | Proved | [`stays`](StaysTogether.lean#L74) [`lowest_is_there`](BoundPair.lean#L66) [`charges_held`](FieldOfOne.lean#L362) [`matter_bound`](WidePair.lean#L394) [`wide_pair`](BoundPair.lean#L272) [`bound_pair.py`](../../tools/bound_pair.py) |
 | 20 | Making and ending a pair are one event (creation and annihilation). The phase to the neighbours says which way it goes, and then room does. **A pair that ends stays ended**: its light parts for good too | Proved | [`even_weights`](../PersistenceMechanics/Direction.lean#L55) [`no_phase`](../PersistenceMechanics/Direction.lean#L69) [`into_light`](OutForGood.lean#L467) [`light_parts`](OpenRoom.lean#L177) |
 
 **The chain ends here.** One thing has become two, and the two part, stay together, or end as light. That is the question at the top.
@@ -73,7 +73,7 @@ These are no steps of the chain. They say how far it goes when there are many.
 
 | Claim | Status | Where |
 | --- | --- | --- |
-| The number of records has a top. It is the phase that is there over the least mass | Proved | [`few_records`](KeptStep.lean#L191) |
+| The number of records has a top. It is the phase that is there over the least mass | Proved | [`few_records`](KeptStep.lean#L116) |
 | `n` neighbours in step drive `n²` times as much as one (coherence) | Proved | [`in_step`](../PersistenceMechanics/Direction.lean#L78) |
 | A wave with `n` units of light already in it gets about `n + 1` times the share (stimulated emission), and **this has a ceiling**, since a link counts in whole numbers | The exact rule for one link phase is proved: `n + 1` less the spring of the levels below. The ceiling is by number. On many links the exact rule holds for all steps up together, and the loss is that of the light at a place. So a large region can hold more | [`exact_weight`](LinkLadder.lean#L63) [`ladder`](LinkLadder.lean#L94) [`ladder_limit`](LinkLadder.lean#L164) [`exact_weight`](ManyLinks.lean#L63) [`per_place`](ManyLinks.lean#L88) [`stimulated`](LightMatter.lean#L165) [`link_ladder.py`](../../tools/link_ladder.py) |
 | **Light does not run away**, so growth does not either. Bright waves feed dim ones over the matter that they make (no population inversion, so no laser). A bright state is one of very few, and an event that loses nothing never gives a few states a great chance | Proved, at each strength, for any number of full places and with all phases kept, up to how special the start is. For waves alike in their bill, in a finite part of the world | [`never_runs`](RareBright.lean#L142) [`bright_few`](RareBright.lean#L121) [`brightest_loses`](FallInStep.lean#L74) [`never_brighter`](Brightest.lean#L35) [`no_thinning`](SilentReturn.lean#L79) |
@@ -101,11 +101,10 @@ The names here come from what a thing does on E8. These are the usual words for 
 
 | File | Purpose |
 | --- | --- |
-| [OVERVIEW](OVERVIEW.md) | All results by question, with their status. Part 2 is on how far things get apart, which is another question than how many there are |
+| [OVERVIEW](OVERVIEW.md) | All results by question, with their status. Part 2 is on what a load does, on seeds and on meetings |
 | [TODO](TODO.md) | What is not shown yet, in order. Also what is a start condition and no task |
 | [`one_pulse.py`](../../tools/one_pulse.py) | A forced hop against one pulse |
 | [`silent_hops.py`](../../tools/silent_hops.py), [`silent_light.py`](../../tools/silent_light.py) | Matter and light on the twelve hops, and light to a pair |
 | [`readme_links.py`](../../tools/readme_links.py) | Puts the links of this page back on the right lines after an edit |
 
-This library uses no particle content and no measured value. What fills the universe (dark and ordinary
-matter, the baryon excess) is in [PMCosmology](../PMCosmology/README.md).
+This library uses no particle content and no measured value. What fills the universe, how things get apart and what an observer sees of it is in [PMCosmology](../PMCosmology/README.md).

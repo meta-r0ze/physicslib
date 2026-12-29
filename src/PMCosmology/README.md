@@ -1,10 +1,11 @@
-# PMCosmology — what fills the growing substrate
+# PMCosmology — what fills the substrate, and the sky
 
-The growth itself (in which ways E8 can grow) needs no particles and is in
-[E8Transitions](../E8Transitions/README.md). PMCosmology holds the parts that depend on what the universe
-is made of: the ratio of dark to ordinary matter, the point where matter overtakes light, and the
-matter/antimatter excess. What an observer made of real atoms measures over long distances belongs here too.
-That part is parked until the libraries of PM on E8 are done.
+| Part | What it has | State |
+| --- | --- | --- |
+| `Composition`, `Primordial` | The ratio of dark to ordinary matter, the point where matter overtakes light, the matter/antimatter excess | Open work |
+| Folder `Sky/` | How things get apart, what could push them, what an observer sees, and the test against data | **Parked** until the libraries of PM on E8 are done |
+
+What one thing on E8 does to become two is in [E8Transitions](../E8Transitions/README.md). Nothing there uses this library.
 
 | Start here | Purpose |
 | --- | --- |

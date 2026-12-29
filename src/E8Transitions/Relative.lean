@@ -14,7 +14,7 @@ cost is the norm of `d`.
 Let one node take the step `r` each tick and the other the step `s`.
 * `pair`: the difference then obeys PM's three requirements, for every `r` and `s`. Nothing outside is needed.
 * `together`: in step, the state repeats at every tick.
-* `apart`: out of step, it never comes back, and the cost of the difference passes every bound. This is `Growth.repeat_or_grow`.
+* `apart`: out of step, it never comes back, and the cost of the difference passes every bound. This is `PMCosmology.Growth.repeat_or_grow`.
 * `ticks_part`: two nodes that take different forward ticks take steps of the same cost at every tick, and their difference counts no tick.
   So what grows is not time, and no step pays for it.
 * `rest_parts`: the two halves of a node at rest part in this way, to opposite sides in space.

@@ -163,7 +163,7 @@ names), `Experimental` (measured references), `Format` (text/JSON/LaTeX).
 | `ParticleTransfer/` | `FlavorPulls`, `ExperimentalPulls` (values only from `ParticleTransfer.Values`); `CandidateTests` (candidate formulas against data, not reported values) | `src/ParticleTransfer` |
 | `HadronSubstrate/` | `CompositeMassPulls` | `src/HadronSubstrate` |
 | `PMAtoms/` | `Certified` (`--masses`), `Periodic` (`--periodic-table`), `Shells` (`--shells`), `Nuclear` (`--nuclear`) | `src/PMAtoms`, `src/PMAtoms/Values.lean` |
-| `E8Transitions/` | `Growth` (`--growth`) | `src/E8Transitions` |
+| `PMCosmology/` | `Growth` (`--growth`) | `src/PMCosmology/Sky` |
 
 Namespaces are unchanged (`E8PConstants.CompositeMassPulls`, …), so theorem names cited in the
 catalogue do not depend on the folder.

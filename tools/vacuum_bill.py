@@ -1,4 +1,4 @@
-"""The bill of the full lower waves of matter for each place, on the twelve silent hops (E8Transitions.LoadResponse).
+"""The bill of the full lower waves of matter for each place, on the twelve silent hops (PMCosmology.EvenSky).
 e(m) = - 2 * mean of the rate, with rate^2 = |motion|^2 + (m + even)^2 and m in prices of a hop. Written as c0 + c1 m + c2 m^2 + c3 m^3 + m^4 (A log(1/m) + B).
 With m -> m / f the terms go, for each own volume, as w^-4, w^-3, w^-2, w^-1 and w^0. No measured number goes in."""
 import numpy as np

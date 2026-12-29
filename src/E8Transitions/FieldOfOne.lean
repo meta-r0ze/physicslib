@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # The field of one source on the silent hops
 
-A source stands at a place. Each place is joined to twelve others by the silent hops. The law of the links (`OneNumber.least_field`, `ShareLaw.rule_forced`) says: the sum of the differences to the twelve is zero, and at the source it is `q`. Call this `Field`. What does such a field look like, on places without end?
+A source stands at a place. Each place is joined to twelve others by the silent hops. The law of the links (`OneNumber.least_field`) says: the sum of the differences to the twelve is zero, and at the source it is `q`. Call this `Field`. What does such a field look like, on places without end?
 
 **1. There is one** (`there`). Start with nothing and use the law again and again. The field grows at each step, and it always stays below `C (a + |x|²)^(−1/4)` (`above`). So it has an end, and the end fades far away.
 
@@ -12,7 +12,7 @@ A source stands at a place. Each place is joined to twelve others by the silent 
 
 **3. How much of it is near** (`near`). Sum the law with the weight `L² − |x|²`. The differences of this weight are the same at each place, so **the field within the distance `L` adds up to `q L²/24` at least**. This is what one over the distance would give. It holds for each field that fades, and no form of it is put in.
 
-**4. So a pair stays together** (`pair_held`). Two records of any mass, with a saving that is some part of such a field, have a lowest state in which they never part. `WidePair.matter_bound` asks only for the mean of the saving over a wide state, and that follows from 3. `charges_held` is for two opposite charges, and `sites_held` is for the free sites that each takes from the other.
+**4. So a pair stays together** (`pair_held`). Two records of any mass, with a saving that is some part of such a field, have a lowest state in which they never part. `WidePair.matter_bound` asks only for the mean of the saving over a wide state, and that follows from 3. `charges_held` is for two opposite charges.
 
 **The parity of a place.** The silent hops keep it (`E8Transitions.WhichHop`). So the field of one source is zero at each second place, and no bound of the form `s/(1 + n)` holds at all places. The mean does not mind.
 
@@ -366,28 +366,5 @@ theorem charges_held {m e : ℝ} (hm : 0 < m) (he : 0 < e) : ∃ (w : Place → 
   obtain ⟨R, self, root, least⟩ := rate_there hm.le
   obtain ⟨φ, level, one, below, turns, -⟩ := pair_held hm self root least he one_pos law fades (fun p => (one_mul _).le) top fades
   exact ⟨w, B, top, R, law, fades, self, root, φ, level, one, below, turns⟩
-
-/-- **Two records that take free sites from each other.** At the depth `φ` they save `2 m (1 − e^{−φ})` at rest (`StaysTogether.saves`). -/
-theorem sites_held {m q : ℝ} (hm : 0 < m) (hq : 0 < q) : ∃ (φ : Place → ℝ) (B : ℝ) (top : ∀ p, |2 * m * (1 - Real.exp (-φ p))| ≤ B) (R : S →L[ℂ] S), Field q φ ∧ Tendsto φ cofinite (𝓝 0) ∧ IsSelfAdjoint R ∧ R * R = square m ∧
-    ∃ ψ : S, ∃ level : ℝ, ‖ψ‖ = 1 ∧ level < 2 * m ∧ ∀ t, turn ((2 : ℂ) • R - saving _ top) t ψ = Complex.exp (-(t * level) * Complex.I) • ψ := by
-  obtain ⟨w, law, low, fades⟩ := there hq.le
-  obtain ⟨C, hC⟩ := has_top fades
-  have C0 : 0 ≤ C := (abs_nonneg _).trans (hC 0)
-  have gone : Tendsto (fun p => 2 * m * (1 - Real.exp (-w p))) cofinite (𝓝 0) := by
-    have := ((Real.continuous_exp.tendsto _).comp fades.neg).const_sub 1 |>.const_mul (2 * m)
-    simpa using this
-  obtain ⟨B, top⟩ := has_top gone
-  obtain ⟨R, self, root, least⟩ := rate_there hm.le
-  have part : ∀ p, 2 * m / (1 + C) * w p ≤ 2 * m * (1 - Real.exp (-w p)) := fun p => by
-    have e : Real.exp (-w p) ≤ 1 / (1 + w p) := by
-      rw [Real.exp_neg, ← one_div]; exact one_div_le_one_div_of_le (by linarith [low p]) (by linarith [Real.add_one_le_exp (w p)])
-    have a : w p / (1 + C) ≤ 1 - 1 / (1 + w p) := by
-      have h : 0 < 1 + w p := by linarith [low p]
-      rw [show 1 - 1 / (1 + w p) = w p / (1 + w p) by field_simp; ring]
-      exact div_le_div_of_nonneg_left (low p) h (by linarith [(le_abs_self _).trans (hC p)])
-    calc _ = 2 * m * (w p / (1 + C)) := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-  obtain ⟨ψ, level, one, below, turns, -⟩ := pair_held hm self root least hq (by positivity : 0 < 2 * m / (1 + C)) law fades part top gone
-  exact ⟨w, B, top, R, law, fades, self, root, ψ, level, one, below, turns⟩
 
 end E8Transitions.FieldOfOne

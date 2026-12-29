@@ -1,4 +1,4 @@
-import E8Transitions.TwoAccounts
+import E8Transitions.Space
 import E8Action.Execution.MovingRecord
 import E8Action.MaxwellLattice
 
@@ -31,10 +31,9 @@ or `2`.
 * `family`, `no_drift`, `intervals`: each pair has one ratio `K` for all time. Every duration is stretched by the same `K`.
 * `echo_law`: the distance by echo is `(1 − 1/K²)/2` of the receiver's time. No constant is free but that time.
 * `tick_law`: with tick counts as clocks, and a receiver at rest, it is `1 − 1/K`, and `K` stays below `2`.
-* `as_stretch`: `Waves` with a kept step label gives the same `K`, if the factor is own time (`TwoAccounts.own_clocks`). So the shift does not
   tell motion from stretch.
 
-**Premises.** (1) A front goes at one fixed speed, taken here as one hop for each tick. On the links it is `√g` of a hop on long waves (`LinkShift.light_speed`), so read each speed here as a part of that of light. With the law of the links and of matter on E8, `LinkShift.link_shift` gives the same shift up to a part `μ²/3` of its second term. The E8 result
+**Premises.** (1) A front goes at one fixed speed, taken here as one hop for each tick. On the links it is `√g` of a hop on long waves (`PMCosmology.LinkShift.light_speed`), so read each speed here as a part of that of light. With the law of the links and of matter on E8, `PMCosmology.LinkShift.link_shift` gives the same shift up to a part `μ²/3` of its second term. The E8 result
 `tick_arrivals` does not need it, but there the message is a tick. (2) The place of a record is where its phase is stationary in `p`, and the fixed step
 of a node is that speed. This needs a packet, and a packet is not kept. (3) A spectral line follows the phase of its record. (4) Light and records share one
 speed. On the root walk this fails for each record with a gap. (5) Nodes keep their
@@ -311,11 +310,5 @@ theorem tick_law {u : E3} (hu : ‖u‖ < 1) {T₁ T T₂ : ℝ} (h : 0 < T) (ou
   refine ⟨e, by rw [e]; linarith, ?_⟩
   field_simp
   linarith
-
-/-- **As a stretch.** The kept step label of `Waves` gives the same ratio if the factor is own time. -/
-theorem as_stretch {k τ τ' : ℝ} (hk : 0 < k) (h : 0 < τ) (h' : 0 < τ') : Waves.rate 0 k τ / Waves.rate 0 k τ' = τ' / τ := by
-  have e {a : ℝ} (ha : 0 < a) : Waves.rate 0 k a = k / a := by
-    rw [Waves.rate, zero_pow two_ne_zero, zero_add, Real.sqrt_sq (by positivity)]
-  rw [e h, e h']; field_simp
 
 end E8Transitions.Redshift

@@ -9,7 +9,7 @@ import ParticleSubstrate.RecordMotion
 * The repo has two choices of it, and both are special cases. `unit_coin`: with the coin `1` it is `ρ = 1/43`, less than one hop (`RecordMotion.record_tick`). `one_hop`: with one hop for an update the gap is `1/43` (`RecordMotion.one_tick`).
 * `loss`: a record with the gap `g` on the walk misses the common speed by at most `2 b g √(g (1 + g))` in the square, with `b` the curvature. `fine`: so for each error there is a `ρ` past which all is within it. **The negative square of the speed at the coin `1` (`RecordMotion.electron_speed`) belongs to `ρ = 1/43`, and is gone for large `ρ`.**
 
-**`ρ` is not derived.** PM sets no bound on how far an update reaches (`PersistenceMechanics.Execution.UpdateReach.any_reach`), and nothing here says that the machine has the hops that a large `ρ` needs. At a loaded place `ρ` is smaller (`E8Transitions.OneMeasure.hops_fall`), so it is a number of a place. What is measured is held against it in the OVERVIEW of E8Transitions.
+**`ρ` is not derived.** PM sets no bound on how far an update reaches (`PersistenceMechanics.Execution.UpdateReach.any_reach`), and nothing here says that the machine has the hops that a large `ρ` needs. At a loaded place a cell is longer by `b` (`E8Transitions.LoadedSite`), so `ρ` is smaller by this factor, and it is a number of a place. What is measured is held against it in the OVERVIEW of E8Transitions.
 
 **What does not depend on `ρ`.** `Δ = 43`, `Z`, `α`, and each value that reads only the phase for an update. The coin `1` of `ElectronCoin` is the gap in units of the electron. It is not the gap in units of a hop, and the walk at that coin is a walk with `ρ = 1/43`.
 -/

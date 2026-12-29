@@ -24,7 +24,7 @@ Is there something on E8 that uses capacity, and so pulls, but that light does n
 | Leaves matter alone | Yes, if a meeting does not depend on the local frames (`ParticleAction.ChargeMeeting.quiet_passes`) |
 | Goes with the sky | **No.** `keeps_place`, `no_sky` |
 
-**It is not the dark matter of a sky.** `keeps_place`: a quiet node never leaves its place, at any tick. `no_phase`: its phase has no slope in the momentum, so it has no speed and no wave can carry it. In a sky that grows by motion there is a further reason, `no_sky`: quiet nodes that follow one law have the rate zero. A record that moves leaves each quiet node behind for good (`Neighbours.link_ends`). So quiet nodes cannot stay with a galaxy. They would be a still ground that all things pass.
+**It is not the dark matter of a sky.** `keeps_place`: a quiet node never leaves its place, at any tick. `no_phase`: its phase has no slope in the momentum, so it has no speed and no wave can carry it. In a sky that grows by motion there is a further reason, `no_sky`: quiet nodes that follow one law have the rate zero. A record that moves leaves each quiet node behind for good (`PMCosmology.Neighbours.link_ends`). So quiet nodes cannot stay with a galaxy. They would be a still ground that all things pass.
 
 **On the side of the particles** the 16 channels of a generation have one with no hypercharge (`E8Constants.RequirementTable`), the right partner of the neutrino. It is the partner in a light mass, so it does not serve.
 -/

@@ -1,5 +1,5 @@
 """A record is spread over many sites, and the sites have different free shares. What does it do? One line, matter with two walls, the rule of
-E8Transitions.LoadedHop: rest pays f at its site, a hop pays f at both ends. No measured number goes in.
+E8Transitions.LoadedSite with N = f and b = 1/f: rest pays f at its site, a hop pays f at both ends. No measured number goes in.
 1. A wide record at rest in a slope of f falls, since its parts turn at different rates. It falls 1 + mass / f times as fast as a light one would,
 because rest and the even part of the hop stand at one matrix (E8Transitions.RestAndInertia). 2. The clock of the whole is the mean of f over the record."""
 import numpy as np

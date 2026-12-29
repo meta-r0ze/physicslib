@@ -26,11 +26,11 @@ nodes turn.
 * Meetings at a distance: `apart_changes` gives the change of `trend`. It is not zero, and `Space.swing_returns` uses it to hold two nodes. One relative step of range is enough for that.
 * Two become one: the collection is not fixed. A joined pair has the rate zero (`one_has_no_rate`). `Meeting.fuse_iff` says which pairs can.
 * Other forward messages, which can put motion inside: the squares are not kept (`Space.rate_can_change`).
-* The measure of space changes: then `moves` fails (`Growth`).
+* The measure of space changes: then `moves` fails (`PMCosmology.Growth`).
 
 **Premise.** That nodes meet only at one place. No operation of the machine is known to bring two nodes to one place. The reference update joins two arrivals at one site, but it only moves values (`Birth.native_cannot_copy`).
 
-This is motion in a space that does not grow. It is not the expansion law (`TwoAccounts`).
+This is motion in a space that does not grow. It is not the expansion law (`PMCosmology.TwoAccounts`).
 -/
 
 noncomputable section

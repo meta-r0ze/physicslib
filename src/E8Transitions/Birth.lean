@@ -1,7 +1,7 @@
 import PersistenceMechanics.Replication
 import E8Transitions.StepCharge
-import E8Transitions.Region
 import E8Transitions.SplitRecord
+import E8Action.Machine.RecordSupply
 
 /-!
 # Can one node become two?

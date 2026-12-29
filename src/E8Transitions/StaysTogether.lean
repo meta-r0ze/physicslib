@@ -9,11 +9,10 @@ A pair that moves parts for good (`OpenRoom.parts`). A slow pair may bind. This 
 * `ends_free_costs`: if a history ends as a free path, its mean bill is that of the free path.
 * `stays`: **so with a mean bill below the least of two free ones, a history does not end as any free path.**
 
-**What makes the bill of two lower?** It has to be a term that acts on both, since entanglement alone saves nothing (`PersistenceMechanics.JointParts.bill_adds`). The free sites give one. Each of the two takes a share of the sites where the other is, and the rest term needs a free site (`LoadedHop`).
-* `saves`: with the depths `φ` that they have at each other's places the bill at rest is `(m + m') e^{−φ}`, less than `m + m'`, by `(m + m') φ/(1 + φ)` at least.
-* `spread_wins`: to hold the two within the length `L` costs `A/L²` at most, and the saving goes as `B/L`. **So for a length that is large enough the saving wins, however small it is.** The same holds for two charges of opposite sign, with the field of a charge at rest (`E8Action.DipoleProbe`).
+**What makes the bill of two lower?** It has to be a term that acts on both, since entanglement alone saves nothing (`PersistenceMechanics.JointParts.bill_adds`). The field of two opposite charges is one (`OneNumber.pair_field`). It falls off as one over the distance.
+* `spread_wins`: to hold the two within the length `L` costs `A/L²` at most, and the saving goes as `B/L`. **So for a length that is large enough the saving wins, however small it is.**
 
-**So two records at rest, far from all others, have a state in which they do not part.** `spread_wins` asks two things: that the saving goes as one over the width, and the cost of holding as one over its square. `FieldOfOne` and `WidePair` prove them.
+**So two opposite charges at rest, far from all others, have a state in which they do not part.** `spread_wins` asks two things: that the saving goes as one over the width, and the cost of holding as one over its square. `FieldOfOne` and `WidePair` prove them.
 
 **Limits.** This does not say which state it is, how large the bill is, or that it does not turn into light. For two records of opposite charge it does (`OutForGood.into_light`), if the bill of the two is in the band of light.
 -/
@@ -75,14 +74,6 @@ theorem ends_free_costs {H H₀ : K →L[ℂ] K} (h : IsSelfAdjoint H) {φ : K} 
 theorem stays {H H₀ : K →L[ℂ] K} (h : IsSelfAdjoint H) {φ : K} {ψ : ℝ → K} {s least : ℝ} (low : (bill H φ).re < least * ‖φ‖ ^ 2) (size : ∀ t, ‖ψ t‖ = s)
     (thin : Tendsto (fun t => ‖(H - H₀) (ψ t)‖) atTop (𝓝 0)) (free : ∀ t, least * ‖ψ t‖ ^ 2 ≤ (bill H₀ (ψ t)).re) : ¬ Tendsto (fun t => ‖turn H t φ - ψ t‖) atTop (𝓝 0) :=
   fun ends => absurd (ends_free_costs h ends size thin free) (not_le.2 low)
-
-/-- **What two save at rest**, at the depth `φ` that each has at the place of the other. -/
-theorem saves {m m' φ : ℝ} (hm : 0 < m) (hm' : 0 < m') (h : 0 < φ) : (m + m') * φ / (1 + φ) ≤ (m + m') - (m + m') * Real.exp (-φ) := by
-  have e : Real.exp (-φ) ≤ 1 / (1 + φ) := by
-    rw [Real.exp_neg, ← one_div]
-    exact one_div_le_one_div_of_le (by positivity) (by linarith [Real.add_one_le_exp φ])
-  have : (m + m') * φ / (1 + φ) = (m + m') * (1 - 1 / (1 + φ)) := by field_simp; ring
-  rw [this]; nlinarith
 
 /-- **A wide state wins.** -/
 theorem spread_wins {A B : ℝ} (hA : 0 ≤ A) (hB : 0 < B) : ∃ L₀ > 0, ∀ L, L₀ < L → A / L ^ 2 < B / L := by

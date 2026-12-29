@@ -7,7 +7,7 @@ import Mathlib.Analysis.InnerProductSpace.l2Space
 
 `StaysTogether`: a pair with a mean bill below two free records does not part. This module asks for the state itself.
 
-**The pair.** The state is an amplitude on the places of one record as seen from the other. `H₀` is the bill of two that are free, with the least value `least`, which is two rest phases. `w x` is what the two save at the place `x` (`StaysTogether.saves`, or the field of two opposite charges), and it goes to zero far away.
+**The pair.** The state is an amplitude on the places of one record as seen from the other. `H₀` is the bill of two that are free, with the least value `least`, which is two rest phases. `w x` is what the two save at the place `x` (the field of two opposite charges), and it goes to zero far away.
 
 * `fades_compact`: what fades far away can act on the pair only in as good as finitely many ways.
 * `lowest_is_there`: **so if any state has a mean bill below two free ones, there is a lowest state.** It is a state and no limit of states, and it has one bill, below `least`.

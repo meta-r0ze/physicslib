@@ -22,8 +22,8 @@ Four nodes are the fewest with a volume between them. `vol` is that volume, from
 **Volume counts events?**
 * The premise is in `E8Action.CountedEvents`: the measure `√|g|` of a cell of spacetime is its number of events. Paper II reads the measure as the count of the nodes of a lattice (section on Toll and Margin). So it counts the sites of a filled lattice, over time.
 * `events_thin`: a fixed number `N` of nodes has `N n` events in `n` ticks. The spacetime between them grows as `n⁴`. So the events for each unit of it go to zero. **The volume here does not count events.** It counts addresses, which are possible events.
-* It does not contradict the premise, if that is read for addresses: the measure of `Relative` is one for each cell at all times (`TwoAccounts.relative_is_still`). It contradicts it if "event" means one that takes place.
-* A factor other than one in `Growth` asks for more: the number of addresses in a cell would change. E8 does not change. So `Growth` needs a premise beyond the differences of E8 nodes.
+* It does not contradict the premise, if that is read for addresses: the measure of `Relative` is one for each cell at all times (`PMCosmology.TwoAccounts.relative_is_still`). It contradicts it if "event" means one that takes place.
+* A factor other than one in `PMCosmology.Growth` asks for more: the number of addresses in a cell would change. E8 does not change. So `PMCosmology.Growth` needs a premise beyond the differences of E8 nodes.
 
 So growing distance and volume need no more nodes.
 -/

@@ -36,7 +36,7 @@ import PersistenceMechanics.PillarNecessity
 * The six pillars (`PillarNecessity.Persists`) ask that a record stays within a bound. `record_fails`: with the price number as the record the straight coin fails for each bound. **So a world that has to persist as a record does not use it.**
 * Which of a mean, a moment or each history is the record is not said in PM. `PersistenceMechanics.RecordBounds` has the list and how the entries hang together, and `PortRecord` applies it.
 
-**6. It is no push.** An even flux is no slope of a number at the places (`FluxParts.not_a_slope`), light does not see it (`FluxParts.light_blind`), and its price is a phase that all states with the same totals share (`FluxParts.price_shift`). A charge sees it (`PortRecord.charged_clock`). What it says of the growth of the whole is in `E8Transitions.WaysToGrow`.
+**6. It is no push.** An even flux is no slope of a number at the places (`FluxParts.not_a_slope`), light does not see it (`FluxParts.light_blind`), and its price is a phase that all states with the same totals share (`FluxParts.price_shift`). A charge sees it (`PortRecord.charged_clock`). What it says of the growth of the whole is in `PMCosmology.WaysToGrow`.
 
 **Premises.** Those of `E8Action.PortRegister` and `E8Action.WholeRate`. One charge moves.
 -/

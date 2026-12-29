@@ -33,7 +33,7 @@ A seed prefers no direction (`Seed.keeps_direction`). Closure asks for an update
 | Way | What it takes |
 | --- | --- |
 | All six at once, with equal amplitudes | A coherent opening. `CoherentPreparation` has a gate for two cells. An opening to four addresses is not there |
-| A reference that is not symmetric | It has to tell six frames apart. `Alike.alike_stays`: a symmetric background does not get one later |
+| A reference that is not symmetric | It has to tell six frames apart. `PMCosmology.Alike.alike_stays`: a symmetric background does not get one later |
 | Read the frames as one, without the label | In space all six are one picture (`one_picture`). But the label is a difference of E8 (`Still.label`): it costs one minimum and changes the sector key. To forget it merges six states |
 | A seed that has the label in it | Cost `20`. The one bit, `+` or `-`, is in the seed |
 

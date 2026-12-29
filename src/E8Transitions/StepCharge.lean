@@ -27,7 +27,7 @@ its own ticks by `1` and the others by `0`. `hop_from_kinds`: `hop` is `3` times
 * `blind`: for a word of spacetime ticks it is `4` for each tick, at rest and at every speed. So it does not read the motion of a record.
 * `same_motion`: two ticks can have the same step in space, one with no internal part and one with one. So motion does not fix the internal part.
 * `split_cost`: the cost of a tick is its square in space and a rest. That is the theorem of Pythagoras for the norm `2`. It gives the rest no clock.
-* `grows`, `pairs_cancel`: along a path it grows in proportion to the ticks, as the missing ledger of `TwoAccounts` must. But the states are differences, and
+* `grows`, `pairs_cancel`: along a path it grows in proportion to the ticks, as the missing ledger of `PMCosmology.TwoAccounts` must. But the states are differences, and
   over all differences of a collection it adds up to zero, as every address does. Only a zero of the address, given from outside, makes it a total. It has also no price.
 -/
 

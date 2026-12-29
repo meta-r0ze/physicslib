@@ -20,7 +20,7 @@ import PersistenceMechanics.Distinguishability
 
 **2. A closed world can grow and not spread** (`straight_grows`). Let a charge go straight on in a closed world. Each lap takes one unit off each link of its ring. `straightWorld`: this rule obeys the three requirements of PM: each budget holds finitely many states, nothing merges, each state is reached. `straight_law`: Gauss is exact. **The cost goes past each bound, with finitely many places.** This is the second form of `PersistenceMechanics.Growth.repeat_or_grow`.
 * `net_go`, `net_loop`: the sum of the units along an axis changes only by hops. The squares do not change it. So the price of the squares can not bring it back.
-* `no_finite_code`: no finite set of contents holds this history. So a list of the ways to grow that asks for finitely many contents at an address does not cover it (`E8Transitions.WaysToGrow`).
+* `no_finite_code`: no finite set of contents holds this history. So a list of the ways to grow that asks for finitely many contents at an address does not cover it (`PMCosmology.WaysToGrow`).
 * `range_leaks`: this is not special to the straight coin. For each coin, and with any phases of a price, no range of the numbers with one top for all links is kept by the joint step. (Two states of the bounce are closed, `PortPrice.bounce_range`.)
 * `governor_reads_norm`: the amplitude has the norm one all the time, and its numbers grow by one in each tick. So a Governor that is read as the norm does not bound the links. `ShortestWave.all_held` and `squares_held` are for the field alone and say nothing here.
 

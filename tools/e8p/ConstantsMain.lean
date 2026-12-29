@@ -3,7 +3,7 @@ import E8PConstants.PMAtoms.Periodic
 import E8PConstants.PMAtoms.Nuclear
 import E8PConstants.PMAtoms.Certified
 import E8PConstants.PMAtoms.Shells
-import E8PConstants.E8Transitions.Growth
+import E8PConstants.PMCosmology.Growth
 import E8PConstants.Summary
 import ParticleAction.Values
 import ParticleConstants.Values

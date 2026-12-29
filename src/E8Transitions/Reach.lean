@@ -13,7 +13,7 @@ Let one hop of the total change a place by one at most, along some direction (`N
 * `edge`: so past the edge `n ≥ e² · 2 B t` it is at most `e^{−n}`, and less with each place. **The spread has a top speed again**, up to an amplitude that falls off faster than any number for each place.
 * `silent_near`: a silent hop on E8 changes each of the three numbers of a place by one hop at most, and the common tick by none.
 
-**So the top on the spread of the distances stays** (`Ceiling.births_no_faster`, `WaysToGrow.reach`): in proportion to time. With silent hops the speed is set by the price of a hop and not by the count of ticks, and the edge is not sharp.
+**So the top on the spread of the distances stays** (`PMCosmology.Ceiling.births_no_faster`, `PMCosmology.WaysToGrow.reach`): in proportion to time. With silent hops the speed is set by the price of a hop and not by the count of ticks, and the edge is not sharp.
 
 The addresses are finitely many here, and the bound does not depend on how many.
 -/
