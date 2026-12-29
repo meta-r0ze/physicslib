@@ -43,6 +43,7 @@ import E8Transitions.Observer
 import E8Transitions.Ceiling
 import E8Transitions.Horizon
 import E8Transitions.EvenSky
+import E8Transitions.OneShare
 import E8Transitions.Flow
 import E8Transitions.OneLaw
 import E8Transitions.Pull

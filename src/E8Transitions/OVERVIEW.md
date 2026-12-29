@@ -276,6 +276,7 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Rest needs one site, a hop two. So a clock slows by `f`, what moves slows by `f²`, and a hop is `1/f` long in own units | On the premise above | `LoadedHop.all_free`, `rest_needs`, `hop_needs`, `loaded_is`, `clock_slows` |
 | This is the one alike stretch that bends light as measured. No direction is needed | Follows | `LoadedHop.two_ends`, `CellReadings.bend_one_iff` |
 | **Light on loaded links slows as a hop does**, so it goes by the same metric. This asks that one site holds the number of a link. With none light breaks up, and with two or more charges shed it | On the premise above, in the limit of light matter, if charges and light are to last | `LoadedHop.one_owner`, `loaded_whole`, `no_owner`, `two_owners` |
+| **The links follow the hop, and not the count of sites.** With the count (`f` for the number, `f³` for the flux) light has the right speed, but the pull `α` is `α/f` at a loaded place, and light is sent back where the load changes. Both are right exactly if the two have `f²` each. Measured: the count of sites asks for a change of `α` with the depth of the size `1`, and clocks allow about `10⁻⁸` | Follows, from light that lasts and one `α`. Or from light that passes a load with no loss, and its speed | `OneShare.links_follow`, `site_count`, `no_echo` |
 | Shares of many loads multiply. So the depth `φ = −log f` adds up, and a site never gets full | On the premise that far loads do not depend on each other | `ShareLaw.free_of_all`, `depth_adds`, `never_full`, `ledger_overflows` |
 | **The field law at a site**: the sum of the differences of `φ` to the neighbours is the load there | Follows from the sum, alike hops, and that an even depth is no difference | `ShareLaw.rule_forced` |
 | At first order it is the law of small ripples, found in another way | Settled | `ShareLaw.ripple_iff` |
@@ -466,6 +467,30 @@ These premises carry the growth of the distances, and each is in SCOPE:
 * **So the claim "nothing pushes an even sky" was too wide.** It holds for fields at rest, for motion, and for a tick that counts lines.
 * **This is no prediction of the push.** Its amount is a part of the start, as the amount of matter is. And the count is not derived: two readings of this library differ on it. `CountedEvents` was chosen for gravity near a mass, and `LoadedHop` for the bend of light. The sky was used for neither, and it is a test between them.
 * **The weak point** (`EvenSky.lasts`, `far_enough`). If light goes at the free share of a site, the stretch is below `5.2` in all time. The measured distances need `3.33`, and then a site has `6` of its `688` services left at most today. Light that is older than `5.2` is seen, and this law does not explain it.
+
+**The even stretch as one number** (`OneShare`). Let the free share `f` fall alike at all places. No node moves, and no place is added. Records shrink against a hop.
+
+| What is seen | Result | Theorem |
+| --- | --- | --- |
+| Old light | Red by `f(then)/f(now)` | `OneShare.red` |
+| Atoms, and all rulers of matter | Shrink alike, so nothing shows here | `shrinks` |
+| `α` | Stays, if the links follow the hop. With the count of sites it does not | `links_follow`, `site_count` |
+| Gravity | Stays, if a load counts with its bill for each tick against all services | `pull_stays` |
+| The rate of the stretch | The wait `1/f` that one tick adds at each site | `own_rate` |
+| **A steady push, `Λ`** | **Each tick adds the same small wait** | `steady_iff`, `steady_wait` |
+
+It is another set of names for an even stretch, so the sky does not tell it from `EvenSky`. It turns the question into one for E8: what adds the same wait to each site in each tick? With the bill of lines the added wait fades (`lines_fade`).
+
+**What others have guessed, against the rules of E8:**
+
+| Guess | On E8 | Why |
+| --- | --- | --- |
+| Atoms shrink, and masses grow (Wetterich) | **Holds**, on the two conditions above | `OneShare` |
+| `Λ` wanders by one over the root of the volume (causal sets) | **Does not hold** | It needs a count of events that scatters. A lattice has a fixed count in each region. What is left of the bill is kept (`EvenSky.bill_kept`), so it does not wander |
+| The gap between the count on a surface and in the bulk drives the growth (Padmanabhan) | **Adds nothing** | It is the usual law in other words, with `Λ` put in. A site of E8 has its own capacity, so the native count is that of the volume |
+| Distance is minus the logarithm of shared information (Cao, Carroll, Michalakis) | **In part**, by number | In the full lower waves of matter it grows along a line far beyond the size of a record, so it is a ruler of matter. For light records it goes as the logarithm of the distance |
+| Clocks in voids and in walls run apart (timescape) | **Not tested** | A load at rest gives depths of `10⁻⁶` to `10⁻³`, far too small. It would need the share to fall at different rates in different places |
+| Even coasting (`R_h = ct`) | **It is what E8 gives with the count of lines** | `EvenSky.line_count` with no matter. The measured ruler is against it |
 
 **What was tried before this, on the account that things move apart.** That light follows the metric of own clocks is no longer a free reading (`LoadedHop`), and the field law at a site gives no push (`ShareLaw`). The depth of the whole sky is not small, and there the law of shares lets it speed up for a time (`EvenDepth`). This was tried too (`tools/share_sky.py`): the best is `1419` for the supernovae, and the ruler with one length is missed by more than in an empty sky. **May the ruler change?** Not on this account: nodes that keep their steps carry it, so its share of the sky stays (`Ruler.scaled`). The data would ask for a ruler that keeps its length within `3 %` up to the shift `0.9` and is `27 %` longer at `2.3`. In the standard model they ask for one length, within `2 %`. **May the nodes start at more than one place?** Not in an even sky whose nodes keep their steps (`OnePlace.even_is_one_law`, `one_place`). **Is it the bend of space?** No. Flat slices with the same growth give `1491` for the supernovae and `194` for the ruler, and no part of the bend fits both. So more work on the start, on the matter or on the ruler does not help this account. What is left is in the [TODO](TODO.md#distances).
 
