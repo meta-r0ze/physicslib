@@ -1,4 +1,4 @@
-import E8Transitions.LoadedLight
+import PMCosmology.LoadedLight
 
 /-!
 # A ruler in the sky
@@ -18,7 +18,8 @@ Many pairs in the sky have one same distance `L`. It is seen in two ways: across
 -/
 
 noncomputable section
-namespace E8Transitions.Ruler
+namespace PMCosmology.Ruler
+open E8Transitions
 open Real
 
 /-- **All lengths grow by one factor.** -/
@@ -96,4 +97,4 @@ theorem matter_raises {a b : ℝ} (hb : 0 < b) (ab : b < a) (near : sinh a / sin
     rw [sub_mul, this, f1, f2]; ring
   exact sub_nonneg.1 (nonneg_of_mul_nonneg_left (m ▸ g) (by positivity))
 
-end E8Transitions.Ruler
+end PMCosmology.Ruler

@@ -12,7 +12,7 @@ Two numbers without a unit describe the growth of a length `a` at the time `t`: 
 
 **What an observer reads.** He has a shift `K = 1 + z` and a distance by echo, as a part of his own time. The rate is the shift over the distance, for small shifts.
 * `either_clock`: **the first number is `1` for both clocks of `Redshift`**, own time (`echo_law`) and tick counts (`tick_law`). So it does not need to be known what a record counts.
-* `second_differs`: at the next order the two clocks differ, `3/2` against `1`. So the second number does need it. It also needs a law of brightness (`Brightness`, and `LoadedLight` with matter on the way).
+* `second_differs`: at the next order the two clocks differ, `3/2` against `1`. So the second number does need it. It also needs a law of brightness (`PMCosmology.Brightness`, and `PMCosmology.LoadedLight` with matter on the way).
 
 **Units.** `units`: neither number changes if the clock runs at another constant rate. So only a clock that drifts against the nodes would change them.
 
@@ -23,7 +23,7 @@ Two numbers without a unit describe the growth of a length `a` at the time `t`: 
 | Messages come later, and each carries less | `1` | `2` | `1` |
 | The same, and the emitter sends evenly as it sees it itself | `2` | `0` | `−1` |
 
-So the number that is read depends on the clock and on how a source shines, by whole steps. It is the slowing of the length only for own time with `p = 2`. `Brightness` gives the second row, and `LinkShift.reads` finds the same `0`, up to terms of the order `μ²`, from the law of the links and of matter.
+So the number that is read depends on the clock and on how a source shines, by whole steps. It is the slowing of the length only for own time with `p = 2`. `PMCosmology.Brightness` gives the second row, and `LinkShift.reads` finds the same `0`, up to terms of the order `μ²`, from the law of the links and of matter.
 
 | Premise | For the rate times the age | For the slowing |
 | --- | --- | --- |

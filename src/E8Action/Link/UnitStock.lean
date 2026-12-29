@@ -1,5 +1,5 @@
-import E8Action.FiniteLink
-import E8Action.PortRegister
+import E8Action.Link.FiniteLink
+import E8Action.Link.PortRegister
 import E8Action.StateIdentification
 import Mathlib.Algebra.Polynomial.BigOperators
 

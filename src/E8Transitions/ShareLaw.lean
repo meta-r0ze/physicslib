@@ -16,7 +16,7 @@ import PersistenceMechanics.HazardForm
 
 **It is the law of small ripples.** `ripple_iff`: slow the clocks by `a φ` and stretch space by `c φ`. Without a load there the law of `E8Action.LinearGravity` holds exactly if `a = c`. One end and two ends give just that. So two roads that do not use each other meet: costs that see no names, and sites that have to be free.
 
-**A load at rest gives no push.** `depth_top`: a site with one service left has the depth `log 688` at most. `no_push`: so an even push of the depth is zero, as for `K` (`Horizon.no_even_push`). `still_pulls`: a thing that falls is pulled in at each depth, and by no more than the inverse square. This is for loads at rest. An even sky of loads that move is `EvenDepth`, and there the growth can speed up for a time.
+**A load at rest gives no push.** `depth_top`: a site with one service left has the depth `log 688` at most. `no_push`: so an even push of the depth is zero, as for `K` (`Horizon.no_even_push`). `still_pulls`: a thing that falls is pulled in at each depth, and by no more than the inverse square. This is for loads at rest.
 
 **Where the two roads part.** `parts_at_second`: for the exact round solution of General Relativity, with space stretched alike in all directions, clock times length is `1 − φ²/4`, and two ends give `1`. So in a strong field the count of `E8Action.CountedEvents` and this rule are two laws. The bill of clock and length, each free, gives the first one (`ClockAndLength.product`, `round`). This rule is that bill with `N b = 1` put in by hand (`tied`). At the sun `φ²/4` is `10⁻¹²`. This law has no place where light stops.
 

@@ -1,4 +1,4 @@
-import E8Action.SlotMoves
+import E8Action.Link.SlotMoves
 import PersistenceMechanics.KeptMove
 import Mathlib.Algebra.BigOperators.Finsupp.Basic
 import Mathlib.Dynamics.PeriodicPts.Defs

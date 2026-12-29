@@ -1,5 +1,5 @@
 import E8Action.ForwardStep
-import E8Action.LinkRate
+import E8Action.Link.LinkRate
 import E8Action.ResponseLaw
 
 /-!

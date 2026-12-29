@@ -1,4 +1,4 @@
-import E8Action.FieldMoves
+import E8Action.Link.FieldMoves
 import E8Action.Machine.RegisterExchange
 import E8Action.ClockAlignment
 import E8Substrate.Splitting

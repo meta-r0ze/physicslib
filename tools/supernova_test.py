@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Test the growth of E8 with the measured brightness of supernovae and with the measured ruler of the galaxies, without a fitted q0.
 
-E8Transitions.LoadedLight: with matter that only pulls, the size distance D is a curve over y = (1 - (1+z)^-2) / 2 that does not bend up
+PMCosmology.LoadedLight: with matter that only pulls, the size distance D is a curve over y = (1 - (1+z)^-2) / 2 that does not bend up
 as long as it grows (never_up), and once it has stopped to grow it does not grow again (falls_after). Past that place it may bend in any way.
 So the best curve of this kind is found and compared with the standard model (flat, with a constant push, one free number).
 The brightness of a source and the length of the ruler are free.
-In the last test the ruler is compared along and across at each shift, so its length drops out (E8Transitions.Ruler).
+In the last test the ruler is compared along and across at each shift, so its length drops out (PMCosmology.Ruler).
 
 The best curve is the best of all, and not of a sample. Only the values at the measured shifts count, so a knot at each of them is enough.
 In log D the misfit is a convex square and the allowed values are a convex set, for each place of the top. So a point that fulfils the

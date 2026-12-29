@@ -1,6 +1,4 @@
 import E8Transitions.Spread
-import E8Transitions.TwoAccounts
-import E8Transitions.Birth
 
 /-!
 # Volume between a few nodes

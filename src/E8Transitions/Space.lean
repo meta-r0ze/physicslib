@@ -1,4 +1,4 @@
-import E8Transitions.Meeting
+import E8Transitions.Relative
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!

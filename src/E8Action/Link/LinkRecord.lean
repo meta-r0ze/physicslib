@@ -1,4 +1,4 @@
-import E8Action.LinkRate
+import E8Action.Link.LinkRate
 
 /-!
 # The six pillars of a link
@@ -14,7 +14,7 @@ A link sends a message from one node to the next. So its pillars are those of a 
 | Toll | Overhead | A price for each use | Supplied: `g` |
 | Margin | Link margin | Two messages differ by a least amount | **Missing.** Two rates can be as near as you like |
 
-**This table is for a phase and a rate that are real numbers. `WholeRate` has the table with all six:** the partner of the phase is a whole number of units, so the three gaps are closed there.
+**This table is for a phase and a rate that are real numbers. `LinkPillars` has the table for the link of the pulse, and it is the one to read first. In `WholeRate` the three gaps are closed for the older step:** the partner of the phase is a whole number of units.
 
 **Capacity, Map and Margin are one gap here: the link has no codebook.** E8 has one to offer: messages are whole steps of the lattice, two of them differ by at least one minimum, and a finite cost allows a finite number.
 

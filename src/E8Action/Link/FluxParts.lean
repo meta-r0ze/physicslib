@@ -1,5 +1,5 @@
-import E8Action.ShortestWave
-import E8Action.PortCoin
+import E8Action.Link.ShortestWave
+import E8Action.Link.PortCoin
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 

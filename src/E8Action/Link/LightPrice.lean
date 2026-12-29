@@ -1,4 +1,4 @@
-import E8Action.TickLight
+import E8Action.Link.TickLight
 import E8Action.SoftRegion
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
 

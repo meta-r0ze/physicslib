@@ -1,5 +1,5 @@
-import E8Action.PortCoin
-import E8Action.PortRegister
+import E8Action.Link.PortCoin
+import E8Action.Link.PortRegister
 import PersistenceMechanics.Growth
 import PersistenceMechanics.Distinguishability
 

@@ -1,5 +1,4 @@
 import E8Transitions.Pull
-import E8Transitions.Ceiling
 
 /-!
 # Who are the neighbours of nodes that move apart?

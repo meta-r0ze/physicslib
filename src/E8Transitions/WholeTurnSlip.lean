@@ -1,6 +1,6 @@
 import E8Transitions.FullTurn
 import E8Action.Circulation
-import E8Action.PulseBalance
+import E8Action.Link.PulseBalance
 import PersistenceMechanics.Requirements
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 

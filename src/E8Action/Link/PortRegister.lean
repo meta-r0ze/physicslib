@@ -1,4 +1,4 @@
-import E8Action.JointStep
+import E8Action.Link.JointStep
 import E8Action.Machine.CarrierEvents
 import PersistenceMechanics.ReversibleEncoding
 import PersistenceMechanics.Requirements

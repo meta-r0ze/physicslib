@@ -1,4 +1,4 @@
-import E8Transitions.LoadCurve
+import PMCosmology.LoadCurve
 import E8PConstants.Format
 import E8PConstants.Experimental
 import Mathlib.Analysis.Complex.ExponentialBounds
@@ -6,12 +6,12 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 /-!
 # `--growth`: the growth law beside the measured numbers
 
-`E8Transitions.LoadCurve.one_curve`: for each load the slowing and the rate times the age lie on one curve, `slowingOf u` and `ageOf u`. The share of curvature is one less twice the slowing (`curved_share`). Nothing here is a separate model. This file takes the points `u = sinh (n log 2 / 2)`,
+`PMCosmology.LoadCurve.one_curve`: for each load the slowing and the rate times the age lie on one curve, `slowingOf u` and `ageOf u`. The share of curvature is one less twice the slowing (`curved_share`). Nothing here is a separate model. This file takes the points `u = sinh (n log 2 / 2)`,
 where the curve is a fraction and `log 2`, and prints them with certified bounds (`point_certified`). The measured numbers are those of the rows `hubble_age` and `deceleration_q0`.
 -/
 
 namespace E8PConstants.Growth
-open E8Transitions.LoadCurve
+open PMCosmology.LoadCurve
 
 /-- The slowing at the point `n`. -/
 def slowingQ (n : ℕ) : ℚ := 2 / (2 ^ n + (2 ^ n)⁻¹ + 2)
@@ -73,7 +73,7 @@ def growthTable : List String :=
   let line (r : ExpRef) (lo hi : Rat) (p : String) :=
     s!"  {padR (ratDecimal r.value 4 ++ " ± " ++ ratDecimal r.uncertainty 4) 20}{padR (outside r lo hi) 14}{padR p 24}{r.citation}"
   let mid (n : ℕ) : Rat := ageQ n logLow
-  ["Growth on E8 (E8Transitions.LoadCurve): things part from one place, and a load slows them.",
+  ["Growth on E8 (PMCosmology.LoadCurve): things part from one place, and a load slows them.",
    "basis = Cosmology (SCOPE.md#cosmology). The amount of matter is not an input: it drops out (one_curve).",
    "The curve has no free number. Shown as context and not scored.", "",
    "The curve (point_certified; the ends are the limits of no load and of all load, OneLaw.age_between, slowing_between)",

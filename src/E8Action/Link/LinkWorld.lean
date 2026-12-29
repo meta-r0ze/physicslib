@@ -1,5 +1,5 @@
-import E8Action.FieldMoves
-import E8Action.OnePulse
+import E8Action.Link.FieldMoves
+import E8Action.Link.OnePulse
 
 /-!
 # Charges and links in one pulse

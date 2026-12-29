@@ -1,11 +1,11 @@
 import E8Transitions.Observer
-import E8Action.LightPrice
+import E8Action.Link.LightPrice
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
 /-!
 # The shift of real light from a real record
 
-`Redshift` and `Brightness` took one law for light and the record as a premise. Both laws are now known: light is the wave of the links at a price `g` (`E8Action.TickLight`), and matter with the rest phase `μ` is the wave of `ForwardStep.pair`. So the shift can be computed, with no field equation put in.
+`Redshift` and `PMCosmology.Brightness` took one law for light and the record as a premise. Both laws are now known: light is the wave of the links at a price `g` (`E8Action.TickLight`), and matter with the rest phase `μ` is the wave of `ForwardStep.pair`. So the shift can be computed, with no field equation put in.
 
 Let `n` be any direction in space and `t` the momentum along it. `pace` is the slope of the phase, the speed in hops for each tick.
 * `ray_is_light`, `light_speed`: **long waves of light go `√g` of a hop for each tick, in every direction.** This is the unit of speed: `part` is the speed of the record as a part of it. `light_pace`: at `g = 1/3` it is `1/√3`, and light is the wave of matter with no rest phase.
@@ -29,7 +29,7 @@ Let `n` be any direction in space and `t` the momentum along it. `pace` is the s
 
 **So "it never looks as if it speeds up" holds at the end `1/3` and not in the window.** The size stays small: with one event for each refresh, `μ = ν = 1/43`, `q₀` is between `−0.0004` and `0.0002`. **The law of light does not make a sky with no push look as if it speeds up by more than this.**
 
-**Premises:** those of `TickLight` and `ForwardStep.pair`, for free waves of both. A spectral line follows the phase of its record at its place. Nodes start at one place and keep their steps, with no load. The dimming by `K²` is that of `Brightness`, which uses a source with no preferred direction at rest. No value of `g`, `μ` or `ν` is chosen here.
+**Premises:** those of `TickLight` and `ForwardStep.pair`, for free waves of both. A spectral line follows the phase of its record at its place. Nodes start at one place and keep their steps, with no load. The dimming by `K²` is that of `PMCosmology.Brightness`, which uses a source with no preferred direction at rest. No value of `g`, `μ` or `ν` is chosen here.
 -/
 
 noncomputable section

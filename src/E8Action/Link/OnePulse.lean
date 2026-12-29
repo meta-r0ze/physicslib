@@ -1,4 +1,4 @@
-import E8Action.PulseBalance
+import E8Action.Link.PulseBalance
 import E8Action.Circulation
 import PersistenceMechanics.KeptMove
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential

@@ -1,5 +1,5 @@
-import E8Transitions.Brightness
-import E8Transitions.LoadCurve
+import PMCosmology.Brightness
+import PMCosmology.LoadCurve
 
 /-!
 # How bright a far light looks, with matter on the way
@@ -31,7 +31,8 @@ import E8Transitions.LoadCurve
 
 noncomputable section
 open Set
-namespace E8Transitions.LoadedLight
+namespace PMCosmology.LoadedLight
+open E8Transitions
 open Differences
 
 /-- A function with a slope that is not negative on the range does not fall there. -/
@@ -311,4 +312,4 @@ theorem dust_pulled {a : ℝ} (hN : 0 < N) (ha : 0 < a) : ∃ S K V D D₁, Pull
   have := Real.cosh_pos a
   simp only [u0]; positivity
 
-end E8Transitions.LoadedLight
+end PMCosmology.LoadedLight

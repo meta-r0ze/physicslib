@@ -29,7 +29,8 @@ import Mathlib.Analysis.SpecialFunctions.Arsinh
 
 noncomputable section
 open Filter Topology
-namespace E8Transitions.LoadCurve
+namespace PMCosmology.LoadCurve
+open E8Transitions
 open OneLaw PersistenceMechanics.Requirements
 
 /-- **Each number of nodes is a world.** Each node keeps its step on a closed lattice. -/
@@ -374,4 +375,4 @@ theorem ends {x v : ℝ → ℝ} {N E t₀ : ℝ} (h : Falls x v N 0 t₀) (hN :
   have p := h.pos (T + x T) (by linarith [h.pos T (one.trans_le T1)])
   linarith
 
-end E8Transitions.LoadCurve
+end PMCosmology.LoadCurve

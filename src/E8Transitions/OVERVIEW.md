@@ -150,6 +150,8 @@ For light this adds up. A wave of matter that is taken takes no more, so full ne
 
 # Part 2. Distances
 
+This part is not needed for the chain. It is **parked** until the libraries of PM on E8 are done. It began with a smooth sky and not with a record and its priced acts, and each result here rests on premises. What an observer sees is in [PMCosmology](../PMCosmology/OVERVIEW.md).
+
 How far things are apart says nothing on how many they are, and the other way round. More records need more room, and the update makes none.
 
 ## Two accounts of growth
@@ -161,11 +163,11 @@ Most of this library belongs to one of two accounts. They are two systems (`TwoA
 | What grows | The distance between nodes | The size `a` of a cell, for nodes that keep their places |
 | Rests on | Steps that differ, and a kept sum | Volume counts events. This is the premise of the gravity law in `E8Action.CountedEvents` |
 | Law | `a` in proportion to time | `3H² = ρ + Λ` |
-| Modules | `Relative`, `Space`, `Spread`, `Quadratic`, `Volume`, `Observer`, `Flow`, `Ceiling` | `Growth`, `Continuity`, `Waves`, `Shares`, `Region`, `Smallest`, `Fill`, `Differences` |
+| Modules | `Relative`, `Space`, `Spread`, `Quadratic`, `Volume`, `Observer`, `Flow`, `Ceiling` | `Growth`, `Continuity`, `Waves`, `PMCosmology.Shares`, `Region`, `Smallest`, `Fill`, `Differences` |
 | `Λ` | Has no place | Zero, or the mean load of a closed lattice. Neither pushes (`Horizon.no_even_push`, `Neighbours.never_pushes`) |
 | Weak point | It has no load, so nothing pulls | E8 does not supply the sites that it counts. With a kept load nothing stretches, and a stretch has the top `5.2` if each refresh keeps a free service (`Fill.kept_share`, `stretch_has_top`), which a share that is a chance does not ask for (`FreeShare`) |
 
-**Why account A was taken, and why the reason does not hold.** Light goes a fixed part of a cell for each tick, and volume counts events. Then a cell keeps its length while its load is kept. To stretch, each site has to use more and more capacity, and a full refresh was said to end this at `5.2`, while the measured shifts go above `1000`. **But the free share is a chance and no count in one refresh** (`FreeShare`): already the depth at the sun is less than one service. So a refresh can be full, there is no such top, and **account B is open again**. The measured ruler and the supernovae are on its side ([Against the data](#against-the-data)). Its results hold for a factor `a` that is given.
+**Why account A was taken, and why the reason does not hold.** Light goes a fixed part of a cell for each tick, and volume counts events. Then a cell keeps its length while its load is kept. To stretch, each site has to use more and more capacity, and a full refresh was said to end this at `5.2`, while the measured shifts go above `1000`. **But the free share is a chance and no count in one refresh** (`FreeShare`): already the depth at the sun is less than one service. So a refresh can be full, there is no such top, and **account B is open again**. The measured ruler and the supernovae are on its side ([Against the data](../PMCosmology/OVERVIEW.md#against-the-data)). Its results hold for a factor `a` that is given.
 
 **One law holds both.** If nodes pull each other as the inverse square, a length between them obeys `3H² = ρ + Λ + 3E/x²` (`OneLaw.one_law`). `E` is what is left of the steps after the pull, and it is kept (`energy_kept`).
 
@@ -235,14 +237,14 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Slow records with a place: packets of the moving record. Their width stays a small share of the distance | Settled, for the moving record | `ParticleSubstrate.Packet.slow_packet` |
 | Their clock is own time, to the order that is needed | On a premise: light is the wave without mass of the same Hamiltonian | `ParticleSubstrate.Packet.clock_slow`, `packet_shift` |
 | The law of tick counts | Ruled out for packets, on the same premise | `Redshift.tick_law` |
-| Brightness makes the distance look `K²` times as large, so `p = 2`. With no slowing an astronomer reads `q₀ = 0` | On the same premise, and a source that has no preferred direction at rest | `Brightness.weaker`, `spread_out`, `reads_zero` |
+| Brightness makes the distance look `K²` times as large, so `p = 2`. With no slowing an astronomer reads `q₀ = 0` | On the same premise, and a source that has no preferred direction at rest | `PMCosmology.Brightness.weaker`, `spread_out`, `reads_zero` |
 | Light on the links goes `√g` of a hop for each tick on long waves, in every direction | Settled, for each price `0 < g ≤ 1/3` | `LinkShift.ray_is_light`, `light_speed`; `light_pace` for `1/3` |
 | With the laws of light and matter an astronomer reads `q₀ = 3g tan μ/μ − 1`, with `μ` the rest phase of the record that sends. In the window of prices this is between `cos² ν · tan μ/μ − 1` and `tan μ/μ − 1`, with `ν` that of the lightest charge. Both signs occur if the two are the same. The size is of the order `μ²`, below `0.0004` at one event for each refresh. So the law of light does not hide a speeding up | On the premises of `TickLight` and `ForwardStep.pair`, for free waves of both. A step of matter with a field is open (`E8Action.JointStep`) | `LinkShift.reads`, `seen_range`, `seen_own`, `both_signs`, `heavy_never`, `seen_small`; `never_speeds` for `1/3` alone |
-| The distance from brightness is `(K² − 1)/2` of the age | On the same premises, with no load | `Brightness.curve` |
-| **Matter makes a far light look brighter and never fainter.** The distance from brightness is at most that of an empty sky | On the same premises. For a source before the first focal point. Proved for an even sky, and for lumps if they only bend rays together and the speed does not fall along the ray | `LoadedLight.not_fainter`, `focus`, `ray_pulled`, `of_focus` |
-| Such rays exist with no load and with each load. Each one ends: its length times the rate now is less than `1/2` | Settled | `LoadedLight.empty_ray`, `dust_ray`, `Pulled.short` |
-| The size distance over `(1 − K⁻²)/2` does not bend up as long as it grows, for each amount of matter. Once it has stopped to grow it does not grow again. This tests the growth with no fitted slowing | On the same premises | `LoadedLight.never_up`, `falls_after`; `tools/supernova_test.py` |
-| A ruler in the sky grows with it. Seen along and across, its length drops out, and the ratio is `(K² − 1)/2` with no load. Even matter raises it, up to `z = 4.8` | On the same premises, for even matter | `Ruler.scaled`, `length_drops_out`, `empty_ratio`, `matter_raises` |
+| The distance from brightness is `(K² − 1)/2` of the age | On the same premises, with no load | `PMCosmology.Brightness.curve` |
+| **Matter makes a far light look brighter and never fainter.** The distance from brightness is at most that of an empty sky | On the same premises. For a source before the first focal point. Proved for an even sky, and for lumps if they only bend rays together and the speed does not fall along the ray | `PMCosmology.LoadedLight.not_fainter`, `focus`, `ray_pulled`, `of_focus` |
+| Such rays exist with no load and with each load. Each one ends: its length times the rate now is less than `1/2` | Settled | `PMCosmology.LoadedLight.empty_ray`, `dust_ray`, `Pulled.short` |
+| The size distance over `(1 − K⁻²)/2` does not bend up as long as it grows, for each amount of matter. Once it has stopped to grow it does not grow again. This tests the growth with no fitted slowing | On the same premises | `PMCosmology.LoadedLight.never_up`, `falls_after`; `tools/supernova_test.py` |
+| A ruler in the sky grows with it. Seen along and across, its length drops out, and the ratio is `(K² − 1)/2` with no load. Even matter raises it, up to `z = 4.8` | On the same premises, for even matter | `PMCosmology.Ruler.scaled`, `length_drops_out`, `empty_ratio`, `matter_raises` |
 
 ### 5. How fast, and does it speed up? — On a premise
 
@@ -255,7 +257,7 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Trades at a distance make it speed up | Ruled out. They keep `K` | `Ceiling.trades_keep_rate`, `Flow.no_push` |
 | New nodes make it speed up for good | Ruled out. They start one step from an old one | `Ceiling.births_no_faster` |
 | With a load and `Λ = 0`, the slowing is between `0` and `1/2`, and it fades | On a premise: nodes pull as the inverse square | `OneLaw.slowing_between`, `slowing_fades` |
-| Then the rate times the age is between `2/3` and `1`, from one place | On the same premise. Such growths exist for each load with `E ≥ 0`, and for no load with `E < 0` | `OneLaw.age_between`; `LoadCurve.falls_open`, `falls_flat`, `ends` |
+| Then the rate times the age is between `2/3` and `1`, from one place | On the same premise. Such growths exist for each load with `E ≥ 0`, and for no load with `E < 0` | `OneLaw.age_between`; `PMCosmology.LoadCurve.falls_open`, `falls_flat`, `ends` |
 | The four corners of a seed keep their shape under this pull | On the same premise | `OneLaw.equal_pull`, `tetra` |
 | The cost of an arrangement pushes | Ruled out. A load is the capacity that a site uses in a tick, and this cost passes each capacity | `Pull.cost_overflows` |
 | A load pushes only with a pressure below `−ρ/3` | Settled for this law. Nothing here has it | `Pull.push_needs_tension` |
@@ -265,7 +267,7 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | The `43` ticks of a refresh do not spoil this. The momentum does not see them. A step with a kept bill reads no place in the refresh, so the phase is kept in full. If a rule did read it, the phase would be kept for changes of less than `6` events | Settled, for slow records | `KeptStep.no_slot`, `with_clock`, `kept_slot`, `kept_light` |
 | Records that turn into lighter ones push the sky | True, but the gain is at most `tan μ/μ` in all. It is `1.0002` at one event for each refresh | `KeptStep.parts_push`, `push_bound` |
 
-`e8p --growth` prints the curve beside the measured values. The rows are not scored. **It does not fit the data** ([Against the data](#against-the-data)). The premises are in SCOPE (Cosmology).
+`e8p --growth` prints the curve beside the measured values. The rows are not scored. **It does not fit the data** ([Against the data](../PMCosmology/OVERVIEW.md#against-the-data)). The premises are in SCOPE (Cosmology).
 
 ### 5b. What does a load do? — On a premise
 
@@ -281,7 +283,6 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | **The field law at a site**: the sum of the differences of `φ` to the neighbours is the load there | Follows from the sum, alike hops, and that an even depth is no difference | `ShareLaw.rule_forced` |
 | At first order it is the law of small ripples, found in another way | Settled | `ShareLaw.ripple_iff` |
 | **A load at rest gives no push** | Settled for this law | `ShareLaw.depth_top`, `no_push`, `still_pulls` |
-| An even sky of loads that move slows late, by the law of `OneLaw`. **While it is deep it speeds up** | On the premise that depths of moving loads add up too | `EvenDepth.speed_is`, `late`, `speeds_up_iff`, `starts_still` |
 | In a strong field it is not General Relativity. The two part by `φ²/4` | Settled. The bill of clock and length, both free, is on the side of General Relativity (`ClockAndLength.product`) | `ShareLaw.parts_at_second` |
 
 ### 6. How large is `Λ`? — On a premise
@@ -310,7 +311,7 @@ All of this rests on `Growth.expansion_law` or on a factor `a`. That is the case
 
 | Result | Theorem |
 | --- | --- |
-| Matter thins as `a⁻³`, light as `a⁻⁴`. The slowest wins | `Continuity.matter_continuity`, `Waves.light_density`, `Shares.slowest_wins`, `life` |
+| Matter thins as `a⁻³`, light as `a⁻⁴`. The slowest wins | `Continuity.matter_continuity`, `Waves.light_density`, `PMCosmology.Shares.slowest_wins`, `life` |
 | Lasting loss needs more sites, but only as the logarithm of time | `Region.decay_adds_sites`, `logarithmic_loss` |
 | Small differences grow with `a` in the matter era, and freeze after it | `Differences.difference_growth`, `grows_with_size`, `frozen` |
 | Flat slices, a load and a clock that never stops allow no smooth smallest size | `Smallest.no_turn`, `stopped_turn` |
@@ -399,9 +400,9 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | What is read at one address has finitely many values, so it has a top | `WaysToGrow.few_readings`, `reading_top` |
 | The common rest phase does not grow: it was never smaller, and it cannot drift | `RestScale.never_smaller`, `no_drift` |
 | New records of matter are paid with phase, so their number has a top | `KeptStep.few_records` |
-| Nothing fixes the amount of matter. It is a part of the start | `LoadCurve.any_load` |
-| **The two numbers of the growth lie on one curve, whatever the load is** | `LoadCurve.one_curve`, `curve_point`, `curve_falls`; `e8p --growth` |
-| The share of curvature is one less twice the slowing. A flat sky has the slowing `1/2` and the rate times the age `2/3` | `LoadCurve.curved_share`, `flat_iff`, `flat_age` |
+| Nothing fixes the amount of matter. It is a part of the start | `PMCosmology.LoadCurve.any_load` |
+| **The two numbers of the growth lie on one curve, whatever the load is** | `PMCosmology.LoadCurve.one_curve`, `curve_point`, `curve_falls`; `e8p --growth` |
+| The share of curvature is one less twice the slowing. A flat sky has the slowing `1/2` and the rate times the age `2/3` | `PMCosmology.LoadCurve.curved_share`, `flat_iff`, `flat_age` |
 | Heavy records that turn into lighter ones speed the spread up once and not for good | `KeptStep.only_once` |
 | The spread has three directions in space and three that space does not see | `WaysToGrow.hidden_iff`, `hidden_reached`, `ticks_hidden` |
 | A record that keeps its generation at each tick can take only the six hops and the stay. The other 15 ticks change it. No known step mixes hops and stays, so no such record spreads in the hidden directions | `WaysToGrow.label_ticks`, `one_hidden`; `E8Action.StayStep.one_sector_no_stay`, `addressed_iff` |
@@ -416,11 +417,11 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | Totals: nodes, volume, cost, history | Yes, only with the spread | A power of the time | The top is closed (`WaysToGrow.totals`). New matter comes in pairs, by the hop on a link (`PairBirth`), and is paid with phase, so its number has a top (`KeptStep.few_records`) |
 | What is read at one address: load, length of a cell, rest phase | For a time | A fixed ratio (`WaysToGrow.reading_top`) | Closed for the length of a cell if each refresh keeps a free service (`Fill.stretch_has_top`), open for a mean over many (`FreeShare`), and closed for the common rest phase (`RestScale.never_smaller`, `no_drift`) |
 | The cost at one address, if its contents have no top | Yes, in a model of a charge on links with no top (`E8Action.PortWorld`) | A top on that cost | Conditional. It is no stretch and no push, so it does not enter the growth below. The open part is in the [E8Action TODO](../E8Action/TODO.md) |
-| How fast the spread goes | It can fall, or rise once | One hop for each tick | A load slows it, by `1/2` at most (`OneLaw.slowing_between`). Events leave it, or speed it up once (`KeptStep.same_kinds`, `only_once`). The amount is a part of the start (`LoadCurve.any_load`) |
+| How fast the spread goes | It can fall, or rise once | One hop for each tick | A load slows it, by `1/2` at most (`OneLaw.slowing_between`). Events leave it, or speed it up once (`KeptStep.same_kinds`, `only_once`). The amount is a part of the start (`PMCosmology.LoadCurve.any_load`) |
 
 **Forced or allowed?** Allowed. A small world that comes back obeys PM (`ClosedStart.small_world`).
 
-**So the answer, for records that move:** E8 grows in one way without end. Things part in space in proportion to time, and a load slows this. The rate times the age is between `2/3` and `1` and the slowing between `0` and `1/2`, for each load (`OneLaw.age_between`, `slowing_between`). The two lie on one curve with no free number (`LoadCurve.one_curve`). This is the prediction of this account. If a tick counts volume, an even stretch is a second way, and it can push (`EvenSky`).
+**So the answer, for records that move:** E8 grows in one way without end. Things part in space in proportion to time, and a load slows this. The rate times the age is between `2/3` and `1` and the slowing between `0` and `1/2`, for each load (`OneLaw.age_between`, `slowing_between`). The two lie on one curve with no free number (`PMCosmology.LoadCurve.one_curve`). This is the prediction of this account. If a tick counts volume, an even stretch is a second way, and it can push (`EvenSky`).
 
 ## What the answer rests on
 
@@ -432,41 +433,9 @@ These premises carry the growth of the distances, and each is in SCOPE:
 4. **What parted does not meet again.** Proved for a pair that moves on open E8 (`OpenRoom.parts`). In a finite closed world it comes back (`SilentReturn.returns`).
 5. **The field law holds at each site, with one `Λ` for all, and a site has a finite capacity.** Then no field at rest pushes (`Horizon.no_even_push`), and the slowing is not below zero. An even stretch in time is not covered by this (`EvenSky`). A field that changes with time does not change this (`MovingPull.load_now`, for small ripples). A push of the rate `h` would need a site where the law fails within `1/h` of each place (`Horizon.push_radius`). This is the premise that the supernovae test. `ShareLaw` derives this law for loads at rest, for the depth `−log f`, and it gives no push either.
 
-## Against the data
+## What a load does to a site
 
-**The growth does not fit.** There are two kinds of test.
-
-*Numbers that others fitted, with models that have dark energy* (`e8p --growth`). The slowing of the supernovae is below the range by `21` of its errors. This is an error of a fit with another model, and not a test of E8. A sky as flat as measured asks for the rate times the age `2/3` (`LoadCurve.flat_age`), and the measured value is near `0.95`.
-
-*The measured distances themselves* (`tools/supernova_test.py`). A lower number is a better fit.
-
-| | Supernovae, 1580 | Ruler of the galaxies, 13 | The same with no length, 6 |
-| --- | --- | --- | --- |
-| Standard model, one free number | `1386` | `11` | `6` |
-| E8, empty sky | `1435` | `585` | `135` |
-| E8, even matter, best amount | `1435`, with no matter | `232`, with `0.20` | `135`, with no matter |
-| E8, best of every sky in which matter only pulls | `1418.5` | not done | not done |
-
-* **For the supernovae the standard model is better by `48` with no matter or with even matter, and by `32` for the best arrangement that is allowed.** Matter helps by `16` at most, and not enough (`LoadedLight.never_up`, `falls_after`).
-  * The best is the lowest value of the whole class: a knot at each measured shift, and each place of the widest `D`. An earlier value here, `1429`, was too high. It had `41` knots and did not let `D` fall.
-  * **How sure is it?** The root of `32` is not a number of errors, since the two are not nested. So skies were made from the best allowed curve with the measured errors, and both were fitted. The gap was as large as the measured one in none of `1000`. It lies about `6` widths from their mean. With no matter it is about `7`.
-  * **Taken alone the best curve is not a bad fit**: `1418` for `1580` numbers. The standard model is a much better one. This rests on the errors that the survey gives.
-  * A drift of the brightness of the sources with age, by about a tenth of a magnitude, would remove the gap. If there is such a drift is disputed.
-* **The ruler is the harder test, and it does not depend on what the ruler is.** The last column compares the ruler along and across at one shift. Its length drops out (`Ruler.length_drops_out`), also if it is not one length for all time. No brightness is used. With even matter E8 allows no less than `(K² − 1)/2` (`empty_ratio`, `matter_raises`). All six measured values are below this, by `1` to `8` errors.
-
-**Where the misfit comes from.** The curve has no push because of `Horizon.no_even_push`. **That theorem is for a field at rest.** It says nothing on a change that is the same at all places and goes on in time (`Horizon.even_load_free`, `MovingPull.even_wave_free`). `EvenSky` has the law of such a change:
-
-| A tick counts | Then the even sky obeys | Against the data |
-| --- | --- | --- |
-| Volume (`CountedEvents`). A cell keeps its number of events | `3H² = ρ + Λ` on flat slices, with `Λ` the kept bill (`EvenSky.volume_count`) | This is the law of the first row of the table above. It fits |
-| Lines (`LoadedHop`). Rest needs one free site and a hop two | `3H² = ρ + C/a²`. No push (`line_count`) | With no matter these are the flat slices with even growth, `1491` and `194`. It does not fit |
-| Nothing. Nodes move apart in a space that does not change (`OneLaw`) | `3H² = ρ + 3E/x²` | The other rows. It does not fit |
-
-* The growth speeds up exactly if a tick counts more than lines (`EvenSky.pushes_iff`).
-* A push that is even in time and the push of a field at rest are one thing in two sets of names (`same_push`). A full site at `1/h` belongs to the names that stand still.
-* **So the claim "nothing pushes an even sky" was too wide.** It holds for fields at rest, for motion, and for a tick that counts lines.
-* **This is no prediction of the push.** Its amount is a part of the start, as the amount of matter is. And the count is not derived: two readings of this library differ on it. `CountedEvents` was chosen for gravity near a mass, and `LoadedHop` for the bend of light. The sky was used for neither, and it is a test between them.
-* **A weak point that is gone** (`EvenSky.lasts`, `far_enough`, `FreeShare`). If light goes at the free share of a site, and each refresh keeps a free service, the stretch is below `5.2` in all time. The measured distances need `3.33`, and then a site has `6` of its `688` services left at most today. Light that is older than `5.2` is seen. But the share is a chance, and then a refresh can be full and there is no such top.
+The comparison with the measured sky is in [PMCosmology](../PMCosmology/OVERVIEW.md#against-the-data).
 
 **The even stretch as one number** (`OneShare`). Let the free share `f` fall alike at all places. No node moves, and no place is added. Records shrink against a hop.
 
@@ -491,18 +460,6 @@ It is another set of names for an even stretch, so the sky does not tell it from
 | Does the far pull stay at a load? | Not with a kept price of the links, if the flow by number of `tools/link_screening.py` is right. **Open** | `bend_or_mass`, `far_drifts`, `price_follows` |
 | What does an even share that falls do to matter that moves? | It slows it, by the same number by which it reddens light | `slows` |
 | What does a change of an even share cost? | The bill of lines, if the pull between atoms stays, and if the bill of a depth counts the same for each own volume and time at each load. It then follows from `LinearGravity` (`LoadResponse.in_own_units`). So there is no steady push from the start. The other count makes the pull stronger as the square of the stretch | `pull_stays`, `lines`, `steady`, `pull_grows` |
-
-**What an observer made of atoms sees** (`SeenByAtoms`), for a share that falls alike:
-
-| Question | Answer | Theorem |
-| --- | --- | --- |
-| How does the line of an atom go with the share? | As `f²/(f + m/4)`. This is `f` for a light record. The part that differs is small only by what is measured: free fall limits `m` | `level_form`, `shift`, `shift_light`, `two_kinds` |
-| What happens to light on the way? | Its turn from place to place and its units are kept, exactly, for each history of the share. A changing share is only another count of time for it | `light_goes`, `units_kept` |
-| What is along over across? | `Δz/Δθ = H ∫ dK/H`. The size and the price of light drop out | `along`, `ratio_is` |
-| With the law of lines and no load | `K log K`, with no free number | `lines_ratio` |
-| With kept matter and light too, or any growth that only slows | Never below `K log K`. And no source is farther than in the coasting sky | `bound`, `kept_loads`, `distance_bound` |
-
-Against the six ratios of DESI DR2 (`tools/seen_by_atoms.py`): `K log K` has `37`, the best of lines with matter and light `26`, and the best curve of any shape that obeys the bound `9`. So the ratios are against the law of lines, and by themselves not against each sky that only slows. The `1580` supernovae are: the best of **all** skies that only slow has `1490`, as the coasting one, and the law with a push has `1386`. **If the places stay and the share falls alike, the growth has to speed up, whatever its law is.**
 
 **What pulls and what pushes** (`LoadResponse`):
 
@@ -562,19 +519,6 @@ Against the six ratios of DESI DR2 (`tools/seen_by_atoms.py`): `K log K` has `37
 | Does E8 allow it? | **Not if a mirror keeps both terms.** Each lift of a reflection keeps one of the two matrices and turns the other. The cover of the walk (`WilsonRoots.link_covariant`) has single mirrors in it | `first`, `second`, `one_line` |
 | Then what is left? | **A hop that is far smaller than the wave of a record.** The one root update of `ClockScale`, `1/43` of the time of the electron, can then not be the hop of space. Light says so too: one wave on one line with a turn of `π` for each update has `69` MeV at most, and light of `1.4 · 10¹⁵` eV is seen | By hand, `E8Action.Execution.ModeRecord.single_line_iff` |
 
-**What others have guessed, against the rules of E8:**
-
-| Guess | On E8 | Why |
-| --- | --- | --- |
-| Atoms shrink, and masses grow (Wetterich) | **In part.** On the two conditions above it gives what is seen. The price of the links has to follow, and nothing on E8 is known that drives it | `OneShare`, `FreeShare` |
-| `Λ` wanders by one over the root of the volume (causal sets) | **Does not hold** | It needs a count of events that scatters. A lattice has a fixed count in each region. What is left of the bill is kept (`EvenSky.bill_kept`), so it does not wander |
-| The gap between the count on a surface and in the bulk drives the growth (Padmanabhan) | **Adds nothing** | It is the usual law in other words, with `Λ` put in. A site of E8 has its own capacity, so the native count is that of the volume |
-| Distance is minus the logarithm of shared information (Cao, Carroll, Michalakis) | **In part**, by number | In the full lower waves of matter it grows along a line far beyond the size of a record, so it is a ruler of matter. For light records it goes as the logarithm of the distance |
-| Clocks in voids and in walls run apart (timescape) | **Not tested** | A load at rest gives depths of `10⁻⁶` to `10⁻³`, far too small. It would need the share to fall at different rates in different places |
-| Even coasting (`R_h = ct`) | **It is what E8 gives with the count of lines** | `EvenSky.line_count` with no matter. The measured ruler is against it |
-
-**What was tried before this, on the account that things move apart.** That light follows the metric of own clocks is no longer a free reading (`LoadedHop`), and the field law at a site gives no push (`ShareLaw`). The depth of the whole sky is not small, and there the law of shares lets it speed up for a time (`EvenDepth`). This was tried too (`tools/share_sky.py`): the best is `1419` for the supernovae, and the ruler with one length is missed by more than in an empty sky. **May the ruler change?** Not on this account: nodes that keep their steps carry it, so its share of the sky stays (`Ruler.scaled`). The data would ask for a ruler that keeps its length within `3 %` up to the shift `0.9` and is `27 %` longer at `2.3`. In the standard model they ask for one length, within `2 %`. **May the nodes start at more than one place?** Not in an even sky whose nodes keep their steps (`OnePlace.even_is_one_law`, `one_place`). **Is it the bend of space?** No. Flat slices with the same growth give `1491` for the supernovae and `194` for the ruler, and no part of the bend fits both. So more work on the start, on the matter or on the ruler does not help this account. What is left is in the [TODO](TODO.md#distances).
-
 ## A start condition, not a task
 
 A world that grows starts with a relative step in space. PM permits it and does not force it (`Still.lasting_iff`, `ClosedStart.small_world`). No more geometry of E8 is expected to give it.
@@ -591,22 +535,22 @@ No result here on growth, shift, brightness or rulers imports a model of a charg
 
 | Kind | Modules |
 | --- | --- |
-| PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Shares`, `Stretch` |
+| PM on any world | `Growth`, `Alike`, `Differences`, `Smallest`, `Stretch` |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `CoherentOpening`, `ClosedStart`, `OwnTurn`, `AllAxes`, `QuietNode`, `RestScale`, `PortRoots` |
 | What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `LightMatter`, `LinkLadder`, `PulseShare`, `MovingLight`, `SilentReturn`, `OpenRoom`, `MixedStep`, `WhichHop`, `OwnCount`, `EvenCount`, `Reach`, `RoundLight`, `OneWave`, `LightSpeed`, `ManyLinks`, `OutForGood`, `InSpace`, `StaysTogether`, `BoundPair`, `WidePair`, `OneNumber`, `TwoStrengths`, `SecondOrder`, `LinkPair`, `OpenOrClosed`, `HowFast`, `PulledWave`, `SuddenLight`, `MovingLights`, `HeavyLight`, `FallInStep`, `Brightest` |
 | From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn`, `WholeTurnSlip` |
 | Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Region`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
-| Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `Brightness`, `LinkShift`, `OneLaw`, `LoadCurve`, `LoadedLight`, `Ruler`, `OnePlace`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |
-| Loads and pushes, on the field law | `Pull`, `Neighbours`, `NewNodes`, `Horizon`, `MovingPull`, `LoadedHop`, `ShareLaw`, `EvenDepth` |
+| Growth and the sky, on named premises | `WaysToGrow`, `Ceiling`, `TwoAccounts`, `Waves`, `Continuity`, `Observer`, `Redshift`, `PMCosmology.Brightness`, `LinkShift`, `OneLaw`, `PMCosmology.LoadCurve`, `PMCosmology.LoadedLight`, `PMCosmology.Ruler`, `PMCosmology.OnePlace`, `Flow`, `KeptStep`, `PairBirth`, `Fill`, `CellReadings`, `Quadratic` |
+| Loads and pushes, on the field law | `Pull`, `Neighbours`, `NewNodes`, `Horizon`, `MovingPull`, `LoadedHop`, `ShareLaw` |
 | What does not grow, or need not | `Still`, `ClosedStart.small_world`, `WaysToGrow.needs_finite` |
 
 | What is concluded about the sky | Rests on |
 | --- | --- |
-| Rate times age between `2/3` and `1`, slowing between `0` and `1/2` (`OneLaw`, `LoadCurve`) | One start, kept steps of slow records (`KeptStep`), and the inverse square law of the load (`E8Action.CapacityMetric`) |
+| Rate times age between `2/3` and `1`, slowing between `0` and `1/2` (`OneLaw`, `PMCosmology.LoadCurve`) | One start, kept steps of slow records (`KeptStep`), and the inverse square law of the load (`E8Action.CapacityMetric`) |
 | No push (`Horizon`, `MovingPull`) | The field law at each site, one `Λ`, a site with a finite capacity |
 | `q₀` with no slowing (`LinkShift`) | Free waves of light and matter, a price in the window |
-| Brightness (`Brightness`, `LoadedLight`) | Energy is phase, a source with no preferred direction, light by the metric of own clocks |
-| Along and across (`Ruler`) | Light and rulers by the metric of own clocks, even matter. **Not** on the length or on brightness |
+| Brightness (`PMCosmology.Brightness`, `PMCosmology.LoadedLight`) | Energy is phase, a source with no preferred direction, light by the metric of own clocks |
+| Along and across (`PMCosmology.Ruler`) | Light and rulers by the metric of own clocks, even matter. **Not** on the length or on brightness |
 
 ## Tried and removed
 

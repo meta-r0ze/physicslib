@@ -28,7 +28,8 @@ The places stay, and `f` falls alike (`OneShare`). `w = 1/f` is the wait and `v`
 -/
 
 noncomputable section
-namespace E8Transitions.SeenByAtoms
+namespace PMCosmology.SeenByAtoms
+open E8Transitions
 open Real intervalIntegral MeasureTheory
 
 /-! ## 1. The line of an atom -/
@@ -195,4 +196,4 @@ theorem kept_loads {C M L u u' : ℝ} {v : ℝ → ℝ} (hM : 0 ≤ M) (hL : 0 �
   have b : L / u' ^ 2 ≤ L / u ^ 2 := div_le_div_of_nonneg_left hL (by positivity) (by gcongr)
   linarith
 
-end E8Transitions.SeenByAtoms
+end PMCosmology.SeenByAtoms

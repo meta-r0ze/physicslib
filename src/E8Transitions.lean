@@ -4,7 +4,6 @@ import E8Transitions.Smallest
 import E8Transitions.Growth
 import E8Transitions.Continuity
 import E8Transitions.Waves
-import E8Transitions.Shares
 import E8Transitions.Differences
 import E8Transitions.Fill
 import E8Transitions.Stretch
@@ -46,7 +45,6 @@ import E8Transitions.EvenSky
 import E8Transitions.OneShare
 import E8Transitions.FreeShare
 import E8Transitions.RestAndInertia
-import E8Transitions.SeenByAtoms
 import E8Transitions.LoadResponse
 import E8Transitions.OwnScale
 import E8Transitions.OneMeasure
@@ -55,7 +53,6 @@ import E8Transitions.Flow
 import E8Transitions.OneLaw
 import E8Transitions.Pull
 import E8Transitions.Neighbours
-import E8Transitions.Brightness
 import E8Transitions.LinkShift
 import E8Transitions.KeptStep
 import E8Transitions.CellReadings
@@ -82,12 +79,10 @@ import E8Transitions.OutForGood
 import E8Transitions.FallInStep
 import E8Transitions.LoadedHop
 import E8Transitions.ShareLaw
-import E8Transitions.EvenDepth
 import E8Transitions.StaysTogether
 import E8Transitions.BoundPair
 import E8Transitions.WidePair
 import E8Transitions.FieldOfOne
-import E8Transitions.OnePlace
 import E8Transitions.OneNumber
 import E8Transitions.TwoStrengths
 import E8Transitions.SecondOrder
@@ -103,9 +98,6 @@ import E8Transitions.Brightest
 import E8Transitions.RareBright
 import E8Transitions.RestScale
 import E8Transitions.PairBirth
-import E8Transitions.LoadCurve
-import E8Transitions.LoadedLight
-import E8Transitions.Ruler
 import E8Transitions.NewNodes
 import E8Transitions.QuietNode
 import E8Transitions.AllAxes

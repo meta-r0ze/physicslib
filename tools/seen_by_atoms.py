@@ -1,4 +1,4 @@
-"""The ratio along over across of E8Transitions.SeenByAtoms against six measured ones: F = H(K) * integral of dK / H.
+"""The ratio along over across of PMCosmology.SeenByAtoms against six measured ones: F = H(K) * integral of dK / H.
 With two arguments, DATA and COVARIANCE of Pantheon+ (see tools/supernova_test.py), the same skies against the supernovae too. A growth that only
 slows is one whose way does not bend up over log K (SeenByAtoms.distance_bound is the case from now to one source). So the best of all is found, with a
 knot at each shift. The brightness is free. Data of the ruler: DESI DR2, arXiv:2503.14738, table IV. A comparison and not an input. Needs numpy and scipy."""

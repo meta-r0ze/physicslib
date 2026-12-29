@@ -1,5 +1,5 @@
-import E8Action.LightPrice
-import E8Action.WholeRate
+import E8Action.Link.LightPrice
+import E8Action.Link.WholeRate
 
 /-!
 # The shortest wave of light at the price `1/3`

@@ -1,5 +1,5 @@
 import E8Transitions.TickSpeeds
-import E8Transitions.TwoAccounts
+import E8Transitions.Space
 
 /-!
 # What the kept square of the step is

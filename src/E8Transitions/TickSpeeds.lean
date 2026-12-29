@@ -1,4 +1,5 @@
-import E8Transitions.Redshift
+import E8Transitions.Space
+import E8Transitions.RestTicks
 
 /-!
 # The speeds of a single tick, and of a word of ticks

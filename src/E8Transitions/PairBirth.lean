@@ -1,4 +1,4 @@
-import E8Action.LightPrice
+import E8Action.Link.LightPrice
 import Mathlib.Analysis.PSeries
 
 /-!

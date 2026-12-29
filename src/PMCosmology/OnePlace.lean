@@ -15,7 +15,8 @@ So to give up the one place means to give up that the sky is even, or that the s
 -/
 
 noncomputable section
-namespace E8Transitions.OnePlace
+namespace PMCosmology.OnePlace
+open E8Transitions
 
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 
@@ -64,4 +65,4 @@ theorem one_place {ι : Type*} {x v : ι → W} {H : ℝ} (hH : H ≠ 0) (law : 
   rw [← sub_eq_zero] at this
   rw [← neg_eq_zero, ← this]; abel
 
-end E8Transitions.OnePlace
+end PMCosmology.OnePlace

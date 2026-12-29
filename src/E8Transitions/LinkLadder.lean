@@ -1,4 +1,4 @@
-import E8Action.FiniteLink
+import E8Action.Link.FiniteLink
 
 /-!
 # Is light on a link counted as an oscillator counts?

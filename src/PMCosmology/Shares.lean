@@ -17,7 +17,8 @@ As the substrate grows, each part of the load thins at its own rate. Time here i
 -/
 
 noncomputable section
-namespace E8Transitions.Shares
+namespace PMCosmology.Shares
+open E8Transitions
 open Finset Filter Topology
 
 /-- A kept count thins as `e^{-3n}`. -/
@@ -96,4 +97,4 @@ theorem life {h t : ℝ} (hh : 0 < h) (ht : 0 < t) :
   field_simp
   ring
 
-end E8Transitions.Shares
+end PMCosmology.Shares

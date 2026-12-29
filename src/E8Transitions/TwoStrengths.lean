@@ -1,5 +1,5 @@
 import E8Transitions.OneNumber
-import E8Action.WholeRate
+import E8Action.Link.WholeRate
 
 /-!
 # Is the strength of the links the impedance?

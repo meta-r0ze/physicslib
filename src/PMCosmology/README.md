@@ -1,10 +1,10 @@
 # PMCosmology — what fills the growing substrate
 
-The growth itself (in which ways E8 can grow, and the test against data) needs no particles and is in
+The growth itself (in which ways E8 can grow) needs no particles and is in
 [E8Transitions](../E8Transitions/README.md). PMCosmology holds the parts that depend on what the universe
 is made of: the ratio of dark to ordinary matter, the point where matter overtakes light, and the
 matter/antimatter excess. What an observer made of real atoms measures over long distances belongs here too.
-The result for a generic atom is `E8Transitions.SeenByAtoms`.
+That part is parked until the libraries of PM on E8 are done.
 
 | Start here | Purpose |
 | --- | --- |

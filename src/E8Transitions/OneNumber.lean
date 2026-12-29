@@ -1,5 +1,5 @@
 import E8Transitions.WidePair
-import E8Action.LinkWorld
+import E8Action.Link.LinkWorld
 
 /-!
 # The couplings of the links: one number is left

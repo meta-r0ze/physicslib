@@ -23,7 +23,7 @@ A load takes services of a site. `f` is the free share of what is left. The step
 * `one_owner`: if one site holds the number of a link, light slows by `f²`, as a hop does. Then in a loaded place no wave of light breaks, for each mass (`loaded_whole`).
 * `no_owner`: if no site holds it, light would be too fast, and it breaks into pairs of light matter. `two_owners`: if both ends or more hold it, light would be too slow, and charges shed it.
 
-**So light on loaded links goes by the same metric as clocks and hops, if things last there.** This was the open reading of `LoadedLight`.
+**So light on loaded links goes by the same metric as clocks and hops, if things last there.** This was the open reading of `PMCosmology.LoadedLight`.
 
 **The count of sites is not right for the links by itself.** It has the speed of light right, which is the root of the product `f · f³`. But the ratio of the two is off: `OneShare.site_count` shows that the pull is then `α/f`, so it is stronger at a loaded place, and light is sent back in part where the load changes. `OneShare.links_follow`: for both to be right the number and the flux have `f²` each, as a hop. So read the rule for rest and hops, and let the links follow the hop.
 

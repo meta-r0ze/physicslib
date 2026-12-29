@@ -20,7 +20,7 @@ So as laws for a length they differ in two numbers only: A has no load, and B ha
 
 **What a load does.** With `Λ = 0`:
 * `slowing_between`: the slowing is between `0` and `1/2`. It is never negative. `slowing_fades`: with `E > 0` it goes to `0`, so A is what is left at late times.
-* `age_between`: from one place, **the rate times the age is between `2/3` and `1`**, for each load and each `E ≥ 0`. `Falls` asks for the law at each time after the start. There is such a growth for each `E ≥ 0` (`LoadCurve.falls_open`, `falls_flat`) and none for `E < 0` with a load (`LoadCurve.ends`).
+* `age_between`: from one place, **the rate times the age is between `2/3` and `1`**, for each load and each `E ≥ 0`. `Falls` asks for the law at each time after the start. There is such a growth for each `E ≥ 0` (`PMCosmology.LoadCurve.falls_open`, `falls_flat`) and none for `E < 0` with a load (`PMCosmology.LoadCurve.ends`).
 
 **On nodes.** `equal_pull`: nodes at equal distances with the centre at zero, that pull as the inverse square, move by this law and keep their shape. `tetra`: the four corners of a seed are such nodes.
 

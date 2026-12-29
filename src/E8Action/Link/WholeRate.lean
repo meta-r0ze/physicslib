@@ -1,4 +1,4 @@
-import E8Action.TickLight
+import E8Action.Link.TickLight
 import E8Action.CubicGreenTail
 import E8Substrate.Impedance
 

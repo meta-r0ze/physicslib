@@ -23,7 +23,8 @@ import E8Transitions.Observer
 
 noncomputable section
 open Filter Topology
-namespace E8Transitions.Brightness
+namespace PMCosmology.Brightness
+open E8Transitions
 open Observer
 
 /-- The square of the shift of a source that goes away at the speed `β`. -/
@@ -74,4 +75,4 @@ theorem reads_zero : Tendsto (fun K => (K ^ 2 * echoOwn K - (K - 1)) / (K - 1) ^
     exact this
   · unfold Observer.read; norm_num
 
-end E8Transitions.Brightness
+end PMCosmology.Brightness

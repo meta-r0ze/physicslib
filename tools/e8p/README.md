@@ -64,7 +64,7 @@ e8p [--module=NAME] [--only=ID,...] [--json] [--latex] [--audit] [--digits N] [-
   --tier-ladder   Tier Ladder rows from ParticleConstants.Values against PDG
   --nuclear       typed nuclear-graph diagnostic (H-3/He-3/He-4)
   --summary       one Markdown page (scoreboard, comparisons by agreeing digits, tensions); `e8p --summary > PREDICTIONS.md`
-  --growth        the growth law as one curve with no free number (E8Transitions.LoadCurve), beside the measured rate times age and slowing
+  --growth        the growth law as one curve with no free number (PMCosmology.LoadCurve), beside the measured rate times age and slowing
   --shells        E8 Nilsson single-particle ladder (PMAtoms.nilssonE8CostQ), gaps, closures vs magic numbers
   --masses        E8 nuclear ledger masses vs measured: residual, z in ledger-scatter units, summary
   --masses=Z,N    one nucleus, with what each number is (--certified[=Z,N] is an alias)

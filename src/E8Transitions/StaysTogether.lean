@@ -1,5 +1,4 @@
 import E8Transitions.OutForGood
-import E8Transitions.ShareLaw
 
 /-!
 # When do two records stay together?

@@ -1,5 +1,5 @@
 import E8Transitions.JointEnds
-import E8Action.LightPrice
+import E8Action.Link.LightPrice
 import E8Action.Execution.NodeBill
 
 /-!

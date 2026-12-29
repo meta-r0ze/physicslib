@@ -1,4 +1,4 @@
-import E8Action.OnePulse
+import E8Action.Link.OnePulse
 import E8Transitions.PortRoots
 import E8Transitions.OwnRoute
 

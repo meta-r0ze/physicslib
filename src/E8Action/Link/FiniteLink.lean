@@ -1,7 +1,7 @@
 import Mathlib.Basic.Complex.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Tactic
-import E8Action.WholeRate
+import E8Action.Link.WholeRate
 
 /-!
 # A link with a top

@@ -1,4 +1,4 @@
-import E8Action.ShortestWave
+import E8Action.Link.ShortestWave
 
 /-!
 # Can charged matter and its links move together?

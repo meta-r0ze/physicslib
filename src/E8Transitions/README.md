@@ -45,7 +45,7 @@ flowchart LR
 
 | | Claim | Status | Where |
 | --- | --- | --- | --- |
-| 7 | The clock pays for nothing. An event that gains or loses a whole turn of the bill has the amplitude zero (no Floquet heating) | Proved | [`no_whole_turn`](../E8Action/OnePulse.lean#L75) [`full_turn_zero`](../E8Action/PulseBalance.lean#L166) |
+| 7 | The clock pays for nothing. An event that gains or loses a whole turn of the bill has the amplitude zero (no Floquet heating) | Proved | [`no_whole_turn`](../E8Action/Link/OnePulse.lean#L75) [`full_turn_zero`](../E8Action/Link/PulseBalance.lean#L166) |
 | 8 | The vacuum is the state with all lower waves taken (a Dirac sea). It has the least phase | On a reading: selection takes the least | [`least_filling`](PairBirth.lean#L194) [`only_filling`](PairBirth.lean#L201) |
 | 9 | Light is a phase on the links of the twelve hops (a lattice gauge field). Of six numbers at a place three cost nothing. This gives two polarizations of light, equally fast in all directions | Proved | [`flat_iff`](SilentLight.lean#L52) [`light_mode`](SilentPair.lean#L206) [`flux_ratio`](RoundLight.lean#L388) [`no_mixing`](RoundLight.lean#L402) |
 | 10 | **Light has the speed of matter.** Slower light is given off by fast charges, and faster light breaks up into pairs | Proved | [`sheds_slow`](LightSpeed.lean#L133) [`long_breaks`](LightSpeed.lean#L86) [`equal_whole`](LightSpeed.lean#L185) [`equal_holds`](LightSpeed.lean#L117) |
@@ -59,10 +59,10 @@ flowchart LR
 | | Claim | Status | Where |
 | --- | --- | --- | --- |
 | 15 | Each wave of matter is a held record: it turns at one rate, and the step couples its two walls | Proved | [`matter_held`](RootHop.lean#L280) [`held_channel`](SilentPair.lean#L260) |
-| 16 | The empty place that a carrier leaves turns as a record too (a hole) | Proved | [`vacancy_wave`](PairRecords.lean#L82) |
+| 16 | The empty place that a carrier leaves turns as a record too (a hole) | Proved | [`vacancy_wave`](PairRecords.lean#L83) |
 | 17 | **The two are entangled.** They leave with opposite momenta, as one state that is no product | Proved | [`entangled`](MixedStep.lean#L76) [`moving_entangled`](MixedStep.lean#L86) |
 | 18 | **The two part for good.** The sum of all chances to meet is finite, and what is left of it goes to zero. This holds with the pulse going on all the time: a part of the light ends as a free pair and never comes back (scattering state) | Proved | [`links_make_pairs`](LinkPair.lean#L259) [`light_waves_leave`](MovingLights.lean#L171) [`matter_leaves`](InSpace.lean#L202) [`pair_leaves`](OutForGood.lean#L458) [`moving_parts`](MovingLight.lean#L158) [`parts`](OpenRoom.lean#L155); [`returns`](SilentReturn.lean#L61) [`pair_leaves.py`](../../tools/pair_leaves.py) |
-| 19 | **A slow pair can stay together** (bound state). Each takes free sites from the other, so the two cost less than two free ones. Then there is a lowest state, and the pulse only turns its phase | Proved | [`stays`](StaysTogether.lean#L76) [`lowest_is_there`](BoundPair.lean#L66) [`charges_held`](FieldOfOne.lean#L362) [`sites_held`](FieldOfOne.lean#L371) [`matter_bound`](WidePair.lean#L394) [`wide_pair`](BoundPair.lean#L272) [`bound_pair.py`](../../tools/bound_pair.py) |
+| 19 | **A slow pair can stay together** (bound state). Each takes free sites from the other, so the two cost less than two free ones. Then there is a lowest state, and the pulse only turns its phase | Proved | [`stays`](StaysTogether.lean#L75) [`lowest_is_there`](BoundPair.lean#L66) [`charges_held`](FieldOfOne.lean#L362) [`sites_held`](FieldOfOne.lean#L371) [`matter_bound`](WidePair.lean#L394) [`wide_pair`](BoundPair.lean#L272) [`bound_pair.py`](../../tools/bound_pair.py) |
 | 20 | Making and ending a pair are one event (creation and annihilation). The phase to the neighbours says which way it goes, and then room does. **A pair that ends stays ended**: its light parts for good too | Proved | [`even_weights`](../PersistenceMechanics/Direction.lean#L55) [`no_phase`](../PersistenceMechanics/Direction.lean#L69) [`into_light`](OutForGood.lean#L467) [`light_parts`](OpenRoom.lean#L177) |
 
 **The chain ends here.** One thing has become two, and the two part, stay together, or end as light. That is the question at the top.
