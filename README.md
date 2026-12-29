@@ -19,6 +19,7 @@ The Lean proofs are as follows, each building on what comes before it. When some
  * [E8 Substrate](src/E8Substrate): PM's Six pillars on the vacuum giving the E8 lattice with its split on D4, clock 43, invariants, etc. Note: D10 does not persist by itself.
  * [E8 Action](src/E8Action): PM's OperatorAction on the substrate resulting in both the Lagrangian and General Relativity and gauge/scalar transport.
  * [E8 Constants](src/E8Constants): PM's substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
+ * [E8 Transitions](src/E8Transitions): How nodes grow/decay and how they get further apart.
  * [E8 Transfer](src/E8Transfer): PM's three transfer modes (conduction, promotion, jump).  How information crosses between nodes of the E8 substrate: node elimination, routes through or around the reference, transfer across a wall and its phase, and transfer rates.
 
 ### PM applied to the E8 Node to get Particles
@@ -39,11 +40,9 @@ The Lean proofs are as follows, each building on what comes before it. When some
  * [Hadron Transfer](src/HadronTransfer): Information transfer between hadrons (nucleon–nucleon).
 
 ### PM applied on Hadrons to get Atoms
+ * [Atom Substrate](src/AtomSubstrate): What a nucleus and an atom are before any price: proton, neutron and electron counts, charges, shell sizes, and the links in small groups.
  * [Atoms](src/PMAtoms): Further recursive systems: nucleus (the shape is sort of like chemistry), shell, atom (e8p has full periodic table list of particles that can persist)
-
-### Looking at the lifespan of nodes on the E8 Substrate
- * [E8 Transitions](src/E8Transitions): In which ways can E8 grow? A complete list, how new pairs are made, and one growth curve with no free number, compared with data in e8p --growth (it does not fit yet).
- * [Cosmology](src/PMCosmology):  What fills the growing substrate: dark to ordinary matter, when matter overtakes light, and the baryon excess.
+ * [Cosmology](src/PMCosmology):  What atoms fill the growing E8 substrate: dark to ordinary matter, when matter overtakes light, and the baryon excess.
 
 Todo:
 
@@ -126,11 +125,11 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 * [No strong CP violation](src/E8Constants/ThetaBarSelection.lean#L67): the vacuum with θ̄ = 0 costs strictly less than any other (given contributions from windings 0 and 1).
 
 **Quantum electrodynamics (QED / Feynman diagrams)**
-* [Charge conservation at a hop](src/E8Action/WholeRate.lean#L57) [for a general charge](src/E8Action/TickLight.lean#L51): a matter hop moves charge along its link, so Gauss's law changes by exactly the charge entering and leaving the vertex.
+* [Charge conservation at a hop](src/E8Action/Link/WholeRate.lean#L57) [for a general charge](src/E8Action/Link/TickLight.lean#L51): a matter hop moves charge along its link, so Gauss's law changes by exactly the charge entering and leaving the vertex.
 * [Vertex and propagator at tree level](src/E8Action/SpinorVertex.lean#L61): the contracted photon insertion between two propagators is exactly their difference (given both propagators exist).
 * [Compton scattering](src/E8Action/Compton.lean#L45): the two tree diagrams cancel when the outgoing photon is replaced by its own momentum (given on-shell external states, invertible intermediate propagators, and the same vertex for the other photon in both diagrams).
-* [Coulomb exchange](src/E8Action/WholeRate.lean#L122): two unit charges at rest exchange the lattice Coulomb phase, whose ratio to the light turn tends to √3 q/(4π) as their separation grows (along an axis of the infinite cubic lattice).
-* [A lone charge cannot radiate](src/E8Action/LightPrice.lean#L93): a massive matter wave at the light price 1/3 never emits one light wave while keeping both phase and momentum (given a nonzero rest phase and a light wave with mean momentum below 1).
+* [Coulomb exchange](src/E8Action/Link/WholeRate.lean#L122): two unit charges at rest exchange the lattice Coulomb phase, whose ratio to the light turn tends to √3 q/(4π) as their separation grows (along an axis of the infinite cubic lattice).
+* [A lone charge cannot radiate](src/E8Action/Link/LightPrice.lean#L93): a massive matter wave at the light price 1/3 never emits one light wave while keeping both phase and momentum (given a nonzero rest phase and a light wave with mean momentum below 1).
 * [Two photons make a pair](src/E8Transitions/PairBirth.lean#L254) [and one light has insufficient phase](src/E8Transitions/PairBirth.lean#L240): two head-on light waves have exactly the phase of a resting pair and cancel momentum, while one light wave never has more phase than the pair.
 * [W exchange](src/E8Action/WeakVertex.lean#L82): the tree amplitude with the full unitary-gauge W propagator tends to the four-fermion V−A vertex as momentum transfer goes to zero (given nonzero W mass).
 * [Muon decay](src/ParticleTransitions/WExchangeRate.lean#L31): W exchange at zero momentum transfer gives the spin-averaged V−A squared amplitude 64 G_F²(p·k̄)(p_e·k) (given on-shell external spinor bases).
