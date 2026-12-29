@@ -25,6 +25,7 @@ An even stretch is a free share `f` that falls alike everywhere (`OneShare`), an
 
 **3. Can the links follow the hop by free sites?** **No.** One `α` at all loads asks for the factor `f²` for the number and for the flux of a link (`OneShare.links_follow`). The flux of a triangle acts on three sites.
 * `three_less`: let each of three sites be free with the chance `f`, and each two of them with `f²`, as a hop asks. Then all three are free with a chance less than `f²`, for each `f` between one half and one. **No way for the loads to hang together changes this.** So if the flux waits for three free sites, `α` is not one number at weak loads.
+* The range matters: for `f` of one half and less such loads exist.
 * **What would give the factor.** `matter_gives`: the bill of the full lower waves of matter, with a phase `θ` on the links, is `f²` times that of an empty place for a mass `m/f`. So a price of the links that comes from matter has the factor `f²` with no further rule. The logarithm of `ShareLimits.far_drifts` stays, and it rules this out as the whole price (`LoadSource.part_moved`).
 
 **Premises.** Loads at different acts do not depend on each other. Each act adds the same depth. The share is even and changes slowly. **That there is such an act, and how large `h` is, is not derived.** Load that reaches a site from far away (`ShareLaw.rule_forced`) is not a full slot, and 1 does not speak of it.

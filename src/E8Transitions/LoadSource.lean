@@ -4,7 +4,7 @@ import E8Action.Execution.ModeRecord
 /-!
 # Where could a steady added load come from?
 
-`LoadingAct`: an act that needs one free site and adds the same depth each time gives a steady push. This module goes through what could do such an act, and through the lead that the price of the links comes from matter. Both answers are no. What is left points to one premise.
+`LoadingAct`: an act that needs one free site and adds the same depth each time gives a steady push. This module goes through what could do such an act, and through the lead that the price of the links comes from matter. Both answers are no.
 
 **1. Not the vacuum, if it is at rest.** `rest_adds_nothing`: the reference of the vacuum is a zero mode, and one tick leaves it as it is (`E8Action.Execution.ModeRecord.stationary_fixed`). So each reading of it, a load too, is the same after the tick.
 
@@ -13,12 +13,11 @@ import E8Action.Execution.ModeRecord
 * `steady_source`: it is the same at all depths exactly if `r = 0`. **So the source of a steady push does not know how much load is there.** A meeting with its copy (`SplitRecord.record_price`, `Birth.copy_by_meeting`) takes two, so it is out.
 * `breeds`: a load that makes load by a fixed part in each own tick passes each bound. This is a system with no Governor (`PersistenceMechanics.Pillars.runaway`).
 
-**So with a vacuum at rest nothing on a fixed set of sites gives a steady push by adding load.** What is left without a source is the law of lines (`EvenSky.line_count`), and the measured ruler is against it. So one premise has to go.
+**So neither of these two gives a steady push by adding load.** They are not all sources that one can write down. A constant next to the part that goes by the load, a boundary or a vacuum that is not at rest are not covered. `OneModel.each_push`: a push that is kept from the start needs no source at all, if a tick counts volume.
 
 **3. The price of the links does not come from matter alone.** `matter_gives` in `LoadingAct` was the lead. `part_moved`: if all of `1/α` came from there, it would be `N (c₀ + s log (1/(m w)))` for `N` kinds, and the part of it that moves for each unit of `log w` is `s/(c₀ + s log (1/(m w)))`, for each `N`. By number this is `0.17` at the mass of one event (`tools/link_screening.py`), and `10⁻⁸` is measured. It would also take some `110` light kinds to reach `137`. **The lead is closed.**
 
-**4. The premise that these have in common: a fixed set of sites.** `more_places`: let rest **and** hop have the factor `f`, and let the way through a loaded place have `1/f` times as many places. Then light takes the time `1/f²` for it, just as for a hop with `f²` on the old number of places, so the bend is the same. And the mass in prices of a hop does not change, so the pull far away does not drift. **So with more places at a load the clash of `FreeShare.bend_or_mass` is gone.** An even stretch is then new places everywhere, no site has to store it, and it counts volume by itself.
-This is a lead and no result. E8 has more addresses at one place (`WaysToGrow.hidden`), but no known record uses them (`WaysToGrow.matter_stays`), and what would put them into use is not known. It also asks that a hop pays once, with `f`, and the rule of `LoadedHop.hop_needs` says twice.
+**4. A way out that E8 does not have: more places at a load.** `more_places`: let rest **and** hop have the factor `f`, and let the way through a loaded place have `1/f` times as many places. Then light takes the time `1/f²` for it, just as for a hop with `f²` on the old number of places, so the bend is the same. And the mass in prices of a hop does not change, so the pull far away does not drift. **So with more places at a load the clash of `FreeShare.bend_or_mass` is gone.** `OneModel.same_long`: for long waves this is so for all clocks and rulers. **But E8 has no such places** (`OneModel.no_longer`): its further addresses at one place (`WaysToGrow.hidden`) put no place between two others. It also asks that a hop pays once, with `f`. That is so only if loads take neighbours together (`OneModel.block`), and then light is not bent as measured on the places that E8 has.
 
 **Premises.** Those of `LoadingAct`. In 2 the acts go by the number of loads and by nothing else, and the depth goes with this number.
 -/

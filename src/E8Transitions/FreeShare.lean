@@ -9,7 +9,7 @@ import E8Transitions.ShareLimits
 **1. It is a chance.**
 * `weak_no_count`: a depth of less than one part in `688` is no count in one refresh. At the sun the depth is `2 · 10⁻⁶`. **So already weak gravity needs the mean.** The factors `f` and `f²` of rest and hop are means as well.
 * `floor_stays`: a mean over many refreshes does not get below `1/688`, if each refresh keeps one service. `some_full`: below this some refresh is full.
-* `all_used`, `full_happens`: with a chance `f` for each service, all `n` are in use with the chance `(1 − f)ⁿ`, which is never zero. A site with a full refresh waits for the next one. It is not a horizon, which has `f = 0`.
+* `all_used`, `full_happens`: with a chance `f` for each service, all `n` are in use with the chance `(1 − f)ⁿ`, which is never zero. This takes the services as independent, and `OneModel` does without it: there `f` is the chance that a site is free in a tick, and nothing is said about services. A site with a full refresh waits for the next one. It is not a horizon, which has `f = 0`.
 * **So the tops of a stretch, `688` (`ShareLimits.whole_top`, `CellReadings.top_any_count`) and `5.2` (`Fill.stretch_has_top`), are no tops of this share.** They hold if each refresh of each site keeps a free service, and nothing in the rule of `LoadedHop` asks for this. At the share `1/1090` about half of the refreshes would be full.
 
 **2. The drift of the pull is not the fault of the rule for a hop.** Let rest have the factor `f` and a hop `f^p`.

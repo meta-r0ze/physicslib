@@ -503,9 +503,12 @@ It is another set of names for an even stretch, so the sky does not tell it from
 | Can the price of the links come from matter alone? | It would have the factor of a hop by itself (`matter_gives`). **But no**: `α` would then move by `17 %` for each unit of `log w`, and it would take some `110` light kinds | `LoadSource.part_moved` |
 | Can the vacuum add the load? | Not if it is at rest. Each tick leaves it as it is | `LoadSource.rest_adds_nothing` |
 | Can the loads add it, for example by a meeting? | Not at a steady rate. Such a source goes by the load that is there | `LoadSource.steady_source`, `breeds` |
-| What if a loaded place has more places? | Then a hop can slow as a clock does, light is bent as measured, and `α` does not move. A lead. E8 has the addresses, and no known record uses them | `LoadSource.more_places` |
+| What if a loaded place has more places? | It is the same metric as `f²` for a hop, for all long waves, and `α` does not move. **But E8 has no such places**: hidden steps do not move in space | `LoadSource.more_places`, `OneModel.same_long`, `no_longer`, `tools/more_places.py` |
+| What does the bend of light say about loads? | Neighbours are loaded with no regard to each other. If a load took them together, all would slow alike, and light would not be bent by space | `OneModel.apart`, `block` |
+| Can the empty sites pay a bill that pushes? | Not on a fixed set. An own volume has fewer and fewer sites, so the bill thins out as matter or light | `OneModel.site_bill` |
+| Then what can be a steady push? | What is kept from the start, if a tick counts volume. Each amount is allowed | `OneModel.each_push` |
 
-So "does a tick count volume or lines" is now: **is load added at a place, or on the way between two?** No act that adds load is known on E8, and with a vacuum at rest and a fixed set of sites none can give a steady push (`LoadSource`). **So one premise has to go. The fixed set of sites is the one that the drift of `α`, the store at a site and the count of volume have in common.**
+**Where this leaves the push.** On a fixed set of sites added load, a bill of the sites and new places are out as a steady push, as far as they are covered here. Left is what is kept from the start, and this is steady only if a tick counts volume. The free sites of `LoadedHop` give the count of lines. **So the question is back at the count of a tick, with the other ways closed.**
 
 **What others have guessed, against the rules of E8:**
 
