@@ -30,7 +30,7 @@ import PersistenceMechanics.KeptMove
 **So the share is better read as the scale of a site, its clock over that of an empty one, and not as a wait.** `f` is then no chance, and what is said on the mean wait (`FreeShare.mean_wait`) and on neighbours (`FreeShare.apart`) is about the other reading. Clocks, light, red shift and the bill of lines need the factors only.
 
 **What this does not give.**
-* The premise is not derived from an update. It is one premise for five.
+* The premise is not derived from an update. `OneMeasure` says what asks for it: for matter the clock of one record, for light its speed, for the depth that depths add up.
 * `mass_grows`: the mass of a record in prices of a hop is still `m b`. So the drift of the far pull (`FreeShare.far_drifts`) is not touched.
 * What holds `N` and `b` at a site is open, as before. The spatial law does not see a common factor (`common_blind`).
 

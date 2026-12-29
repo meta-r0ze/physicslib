@@ -525,6 +525,17 @@ Against the six ratios of DESI DR2 (`tools/seen_by_atoms.py`): `K log K` has `37
 | Why do both prices of a link go together? | **Because space has three directions.** In no other number do they | `together_iff`, `as_a_hop`, `alpha_stays` |
 | What is not touched? | The drift of the far pull, and what holds the scale | `mass_grows`, `common_blind` |
 
+**How often does a site count?** (`OneMeasure`). A site has the clock factor `N` and the length `b`, and its bill counts `μ` times in a tick:
+
+| What asks | Answer | Theorem |
+| --- | --- | --- |
+| One record at rest, whose clock runs at `N` | `μ = N b³`. This is what the clock factor says of one record | `clock_fixes` |
+| Light with the speed of matter | `μ = N b³` | `light_fixes` |
+| Depths of loads that add up | `μ = N b³`, for the bill of the depth | `adds_fixes`, `adds_is` |
+| A pull between atoms that stays | The same, so it stays if depths add up | `pull_fixes`, `one_measure` |
+| Who does the further work in a loaded cell? | Nobody. A record is smaller in sites and slower in ticks, so a site tick is a larger part of its update | `cell`, `native_count` |
+| Can a record tell its scale? | Yes, by short waves and by its inertia. For fine hops nothing of it is left | `scale_seen`, `blind_when_fine` |
+
 **Tried as a steady push on a fixed set of sites, and closed** (proofs in git, commit `2d29805f`): load that is added by a vacuum at rest, or in proportion to the loads that are there. A bill of the empty sites for each tick. More places at a load, which the further addresses of E8 do not give. A price of the links from matter alone. No list of all sources is claimed.
 
 **Rest and inertia** (`RestAndInertia`):

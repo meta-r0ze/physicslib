@@ -142,7 +142,7 @@ Two Hamiltonians are in use. The admitted moving record is a mode of `RecordLabe
 | Speed on the root walk | `RecordMotion.walk_speed`, `walk_speed_massless` | `c² < 1` for each coin below the Wilson point |
 | The electron's coin | `RecordMotion.electron_speed`, `electron_not_lowest`, `electron_clock` | `c² = (1 − 2√2)/9 < 0`. The state at rest is not the lowest |
 | One tick for all | `RecordMotion.one_tick`, `record_tick` | Light at one hop and `1/43` of phase for each tick need the gap `1/43`, not the coin `1` |
-| Hops in an update | `HopsPerUpdate.gap_is`, `unit_coin`, `one_hop`, `loss`, `fine` | The gap in hops is `1/(43 ρ)`, with `ρ` the hops of light in one update. The coin `1` is `ρ = 1/43`. For large `ρ` a record has the common speed. `ρ` is not derived, and what is measured asks for more than `10⁸` |
+| Hops in an update | `HopsPerUpdate.gap_is`, `unit_coin`, `one_hop`, `loss`, `fine` | The gap in hops is `1/(43 ρ)`, with `ρ` the hops of light in one update. The coin `1` is `ρ = 1/43`. For large `ρ` a record has the common speed. `ρ` is not derived, and it is smaller at a loaded place. What is measured asks for many hops ([E8Transitions](../E8Transitions/OVERVIEW.md)) |
 | Fine lattice | `RecordMotion.speed_tendsto` | The speed of `√(p² + μ²)` in the limit |
 
 ## One timeline
