@@ -490,19 +490,30 @@ It is another set of names for an even stretch, so the sky does not tell it from
 | Can the links follow the hop by free sites? | No, for `f` above one half. A triangle needs three sites, and three are free less often than two | `three_less` |
 | Does the far pull stay at a load? | Not with a kept price of the links, if the flow by number of `tools/link_screening.py` is right. **Open** | `bend_or_mass`, `far_drifts`, `price_follows` |
 | What does an even share that falls do to matter that moves? | It slows it, by the same number by which it reddens light | `slows` |
-| What does a change of an even share cost? | The bill of lines, if the pull between atoms stays and ripples of the depth run with light. So there is no steady push from the start. The other count makes the pull stronger as the square of the stretch | `pull_stays`, `lines`, `steady`, `pull_grows` |
+| What does a change of an even share cost? | The bill of lines, if the pull between atoms stays, and if the bill of a depth counts the same for each own volume and time at each load. It then follows from `LinearGravity` (`LoadResponse.in_own_units`). So there is no steady push from the start. The other count makes the pull stronger as the square of the stretch | `pull_stays`, `lines`, `steady`, `pull_grows` |
 
 **What an observer made of atoms sees** (`SeenByAtoms`), for a share that falls alike:
 
 | Question | Answer | Theorem |
 | --- | --- | --- |
-| How does the line of an atom go with the share? | As `f²/(f + m/4)`. This is `f` for a light record. The part that differs is a part in `10⁹` at most, by the limit on `m` | `level_form`, `shift`, `shift_light`, `two_kinds` |
+| How does the line of an atom go with the share? | As `f²/(f + m/4)`. This is `f` for a light record. The part that differs is small only by what is measured: free fall limits `m` | `level_form`, `shift`, `shift_light`, `two_kinds` |
 | What happens to light on the way? | Its turn from place to place and its units are kept, exactly, for each history of the share. A changing share is only another count of time for it | `light_goes`, `units_kept` |
 | What is along over across? | `Δz/Δθ = H ∫ dK/H`. The size and the price of light drop out | `along`, `ratio_is` |
 | With the law of lines and no load | `K log K`, with no free number | `lines_ratio` |
 | With kept matter and light too, or any growth that only slows | Never below `K log K`. And no source is farther than in the coasting sky | `bound`, `kept_loads`, `distance_bound` |
 
 Against the six ratios of DESI DR2 (`tools/seen_by_atoms.py`): `K log K` has `37`, the best of lines with matter and light `26`, and the best curve of any shape that obeys the bound `9`. So the ratios are against the law of lines, and by themselves not against each sky that only slows. The `1580` supernovae are: the best of **all** skies that only slow has `1490`, as the coasting one, and the law with a push has `1386`. **If the places stay and the share falls alike, the growth has to speed up, whatever its law is.**
+
+**What pulls and what pushes** (`LoadResponse`):
+
+| Question | Answer | Theorem |
+| --- | --- | --- |
+| Is a depth a wave that runs? | No. Its bill has one sign in time and in space, three to one | `scalar_cost`, `uniform_response`, `MovingPull.no_scalar_wave` |
+| What does a load do to the depth? | Not its bill, but how its bill goes with the depth. At rest this is the bill, and for light it is twice the bill | `response`, `response_rest`, `response_light` |
+| Can something that waits for free sites push? | **No.** A push needs a bill that goes up when a site gets busier | `free_sites_pull` |
+| Which term is a steady push? | On fixed places only one that goes as the fourth power of a mass. The full lower waves of matter have one, next to far larger terms that fade | `power_response`, `power_density`, `steady_iff`, `tools/vacuum_bill.py` |
+| When does the pull between atoms stay? | If the bill of a depth goes as the square of a mass, and not by the price of a hop | `stiffness` |
+| What holds the share? | Nothing in the native machine can change it alike everywhere. No register is named for it | `even_kept` |
 
 **Tried as a steady push on a fixed set of sites, and closed** (proofs in git, commit `2d29805f`): load that is added by a vacuum at rest, or in proportion to the loads that are there. A bill of the empty sites for each tick. More places at a load, which the further addresses of E8 do not give. A price of the links from matter alone. No list of all sources is claimed.
 

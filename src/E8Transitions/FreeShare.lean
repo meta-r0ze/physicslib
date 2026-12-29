@@ -16,7 +16,7 @@ import E8Transitions.OneShare
 
 **4. An even share that falls.** `slows`: it slows matter by the same number by which it reddens light (`OneShare.red`).
 
-**5. What a change of an even share costs.** Let a difference of depth between neighbours cost `f^s` for each tick, and let ripples of the depth run with light.
+**5. What a change of an even share costs.** Let a difference of depth between neighbours cost `f^s` for each tick, and let a change in time cost `1/f⁴` of this, as `cost` has it. A depth is no wave that runs (`MovingPull.no_scalar_wave`), so this is no word on its speed. `LoadResponse.in_own_units` has the case `s = 0` from the bill of `E8Action.LinearGravity`, with the factor three, if this bill counts the same for each own volume and time.
 * `pull_stays`: the pull between atoms is the same at all shares exactly if `s = 0`. `lines`: then the cost of a change is the bill of lines of `EvenSky`, with no steady push.
 * `steady`: a steady push needs `s = 2`, and `pull_grows`: then the pull gets stronger as the square of the stretch. Measured is no such change.
 
@@ -187,7 +187,7 @@ theorem pull_stays {g m f n : ℝ} (hg : g ≠ 0) (hm : m ≠ 0) (hn : n ≠ 0) 
     exact absurd this (pow_lt_one₀ h0.le h1 ne).ne
   · rintro rfl; simp
 
-/-- The cost of an even change, for each tick and site: a ripple of the depth runs with light, `f²`, so a change in time costs `1/f⁴` of a difference in space. `v` is the change of the wait `w` in a tick, so that of the depth is `v/w`. -/
+/-- The cost of an even change, for each tick and site: `1/f⁴` of that of a difference in space (`LoadResponse.in_own_units`). `v` is the change of the wait `w` in a tick, so that of the depth is `v/w`. -/
 def cost (w v : ℝ) (s : ℕ) : ℝ := (1 / w) ^ s * (v / w) ^ 2 / ((1 / w) ^ 2) ^ 2
 
 /-- **With a pull that stays it is the bill of lines.** -/

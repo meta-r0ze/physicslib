@@ -11,7 +11,7 @@ The places stay, and `f` falls alike (`OneShare`). `w = 1/f` is the wait and `v`
 
 **2. Light on the way** (`light_goes`, `units_kept`). The number and the flux of a link both have the factor `f²`. Then a changing share is nothing but another count of time for light: the wave is the one of an empty place, read at the time `T` with `T' = f²`. **This is exact, for each history of `f`, slow or fast.** So the turn from place to place is kept, the units of light are kept, and no light is made. With other factors this is not so (`units_change`).
 
-**3. The shift** (`shift`). `K = (f_e + m/4)/(f_o + m/4)`, with `f_e` at the start of the light and `f_o` at the observer. `shift_light`: for `m` small against `f` this is `f_e/f_o`, the reading of `OneShare.red`. `two_kinds`: **two kinds of matter with different `m` would see two shifts of one source.** The limit on `m` in `RestAndInertia` makes this a part in `10⁹` at most, so the reading of `red` stands.
+**3. The shift** (`shift`). `K = (f_e + m/4)/(f_o + m/4)`, with `f_e` at the start of the light and `f_o` at the observer. `shift_light`: for `m` small against `f` this is `f_e/f_o`, the reading of `OneShare.red`. `two_kinds`: **two kinds of matter with different `m` would see two shifts of one source.** That this part is small is not derived. It is measured: free fall limits `m` to a part in `10⁹` (`RestAndInertia`), and with it the reading of `red` stands.
 
 **4. Along and across** (`along`, `ratio_is`). A thing of one size in places is seen across as an angle, its size over the way `r` of the light, and along as a difference of shifts. So `Δz/Δθ = r · dK/dr`, and this is `H ∫ dK/H` with `H = v`. No size and no price of light is left in it. It takes light to go alike in all directions (`RoundLight`, for long waves), and the same size along and across in the mean.
 
@@ -24,7 +24,7 @@ The places stay, and `f` falls alike (`OneShare`). `w = 1/f` is the wait and `v`
 
 **Against the data** (`tools/seen_by_atoms.py`, six ratios of DESI DR2). `K log K` has `37`. The best of lines with matter and light has `26`, for four free numbers less than six. The best curve of any shape that obeys the bound has `9`. **So these six ratios are against the law of lines, with matter or not, and not against each sky that only slows.** The distances of the supernovae are the sharper test: with the brightness free the best of **all** skies that obey the bound has `1490` for `1580` of them, no better than the coasting sky, and the law with a push has `1386`. **So if the places stay and the share falls alike, the growth has to speed up, whatever its law is.**
 
-**Premises.** Those of `LoadedHop` and `OneShare`, with links that follow the hop. The share changes little while an atom turns once. That is for the atom only, light does not need it. The atom is a pair of two like records.
+**Premises.** Those of `LoadedHop` and `OneShare`, with links that follow the hop. The share changes little while an atom turns once. That is for the atom only, light does not need it. The atom is a pair of two like records, and that its line is the level of this pair is a reading.
 -/
 
 noncomputable section
