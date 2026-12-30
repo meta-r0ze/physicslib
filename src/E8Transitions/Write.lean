@@ -15,11 +15,11 @@ A charge that hops writes one whole unit on its link (`E8Action.LinkWorld.must_w
 * The field that goes with a moving charge has a part that goes round. A hop adds to what the hops before it wrote, so what goes off is not a fixed amount for each hop.
 * `stationary`: a charge that is held together with its field gives off nothing.
 
-**Long waves.** `soft_count`: with the inputs that are named there, the count of light of a charge that starts to move is `SuddenLight.oneWay`, with the same number in front. The inputs are premises: the weight of one unit of an oscillator, the sum over the two polarizations, a sudden start, and the density of the waves on one half of space (`WhichHop.parity`).
+**Long waves.** `soft_count`: with the inputs that are named there, the count of light of a charge that starts to move is `SuddenLight.oneWay`, with the same number in front. Two of the inputs are proved: the current is the group speed (`Current.velocity`), and the shift of the rate comes from the field that goes with the charge (`Following.after`). The others are premises: the weight of one unit of an oscillator, the sum over the two polarizations, a sudden start, and the density of the waves on one half of space (`WhichHop.parity`).
 
 `integral_floor`: the least field is one of real numbers, and the links hold whole ones. At the strength that is read this makes no difference that can be seen (`tools/whole_numbers.py`): the number on a link is spread over many units in the vacuum.
 
-**Open.** The field that goes with a charge at a steady speed, in this pulse.
+**Open.** That a charge and its field are held together in the whole pulse. For a source that is given, and weak waves, the field is in `Following`.
 -/
 noncomputable section
 namespace E8Transitions.Write

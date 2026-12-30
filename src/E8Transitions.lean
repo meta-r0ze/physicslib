@@ -54,6 +54,8 @@ import E8Transitions.SecondOrder
 import E8Transitions.LinkPair
 import E8Transitions.Emission
 import E8Transitions.Write
+import E8Transitions.Current
+import E8Transitions.Following
 import E8Transitions.MovingLights
 import E8Transitions.HeavyLight
 import E8Transitions.InSpace
