@@ -1,55 +1,16 @@
 import E8Substrate.E8Unique
 
 /-!
-# Independence of the lattice postulates
+# Two copies of E8
 
-Each of the postulates used to select E8 (positive-definite, even, unimodular, minimal rank) is
-needed: dropping any one of them admits a lattice that satisfies the others but not the
-conclusion. The first three examples violate `8 ∣ n` (`RankEight.rank_dvd_eight`); the fourth
-shows that without minimal rank an even unimodular positive-definite lattice need not have
-rank eight.
+`E8 ⊕ E8` is positive, even and unimodular, and its rank is 16. So these three do not lead to rank eight
+(`minimality_needed`). What each postulate of the vacuum rules out is in `VacuumIndependence`.
 -/
 
 noncomputable section
 open Matrix
 
 namespace E8Substrate.Postulates
-
-/-- `ℤ¹`: positive-definite and unimodular but odd; its rank is not divisible by 8. -/
-theorem evenness_needed : ∃ A : Matrix (Fin 1) (Fin 1) ℤ,
-    (A.map (Int.cast : ℤ → ℝ)).PosDef ∧ IsUnit A.det ∧
-      ¬ (∀ z : Fin 1 → ℤ, Even (z ⬝ᵥ (A *ᵥ z))) ∧ ¬ 8 ∣ 1 := by
-  refine ⟨1, PosDef.of_dotProduct_mulVec_pos ?_ fun x hx => ?_, by simp, ?_, by norm_num⟩
-  · ext i j; fin_cases i; fin_cases j; simp
-  · have h0 : x 0 ≠ 0 := fun h => hx (by ext i; fin_cases i; exact h)
-    simp [dotProduct, mulVec]
-    positivity
-  · intro h
-    have := h (fun _ => 1)
-    simp [dotProduct, mulVec] at this
-
-/-- `A₁` (Gram matrix `[2]`): positive-definite and even but not unimodular. -/
-theorem unimodularity_needed : ∃ A : Matrix (Fin 1) (Fin 1) ℤ,
-    (A.map (Int.cast : ℤ → ℝ)).PosDef ∧ (∀ z : Fin 1 → ℤ, Even (z ⬝ᵥ (A *ᵥ z))) ∧
-      ¬ IsUnit A.det ∧ ¬ 8 ∣ 1 := by
-  refine ⟨!![2], PosDef.of_dotProduct_mulVec_pos ?_ fun x hx => ?_, fun z => ?_, ?_, by norm_num⟩
-  · ext i j; fin_cases i; fin_cases j; simp
-  · have h0 : x 0 ≠ 0 := fun h => hx (by ext i; fin_cases i; exact h)
-    simp [dotProduct, mulVec]
-    nlinarith [mul_self_pos.mpr h0]
-  · exact ⟨z 0 * z 0, by simp [dotProduct, mulVec]; ring⟩
-  · simp [Int.isUnit_iff]
-
-/-- The hyperbolic plane `II₁,₁`: even and unimodular but indefinite; rank 2. -/
-theorem positivity_needed : ∃ A : Matrix (Fin 2) (Fin 2) ℤ,
-    A.IsSymm ∧ (∀ z : Fin 2 → ℤ, Even (z ⬝ᵥ (A *ᵥ z))) ∧ IsUnit A.det ∧
-      ¬ (A.map (Int.cast : ℤ → ℝ)).PosDef ∧ ¬ 8 ∣ 2 := by
-  refine ⟨!![0, 1; 1, 0], ?_, fun z => ?_, ?_, fun h => ?_, by norm_num⟩
-  · ext i j; fin_cases i <;> fin_cases j <;> rfl
-  · exact ⟨z 0 * z 1, by simp [dotProduct, mulVec, Fin.sum_univ_two]; ring⟩
-  · simp [Matrix.det_fin_two]
-  · have := h.dotProduct_mulVec_pos (x := ![1, 0]) (by simp)
-    simp [dotProduct, mulVec, Fin.sum_univ_two] at this
 
 /-- Block-diagonal sum of two copies of an 8×8 matrix (index type `Fin 8 ⊕ Fin 8`, rank 16). -/
 def blk {R : Type*} [Zero R] (M : Matrix (Fin 8) (Fin 8) R) :

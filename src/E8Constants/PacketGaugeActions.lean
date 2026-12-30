@@ -1,6 +1,8 @@
 import E8Constants.CarrierActions
 import E8Action.LinkEvolution
-import E8Constants.LinkMassExponential
+import E8Action.HermitianTransport
+import E8Constants.LinkFromEvents
+import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.Matrix.Reindex
 import Mathlib.Data.Matrix.Block

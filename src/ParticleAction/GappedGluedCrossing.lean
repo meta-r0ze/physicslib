@@ -112,7 +112,7 @@ one line, the inventory's static sterile slot. Its orthogonal complement is
 the generator's range (`occupied_fixed_iff`), and the weak and colour
 updates preserve that sector (`gauge_updates_preserve`). This uses the
 existing packet representation. Relative phase to the reference is a
-different readout (`E8Constants.SectorCapabilities.sterile_has_relative_phase`).
+different readout.
 
 `staticLight_agrees` transports the occupied projection to the
 static wall in each generation. Applying it to the output of the

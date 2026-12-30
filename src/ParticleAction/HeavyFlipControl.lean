@@ -15,7 +15,7 @@ noncomputable section
 namespace ParticleAction.HeavyFlipControl
 
 open ControlledGluedRegister E8Constants.PacketGaugeActions
-open E8Action
+open E8Action E8Transfer
 
 abbrev Wire := Fin 3 × Channels × Fin 8
 abbrev Record := Bool × Bool

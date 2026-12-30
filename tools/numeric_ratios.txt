@@ -63,14 +63,10 @@ E8Action/UniformGaugeAction.triangleTarget 1/2
 E8Action/WallChiralCurrent.projector 1/2
 E8Action/WallDispersion.signProj 1/2
 E8Action/WeakVertex.PL 1/2
-E8Constants/BetaUniversality.gaugeCoeff 11/3
 E8Constants/ChainCouplings.electromagneticCouplingSquared 1/2
-E8Constants/ColourGeometricLoad.biased 1/2 1/6
 E8Constants/ColourNormalization.colourT3 -1/2 1/2
 E8Constants/ColourNormalization.colourT8s 1/2
-E8Constants/ExclusionLawAudit.extensiveRequired 16/171
 E8Constants/GaugeGroupFactor.eventDensity 1/12
-E8Constants/GaugePersistenceChoice.work 10/3
 E8Constants/GaugeReadoutWeights.equalIndexWitness 2/73 3/73 6/73
 E8Constants/GaugeReadoutWeights.uniformWeights 1/16
 E8Constants/GaugeTraceNormalization.adjustedMixing 10/3

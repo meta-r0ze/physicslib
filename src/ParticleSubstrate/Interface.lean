@@ -9,7 +9,7 @@ import E8Action.Machine.CoherentRefresh
 import E8Action.Machine.RecordSupply
 import E8Action.Machine.RegisterControl
 import E8Action.Machine.GluedRegister
-import E8Action.Machine.ReferenceClassHop
+import E8Transfer.ReferenceClassHop
 import E8Action.Machine.SubstrateWeylRoots
 import E8Action.Machine.RecordTransport
 import E8Action.Machine.RegisterInteraction
@@ -24,7 +24,7 @@ import E8Action.PersistenceSelection
 import E8Action.SplitClassBlindFlip
 import E8Transfer.CertainTransferRate
 import E8Action.GenerationOrientation
-import E8Action.ReferenceNode
+import E8Transfer.ReferenceNode
 
 /-!
 
@@ -544,9 +544,9 @@ namespace Route
 export E8Action.GenerationWalls (side omitted encode decode_side side_decode one_class_per_wall
   balanced_classification exchange_not_generation_only)
 export E8Action.GenerationOrientation (side_classes type_is_gen type_label swap_keeps_label)
-export E8Action.ReferenceClassHop (stationary_iff out_of_reference_kills_light
+export E8Transfer.ReferenceClassHop (stationary_iff out_of_reference_kills_light
   touches_reference_class)
-export E8Action.ReferenceNode (restoring_two_classes direct_three_classes restoring_series)
+export E8Transfer.ReferenceNode (restoring_two_classes direct_three_classes restoring_series)
 export E8Action.GluedRegister (crossing_walls crossing_word_glued crossing_word_pure)
 
 end Route

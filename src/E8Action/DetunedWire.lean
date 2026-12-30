@@ -1,5 +1,5 @@
 import E8Action.ReferenceWallRotation
-import E8Action.UndetunedWall
+import E8Action.CyclicSeesaw
 
 /-!
 # The detuned wire operator with carriers placed by glue arithmetic
@@ -21,8 +21,6 @@ state spaces of `GenerationSector` and is withdrawn, E8Action OVERVIEW.)
 * `shift_entry`, `single_wall_class`.
 * `vector_on_heavy_edge`: the vector class `0` sits at `(1, 0)`, joining the heavy label `0` to label `1`.
 * `detunedWireOperator δ κ_R κ_O = diag κ_R · (δ + cyc (shift κ_O))`.
-* `undetuned`: at `δ = 0` with the swap × exchange symmetry (`κ_O = (K, k_c, k_s)`): entries
-  `(k_s K, k_c², K k_s)`, singular values `(kK, k², kK)` (`UndetunedWall.undetuned_operator`).
 * `det_detunedWireOperator`: `det = κ_R 0 κ_R 1 κ_R 2 (δ³ + κ_O 0 κ_O 1 κ_O 2)`.
 -/
 
@@ -42,12 +40,6 @@ theorem shift_entry (κO : Fin 3 → ℂ) (h : Fin 3) : cyc (shift κO) (h + 1) 
 
 /-- **The vector carrier joins the heavy label `0` to label `1`.** -/
 theorem vector_on_heavy_edge (κO : Fin 3 → ℂ) : cyc (shift κO) 1 0 = κO 0 := rfl
-
-/-- **Undetuned, with the swap × exchange symmetry**: `UndetunedWall.undetuned_operator`. -/
-theorem undetuned (K ks kc : ℂ) :
-    detunedWireOperator 0 ![K, ks, kc] ![K, kc, ks] = cyc ![ks * K, kc * kc, K * ks] := by
-  simp only [detunedWireOperator, X, zero_smul, zero_add]
-  exact UndetunedWall.undetuned_operator K ks kc
 
 /-- **The determinant.** -/
 theorem det_detunedWireOperator (δ : ℂ) (κR κO : Fin 3 → ℂ) :

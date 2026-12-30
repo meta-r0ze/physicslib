@@ -4,9 +4,9 @@ import E8Constants.HermitianMass
 /-!
 # The selected vacuum has `θ̄ = 0` for any quark mass phase
 
-`VacuumWeight` and `SectorExchange` reach `θ̄ = 0` in two steps: the vacuum selects `θ = 0`
+An older route reached `θ̄ = 0` in two steps: the vacuum selects `θ = 0`
 (`VacuumModulus.strict_modulus`), and Hermitian positive masses make `arg det M = 0`. The second
-step needs a unique least-cost update (`exchange_fixed_of_unique`), which fails for continuous
+step needs a unique least-cost update, which fails for continuous
 tie families (`ParticleTransfer.ReferenceSelection`).
 
 With quarks the second step is not needed. Persistence selects the vacuum phase `θ`, and the

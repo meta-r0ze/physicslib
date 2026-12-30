@@ -9,7 +9,7 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 
 `ReferenceDetuning`: the reference persists as a stationary zero mode of the same update the
 flavor fermions see, so the reference wall has no on-site flip (`δ_R = 0`); with both walls
-undetuned on a single label the mass ordering reverses (`UndetunedWall`), so `δ_O ≠ 0` and no single
+undetuned on a single label two of the three masses are equal and the ordering reverses, so `δ_O ≠ 0` and no single
 label of the other wall is stationary. With the three labels coupled by the wire
 (`DetunedWire.detunedWireOperator δ κ_R κ_O = diag κ_R · (δ + cyc κ_O)`) the other wall can still carry a stationary
 light state, a superposition over labels.

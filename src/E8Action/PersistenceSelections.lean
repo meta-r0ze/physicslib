@@ -1,22 +1,12 @@
-import E8Action.ReferenceNodeBoundary
 import E8Action.NativeWallOffset
 
 /-!
-# Three selections by the persistence pillars
+# Two selections by the persistence pillars
 
-Three E8Action choices were left between admitted alternatives. Each is settled here by a pillar
+Two E8Action choices were left between admitted alternatives. Each is settled here by a pillar
 already used elsewhere in the library, not by the data.
 
-**1. The restoring node's spectator ports are free (Toll / Economy).**
-`ReferenceNodeBoundary`: a free spectator port gives the two-leg series response; a port held by the
-host at a fixed potential adds a load `g > 0`, and the response equals the series value exactly
-when `g = 0` (`series_iff_no_load`). Holding a port is maintenance: it moves current through the
-clamp, which has a positive price for any nonzero load, and nothing is paid for a port no protocol
-uses. `free_boundary_selected`: the unique cheapest boundary is zero load, and then the coupling is
-the series value; with equal legs `α` (Closure) it is `α/2` (`free_boundary_equal`). This fixes
-`ReferenceNode`'s `k/K = α/2`.
-
-**2. The other wall's flip is the coherent event (Economy, squared-energy price).**
+**1. The other wall's flip is the coherent event (Economy, squared-energy price).**
 `NativeWallOffset.generator_split`: the lazy `β` event is the flip part plus the offset
 `c · P_O` (`c = gap/2 > 0`) on its wall; the coherent paired-root and class-blind programs
 (`PairedRootFlip`, `ClassBlindFlip`) realize the same net `β` rotation with no offset. Pricing a
@@ -27,7 +17,7 @@ coherent realization has none. So the coherent event is the cheaper realization 
 and the light masses are the singular values of the wire's mass (`DetunedWire`),
 not their squares (the retired lazy-offset reading).
 
-**3. The reference occupies one class (Margin, then Economy).**
+**2. The reference occupies one class (Margin, then Economy).**
 On the reference's wall the native exchanges are class-blind (`CarrierAdmittance.uniform_hop`), and
 `ReferenceClassHop` shows a reference stays a zero mode only if the exchanges out of its support
 vanish there. A stationary reference spread over two classes exists (an antisymmetric combination,
@@ -45,29 +35,7 @@ noncomputable section
 namespace E8Action.PersistenceSelections
 open Matrix
 
-/-! ## 1. The restoring node's boundary -/
-
-/-- **The free port is the unique cheapest boundary, and it gives the series response.** -/
-theorem free_boundary_selected (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (price : ℝ → ℝ)
-    (h0 : price 0 = 0) (hpos : ∀ g, 0 < g → 0 < price g) :
-    (∀ g, 0 ≤ g → price 0 ≤ price g) ∧ (∀ g, 0 ≤ g → price g = price 0 → g = 0) ∧
-      ReferenceNodeBoundary.coupling a b 0 = ReferenceNodeBoundary.series a b := by
-  refine ⟨fun g hg => ?_, fun g hg he => ?_, ?_⟩
-  · rcases hg.eq_or_lt with h | h
-    · rw [← h]
-    · rw [h0]; exact (hpos g h).le
-  · by_contra hne
-    have := hpos g (lt_of_le_of_ne hg (Ne.symm hne))
-    rw [he, h0] at this; exact lt_irrefl 0 this
-  · exact (ReferenceNodeBoundary.series_iff_no_load a b 0 ha hb le_rfl).2 rfl
-
-/-- With equal legs the selected boundary gives `α/2`. -/
-theorem free_boundary_equal (α : ℝ) (hα : 0 < α) :
-    ReferenceNodeBoundary.coupling α α 0 = α / 2 := by
-  rw [(ReferenceNodeBoundary.series_iff_no_load α α 0 hα hα le_rfl).2 rfl]
-  exact ReferenceNodeBoundary.equal_floating α hα
-
-/-! ## 2. The flip event -/
+/-! ## 1. The flip event -/
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
@@ -94,7 +62,7 @@ theorem no_offset_price (ψ : n ⊕ n → ℂ) :
     price ((0 : ℂ) • (NativeWallOffset.projector : Matrix (n ⊕ n) _ ℂ)) ψ = 0 := by
   simp [price]
 
-/-! ## 3. The reference's class -/
+/-! ## 2. The reference's class -/
 
 /-- **Robust to independent class phases exactly when each exchange column on the support vanishes.** -/
 theorem robust_iff (X : Matrix (Fin 3) (Fin 3) ℂ) (u : Fin 3 → ℂ) :

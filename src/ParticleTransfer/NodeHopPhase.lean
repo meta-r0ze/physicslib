@@ -178,16 +178,16 @@ theorem clock_forbids_21 {X : Type*} (clock : X → ZMod 43) (step : X → X)
 3. Map / Reversible Encoding: a physical reference-phase boundary condition.
    `InformationTransfer.TransferChannel.phase` is a supplied field. At fixed
    cost its admissibility and rate ignore that phase (`channel_phase_free`).
-   `InterferenceReadout.phase_probability`, `PhaseToRecord` and
-   `CarrierPhaseResponse` compute responses to supplied phases. They select
+   `InterferenceReadout.phase_probability` and `PhaseToRecord`
+   compute responses to supplied phases. They select
    no phase; unconstrained positive phase-repair pricing prefers zero flag.
 4. Nested Rule 3: a complex, frequency-dependent crossing impedance with an
    identified reference load. `ImpedanceMatching.reflection`, `MassInterfaceCavity`
    and `WallImpedanceModel` are real. They provide sign phases only. A reactive
    node response is not hidden in these budget or Schur-factorization laws.
 5. Clock/Protocol: a selected carrier program, rate, duration and mode.
-   `RootTransferPhase`, `OddCarrierPhase`, `CompletedCarrierPhase` and
-   `CarrierPhaseComparison` already supply reconstructed phase circuits.
+   `RootTransferPhase`, `OddCarrierPhase` and `CompletedCarrierPhase`
+   already supply reconstructed phase circuits.
    Their phase is gap(p)*t or a specified quarter-time program; they do not
    select a node event. The clock and orbit tests above supply no period 21.
 

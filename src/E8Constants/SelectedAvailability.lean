@@ -10,7 +10,7 @@ import PersistenceMechanics.LawSelection
 uniquely minimizes the specified average/worst return costs. Applying that
 selection to a physical reference process still requires its admissible candidate
 family and action-rate model. This module computes consequences of the uniform
-law; `SelectedColourLoad` supplies the arbitrary-minimizer implication.
+law.
 
 * `selected_mass`: the selected law gives each cell `1/172`, is normalized, and is tick
   invariant.

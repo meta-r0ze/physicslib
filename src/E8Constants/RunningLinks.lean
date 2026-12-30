@@ -1,7 +1,7 @@
 import E8Action.RunningCoefficients
 import E8Constants.ReadoutScales
 import E8Constants.StrongRunning
-import E8Constants.BetaUniversality
+import Mathlib.Tactic
 
 /-!
 # Paper III's running coefficients come from Paper II
@@ -12,7 +12,7 @@ The one-loop coefficients used in Paper III's running tests are the values of
 * `readout_scales_coefficient`: `ReadoutScales.implied` uses `23/(6π) = b₀(SU(3), 5)/(2π)`.
 * `threshold_coefficients`: `StrongRunning.invThreshold` uses `b₀(SU(3), 5)` and `b₀(SU(3), 4)`, and
   `invThree` uses `b₀(SU(3), 3) = 9`.
-* `gauge_coefficient`: `BetaUniversality.gaugeCoeff` is the gauge part `spinTerm 2 · C_A`.
+* `gauge_coefficient`: the gauge part `spinTerm 2 · C_A` is `(11/3) C_A`. So `11` for colour is `C_A = 3`, and `22/3` for weak is `C_A = 2`. The `11` is no sum of ranks, since `22/3` is not.
 -/
 
 namespace E8Constants.RunningLinks
@@ -28,7 +28,7 @@ theorem threshold_coefficients :
   obtain ⟨h3, h4, h5, -⟩ := qcd_values
   rw [h3, h4, h5]; norm_num
 
-theorem gauge_coefficient (cA : ℚ) : BetaUniversality.gaugeCoeff cA = spinTerm 2 * cA := by
-  rw [gauge_part]; rfl
+theorem gauge_coefficient (cA : ℚ) : 11 / 3 * cA = spinTerm 2 * cA := by
+  rw [gauge_part]
 
 end E8Constants.RunningLinks

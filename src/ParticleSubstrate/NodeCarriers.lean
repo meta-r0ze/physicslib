@@ -1,8 +1,7 @@
 import E8Transfer.NodeElimination
 import E8Transfer.ReferenceRouting
 import E8Constants.ExchangeAxis
-import E8Action.NodeAmplitude
-import E8Action.Machine.ReferenceClassHop
+import E8Transfer.ReferenceClassHop
 import ParticleSubstrate.HandoffAdmittance
 import ParticleSubstrate.TypedModes
 
@@ -32,7 +31,7 @@ ratio, shared species prediction or numerical value is exported here.
 -/
 noncomputable section
 namespace ParticleSubstrate.NodeCarriers
-open Matrix E8Action ConcreteFermion
+open Matrix E8Action E8Transfer ConcreteFermion
 
 /-- Every other admissible shift has a starting class touching the reference.
 This is the negation of a universal direct route, not a count of node events. -/
@@ -147,6 +146,6 @@ theorem one_leg_magnitude (t : ℝ) (h : t^2=E8Substrate.causalCoupling) :
 an opposite-wall carrier-amplitude theorem. -/
 theorem two_leg_admittance :
  1/(1/E8Substrate.causalCoupling+1/E8Substrate.causalCoupling)=
- E8Substrate.causalCoupling/2 := NodeAmplitude.node_series _
+ E8Substrate.causalCoupling/2 := NodeElimination.node_series _
 
 end ParticleSubstrate.NodeCarriers

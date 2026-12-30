@@ -8,7 +8,7 @@ Coordinate Jump. This library is their E8 instance.
 | Start here | Purpose |
 | --- | --- |
 | [OVERVIEW](OVERVIEW.md) | What each module proves, grouped by topic |
-| [TODO](TODO.md) | Modules still to move here, and open work |
+| [TODO](TODO.md) | Open work |
 
 The particle-level transfers (the CKM and PMNS readouts) are in ParticleTransfer; they build on
 these lemmas (for example `KronSeries` and `VubSeriesPath` on `NodeElimination`).

@@ -5,7 +5,7 @@ import E8Constants.SelectedAvailability
 # A schedule cannot skip a cell it has not read
 
 `ContentWeight` leaves two weights for a unit of stored content. The unit is refreshed by comparing its cell
-with the reference, and the reference does not compare with itself (`ExclusionLawAudit.relJob_self`). So
+with the reference, and the reference does not compare with itself. So
 the weight is the share of visits that do not land on the reference's own cell.
 
 * `blind_weight`: **if the visits do not depend on where the reference is, the share is `171/172`**, for any

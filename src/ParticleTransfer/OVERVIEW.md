@@ -110,8 +110,8 @@ The lepton use of this nine-entry table is in [Leptons](#leptons).
 | Mode (`InformationTransfer`) | Quark route | E8 lemmas (E8Transfer and below) | ParticleTransfer modules |
 | --- | --- | --- | --- |
 | Conduction | in-cycle, avoids the reference | `ReferenceRouting.direct_iff` | `HalfTurnAperture`, ParticleAction `Transfer.HalfTurnMixing`, `ConductionRule` |
-| Promotion | through the reference wall | `NodeElimination.one_leg`, `two_legs`; E8Action `NodeAmplitude` | `PromotionPath`, `LinkFlux` |
-| Jump | the other wall, legs in series | `NodeElimination.eliminate_node`; E8Action `KronReduction` | `VubSeriesPath`, `KronSeries`, `TransferAmplitude` |
+| Promotion | through the reference wall | `NodeElimination.one_leg`, `two_legs`, `node_series` | `PromotionPath`, `LinkFlux` |
+| Jump | the other wall, legs in series | `NodeElimination.eliminate_node`; `NodeElimination.kron_two` | `VubSeriesPath`, `KronSeries`, `TransferAmplitude` |
 | Phase | interference at the removal corner | `WallHopPhase.quarter_turns_cancel` | `EventTransfer`, `CPPhases` |
 
 ParticleAction `NodeBoundary.mode` assigns the modes to the three classes (0 conduction,
@@ -441,11 +441,11 @@ check downstream files with `./build.sh lean`, and run `./build.sh audit`.
 
 ## Shared node sources
 
-Generic `NodeElimination` and `ReferenceRouting` are now in E8Action;
+Generic `NodeElimination` and `ReferenceRouting` are in E8Transfer;
 internal-axis `ExchangeAxis` counts are in E8Constants. Imports and theorem
 references use those canonical locations. No duplicate ParticleTransfer sources remain.
 `KronSeries` retains its flavor-specific comparison; generic network identities
-remain in E8Action `KronReduction` and `NodeAmplitude`.
+are in `NodeElimination`.
 
 ## Texture-zero mass ratio (retired 2026-12-08)
 

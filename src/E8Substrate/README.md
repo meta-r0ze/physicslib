@@ -17,7 +17,7 @@ lake exe cache get
 `./build.sh E8Substrate` builds the library. The whole-tree audits run with
 `./build.sh audit` (strict axioms, readable/import checks, class-number audit).
 
-- **E8Margin.** Substrate phase margin `(Δ−χ)/Δ = 41/43` and its application to channel weights.
+- **E8Margin.** Substrate phase margin `(Δ−χ)/Δ = 41/43`.
 
 - **Event probability and Toll.** `PersistenceMechanics.EventCount` defines
   uniform event probability and expected cost. NetCost keeps the vacuum ledger. Use the Toll boundary names

@@ -1,5 +1,6 @@
 import E8Action.LinkEvolution
-import E8Constants.LinkMassExponential
+import E8Action.HermitianTransport
+import E8Constants.LinkSpectralResponse
 
 /-! Controlled quadratic response of uniform comparison on a finite Hermitian
 packet. This derives the normalized trace coefficient, retaining the chosen

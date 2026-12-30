@@ -1,4 +1,5 @@
-import E8Constants.ControllerIdentification
+import E8Constants.TypedRepairWork
+import Mathlib.Order.SetNotation
 import E8Action.Machine.FactorRepair
 import E8Constants.GaugeGroupFactor
 
@@ -30,7 +31,6 @@ structure, without the mixing constraint:
   has exactly `repairs t` events.
 * `rule_eq_witness`, `rule_mixing`: the rule gives `(2, 1, 1, 1, 1, 0)` and hence `clockRatio`,
   which is now a consequence rather than the constraint the rule was fitted to.
-* `rule_least`: it costs no more than any positive typed repair that gives `clockRatio`.
 * `chain_mixing`, `rule_chain_mixing`: the event-priced chain (`GaugeGroupFactor.eventCoupling`,
   `g² = n/(κ·toll·m·W)` with ledgers `43` and `N_sys − 43`) gives the mixing
   `GaugeReadoutWeights.mixing` for any positive weights, independent of toll·m. With the derived
@@ -50,7 +50,7 @@ structure, without the mixing constraint:
 
 noncomputable section
 namespace E8Constants.RootRepairRule
-open RequirementTable TypedRepairWork ControllerLedger GaugeReadoutWeights
+open RequirementTable TypedRepairWork GaugeReadoutWeights
 
 /-- Number of non-abelian factors (colour, weak) a carrier type is charged under. -/
 def nonAbelian (t : Ty) : ℕ :=
@@ -73,15 +73,6 @@ theorem rule_eq_witness : ruleRepairs = weakWitness := rfl
 theorem rule_mixing : mixing (weights ruleRepairs) = E8Constants.clockRatio := by
   rw [rule_eq_witness, target_iff _ (by norm_num [Positive, weakWitness])]
   norm_num [weakWitness]
-
-/-- **The rule is least-cost** among positive typed repairs that give E8's mixing. -/
-theorem rule_least (r : Repairs) (hr : Positive r)
-    (h : mixing (weights r) = E8Constants.clockRatio) :
-    activeBudget ruleRepairs ≤ activeBudget r := by
-  rw [rule_eq_witness]
-  have h21 : activeBudget weakWitness = 21 := by norm_num [activeBudget, weakWitness]
-  rw [h21]
-  exact target_budget_bound r hr ((target_iff r hr).mp h)
 
 /-- **Weak acts on the doublet index only**: it reverses every coordinate, so a carrier keeps its
 axis and changes sign. -/

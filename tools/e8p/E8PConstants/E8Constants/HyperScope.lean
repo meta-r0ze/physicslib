@@ -3,7 +3,7 @@ import E8Constants.Values
 /-!
 # Which hypercharge scope the W mass allows
 
-`SectorCapabilities` shows that hypercharge's payload could be priced by different task scopes:
+Hypercharge's payload could be priced by different task scopes:
 all sixteen channels (the whole phase, as `RequirementComplement` assigns), the fifteen with
 nonzero charge, or the fourteen whose phase differs from the reference's
 (`relative_phase_counts`). With the weak ledger `43` fixed, these give footprints

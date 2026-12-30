@@ -15,6 +15,9 @@ direct link entry between them vanishes. This module shows what eliminating the 
   conductance, `ParticleSubstrate.HandoffAdmittance.through_eq_conductance`), the two-leg coupling has
   size `w` and enters the mixing **amplitude**; a single leg has amplitude `√w`, so `w` is a
   mixing **probability**.
+* `kron_two`, `kron_three`: in a conserving network, where each diagonal entry is the sum of the
+  conductances, elimination at zero energy gives elements in series. `node_series`: two equal legs
+  give `α/2`. This is an admittance. It is no carrier rate without a process, a boundary and a duration.
 
 With `w = α` this gives the split: states that reach the node from outside (colour carriers, off the reference axis) mix through two legs, amplitude `∝ α`
 (`|V_ub|`, `|V_cb|`); a state that sits on the reference's own axis needs only one leg, probability
@@ -56,5 +59,23 @@ theorem two_legs (t₁ t₂ w : ℝ) (hw : 0 ≤ w) (h₁ : t₁ ^ 2 = w) (h₂ 
 
 theorem one_leg (t w : ℝ) (h : t ^ 2 = w) : |t| = Real.sqrt w := by
   rw [← h, Real.sqrt_sq_eq_abs]
+
+/-- **A node of a conserving network** with legs `g₁`, `g₂`, at zero energy, reduces to the series admittance (Kron reduction). -/
+theorem kron_two (g₁ g₂ : ℝ) (h₁ : 0 < g₁) (h₂ : 0 < g₂) :
+    (-g₁) * (-g₂) / (0 - (g₁ + g₂)) = -(1 / (1 / g₁ + 1 / g₂)) := by
+  have hs : g₁ + g₂ ≠ 0 := by positivity
+  rw [show (0 : ℝ) - (g₁ + g₂) = -(g₁ + g₂) by ring,
+    show 1 / g₁ + 1 / g₂ = (g₁ + g₂) / (g₁ * g₂) by field_simp; ring]
+  field_simp
+
+/-- One more node in the chain adds the next element in series. -/
+theorem kron_three (g₁ g₂ g₃ : ℝ) :
+    1 / (1 / (1 / (1 / g₁ + 1 / g₂)) + 1 / g₃) = 1 / (1 / g₁ + 1 / g₂ + 1 / g₃) := by
+  rw [one_div_one_div]
+
+/-- **Two node legs of admittance `α` in series give `α/2`.** -/
+theorem node_series (α : ℝ) : 1 / (1 / α + 1 / α) = α / 2 := by
+  have h : (1 : ℝ) / α + 1 / α = 2 / α := by ring
+  rw [h, one_div_div]
 
 end E8Transfer.NodeElimination

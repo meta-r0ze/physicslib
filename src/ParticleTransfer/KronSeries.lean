@@ -1,5 +1,5 @@
 import ParticleTransfer.VubSeriesPath
-import E8Action.KronReduction
+import E8Transfer.NodeElimination
 
 /-!
 # Why a node-crossing amplitude is a series admittance: the link is a conserving network
@@ -12,9 +12,9 @@ If the link conserves what it transfers (Kirchhoff: each row sums to zero, Conse
 network Laplacian: the off-diagonal entries are minus the conductances, `t = −g`, and each node's
 diagonal is the sum of its incident conductances, `E = g₁ + g₂`. At zero energy (`e = 0`, the
 light sector of `E8Action.WallSeesaw`) eliminating the node is Kron reduction:
-* `E8Action.KronReduction.kron_two`: the effective coupling is `−g₁g₂/(g₁ + g₂) = −1/(1/g₁ + 1/g₂)`, minus the series
+* `E8Transfer.NodeElimination.kron_two`: the effective coupling is `−g₁g₂/(g₁ + g₂) = −1/(1/g₁ + 1/g₂)`, minus the series
   admittance. So `e − E = −(g₁ + g₂)` is the node's own conductance, not a free denominator.
-* `E8Action.KronReduction.kron_three`: eliminating a second internal node in a chain adds the next element in series,
+* `E8Transfer.NodeElimination.kron_three`: eliminating a second internal node in a chain adds the next element in series,
   `1/(1/g₁ + 1/g₂ + 1/g₃)`.
 * `vub_from_kron`: with the two node legs `g = α = 1/Z` and the unit boundary `g = 1/π`, the
   reduced coupling is `1/(2Z + π) = CKM.s13`.

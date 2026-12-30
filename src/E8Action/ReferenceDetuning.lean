@@ -15,7 +15,7 @@ the second wall, components `(0, 0, a, b)`. Allow a separate detuning on each wa
   first wall's detuning is unconstrained.
 * `first_wall_action`, `stationary_first_iff`: the same on the first wall: its `Γ = +1` state is
   stationary exactly when `δ₁ = 0`. Both stationary would be the undetuned wire, whose mass ordering
-  is reversed (`UndetunedWall`); so with the reference stationary, the other wall's chiral state is
+  is reversed; so with the reference stationary, the other wall's chiral state is
   not, and `δ₁ ≠ 0` is a statement that nothing persists stationary there.
 
 **Reading.** If the reference persists as a stationary zero mode of the same update the flavor
@@ -80,7 +80,7 @@ theorem first_wall_action (δ₁ δ₂ : ℝ) (a b : ℂ) :
 
 /-- **A first-wall chiral state is stationary exactly when the first wall has no detuning.** So if
 both walls' chiral states were stationary, `δ₁ = δ₂ = 0`: the undetuned wire, whose ordering is
-reversed (`E8Action.UndetunedWall`). With the reference's wall stationary (`stationary_iff`), the
+reversed. With the reference's wall stationary (`stationary_iff`), the
 other wall's chiral state cannot be. -/
 theorem stationary_first_iff (δ₁ δ₂ : ℝ) (a b : ℂ) (hab : a ≠ 0 ∨ b ≠ 0) :
     Hw δ₁ δ₂ *ᵥ Sum.elim ![a, b, 0, 0] (fun _ => 0) = 0 ↔ δ₁ = 0 := by

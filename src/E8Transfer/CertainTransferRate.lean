@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 /-!
 # A certain transfer fixes a rate only with the event's duration
 
-`NodeAmplitude` normalizes the vector-class carrier to admittance `K = 1`: an in-cycle event passes
+`NodeElimination.node_series` normalizes the vector-class carrier to admittance `K = 1`: an in-cycle event passes
 with certainty. `CarrierFlip` puts a carrier of hop amplitude `t` (a Hamiltonian rate) in the
 chirality-flip slot as `−r t/2`. These are different quantities: admittance is a transmission
 probability per event (`ParticleSubstrate.HandoffAdmittance`), `t` is a rate.

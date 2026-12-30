@@ -30,7 +30,6 @@ import E8Action.Machine.MatterContinuum
 import E8Action.Machine.FactorRepair
 import E8Action.Machine.RootMaintenance
 import E8Action.Machine.CarrierRootGate
-import E8Action.Machine.ReferenceClassHop
 import E8Action.Machine.RecordFeedbackBoundary
 import E8Action.Machine.CarrierReferenceCycle
 import E8Action.Machine.CarrierProbe

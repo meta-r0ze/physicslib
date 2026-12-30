@@ -3,7 +3,7 @@ import E8Constants.ColourChannels
 /-!
 # Conditional comparison of common stored-content weights
 
-`ExclusionLawAudit` left two contracts for maintaining stored content: intensive (a per-cell
+There are two contracts for maintaining stored content: intensive (a per-cell
 density maintained relationally from the reference, giving weight `η = 171/172` per unit) and
 extensive (weight `1`). A proposed common contract assigns the same weight `w` to payload and gluon
 1-form components stored in the grid registers. The assignment, common operational
@@ -17,7 +17,6 @@ rows are treated as the address frame with weight `1` in these formulas.
   `16η < 16` and `12η < 12`. It does not prove that the contracts execute the same
   required work, or that either has a complete physically admissible schedule.
   Economy can select between them only after those obligations are established.
-  The historical theorem name is retained for compatibility.
 
 -/
 

@@ -1,6 +1,23 @@
 import E8Constants.GaugeReadoutWeights
-import E8Constants.GaugePersistenceChoice
+import E8Constants.GaugeTraceNormalization
+import E8Constants.GaugeLedgers
+import E8Constants.EventStiffness
+import E8Constants.Partition
+import E8Constants.General.ReferenceCapacity
+import E8Constants.AvailabilityAudit
+import E8Constants.SelectedAvailability
+import E8Action.Machine.RefreshSchedule
+import E8Substrate.Channels
+import E8Substrate.DefectDescription
+import E8Substrate.Distinctions
+import E8Substrate.Lattices
+import E8Substrate.NetCost
 import PersistenceMechanics.LawSelection
+import PersistenceMechanics.Service
+import PersistenceMechanics.WorkSelection
+import Mathlib.Combinatorics.SimpleGraph.Finite
+import Mathlib.Logic.Equiv.Fin.Rotate
+import Mathlib.Tactic
 
 /-!
 # Raw and effective gauge ledgers
@@ -10,8 +27,8 @@ indices are weak `2`, colour `2`, hypercharge `10/3`. If the ledgers `43` and `1
 are **raw** refresh weights, the indices multiply them and the weak fraction is
 `s_raw = 5547/37777` (`raw_mixing_exact`). If they are **effective**, already index-weighted
 stiffness, the fraction is the manuscript's `1849/8295` (`effective_work_matching`).
-`GaugePersistenceChoice` showed that raw floors plus maximum throughput select the raw
-reading, and that queue persistence alone does not decide.
+If raw floors and the greatest throughput decide, the raw reading wins (git: `a65eaf06`,
+`GaugePersistenceChoice`), and queue persistence alone does not decide.
 
 Preparation alone leaves this choice open.
 

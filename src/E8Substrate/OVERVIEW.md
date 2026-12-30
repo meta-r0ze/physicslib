@@ -138,7 +138,7 @@ The share is signed and is given as a percent. A zero entry is exact.
 | `E8Substrate/SelfReadable`, `Parity`, `OrthogonalExchange`, `Sectors`, `Channels`, `ChannelSymmetry` | unimodularity, evenness, sectors, channels; the uniform channel measure from E8 symmetry |
 | `E8Substrate/DerivedParameters`, `E8Invariants`, `CapacityBarbier`, `CapacityEnvelope`, `CauchyPolygon`, `CircleLength`, `Distinctions`, `Descartes`, `TollFilters`, `ClosureSymmetry`, `PersistenceEvents`, `PersistenceMaximin`, `PersistenceCounts`, `DefectDescription`, `NetCost`, `NetIndex`, `Impedance*`, `PillarValues` (exact Toll and Margin), `ProtocolToll` | parameters and the six terms |
 | `E8Substrate/E8Values.lean` | canonical E8 record names `D, Δ, ν, σ, χ, R_M, N`, the derived loads, and `overhead`; exported by the `E8Substrate` root |
-| `PersistenceMechanics/Pillars`, `Comparison`, `PhysicalBridge` | PM failure modes, Postulate R, and conditional physical bridge lemmas |
+| `E8Substrate/PhysicalBridge` | The events of the Toll term, and what the reading of `Z` as the inverse coupling still asks for |
 | `E8Substrate/SIUnits` | the single source for unit conversions (CODATA 2022 `m_e`, exact `ħc` and `c`); `m_e` is the mass unit by proof (`scale_no_unique_min`), not a prediction |
 | measured α comparisons | moved to the e8p layer (`E8PConstants.E8Substrate.ExperimentalComparison`); not part of the axiom-checked tree |
 | `../classification/` | vendored class-number-one proof (Peter W. Murphy, Apache-2.0) |

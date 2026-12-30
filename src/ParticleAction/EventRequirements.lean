@@ -182,7 +182,7 @@ reaches some generations' flips and not others can.
 
 The library has one native generation difference. On the reference's wall the heavy generation's
 carrier never touches the reference class, while the two light ones must pass through the
-reference node (`E8Action.ReferenceClassHop`). A Toll `T` on the node legs only multiplies them by
+reference node (`E8Transfer.ReferenceClassHop`). A Toll `T` on the node legs only multiplies them by
 `μ = exp(−T/2)`, which is the same as raising the heavy weight to `s/μ = s · exp(T/2)` at fixed
 `k` (`node_toll_raises_heavy`). So a node-path Toll enters with the opposite sign to a Toll on the
 heavy flip itself.

@@ -64,11 +64,9 @@ import E8Substrate.SelectionBridge
 -- PM pillars and comparison with measurement
 import PersistenceMechanics.Pillars
 import PersistenceMechanics.MinimumMargin
-import E8Substrate.Comparison
 import E8Substrate.Address
 
 -- Research: alternative routes, counterexamples and necessity tests
-import E8Substrate.SamplingDynamics
 import E8Substrate.Readouts
 import E8Substrate.SIUnits
 

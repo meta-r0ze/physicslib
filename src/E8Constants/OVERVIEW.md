@@ -33,7 +33,7 @@ The recurring question is which alternatives preserve the same local task. Compa
 action only after fixing the work, information delivered, available records and
 clock. A change of units cannot decide any of these.
 
-**Inventory test.** `CarrierActions.index_bijective` and `type_preserved` match every carrier to the existing representation without fitting multiplicities. The axis and bank task matters. `WeakUniform.odd_counterexamples` permits a smaller support without the even Weyl action. `ReferenceEconomy.economy_unconstrained` prefers Q while `economy_selects_lepton` selects L given unbroken colour. `CarrierImplementation.step` supplies a stationary reversible implementation of the internal task.
+**Inventory test.** `CarrierActions.index_bijective` and `type_preserved` match every carrier to the existing representation without fitting multiplicities. The axis and bank task matters. `WeakUniform.odd_counterexamples` permits a smaller support without the even Weyl action. `ReferenceEconomy.economy_unconstrained` prefers Q while `economy_selects_lepton` selects L given unbroken colour.
 
 ## Reference maintenance notes
 
@@ -80,10 +80,9 @@ phases. `VevHandoff.reference_length` ties the electron anchor, lepton doublet, 
 | Concept | Canonical source | E8Constants application |
 | --- | --- | --- |
 | Divisible service allocation | `PersistenceMechanics.CapacityPartitioning.Feasible` | General rule imports; no private feasibility definition. |
-| Coarse description plus metadata | `PersistenceMechanics.ReversibleEncoding.encode` | `Interface.encode` applies it to quotient and remainder. |
 | Reference and relative coordinates | `PersistenceMechanics.ReversibleEncoding.relativeEquiv`, `relative_restrict` | The nonself chart has the same information as the full relative chart. |
 | Reflected-load budget | `PersistenceMechanics.ImpedanceMatching` | `SurfaceBudget` and `PersistentGain` use its reflection, transmission and admissibility. Values are unchanged. |
-| Finite reference frame | `General.ReferenceCapacity` | Static payload bounds, equivariant periods, rotating words and the E8 grid. These are distinct specializations, not duplicate generic rules. |
+| Finite reference frame | `General.ReferenceCapacity` | Static payload bounds, equivariant periods and rotating words. These are distinct specializations, not duplicate generic rules. |
 
 Structure/conjunction feasibility, the two fibre cardinal presentations and the
 relative charts have one copy each. Unique decoder, relabeling, idle-capacity and
@@ -92,9 +91,8 @@ The generic rules constrain feasibility; applications still supply work, periods
 reference alphabets and reserve allocation. They do not infer higher-level work.
 
 `Accounting`, `Hierarchy`, `Service`, `TransferPersistence` and `WorkSelection`
-are now in PersistenceMechanics. `SteadyAllocation`, `PeriodicAllocation`,
-`ColourRefreshCadence`, `BalancedAvailability` and `GaugePersistenceChoice` use
-the upstream APIs. The nonnegative queue form and absolute-backlog form agree
+are now in PersistenceMechanics. `SteadyAllocation`, `PeriodicAllocation`
+and `BalancedAvailability` use the upstream APIs. The nonnegative queue form and absolute-backlog form agree
 (`CapacityPartitioning.bounded_queue_iff`); the zero-drift proof is not copied.
 
 ## Shared definitions
@@ -159,27 +157,7 @@ the two-frequency ray theorem live in Paper II (E8Action). This library cites
 them by their E8Action names. Paper III keeps all packet/reference choices and
 constant-specific arithmetic.
 
-`CarrierPhaseComparison` now has an exact comparison construction for the
-packet's involutive operations without an independent branch Z marker. It uses
-Paper II's reconstructed root phases, and a spatial two-cell register is available
-without borrowing the chirality wall. Admission, clean-cell preparation, clock
-matching and the total primitive ledger remain inputs; nine forward spectral
-calls are not priced as nine primitive events.
-
-The abstract generation candidate is Paper II's direct bundle of supplied
-common spacetime generators (`GenerationVacuumChoice`). It keeps a common wall action
-independent of class and supplies exact generator/evolution observation. The
-unbroken copies are degenerate and allow arbitrary class superpositions. Physical
-generation/current identification and a breaking law are still required.
-
 The canonical placement is ParticleSubstrate `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in E8Action. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
-
-`CarrierRegisterChirality` rules out imposing naive packet/wall or packet/Dirac-
-chirality matching as a reducing sector of the complete vacuum Hamiltonian:
-gapped states cross both matchings already at zero momentum and detuning. The
-two matching masks agree on the zero-mode kernel, including entangled payload
-amplitudes. A zero-mode chiral-current identification therefore does not by itself
-identify every ambient state.
 
 ## Certified model values
 
@@ -253,16 +231,21 @@ The weak fraction, the VEV and the shared repair length use the following local 
   `weakReach_iff` leaves the clock alone. Hypercharge owns the complement.
   `ReferenceMaintenanceLedger.alternative_unreachable` excludes the equal-cost alternative.
   `lift_with_shift` shows why a label action cannot by itself establish site locality.
-- Not settled, and entering no constant: whether the nine-call comparison circuit
-  (`CarrierPhaseComparison`) is the minimal schedule.
 
-### Excluded controller routes
+### Tried and removed
 
-Stationary diagonal preparations with nonzero Q–u/Q–d hops miss the raw mixing; coherences fail
-in the pairwise zero-onsite family; uniform or paired-reflection-invariant work does not recover
-both raw-ledger readouts; a common repair length misses `clockRatio`
-(`TypedRepairWork.common_repair_cannot_match`). Effective-stiffness ledgers, state-dependent
-protocol work and more general dynamics remain open routes.
+The modules are in git at `a65eaf06`.
+
+| Route | What it showed | Modules |
+| --- | --- | --- |
+| Raw ledgers with a greatest throughput | It selects the raw weak fraction `5547/37777` and not `1849/8295`. The repairs of `RootRepairRule` settle this another way: with them the weak and the hypercharge index are equal | `GaugePersistenceChoice` |
+| Stationary diagonal preparations, with hops from Q to u and d | They miss the raw mixing | `LinkPreparation` |
+| One common length of repair | It can not give `clockRatio` (`TypedRepairWork.common_repair_cannot_match`, kept) | – |
+| The cheapest controller as "the physical one" | All lengths one, which does not give the weak fraction. The other cheapest one had the wanted fraction put in | `ControllerLedger`, `ControllerIdentification` |
+| The colour ledger from loads, phases and refresh cadences of colour | Each needs a contract that is put in. `ColourChannels` has the ledger `12η` from the channels that carry colour | `ColourRefreshCadence`, `ColourPhaseMaintenance`, `ColourGeometricLoad`, `SelectedColourLoad`, `CarrierSwapSchedule`, `LocalMaintenance` |
+| The interface correction as a plain sum over the D₄ roots | Weight twelve, and not the five of `InterfaceResponseLaw` | `InterfaceSpectralCandidate` |
+| `θ̄ = 0` from an exchange of the two walls | Not needed. `ThetaBarSelection` has it for each phase of the masses | `SectorExchange`, `WallParityExchange` |
+| Packet left and right as the wall, or as chirality | Neither is a part that the vacuum step keeps to itself | `CarrierRegisterChirality` |
 
 ## Module index
 
@@ -270,12 +253,9 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 
 | Module | Subject |
 | --- | --- |
-| `General` | Aggregator for the substrate-independent general rules (capacity, encoding, matching, nesting, service) |
 | `Partition` | Conditional arithmetic of the paper's partition rules, with no empirical identification. |
 | `Depth` | Positivity of the stipulated gravity formula; Planck normalization and impedance ordering |
 | `PlanckReadout` | `planckMass = m_e/√α_G` with the CODATA `m_e` as unit input; `planckMass_bounds` (`1.22089354–1.22089358 × 10¹⁹` GeV), reported by `e8p` as `planck_mass` |
-| `ReviewChecks` | Small review checks: tensor trace 8·3 = 24; idempotent projections have eigenvalues 0 and 1 |
-| `Interface` | Exact versions of reversible remainder storage and a chosen real impedance |
 | `Hypercharge` | Charge selection from specified conservation and coupling constraints |
 | `Allocation` | What allocation equations select, and what finiteness does not select |
 | `ElectroweakE8` | The proposed electroweak constants in E8 notation and their dependency graph |
@@ -287,7 +267,6 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `RegulatoryBudget` | Clock credit and maximal uniform regulation |
 | `ResourceSelection` | From specified resource processes to the allocation equations |
 | `MatchedRegulation` | Exact matching selects a feasible gain with spare capacity |
-| `FiniteService` | A finite scheduling witness and its quantization limit |
 | `JointConstants` | Joint checks on the proposed electroweak constants |
 | `GaugeSpectrum` | The neutral quadratic response and derived gauge mass relations |
 | `ElectroweakBounds` | Certified consequences of the proposed formulas. `electronGeV` is the |
@@ -297,11 +276,7 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `AvailabilityAudit` | Availability measures and event semantics on the actual phase grid |
 | `SelectedAvailability` | The availability mass is the selected law |
 | `BalancedAvailability` | Collision semantics can give the aggregate payload count along each single |
-| `ChannelDirectionLoad` | Quadratic direction loads of the actual minimal D4 glue-class vectors. |
 | `PeriodicAllocation` | Allocation from cycle totals of the balanced collision model. |
-| `ExclusionLawAudit` | Exact-update omission and conditional relational-load contracts |
-| `LocalMaintenance` | A concrete local conservative transition and its measured cost |
-| `RepairSpace` | Which changes could repair the joint electroweak residuals? |
 | `ScaleConsistency` | One interface scale for all couplings? |
 | `PersistentGain` | What persists at the scalar interface: maximal gain that pays for its own reflection |
 | `ScaleResponse` | What a derived interface factor must contain |
@@ -322,7 +297,6 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `HermitianMass` | Hermitian link masses: θ̄ = θ, with CP violation still allowed in mixing. Superseded for θ̄ by `ThetaBarSelection`; kept for `cp_with_hermitian` and its two remaining users |
 | `VacuumWeight` | The vacuum weight `Z` of the winding sectors: `θ = 0` is the least-cost CP-conserving vacuum |
 | `ColourCount` | What fixes the colour ledger: an exploration |
-| `SectorExchange` | Sector exchange makes the link mass Hermitian; one doublet's phase cancels in θ̄ |
 | `ColourChannels` | Colour refreshes the coloured channels: `L₃ = 12η` |
 | `ResourceLedger` | Shared versus per-channel resources: one rule for the weak and colour ledgers |
 | `GaugeLedgers` | One rule, one table: all three gauge ledgers |
@@ -352,31 +326,19 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `DepthEvents` | The gravitational attenuation from the event law: why `α`, and why `α^{43/2}` |
 | `CarrierRepresentation` | The channel representation from Paper I's carriers |
 | `Generations` | Three unordered distinct-class pair types under the vector-faithful packet contract |
-| `GenerationVacuumChoice` | Native class-sector vacuum as an alternative readout contract; no selected masses or generations |
-| `CarrierPhaseComparison` | Exact comparison on packet involutions, with controlled phases and supplied spatial cells |
-| `BetaUniversality` | The rank rule for the beta coefficient fails its own universality test |
 | `GravityAccounting` | Which channel count the gravitational coupling can persist with |
 | scalar accounting (measured G_F/m_H selection) | moved to the e8p comparison layer (`E8PConstants.E8Constants.ScalarAccounting`) |
 | `ScalarLedger` | `scalarBudget = σ−χ = 3`, `scalarLabels = ν+σ+χ = 23`, `scalarGain`, `scalarGain_eq`, `twice_scalarGain_eq_stiffnessCost`, `scalarMassSq_eq`, `scalarBudget_eq_movedCount`; factorised scalar ledger. |
 | `BoundaryStorage` | The gravity residual's boundary-storage term |
 | `CarrierActions` | Actual finite carrier operations behind two representation columns. |
-| `CarrierImplementation` | A finite register realization of the carrier actions. This is a local |
-| `CarrierPhaseResponse` | Hypercharge-sensitive carrier readout. The existing charge/axis premises |
-| `CarrierSwapSchedule` | Concrete reversible two-field implementations of the carrier gates. |
 | `ColourRouting` | Paper V's internal-address interpretation, as a precise finite quotient. |
-| `ColourRefreshCadence` | Capability, requests and refresh cadence are distinct operational contracts. |
-| `ColourPhaseMaintenance` | Phase-response constraints on maintenance weights. Three balanced diagonal |
-| `ColourGeometricLoad` | Actual carrier quadratic load restricted to colour, under the existing |
 | `CurrentConstants` | Public snapshot of the current manuscript formulas. The old dressed Yukawa |
 | `LinkSpectralResponse` | Discharge spectral data from the actual W/Z link response. The spectral |
-| `LinkMassExponential` | The W/Z mass form under the ordinary matrix exponential. |
 | `ColourWallCrossing` | Bare wall exchange preserves the physical axis permutations on the vector class and their extensions to all three classes. Weighted exchange requires orbit-constant coefficients. The packet colour blocks commute with a generation-only crossing on independent registers. A faithful encoding of the original on-site β and axis swap cannot make them commute. |
 | `PacketGaugeActions` | Common unitary weak and colour actions on the actual packet, with the |
 | `PacketTraceForm` | Exact quadratic trace form of the common packet representation. These |
 | `MeanTraceResponse` | Controlled quadratic response of uniform comparison on a finite Hermitian |
 | `GaugeTraceNormalization` | Consequences of the actual packet trace indices for the ledger reading. |
-| `SelectedColourLoad` | Close the conditional selection-to-colour chain for an arbitrary positive |
-| `GaugePersistenceChoice` | What persistence selects once work has an operational meaning. |
 | `ReadoutAccounting` | Uniform preparation and the distinction between raw and effective gauge ledgers |
 | `GeneratorNormalization` | Which generator normalization the gauge ledgers price |
 | `ReferenceCharge` | The common reference carrier fixes the charge-unit normalization |
@@ -415,9 +377,7 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `InterfaceResponseLaw` | `interfaceFactor = 1 + perMode·activeResponseModes`, `interfaceFactor_eq = 1+5·perMode`, `interfaceFactor_sigma`, `VevReadout.exact_net_is_identity`; assembles the linear response from existing exact-repair/maximin facts. |
 | `InterfaceGeometry` | uses `E8Substrate.Derived.configDim` for the five modes, `activeResponseModes_eq_sigma`, `uniform_five_weights` from `PersistenceMaximin`; no duplicate spatial/boundary definitions. |
 | `InterfaceWeightWindow` | `deltaRWeight` for an arbitrary count. `InterfaceResponseLaw.substrate_deltaR_eq` evaluates the five-mode contract. The empirical window lives in e8p. |
-| `InterfaceSpectralCandidate` | `root_sum_ne_five` separates the isotropic D₄ weight 12 from the five-mode contract at equal price. |
 | `InterfaceCorrection` | Defines the W/Z correction `deltaR = 1 − 1/k` and proves its decomposition. |
-| `ScalarVevLink` | `zPhiCalibrated`, `vsubOfVev`, `canonicalVev_vsubOfVev`, `w_mass_from_vev`, `z_mass_from_vev`; the substrate amplitude is recovered from the VEV once the scalar normalization is calibrated. |
 | `VevDownstream` | `vev_downstream`: positivity, `G_F=1/(√2v²)`, `m_H²=2λv²`, exact electron closure; `w_mass_from_canonical_vev` conditional on `vev = canonicalVev`. |
 | `VevClosure` | `VevFactor`, `VevStatus`, `factorStatus`, `factorProduct`, `vev_closure`, `VevLedger.slotCount_eq`, `VevLedger.noiseDenominator_eq_orthogonal`, `VevLedger.boundaryDenominator`, `PersistenceClosures.one_repair`; composed VEV closure ledger. |
 | `VevCorrections` | Substrate VEV forms with a variable noise divisor or effective dimension. Measured-window checks live in `E8PConstants.VevWindow` and `E8PConstants.VevFormPulls`. |
@@ -435,7 +395,6 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `VacuumModulus` | θ = 0 is unique under the modulus too, once the trivial sector counts |
 | `WindingWeights` | The winding-sector weights are positive: what `θ = 0` still needs |
 | `ThetaBarSelection` | The selected vacuum has `θ̄ = 0` for any quark mass phase |
-| `WallParityExchange` | θ̄ = θ from the wall exchange that is a symmetry |
 | `ChannelOccupancy` | The sixteen channels are one observed generation, with no slot to spare |
 | `ReflectionCharge` | The reflection charge rate `c` |
 | `VevReadout` | The VEV corrections as one exact repair, read out once |
@@ -443,23 +402,14 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `CarrierReadoutOrbits` | Classify basis-preparation weights invariant under the actual weak flip |
 | `WeightedReadoutResponse` | The event/response map for supplied nonnegative preparation or work weights. |
 | `GaugeReadoutWeights` | Response indices for every type-invariant incoherent basis preparation. |
-| `LinkPreparation` | Stationary diagonal preparation under inter-type transfer. The generator, |
-| `ControllerLedger` | `ControllerCandidate`, `controllerCost`, `BaselineAdmissible`, `TargetAdmissible`, `AllEqualAdmissible`; `baseline_controller_least`, `target_controller_least`, `allEqual_controller_least`; `physicalController = baseline least-cost`, `physicalController_cost=15`, `physicalController_components`; `gaugeController = target least-cost`, `gaugeController_cost=21`, `gaugeController_mixing`. Not supplied: the final physical controller implementation |
 | `TypedRepairWork` | Price supplied type-dependent integer repairs using the actual comparison |
 | `PrimitiveReadoutSymmetry` | A paired carrier-reflection action tests the six-type preparation freedom. |
 | `ReferenceMaintenanceLedger` | Executable conditional ledgers and a partition countermodel |
-| `SectorCapabilities` | Capabilities of the actual carrier operations |
-| `GenerationVacuumChoice` | Existing class-sector vacua and unbroken class degeneracy |
-| `CarrierPhaseComparison` | Marker-free comparison on the actual packet permutations |
 | `ColourNormalization` | The colour generators' trace normalization is not a separate choice |
-| `ControllerIdentification` | Physical controller identification |
-| `Provenance` | The degrees-of-freedom ledger: which headline constants are predictions |
-| `RegisterWidth` | What `η = 171/172` needs from a cell when the reference is a stored value |
 | `ResponseMatching` | The electromagnetic matching as a substrate response equation (S5) |
 | `RootRepairRule` | The typed repair lengths from the gauge factors |
 | `SectorRepair` | Whether the gauge, scalar and fermion sectors share one repair length |
 | `WeakUniform` | Why the weak refresh acts uniformly on its sector |
-| `CarrierRegisterChirality` | Full-state matching obstructions and zero-kernel agreement |
 
 The node handoff uses these constants in
 [ParticleSubstrate.HandoffAdmittance](../ParticleSubstrate/HandoffAdmittance.lean).
@@ -467,7 +417,7 @@ The [transport overview](../ParticleSubstrate/OVERVIEW.md#node-registration-reco
 gives the reversible receiver model and the relation to conductance.
 
 The generation-sector modules `GenerationEncoding`, `GenerationHistory` and `GenerationWalls`
-are in [E8Action](../E8Action/OVERVIEW.md); `GenerationVacuumChoice` is here. The constants reporter is `tools/e8p`, which reads this library through
+are in [E8Action](../E8Action/OVERVIEW.md). The constants reporter is `tools/e8p`, which reads this library through
 [`Values`](Values.lean) alone.
 
 ## Internal carrier-axis counts
@@ -475,7 +425,7 @@ are in [E8Action](../E8Action/OVERVIEW.md); `GenerationVacuumChoice` is here. Th
 `ExchangeAxis` is the canonical home of the six/two vector-axis counts and the
 all-touch spinor counts. These are internal displacement
 counts, not a placement of Dirac components or a physical carrier-amplitude law.
-The reference-wall class routing is separately owned by E8Action `ReferenceRouting`.
+The reference-wall class routing is separately owned by E8Transfer `ReferenceRouting`.
 
 ## Canonical channel observability
 

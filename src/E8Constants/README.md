@@ -22,8 +22,7 @@ source ~/.elan/env
 
 The general nested rules are owned by `PersistenceMechanics.CapacityPartitioning`,
 `ReversibleEncoding` and `ImpedanceMatching`. `General.ReferenceCapacity` keeps
-its distinct finite-frame and clock applications. `Interface` keeps the concrete
-quotient/remainder instance. The substrate-free accounting, hierarchy, service, transfer-persistence and work-selection
+its distinct finite-frame and clock applications. The substrate-free accounting, hierarchy, service, transfer-persistence and work-selection
 modules also live upstream. No compatibility copies of the generic rules remain.
 
 The dependency direction is Paper I → Paper II → Paper III. Run

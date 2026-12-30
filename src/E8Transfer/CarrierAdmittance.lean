@@ -11,8 +11,8 @@ A physical carrier-to-wire amplitude map and its time normalization remain input
 -/
 
 noncomputable section
-namespace E8Action.CarrierAdmittance
-open Matrix ConcreteFermion CarrierEvents E8Substrate.Channels
+namespace E8Transfer.CarrierAdmittance
+open E8Action Matrix E8Action.ConcreteFermion E8Action.CarrierEvents E8Substrate.Channels
 set_option linter.unusedSimpArgs false
 set_option linter.unreachableTactic false
 set_option linter.unusedTactic false
@@ -84,4 +84,4 @@ theorem single_hop_anisotropic :
     singleBlock 1 2 ![-2, 0, 0, 0] 0 0 = -4 ∧ singleBlock 1 2 ![-2, 0, 0, 0] 1 1 = 4 := by
   decide +kernel
 
-end E8Action.CarrierAdmittance
+end E8Transfer.CarrierAdmittance

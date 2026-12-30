@@ -1,6 +1,4 @@
 import E8Action.Machine
-import E8Action.ReferenceNode
-import E8Action.KronReduction
 import E8Action.Survival
 import E8Action.Gauge
 import E8Action.Potential
@@ -138,16 +136,12 @@ import E8Action.OtherWallStationary
 import E8Action.NativeExternal
 import E8Action.ConfinedAxialCurrent
 import E8Action.ColourRegister
-import E8Action.CarrierAdmittance
 import E8Action.ExactZeroMode
-import E8Action.ReferenceNodeBoundary
 import E8Action.PersistenceSelections
 import E8Action.NativeDetuning
 import E8Action.WilsonPointForced
 import E8Action.NativeWallOffset
 import E8Action.ReferenceLegSymmetry
-import E8Action.NodeAmplitude
-import E8Action.UndetunedWall
 import E8Action.DetunedWire
 import E8Action.SignFlip
 import E8Action.GenerationLabel

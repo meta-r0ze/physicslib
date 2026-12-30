@@ -14,7 +14,7 @@ packet of two glue classes has sixteen carriers (`E8Action.CarrierCost.packet_ca
   packets (`GenerationEncoding.equal_class_boundary`).
 * The pair-type classification treats the two sector assignments as the same type. This is
   a quotient contract; a sector-exchange symmetry by itself does not erase a wall label from
-  physical states. `SectorExchange` supplies conditional mass algebra, not this identification.
+  physical states.
 * `three_pairs`: there are exactly three unordered pairs of distinct classes among the three
   nontrivial D₄ glue classes. No fourth pair exists.
 

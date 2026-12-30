@@ -12,7 +12,7 @@ puts phases on the legs and finds what survives the reduction.
 
 **Reduction with complex legs.** A class vertex with legs `t₁, t₂` (conductances `g₁ = |t₁|`,
 `g₂ = |t₂|`) is eliminated exactly as in `KronSeries`; the reduced coupling is
-`kronC t₁ t₂ = −t₁ t̄₂ / (g₁ + g₂)` (`kronC_real`: for real legs it is `E8Action.KronReduction.kron_two`).
+`kronC t₁ t₂ = −t₁ t̄₂ / (g₁ + g₂)` (`kronC_real`: for real legs it is `E8Transfer.NodeElimination.kron_two`).
 A phase on a class vertex cancels; a phase on a generation vertex is a basis rephasing. On the
 hexagon this leaves one invariant per sector, the **flux** `(−Y₀₁)(−Y₁₂)(−Y₂₀)` (the reduced
 triangle's product of couplings). The CKM phase can only come from fluxes.
@@ -56,7 +56,7 @@ conductances `g₁, g₂` (the vertex's own conductance is `g₁ + g₂`). -/
 def kronC (t₁ t₂ : ℂ) (g₁ g₂ : ℝ) : ℂ := -(t₁ * conj t₂) / ((g₁ : ℂ) + g₂)
 
 /-- For real positive legs this is minus the series admittance `g₁g₂/(g₁ + g₂)`, the value of
-`E8Action.KronReduction.kron_two`. -/
+`E8Transfer.NodeElimination.kron_two`. -/
 theorem kronC_real (g₁ g₂ : ℝ) :
     kronC g₁ g₂ g₁ g₂ = ((-(g₁ * g₂ / (g₁ + g₂)) : ℝ) : ℂ) := by
   simp only [kronC, Complex.conj_ofReal]

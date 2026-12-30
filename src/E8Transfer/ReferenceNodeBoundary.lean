@@ -1,4 +1,4 @@
-import E8Action.ReferenceNode
+import E8Transfer.ReferenceNode
 
 /-!
 # The restoring node's boundary: floating spectators versus a host load
@@ -21,7 +21,7 @@ are boundary-conditioned admittances, not Hamiltonian rates or finite-frequency
 claims. Native host coupling, its boundary condition and its clock remain open.
 -/
 noncomputable section
-namespace E8Action.ReferenceNodeBoundary
+namespace E8Transfer.ReferenceNodeBoundary
 open scoped BigOperators
 
 variable {S : Type*} [Fintype S]
@@ -251,4 +251,26 @@ theorem equal_clamped (α : ℝ) (hα : 0 < α) : coupling α α α = α/3 := by
   field_simp
   ring
 
-end E8Action.ReferenceNodeBoundary
+/-! ## Which boundary is the cheapest? -/
+
+/-- **The free port is the unique cheapest boundary, and it gives the series response.** -/
+theorem free_boundary_selected (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (price : ℝ → ℝ)
+    (h0 : price 0 = 0) (hpos : ∀ g, 0 < g → 0 < price g) :
+    (∀ g, 0 ≤ g → price 0 ≤ price g) ∧ (∀ g, 0 ≤ g → price g = price 0 → g = 0) ∧
+      coupling a b 0 = series a b := by
+  refine ⟨fun g hg => ?_, fun g hg he => ?_, ?_⟩
+  · rcases hg.eq_or_lt with h | h
+    · rw [← h]
+    · rw [h0]; exact (hpos g h).le
+  · by_contra hne
+    have := hpos g (lt_of_le_of_ne hg (Ne.symm hne))
+    rw [he, h0] at this; exact lt_irrefl 0 this
+  · exact (series_iff_no_load a b 0 ha hb le_rfl).2 rfl
+
+/-- With equal legs the selected boundary gives `α/2`. -/
+theorem free_boundary_equal (α : ℝ) (hα : 0 < α) :
+    coupling α α 0 = α / 2 := by
+  rw [(series_iff_no_load α α 0 hα hα le_rfl).2 rfl]
+  exact equal_floating α hα
+
+end E8Transfer.ReferenceNodeBoundary

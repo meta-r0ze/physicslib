@@ -110,7 +110,7 @@ structure PMRequirements (S : Type*) where
 
 /-- **Conservation + Causality = reversibility.** An update that never merges states and reaches
 every state is a bijection: the system evolves by a permutation, so identity is preserved in both
-directions. (The lattice instance is `E8Substrate.never_merge_iff_bijective`.) -/
+directions. -/
 theorem PMRequirements.bijective {S : Type*} (r : PMRequirements S) : Function.Bijective r.step :=
   ⟨r.conservation, r.causality⟩
 

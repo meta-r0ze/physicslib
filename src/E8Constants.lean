@@ -1,10 +1,8 @@
-import E8Constants.General
+import E8Constants.General.ReferenceCapacity
 import E8Constants.Partition
 import E8Constants.FlavorDressing
 import E8Constants.Depth
-import E8Constants.ReviewChecks
 
-import E8Constants.Interface
 import E8Constants.Hypercharge
 import E8Constants.Allocation
 import E8Constants.ElectroweakE8
@@ -16,7 +14,6 @@ import E8Constants.SteadyAllocation
 import E8Constants.RegulatoryBudget
 import E8Constants.ResourceSelection
 import E8Constants.MatchedRegulation
-import E8Constants.FiniteService
 import E8Constants.JointConstants
 import E8Constants.GaugeSpectrum
 import E8Constants.ElectroweakBounds
@@ -26,11 +23,7 @@ import E8Constants.TransitionLedger
 import E8Constants.AvailabilityAudit
 import E8Constants.SelectedAvailability
 import E8Constants.BalancedAvailability
-import E8Constants.ChannelDirectionLoad
 import E8Constants.PeriodicAllocation
-import E8Constants.ExclusionLawAudit
-import E8Constants.LocalMaintenance
-import E8Constants.RepairSpace
 import E8Constants.ScaleConsistency
 import E8Constants.PersistentGain
 import E8Constants.ScaleResponse
@@ -43,7 +36,6 @@ import E8Constants.LinkMass
 import E8Constants.WeakPair
 import E8Constants.LinkCustodial
 import E8Constants.InterfaceCorrection
-import E8Constants.InterfaceSpectralCandidate
 import E8Constants.InterfaceWeightWindow
 import E8Constants.InterfaceGeometry
 import E8Constants.InterfaceResponseLaw
@@ -53,7 +45,6 @@ import E8Constants.RealUpdate
 import E8Constants.HermitianMass
 import E8Constants.VacuumWeight
 import E8Constants.ColourCount
-import E8Constants.SectorExchange
 import E8Constants.ColourChannels
 import E8Constants.ResourceLedger
 import E8Constants.GaugeLedgers
@@ -86,35 +77,24 @@ import E8Constants.DepthEvents
 import E8Constants.CarrierRepresentation
 import E8Constants.BaryonNumber
 import E8Constants.AxisSplit
-import E8Constants.BetaUniversality
 import E8Constants.GravityAccounting
 import E8Constants.ScalarLedger
 import E8Constants.BoundaryStorage
 
 import E8Constants.CarrierActions
-import E8Constants.CarrierImplementation
-import E8Constants.CarrierPhaseResponse
-import E8Constants.CarrierSwapSchedule
 import E8Constants.ColourRouting
-import E8Constants.ColourRefreshCadence
-import E8Constants.ColourPhaseMaintenance
-import E8Constants.ColourGeometricLoad
 import E8Constants.CurrentConstants
 import E8Constants.Values
-import E8Constants.Provenance
 import E8Constants.ResponseMatching
 import E8Constants.AllocationSymmetry
 import E8Constants.DipoleMatching
-import E8Constants.LinkSpectralResponse
-import E8Constants.LinkMassExponential
 import E8Constants.PacketGaugeActions
 import E8Constants.ColourWallCrossing
 import E8Constants.PacketTraceForm
+import E8Constants.LinkSpectralResponse
 import E8Constants.MeanTraceResponse
 import E8Constants.GaugeTraceNormalization
-import E8Constants.SelectedColourLoad
 
-import E8Constants.GaugePersistenceChoice
 import E8Constants.ReadoutAccounting
 import E8Constants.GeneratorNormalization
 import E8Constants.ReferenceCharge
@@ -149,7 +129,6 @@ import E8Constants.VevImpedance
 import E8Constants.VevBoundary
 import E8Constants.VevClosure
 import E8Constants.VevDownstream
-import E8Constants.ScalarVevLink
 import E8Constants.NeutralCurrent
 import E8Constants.RepairBudget
 import E8Constants.BudgetReadout
@@ -164,7 +143,6 @@ import E8Constants.StockCharge
 import E8Constants.SubstrateCharge
 import E8Constants.UnitTransferWitness
 import E8Constants.ThetaBarSelection
-import E8Constants.WallParityExchange
 import E8Constants.ChannelOccupancy
 import E8Constants.ReflectionCharge
 import E8Constants.VevReadout
@@ -174,13 +152,9 @@ import E8Constants.CarrierReadoutOrbits
 import E8Constants.WeightedReadoutResponse
 import E8Constants.GaugeReadoutWeights
 
-import E8Constants.LinkPreparation
 import E8Constants.TypedRepairWork
-import E8Constants.ControllerLedger
-import E8Constants.ControllerIdentification
 import E8Constants.RootRepairRule
 import E8Constants.ColourNormalization
-import E8Constants.RegisterWidth
 import E8Constants.SectorRepair
 
 import E8Constants.PrimitiveReadoutSymmetry
@@ -189,10 +163,6 @@ import E8Constants.PrimitiveReadoutSymmetry
 
 import E8Constants.ReferenceMaintenanceLedger
 
-import E8Constants.SectorCapabilities
-import E8Constants.GenerationVacuumChoice
-import E8Constants.CarrierPhaseComparison
-import E8Constants.CarrierRegisterChirality
 import E8Constants.PlanckReadout
 import E8Constants.ExchangeAxis
 import E8Constants.CarrierChannels

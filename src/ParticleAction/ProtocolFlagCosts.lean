@@ -137,7 +137,7 @@ and never the electron from down. These Tolls are generation-blind, and a
 generation-blind Toll scales the wire mass by one factor and cancels from
 every ratio (`uniform_weight_cancels`); only a Toll that reaches some
 generations' flips matters. The light generations pass through the
-reference node and the heavy one does not (`E8Action.ReferenceClassHop`);
+reference node and the heavy one does not (`E8Transfer.ReferenceClassHop`);
 a Toll on the node legs raises the effective heavy weight by `exp(T/2)`
 (`node_toll_raises_heavy`).
 

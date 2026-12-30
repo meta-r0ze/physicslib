@@ -30,8 +30,7 @@ What remains outside this chain: the repair length `m` as a Paper II input (only
 with the toll enters, and the chosen electric calibration fixes it; the squared-amplitude readout
 is now derived, `E8Action.ReadoutRule.born`),
 the resource/refresh weights W, and the matching of the lattice couplings to measured ones
-at a stated scale. ColourPhaseMaintenance supplies an exact three-axis response
-interpretation of the conditional colour factor 12η; it does not derive η or its cadence.
+at a stated scale.
 -/
 
 noncomputable section

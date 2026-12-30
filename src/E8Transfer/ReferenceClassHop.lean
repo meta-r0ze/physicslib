@@ -1,4 +1,4 @@
-import E8Action.CarrierAdmittance
+import E8Transfer.CarrierAdmittance
 
 /-!
 # The reference's stationarity forbids direct exchange into or out of its class on its wall
@@ -15,7 +15,7 @@ to class `b` with a Dirac block `X a b`, conserving (it commutes with `Γ` and `
 `CarrierAdmittance.commutant_chiral`); the on-site part is the wall Hamiltonian, so `X a a = 0`.
 The reference is class-definite, indexed here by `0` (the vector class:
 `E8Constants.CarrierRepresentation`, `GenerationLabel`'s `v`); this module uses that premise and
-nothing about the other wall. One class is selected in `PersistenceSelections` (3): a reference
+nothing about the other wall. One class is selected in `E8Action.PersistenceSelections` (2): a reference
 spread over classes survives class-dependent phases only with every exchange on its support
 suppressed, and one class is the cheapest such support.
 
@@ -35,11 +35,12 @@ insertion for the two generations labelled `s`, `c`, and allows it for the gener
 `κ_R = (K, 0, 0)` at first order, the triality broken by the reference's class. Their mass must
 come from a process that restores the reference (through its node), at higher order. The other
 wall carries no reference and its exchanges stay class-blind (`CarrierAdmittance.uniform_hop`).
-The size of the restoring process (`NodeAmplitude`'s leg count) is the open part.
+The size of the restoring process (`NodeElimination.node_series`'s leg count) is the open part.
 -/
 
 noncomputable section
-namespace E8Action.ReferenceClassHop
+namespace E8Transfer.ReferenceClassHop
+open E8Action
 open Matrix ConcreteFermion
 
 /-- The second wall's four components of a two-wall vector. -/
@@ -139,4 +140,4 @@ theorem out_of_reference_kills_light (Y : Spin) (hY : Conserving Y) (h : Y 2 2 =
 /-- **Generation `g`'s carrier (`g + 1 → g − 1`) involves class `0` exactly when `g ≠ 0`.** -/
 theorem touches_reference_class : ∀ g : Fin 3, (g + 1 = 0 ∨ g - 1 = 0) ↔ g ≠ 0 := by decide
 
-end E8Action.ReferenceClassHop
+end E8Transfer.ReferenceClassHop
