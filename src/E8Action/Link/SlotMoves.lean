@@ -1,10 +1,10 @@
-import E8Action.Link.UnitStock
+import E8Action.SixWays
 import E8Action.Machine.NativeCarrierState
 
 /-!
 # Which moves of units can routing do?
 
-`UnitStock` needs three acts: a unit goes to the other end of its link, a square turns, and a charge hops if there is a unit. A machine of E8 as in `NativeCarrierState` has slots at each place, one for each carrier label, that are full or empty. Its tick is a routing: it moves the contents of slots and never looks at them. **Is that enough?**
+Units on links could need three acts: a unit goes to the other end of its link, a square turns, and a charge hops if there is a unit. A machine of E8 as in `NativeCarrierState` has slots at each place, one for each carrier label, that are full or empty. Its tick is a routing: it moves the contents of slots and never looks at them. **Is that enough?**
 
 | Act | By routing? | Why |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ import E8Action.Machine.NativeCarrierState
 -/
 
 namespace E8Action.SlotMoves
-open JointStep PortRegister
+open SixWays
 
 /-! ## Moves that read no more than two slots -/
 
@@ -73,13 +73,13 @@ theorem carried_not_even : (∀ s, carried (carried s) = s) ∧ ¬Even carried :
 variable {X : Type*} [AddCommGroup X] (d : Fin 3 → X)
 
 /-- Slots at each place, one for each way. On each link just one of the two ends is full. -/
-def Shared (s : X × Way → Bool) : Prop := ∀ x a, s (x + hop d a, JointStep.flip a) = !s (x, a)
+def Shared (s : X × Way → Bool) : Prop := ∀ x a, s (x + hop d a, SixWays.flip a) = !s (x, a)
 
 /-- Each full slot goes one hop its own way and keeps its label. Written as a lookup. -/
 def stream (s : X × Way → Bool) : X × Way → Bool := fun p => s (p.1 - hop d p.2, p.2)
 
 /-- Each label becomes its opposite, at its place. -/
-def turn (s : X × Way → Bool) : X × Way → Bool := fun p => s (p.1, JointStep.flip p.2)
+def turn (s : X × Way → Bool) : X × Way → Bool := fun p => s (p.1, SixWays.flip p.2)
 
 /-- **To go the own way with the own label breaks the share of the links.** -/
 theorem stream_breaks : ∃ s : ZMod 4 × Way → Bool, Shared (fun _ => 1) s ∧ ¬Shared (fun _ => 1) (stream (fun _ => 1) s) := by

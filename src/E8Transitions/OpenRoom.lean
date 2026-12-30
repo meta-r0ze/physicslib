@@ -11,7 +11,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 **The two part for good, if they move.** The pair has the momenta `q` and `−q` along an axis, in a packet `g`. The amplitude to find them `x` places apart after `n` ticks is `apart`, the sum over the packet of `exp(i q x − 2 i n E(q))`. `E` is the rate of `RootHop` (`axis_rate`).
 * `faster`: `E` rises with `q` for all `0 < q < π`. So no wave of the packet stands still.
 * `thin_of`: the amplitude is at most `C / n`, at each separation.
-* `parts`: **so the sum of all chances to meet is finite, and what is left of it after the tick `N` goes to zero.** This is what `PairBirth.undone_tail` asks for, and here it is no premise.
+* `parts`: **so the sum of all chances to meet is finite, and what is left of it after the tick `N` goes to zero.** This is what `Filling.undone_tail` asks for, and here it is no premise.
 
 **The way back** (`light_parts`). A pair that ends gives two waves of light, and these part for good in the same way. So a decay on open E8 stays, with nothing lost. This is the fresh room of `PersistenceMechanics.DecayRoom`. `thin_of` and `parts_of` hold for each rate that rises over the packet.
 

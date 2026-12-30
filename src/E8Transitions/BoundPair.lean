@@ -17,7 +17,7 @@ import Mathlib.Analysis.InnerProductSpace.l2Space
 
 **How large it is**, by hand for a small saving: matter of `RootHop` has the bill `m + (16/m + 4) k²` at long waves. For a saving `s/r` the pair is then `(64/m + 16)/s` hops wide, and `s²/(128/m + 32)` below two free records. `tools/bound_pair.py` finds the lowest state with the whole rate in three directions, and it is there.
 
-**Does it turn into light?** Its bill is near `2 m`, and this is in the band of two waves of light. So if light can take the pair up, a part of it goes off for good (`OutForGood.into_light`), and by number all of it does (`tools/pair_leaves.py`). Light takes up only a record and its empty place, since the charge is kept (`E8Action.OnePulse`, `PairBirth.neutral`). **So a pair of opposite records made by light decays, and a pair that can not end as light lasts.**
+**Does it turn into light?** Its bill is near `2 m`, and this is in the band of two waves of light. So if light can take the pair up, a part of it goes off for good (`OutForGood.into_light`), and by number all of it does (`tools/pair_leaves.py`). Light takes up only a record and its empty place, since the charge is kept (`E8Action.OnePulse`, `Filling.neutral`). **So a pair of opposite records made by light decays, and a pair that can not end as light lasts.**
 
 **Limits.** `H₀` is any bill with a least value. That a wide state costs `A/L²` is a premise here, and `WidePair` derives it for matter. The saving is a number for each place, given from outside. The two together are at rest.
 -/

@@ -173,8 +173,8 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | Their clock is own time, to the order that is needed | On a premise: light is the wave without mass of the same Hamiltonian | `ParticleSubstrate.Packet.clock_slow`, `packet_shift` |
 | The law of tick counts | Ruled out for packets, on the same premise | `Redshift.tick_law` |
 | Brightness makes the distance look `K²` times as large, so `p = 2`. With no slowing an astronomer reads `q₀ = 0` | On the same premise, and a source that has no preferred direction at rest | `Brightness.weaker`, `spread_out`, `reads_zero` |
-| Light on the links goes `√g` of a hop for each tick on long waves, in every direction | Settled, for each price `0 < g ≤ 1/3` | `LinkShift.ray_is_light`, `light_speed`; `light_pace` for `1/3` |
-| With the laws of light and matter an astronomer reads `q₀ = 3g tan μ/μ − 1`, with `μ` the rest phase of the record that sends. In the window of prices this is between `cos² ν · tan μ/μ − 1` and `tan μ/μ − 1`, with `ν` that of the lightest charge. Both signs occur if the two are the same. The size is of the order `μ²`, below `0.0004` at one event for each refresh. So the law of light does not hide a speeding up | On the premises of `TickLight` and `ForwardStep.pair`, for free waves of both. A step of matter with a field is open (`E8Action.JointStep`) | `LinkShift.reads`, `seen_range`, `seen_own`, `both_signs`, `heavy_never`, `seen_small`; `never_speeds` for `1/3` alone |
+| Light on the links has one speed at long waves, the same in every direction, and it is the speed of light matter | Settled | `E8Transitions.RoundLight.flux_ratio`, `E8Transitions.LightSpeed` |
+| Is there a correction to `q₀ = 0` from the rest phase of the source? | Open for the silent step. It would be a small part, of the order of the rest phase | – |
 | The distance from brightness is `(K² − 1)/2` of the age | On the same premises, with no load | `Brightness.curve` |
 | **Matter makes a far light look brighter and never fainter.** The distance from brightness is at most that of an empty sky | On the same premises. For a source before the first focal point. Proved for an even sky, and for lumps if they only bend rays together and the speed does not fall along the ray | `LoadedLight.not_fainter`, `focus`, `ray_pulled`, `of_focus` |
 | Such rays exist with no load and with each load. Each one ends: its length times the rate now is less than `1/2` | Settled | `LoadedLight.empty_ray`, `dust_ray`, `Pulled.short` |
@@ -198,9 +198,9 @@ So two numbers are left to find: the load `ρ`, and `E`. With own clocks `E` sho
 | A load pushes only with a pressure below `−ρ/3` | Settled for this law. Nothing here has it | `Pull.push_needs_tension` |
 | New nodes push | Only if they are not paid for and their number grows faster than the length. In a fixed space they only pull more | `NewNodes.pushes_iff`, `kept_never`, `unpaid_pulls` |
 | Something raises `K`, in one law for all distances | Ruled out for births, meetings and steps that are not ticks, if the mean step at a place is kept. A kick would have to grow with the distance | `Flow.parts_at`, `same_rate`, `needs_kick` |
-| The mean step at a place is kept | Settled for slow records, if the rule of an event is the same at each place and tick. The weight of a step is `tan μ`, with `μ` the rest phase | `KeptStep.kept_turn`; `KeptRate.weight`, `same_kinds` |
+| The mean step at a place is kept | Settled for slow records, if the rule of an event is the same at each place and tick. The weight of a step is `m/(8(4 + m))`, with `m` the rest phase in units of the price of a hop | `KeptStep.kept_turn`; `KeptRate.slow`, `same_kinds` |
 | The `43` ticks of a refresh do not spoil this. The momentum does not see them. A step with a kept bill reads no place in the refresh, so the phase is kept in full. If a rule did read it, the phase would be kept for changes of less than `6` events | Settled, for slow records | `KeptStep.no_slot`, `with_clock`, `kept_slot`, `kept_light` |
-| Records that turn into lighter ones push the sky | True, but the gain is at most `tan μ/μ` in all. It is `1.0002` at one event for each refresh | `KeptRate.parts_push`, `push_bound` |
+| Records that turn into lighter ones push the sky | **No, they slow it**, by the factor `1 + m/4` at most, with `m` the rest phase in units of the price of a hop. Records that join push by the same factor at most | `KeptRate.no_push`, `slow_bound`, `push_bound` |
 
 `e8p --growth` prints the curve beside the measured values. The rows are not scored. **It does not fit the data** ([Against the data](#against-the-data)). The premises are in SCOPE (Cosmology).
 
@@ -244,7 +244,6 @@ All of this rests on `Growth.expansion_law` or on a factor `a`. That is the case
 | A world comes back, perhaps at another place, or it spreads past every bound for good | `WaysToGrow.back_or_spread` |
 | With finitely many contents at an address, nothing grows without end unless the spread does | `WaysToGrow.only_spread` |
 | **Without finitely many contents there is a third form:** the cost at some address passes every bound. A top on that cost gives the old list back. The premise can not be dropped | `WaysToGrow.three_forms`, `with_top`, `needs_finite` |
-| A model with the third form: a charge that goes straight on, on links with no top. It obeys PM's three requirements and Gauss, and nothing spreads. With a top on each link it does not | `E8Action.PortWorld.straight_grows`, `straightWorld`, `no_finite_code`; `E8Action.FiniteWorld.turn_returns` |
 | The laws against a push say nothing about an even pattern | `MovingPull.even_wave_free`, `Horizon.even_load_free` |
 | The spread is at most in proportion to time, and each total at most a power of it | `WaysToGrow.reach`, `totals` |
 | What is read at one address has finitely many values, so it has a top | `WaysToGrow.few_readings`, `reading_top` |
@@ -253,7 +252,7 @@ All of this rests on `Growth.expansion_law` or on a factor `a`. That is the case
 | Nothing fixes the amount of matter. It is a part of the start | `LoadCurve.any_load` |
 | **The two numbers of the growth lie on one curve, whatever the load is** | `LoadCurve.one_curve`, `curve_point`, `curve_falls`; `e8p --growth` |
 | The share of curvature is one less twice the slowing. A flat sky has the slowing `1/2` and the rate times the age `2/3` | `LoadCurve.curved_share`, `flat_iff`, `flat_age` |
-| Heavy records that turn into lighter ones speed the spread up once and not for good | `KeptRate.only_once` |
+| Events that keep the phase change the spread by a bounded factor and not for good | `KeptRate.between` |
 | The spread has three directions in space and three that space does not see | `WaysToGrow.hidden_iff`, `hidden_reached`, `ticks_hidden` |
 | A record that keeps its generation at each tick can take only the six hops and the stay. The other 15 ticks change it. No known step mixes hops and stays, so no such record spreads in the hidden directions | `WaysToGrow.label_ticks`, `one_hidden`; `E8Action.StayStep.one_sector_no_stay`, `addressed_iff` |
 | What hops with the 24 roots of spacetime, as light, matter and the walk of the particles do, has no hidden spread | `WaysToGrow.matter_stays` |
@@ -264,10 +263,10 @@ All of this rests on `Growth.expansion_law` or on a factor `a`. That is the case
 | --- | --- | --- | --- |
 | **The spread in space**, 3 directions | Yes | One hop for each tick, so in proportion to time | Closed (`Ceiling.births_no_faster`) |
 | **The hidden spread**, 3 directions | Yes | In proportion to time | Closed for each record that keeps its generation at each tick (`WaysToGrow.label_ticks`, `one_hidden`). Single nodes can do it |
-| Totals: nodes, volume, cost, history | Yes, only with the spread | A power of the time | The top is closed (`WaysToGrow.totals`). New matter comes in pairs, by the hop on a link (`PairBirth`), and is paid with phase, so its number has a top (`KeptStep.few_records`) |
+| Totals: nodes, volume, cost, history | Yes, only with the spread | A power of the time | The top is closed (`WaysToGrow.totals`). New matter comes in pairs, by the hop on a link (`E8Transitions.PulseShare`), and is paid with phase, so its number has a top (`KeptStep.few_records`) |
 | What is read at one address: load, length of a cell, rest phase | For a time | A fixed ratio (`WaysToGrow.reading_top`) | Closed for the length of a cell if each refresh keeps a free service (`Fill.stretch_has_top`), and closed for the common rest phase (`RestScale.never_smaller`, `no_drift`) |
-| The cost at one address, if its contents have no top | Yes, in a model of a charge on links with no top (`E8Action.PortWorld`) | A top on that cost | Conditional. It is no stretch and no push, so it does not enter the growth below. The open part is in the [E8Action TODO](../E8Action/TODO.md) |
-| How fast the spread goes | It can fall, or rise once | One hop for each tick | A load slows it, by `1/2` at most (`OneLaw.slowing_between`). Events leave it, or speed it up once (`KeptRate.same_kinds`, `only_once`). The amount is a part of the start (`LoadCurve.any_load`) |
+| The cost at one address, if its contents have no top | Not on the links: large numbers are rare at all times, from the kept bill (`E8Action.LinkPillars.few_at_all_times`) | A top on that cost | Conditional on finitely many states. It is no stretch and no push, so it does not enter the growth below |
+| How fast the spread goes | It can fall | One hop for each tick | A load slows it, by `1/2` at most (`OneLaw.slowing_between`). Events leave it, or change it by a bounded factor near one (`KeptRate.same_kinds`, `between`). The amount is a part of the start (`LoadCurve.any_load`) |
 
 **Forced or allowed?** Allowed. A small world that comes back obeys PM (`ClosedStart.small_world`).
 
@@ -278,7 +277,7 @@ All of this rests on `Growth.expansion_law` or on a factor `a`. That is the case
 These premises carry the growth of the distances, and each is in SCOPE:
 
 1. **The rule of an event is the same at each place.** At each tick too: a step with a kept bill reads no place in the refresh (`KeptStep.no_slot`), so the phase is kept for heavy records as well.
-2. **The state is the one of least phase** (`PairBirth.least_filling`), by selection.
+2. **The state is the one of least phase** (`Filling.least_filling`), by selection.
 3. **The count of the vacuum is the same at all times.** It fixes the size of an event (`RestScale.event_fixed`).
 4. **What parted does not meet again.** Proved for a pair that moves on open E8 (`OpenRoom.parts`). In a finite closed world it comes back (`SilentReturn.returns`).
 5. **The field law holds at each site, with one `Λ` for all, and a site has a finite capacity.** Then no field at rest pushes (`Horizon.no_even_push`), and the slowing is not below zero. An even stretch in time is not covered by this (`EvenSky`). A field that changes with time does not change this (`MovingPull.load_now`, for small ripples). A push of the rate `h` would need a site where the law fails within `1/h` of each place (`Horizon.push_radius`). This is the premise that the supernovae test.
@@ -318,7 +317,7 @@ A length that counts addresses is not held to the line of a distance. By a numer
 | Premise | Used in |
 | --- | --- |
 | Only differences are states. A step costs its norm | All of account A |
-| Light and matter move as free waves by `TickLight` and `ForwardStep.pair`. The price is in the window `cos² ν/3 ≤ g < 1/3` (`E8Action.LightPrice.gives_off`, `ShortestWave.all_held`) | `LinkShift` |
+| Light and matter move as free waves of the silent step (`E8Transitions.SilentLight`, `RootHop`) | `KeptRate` |
 | All nodes start at one place | 5 |
 | Nodes pull each other as the inverse square. The static round load of `E8Action.CapacityMetric` has such a potential | `OneLaw` |
 | Volume counts events | Account B, and the gravity law of `E8Action` |

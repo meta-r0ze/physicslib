@@ -14,9 +14,6 @@ import E8Transitions.Birth
 import E8Transitions.Division
 import E8Transitions.JointEnds
 import E8Transitions.OneToTwo
-import E8Transitions.PairRecords
-import E8Transitions.FullTurn
-import E8Transitions.WholeTurnSlip
 import E8Transitions.Volume
 import E8Transitions.Reproduction
 import E8Transitions.Seed
@@ -64,7 +61,7 @@ import E8Transitions.PulledWave
 import E8Transitions.SuddenLight
 import E8Transitions.Brightest
 import E8Transitions.RareBright
-import E8Transitions.PairBirth
+import E8Transitions.Filling
 import E8Transitions.QuietNode
 import E8Transitions.AllAxes
 import E8Transitions.RoundLight

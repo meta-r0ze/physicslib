@@ -1,5 +1,5 @@
 import E8Transitions.MixedStep
-import E8Transitions.WholeTurnSlip
+import E8Action.ForwardStep
 
 /-!
 # Which hops does E8 take?
@@ -7,7 +7,7 @@ import E8Transitions.WholeTurnSlip
 Three candidates: a hop by a forward root at each tick, the twelve silent roots beside one common tick, and forward and backward hops beside that tick (`MixedStep`).
 
 **1. The forced hop keeps no bill** (`no_bill`). The matter is the step `ForwardStep.pair`. The links are anything at all with finitely many states: a phase on each axis that depends on their state, any rule `V` of their own that can be undone, and any bill `L` of their own. The bill of matter is the phase of its free wave. **Let the sum of the two bills be kept. Then no state of the links moves matter at all** (`mean² = 1`).
-* Why: a wave at rest and the wave at the corner, half a turn away on each axis (`corner_wave`), are moved by the links alike, but for the sign. Their bills differ by a half turn, and by the opposite half turn for the empty place. So the links would have to pay two prices for one event.
+* Why: a wave at rest and the wave at the corner, half a turn away on each axis (`mirror`, `corner_wave`), are moved by the links alike, but for the sign. Their bills differ by a half turn, and by the opposite half turn for the empty place. So the links would have to pay two prices for one event.
 * This takes no number, no weak price and no special light.
 
 **So if E8 keeps a bill and light can act on matter, then the hop is not forced.**
@@ -41,13 +41,78 @@ Three candidates: a hop by a forward root at each tick, the twelve silent roots 
 
 noncomputable section
 namespace E8Transitions.WhichHop
-open Matrix E8Action E8Action.ForwardStep E8Action.ConcreteFermion PairRecords WholeTurnSlip
+open Matrix E8Action E8Action.ForwardStep E8Action.ConcreteFermion
 open E8Action.ClockAlignment (sliceRoots clockAxisRoots)
 open E8Action.ClockRing (V clockReading)
 open E8Substrate.Lattices (pairing)
 open E8Action.ClockRing (rootList)
 
 /-! ## 1. A forced hop keeps no bill -/
+
+theorem pair_blocks (μ : ℝ) (k : Fin 3 → ℝ) : pair μ k = fromBlocks ((Real.cos μ : ℂ) • walk k) ((-Complex.I * Real.sin μ) • walk k) ((-Complex.I * Real.sin μ) • (walk k)ᴴ) ((Real.cos μ : ℂ) • (walk k)ᴴ) := by
+  simp [pair, both, bridge, fromBlocks_multiply]
+
+theorem turn_rest : turn 0 = 0 := by simp [turn, tilt, tilt', five]; ext i j; fin_cases i <;> fin_cases j <;> norm_num
+
+/-- The upper waves at rest. -/
+def upper : Matrix Sites Sites ℂ := (2 : ℂ)⁻¹ • fromBlocks 1 1 1 1
+
+/-- The lower waves at rest. -/
+def lowerPart : Matrix Sites Sites ℂ := (2 : ℂ)⁻¹ • fromBlocks 1 (-1) (-1) 1
+
+/-- These are the two parts of the step at rest, with the phases `∓μ`. -/
+theorem rest_parts (μ : ℝ) : pair μ 0 * upper = Complex.exp (-(Complex.I * μ)) • upper ∧ pair μ 0 * lowerPart = Complex.exp (Complex.I * μ) • lowerPart ∧ upper + lowerPart = 1 ∧ upper * lowerPart = 0 := by
+  have w0 : walk 0 = 1 := by rw [walk, turn_rest]; simp [mean]; norm_num
+  have a : Complex.exp (Complex.I * μ) = Real.cos μ + Complex.I * Real.sin μ := by rw [mul_comm, Complex.exp_mul_I, Complex.ofReal_cos, Complex.ofReal_sin]; ring
+  have b : Complex.exp (-(Complex.I * μ)) = Real.cos μ - Complex.I * Real.sin μ := by
+    rw [show -(Complex.I * (μ : ℂ)) = (-(μ : ℂ)) * Complex.I by ring, Complex.exp_mul_I, Complex.cos_neg, Complex.sin_neg, Complex.ofReal_cos, Complex.ofReal_sin]; ring
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [pair_blocks, w0, b, upper, Matrix.mul_smul, fromBlocks_multiply, smul_comm, fromBlocks_smul (Real.cos μ - Complex.I * Real.sin μ : ℂ)]
+    congr 2 <;> simp <;> module
+  · rw [pair_blocks, w0, a, lowerPart, Matrix.mul_smul, fromBlocks_multiply, smul_comm, fromBlocks_smul (Real.cos μ + Complex.I * Real.sin μ : ℂ)]
+    congr 2 <;> simp <;> module
+  · rw [upper, lowerPart, ← smul_add, fromBlocks_add]
+    rw [← fromBlocks_one, fromBlocks_smul]; congr 1 <;> simp <;> module
+  · rw [upper, lowerPart, smul_mul_smul_comm, fromBlocks_multiply]; simp
+
+/-- What one tick with the phases `θ` on the links takes from the lower waves at rest to the upper ones. -/
+theorem moved (μ : ℝ) (θ : Fin 3 → ℝ) : upper * pair μ θ * lowerPart = (Complex.I * Complex.exp (Complex.I * μ) / 2) • fromBlocks (turn θ) (-turn θ) (turn θ) (-turn θ) := by
+  have a : Complex.exp (Complex.I * μ) = Real.cos μ + Complex.I * Real.sin μ := by rw [mul_comm, Complex.exp_mul_I, Complex.ofReal_cos, Complex.ofReal_sin]; ring
+  have w' : (walk θ)ᴴ = walk θ - (2 * Complex.I) • turn θ := by rw [walk_adjoint, walk]; module
+  rw [pair_blocks, w', a, upper, lowerPart, smul_mul, smul_mul, Matrix.mul_smul, smul_smul, fromBlocks_multiply, fromBlocks_multiply, fromBlocks_smul, fromBlocks_smul]
+  congr 1 <;> simp <;> module
+
+/-- **One tick takes the share `1 − (mean θ)²` of each lower wave at rest up**, for each mass. -/
+theorem goes_up (μ : ℝ) (θ : Fin 3 → ℝ) : (upper * pair μ θ * lowerPart)ᴴ * (upper * pair μ θ * lowerPart) = ((1 - mean θ ^ 2 : ℝ) : ℂ) • lowerPart := by
+  have t : (turn θ)ᴴ = turn θ := five_hermitian _ _ _
+  have e : star (Complex.I * Complex.exp (Complex.I * μ) / 2) * (Complex.I * Complex.exp (Complex.I * μ) / 2) = 1 / 4 := by
+    have : star (Complex.exp (Complex.I * μ)) * Complex.exp (Complex.I * μ) = 1 := by rw [Complex.star_def, ← Complex.exp_conj, ← Complex.exp_add]; simp
+    simp only [star_div₀, star_mul', Complex.star_def, Complex.conj_I, map_ofNat] at this ⊢
+    linear_combination (-(Complex.I ^ 2) / 4) * this - Complex.I_sq / 4
+  rw [moved, conjTranspose_smul, fromBlocks_conjTranspose, smul_mul_smul_comm, e, fromBlocks_multiply, lowerPart]
+  simp only [conjTranspose_neg, t, turn_square, Matrix.neg_mul, Matrix.mul_neg, neg_neg, fromBlocks_smul]
+  congr 1 <;> module
+
+/-- Half a turn of the momentum on each axis. -/
+def half : Fin 3 → ℝ := fun _ => Real.pi
+
+theorem mean_mirror (k : Fin 3 → ℝ) : mean (k + half) = -mean k := by
+  simp only [mean, half, Pi.add_apply, Real.cos_add_pi]; ring
+
+/-- **The step at the partner is minus the step.** -/
+theorem mirror (μ : ℝ) (k : Fin 3 → ℝ) : pair μ (k + half) = -pair μ k := by
+  have t : turn (k + half) = -turn k := by
+    have a : (fun j => Real.sin ((k + half) j) / √3) = -fun j => Real.sin (k j) / √3 := by
+      funext j; simp only [half, Pi.add_apply, Pi.neg_apply, Real.sin_add_pi]; ring
+    have b : tilt (k + half) = -tilt k := by simp only [tilt, half, Pi.add_apply, Real.cos_add_pi]; ring
+    have c : tilt' (k + half) = -tilt' k := by simp only [tilt', half, Pi.add_apply, Real.cos_add_pi]; ring
+    rw [turn, turn, a, b, c, five_eq, five_eq]
+    simp only [Pi.neg_apply, Complex.ofReal_neg, neg_smul, Finset.sum_neg_distrib]; abel
+  have w : walk (k + half) = -walk k := by
+    rw [walk, walk, mean_mirror, t, Complex.ofReal_neg, neg_smul, smul_neg]; abel
+  have b : both (k + half) = -both k := by
+    rw [both, both, w, conjTranspose_neg, fromBlocks_neg, neg_zero]
+  rw [ForwardStep.pair, ForwardStep.pair, b, Matrix.neg_mul]
 
 /-- Upper less lower. -/
 def side : Matrix Sites Sites ℂ := upper - lowerPart

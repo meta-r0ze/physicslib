@@ -1,41 +1,42 @@
-import E8Action.Link.PulseBalance
-import E8Action.Circulation
 import PersistenceMechanics.KeptMove
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Tactic
 
 /-!
 # Which law keeps the bill?
 
-`E8Transitions.WholeTurnSlip`: a vacuum that lasts asks for a law that closes the whole-turn slip. `PulseBalance`: the step in ordered parts (turn, hop, prices) keeps no additive bill. This module says what can keep one.
+A tick keeps a phase only up to a whole turn, so an event could gain a whole turn of the bill, or lose one, and the clock would not show it. This module says what keeps the bill, and so has no such slip.
 
 **1. A step that must hop can not** (`forced_or_kept`). Let each tick move each carrier by one hop. Then the sign of its place changes at each tick, `Γ U = −U Γ`, and each event has a mirror. Let a bill be kept, let it be equal on the two sides of an event, and let it differ by whole turns on the two sides of the mirror. **Then the event does not happen.** So with the phases of the waves as the bill, three things do not go together: a hop at each tick, light that goes over to a pair, and a kept bill. One has to go, and it is the hop at each tick.
 
 **2. All at once** (`pulse`). Let the turn, the hop and the prices act together, as one pulse `exp(−i H)` of one total `H`, and not one after the other.
 * `pulse_keeps`: `H` is kept exactly. It has the work of the hop in it, and not only the bills of the parts.
 * `pulse_unitary`: nothing is lost.
-* `no_whole_turn`: so an event that gains or loses whole turns of `H` has the amplitude zero (`PulseBalance.full_turn_zero`).
-* `field_refuses`: let `H = W + M` with `W` the price of the field. Then the mean of `W` never changes by more than twice the bound of `M`, for all time. **So the field can refuse.** This is what `PulseBalance.no_balance` shows to be missing in the ordered step.
+* `no_whole_turn`: so an event that gains or loses whole turns of `H` has the amplitude zero (`full_turn_zero`).
+* `field_refuses`: let `H = W + M` with `W` the price of the field. Then the mean of `W` never changes by more than twice the bound of `M`, for all time. **So the field can refuse.** A step that does the turn, the hop and the prices one after the other has no such bound (git: `PulseBalance.no_balance` at `d30e8b61`).
 * The same line with `W` the bills of the free parts and `M` the interaction: the bills of the parts move back and forth by at most `2B`, and **they never build up to a whole turn** if the interaction is small.
-* `at_rest`: matter lives in it. With the six reflections at the price `t` and the hop at the price `s`, the states at rest have the rates `6t + s`, `s` and `2t − s`. The sum and the odd ones meet at `s = −2t`. Near this, by number (`tools/one_pulse.py`), there is matter with the mass `|2t + s|` and a round cone at long waves.
-* By number, two waves of light go over to a pair in it.
+* Two waves of light go over to a pair in it (`E8Transitions.PulseShare.some_tick`).
 
-**What speaks for it.** The six reflections of the pulse of E8 do not commute, and `PortCoin.pulse` takes them all at one price at once. The ordered step then puts the hop and the prices after it, and this order is a choice (`PulseBalance`). One pulse needs no order. **This is no proof that E8 has it.**
+**What speaks for it.** The reflections of E8 do not commute, and no order of them is fair (`E8Transitions.ClockStep.only_idle`). One pulse needs no order. **This is no proof that E8 has it.**
 
-**What it costs.** One pulse can go more than one place in a tick. A hop done twice comes back, so there must be a turn between: two places have an amplitude of the order `s² t/6`. So the speed limit of one hop is not strict, but what is past it falls off fast. The cone of matter has the speed `|s|/√3` and not `1/√3`. So the price of light has a new window, and what is read from the speed `1/√3` has to be read again. `α` is not touched here. The odd states across the way of the wave stay slow, as in the pulse of E8 before.
+**What it costs.** One pulse can go more than one place in a tick. So the speed limit of one hop is not strict, but what is past it falls off fast (`E8Transitions.Reach.far_pulse`).
 
 **What E8 has to say** (`E8Transitions.ClockStep`). A hop by a forward root is a tick itself. It goes on by one, and only opposite hops come back (`ParticleSubstrate.ForwardTicks.only_hops_return`), so it is forced and 1 applies. But E8 has twelve roots that move in space and do not move the clock. A pulse of these, with one forward step that all take, keeps the total and lets the clock go on by exactly one.
 
 **3. Go only if it is paid** (`PersistenceMechanics.KeptMove`). A step may also try a hop and do it only if a sharp bill stays the same. This is strict and local, and it closes the slip too.
 * `hop_is_odd`: but one hop changes `Σ n²` by an odd number, and a square changes it by an even one (`square_is_even`). **So squares alone never pay for a hop.** A single charge then needs a store of its own.
 * `two_hops_pay`: two hops can pay for each other, exactly if one goes up from `n` and the other from `−n − 1`. So a neutral pair can move where a single charge can not.
-* A bill that is sharp on the numbers of the links has no room for the phases of the squares. So the light of `TickLight` is not in it.
+* A bill that is sharp on the numbers of the links has no room for the phases of the loops, and so none for light.
 
-**Premises.** Finitely many states. The numbers of the links have no end, so for them this is about each finite range (`E8Action.FiniteLink`).
+**Premises.** Finitely many states. The numbers of the links have no end, so for them this is about each finite range.
 -/
 
 noncomputable section
 namespace E8Action.OnePulse
-open Matrix JointStep PortCoin
+open Matrix
 
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
@@ -58,6 +59,22 @@ theorem forced_or_kept {H U Γ : Matrix ι ι ℂ} (kept : H * U = U * H) (unit 
 
 /-! ## 2. All at once -/
 
+/-- **An event that gains a whole turn of a kept bill has the amplitude zero.** The bill has all the work of links and matter in it. -/
+theorem full_turn_zero {ι : Type*} [Fintype ι] (H U : Matrix ι ι ℂ)
+    (bra ket : ι → ℂ) (E : ℝ) (comm : H * U = U * H)
+    (initial : H *ᵥ ket = (E : ℂ) • ket)
+    (final : bra ᵥ* H = ((E + 2 * Real.pi : ℝ) : ℂ) • bra) :
+    bra ⬝ᵥ (U *ᵥ ket) = 0 := by
+  have h := congrArg (fun M : Matrix ι ι ℂ => bra ⬝ᵥ (M *ᵥ ket)) comm
+  change bra ⬝ᵥ ((H * U) *ᵥ ket) = bra ⬝ᵥ ((U * H) *ᵥ ket) at h
+  rw [← mulVec_mulVec, ← mulVec_mulVec, initial, mulVec_smul, dotProduct_smul,
+      dotProduct_mulVec, final, smul_dotProduct] at h
+  push_cast at h
+  apply (mul_eq_zero.mp (show (2 * (Real.pi : ℂ)) * (bra ⬝ᵥ (U *ᵥ ket)) = 0 by
+    linear_combination h)).resolve_left
+  exact mul_ne_zero two_ne_zero (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)
+
+
 /-- One tick as one pulse of the total `H`. -/
 def pulse (H : Matrix ι ι ℂ) : Matrix ι ι ℂ := NormedSpace.exp ((-Complex.I) • H)
 
@@ -71,7 +88,7 @@ theorem pulse_unitary {H : Matrix ι ι ℂ} (h : Hᴴ = H) : (pulse H)ᴴ * pul
     rw [pulse, ← Matrix.exp_conjTranspose, conjTranspose_smul, h]; simp
   rw [a, pulse, ← Matrix.exp_add_of_commute _ _ (((Commute.refl H).smul_left _).smul_right _), ← add_smul, add_neg_cancel, zero_smul, NormedSpace.exp_zero]
 
-/-- **No whole turn.** `PulseBalance.full_turn_zero` holds for one pulse, with the total itself as the bill. -/
+/-- **No whole turn.** `full_turn_zero` holds for one pulse, with the total itself as the bill. -/
 theorem no_whole_turn (H : Matrix ι ι ℂ) : Commute H (pulse H) := pulse_keeps H
 
 /-- The mean of a bill in a state. -/
@@ -99,24 +116,6 @@ theorem field_refuses {W M : Matrix ι ι ℂ} (h : (W + M)ᴴ = W + M) {ψ : ι
   rw [pow_zero, one_mulVec] at z
   rw [e]
   linarith [norm_sub_le (mean M ψ) (mean M ((pulse (W + M) ^ n) *ᵥ ψ)), small n]
-
-/-- The total of the six ways at the momentum zero: the reflections at the price `t` and the hop at the price `s`. -/
-def rest (t s : ℝ) : Matrix Way Way ℂ := (t : ℂ) • PortCoin.gram + (s : ℂ) • hopDir 0
-
-/-- **The rates at rest**: the sum of the ways, what is even with the sum zero, and what is odd. -/
-theorem at_rest (t s : ℝ) : rest t s = coin ((6 * t + s : ℝ) : ℂ) (s : ℂ) ((2 * t - s : ℝ) : ℂ) := by
-  have f : hopDir 0 = coin 1 1 (-1) := by
-    rw [← onward_is]
-    ext a b
-    simp [hopDir, onward, ph]
-  ext a b
-  rw [rest, gram_is, f, Matrix.add_apply, Matrix.smul_apply, Matrix.smul_apply]
-  change (t : ℂ) * ((6 - 0) / 6 + (if a = b then (0 + 2) / 2 else 0) + if a = JointStep.flip b then (0 - 2) / 2 else 0) + (s : ℂ) * ((1 - 1) / 6 + (if a = b then (1 + -1) / 2 else 0) + if a = JointStep.flip b then (1 - -1) / 2 else 0) = (((6 * t + s : ℝ) : ℂ) - s) / 6 + (if a = b then ((s : ℂ) + ((2 * t - s : ℝ) : ℂ)) / 2 else 0) + if a = JointStep.flip b then ((s : ℂ) - ((2 * t - s : ℝ) : ℂ)) / 2 else 0
-  push_cast
-  split_ifs <;> ring
-
-/-- The sum and the odd states have the same rate exactly at `s = −2t`. The half of the difference is the mass. -/
-theorem no_mass_iff (t s : ℝ) : 6 * t + s = 2 * t - s ↔ s = -(2 * t) := by constructor <;> intro h <;> linarith
 
 /-! ## 3. Go only if it is paid -/
 

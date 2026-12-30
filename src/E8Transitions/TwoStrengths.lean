@@ -1,5 +1,4 @@
 import E8Transitions.OneNumber
-import E8Action.Link.WholeRate
 
 /-!
 # Is the strength of the links the impedance?
@@ -10,7 +9,7 @@ import E8Action.Link.WholeRate
 
 **One line-up, and why it is no proof.** `own_length`: at the own length of a minimal defect two unit charges pull each other by `α Z` events in a refresh. A charged record pays one event for a refresh for its electric reading (HadronConstants, `CompositeTemplate`). If this is that pull, then `α = 1/Z`. **But it is not exact.** At this distance the vacuum yields less than far away, and the pull is `1.0055` events and not `1` (`tools/link_screening.py`, one kind of light matter). The far pull is what the measured strength fits, to nine places. So this reading is good to half a percent, and it can not be the reason. No single term of `Z` names a link or a distance: each is a count for one defect in one cycle.
 
-**No proof is in the repo.** Each place that puts them together does it by the line `e² = 4π α` (`E8Constants.ChainCouplings.chain_calibration`, `E8Action.WholeRate.unit_of`, `OneNumber.alpha`). `same_reading`: the step in order and the one pulse take it in the same way. `natural`: with the speed as the unit the number has the price `8π α` and the flux `1/(4π α)`, which is the `1/e²` of `ChainCouplings`.
+**No proof is in the repo.** Each place that puts them together does it by the line `e² = 4π α` (`E8Constants.ChainCouplings.chain_calibration`, `OneNumber.alpha`). `same_reading`: the step in order and the one pulse take it in the same way. `natural`: with the speed as the unit the number has the price `8π α` and the flux `1/(4π α)`, which is the `1/e²` of `ChainCouplings`.
 
 **There are two strengths, and only one can be `1/Z`.** The lower waves of matter are full. A field mixes the upper waves in, so the vacuum yields a little, and far away a charge pulls less than the price on its links says.
 * `yields`: the bill of a full lower wave goes down with the square of the field. `far_less`: so the far strength is the smaller one: `1/α_far = 1/α + s` with `s > 0`.
@@ -60,9 +59,8 @@ theorem natural {e b c : ℝ} (he : 0 < e) (fast : e * b = 64 * c ^ 2) (unit : p
   refine ⟨by rw [a]; field_simp, ?_⟩
   rw [a, eq_div_iff (by positivity)]; field_simp; linarith
 
-/-- **The two steps read the strength alike**: the pull over what light turns by, on each its own links. -/
-theorem same_reading (α : ℝ) {c : ℝ} (hc : 0 < c) : E8Action.WholeRate.strength (E8Action.WholeRate.unitOf α) = α ∧ alpha (32 * √2 * π * c * α) c = α := by
-  refine ⟨E8Action.WholeRate.unit_of α, ?_⟩
+/-- **The price on a link that has the strength `α`.** -/
+theorem same_reading (α : ℝ) {c : ℝ} (hc : 0 < c) : alpha (32 * √2 * π * c * α) c = α := by
   have s : 0 < √2 := Real.sqrt_pos.2 two_pos
   have p := Real.pi_pos
   unfold alpha; field_simp; ring

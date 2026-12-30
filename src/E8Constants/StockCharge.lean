@@ -5,12 +5,12 @@ import E8Action.Machine.CarrierParity
 /-!
 # Is the electric charge a surplus of units?
 
-`E8Action.UnitStock`: if each link holds `N` units at its ends, a place that holds more than its part looks like a charge. Is this the electric charge that E8 already has?
+If each link holds `N` units at its ends, a place that holds more than its part looks like a charge. Is this the electric charge that E8 already has?
 
 **No.**
 * The charge of E8 is a reading of a **label**: the axis and the sign of a carrier (`reading`, `CarrierChannels.electric`). A carrier takes it along when it moves. Its sum is kept since labels are kept (`E8Action.NativeCarrierState.conserved`), and no store at a place pays for it.
 * A surplus counts all units alike. `opposite_differ`: **a carrier and its opposite differ by one whole charge, on each axis.** So `no_surplus`: no weight for each unit and no provision turn the count into the charge, not even on one carrier and its opposite.
-* The six ways are addresses of the sector of space (`E8Action.PortRegister.port_carrier`), and the charge is read in the other sector. The two have three axes each. That is no reason to take one for the other.
+* The six ways are addresses of the sector of space (`E8Transitions.PortRoots.port_roots`), and the charge is read in the other sector. The two have three axes each. That is no reason to take one for the other.
 
 So Gauss ties two registers together, the labels of matter and the units of the links. It is a law and not a name.
 

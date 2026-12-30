@@ -1,5 +1,6 @@
 import E8Transitions.HowFast
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.MeasureTheory.Integral.Gamma
 
 /-!

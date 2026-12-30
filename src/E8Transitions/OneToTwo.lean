@@ -1,22 +1,18 @@
 import E8Transitions.JointEnds
-import E8Action.Link.LightPrice
+import E8Transitions.RootHop
+import E8Action.CarrierStatistics
 import E8Action.Execution.NodeBill
 
 /-!
 # Can one excitation become two?
-
-**Two steps, and they are not one execution.** `different_steps`: the rest record uses `exp(−i τ Hw d 0)`, and `PairBirth` uses the walk `ForwardStep.pair μ k`. No change of the basis turns one into the other at rest: the first has a wave that does not turn, and the second has none. So a rate of the first is not to be added to a phase of the second.
 
 ## One carrier into two
 
 **1. The rates have to match.** `resonance`: an update that keeps the generator takes the rate `E₀` to `E₁ + E₂` only if they are equal.
 * `rest_none`: `Hw d 0` has the rates `±√(d² + 1)` and `0`. No positive one is the sum of two positive ones.
 * `branches`: with equal detuning on both walls the rates are `m` and `m + 1`, with `m (m + 1) = δ²`. Only `m + 1 = m + m` can hold, and it asks for `δ² = 2`. The detuning is an input of the model, so no existing value supplies it.
-* `matter_no_room`: **on the walk a free wave of matter never has the phase for two of its kind, at any momentum.** `matter_three`: and not for three, so it makes no pair either.
 
-**2. A whole turn of phase does not help.** `no_wrap`: a tick keeps the phase only up to `2π`. With each phase in `(0, π]`, the capacity of a line, one into two has no such case. The bill (`OperationalBilling.priced_phase`) reads the phase that is not wrapped, so it does not allow it either.
-
-**3. A full turn of space forbids it at every rate.** `one_never_two`: a full turn is `−1` on one carrier and `1` on two (`CarrierStatistics.two_pi_rotation`). An update that is the same after a full turn has no part from one to two. So no choice of a detuning helps.
+**2. A full turn of space forbids it at every rate.** `one_never_two`: a full turn is `−1` on one carrier and `1` on two (`CarrierStatistics.two_pi_rotation`). An update that is the same after a full turn has no part from one to two. So no choice of a detuning helps.
 
 ## Two that are at one place already
 
@@ -28,30 +24,13 @@ If they part, these are two records that were there before.
 
 ## No free record stays at a place
 
-`walk_not_at_a_place`, `wall_not_at_a_place`: a state with one place has all momenta with the same weight. The rate depends on the momentum, so it is no state with one rate, on the walk or on the two walls. **So the rest record is the wave with the momentum zero, and it is on all places alike.** `Hw d 0` is that block and has no hop in space. A record that lasts at one place needs something that holds it there, and no free step of the walk has this. In the ways of a node there is one: `E8Action.Circulation`.
+`matter_not_at_a_place`, `wall_not_at_a_place`: a state with one place has all momenta with the same weight. The rate depends on the momentum, so it is no state with one rate, in the silent step or on the two walls. **So the rest record is the wave with the momentum zero, and it is on all places alike.** `Hw d 0` is that block and has no hop in space. A record that lasts at one place needs something that holds it there, and no free step of the walk has this.
 `place_is_given`: the position in the reading of the rest record is the number `0`, for each amplitude. It is not read from the state.
 -/
 
 noncomputable section
 namespace E8Transitions.OneToTwo
-open Matrix E8Action E8Action.ForwardStep E8Action.LightPrice E8Action.ConcreteFermion E8Action.Execution E8Action.Execution.RestProtocol E8Action.Execution.JointRest
-
-/-! ## Two steps -/
-
-/-- **The rest update and the walk at rest are not the same step in another basis.** -/
-theorem different_steps (d τ : ℝ) {μ : ℝ} (hμ : Real.cos μ ≠ 1) : ¬∃ S : Matrix Sites Sites ℂ, IsUnit S.det ∧ S * ModeRecord.modeUpdate (ReferenceDetuning.Hw d 0) τ = pair μ 0 * S := by
-  rintro ⟨S, hS, e⟩
-  let v : Sites → ℂ := Sum.elim (fun _ => 0) ![0, 0, 1, 0]
-  have hv : v ≠ 0 := fun h => by simpa [v] using congrFun h (Sum.inr 2)
-  have still : ModeRecord.modeUpdate (ReferenceDetuning.Hw d 0) τ *ᵥ v = v := ModeRecord.stationary_fixed _ _ ((ReferenceDetuning.stationary_iff d 0 1 0 (.inl one_ne_zero)).2 rfl) τ
-  have w : pair μ 0 *ᵥ (S *ᵥ v) = Complex.exp (-(Complex.I * (0 : ℝ))) • (S *ᵥ v) := by
-    rw [mulVec_mulVec, ← e, ← mulVec_mulVec, still]; simp
-  have ne : S *ᵥ v ≠ 0 := fun h => hv <| by
-    have := congrArg (S⁻¹ *ᵥ ·) h
-    simpa [mulVec_mulVec, nonsing_inv_mul _ hS] using this
-  have := pair_wave μ 0 ne w
-  rw [Real.cos_zero, show mean 0 = 1 by simp [mean]; norm_num, mul_one] at this
-  exact hμ this.symm
+open Matrix E8Action E8Action.ConcreteFermion E8Action.Execution E8Action.Execution.RestProtocol E8Action.Execution.JointRest
 
 /-! ## The rates -/
 
@@ -75,47 +54,6 @@ theorem branches (δ : ℝ) {a b c : ℝ} (ha : a = DetuningGap.lightGap δ ∨ 
     | exact absurd sum (by intro h; linarith)
     | (have m : DetuningGap.lightGap δ = 1 := by linarith
        rw [m] at g ⊢; norm_num at g ⊢; linarith)
-
-/-- **No room for two.** A free wave of matter with mass has less phase than two of its kind with the same momentum together. -/
-theorem matter_no_room {μ : ℝ} (h0 : 0 < μ) (h1 : μ ≤ Real.pi / 2) (k K : Fin 3 → ℝ) : phase μ k < phase μ K + phase μ (k - K) := by
-  have c0 : 0 ≤ Real.cos μ := Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith) h1
-  have c1 : Real.cos μ < 1 := by
-    rw [← Real.cos_zero]; exact Real.cos_lt_cos_of_nonneg_of_le_pi_div_two le_rfl h1 h0
-  have m := mean_le K
-  have lt : Real.arccos (Real.cos μ ^ 2 * mean K + Real.sin μ ^ 2) < phase μ K := by
-    have q : 0 < (1 - Real.cos μ) * (1 + Real.cos μ - Real.cos μ * mean K) := mul_pos (by linarith) (by nlinarith [m.1])
-    refine Real.strictAntiOn_arccos ⟨?_, ?_⟩ ⟨?_, ?_⟩ ?_ <;> nlinarith [q, Real.sin_sq_add_cos_sq μ, sq_nonneg (Real.sin μ), sq_nonneg (Real.cos μ)]
-  linarith [room μ k K]
-
-/-- **No room for three**, and so for no pair beside the wave. -/
-theorem matter_three {μ : ℝ} (h0 : 0 < μ) (h1 : μ ≤ Real.pi / 2) (k K L : Fin 3 → ℝ) : phase μ k < phase μ K + phase μ L + phase μ (k - K - L) := by
-  linarith [matter_no_room h0 h1 k K, matter_no_room h0 h1 (k - K) L]
-
-/-- **A whole turn of phase is no way out.** -/
-theorem no_wrap {a b c : ℝ} (a0 : 0 < a) (a1 : a ≤ Real.pi) (b0 : 0 < b) (b1 : b ≤ Real.pi) (c0 : 0 < c) (c1 : c ≤ Real.pi)
-    (kept : Complex.exp (-(Complex.I * a)) = Complex.exp (-(Complex.I * (b + c : ℝ)))) : a = b + c := by
-  obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.1 kept
-  have e : b + c - a = n * (2 * Real.pi) := by
-    have := congrArg Complex.im hn
-    simp at this; linarith
-  have pos := Real.pi_pos
-  have lo : (-1 : ℝ) < n := by by_contra h; nlinarith [not_lt.1 h]
-  have hi : (n : ℝ) < 1 := by by_contra h; nlinarith [not_lt.1 h]
-  have : n = 0 := by
-    have a : (-1 : ℤ) < n := by exact_mod_cast lo
-    have b : n < (1 : ℤ) := by exact_mod_cast hi
-    omega
-  rw [this] at e; push_cast at e; linarith
-
-/-- **So the walk never takes one wave of matter to two**, also with the phase kept only up to a whole turn. -/
-theorem walk_never_two {μ : ℝ} (h0 : 0 < μ) (h1 : μ ≤ Real.pi / 2) (k K : Fin 3 → ℝ) : Complex.exp (-(Complex.I * phase μ k)) ≠ Complex.exp (-(Complex.I * (phase μ K + phase μ (k - K) : ℝ))) := by
-  have pos (k : Fin 3 → ℝ) : 0 < phase μ k := by
-    refine Real.arccos_pos.2 ?_
-    have c0 : 0 ≤ Real.cos μ := Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith) h1
-    have c1 : Real.cos μ < 1 := by rw [← Real.cos_zero]; exact Real.cos_lt_cos_of_nonneg_of_le_pi_div_two le_rfl h1 h0
-    nlinarith [(mean_le k).1]
-  intro h
-  exact (matter_no_room h0 h1 k K).ne (no_wrap (pos _) (Real.arccos_le_pi _) (pos _) (Real.arccos_le_pi _) (pos _) (Real.arccos_le_pi _) h)
 
 /-! ## The full turn -/
 
@@ -152,13 +90,24 @@ theorem same_move {X : Type*} [Fintype X] (U : X → X → ℂ) (f : X → ℂ) 
 
 /-! ## A place is not held -/
 
-/-- **On the walk a state at one place has no one phase.** Its amplitude is the same `v` at each momentum. -/
-theorem walk_not_at_a_place {μ : ℝ} (hc : Real.cos μ ≠ 0) {v : Sites → ℂ} (hv : v ≠ 0) (ω : ℝ) : ¬∀ k, pair μ k *ᵥ v = Complex.exp (-(Complex.I * ω)) • v := fun h => by
-  have a := pair_wave μ 0 hv (h 0)
-  have b := pair_wave μ (diagonal Real.pi) hv (h _)
-  rw [mean_diagonal, Real.cos_pi] at b
-  rw [show mean 0 = 1 by simp [mean]; norm_num] at a
-  exact hc (by linarith)
+/-- **In the silent step a state at one place has no one rate.** Its amplitude is the same `v` at each momentum. -/
+theorem matter_not_at_a_place {c m : ℝ} (hc : 0 < c) (hm : 0 ≤ m) {v : Fin 4 → ℂ} (hv : v ≠ 0) (E : ℝ) : ¬∀ k, RootHop.total (RootHop.motion c k) (RootHop.lift c m k) *ᵥ v = (E : ℂ) • v := fun h => by
+  have sq (k) : RootHop.rate (RootHop.motion c k) (RootHop.lift c m k) ^ 2 = E ^ 2 := by
+    obtain ⟨i, hi⟩ := Function.ne_iff.1 hv
+    have e : (RootHop.total (RootHop.motion c k) (RootHop.lift c m k) * RootHop.total (RootHop.motion c k) (RootHop.lift c m k)) *ᵥ v = ((E : ℂ) * E) • v := by
+      rw [← mulVec_mulVec, h k, mulVec_smul, h k, smul_smul]
+    rw [RootHop.rate_square, smul_mulVec, one_mulVec] at e
+    have := mul_right_cancel₀ hi (congrFun e i)
+    rw [pow_two E]; exact_mod_cast this
+  have a := sq 0
+  rw [(RootHop.pair_least hc.le hm).2] at a
+  have b := sq ![Real.pi, 0, 0]
+  have l : RootHop.lift c m ![Real.pi, 0, 0] = c * (m + 16) := by
+    simp [RootHop.lift, SilentLight.six, Fin.sum_univ_succ]; norm_num
+  have g : RootHop.lift c m ![Real.pi, 0, 0] ^ 2 ≤ RootHop.rate (RootHop.motion c ![Real.pi, 0, 0]) (RootHop.lift c m ![Real.pi, 0, 0]) ^ 2 := by
+    rw [RootHop.rate, Real.sq_sqrt (by positivity)]; exact le_add_of_nonneg_left (by positivity)
+  rw [b, l, ← a] at g
+  nlinarith [mul_pos hc hc, mul_nonneg (mul_pos hc hc).le hm]
 
 /-- **On the two walls neither.** The rate depends on the momentum on each branch. -/
 theorem wall_not_at_a_place (δ E : ℝ) {v : Sites → ℂ} (hv : v ≠ 0) : ¬∀ k, hamiltonian k δ *ᵥ v = E • v := fun h => by

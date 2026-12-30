@@ -1,4 +1,5 @@
 import E8Action.Link.OnePulse
+import E8Action.SixWays
 import E8Transitions.PortRoots
 import E8Transitions.OwnRoute
 
@@ -34,14 +35,14 @@ The common step costs nothing: nodes that take the same tick have no distinction
 
 **Matter on the silent hops**, by number (`tools/silent_hops.py`). With the spin matrix of each root the rate is a round cone at long waves, `4√2` times the price of one root. This is the part of `ParticleSubstrate.WilsonRoots` with the silent roots alone. The rate is also zero on whole lines of short waves, so an even term has to lift them. With the reflection of the three axes in place of the spin matrix there is no cone.
 
-**What is not shown.** That E8 takes the silent hops. This module shows that the clock allows them. What speaks for them is that a vacuum lasts: with the forced hop it does not, by number (`WholeTurnSlip`). What speaks against them is `Space.one_hop`: the strict limit of one hop for each tick is a result on forward roots, and a silent root moves by `√2` hops with no tick (`Space.tickless_faster`). In a pulse the speed is a rate, and there is no strict edge.
+**What is not shown.** That E8 takes the silent hops. This module shows that the clock allows them. What speaks for them is that a vacuum lasts: with the forced hop no bill is kept (`WhichHop.no_bill`). What speaks against them is `Space.one_hop`: the strict limit of one hop for each tick is a result on forward roots, and a silent root moves by `√2` hops with no tick (`Space.tickless_faster`). In a pulse the speed is a rate, and there is no strict edge.
 
 **Premises.** `on_e8` is on the addresses modulo 43, so that there are finitely many. The clock is the reading of `E8Action.ClockRing`.
 -/
 
 noncomputable section
 namespace E8Transitions.ClockStep
-open Matrix E8Action E8Action.ClockRing E8Action.ClockAlignment E8Substrate.Lattices E8Substrate.ThetaE8 Space PortCoin JointStep
+open Matrix E8Action E8Action.ClockRing E8Action.ClockAlignment E8Substrate.Lattices E8Substrate.ThetaE8 Space E8Action.SixWays
 
 /-! ## 1. Silent moves -/
 
@@ -187,7 +188,7 @@ theorem on_e8 {W : Type} [Fintype W] [DecidableEq W] (w : ℂ) (hw : w ^ 43 = 1)
 def word (L : List (Fin 3 × Bool)) (a : Way) : Way := L.foldr (fun r => mir (some r)) a
 
 /-- What each word keeps: opposite ways stay opposite, the axes stay apart, and an even number of them is turned about. -/
-theorem word_even (L : List (Fin 3 × Bool)) : (∀ a, word L (JointStep.flip a) = JointStep.flip (word L a)) ∧
+theorem word_even (L : List (Fin 3 × Bool)) : (∀ a, word L (SixWays.flip a) = SixWays.flip (word L a)) ∧
     ((word L (0, true)).1 ≠ (word L (1, true)).1 ∧ (word L (0, true)).1 ≠ (word L (2, true)).1 ∧ (word L (1, true)).1 ≠ (word L (2, true)).1) ∧
     xor (word L (0, true)).2 (xor (word L (1, true)).2 (word L (2, true)).2) = true := by
   have step : ∀ (r : Fin 3 × Bool) (x y z : Way), (x.1 ≠ y.1 ∧ x.1 ≠ z.1 ∧ y.1 ≠ z.1) → xor x.2 (xor y.2 z.2) = true →
@@ -197,19 +198,19 @@ theorem word_even (L : List (Fin 3 × Bool)) : (∀ a, word L (JointStep.flip a)
   | cons r L ih =>
     have t := step r _ _ _ ih.2.1 ih.2.2
     refine ⟨fun a => ?_, t.1, t.2⟩
-    change mir (some r) (word L (JointStep.flip a)) = JointStep.flip (mir (some r) (word L a))
+    change mir (some r) (word L (SixWays.flip a)) = SixWays.flip (mir (some r) (word L a))
     rw [ih.1, mir_flip]
 
 /-- **A word that commutes with each slice reflection does nothing.** So no order of the reflections is the same for all of them, but for the idle one. -/
 theorem only_idle (L : List (Fin 3 × Bool)) (fair : ∀ r a, word L (mir (some r) a) = mir (some r) (word L a)) (a : Way) : word L a = a := by
   have start : ∀ x : Way, mir (some (0, false)) x = x → x = (0, true) ∨ x = (0, false) := by decide +kernel
-  have reach : ∀ a : Way, ∃ r s t, mir (some r) (mir (some s) (mir (some t) (0, true))) = a ∧ mir (some r) (mir (some s) (mir (some t) (0, false))) = JointStep.flip a := by decide +kernel
+  have reach : ∀ a : Way, ∃ r s t, mir (some r) (mir (some s) (mir (some t) (0, true))) = a ∧ mir (some r) (mir (some s) (mir (some t) (0, false))) = SixWays.flip a := by decide +kernel
   have g (r s t) : word L (mir (some r) (mir (some s) (mir (some t) (0, true)))) = mir (some r) (mir (some s) (mir (some t) (word L (0, true)))) := by rw [fair, fair, fair]
   have fix : mir (some (0, false)) (0, true) = (0, true) := by decide
   rcases start (word L (0, true)) (by rw [← fair, fix]) with h | h
   · obtain ⟨r, s, t, e, _⟩ := reach a
     rw [← e, g, h]
-  · have all (b : Way) : word L b = JointStep.flip b := by
+  · have all (b : Way) : word L b = SixWays.flip b := by
       obtain ⟨r, s, t, e, f⟩ := reach b
       rw [← f, ← h, ← g, e]
     have := (word_even L).2.2

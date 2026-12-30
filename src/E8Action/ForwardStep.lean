@@ -24,7 +24,7 @@ equal axes `Kⱼ² = 1/3`: the massless speed is `1/√3` of a hop for each tick
 * `pair_rest`, `pair_rises`: the rest phase is `μ`, and in motion the phase is larger. **So the curvature is positive.**
 * `parity`: full space inversion exchanges the two sectors.
 
-**For free matter only.** With a phase around a square the walk does not keep the norm (`JointStep.walk_loses`).
+**For free matter only.** With a phase around a square the walk does not keep the norm, and a step with a forced hop keeps no bill (`E8Transitions.WhichHop.no_bill`). So it is not the matter of the links; that is `E8Transitions.RootHop`.
 
 **Not derived here.** That the fermion's tick is one of the six and keeps the sector key. The other choice, a step by the root of the particle, is out: it would move the generations in different ways (`ParticleAction.MassHop.packet_is_not_step`). That the bridge between the sectors exists, and its angle `μ`. The relation of `μ` to the coin of the root walk.
 -/

@@ -14,7 +14,7 @@ import Mathlib.Data.Matrix.Mul
 * The place in the refresh is a part of the state (`E8Action.ClockRing.clockReading`). `with_clock`: a rule that reads it is one fixed rule for the state and the clock together.
 * The momentum does not see it: nodes that started together have the same place in the refresh, wherever they are (`TickCount.ticks`). So `kept_turn` holds for the momentum with no change.
 * The phase is weaker. `kept_slot`: a rule that repeats after `m` ticks keeps the phase for each tick up to whole parts `2π/m`, and not up to whole turns. For `m = 43` this part is `2π` events (`slot_events`). `kept_light`: **if the change is less than `6` events, the phase is kept.** So for electrons and for light the pattern does nothing.
-* The laws of light (`TickLight`) and matter (`ForwardStep`) do not read the clock. For them `kept_turn` holds as it is.
+* The laws of light (`SilentLight`) and matter (`RootHop`) do not read the clock. For them `kept_turn` holds as it is.
 
 An event of heavy records that reads the clock could give `2π` events of phase to the clock or take them from it. **A step with a kept bill has no such event.** `no_slot`: the common tick moves the place in the refresh by one. A bill that is kept does not change with this tick, so it is the same bill at each place of the refresh, and reads none of them. The silent step of `RootHop` is of this kind. Then the phase is kept in full, for heavy records too (`E8Action.OnePulse.no_whole_turn`).
 

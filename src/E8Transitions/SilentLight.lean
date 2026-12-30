@@ -20,7 +20,7 @@ import E8Transitions.ClockStep
 * With a smaller even term, near `0.7`, each charge holds itself, and short waves of light break up.
 * **No price and no even term that were tried hold both**, for light matter. `RootHop.even_forced` gives `w = 1`, if a root that moves is still a reflection. It does not touch a vacuum: the bill is kept.
 
-**The law for the price is new.** In one pulse light does not run away at any price, so `E8Action.ShortestWave` is no bound here. The two tests that are left act from two sides. Slower light: fast charges give it off. Faster light: one wave of it has enough for a pair, since `(a² − 1)` times the square of its momentum passes `4 m²`, and at the corner from `a = w + m / 8` on (`corner_breaks`). **So for light matter the two speeds have to be the same**, up to a part of the order of `m`.
+**The law for the price is new.** In one pulse light does not run away at any price, so its shortest wave sets no bound. The two tests that are left act from two sides. Slower light: fast charges give it off. Faster light: one wave of it has enough for a pair, since `(a² − 1)` times the square of its momentum passes `4 m²`, and at the corner from `a = w + m / 8` on (`corner_breaks`). **So for light matter the two speeds have to be the same**, up to a part of the order of `m`.
 
 **Premises.** Matter takes the silent hops (`ClockStep`). Links and matter act in one pulse. The price is on triangles.
 -/

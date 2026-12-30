@@ -10,10 +10,9 @@ import PMCosmology.Sky.Differences
 import PMCosmology.Sky.EvenSky
 import PMCosmology.Sky.Fill
 import PMCosmology.Sky.Flow
+import PMCosmology.Sky.KeptRate
 import PMCosmology.Sky.Growth
 import PMCosmology.Sky.Horizon
-import PMCosmology.Sky.KeptRate
-import PMCosmology.Sky.LinkShift
 import PMCosmology.Sky.LoadCurve
 import PMCosmology.Sky.LoadedLight
 import PMCosmology.Sky.MovingPull

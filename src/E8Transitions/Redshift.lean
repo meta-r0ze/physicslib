@@ -33,7 +33,7 @@ or `2`.
 * `tick_law`: with tick counts as clocks, and a receiver at rest, it is `1 − 1/K`, and `K` stays below `2`.
   tell motion from stretch.
 
-**Premises.** (1) A front goes at one fixed speed, taken here as one hop for each tick. On the links it is `√g` of a hop on long waves (`PMCosmology.LinkShift.light_speed`), so read each speed here as a part of that of light. With the law of the links and of matter on E8, `PMCosmology.LinkShift.link_shift` gives the same shift up to a part `μ²/3` of its second term. The E8 result
+**Premises.** (1) A front goes at one fixed speed, taken here as one hop for each tick. On the links the two waves of light have one speed in all directions at long waves (`RoundLight.flux_ratio`), so read each speed here as a part of that of light. The E8 result
 `tick_arrivals` does not need it, but there the message is a tick. (2) The place of a record is where its phase is stationary in `p`, and the fixed step
 of a node is that speed. This needs a packet, and a packet is not kept. (3) A spectral line follows the phase of its record. (4) Light and records share one
 speed. On the root walk this fails for each record with a gap. (5) Nodes keep their

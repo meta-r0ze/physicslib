@@ -14,7 +14,7 @@ A meeting of a channel with an internal step is the reflection in the step (`Dar
 
 **The quiet node.** `quiet_idle`: `stillTick` is one of the 18. So if a meeting must keep the charge, **a quiet node passes all 16 channels with no event, and light passes it too.** The bad result of `DarkStep.quiet_changes` came from a rule that is too loose. But a quiet node never moves, so it is not the dark matter of a sky (`E8Transitions.QuietNode.no_sky`).
 
-**Is the charge kept?** Yes, if nothing depends on how the local frames are set (`E8Action.TickLight.frame_blind` for the links). `blind_keeps`: a meeting that is blind to one turn of all frames keeps the total charge. `quiet_passes`: so if the quiet node has the same charge before and after, **it leaves each channel as it is.** `no_join`: it does not join with a tick that matter hops with. It can join with ten other ticks (`QuietNode.matter_meets`). That matter never uses these is not derived.
+**Is the charge kept?** Yes, if nothing depends on how the local frames are set (`E8Action.LinkWorld.pulse_law` for the links). `blind_keeps`: a meeting that is blind to one turn of all frames keeps the total charge. `quiet_passes`: so if the quiet node has the same charge before and after, **it leaves each channel as it is.** `no_join`: it does not join with a tick that matter hops with. It can join with ten other ticks (`QuietNode.matter_meets`). That matter never uses these is not derived.
 
 **Why no charge fits.** `opposite`: the up quark and the down quark of one colour are opposite internal messages, but their charges are `2/3` and `−1/3`. `not_from_place`: so **the charge is not a linear function of the internal place.** A part of it is kept somewhere else.
 

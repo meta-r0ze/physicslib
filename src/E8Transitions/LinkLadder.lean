@@ -1,9 +1,11 @@
-import E8Action.Link.FiniteLink
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Tactic
 
 /-!
 # Is light on a link counted as an oscillator counts?
 
-`LightMatter.stimulated` takes the weight `n + 1` of the oscillator as given. A link has a phase and a whole number, and the phase raises the number by one (`shift`, the free branch of `E8Action.FiniteLink`). Here is what follows from that, for one phase with the price `x²` of the number and the spring `1 − cos`.
+`LightMatter.stimulated` takes the weight `n + 1` of the oscillator as given. A link has a phase and a whole number, and the phase raises the number by one (`shift`). Here is what follows from that, for one phase with the price `x²` of the number and the spring `1 − cos`.
 
 * `commutator`: the lowering and the raising do not commute to a fixed number. They commute to the cosine of the phase.
 * `exact_weight`: so in each state the weight of raising is the weight of lowering, and one, **less the mean of the spring**. This is exact.
@@ -24,9 +26,9 @@ def up (v : State) (j : ℤ) := v (j-1)
 def number (v : State) (j : ℤ) := (j : ℂ) * v j
 
 theorem shift (v : State) (j : ℤ) :
-    up v (E8Action.FiniteLink.free (true,j)).2 = v j ∧
+    up v (j+1) = v j ∧
     number (up v) j - up (number v) j = up v j := by
-  simp [E8Action.FiniteLink.free, up, number]
+  simp [up, number]
   ring
 
 /-- x sets the ratio of the number and spring scales. The two operators

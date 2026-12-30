@@ -19,9 +19,9 @@ What changes of the numbers on the links does Gauss allow? This is about any lin
 | **On the three axes of space the least is a square** | `square_least`, `four_is_square` |
 | **On the twelve links of the slice of D₄ it is a triangle** | `triangle_least`, `six_slice` |
 
-These two are on the wide lattice. A closed world has more ways round, straight across it: `L` links if it is `L` places wide. With `L = 3` there is one shorter than a square, and with `L = 4` one as short. From `L = 5` on squares are alone at four. A way across changes the totals of `FluxParts`, and a square does not.
+These two are on the wide lattice. A closed world has more ways round, straight across it: `L` links if it is `L` places wide. With `L = 3` there is one shorter than a square, and with `L = 4` one as short. From `L = 5` on squares are alone at four. A way across changes the total on each axis, and a square does not.
 
-**2. What is chosen.** Gauss does not choose the least, it only says what there is. `from_empty`: from empty links the price of `WholeRate` does choose it: the price number is at least the number of links, and reaches it with one unit each. `in_field`: in a field this fails, and two units can be cheaper than one. With one unit on each link all states have one price, so it chooses nothing. A fee for each link that is written would choose the least number of links. No module derives such a fee for links.
+**2. What is chosen.** Gauss does not choose the least, it only says what there is. `from_empty`: from empty links the price `q n²/2` does choose it: the price number is at least the number of links, and reaches it with one unit each. `in_field`: in a field this fails, and two units can be cheaper than one. With one unit on each link all states have one price, so it chooses nothing. A fee for each link that is written would choose the least number of links. No module derives such a fee for links.
 
 **3. One unit on each link, one square.** `alike`: only two of its 16 states look alike to all corners, the two that go round. So `square_only`: **a rule that loses nothing and that the corners do not see is the turn of the square, or nothing.** For amplitudes (`amplitude_blocks`) the 14 others have a phase each, and the two have a table of two by two: four angles. `two_phases`: if both ways round count alike, two are left, one common phase and **one angle for how much it turns**.
 
@@ -29,7 +29,7 @@ These two are on the wide lattice. A closed world has more ways round, straight 
 
 **5. One rule for both** (`PersistenceMechanics.KeptMove`). `square_is_kept`: the turn of a square is this: **all four units go over to the other end, if each corner reads the same afterwards.** `hop_is_kept`: the hop of a charge with its unit is the same, with the two ends of the link. `all_even`: to go over without a question is a rule for each slot alone, which routing can do. **So what is missing is only the question, and the question is the law of Gauss itself.**
 
-**What is forced?** That a hop writes: yes, by Gauss. That it can be refused: yes, if links have a top and each tick has a hop (`E8Action.FiniteWorld.not_all_ways`). That squares turn at all: **no.** A world in which none does obeys Gauss and loses nothing. Light needs them (`TickLight`), and this is then a premise.
+**What is forced?** That a hop writes: yes, by Gauss. That it can be refused: yes, if links have a top and each tick has a hop. That squares turn at all: **no.** A world in which none does obeys Gauss and loses nothing. Light needs them (`E8Transitions.SilentLight`), and this is then a premise.
 -/
 
 noncomputable section
@@ -267,11 +267,14 @@ end steps
 /-- The three axes. -/
 def axes : Fin 3 → Fin 3 → ℤ := ![![1, 0, 0], ![0, 1, 0], ![0, 0, 1]]
 
+/-- The twelve links of the slice. -/
+def slice : List (Fin 3 → ℤ) := [![1, 1, 0], ![1, -1, 0], ![-1, 1, 0], ![-1, -1, 0], ![1, 0, 1], ![1, 0, -1], ![-1, 0, 1], ![-1, 0, -1], ![0, 1, 1], ![0, 1, -1], ![0, -1, 1], ![0, -1, -1]]
+
 /-- One of each two opposite links of the slice of D₄. -/
 def six : Fin 6 → Fin 3 → ℤ := ![![1, 1, 0], ![1, -1, 0], ![1, 0, 1], ![1, 0, -1], ![0, 1, 1], ![0, 1, -1]]
 
-theorem six_slice : (∀ i, six i ∈ LinkRate.slice ∧ -six i ∈ LinkRate.slice) ∧ ∀ r ∈ LinkRate.slice, ∃ i, r = six i ∨ r = -six i := by
-  unfold LinkRate.slice; exact ⟨by decide, by decide⟩
+theorem six_slice : (∀ i, six i ∈ slice ∧ -six i ∈ slice) ∧ ∀ r ∈ slice, ∃ i, r = six i ∨ r = -six i := by
+  unfold slice; exact ⟨by decide, by decide⟩
 
 theorem both_wide : Wide axes ∧ Wide six := ⟨⟨by decide, by decide, by decide⟩, ⟨by decide, by decide, by decide⟩⟩
 

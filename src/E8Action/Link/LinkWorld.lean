@@ -17,7 +17,7 @@ import E8Action.Link.OnePulse
 * `must_write`: **and a hop with no write does not.** So the coupling of matter to its links is no choice: a hop takes the phase of its link along. What is free is how strong each term is.
 * `pulse_law`: **then the whole pulse keeps the law at each place, for all ticks and all orders.** The bill is kept too (`OnePulse.pulse_keeps`).
 
-**Limits.** Finitely many states, so the numbers have a range (`E8Action.FiniteLink`). The signs of many carriers are part of the entries of the total and do not matter here.
+**Limits.** Finitely many states, so the numbers have a range. The signs of many carriers are part of the entries of the total and do not matter here.
 -/
 
 noncomputable section

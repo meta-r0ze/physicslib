@@ -17,7 +17,7 @@ import E8Action.LinearGravity
 * `load_now`: the part of the gravity law that reads the load has **no difference in time at all**. So the load at a tick fixes this part of the field at the same tick, whatever moved before. `flow_now`: the part that reads the flow of the load has at most one.
 * `two_potentials`: let `Φ` slow the clocks and `Ψ` stretch space. Then the load gives the second differences of `Ψ` in space, by the static law. Where nothing pushes sideways, `Φ` and `Ψ` have the same mixed second differences in space.
 * `no_scalar_wave`: with no load such a ripple that varies in space is zero. **What travels are the two waves across** (`E8Action.LinearGravity.null_waves`), and they carry no pull to a sky that is alike in all directions.
-* This is as for light: the field at rest follows the charge exactly (`E8Action.TickLight.cost_gauss`), and only the waves across travel.
+* This is as for light: the field at rest follows the charge exactly (`E8Transitions.OneNumber.least_field`), and only the waves across travel.
 
 **Is this faster than one hop for each tick?** No record goes faster (`E8Action.DiscreteCausal`). What a far place reads is the whole load inside, and that is kept: if a load only moves inside a region, the total pull out of the region does not change (`NewNodes.paid_inside`). So no news goes out with it. What does change outside is the shape of the field, and here only the two waves are free. A proof that this change goes out one hop for each tick at most is not here.
 

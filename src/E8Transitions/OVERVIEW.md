@@ -35,7 +35,7 @@ All results by question, and how firm each is. The chain from the clock to many 
 | --- | --- |
 | Which one is worked out in full? | The rest record of the two walls of one site (`E8Action.Execution.RestProtocol.restRecord`). Without the hop between the walls it fails (`restProtocol_needs_hop`) |
 | Which are there in the silent step? | Each wave of matter with a mass (`RootHop.matter_held`) |
-| Does it stay at a place? | No. A state at one place has all momenta, and each has its own rate (`OneToTwo.walk_not_at_a_place`, `wall_not_at_a_place`). The place of the rest record is put in (`place_is_given`). What is held is the relation of its parts (`PersistenceMechanics.HeldRecord.never_moves`) |
+| Does it stay at a place? | No. A state at one place has all momenta, and each has its own rate (`OneToTwo.matter_not_at_a_place`, `wall_not_at_a_place`). The place of the rest record is put in (`place_is_given`). What is held is the relation of its parts (`PersistenceMechanics.HeldRecord.never_moves`) |
 | Can two be entangled? | Yes, and each is a whole record. This costs nothing and saves nothing (`JointEnds`, `E8Action.Execution.JointRest`). The two of a pair are entangled if the packet has more than one momentum (`MixedStep.entangled`) |
 | What does it cost? | `√(d² + 1)` for one refresh at rest. This is not `Z = α⁻¹`, which is the price of a minimal defect. An empty node has no price above the background (`E8Action.Execution.NodeBill`) |
 | When does it fail? | If its phase for each tick is more than its lines hold (`PersistenceMechanics.Upkeep.regimes`). A turn of the clock gives room and no work, and room that is not used is gone (`reserve_is_clock`) |
@@ -48,9 +48,9 @@ The clock asks that its reading goes on by one at each tick. It does not ask for
 | --- | --- | --- |
 | Which roots | Six, one for each way along an axis | The twelve slice roots, `√2` hops each (`ClockStep.silent_moves`) |
 | What moves the clock | The hop itself, so it is forced | One step that stands still and that all take. It costs nothing (`TickCount.in_step`) |
-| Is a bill kept? | No, if light goes over to a pair (`E8Action.OnePulse.forced_or_kept`) | Yes, for one pulse (`ClockStep.on_e8`, `RootHop.matter_step`) |
+| Is a bill kept? | No, if light goes over to a pair (`E8Action.OnePulse.forced_or_kept`, `WhichHop.no_bill`) | Yes, for one pulse (`ClockStep.on_e8`, `RootHop.matter_step`) |
 | Limit of one hop for each tick | Strict (`Space.one_hop`) | Not strict. The speed is a rate. What gets past `n` places falls off as `(B t)ⁿ/n!`, so there is a top speed all the same (`Reach.far_pulse`, `edge`) |
-| Results that rest on it | `PairBirth`, `PairRecords.both_last`, `FullTurn`, `WholeTurnSlip` | `RootHop`, `SilentLight` |
+| Results that rest on it | `WhichHop.no_bill`, which rules it out | `RootHop`, `SilentLight`, and all that follows |
 
 **The forced hop is out, if a bill is kept** (`WhichHop.no_bill`). Let the links be anything with finitely many states, with any rule and any bill of their own. If the sum with the phase of matter is kept, no state of the links moves matter. This takes no number.
 
@@ -68,13 +68,7 @@ The twelve alone keep the parity of a place, so they leave space in two halves t
 
 **Forward hops without force.** Beside the common tick a forward hop is a move that does not touch the clock, and so is its opposite (`MixedStep.beside_silent`). So forward, backward and silent hops fit in one pulse with a kept bill (`mixed_step`), if a hop and its way back have one price (`rates_equal`). `ParticleSubstrate.WilsonRoots` is of this form.
 
-**The whole-turn slip.** A tick keeps the phase only up to `2π`. So an event can gain a whole turn from the clock, or lose one (`WholeTurnSlip.requirements_allow`).
-
-| Step | What the slip does |
-| --- | --- |
-| A hop is forced at each tick | It happens much: each event has a mirror that is a slip with the same amplitude (`WholeTurnSlip.mirror`). A vacuum does not last |
-| Ordered parts with small turns | It is rare, by number on a chain that is not E8 (`tools/one_pulse.py`) |
-| One pulse | It never happens (`E8Action.OnePulse.no_whole_turn`) |
+**No event gains or loses a whole turn of the bill** (`E8Action.OnePulse.no_whole_turn`). A tick keeps a phase only up to `2π`, so the clock alone would not see such a slip. A step with a forced hop has it: each event has a mirror half a turn away (`WhichHop.mirror`).
 
 **The silent step:**
 
@@ -112,7 +106,7 @@ For 0 < m < π, `MovingLight.moving_parts` gives an interval above threshold wit
 
 **A shared bill does not bring light in step.** Two links of one triangle can stay opposite in a free wave (`SilentReturn.opposite_links`, in the transverse gauge). In a finite closed world a mismatch that is there at the start never goes away for good (`no_thinning`). Agreement for a time is left open.
 
-**Making and ending a pair are one event, run in two ways**, with the same share (`PairRecords.goes_up`, `goes_down`). What goes back and forth is no held record. The even mix of the two is one, and in it nothing goes either way (`PersistenceMechanics.Direction.mix_held`, `mix_still`).
+**Making and ending a pair are one event, run in two ways**, with the same share (`SecondOrder.second_both`). What goes back and forth is no held record. The even mix of the two is one, and in it nothing goes either way (`PersistenceMechanics.Direction.mix_held`, `mix_still`).
 
 | What decides (`PersistenceMechanics.Direction`) | What it does | Pillar, as a reading |
 | --- | --- | --- |
@@ -133,20 +127,18 @@ For light this adds up. A wave of matter that is taken takes no more, so full ne
 | | Division of one | Separation of two | A pair |
 | --- | --- | --- | --- |
 | Before | One carrier | Two carriers in one place wave, with the two spins (`OneToTwo.two_at_one_place`) | All lower waves taken, and light |
-| Is there an event? | **No, at no rate.** A full turn is `−1` for one carrier and `1` for two (`OneToTwo.one_never_two`) | **Not in the moves we have.** They do not read the spin and keep the two together (`same_move`, `Division.lines_never_part`) | **Yes**, by number. For links that are driven by hand it is proved (`PairRecords.goes_up`) |
-| Who pays | – | – | The light. One wave has not enough (`PairBirth.one_light`), two have (`PairRecords.two_enough`), both for forward hops |
-| What the two keep | – | All six pillars each | All six pillars each, in motion (`PairRecords.both_last`, for forward hops). A rate and a coupling (`RootHop.matter_held`, for silent hops) |
+| Is there an event? | **No, at no rate.** A full turn is `−1` for one carrier and `1` for two (`OneToTwo.one_never_two`) | **Not in the moves we have.** They do not read the spin and keep the two together (`same_move`, `Division.lines_never_part`) | **Yes** (`PulseShare.some_tick`, `LinkPair.links_make_pairs`) |
+| Who pays | – | – | The light. One wave has not enough (`LightSpeed.equal_whole`), two have (`SilentPair.conversion`, `LightMatter.paid`) |
+| What the two keep | – | All six pillars each | A rate and a coupling (`RootHop.matter_held`) |
 | Held records | Same | Same | Two more. The number of carriers is the same |
 
-* **The empty place is a record of the many** (`PairRecords.vacancy`, `vacancy_wave`).
+* **The empty place is a record of the many** (`Filling.vacancy`, `vacancy_wave`).
 * **The way back** gives phase and momentum to the light, and the whole has lost nothing. That a record stays ended needs room without end (`PersistenceMechanics.DecayRoom.finite_no_law`). Open E8 has it: the two waves of light part for good (`OpenRoom.light_parts`), also while the pulse goes on (`OutForGood.into_light`).
 * **If two become one**, a rest has to hold what is missing (`PersistenceMechanics.Population.fusion`).
 
 **These are no births:** `Birth`, `Split` and `Meeting.fuse_iff` write one sum in two ways. `Reproduction.root_writes` acts inside one node. `Opening`, `OwnRoute` and `PMCosmology.CoherentOpening` change which sites are taken. `Spread` and `PMCosmology.ClosedStart` have a fixed number of nodes.
 
-**From the study of cellular automata.** Reversible rules on changing networks do not make a node without help. Either new names are parts of the old name, or each node has a hidden store of blank nodes (Arrighi, Durbec, Emmanuel, arXiv 1805.10330). For E8 the lower waves are such a store (`PairRecords.goes_up`). It holds carriers and no phase.
-
-**A closed flow** is the one record that stays at a few places (`E8Action.Circulation.square_held`). It does not move, flux ends it, and it needs a step that matter near a charge can not have (`square_iff`).
+**From the study of cellular automata.** Reversible rules on changing networks do not make a node without help. Either new names are parts of the old name, or each node has a hidden store of blank nodes (Arrighi, Durbec, Emmanuel, arXiv 1805.10330). For E8 the lower waves are such a store (`Filling.least_filling`). It holds carriers and no phase.
 
 # Part 2. What a load does, seeds and meetings
 
@@ -245,7 +237,6 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | One tick stands still and is at a right angle to all of spacetime. Light on the spacetime D₄ passes it with no change on either side. No other tick has this. If each reflection is allowed it turns quarks into leptons. A meeting that is blind to the local frames keeps the charge, and then matter passes it with no event too. It keeps its place for ever, and no wave carries it. So it cannot go with a sky, and it is not the dark matter of galaxies | `QuietNode.quiet_tick`, `light_passes`, `only_quiet`; `ParticleAction.DarkStep.quiet_changes`, `ParticleAction.ChargeMeeting.quiet_passes`; `QuietNode.keeps_place`, `no_phase`, `no_sky` |
 | A rule that is the same for each half turn serves the three axes of space and never the axis of rest | `AllAxes.three_axes`, `own_axis`, `rest_stays` |
 | Single vector carriers have no transverse wave along an axis, for any mixing at a site. | `AllAxes.no_transverse` |
-| For forward hops: light is a phase and a rate on the links that ticks use, one hop along an axis, and not on the links of space. There it has the cone of matter, at the price `1/3`, which is the end of the prices that hold (`E8Action.ShortestWave`) | `E8Action.TickLight.same_cone`, `slice_falls_behind` |
 | A split of twice the least cost is free, in 7 ways that are alike | `Splitting.free_iff`, `Split.even_split`, `split_entangled` |
 
 # Part 3. Lists
@@ -256,7 +247,7 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | --- | --- |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Redshift`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `AllAxes`, `QuietNode`, `PortRoots` |
 | What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `LightMatter`, `LinkLadder`, `PulseShare`, `MovingLight`, `SilentReturn`, `OpenRoom`, `MixedStep`, `WhichHop`, `OwnCount`, `EvenCount`, `Reach`, `RoundLight`, `OneWave`, `LightSpeed`, `ManyLinks`, `OutForGood`, `InSpace`, `StaysTogether`, `BoundPair`, `WidePair`, `OneNumber`, `TwoStrengths`, `SecondOrder`, `LinkPair`, `OpenOrClosed`, `HowFast`, `PulledWave`, `SuddenLight`, `MovingLights`, `HeavyLight`, `FallInStep`, `Brightest` |
-| From one record to two | `OneToTwo`, `JointEnds`, `PairRecords`, `FullTurn`, `WholeTurnSlip` |
+| From one record to two | `OneToTwo`, `JointEnds`, `Filling` (which waves are taken, and the empty place) |
 | Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | What an event keeps, and what a load does | `KeptStep`, `LoadedSite`, `RestAndInertia` |
 | What does not grow, or need not | `Still` |
@@ -292,16 +283,16 @@ These were closed and nothing uses them. The proofs are in git at `371d6d5a`.
 
 There are two systems here: the whole that grows, and one new pair of occupied waves. The first set, of 24 December 2026, was about new sites of the lattice. It was removed because E8 is fixed (git: `2a28737e`, removed in `f60b5be8`). These two take its place.
 
-**A pair of occupied waves** is made by a transition (`PairBirth`). This table is for the step with forward hops. For the silent step see [Which step?](#which-step). The hop on a link takes a carrier from a lower wave to an upper one, and the empty place it leaves is the second. That each of them persists by itself, in motion, is in `PairRecords.both_last`. No carrier is made and nothing is copied.
+**A pair of occupied waves** is made by a transition, in the silent step. The hop on a link takes a carrier from a lower wave to an upper one, and the empty place it leaves is the second. No carrier is made and nothing is copied. That each of the two is a held record is in `RootHop.matter_held` and `Filling.vacancy_wave`.
 
 | Requirement | Pillar | In the birth | Status |
 | --- | --- | --- | --- |
-| Finiteness | Capacity | An empty upper wave, one step away at most (`Space.one_hop`) | Proved |
-| Finiteness | Margin | The two have parted. The chance to be undone later goes to zero (`PairBirth.undone_tail`) | Proved, if a chance is at most one over the volume |
+| Finiteness | Capacity | One carrier for each wave (`E8Action.CarrierStatistics.exclusion`), so the upper wave has to be empty | Proved |
+| Finiteness | Margin | The two have parted, and a part of them never comes back (`LinkPair.links_make_pairs`, `OutForGood.pair_leaves`) | Proved |
 | Conservation | Map | The totals of charge, momentum and phase stay (`KeptStep.kept_turn`, `ParticleAction.ChargeMeeting.blind_keeps`) | Proved, if the rule is the same at each place and tick |
-| Conservation | Protocol | The hop on a link. If the links change, a lower wave has an upper part (`PairBirth.joins`, `opens`). The share that goes up is `PairBirth.chance_eq` | Proved. The lower waves are taken, because that is the state of least phase (`PairBirth.least_filling`, `only_filling`), and it has no charge (`neutral`) |
-| Causality | Governor | One wave of light has nothing to spare (`PairBirth.one_light`), two have enough (`two_lights`) | Proved |
-| Causality | Toll | Two rest phases at least (`PairBirth.pair_least`). So the number of records has a top (`KeptStep.few_records`) | Proved |
+| Conservation | Protocol | The hop writes its link (`E8Action.LinkWorld.must_write`, `pulse_law`), and light with a part of the pair's bill opens it (`SilentPair.formula`, `PulseShare.some_tick`) | Proved. The lower waves are taken, because that is the state of least phase (`Filling.least_filling`, `only_filling`), and it has no charge (`neutral`) |
+| Causality | Governor | One wave of light has not enough, for each mass (`LightSpeed.equal_whole`). Two have, and what they lose the pair gains (`LightMatter.paid`, `on_shell`) | Proved along an axis |
+| Causality | Toll | Two rest phases at least (`RootHop.pair_least`). So the number of records has a top (`KeptStep.few_records`) | Proved |
 
 ## Premises
 

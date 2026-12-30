@@ -8,13 +8,13 @@ This module is the place to see if the link system is done. The system is that o
 | Pillar | For a link | Status | Where |
 | --- | --- | --- | --- |
 | Protocol | The law of Gauss holds at each place after each tick, to all orders | Proved. A hop that does not write its link breaks it | `LinkWorld.pulse_law`, `must_write` |
-| Map | The number `n`. Its partner is an angle, so it is whole. The two ends read `n` and `−n` | Proved for the model. **No register of the machine is named for it** | `WholeRate.carry_gauss`, `ends_read` |
+| Map | The number `n`. Its partner is an angle, so it is whole. The two ends read `n` and `−n` | Proved for the model. **No register of the machine is named for it** | `LinkWorld.move_keeps`, `ends_read` |
 | Margin | Two messages differ by one unit, and a hop writes one unit | Proved | `one_apart`, `hop_writes` |
 | Toll | `n` units cost `q n²/2`, so each number but zero costs `q/2` at least | **The form of the price is a premise.** The least cost follows from it | `least_toll` |
 | Governor | Nothing is lost, and the price of all numbers never changes by more than `2B`, with `B` the bound of `M` | Proved, for finitely many states | `OnePulse.pulse_unitary`, `field_refuses` |
 | Capacity | **Large numbers are rare at all times.** The chance of a number of `N` or more on a link is at most `2 (w + 2B)/(q N²)`, with `w` the price at the start | Proved from Toll and Governor. No top on a link and no budget is put in | `few_at_all_times` |
 
-**Capacity is not a premise of its own.** `WholeRate.few` had a budget `T` that was supplied. Here `T = w + 2B` is what the kept bill leaves.
+**Capacity is not a premise of its own.** The budget is `w + 2B`, and this is what the kept bill leaves.
 
 **What is left for the link system:**
 1. Which slots of the machine hold `n`.
@@ -22,8 +22,6 @@ This module is the place to see if the link system is done. The system is that o
 3. That the tick of E8 is this pulse, with prices and hops at once (`OnePulse`, "What speaks for it").
 4. The bound `B` is for finitely many states, and it grows with the region. A bound for each link by itself is open.
 5. The size of `q`. It is the coupling (`E8Transitions.OneNumber`), and `α` stays as it is.
-
-**The older system.** `LinkRate`, `TickLight`, `LightPrice`, `ShortestWave`, `JointStep` and the `Port…` modules do the turn, the hop and the prices one after the other. `PulseBalance.no_balance`: such a step keeps no additive bill. They stay for what they show and for the modules that use them, and their open questions are no questions of this system.
 -/
 
 noncomputable section

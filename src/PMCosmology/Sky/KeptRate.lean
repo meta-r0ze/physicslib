@@ -1,38 +1,49 @@
 import PMCosmology.Sky.Flow
-import PMCosmology.Sky.LinkShift
+import E8Transitions.OpenRoom
 
 /-!
 # Is the rate of a sky kept by events?
 
 `Flow.same_rate`: no event raises the rate of a sky with one law, if it keeps the mean step at its place. `E8Transitions.KeptStep` has what an event keeps: the momentum and the phase.
 
-**From momentum to steps.** `weight`: the momentum of a slow record is `3 tan μ` times its speed, with `μ` its rest phase (`ForwardStep.pair`). So the kept sum is that of the steps, each with the weight `tan μ`. But the kept phase is the sum of the `μ`. **The two weights are not the same number.**
+**From momentum to steps.** `slow`: the momentum of a slow record is its speed times `weight m = m/(8 (4 + m))`, with `m` its rest phase in units of the price of a hop. This is the matter of the twelve silent hops (`E8Transitions.RootHop`). So the kept sum is that of the steps, each with this weight. The kept phase is the sum of the `m`. **The two weights are not the same number.**
 * `rate_ratio`: an event that changes the sum of the weights from `M` to `M'` at each place changes the rate to `H' = H · M / M'`.
 * `same_kinds`: so if the kinds of the records at each place are the same after, or only move between places, the rate is kept.
+* `parts_slow`: a record that goes over into two of less phase has **more** weight after, so the parts go slower. `no_push`: so no event that keeps the phase and splits a record speeds the sky up. `slow_bound`: the loss is at most the factor `1 + m/4`, for any number of parts.
+* `push_bound`: the way back, light records that join to a heavy one, speeds up by the same factor at most. 
 
-**One way to a push is left.** `parts_push`: a record that goes over into two of less phase has less weight after, so the parts go faster. `push_bound`: the gain is at most `tan μ / μ` in all, for any number of parts and steps. For small `μ` this is `1 + μ²/3`. With one event for each refresh, `μ = 1/43`, it is `1.0002`. The reverse, light records that join to a heavy one, slows by the same factor.
+For a small rest phase the factor is one. **So a sky of records with small rest phases does not speed up and does not slow by such events.**
 
-* `only_once`: and it is a gain that comes once. Whatever the records do in a history, joins and partings in any order, the speed never passes `W / Φ` times the first one, with `W` the first weight and `Φ` the kept phase. **So it is not a way to grow for good.**
-
-**Records of many lines.** Lines that move together have one speed, so the weights add: `Σ tan μ`. `lines_least`: this is never less than the rest phase `Σ μ` of the whole. `many_lines`: if a rest phase is spread evenly over more and more lines, the weight goes to it. **So a heavy record of many lines pushes less than one of few lines, and the bound `only_once` holds for the lines.**
-
-So **a sky of records with small rest phases does not speed up.** A push of a size that matters needs records whose rest phase is near one radian for each tick, and that turn into lighter ones everywhere at the same time.
-
-**Premises:** those of `E8Transitions.KeptStep`. Records are slow, so their speed is used to the first order and their phase is the rest phase. The rest phase is below a quarter turn.
+**Premises:** those of `E8Transitions.KeptStep`. Records are slow, so their speed is used to the first order and their phase is the rest phase. The motion is along an axis (`OpenRoom.speed`). Slow matter on the silent hops has the same weight in each direction, since the twelve are alike along the three axes (`ClockStep.round`).
 -/
 
 noncomputable section
 open Filter Topology Finset
 namespace PMCosmology.KeptRate
-open LinkShift
+open E8Transitions
 
-/-- **The momentum of a slow record is `3 tan μ` times its speed**, in every direction. -/
-theorem weight {n : Fin 3 → ℝ} (hn : ∑ j, n j ^ 2 = 1) {μ : ℝ} (h0 : 0 < μ) (h1 : μ < Real.pi / 2) : Tendsto (fun t => t / pace n μ t) (𝓝[>] 0) (𝓝 (3 * Real.tan μ)) := by
-  have s := Real.sin_pos_of_pos_of_lt_pi h0 (by linarith [Real.pi_pos])
-  have c := Real.cos_pos_of_mem_Ioo ⟨by linarith, h1⟩
-  have p := (pace_small hn h0 h1).inv₀ (by positivity)
-  rw [show (Real.cos μ / (3 * Real.sin μ))⁻¹ = 3 * Real.tan μ by rw [Real.tan_eq_sin_div_cos]; field_simp] at p
-  exact p.congr fun t => inv_div _ _
+/-- The momentum of a slow record for each unit of its speed. -/
+def weight (m : ℝ) : ℝ := m / (8 * (4 + m))
+
+/-- **The momentum of a slow record is `weight m` times its speed.** -/
+theorem slow {m : ℝ} (hm : 0 < m) : Tendsto (fun q => q / OpenRoom.speed m q) (𝓝[>] 0) (𝓝 (weight m)) := by
+  have at0 : SilentPair.omega m 0 = m := by rw [OpenRoom.axis_rate]; simp [OpenRoom.square, Real.sqrt_sq hm.le]
+  have d : HasDerivAt (OpenRoom.speed m) (8 * (4 + m) / m) 0 := by
+    have a : HasDerivAt (fun q => 8 * Real.sin q * (8 + m - 4 * Real.cos q)) (8 * (4 + m)) 0 := by
+      have s := (Real.hasDerivAt_sin 0).const_mul 8
+      have c := ((Real.hasDerivAt_cos 0).const_mul 4).const_sub (8 + m)
+      have p := s.mul c
+      simp only [Real.sin_zero, Real.cos_zero] at p
+      convert p using 1; ring
+    have b := a.div (OpenRoom.rate_deriv hm 0) (by rw [at0]; exact hm.ne')
+    simp only [at0, Real.sin_zero] at b
+    exact b.congr_deriv (by field_simp; ring)
+  have z : OpenRoom.speed m 0 = 0 := by simp [OpenRoom.speed]
+  have t := (d.tendsto_slope_zero_right).inv₀ (by positivity)
+  rw [show (8 * (4 + m) / m)⁻¹ = weight m by rw [weight, inv_div]] at t
+  exact t.congr fun q => by simp [z, div_eq_mul_inv, mul_comm]
+
+theorem weight_pos {m : ℝ} (hm : 0 < m) : 0 < weight m := by unfold weight; positivity
 
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 
@@ -43,62 +54,66 @@ theorem rate_ratio {p q c c' : W} (ne : p ≠ q) {H H' M M' : ℝ} (a : M' • (
     linear_combination (norm := module) this
   simpa [sub_eq_zero, ne] using k
 
-/-- **The same kinds, the same rate**, for any numbers of parts `S` before and `T` after that stand around the place. -/
-theorem same_kinds {κ κ' : Type*} (S : Finset κ) (T : Finset κ') {μ : κ → ℝ} {μ' : κ' → ℝ} {s : κ → W} {w' s' : κ' → W} {p c c' : W} {H H' : ℝ}
-    (pos : 0 < ∑ k ∈ T, Real.tan (μ' k)) (kinds : ∑ k ∈ T, Real.tan (μ' k) = ∑ k ∈ S, Real.tan (μ k))
-    (around : ∑ k ∈ S, Real.tan (μ k) • s k = 0) (around' : ∑ k ∈ T, Real.tan (μ' k) • s' k = 0) (law : ∀ k ∈ T, w' k = c' + H' • (p + s' k))
-    (momentum : ∑ k ∈ T, Real.tan (μ' k) • w' k = ∑ k ∈ S, Real.tan (μ k) • (c + H • (p + s k))) : c' + H' • p = c + H • p := by
+/-- **The same kinds, the same rate**, for any numbers of parts `S` before and `T` after that stand around the place. `v` and `v'` are the weights. -/
+theorem same_kinds {κ κ' : Type*} (S : Finset κ) (T : Finset κ') {v : κ → ℝ} {v' : κ' → ℝ} {s : κ → W} {w' s' : κ' → W} {p c c' : W} {H H' : ℝ}
+    (pos : 0 < ∑ k ∈ T, v' k) (kinds : ∑ k ∈ T, v' k = ∑ k ∈ S, v k)
+    (around : ∑ k ∈ S, v k • s k = 0) (around' : ∑ k ∈ T, v' k • s' k = 0) (law : ∀ k ∈ T, w' k = c' + H' • (p + s' k))
+    (momentum : ∑ k ∈ T, v' k • w' k = ∑ k ∈ S, v k • (c + H • (p + s k))) : c' + H' • p = c + H • p := by
   refine Flow.parts_at T pos law around' ?_
-  have : ∀ k ∈ S, Real.tan (μ k) • (c + H • (p + s k)) = Real.tan (μ k) • (c + H • p) + H • (Real.tan (μ k) • s k) := fun k _ => by module
+  have : ∀ k ∈ S, v k • (c + H • (p + s k)) = v k • (c + H • p) + H • (v k • s k) := fun k _ => by module
   rw [momentum, sum_congr rfl this, sum_add_distrib, ← sum_smul, ← smul_sum, around, smul_zero, add_zero, kinds]
 
-/-- **Two parts have less weight than the whole.** -/
-theorem parts_push {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (h : a + b < Real.pi / 2) : Real.tan a + Real.tan b < Real.tan (a + b) := by
-  have ta := Real.tan_pos_of_pos_of_lt_pi_div_two ha (by linarith)
-  have tb := Real.tan_pos_of_pos_of_lt_pi_div_two hb (by linarith)
-  have ca := Real.cos_pos_of_mem_Ioo ⟨by linarith, (by linarith : a < Real.pi / 2)⟩
-  have cb := Real.cos_pos_of_mem_Ioo ⟨by linarith, (by linarith : b < Real.pi / 2)⟩
-  have cs := Real.cos_pos_of_mem_Ioo ⟨by linarith, h⟩
-  have sa := Real.sin_pos_of_pos_of_lt_pi ha (by linarith)
-  have sb := Real.sin_pos_of_pos_of_lt_pi hb (by linarith)
-  have ss := Real.sin_pos_of_pos_of_lt_pi (add_pos ha hb) (by linarith)
-  have e : Real.tan a + Real.tan b = Real.sin (a + b) / (Real.cos a * Real.cos b) := by
-    rw [Real.tan_eq_sin_div_cos, Real.tan_eq_sin_div_cos, Real.sin_add]; field_simp
-  rw [e, Real.tan_eq_sin_div_cos]
-  refine div_lt_div_of_pos_left ss cs ?_
-  rw [Real.cos_add]; nlinarith [mul_pos sa sb]
+/-- **Two parts have more weight than the whole.** -/
+theorem parts_slow {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : weight (a + b) < weight a + weight b := by
+  have x : a / (8 * (4 + (a + b))) < a / (8 * (4 + a)) := div_lt_div_of_pos_left ha (by positivity) (by linarith)
+  have y : b / (8 * (4 + (a + b))) < b / (8 * (4 + b)) := div_lt_div_of_pos_left hb (by positivity) (by linarith)
+  unfold weight; rw [add_div]; exact add_lt_add x y
 
-/-- **The most that all such events can give.** The rest phases `μ' k` of the parts add up to `μ`. -/
-theorem push_bound {κ : Type*} (T : Finset κ) {μ' : κ → ℝ} {μ H H' : ℝ} (h0 : 0 < μ) (h1 : μ < Real.pi / 2) (hH : 0 ≤ H) (pos : ∀ k ∈ T, 0 < μ' k) (sum : ∑ k ∈ T, μ' k = μ)
-    (rate : (∑ k ∈ T, Real.tan (μ' k)) * H' = Real.tan μ * H) : H' ≤ Real.tan μ / μ * H := by
-  have le : μ ≤ ∑ k ∈ T, Real.tan (μ' k) := by
-    rw [← sum]
-    refine sum_le_sum fun k hk => (Real.lt_tan (pos k hk) ?_).le
-    exact (single_le_sum (fun i hi => (pos i hi).le) hk).trans_lt (sum ▸ h1)
-  have t := Real.tan_pos_of_pos_of_lt_pi_div_two h0 h1
-  have g : 0 < ∑ k ∈ T, Real.tan (μ' k) := h0.trans_le le
-  have e : H' = Real.tan μ * H / ∑ k ∈ T, Real.tan (μ' k) := by rw [eq_div_iff g.ne', mul_comm]; exact rate
-  rw [e, div_mul_eq_mul_div]
-  exact div_le_div_of_nonneg_left (by positivity) h0 le
+section
+variable {κ : Type*} (T : Finset κ) {m' : κ → ℝ} {m : ℝ} (h0 : 0 < m) (pos : ∀ k ∈ T, 0 < m' k) (sum : ∑ k ∈ T, m' k = m)
+include h0 pos sum
 
-/-- **The gain comes once.** `w n` is the total weight and `H n` the rate, and the momentum is kept. The weight is never less than the kept phase `Φ`. -/
-theorem only_once {w H : ℕ → ℝ} {Φ : ℝ} (hΦ : 0 < Φ) (h0 : 0 ≤ w 0 * H 0) (kept : ∀ n, w n * H n = w 0 * H 0) (least : ∀ n, Φ ≤ w n) (n : ℕ) : H n ≤ w 0 / Φ * H 0 := by
-  have p : 0 < w n := hΦ.trans_le (least n)
-  have e : H n = w 0 * H 0 / w n := by rw [eq_div_iff p.ne', mul_comm]; exact kept n
-  rw [e, div_mul_eq_mul_div]
-  exact div_le_div_of_nonneg_left h0 hΦ (least n)
+omit h0 in
+/-- The weight of all parts is between that of the whole and `m/32`. -/
+theorem between : weight m ≤ ∑ k ∈ T, weight (m' k) ∧ ∑ k ∈ T, weight (m' k) ≤ m / 32 := by
+  constructor
+  · rw [weight]; nth_rw 1 [← sum]; rw [sum_div]
+    refine sum_le_sum fun k hk => ?_
+    have one : m' k ≤ m := sum ▸ single_le_sum (fun i hi => (pos i hi).le) hk
+    exact div_le_div_of_nonneg_left (pos k hk).le (by have := pos k hk; positivity) (by linarith)
+  · rw [← sum, sum_div]
+    refine sum_le_sum fun k hk => ?_
+    have := pos k hk
+    exact div_le_div_of_nonneg_left this.le (by norm_num) (by linarith)
 
-/-- **The weight of a record of many lines is at least its rest phase.** -/
-theorem lines_least {κ : Type*} (T : Finset κ) {μ : κ → ℝ} (h0 : ∀ k ∈ T, 0 ≤ μ k) (h1 : ∀ k ∈ T, μ k < Real.pi / 2) : ∑ k ∈ T, μ k ≤ ∑ k ∈ T, Real.tan (μ k) :=
-  sum_le_sum fun k hk => Real.le_tan (h0 k hk) (h1 k hk)
+/-- **A record that splits does not speed the sky up.** -/
+theorem no_push {H H' : ℝ} (hH : 0 ≤ H) (rate : (∑ k ∈ T, weight (m' k)) * H' = weight m * H) : H' ≤ H := by
+  have b := (between T pos sum).1
+  have w := weight_pos h0
+  by_contra c
+  have : weight m * H < (∑ k ∈ T, weight (m' k)) * H' := by nlinarith [mul_pos (w.trans_le b) (sub_pos.2 (not_le.1 c)), mul_le_mul_of_nonneg_right b hH]
+  linarith
 
-/-- **Spread over many lines, the weight is the rest phase.** -/
-theorem many_lines (μ : ℝ) : Tendsto (fun n : ℕ => (n : ℝ) * Real.tan (μ / n)) atTop (𝓝 μ) := by
-  have d : HasDerivAt (fun x => Real.tan (μ * x)) μ 0 := by
-    have := (Real.hasDerivAt_tan (x := μ * 0) (by simp)).comp (0 : ℝ) ((hasDerivAt_id' (0 : ℝ)).const_mul μ)
-    simpa [Function.comp_def] using this
-  have t := d.tendsto_slope_zero_right.comp (tendsto_inv_atTop_nhdsGT_zero.comp (tendsto_natCast_atTop_atTop (R := ℝ)))
-  refine t.congr fun n => ?_
-  simp [div_eq_mul_inv]
+/-- **And it slows it by the factor `1 + m/4` at most.** -/
+theorem slow_bound {H H' : ℝ} (hH : 0 ≤ H) (rate : (∑ k ∈ T, weight (m' k)) * H' = weight m * H) : H ≤ (1 + m / 4) * H' := by
+  obtain ⟨a, b⟩ := between T pos sum
+  have w := weight_pos h0
+  have h' : 0 ≤ H' := by
+    by_contra c
+    nlinarith [mul_pos (w.trans_le a) (neg_pos.2 (not_le.1 c)), mul_nonneg w.le hH]
+  have k : weight m * H ≤ m / 32 * H' := by rw [← rate]; exact mul_le_mul_of_nonneg_right b h'
+  have e : weight m * ((1 + m / 4) * H') = m / 32 * H' := by unfold weight; field_simp; ring
+  rw [← e] at k
+  exact le_of_mul_le_mul_left k w
+
+/-- **The way back**: light records that join to one with the phase `m` speed the sky up by the same factor at most. -/
+theorem push_bound {H H' : ℝ} (hH : 0 ≤ H) (rate : weight m * H' = (∑ k ∈ T, weight (m' k)) * H) : H' ≤ (1 + m / 4) * H := by
+  have b := (between T pos sum).2
+  have w := weight_pos h0
+  have k : weight m * H' ≤ m / 32 * H := by rw [rate]; exact mul_le_mul_of_nonneg_right b hH
+  have e : weight m * ((1 + m / 4) * H) = m / 32 * H := by unfold weight; field_simp; ring
+  rw [← e] at k
+  exact le_of_mul_le_mul_left k w
+end
 
 end PMCosmology.KeptRate

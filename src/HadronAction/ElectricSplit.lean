@@ -4,7 +4,7 @@ import HadronSubstrate.Composite
 /-!
 # What electricity can give between the proton and the neutron
 
-`JointRoutine.nucleon_ticks` leaves the electric label as the thing that tells uud from udd. Here the laws of the links are applied to it (`E8Action.TickLight`, `WholeRate`, `CoulombKernel`): a charge at rest writes a rate on the links, and a charge that hops makes a current. The price of both is a square, so it is never negative.
+`JointRoutine.nucleon_ticks` leaves the electric label as the thing that tells uud from udd. Here the laws of the links are applied to it (`E8Action.LinkWorld`, `CoulombKernel`): a charge at rest has a field on the links, and a charge that hops writes one unit on its link. The price of both is a square, so it is never negative.
 
 A quark has the charge `1/6 + 1/2` (u) or `1/6 − 1/2` (d) (`split`). The first part is the same for both.
 
@@ -15,7 +15,7 @@ A quark has the charge `1/6 + 1/2` (u) or `1/6 − 1/2` (d) (`split`). The first
 
 **So electricity does not pay the `σ/2` of the neutron. It has the wrong sign.**
 * What pays it must cover this too: the neutron is heavier although the proton has more electric work.
-* The price of a charge has the factor `α` (`WholeRate.unit_of`). `σ/2` has none. The row agrees with this: the proton has a term in `α`, and the neutron has none.
+* The price of a charge has the factor `α` (`E8Transitions.OneNumber.saving_is`). `σ/2` has none. The row agrees with this: the proton has a term in `α`, and the neutron has none.
 * So the source is a price of d against u which is not an electric force.
 
 The pairs in the proton cancel, and in the neutron they do not (`pairs`). So with one common distance the proton has only the work of each quark on itself.
