@@ -36,25 +36,23 @@ hadronic channel. `workList` is the open `model` premises.
 
 ## Substrate-to-continuum bridge
 
-Every factor of the lepton widths is a substrate quantity; the bridge shows it equals the
-continuum quantity the formula uses, or bounds the difference.
+The table distinguishes convergence lemmas from the open identification of a physical rate.
 
 | Step | Result | Lean |
 | --- | --- | --- |
 | B1 State counting | The torus modes give `d³p/(2π)³`; phase-space sums of continuous integrands converge | E8Action `StateCounting.boxDensity_tendsto`, `phaseSpace_tendsto`, `phaseSpace_uniform` |
 | B2 Normalization | The flux and the daughters' `1/(2E)` undo the `2E` spinor normalization | `RecordNormalization.rate_in_records` |
 | B3 Kernel bases | The external spinors are the native wall eigenmodes; the spin sum does not depend on the basis | E8Action `NativeExternal.kernel_iff_eigen`, `SpinorCompleteness.completeness` |
-| B4 Vertex | Combination identities for the substrate's propagator values; the shift costs `O(a²)`; the combined kernel over the zone is `π²/(2Δ)` up to `O(a² ln(1/(a²Δ)))`; the UV log cancels by the loop Ward identity | E8Action `ShiftedKernel.feynman_three`, `shifted_gap`, `ShiftedZone.zone_shifted`, `MassiveKernel.zone_massive`, `LoopWard.loop_ward` |
-| B4 Real emission | Above a photon cut the energies are uniformly the continuum's; below it the share is `O(δ²)`; every energy is the D₄ symbol's pole in time; the inclusive rate converges | E8Action `RealEmission.substrate_rate_tendsto`, `SoftRegion.soft_share_le`, `joint_limit`, `D4Dispersion` |
-| U1 Inclusive rate | Virtual and real emission are pieces of one finite norm: no photon-mass regulator | E8Action `InclusiveRate.optical` |
+| B4 Vertex | Scalar combined kernels at positive weighted mass. The charged numerator and subtraction need matching. | `ShiftedZone.zone_shifted`, `LoopWard.loop_ward` |
+| B4 Real emission | Supplied hard integrands and soft summands with bounds. The physical split remains open. | `RealEmission.substrate_rate_tendsto`, `SoftRegion.soft_cut`, `joint_limit` |
+| U1 Inclusive rate | Finite resolvent identity at nonzero smearing | `InclusiveRate.optical_of_ne` |
 | B5 W factor | The squared propagator beyond first order is at most `12 (m/M_W)⁴`; for any normalized spectrum the transverse factor lies in `[1 + 2ε m₁, 1 + 2ε m₁ + 12ε²]`; with the massive-electron moment and the longitudinal term (mathematics values) the true factor lies in `(1.00000105, 1.0000011)` and the lifetime enclosure holds | `WPropagator.remainder_bounds`, `transverse_bounds`; `MuonDecay.w_application`, `muonLifetime_true` |
-| B6, B7 Two loops | Reisz's power-counting theorem (cited mathematics) with its conditions proved for the D₄ propagator and the fermion line; subdivergences subtracted by the exact Ward identity; values are mathematics | E8Action `ZoneReduction.reisz_conditions`; ParticleSubstrate `RootFermion.fixed_no_doubler`, `RootPropagator`, `RootVertex.fixed_ward_gap` |
-| B8 Running | Decoupling on the substrate; the threshold leaves only a constant, the scheme conversion | E8Action `Decoupling` |
-| B9 Enclosure | The lifetime enclosure rests on derived factors and mathematics, except the open model items (TODO) | `MuonDecay.muonLifetimeSeconds_bounds` |
+| B6, B7 Two loops | Scalar symbol bounds and charged branch estimates. Graph and subgraph hypotheses remain open. | `ZoneReduction.reisz_conditions`, `RootFermion.fixed_no_doubler` |
+| B8 Running | Logarithm and threshold estimates. Scheme matching is a premise. | `Decoupling` |
+| B9 Enclosure | Bounds for the chosen inputs | `MuonDecay.muonLifetimeSeconds_bounds` |
 
-The fermion line is the aligned-root line (ParticleSubstrate `WilsonRoots.hamiltonian` at
-`FixedWalk.fixedRates`). The continuum one-loop inclusive integral equals F1 (`F1_integral`:
-`π² − 25/4`); that value and the two-loop values are mathematics (`DecayPremises`).
+`RadiativeFactor.F1_integral` integrates the closed form. The regulated
+diagram limit and its normalization remain open in `RadiativeDiagrams`.
 The central muon lifetime enclosure midpoint is `2.1969775 us`; the hadronic-inclusive true
 midpoint is `2.1969780 us`, about `-1.1` sigma against MuLan and `-1.4` sigma against the
 paper/PDG average. Because `τ ∝ G_F⁻²`, the true midpoint implies

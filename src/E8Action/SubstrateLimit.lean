@@ -22,12 +22,11 @@ numerator up to `|k|` (bridge task B4 (i)).
 * `vertex_tendsto`: with that domination, dominated convergence gives the limit: for any substrate
   numerator `w a` that tends to `w₀` and is bounded by `c(1 + |k|)` (a constant or linear Dirac
   numerator, such as `sin(a k)/a`), `∫_zone w a/combined³ → ∫_{ℝ⁴} w₀/combinedC³` as `a → 0`.
-  The quadratic numerator is the UV log; it enters only through the vertex minus the
-  self-energies, which `LoopWard.loop_ward` ties together exactly.
+  Matching the physical numerator and subtraction to the kernels below remains open.
 * `symbol_diff_le`: a shift moves the symbol by at most `|d|(2|k| + |d|)`, uniformly; so two
   combined denominators of equal total weight differ by `C(1 + |k|)` (`combined_sub_le`).
 * `zone_dct`: dominated convergence on the growing zone, for any integrand bounded by `K/(1 + |k|)⁵`.
-* `vertex_diff_tendsto`: the vertex minus the self-energy with a quadratic numerator (bounded by
+* `vertex_diff_tendsto`: a specified difference of kernels with a quadratic numerator (bounded by
   `c(1 + |k|)²`) has the continuum limit: the leading `|k|²` of the two denominators cancels, so
   the difference decays like `|k|⁻⁵` and the UV log is gone before the limit.
 -/

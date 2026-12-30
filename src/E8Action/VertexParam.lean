@@ -16,9 +16,8 @@ positive mass floor, the substrate's vertex integral tends to the continuum's at
 parameters. The domination is `combined_lower_uniform`, which depends on the parameters only
 through those bounds. `symbol_tendsto_param` is the moving-argument form of `symbol_tendsto`.
 
-Sequential convergence for every converging parameter path, with a continuous limit, is uniform
-convergence on compact parameter sets (the standard characterization), which is the form the
-spectral sum of B6 uses.
+This limit fixes the simplex weights. A spectral sum or outer loop still needs
+control of its endpoints and tails and a justified exchange of limits.
 -/
 
 noncomputable section
@@ -60,7 +59,6 @@ theorem vertex_tendsto_param {u v c Δ0 P m1' m2' l2' : ℝ} {p' q' : Mom} (hu :
     (hv : 0 ≤ v) (huv : u + v ≤ 1) (m1 m2 l2 : ℝ → ℝ) (p q : ℝ → Mom)
     (hm1 : ∀ a, 0 ≤ m1 a) (hm2 : ∀ a, 0 ≤ m2 a) (hl : ∀ a, 0 ≤ l2 a)
     (hΔ0 : 0 < Δ0) (hΔ : ∀ a, Δ0 ≤ u * m1 a + v * m2 a + (1 - u - v) * l2 a)
-    (hΔ' : 0 < u * m1' + v * m2' + (1 - u - v) * l2')
     (hP : ∀ a, ‖p a‖ ≤ P ∧ ‖q a‖ ≤ P)
     (hm1t : Tendsto m1 (𝓝[>] 0) (𝓝 m1')) (hm2t : Tendsto m2 (𝓝[>] 0) (𝓝 m2'))
     (hlt : Tendsto l2 (𝓝[>] 0) (𝓝 l2')) (hpt : Tendsto p (𝓝[>] 0) (𝓝 p'))
@@ -95,6 +93,9 @@ theorem vertex_tendsto_param {u v c Δ0 P m1' m2' l2' : ℝ} {p' q' : Mom} (hu :
       simp only [combined]; ring
     rw [e]
     linarith only [mul_nonneg hu h1, mul_nonneg hv h2, mul_nonneg hw h0, hΔ a]
+  have hΔ' : 0 < u * m1' + v * m2' + (1 - u - v) * l2' :=
+    hΔ0.trans_le (ge_of_tendsto (((hm1t.const_mul u).add (hm2t.const_mul v)).add
+      (hlt.const_mul (1 - u - v))) (Eventually.of_forall hΔ))
   have hlowC : ∀ k : Mom, 0 < combinedC u v m1' m2' l2' (fun i => k i) (fun i => p' i)
       (fun i => q' i) := by
     intro k

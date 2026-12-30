@@ -3,12 +3,12 @@ import E8Action.PolarizationShellIntegral
 /-!
 # The orbital `−1/3` from the substrate's lattice polarization
 
-`E8Constants.RunningResponseLink` takes the vacuum polarization's orbital `−1/3` as a premise read
-from the continuum integrand (`E8Action.PolarizationAverage.orbital_third`,
-`E8Action.PolarizationRemainder.polarization_window`). This module reads it from the substrate's
-lattice integrand instead: the link Laplacian's symbol, the sinc-weighted conserved vertex and the
-contact term (`E8Action.PolarizationPointwise.latInt`), with the `q = 0` value subtracted, on the
-shell `lo < |k| < hi` (`E8Action.PolarizationShellIntegral.shell_integral`).
+`E8Constants.RunningResponseLink` uses a helicity pair response.
+The moment calculation is in `E8Action.PolarizationAverage.orbital_third`.
+The independent shell calculation below uses
+the scalar symbol, conserved current and contact term in
+`PolarizationPointwise.latInt`. The fermion response and the conversion to
+a measured running charge need separate matching.
 
 * `latPol`, `orbital`: the subtracted lattice polarization on the shell, and the continuum's
   orbital term `−(1/3)(|q|² δ_μν − q_μ q_ν) · 2π² ln(hi/lo)`.

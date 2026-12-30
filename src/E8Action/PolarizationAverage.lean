@@ -24,9 +24,9 @@ order, which is what makes the result transverse. The hypercubic directions are 
 multiplies the shell directly; its value `(2s)²` is `RunningResponse.zeeman`.
 
 **The vertex.** The substrate's scalar vertex is `∂_μ symbol`, which is `2k_μ` up to
-`(a²/3)|k|²√(2|k|²)` (`vertex_gap`), the vertex's counterpart of `LeadingLog.symbol_gap`. So in
-the window `|k| ≪ 1/a` both the propagator and the vertex are the continuum's to `O(a²k²)`
-relative, and the integrand above is the substrate's at leading order.
+`(a²/3)|k|²√(2|k|²)` (`vertex_gap`), the vertex's counterpart of `LeadingLog.symbol_gap`. The estimate is absolute and
+at zero transfer. For the subtracted scalar response at nonzero transfer
+see `PolarizationShellIntegral.shell_integral` on a fixed shell.
 
 **The unit.** The `1/k⁴` that both terms multiply is `LeadingLog.leading_log`'s shell,
 `ln(M/μ)/(8π²)` up to `a²(M² − μ²)/(24π²)`. With `α = g²/4π`, a coefficient `c` per unit index

@@ -13,7 +13,7 @@ Clifford relations (`zeeman`, `concrete_spin`). For spin `0`, `a = 0`.
 * `weyl_term_derived`, `scalar_term_derived`: `spinTerm 1` and `spinTerm 0` are the statistics
   sign times the derived pair coefficient at `a = 1` and `a = 0`.
 * `flavor_step`, `scalar_step`: each added Dirac flavor changes `b₀` by `spinTerm 1 = −2/3`, and
-  each added real scalar by `spinTerm 0 / 2 = −1/6`. These are the steps used at the quark
+  each added complex scalar of index 1/2 by `spinTerm 0 / 2 = −1/6`. These are the steps used at the quark
   thresholds in `StrongRunning`.
 * `hyper_coefficient_derived`: the hypercharge coefficient `b_Y = −41/6` of
   `MatterRunning.standard_coefficients` has no gauge part, so it is built only from the derived
@@ -29,6 +29,9 @@ Clifford relations (`zeeman`, `concrete_spin`). For spin `0`, `a = 0`.
   `b₀(SU(3), n_f)` at its thresholds, use only these derived terms.
 
 **Premises** (from Paper II's modules):
+
+- use of the signed helicity response as the measured running coefficient.
+  Single-carrier antipodal parity does not establish the loop sign.
 
 - the Landau spectrum `(2n+1)|b|` and the degeneracy of a continuum charged field (the
   substrate's matter hops are the continuum covariant operators: `E8Action.Machine.MatterContinuum`;
@@ -71,7 +74,7 @@ theorem weyl_pair_expansion :
 theorem flavor_step (N nf ns : ℕ) : b0 N (nf + 1) ns - b0 N nf ns = spinTerm 1 := by
   rw [b0_formula, b0_formula, spin_terms.2.1]; push_cast; ring
 
-/-- One more real scalar shifts `b₀` by `spinTerm 0 / 2`. -/
+/-- One more complex scalar of index 1/2 shifts `b₀` by `spinTerm 0 / 2`. -/
 theorem scalar_step (N nf ns : ℕ) : b0 N nf (ns + 1) - b0 N nf ns = spinTerm 0 / 2 := by
   rw [b0_formula, b0_formula, spin_terms.2.2]; push_cast; ring
 

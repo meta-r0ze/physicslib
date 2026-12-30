@@ -3,10 +3,13 @@
 Each decay is a six-pillar channel (`PersistenceMechanics.Decay.DecayChannel`; the muon is
 `MuonDecay.muonChannel`, rate = full width); results are in [OVERVIEW](OVERVIEW.md).
 
-**Status (2026-12-10).** No open modelling premise is Decay's own. The lepton widths and the bridge
-are in place. Every residue below is either owned by a later library (it is listed there and
-named here only so Decay readers can find it) or is mathematics: a defined integral nobody has
-evaluated, which carries no modelling choice.
+## Inclusive lepton widths
+
+- Construct the dressed charged decay and identify its final channels.
+- Derive the virtual subtraction, hard samples and soft sum with all weights.
+- Control regulator removal and prove the normalized spectrum gives F1.
+- Verify the two-loop graph and subgraph conditions and the coupling scheme.
+- Bound daughter-dependent second and third orders and mixed QED and W terms separately. A bound on a ratio does not bound both widths.
 
 ## Owned by later libraries (consumed here when done)
 
@@ -22,13 +25,9 @@ evaluated, which carries no modelling choice.
 When the hadron spectral function exists, read the muon midpoint residual as a test of the E8
 `G_F` (`τ ∝ G_F⁻²`): the hadronic-inclusive true midpoint `2.1969780 us` implies `−0.72 ppm`.
 
-## Mathematics only (no E8 work)
+## Remaining estimates
 
-- **Optional Lean proofs** of cited mathematics: Reisz's theorem, F1, the two-loop values, the W
-  moments and longitudinal terms (W2, W3), the massive-daughter one-loop shift.
-- **Orders four to six** (`|c_n| ≤ 1000`, effect `(α/π)⁴ ≈ 3e-11`): each `c_n` is a defined
-  continuum integral. A finite-lattice `LoopSeries.amplitudeCoeff` has `O(a²)` artifacts and needs
-  the same extrapolation. Reclassify once a published bound exists.
+- Justify the bounds on orders four through six and the separate tail beyond six.
 - **`c3` error**: `X3 = −18.3 ± 1.6` (arXiv:2607.02657 eq. 10) is the numerical uncertainty of one
   integral. Tighten if a newer evaluation appears.
 

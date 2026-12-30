@@ -17,13 +17,9 @@ continuum.
 * `loop_ward`: `vertex k q = selfEnergy (k + q) − selfEnergy k`, exactly, at finite spacing and
   finite volume.
 
-**What it settles.** `ContactRunning.ward_combination` weights the vertex exchange `−W` against
-the self-energies' `W`. That weight is this identity: the contracted vertex is the difference of
-the self-energies, so its log part is the self-energy's log part with the opposite sign once the
-log part is proportional to the vertex matrix (D₄ isotropy, `LeadingLog.averaged_propagator`).
-The cancellation `Z₁ = Z₂` therefore holds on the substrate sum itself, before any limit, and
-the UV log of the decay's current (`ContactRunning.contactCoefficient`, `MuonRadiativeLog`)
-cancels by this identity rather than by a continuum argument.
+**Scope.** The two sums use the same fixed insertions and weights.
+Identifying a physical self-energy, the renormalization constants and
+the subtraction of each divergent subgraph are separate tasks.
 -/
 
 noncomputable section

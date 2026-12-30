@@ -6,9 +6,9 @@ import ParticleConstants.CoefficientPremises
 Decays are rebuilt on the Tier Ladder rows one at a time. This registry lists
 each factor of the muon width and of the tau leptonic widths, its slot in the six-pillar channel
 (`MuonDecay.muonChannel`, one slot convention for every library), and the premises behind it in the four classes of `CoefficientPremises`. A Standard
-Model formula is never `mathematics`: it stays `model` until its substrate counterpart is derived
-or the factor is dropped. Once a substrate quantity is shown to be a defined continuum integral, the
-value of that integral is `mathematics`. The `model` premises form the decay work list (`workList`).
+Model calculation supplies numerical or mathematical inputs. Applying it to
+an E8 decay remains a separate `model` entry until that identification is derived.
+The `model` premises form the decay work list (`workList`).
 
 | Factor | Slot (`PersistenceMechanics.Decay.DecayChannel`), subsystem | State |
 | --- | --- | --- |
@@ -21,8 +21,8 @@ value of that integral is `mathematics`. The `model` premises form the decay wor
 | threshold | Margin | nearest cheaper final derived; record threshold derived for the electron (`ElectronThreshold`) |
 | charged-current only | Governor | named premise (`SectorStability.ChargedCurrentOnly`) |
 | lepton number | Map | label filter; vertex conservation derived (ParticleAction `CatalogueRecords`) |
-| radiative (QED) factor | Margin | `MuonDecay.radiativeFactor`: H1 proved (`F1_integral`); the inclusive rate is one forward quantity (`E8Action.InclusiveRate`); vertex kernels derived over the zone (`ShiftedZone`); the substrate-to-continuum rate is derived (vertex, real emission, soft share, joint limit; `RealEmission`, `SoftRegion`); the tree amplitude's bounds and continuum integral = F1 are mathematics; H2: substrate-to-continuum by Reisz's power-counting theorem with the D4 conditions proved (`ZoneReduction.reisz_conditions`), values mathematics; the charged-fermion line is the aligned-root line (upstream) |
-| running coupling at the parent mass | Margin (inside the radiative factor) | coefficient from `E8Action.RunningCoefficients` (`MuonDecay.running_coefficient`) |
+| radiative (QED) factor | Margin | F1 integral and conditional convergence lemmas proved. The physical inclusive rate, subtraction and matching remain model premises. |
+| running coupling at the parent mass | Margin (inside the radiative factor) | coefficient for the specified content rule in `E8Action.RunningCoefficients` (`MuonDecay.running_coefficient`) |
 | W propagator | Protocol, C (link) | `MuonDecay.wFactor`: E8 M_W; 3/5 coefficient, truncation and the true-factor enclosure derived (`w_application`) |
 | tau hadronic channel | B (colour) | parton count from E8; strong dressing supplied |
 
@@ -86,28 +86,28 @@ def premisesOf : Factor → List Premise
    [⟨"int_0^1 F1 = pi^2 - 25/4 for the closed-form candidate", upstream, "proved: RadiativeFactor.F1_integral"⟩,
     ⟨"defined regulated muon self-energy kernel is integrable; local term integrates to 1", upstream,
       "RadiativeIntegrals.muonSelfEnergyKernel_intervalIntegrable; muonSelfEnergy_local_integral (physical diagram identification remains model)"⟩,
-    ⟨"the inclusive rate is one finite forward quantity: virtual and real emission are pieces of one norm, no infrared regulator", upstream,
-      "E8Action.InclusiveRate.optical, optical_im (exact on the finite substrate); replaces the photon-mass cancellation"⟩,
-    ⟨"the substrate's one-loop rate is the continuum's", upstream,
-      "derived: vertex kernels ParticleSubstrate RootVertex.fixed_ward_gap, SpinorVertex.propagator_ward, LoopWard.loop_ward (UV log), LeadingLog.leading_log, FiniteKernel.zone_finite, MassiveKernel.zone_massive, ShiftedKernel.feynman_three, shifted_gap, ShiftedZone.zone_shifted (combined vertex kernel over the zone, gap O(a^2 ln(1/(a^2 Delta)))); phase-space sums of continuous integrands, StateCounting.phaseSpace_tendsto; normalization RecordNormalization. Constant and linear numerators: SubstrateLimit.vertex_tendsto. Quadratic (UV) numerator as vertex minus self-energy: SubstrateLimit.vertex_diff_tendsto. Energies are the D4 symbol's pole in the time direction (D4Dispersion.poleCosh, energy_sq_uniform). Real emission above any photon cut: RealEmission.substrate_rate_tendsto (energy_uniform; joint limit StateCounting.phaseSpace_uniform). Soft share O(delta^2) at every torus: SoftRegion.soft_share_le (lattice sum inv_sum_le), photon floor photon_speed (D4Dispersion.photon_floor), eikonal_recoil. Spacing and volume together: SoftRegion.joint_limit"⟩,
-    ⟨"bounds of the continuum tree amplitude: Lipschitz in the energies away from zero photon momentum; eikonal soft current |J| <= c/omega; Born rate Lipschitz in the recoil", mathematics,
-      "properties of a defined continuum integrand (denominators p.k >= |k|(E - |p|) > 0 for massive lines); they enter RealEmission.substrate_rate_tendsto (K) and SoftRegion.eikonal_recoil (c, K)"⟩,
-    ⟨"the continuum one-loop inclusive integral (virtual + real, m_e -> 0) equals F1(y)", mathematics,
-      "an identity between two defined integrals (RadiativeDiagrams.massivePhotonRate and RadiativeFactor.F1); Kinoshita-Sirlin 1959, Jezabek-Kuhn hep-ph/9707321 eq. 1.66; checked numerically from the integrands, tools/muon_radiative_derivation.py, radiative_f1_from_integrands.py; Lean proof optional"⟩,
-    ⟨"the substrate's one-loop integrand is the continuum's (vertex part)", upstream,
-      "ParticleSubstrate RootVertex.fixed_ward_gap (the aligned-root vertex), SpinorVertex.propagator_ward and RootFermion.root_ward; LeadingLog.leading_log; FiniteKernel.shell_finite, zone_finite; MassiveKernel.zone_massive; ShiftedZone.zone_shifted"⟩,
-    ⟨"the substrate's two-loop rate is the continuum's (electron loop, muon loop, photonic)", mathematics,
-      "Reisz's lattice power-counting theorem (Commun. Math. Phys. 116 (1988) 81; 117 (1988) 639): a lattice Feynman integral with propagators of the scaling form, periodic, bounded below by the reduced momentum (no doublers) and with the continuum limit, and with its subdivergences subtracted, tends to the continuum integral. Its conditions for the D4 propagator are proved (E8Action ZoneReduction.reisz_conditions: scaling, symbol_periodic, symbol_reduce with ZoneBound.symbol_zone_lower, LeadingLog.symbol_gap); the subtraction is the exact substrate Ward identity (LoopWard.loop_ward, SpinorVertex.propagator_ward). The one-loop case is proved in Lean (vertex_tendsto, vertex_diff_tendsto, RealEmission, SoftRegion); the dressed photon is a positive sum of poles on the substrate (SpectralForm.dispersive_rate); moving parameters VertexParam.vertex_tendsto_param. Lean proof of the general theorem optional"⟩,
-    ⟨"the substrate's charged-fermion line meets Reisz's conditions", upstream,
-      "the line is the aligned-root Wilson Hamiltonian at the fixed rates (ParticleSubstrate WilsonRoots, FixedWalk); scaling and periodicity from its integer root displacements; no doublers on the whole zone, ParticleSubstrate RootFermion.fixed_no_doubler; continuum limit WilsonRoots' fourth-order bounds; Ward identity RootFermion.root_ward. The cubic sine model is its cubic restriction (WilsonRoots.cubic_restriction); the D4 symbol line of the scalar kernels meets them too (ZoneReduction.reisz_conditions)"⟩,
-    ⟨"fermion energies in the real-emission readings are the aligned-root line's light branch", upstream,
-      "ParticleSubstrate RootFermion.charged_energy_uniform, etaBound_tendsto: with the detuning detuneFor a mu (lightGap_detuneFor) the light branch's energy is within etaBound -> 0 of sqrt(|p|^2 + mu^2) on bounded momenta; these are RealEmission.substrate_rate_tendsto's readings for the charged lines (D4Dispersion's for the photon)"⟩,
+    ⟨"finite Hermitian resolvent identity at nonzero smearing", upstream,
+      "E8Action.InclusiveRate.optical_of_ne"⟩,
+    ⟨"radiative dressing occupies Margin", definition,
+      "PersistenceMechanics.Decay.DecayChannel.margin and rate, instantiated by MuonDecay.muonChannel and muonChannel_rate"⟩,
+    ⟨"identify the charged decay operator, initial state and inclusive final channels with that resolvent", model,
+      "InclusiveRate does not construct the dressed Hamiltonian or take the rate limit"⟩,
+    ⟨"virtual correction from the charged line and the required subtraction", model,
+      "SpinorVertex.propagator_ward and LoopWard.loop_ward constrain contractions. ShiftedZone.zone_shifted and SubstrateLimit.vertex_diff_tendsto bound supplied scalar kernels and numerators. Identify the actual diagrams and control the parameter integrals."⟩,
+    ⟨"hard emission from the same operator and phase-space weights", model,
+      "RealEmission.substrate_rate_tendsto needs a sampled integrand and uniform estimates. D4Dispersion and RootFermion.charged_energy_uniform give separate pole and tuned-branch estimates."⟩,
+    ⟨"inclusive soft cancellation and joint limit", model,
+      "SoftRegion.soft_cut needs a zero-mode prescription and a uniform bound on the complete summand. Establish the split, hard limits and remaining hypotheses of joint_limit, including the massless limit used for F1."⟩,
+    ⟨"identify the normalized inclusive spectrum with RadiativeFactor.F1", model,
+      "RadiativeDiagrams.massivePhotonRate integrates over y at fixed regulator. Supply the normalization, regulated diagram identity and limit before using F1_integral."⟩,
+    ⟨"two-loop matching of the subtracted charged diagrams", model,
+      "ZoneReduction.reisz_conditions concerns a scalar symbol. RootFermion.fixed_no_doubler concerns the spatial branch. Check each graph and subgraph, subtraction, spectral sums and infrared limits. VertexParam.vertex_tendsto_param has a positive floor and bounded external momenta."⟩,
     ⟨"two-loop values: electron loops H2e = 3.22034, photonic 3.55877, muon loop -0.03649 (alpha_r = alpha_MSbar(m_mu))", mathematics,
       "values of defined continuum two-loop integrals: van Ritbergen-Stuart hep-ph/9812323 eq. 9; electron loop rebuilt from the one-loop massive-photon integrand and the spectral density, 3.22016 as m_e -> 0 (tools/radiative_h2_electron_loop.py); RadiativeDispersion defines the dispersive integral; in MuonDecay.twoLoop = 6.743; Lean proof optional"⟩,
-    ⟨"the radiative corrections add to the phase factor: width = Gamma_0 (f(r) + Dq)", upstream,
-      "the substrate rate is the continuum's inclusive integral (bridge); the integral of tree plus corrections is additive (MuonDecay.radiativeFactor = 1 + truncate MuonDecay.loopCoeff MuonDecay.aPiE 6 / f)"⟩,
+    ⟨"use the supplied continuum corrections in the lepton widths", model,
+      "The chosen normalization is algebraic once the corrections are supplied (MuonDecay.radiativeFactor = 1 + truncate MuonDecay.loopCoeff MuonDecay.aPiE 6 / f)"⟩,
     ⟨"three-loop coefficient X3 = −18.3 ± 1.6 (arXiv:2607.02657 eq. 10)", mathematics,
-      "MuonDecay.threeLoop = -18.3; true interval X3 ∈ [-19.9,-16.7]; arXiv:2607.02657 eq. (10), superseding the earlier -15.3(2.3) of Fael-Schönwald-Steinhauser, PRD 104 (2021) 016003 (arXiv:2011.13654), which is retained as the earlier value"⟩,
+      "MuonDecay.threeLoop = -18.3; supplied interval X3 ∈ [-19.9,-16.7]; arXiv:2607.02657 eq. (10), superseding the earlier -15.3(2.3) of Fael-Schönwald-Steinhauser, PRD 104 (2021) 016003 (arXiv:2011.13654), which is retained as the earlier value"⟩,
     ⟨"orders 4-6 |c_n| ≤ 1000, beyond six loops below 1e-12", model,
       "orders four to six are unknown and enter through the shared E8Action.LoopSeries.loopTail_bound, then MuonDecay.radiativeFactor_true_bounds/muonLifetime_true and TauLeptonic.muOverE_true/universality_true; (alpha/pi)^4 ~ 3e-11"⟩,
     ⟨"massive-daughter shift h(0) − h(r)", mathematics,
@@ -120,23 +120,25 @@ def premisesOf : Factor → List Premise
       "arXiv:2607.02657; MuonDecay.muonLoopThreeLoop"⟩,
     ⟨"hadronic order-two coefficient c2_had in [-0.0440,-0.0416] and order-three allowance in [0,0.054] ppm", model,
       "arXiv:2607.02657 eqs. (13)-(16); model allowance in radiativeFactor_true_bounds/muonLifetime_true only, never in loopCoeff; replaced by the E8 hadron spectral function (HadronSubstrate)"⟩,
-    ⟨"the coupling alpha_e(m_mu) = alpha/(1 - (alpha/3pi) L) + alpha^3 L/(4 pi^2)", upstream,
-      "van Ritbergen-Stuart eq. 8, the convention of H1 and H2; the log from E8Action.RunningCoefficients, no constant (the electron-loop rebuild fixes the scheme); MuonDecay.aPiE"⟩]
+    ⟨"the coupling alpha_e(m_mu) = alpha/(1 - (alpha/3pi) L) + alpha^3 L/(4 pi^2)", model,
+      "van Ritbergen-Stuart eq. 8, the convention of H1 and H2; E8Action.RunningCoefficients supplies the log coefficient. Matching the finite part to this scheme remains open; MuonDecay.aPiE"⟩]
  | .runningCoupling =>
-   [⟨"alpha_r^-1 = alpha^-1 + (b/2 pi) ln(m/m_e), b = -4/3", upstream,
+   [⟨"one charged Dirac lepton gives b = -4/3 in bContent", upstream,
       "E8Action.RunningCoefficients.bContent 0 2 0 (one charged Dirac lepton); MuonDecay.running_coefficient"⟩,
-    ⟨"tau threshold running: two charged Dirac leptons up to tau, each from its own mass", upstream,
-      "TauLeptonic.tauAlphaInv; bContent 0 4 0 = -8/3 proved by tau_running_coefficient; the tau parent and daughters use the loop series through three loops (TauLeptonic.tauCoeff); the three-loop coefficient is common with the muon; decoupling on the substrate (E8Action Decoupling.lattice_light_runs, lattice_heavy_frozen, D4 kernel 1/(symbol+m^2)^2: a lepton runs above its mass, not below); the threshold leaves only a constant (Decoupling.threshold_piece, tending to -pi^2 (ln 2 + 1/2)), a scheme conversion"⟩,
-    ⟨"continuous one-loop match at mu = m in the scheme of the radiative coefficients (MSbar)", mathematics,
-      "one-loop MSbar decoupling at mu = m has no constant; H1 and H2 are quoted with alpha_r = alpha_MSbar(m) (van Ritbergen-Stuart), so the coupling is read in that scheme; the tau parent and daughters use the loop series through three loops, with the three-loop coefficient common; the substrate's momentum-shell reading differs by the constant of Decoupling.threshold_piece only"⟩,
+    ⟨"signed response of charged modes gives the measured running coupling", model,
+      "RunningResponse.pair_coefficient and LatticeOrbital.lattice_orbital_limit give response terms. Carrier parity alone does not derive the closed-loop sign or match a physical coupling."⟩,
+    ⟨"tau threshold running and use of the shared higher-loop coefficients", model,
+      "TauLeptonic.tauAlphaInv and tauCoeff. The scalar Decoupling.threshold_piece estimate does not match the full charged kernel to the chosen subtraction scheme."⟩,
+    ⟨"two charged Dirac leptons give b = -8/3 in bContent", upstream,
+      "TauLeptonic.tau_running_coefficient"⟩,
     ⟨"the tau daughters' W factors", upstream,
       "TauLeptonic.w_mu_daughter, w_e_daughter (WPropagator.w_interval at eps_tau)"⟩,
     ⟨"transverse moment and longitudinal contraction", mathematics,
       "DaughterMoments uses the contact Dalitz weight and longitudinal interference with the squared term, as in tools/w_factor_check.py"⟩,
     ⟨"massive-daughter shifts for both tau channels", mathematics,
       "DaughterCorrection.tauMuon and tauElectron evaluate Nir (12) on the corresponding rows"⟩,
-    ⟨"higher orders per daughter below 1e-5 of the width (two-loop daughter-mass dependence, O(alpha m^2/M_W^2) cross terms)", mathematics,
-      "values of defined continuum integrals: the complete QED+W prediction of B_mu/B_e is 0.972564 +- 0.000010 (Pich, hep-ph/9612308), so all higher orders together move the ratio by at most about 1e-5; W-propagator corrections with radiation: Ferroglia et al. arXiv:1310.1081. TauLeptonic.muOverE_true carries free c4-c6 bounded by 1000 and a 1e-12 tail (below 1e-7 in the width); its interval (0.9725, 0.9730) contains 0.972564"⟩]
+    ⟨"completeness of the tau daughter corrections", model,
+      "TauLeptonic.tauCoeff uses common second and third orders. muOverE_true varies orders four through six and the tails. It has no separate bound for omitted daughter-dependent lower orders or mixed QED and W terms."⟩]
  | .wPropagator =>
    [⟨"massless scalar propagator coefficient = 3/5", upstream,
       "WPropagator.recoil_exchange, momentum_transfer, coefficient, integrated_first_order; MuonAmplitude.amplitude_matches and the existing contact measure"⟩,

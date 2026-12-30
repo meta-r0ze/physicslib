@@ -34,7 +34,7 @@ theorem colour_index :
   rw [colour_trace_product]
   simp [Matrix.trace, Fin.sum_univ_three, diagonal_mul_diagonal]; norm_num
 
-/-- **The Standard Model one-loop coefficients from the derived content.** -/
+/-- **Evaluate the supplied spin rule at the listed indices.** -/
 theorem standard_coefficients :
     bContent 3 (3 * 2) 0 = 7 ∧ bContent 2 (3 * 2) (1 / 2) = 19 / 6 ∧
       bContent 0 (3 * (10 / 3)) (2 * (1 / 2) ^ 2) = -41 / 6 := by

@@ -34,3 +34,10 @@
   * That the depth is passed on with none lost is a premise. Derive it from the hops.
   * A finite top on the cost at an address closes the list of the ways to grow (`E8Transitions.WaysToGrow.with_top`). The cells of the native machine have it, and links do not yet.
 - Gravity: `CountedEvents` reduces equal shares and free relabelling to **Events are counted, not named** (SCOPE). Derive its three readings from the lattice: volume counts events (this asks that a load stretches a cell along the radius only, `E8Transitions.CellReadings.not_both`, and the rule of free sites says that it does not, `E8Transitions.LoadedHop.two_ends`), a volume-keeping shift is a permutation of sites, and that the rule at a site is linear in second differences (`FreeFall` then gives the strong field). Then check the ripple cost on the D4 stencil, and relate `ρ` to the load's mass and to `Depth.gravity`.
+
+## QED matching
+
+- Relate the physical two-carrier swap to transport and justify the loop sign.
+- Match the charged vertex and contact terms to a dressed decay operator.
+- Derive the full soft summand and its zero-mode treatment for `SoftRegion.soft_cut`.
+- Control the massless endpoint and outer momentum region beyond `VertexParam`.

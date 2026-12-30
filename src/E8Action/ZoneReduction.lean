@@ -17,9 +17,9 @@ the integer vectors whose entries all have the same parity (`D4Star`; `ℤ⁴ �
 * `symbol_reduce`: so the symbol at any momentum is the symbol at a zone point, where the zone
   bound `symbol ≥ |k|²/π²` holds (`ZoneBound.symbol_zone_lower`).
 
-`reisz_conditions` collects what the lattice power-counting theorem needs of a propagator: the
-scaling form, periodicity, the lower bound on all of momentum space (no doublers) and the
-continuum limit.
+`reisz_conditions` collects scaling, periodicity, a reduced lower bound and
+the continuum error for one scalar symbol. A multi-loop application still
+needs the actual charged graphs, power counting and subtraction estimates.
 
 This is the periodic domination the zone-edge regime of a loop needs: a leg whose momentum leaves
 the zone is bounded by its reduced momentum, not by `Δ` alone.

@@ -1,13 +1,13 @@
 import E8Action.ShiftedKernel
 
 /-!
-# The vertex's combined kernel over the whole D₄ zone
+# The combined scalar kernel over the whole D₄ zone
 
 `ShiftedKernel.shifted_gap` compares, pointwise and inside the ball, the substrate's combined
 vertex denominator with the continuum's `|k + s|² + Δ` (`s = u p + v q`). This module integrates
 that comparison over the whole Brillouin zone. The result: the substrate's zone integral of the
 combined kernel is the continuum's `π²/(2Δ)` up to `O(a² ln(1/(a²Δ)))`, for external momenta
-small against the cutoff (`20 a (|p| + |q|) ≤ 1`).
+with positive weighted mass held fixed and shifts small against the cutoff (`20 a (|p| + |q|) ≤ 1`).
 
 * `cos_shift`, `symbol_shift_lower`: the symbol moves by at most `3|d|/a + |d|²` under a shift
   `d` (from the link geometry: `Σ_r |r·d| ≤ 17|d|` over the 24 roots). So a leg at `k + p` with
@@ -261,7 +261,7 @@ def combinedKernel (a u v m1 m2 l2 : ℝ) (p q : Mom) (k : Mom) : ℝ :=
   1 / combined a u v m1 m2 l2 (fun i => k i) (fun i => p i) (fun i => q i) ^ 3
 
 set_option maxHeartbeats 1600000 in
-/-- **The vertex's combined kernel over the zone.** For weights on the simplex, a positive mass
+/-- **The combined scalar kernel over the zone.** For weights on the simplex, a positive mass
 part, and external momenta with `20 a (|p| + |q|) ≤ 1`, the substrate's zone integral is the
 continuum's `π²/(2Δ)` up to
 `(16a² + 64a²(|p|² + |q|²)²/Δ²) π² ln((6/a² + Δ)/Δ) + π²a²/4 + 2π⁸a²`. -/

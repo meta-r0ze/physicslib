@@ -17,8 +17,8 @@ import E8Action.LocalUnitary
 3. **A full turn of a carrier is `−1`.** The carrier's spin `Σ` squares to one
    (`RunningResponse.spin_square`), so a rotation by `θ` acts as `cos(θ/2) − i sin(θ/2) Σ`
    (`spinRotation`). At `θ = 2π` this is `−1` (`two_pi_rotation`); at `4π` it is `1`
-   (`four_pi_rotation`). The orbital part contributes `1` at `2π`. The carrier parity gives the
-   same sign independently (`CarrierParity.carrier_exchange_parity`).
+   (`four_pi_rotation`). The orbital part contributes `1` at `2π`. The single-carrier antipode also has sign −1 on the embedded image.
+   This does not identify it with the two-carrier swap.
 4. Hence the exchange phase is `−1` (`exchange_is_minus_one`), two-carrier states are
    antisymmetric, and two carriers never share a slot (`exclusion`).
 
@@ -67,6 +67,22 @@ def swap (Ψ : X → X → ℂ) : X → X → ℂ := fun a b => Ψ b a
 theorem swap_swap (Ψ : X → X → ℂ) : swap (swap Ψ) = Ψ := rfl
 
 theorem swap_smul (c : ℂ) (Ψ : X → X → ℂ) : swap (c • Ψ) = c • swap Ψ := rfl
+
+/-- Odd one-body amplitudes alone do not force odd exchange. The unrestricted
+product is nonzero and symmetric. No admissibility of this product is assumed. -/
+theorem odd_product_swap (a : X → X) (ψ : X → ℂ) (hne : ψ ≠ 0)
+    (odd : ∀ x, ψ (a x) = -ψ x) :
+    let t := fun x y => ψ x * ψ y
+    t ≠ 0 ∧ (∀ x y, t (a x) y = -t x y) ∧ swap t = t := by
+  intro t
+  refine ⟨?_, fun x y => by simp [t, odd], ?_⟩
+  · intro h
+    apply hne
+    funext x
+    have e : ψ x * ψ x = 0 := congrFun (congrFun h x) x
+    exact mul_self_eq_zero.mp e
+  · funext x y
+    exact mul_comm _ _
 
 /-- **The exchange sign is `±1`.** -/
 theorem exchange_sign (Ψ : X → X → ℂ) (hΨ : Ψ ≠ 0) (c : ℂ) (h : swap Ψ = c • Ψ) :

@@ -1,31 +1,14 @@
 import E8Action.RealEmission
 
 /-!
-# The soft region is uniformly small (bridge task B4 (ii), the joint limit)
+# Conditional soft bounds
 
-At every finite torus the inclusive rate is one finite norm (`InclusiveRate.optical`): real and
-virtual emission are its pieces and nothing is subtracted. Split it at photon momentum `δ`. Above
-`δ`, the substrate's integrand tends to the continuum's (`RealEmission.substrate_rate_tendsto`).
-Below `δ`, this module shows the share is at most `O(δ²)`, uniformly in the torus and the spacing.
-Then the whole tends to the continuum's inclusive rate (`joint_limit`).
-
-* The soft modes. On the torus of side `2πn`, photon momenta are `k = c/n`, `c ∈ ℤ³`
-  (`StateCounting`). The modes with `|cⱼ| ≤ M` are `box M`, `(2M+1)³` of them (`card_box`).
-* `inv_sum_le`: `Σ_{c ∈ box M, c ≠ 0} 1/|c| ≤ 13 M (M+1)`. The shell `box (M+1) \ box M` has
-  `24 (M+1)² + 2` modes, each with `|c| ≥ M + 1` (`nrm_ge`). This is the lattice form of
-  `∫_{|k|<δ} d³k/|k| = 2π δ²`.
-* `soft_share_le`: if the combined (real plus virtual) soft integrand is at most `C/|k|`, its share
-  over `box M`, per `n³` states, is at most `13 C ((M+1)/n)²`. With `M ≈ δ n` this is `O(δ²)`, the
-  same bound at every torus.
-* Where `C/|k|` comes from (`eikonal_recoil`): the soft photon couples through the eikonal current,
-  `|J| ≤ c/ω`; the substrate's photon energy is at least `|k|/2` (`photon_speed`, the D₄ pole,
-  `D4Dispersion.photon_floor`); and the inclusive combination is a difference of Born rates at
-  recoil `k`, at most `K|k|`. So `|J² ΔB| ≤ 4 c² K/|k|`. The eikonal bound and the recoil constant are
-  properties of the tree amplitude; the energy bound is the substrate's.
-* `joint_limit`: the `ε/3` argument. For each `δ` the hard part converges; the soft part is at
-  most `B δ²` at every large torus; the continuum hard part tends to the inclusive value as
-  `δ → 0`. So the substrate's inclusive sequence tends to the continuum's inclusive value, with
-  spacing and volume taken together.
+The shell count bounds a supplied summand with zero value at the origin.
+`soft_cut` makes the bound uniform for a cut M ≤ δ n. The photon pole
+estimate bounds energy, not group velocity. `eikonal_recoil` bounds one
+product. Identifying the complete real plus virtual sum with such a
+summand, including all phase-space weights and the zero mode, is open.
+`joint_limit` requires that split, hard convergence and the continuum limit.
 -/
 
 noncomputable section
@@ -157,8 +140,28 @@ theorem soft_share_le {n : ℕ} (hn : 0 < n) (M : ℕ) {C : ℝ} (hC : 0 ≤ C)
   rw [div_le_iff₀ (by positivity), e]
   linarith
 
-/-- **The substrate's photon is never slower than half**: its energy (the D₄ pole,
-`D4Dispersion.photon_floor`) is at least `|k|/2` while `a² |k|² ≤ 1`. -/
+/-- The zero box contributes nothing. Otherwise M + 1 ≤ 2M. -/
+theorem soft_cut {n : ℕ} (hn : 0 < n) (M : ℕ) {C δ : ℝ} (hC : 0 ≤ C)
+    (cut : (M : ℝ) ≤ δ * n)
+    (g : (Fin 3 → ℤ) → ℝ) (hg : ∀ c, c ≠ 0 → |g c| ≤ C * n / nrm c) (hg0 : g 0 = 0) :
+    |∑ c ∈ box M, g c| / (n : ℝ) ^ 3 ≤ 52 * C * δ ^ 2 := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  by_cases h : M = 0
+  · subst M
+    have hb : box 0 = {0} := by
+      ext c
+      simp [box, funext_iff]
+    rw [hb, Finset.sum_singleton, hg0, abs_zero, zero_div]
+    positivity
+  have hm : (1 : ℝ) ≤ M := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr h
+  have hl : ((M : ℝ) + 1) / n ≤ 2 * δ := (div_le_iff₀ hn').2 (by linarith)
+  refine (soft_share_le hn M hC g hg hg0).trans ?_
+  calc
+    _ ≤ 13 * C * (2 * δ) ^ 2 :=
+      mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hl 2) (by positivity)
+    _ = _ := by ring
+
+/-- Lower energy bound in the small-momentum region of the scalar pole. -/
 theorem photon_speed {a : ℝ} (ha : 0 < a) (k : Fin 3 → ℝ)
     (hX : a ^ 2 * SpatialContinuum.psq k ≤ 1) (E : ℝ) (hE : 0 ≤ E)
     (hC : Real.cosh (a * E) = D4Dispersion.poleCosh a 0 k) :

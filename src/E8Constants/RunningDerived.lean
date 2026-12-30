@@ -3,15 +3,13 @@ import E8Constants.StableReadout
 import E8Action.FluctuationIdentities
 
 /-!
-# Paper III's running tests on derived coefficients
+# Running tests for specified spin weights
 
-Paper II now derives every term of the one-loop coefficient:
-
-- spin `1/2` and spin `0` (`E8Action.RunningResponse`);
-- spin `1` (`E8Action.GaugeFluctuation`);
-- the gauge-invariance, charge-action and Landau-spectrum inputs (`E8Action.FluctuationIdentities`).
-
-This module restates Paper III's running results on those terms.
+`standard_coefficients_derived` expands `bContent` and `spinTerm`. The
+response calculations and their hypotheses are in `RunningResponseLink`.
+`FluctuationIdentities.landau_spectrum` requires a commutator, adjoints
+and an eigenstate. The physical measure and the signed loop weights
+still need matching to the charged dynamics.
 
 * `standard_coefficients_derived`: `b₃ = 7`, `b₂ = 19/6` and `b_Y = −41/6` as explicit sums of
   `spinTerm 2 = 2² − 1/3`, `spinTerm 1 = −(1² − 1/3)` and `spinTerm 0 = 0² − 1/3`.
@@ -21,7 +19,7 @@ This module restates Paper III's running results on those terms.
 * `colour_never_stationary_derived`: colour runs at every flavor number, because
   `3 · (4 − 1/3) = 11` is not a multiple of `2/3`.
 * `abelian_screens`: an abelian coupling with active charged matter has `b < 0`. This is the
-  sign of the derived spin-`1/2` and spin-`0` terms. It underlies the `α(0)` plateau of
+  sign of the specified spin-`1/2` and spin-`0` terms. It underlies the `α(0)` plateau of
   `StableReadout`.
 -/
 
@@ -29,7 +27,7 @@ noncomputable section
 namespace E8Constants.RunningDerived
 open E8Action.RunningCoefficients
 
-/-- The three Standard-Model coefficients, as sums of derived spin terms. -/
+/-- The three Standard-Model coefficients, as sums of the specified spin terms. -/
 theorem standard_coefficients_derived :
     bContent 3 (3 * 2) 0 = spinTerm 2 * 3 + spinTerm 1 * 6 ∧
     bContent 2 (3 * 2) (1 / 2) = spinTerm 2 * 2 + spinTerm 1 * 6 + spinTerm 0 * (1 / 2) ∧

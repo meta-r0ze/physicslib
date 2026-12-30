@@ -6,8 +6,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 /-!
 # The D₄ substrate's energies: the pole of its symbol in the time direction
 
-Every line on the substrate has the D₄ link Laplacian's symbol, the same one the loops use
-(`LeadingLog.symbol`, over the 24 roots). In the coordinate sector split `3 + 1`, one axis is
+This module studies the scalar D₄ link Laplacian (`LeadingLog.symbol`).
+The charged fermion branch requires its own estimate. In the coordinate sector split `3 + 1`, one axis is
 time (`E8Substrate.Derived.one_time`). A state's energy is where its propagator has a pole in
 that direction: the symbol continued to imaginary time momentum.
 

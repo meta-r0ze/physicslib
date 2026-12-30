@@ -3,9 +3,9 @@ import E8Action.MassiveKernel
 /-!
 # The vertex's combined kernel on the D₄ substrate
 
-**What the substrate computes.** The substrate's one-loop vertex is a sum over the zone of a
-product of three substrate propagators: the charged legs at `k + p` and `k + q`, the photon at `k`,
-each `1/(symbol + mass²)`. Nothing here assumes a continuum form.
+**Input.** Three scalar D₄ denominators with specified shifts and
+masses. Identifying the charged matrix propagators and their numerators
+with this kernel is an additional step.
 
 **Combination is a theorem, not an import.** For any positive numbers, a product of reciprocals
 is an average of one combined reciprocal (`MassiveKernel.feynman_two` for two factors). It holds
@@ -31,8 +31,8 @@ is not a function of `ℓ` alone. This module bounds that difference pointwise.
 Integrated over `ℓ`, the first term is at most `16 a² ∫ (|ℓ|² + Δ)⁻²`, the log of
 `MassiveKernel.shell_mass_error`; the second is `64 a² (|p|² + |q|²)² ∫ (|ℓ|² + Δ)⁻⁴`, of order
 `a²(|p|² + |q|²)²/Δ²`. So the shift costs `O(a² ln(1/(a²Δ)))`, the order of the master integral's
-own gap (`MassiveKernel.zone_massive`). The integrated statement (the zone translated by
-`u p + v q`) is open (SCOPE, Field limits and polarization).
+own gap (`MassiveKernel.zone_massive`). The translated scalar estimate is proved in `ShiftedZone.zone_shifted`
+for positive weighted mass and bounded shifts relative to the cutoff.
 -/
 
 noncomputable section

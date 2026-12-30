@@ -19,9 +19,9 @@ and `1/3` the orbital (diamagnetic) one, and the sign is the statistics.
 * `bContent`, `bContent_formula`: the same rule for arbitrary content, given the gauge index and the
   summed Weyl and complex-scalar indices; `b0_eq_content` recovers `b0`.
 
-Substrate derivation: `RunningResponse` (which imports this file) derives both inputs. The spin
-response `(2s)²` follows from the Clifford relations (`zeeman`, `concrete_spin`), the orbital `1/3`
-from the Landau sum (`pair_coefficient`), and `spin_term_from_response` matches them to `spinTerm`.
+The spin rule is an input here. `RunningResponse` evaluates the helicity
+pair response. Relating its statistics weight and normalization to a
+physical charge measurement remains a separate premise.
 -/
 
 namespace E8Action.RunningCoefficients

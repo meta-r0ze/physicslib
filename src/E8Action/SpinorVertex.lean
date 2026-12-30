@@ -18,10 +18,9 @@ ParticleSubstrate `RootVertex`.
   coefficient).
 * `alpha_entry_bound`: every entry of `αⱼ` has modulus at most one.
 
-So the one-loop vertex and self-energy integrands obey the Ward–Takahashi identity at every
-loop momentum, including momenta near the cutoff. The cancellation `Z₁ = Z₂` therefore holds on
-the substrate itself, not only in the continuum limit. The density component `J 0 = 1` needs no
-correction: the update conserves the norm.
+The contracted insertion is specified here. Matching the transverse
+vertex and the renormalized current to the native update requires more
+than this resolvent identity.
 -/
 
 noncomputable section

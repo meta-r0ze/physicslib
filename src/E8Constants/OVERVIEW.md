@@ -336,9 +336,9 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `ChainCouplings` | All three gauge couplings from the event-priced D₄ chain |
 | `CompactCouplings` | The coupling limits (`event_limit`, `lepton_weak_limit`, `colour_limit`) for transports of a compactly supported C² connection, with no separate cubic-consistency premise |
 | `ScalarNormalization` | Scalar normalization from the event-priced D₄ chain |
-| `RunningResponseLink` | Matter running coefficients from Paper II's spin and orbital response |
+| `RunningResponseLink` | Response and arithmetic for the assumed signed spin rule |
 | `LatticeOrbital` | The orbital `−1/3` from the substrate's lattice polarization: the subtracted lattice integrand (`E8Action.PolarizationShellIntegral`) on the shell `lo < \|k\| < hi`, divided by `\|q\|²`, is the continuum orbital term up to `4K a² π²(hi²−lo²) + 16P(1)\|q\| π²(1/lo−1/hi)` (`lattice_coefficient`), and the `q²` coefficient along a unit direction tends to `−(1/3)(δ − uu)·2π² ln(hi/lo)` as `a, \|q\| → 0` jointly (`lattice_orbital_limit`). Scope: continuum shell, not the Brillouin-zone sum; the constants are crude and say nothing about the lattice correction at a given `a`. |
-| `RunningDerived` | Paper III's running tests on derived coefficients |
+| `RunningDerived` | Running tests on the specified spin weights. The sign and physical measure need matching. |
 | `WeakSpectrumLinks` | Paper II's W-exchange vertex and exact wall spectrum, applied to Paper III |
 | `VevEntry` | How the VEV enters the wall masses: the inter-wall link is excluded |
 | `SectorObligations` | Sector obligations from the record bound and the reference repair |

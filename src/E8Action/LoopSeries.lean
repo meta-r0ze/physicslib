@@ -12,13 +12,10 @@ On the finite substrate the photon-dressed Hamiltonian is `H = H₀ + g • V`, 
 `g` real. The resolvent is `G(z) = (z − H)⁻¹`. The loop expansion is the power series of `G` in `g`.
 
 The `n`-th term is `g^n • R₀ (V R₀)^n`, where `R₀ = (z − H₀)⁻¹`. The forward amplitude is the
-sandwich `⟨ψ, G ψ⟩`. Its `n`-th coefficient is `⟨ψ, R₀ (V R₀)^n ψ⟩ g^n`. The coupling `g` is
-proportional to the charge, so `g²` is proportional to `α`: the `L`-loop correction (order `α^L`)
-collects the terms `n = 2L` (two vertex insertions per photon).
-
-The series converges on the finite substrate. The convergence radius depends on the lattice and on
-`Im z`. This gives no continuum tail bound. The continuum values of the coefficients are defined
-integrals (`ParticleTransitions.DecayPremises`).
+sandwich `⟨ψ, G ψ⟩`. Its `n`-th coefficient is `⟨ψ, R₀ (V R₀)^n ψ⟩ g^n`. Reading even orders as photon loops needs a coupling and a rule for
+photon insertions. The finite Neumann series requires invertibility and
+the small-norm condition in `amplitude_series`. No uniform continuum tail
+estimate follows. The bounds on scalar coefficients are hypotheses.
 
 * `truncate` and `tail_bound`: scalar power-series truncation and its geometric tail bound.
 * `neumann`: the resolvent as the Neumann series in `g`.

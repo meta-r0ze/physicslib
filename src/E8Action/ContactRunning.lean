@@ -3,20 +3,16 @@ import E8Action.D4Isotropy
 import E8Action.LoopMeasure
 
 /-!
-# The one-loop running of the charged-current contact
+# Coefficient of a specified charged-current contact correction
 
-`WeakVertex` gives the charged-current contact `(G/√2)[ψ̄₁γ^μ(1−γ⁵)ψ₂][ψ̄₃γ_μ(1−γ⁵)ψ₄]` at the
-W/Z scale. Between that scale and the decay scale, photon exchange among the four charged legs
-rescales the contact's amplitude by `1 + c·(α/4π)·ln(M²/μ²)`. This module derives the coefficient
-`c` from the Dirac algebra of Paper II's matrices and the leg charges, leaving one normalization
-as input (see below).
+The four-leg assignment, momentum routing and extraction of the first
+logarithm are inputs. The identities below evaluate that prescription.
 
 **The three kinds of photon exchange.**
 * Within one bilinear (legs `1,2` or `3,4`): the vertex exchange and the two legs' self-energies
-  combine as `Q₁Q₂·(−W) + ½(Q₁² + Q₂²)·W = ½W(Q₁ − Q₂)²` (`ward_combination`). The vertex weight
-  is `−W`: summed over the substrate's loop momenta, the contracted vertex is exactly the
-  difference of the self-energies (`LoopWard.loop_ward`), so a conserved current (`Q₁ = Q₂`) is
-  not renormalized. The
+  combine as `Q₁Q₂·(−W) + ½(Q₁² + Q₂²)·W = ½W(Q₁ − Q₂)²` (`ward_combination`). The relative weight is assumed in this combination.
+  `LoopWard.loop_ward` controls a contracted insertion. Extracting the two
+  physical log weights in the same scheme remains open. The
   vertex's Dirac factor is the contraction `γ^σγ^μγ_σ = −2γ^μ` (`contraction`).
 * Between bilinears, same orientation (legs `1,3` and `2,4`): the loop momentum gives
   `¼ γ^ργ^σΓ ⊗ γ_ργ_σΓ`, and with `Γ = γ^μ(1−γ⁵)` this is `16 Γ ⊗ Γ`.
@@ -53,8 +49,8 @@ the two legs' propagator numerators carry `η_i k̸` and `−η_j k̸`, with `η
 Legs `1,3` (both `ψ̄`) and `2,4` (both `ψ`) get `−`; legs `1,4` and `2,3` get `+`. This is the
 sign in `sameWeight` and `oppositeWeight` (`weights_from_orientation`).
 
-The photon loop's log is therefore the substrate's: the window between the two scales, read on
-the D₄ link geometry (`LeadingLog`).
+The shell normalization does not identify the complete charged amplitude.
+`rate_factor` retains only the term linear in the amplitude correction.
 -/
 
 noncomputable section

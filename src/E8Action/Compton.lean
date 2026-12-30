@@ -1,7 +1,10 @@
 import E8Action.SpinorVertex
 
 /-!
-# Compton scattering: the two tree diagrams conserve the charge
+# Cancellation for a specified contracted two-term amplitude
+
+Both terms use the same matrix B and spectral parameter z. An application
+with momentum-dependent vertices or contact terms must justify that form.
 
 A fermion line with block Hamiltonian `H(k)` and propagator
 `prop H z k = (z − H(k))⁻¹` has the exact Ward identity
