@@ -21,6 +21,10 @@ turns invariance under those swaps into a uniform weight. Given that premise,
 the six forward steps carry equal weight and the six backward steps carry equal
 weight. Closure itself is not proved here.
 
+**All 22 forward roots.** `cu_keeps`, `classes_swap`: the reflection in `cu` keeps the clock and changes the two projection classes of
+`ClockRing.plus_split` into each other. By number the 22 are two orbits, of `2` and of `20` (`tools/clock_stabilizer_orbits.py`, with this
+reflection added). So one ratio is left free by the symmetries of the clock, and it is not the one between the classes.
+
 The finite orbit checks are `forward_closed`, `forward_one_orbit`,
 `backward_closed` and `backward_one_orbit`; the clock invariance of a slice
 reflection is `clockReading_reflect`.
@@ -120,5 +124,31 @@ theorem backward_one_orbit (f : V) (hf : f ∈ backwardRoots) :
   rw [List.any_eq_true] at h2
   obtain ⟨beta, hb, h3⟩ := h2
   exact ⟨alpha, ha, beta, hb, of_decide_eq_true h3⟩
+
+/-! ## The two projection classes of the forward roots -/
+
+open E8Action.ClockRing in
+theorem cu_silent : clockReading E8Substrate.ClockPlane.cu = 0 := by decide +kernel
+
+open E8Action.ClockRing in
+/-- The reflection in `cu`, a root that the clock does not read, keeps the reading. -/
+theorem cu_keeps (z : V) :
+    clockReading (z + (-E8Substrate.Lattices.pairing z E8Substrate.ClockPlane.cu) • E8Substrate.ClockPlane.cu) = clockReading z := by
+  rw [clockReading_add]
+  have h : ∀ n : ℤ, clockReading (n • E8Substrate.ClockPlane.cu) = 0 := fun n => by
+    have c := cu_silent
+    unfold clockReading at c ⊢
+    rw [pair_smul_left, pair_smul_left]
+    push_cast at c ⊢
+    linear_combination (n : ZMod 43) * c
+  rw [h, add_zero]
+
+open E8Action.ClockRing in
+/-- **It changes the two projection classes of `ClockRing.plus_split` into each other.** So a weight that keeps the symmetries of the clock is the
+same for both, eleven and eleven. -/
+theorem classes_swap : ∀ r ∈ rootList, clockReading r = 1 →
+    let s := r + (-E8Substrate.Lattices.pairing r E8Substrate.ClockPlane.cu) • E8Substrate.ClockPlane.cu
+    s ∈ rootList ∧ E8Substrate.Lattices.pairing s E8Substrate.ClockPlane.cu = -E8Substrate.Lattices.pairing r E8Substrate.ClockPlane.cu := by
+  decide +kernel
 
 end ParticleSubstrate.ClockTickWeights

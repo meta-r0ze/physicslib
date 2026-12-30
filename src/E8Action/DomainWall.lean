@@ -20,7 +20,8 @@ on-site mass vanishes at zero momentum and, with `Γ = i β α₄`,
 
 Numerically (outside Lean), every twin at the momentum-cell corners is gapped by at least
 `1.5`, and the modes stay localized on their sectors at small momentum. This is a
-continuous-time Hamiltonian check.
+Hamiltonian check. The step of a tick is the pulse of a Hamiltonian, so it has the same waves. For the walk on the roots of E8,
+`ParticleSubstrate.FixedWalk.fixed_doublers_gapped` has the gap of each twin.
 -/
 
 namespace E8Action.DomainWall

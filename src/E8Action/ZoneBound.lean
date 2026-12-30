@@ -22,7 +22,8 @@ The sharp constant is `16/π²`, attained at `(π,π,0,0)`, where the sum is `32
 `Σ_i (1 − cos x_i) ≤ 6`, from `1 − cos y ≤ 4y/π − 2y²/π²` (Jordan applied to `π − y`)
 and Cauchy on `Σ_i |x_i|`; together with `Σ_{i<j} s_i s_j ≤ (3/8)(Σ_i s_i)²` this gives
 `Σ_r ≥ 3Σ_i s_i ≥ (6/π²)|x|²`. The sharp `16/π²` and the suggested intermediate `12/π²`
-both require a finer use of `Σ_i |x_i| ≤ 2π`.
+both require a finer use of `Σ_i |x_i| ≤ 2π`. That `16/π²` is the least value on the whole zone is by number. The limits that use this
+bound need only a positive constant.
 -/
 
 noncomputable section

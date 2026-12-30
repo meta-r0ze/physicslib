@@ -13,7 +13,8 @@ uniform backgrounds, in which every live and record cell holds the same referenc
 * `persistent_background`: the configuration that persists best is exactly a uniform background.
   This identifies the unrestricted excess-price minimizers. The clean initial supply in
   `RecordSupply.clean_supply` and `lattice_forever` requires an accessible preparation or
-  initial-state contract; minimization is not the dynamics preparing it.
+  initial-state contract; minimization is not the dynamics preparing it, and
+  no update that can be undone prepares it from another state (`ReversibleStationarity.fixed_unreachable`). So the clean start is put in.
 
 Inputs include the positive excess-change price, β > 0, the admissible configuration family
 and an accessible stationary witness. The original unrestricted theorem compares all

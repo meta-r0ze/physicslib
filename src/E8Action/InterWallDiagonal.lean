@@ -37,9 +37,10 @@ light pair and two heavy ones. The traceless argument cannot reject that case.
 cannot come from the inter-wall link alone: it needs a generation-diagonal term. An equal-class
 crossing cannot supply one. A crossing that changes the class by the generation label (class `b` on
 one wall to class `c` on the other, `b ≠ c`) would, but it is not an E₈ vector, so it is a
-composite: a crossing and a single-wall carrier shift. The question is narrowed: the diagonal
-mass is a composite process or a flavor-dependent on-site term, and the off-diagonal
-(equal-class) part is what the gluing allows directly.
+composite: a crossing and a single-wall carrier shift. The composite and a
+flavor-dependent on-site term are one thing: the carrier sits in the on-site slot, and the diagonal mass is
+linear in its amplitude (`E8Action.CompositeSchur.composite_diag`). The off-diagonal (equal-class) part is
+what the gluing allows directly.
 -/
 
 noncomputable section

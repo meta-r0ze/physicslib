@@ -21,8 +21,8 @@ symmetries, so `slice_uniform` gives all four silent words the same weight; no
 word is chosen.  The coordinate picture (`AxisHop.epsAxis` and the `p 3 = 0`
 filter) is the triality image and is not used here.
 
-The hop's overall Hamiltonian rate requires calibration against the
-inter-wall crossing and the substrate clock.
+The hop's overall Hamiltonian rate is not fixed by the symmetry of the words.
+`ParticleSubstrate.FixedWalk.fixed_unique` has the rates and the crossing for unit speed.
 -/
 
 noncomputable section

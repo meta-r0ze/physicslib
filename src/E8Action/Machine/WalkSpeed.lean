@@ -10,11 +10,17 @@ A quasi-energy `ω` with `2 cos ω = tr W` therefore satisfies
 
 so near `k = 0` the light species moves at speed `|cos r|` (`speed_sq`). It equals the
 substrate's unit speed only if `sin r = 0`, and then the twin at `k = π` returns to the
-gapless quasi-energy `π` (`unit_speed_ungaps_twin`). Within this family, twin gapping and a fermion moving at
-the link speed are incompatible unless every field's update shares the reduced speed
-`|cos r|`. (Other local families, with momentum-dependent mixing, move faster than one; a
-unit-speed, twin-free update is possible only by tuning between them. That constraint is
-not met here.)
+gapless quasi-energy `π` (`unit_speed_ungaps_twin`).
+
+**What a step of longer reach does.** One step of the walk reaches one link.
+* `reach_one`: take a step with the half trace `a + b cos k`, a wave of zero gap at `k = 0`, and unit speed.
+  Then the half trace is `cos k`, and the twin is there at `k = π`. **With a reach of one link in a tick, no
+  choice of `a` and `b` gives unit speed without the twin.** Then all fields have to share the slower speed `|cos r|`.
+* `two_steps`, `two_steps_no_twin`: two steps with `cos² r = 1/4` in one tick reach two links. **The speed is one,
+  no other wave has the quasi-energy zero, and none comes to `π`**: the half trace is `−1/2` or more.
+
+These walks have an order of steps. A forced hop keeps no bill when links act on it (`E8Transitions.WhichHop.no_bill`),
+so this does not choose the step of matter.
 -/
 
 noncomputable section
@@ -50,5 +56,45 @@ theorem unit_speed_ungaps_twin {r : ℝ} (h : Real.cos r ^ 2 = 1) :
   have h2 : Real.cos (2*r - 0) = 1 := by
     rw [sub_zero, Real.cos_two_mul]; linarith
   rw [h2]; push_cast; ring
+
+/-- **Reach one.** Zero gap at `k = 0` is `a + b = 1`. Unit speed is the ratio of `speed_sq` equal to one. -/
+theorem reach_one {a b k : ℝ} (hk : Real.cos k ≠ 1) (rest : a + b = 1)
+    (speed : (1 - (a + b * Real.cos k)) / (1 - Real.cos k) = 1) :
+    a = 0 ∧ b = 1 ∧ a + b * Real.cos Real.pi = -1 := by
+  have n : 1 - Real.cos k ≠ 0 := sub_ne_zero.mpr (Ne.symm hk)
+  rw [div_eq_one_iff_eq n] at speed
+  have h : a * (1 - Real.cos k) = 0 := by linear_combination -speed - Real.cos k * rest
+  have ha : a = 0 := (mul_eq_zero.mp h).resolve_right n
+  subst ha
+  have hb : b = 1 := by linarith
+  subst hb
+  simp
+
+/-- **Two steps in one tick**, with `cos² r = 1/4`. To second order in `k` this is `2 cos k`, so the speed is one. -/
+theorem two_steps {r : ℝ} (hr : Real.cos r ^ 2 = 1 / 4) (k : ℝ) :
+    (Wp (-r) r k * Wp (-r) r k).trace = ((2 * (Real.cos k + (1 - Real.cos k) ^ 2 / 8) : ℝ) : ℂ) := by
+  have hs : Real.sin r ^ 2 = 3 / 4 := by have := Real.sin_sq_add_cos_sq r; linarith
+  have t : (Wp (-r) r k).trace = ((2 * (1 / 4 * Real.cos k + 3 / 4) : ℝ) : ℂ) := by
+    rw [massless_trace, ← hr, ← hs]; push_cast; ring
+  have d := Wp_det (-r) r k
+  generalize Wp (-r) r k = M at t d ⊢
+  rw [Matrix.trace_fin_two] at t
+  rw [Matrix.det_fin_two] at d
+  rw [Matrix.trace_fin_two, Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two, Fin.sum_univ_two]
+  push_cast at t ⊢
+  linear_combination (M 0 0 + M 1 1 + 2 * (1 / 4 * Complex.cos k + 3 / 4)) * t - 2 * d
+
+theorem two_steps_no_twin (k : ℝ) :
+    -(1 / 2) ≤ Real.cos k + (1 - Real.cos k) ^ 2 / 8 ∧
+      (Real.cos k + (1 - Real.cos k) ^ 2 / 8 = 1 ↔ Real.cos k = 1) := by
+  have l := Real.neg_one_le_cos k
+  have u := Real.cos_le_one k
+  constructor
+  · nlinarith [mul_nonneg (by linarith : 0 ≤ Real.cos k + 1) (by linarith : 0 ≤ Real.cos k + 5)]
+  · constructor
+    · intro h
+      have p : (1 - Real.cos k) * (7 + Real.cos k) = 0 := by linarith
+      rcases mul_eq_zero.mp p with p | p <;> linarith
+    · intro h; rw [h]; norm_num
 
 end E8Action.WalkSpeed

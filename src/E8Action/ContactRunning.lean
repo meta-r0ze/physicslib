@@ -10,8 +10,9 @@ logarithm are inputs. The identities below evaluate that prescription.
 
 **The three kinds of photon exchange.**
 * Within one bilinear (legs `1,2` or `3,4`): the vertex exchange and the two legs' self-energies
-  combine as `Q₁Q₂·(−W) + ½(Q₁² + Q₂²)·W = ½W(Q₁ − Q₂)²` (`ward_combination`). The relative weight is assumed in this combination.
-  `LoopWard.loop_ward` controls a contracted insertion. The
+  combine as `Q₁Q₂·(−W) + ½(Q₁² + Q₂²)·W = ½W(Q₁ − Q₂)²` (`ward_combination`). The relative weight
+  is no input: on one shell, with the kernel `1/k⁴` for both, the vertex has `+1` (`vertex_weight`) and the self-energy `−1`
+  (`LeadingLog.self_energy_weight`), so the vertex is `−W`. `LoopWard.loop_ward` has the same for a contracted insertion. The
   vertex's Dirac factor is the contraction `γ^σγ^μγ_σ = −2γ^μ` (`contraction`).
 * Between bilinears, same orientation (legs `1,3` and `2,4`): the loop momentum gives
   `¼ γ^ργ^σΓ ⊗ γ_ργ_σΓ`, and with `Γ = γ^μ(1−γ⁵)` this is `16 Γ ⊗ Γ`.
@@ -69,6 +70,19 @@ theorem loop_direction_average (μ ν : Fin 4) :
       (∑ k ∈ D4Gauge.roots, ∑ ρ, D4Gauge.vec k ρ * D4Gauge.vec k ρ) * D4Isotropy.δ μ ν := by
   revert μ ν
   decide +kernel
+
+/-- **The logarithm of the vertex.** In the leading logarithm the two propagators of the vertex are `k̸ γ^μ k̸ / k⁴`. The average of the
+directions, `¼` for each (`loop_direction_average`), and the two ends of the photon give `+1` times `γ^μ`. -/
+theorem vertex_weight (μ : Fin 4) :
+    ∑ σ, η σ • (g σ * ((1 / 4 : ℂ) • ∑ a, η a • (g a * g μ * g a)) * g σ) = g μ := by
+  rw [contraction]
+  have h := contraction μ
+  calc _ = (1 / 4 * (-2) : ℂ) • ∑ σ, η σ • (g σ * g μ * g σ) := by
+        rw [Finset.smul_sum]
+        refine Finset.sum_congr rfl fun σ _ => ?_
+        simp only [smul_smul, Matrix.mul_smul, Matrix.smul_mul]
+        congr 1; ring
+    _ = g μ := by rw [h, smul_smul]; norm_num
 
 /-- Vertex plus self-energies within one bilinear: the Ward-identity combination. -/
 theorem ward_combination (Q₁ Q₂ W : ℝ) :

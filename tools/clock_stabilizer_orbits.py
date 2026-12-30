@@ -71,6 +71,22 @@ while remaining:
 for o in sorted(orbits, key=len):
     print("orbit size", len(o), "projection classes", dict(collections.Counter(cls(r) for r in o)))
 
+# Add the reflection in cu itself: the clock reads cu as 0, so this keeps the reading, but it moves the plane.
+silent = [r for r in roots if phase(r) == 0]
+remaining = set(plus); sizes = []
+while remaining:
+    r = remaining.pop(); orb = {r}; stack = [r]
+    while stack:
+        x = stack.pop()
+        for b in silent:
+            y = reflect(x, b)
+            assert phase(y) == 1
+            if y not in orb:
+                orb.add(y); stack.append(y)
+    remaining -= orb
+    sizes.append((len(orb), dict(collections.Counter(cls(q) for q in orb))))
+print("with all", len(silent), "silent roots, orbits of the +1 roots:", sorted(sizes, key=lambda p: p[0]))
+
 # How the two projection classes relate: subtracting the clock-silent root cu.
 cu_t = tuple(int(x) for x in cu)
 A = [r for r in plus if cls(r) == (1, 0)]

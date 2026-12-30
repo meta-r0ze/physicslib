@@ -35,8 +35,8 @@ two orientations of every label. So this index is the label with the orientation
 whole-generation wall swap keeps the label and reverses the orientation, and this encoding reads
 the reversed pair as two different generations; that is what `exchange_not_generation_only`
 records. A single-component crossing at a fixed class changes the two walls' classes by unequal
-amounts, which is neither an `E₈` move nor a single-wall shift (`E8Action.GenerationSector`); physical
-admission of that crossing is not settled here. The counting
+amounts, which is neither an `E₈` move nor a single-wall shift (`E8Action.GenerationSector`); so it is
+no physical transport (`GenerationOrientation.single_crossing_unequal`). The counting
 results here do not depend on it.
 -/
 

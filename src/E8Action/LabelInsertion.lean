@@ -50,7 +50,8 @@ Hamiltonian: the single-wall carrier sits in the on-site chirality-flip slot
 `CompositeSchur.composite_diag`: the two cyclic terms have no diagonal, so the diagonal mass is
 linear in the carrier amplitudes. `CompositeSchur.diag_class_independent`: with a class-independent
 crossing the three masses differ only by their carrier amplitudes. The amplitudes themselves,
-and the size of the generation-off-diagonal cyclic terms, are not settled here.
+and the size of the generation-off-diagonal cyclic terms, are not settled here, and no mass row reads them
+(`ParticleConstants.GenerationDiagonal`: the values come from the Tier Ladder).
 
 What this does not give: the size of the node suppression of the two light generations' masses.
 It also makes their degeneracy structural at this order: they share one node amplitude, so
