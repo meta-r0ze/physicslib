@@ -9,7 +9,7 @@ A pair of quarks with spins alike pays one line for each valid return of its col
 * `bills`: beyond two nucleons apart, the exchange is `63/2` lines more for spins alike and `51/2` more for spin zero. The numbers `5, −3, −3` and `3, −3, −5` are the sums of the exchanges of spin, of colour and of both over the 15 pairs. They are by number (`tools/six_quarks.py`).
 * `offset`: `HadronConstants.SpinFlip` writes the spin price from a zero that is `3/4` of a flip lower for each pair. **This is a difference between wholes with the same number of pairs, and no price.** Six quarks have 15 pairs and two nucleons 6, so there it would be a credit that nothing pays.
 
-**Premises.** The price of a flip (SCOPE, "Pair flip pricing"), and that the 15 pairs pay each for itself.
+**Premises.** The price of a flip (SCOPE, "Pair flip pricing"), and that the 15 pairs add up. They do if the exchange of a pair is a term of the total (`HadronAction.SpinRate.rate_adds`).
 -/
 
 namespace HadronTransfer.Contact

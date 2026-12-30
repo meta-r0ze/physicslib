@@ -22,6 +22,7 @@ import HadronAction.NucleonSpin
 import HadronAction.BaryonTick
 import HadronAction.PairExchange
 import HadronAction.ExchangePhase
+import HadronAction.SpinRate
 
 /-! # HadronAction
 

@@ -4,6 +4,7 @@ import HadronTransfer.OverlapSlots
 import HadronTransfer.OnePlace
 import HadronTransfer.SlotOverlap
 import HadronTransfer.OneWhole
+import HadronTransfer.SpinFloor
 
 /-! # HadronTransfer
 

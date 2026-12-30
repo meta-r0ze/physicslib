@@ -11,7 +11,7 @@ import HadronConstants.CompositeMasses
 
 `repels_from_two`: the sign stays the same if a pair that is symmetric in colour has two returns or more. By the rule it has six.
 
-**Premises.** Those of `Contact`. Each carrier hops by itself. The six are in one common orbit. The exchange is paid on top of the hold, and what one record saves is at most the row of a nucleon.
+**Premises.** Those of `Contact`. Each carrier hops by itself. The six are in one common orbit. For `repels`, the exchange is paid on top of the hold, and what one record saves is at most the row of a nucleon. `HadronTransfer.SpinFloor.included` has the same sign with the exchange inside the rows.
 -/
 
 namespace HadronTransfer.OneWhole

@@ -43,7 +43,9 @@ An isotropic second moment gives the axial average since the factors are quadrat
 | How many colourless states are there? | `50`. The two that hold a part of two nucleons occur once each (by number) | `tools/six_quarks.py` |
 | Is it two nucleons, or one record of six quarks? | **One record.** No place and no label says which three is a nucleon, and any three are colourless with the weight `1/5`. Apart, the place says it (proved, given that a record with colour does not persist) | `OneWhole.share`, `by_place` |
 | What does the spin exchange cost beyond two nucleons apart? | `63/2` lines for spins alike and `51/2` for spin zero (proved given "Pair flip pricing" for each of the 15 pairs) | `Contact.returns`, `bills` |
-| Do two nucleons keep apart? | **Yes, in both channels**, even if the one record saves the whole row of a nucleon (`1839` against `3442` and more). Proved given that the exchange is paid on top of the hold. That is open for one nucleon also | `OneWhole.repels`, `repels_from_two` |
+| Do two nucleons keep apart? | **Yes, in both channels, whoever pays the exchange.** If it is in the row of each nucleon, the six cost more than the two rows, with `7` lines to spare for credits. If it is on top, they cost more even if the row of a neutron is saved (proved given the price of a flip, and that the pairs add up) | `SpinFloor.included`, `additional`; `OneWhole.repels` |
+| Do pairs that share a quark add up? | Yes, if the exchange of a pair is a term of the total of the pulse. The state of the six is an own state of each of the sums (by number) | `HadronAction.SpinRate.rate_adds`, `tools/six_quarks.py` |
+| Which zero of the spin price is right? | A pair with spin zero pays nothing. The signed form gives the pion a price below zero, so it is only for differences between wholes with the same pairs | `SpinFloor.pion`, `Contact.offset` |
 | What is the cover of the one record? | It closes, one u quark has no rest slot, and the cover has two returns in place of four | `JointCover.merged`, `apart` |
 
 ## What is elsewhere
