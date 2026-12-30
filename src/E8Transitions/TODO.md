@@ -9,6 +9,8 @@ The chain of the [README](README.md) is complete. These items make it sharper, a
 1. **The bound pair on the registers.** For matter it is there (`FieldOfOne.charges_held`), with no premise on the field. Read the entangled whole as in `JointRest.view`, since `PersistenceMechanics.Execution.CompositeExecution` holds one state for each part.
 2. **What the third power adds up to.** The coupling of the links is in the world of light and pairs that move (`LinkPair.links_make_pairs`), up to the third power of one unit (`SecondOrder.renamed`). Bound what is left over, over many ticks. Light of long waves around a charge has no least bill, so the new names fail there and need a treatment of their own. The coupling is worked out along one axis and with no momentum in all; `LinkPair.coupling_is` in all directions is open.
 
+3. **How fast does a free charge lose light?** `Emission.fast_sheds` says when it has enough, and `recoil` has the amplitude. Put both in `OpenOrClosed` and `HowFast` for the rate. Then the fast electrons that are seen to last give the least number of hops in an update (`ρ`, see the [overview](OVERVIEW.md)). Also in directions off the axes.
+
 ## A site with a load
 
 `LoadedSite` has what is known. These wait for one thing: an operation of the machine that a load changes. Take them up after the links ([E8Action](../E8Action/TODO.md)).

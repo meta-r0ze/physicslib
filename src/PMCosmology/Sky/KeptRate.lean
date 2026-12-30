@@ -10,7 +10,7 @@ import E8Transitions.OpenRoom
 * `rate_ratio`: an event that changes the sum of the weights from `M` to `M'` at each place changes the rate to `H' = H · M / M'`.
 * `same_kinds`: so if the kinds of the records at each place are the same after, or only move between places, the rate is kept.
 * `parts_slow`: a record that goes over into two of less phase has **more** weight after, so the parts go slower. `no_push`: so no event that keeps the phase and splits a record speeds the sky up. `slow_bound`: the loss is at most the factor `1 + m/4`, for any number of parts.
-* `push_bound`: the way back, light records that join to a heavy one, speeds up by the same factor at most. 
+* `push_bound`: the way back, light records that join to a heavy one, speeds up by the same factor at most.
 
 For a small rest phase the factor is one. **So a sky of records with small rest phases does not speed up and does not slow by such events.**
 

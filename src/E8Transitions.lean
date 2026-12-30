@@ -52,6 +52,7 @@ import E8Transitions.LoadedSite
 import E8Transitions.TwoStrengths
 import E8Transitions.SecondOrder
 import E8Transitions.LinkPair
+import E8Transitions.Emission
 import E8Transitions.MovingLights
 import E8Transitions.HeavyLight
 import E8Transitions.InSpace
