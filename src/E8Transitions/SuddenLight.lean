@@ -16,7 +16,7 @@ One wave of light has the units `0, 1, 2, …`, each with the bill `ω`. A charg
 
 **4. How much for each direction** (`directions`). A charge with the speed `β` pulls on the waves across its way, and a wave that goes along with it is pulled for longer. Over all directions and both ways to swing, the mean number between `ω` and `ω + dω` is `(2α/π)(artanh β/β − 1) dω/ω` (`units`).
 
-**Put in.** The size of the pull of a moving charge on a light wave, `e v·ε/√(2ω)`, with `e² = 4πα`. The speed of the charge does not change when light goes off.
+**Put in.** The size of the pull of a moving charge on a light wave, `e v·ε/√(2ω)`. `UnitPull` has it from the bill of a link, with `e²` the price of a unit, and `Current.velocity` has the speed. That `e² = 4πα` is a calibration. The speed of the charge does not change when light goes off.
 
 **Limits.** This holds for waves with a bill far below that of the charge. For short waves the charge recoils.
 -/

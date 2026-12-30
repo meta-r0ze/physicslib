@@ -3,6 +3,7 @@
 
 The measure is the number of rows under "Named premises" in SCOPE.md, set against the number at the end of the
 last session (`gov_mark.txt`: commit and number). It is due if the number has gone up by LIMIT or more.
+The areas in PARKED are not worked on now. Their rows are counted apart and do not make a session due.
 
     python3 tools/gov.py            the number, and the rows that came in since the mark
     python3 tools/gov.py --mark     set the mark to what is committed now. Do this at the end of a session.
@@ -14,6 +15,7 @@ import subprocess, sys
 from pathlib import Path
 
 LIMIT = 30
+PARKED = ("Atoms", "Cosmology")
 ROOT = Path(__file__).resolve().parent.parent
 MARK = Path(__file__).with_name("gov_mark.txt")
 
@@ -33,6 +35,10 @@ def rows(text):
     return out
 
 
+def active(text):
+    return [r for r in rows(text) if r[0] not in PARKED]
+
+
 def git(*a):
     return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout
 
@@ -40,14 +46,16 @@ def git(*a):
 def main():
     if "--mark" in sys.argv:
         head = git("rev-parse", "--short=8", "HEAD").strip()
-        n = len(rows(git("show", "HEAD:SCOPE.md")))
+        n = len(active(git("show", "HEAD:SCOPE.md")))
         MARK.write_text(f"{head} {n}\n")
         print(f"mark: {n} named premises at {head}")
         return
     commit, was = MARK.read_text().split()
-    now, was = rows((ROOT / "SCOPE.md").read_text()), int(was)
+    text, was = (ROOT / "SCOPE.md").read_text(), int(was)
+    now = active(text)
     up = len(now) - was
     print(f"Named premises: {len(now)}. At the last gov session ({commit}): {was}. Change: {up:+d}, limit {LIMIT}.")
+    print("Parked:", ", ".join(f"{a} {sum(p == a for p, _ in rows(text))}" for a in PARKED))
     print("A GOV SESSION IS DUE." if up >= LIMIT else "No gov session needed.")
     if "--short" in sys.argv:
         return

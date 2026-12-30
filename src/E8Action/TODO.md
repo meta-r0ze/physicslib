@@ -37,7 +37,7 @@
 ## QED matching
 
 - **The exchange of two carriers.** The minus sign follows if an operation is fixed by what it does to one carrier (`SameOperation.minus`, `RootMeet.bank_sign`). Open:
-  * **Which operation do two carriers in one bank have?** One root event for the bank, or one for each carrier. Both hold records (`WholeBank.common`), so persistence alone does not say. See who pays: if each carrier has its own bill and its own upkeep, one event can not serve both. Set the generator `1 − R⊗R` against `(1−R)⊗1 + 1⊗(1−R)` in the billing of `PersistenceMechanics`.
+  * **Does a carrier keep its own part toward a slot that another one also goes to?** This is all that is left for the sign (`BankBill.infinitesimal`). The machine also has one event for the whole bank, which never tries either part (`WholeBank`, `BankRepair`). Persistence and the count of repairs do not decide.
   * **A phase of the way.** No register holds the sign, and the law of Gauss gives none (`ExchangeLinks`). A hop to one side has a spin factor that squares to zero (`E8Transitions.RootHop.link_square`), so a product of such hops is no full turn. Left is a phase of the whole pulse with two carriers. Compare only ways that end with the same links and spins.
   * Which slots of two sites are in one bank. For the vector carriers `MeetingSites.propagate` has the way from site to site.
 - The sign of a loop. `CarrierStatistics.loop_sign` has it for two carriers. Do it for the filled lower waves in a field.

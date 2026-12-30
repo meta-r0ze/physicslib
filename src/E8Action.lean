@@ -370,6 +370,9 @@ import E8Action.Statistics.RootMeet
 import E8Action.Statistics.MeetingSites
 import E8Action.Statistics.SameOperation
 import E8Action.Statistics.WholeBank
+import E8Action.Statistics.BankRepair
+import E8Action.Statistics.BankBill
+import E8Action.Link.BillSign
 import E8Action.Statistics.ExchangeLinks
 
 import E8Action.ClockAlignment

@@ -63,6 +63,7 @@ import E8Transitions.OpenOrClosed
 import E8Transitions.HowFast
 import E8Transitions.PulledWave
 import E8Transitions.SuddenLight
+import E8Transitions.UnitPull
 import E8Transitions.Brightest
 import E8Transitions.RareBright
 import E8Transitions.Filling

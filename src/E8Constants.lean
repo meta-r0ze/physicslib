@@ -36,9 +36,6 @@ import E8Constants.LinkMass
 import E8Constants.WeakPair
 import E8Constants.LinkCustodial
 import E8Constants.InterfaceCorrection
-import E8Constants.InterfaceWeightWindow
-import E8Constants.InterfaceGeometry
-import E8Constants.InterfaceResponseLaw
 import E8Constants.WMassTest
 import E8Constants.StrongLedgerTest
 import E8Constants.RealUpdate

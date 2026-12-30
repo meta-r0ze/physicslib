@@ -21,7 +21,7 @@ The electron is not there at first, and then it moves. A charge that starts to m
 | The recoil of the electron | `+0.04 %` |
 | The other terms of the electron | `−0.89 %` |
 
-**Put in.** The size of the pull on light (`SuddenLight`). The proton stands, so it gives no light. The speed of the electron does not change when light goes off, and its bill and that of the light just add. Light that the electron gives can not make a pair.
+**Put in.** The size of the pull on light (`E8Transitions.UnitPull`), with `e² = 4πα`. The proton stands, so it gives no light. The speed of the electron does not change when light goes off, and its bill and that of the light just add. Light that the electron gives can not make a pair.
 
 **Limits.** `Λ` is not derived. A wave with a bill near that of the electron makes it recoil, and this is not here. `shed_between` has any number of waves, and the sum over all of them is taken to first order only. So the light does not give the outer correction, and no certified value changes.
 -/
