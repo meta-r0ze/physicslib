@@ -72,8 +72,8 @@ theorem consequence_holds : ∀ p : Postulate, Consequence p := by
   · intro S h; exact (Derived.boundary_sphere h).2
 
 /-- **The reading: `Geometric` satisfies PM's requirements.** A substrate whose cost levels are
-finite (`Geometric.finite`) and whose update is a bijection (Conservation, `never_merge_iff_bijective`;
-Causality) is a `PMRequirements` instance on `ℤⁿ`. So `Geometric` *is* the lattice reading of the
+finite (`Geometric.finite`) and whose update is a bijection (Conservation and
+Causality, `PMRequirements.bijective`) is a `PMRequirements` instance on `ℤⁿ`. So `Geometric` *is* the lattice reading of the
 three requirements, not an independent assumption. -/
 def geometric_reading {s : Substrate} (h : Geometric s)
     (step : (Fin s.n → ℤ) → (Fin s.n → ℤ)) (hstep : Function.Bijective step) :

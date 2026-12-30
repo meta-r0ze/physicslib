@@ -7,8 +7,7 @@ import E8Constants.GaugeGroupFactor
 # The typed repair lengths from the gauge factors
 
 `TypedRepairWork.common_repair_cannot_match`: one common repair length for every carrier type
-cannot give E8's mixing `clockRatio`. `target_budget_unique`: the least-cost typed repair that
-does give it is unique, `(Q, u, d, L, e) = (2, 1, 1, 1, 1)` (`weakWitness`, cost `21`).
+cannot give E8's mixing `clockRatio`. The lengths `(Q, u, d, L, e) = (2, 1, 1, 1, 1)` (`weakWitness`) do.
 
 **Rule.** A gauge-active carrier needs one repair event per non-abelian factor it is charged under,
 and at least one. A sterile carrier (`ν`, no gauge charge) raises no flag and needs none.

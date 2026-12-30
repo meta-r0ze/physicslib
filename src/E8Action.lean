@@ -38,7 +38,6 @@ import E8Action.SingletJunction
 import E8Action.ConcreteFermion
 import E8Action.ConcreteSpectrum
 import E8Action.SignedSpectrum
-import E8Action.EnergyCounts
 import E8Action.LocalUnitary
 import E8Action.SplitUpdate
 import E8Action.WallCoin
@@ -149,13 +148,9 @@ import E8Action.LabelInsertion
 import E8Action.InterWallDiagonal
 import E8Action.RelativisticPhase
 import E8Action.WallSpectrumLink
-import E8Action.WallLatticeSpectrum
 import E8Action.FlavorWallReduction
 import E8Action.FlavorEvolution
 import E8Action.WallRanks
-import E8Action.WallEnergy
-import E8Action.WallImpedanceModel
-import E8Action.WallImpedanceChoice
 import E8Action.VATrace
 import E8Action.FiniteRestorationBridge
 import E8Action.DifferentialRestoration

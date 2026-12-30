@@ -182,8 +182,8 @@ theorem clock_forbids_21 {X : Type*} (clock : X → ZMod 43) (step : X → X)
    compute responses to supplied phases. They select
    no phase; unconstrained positive phase-repair pricing prefers zero flag.
 4. Nested Rule 3: a complex, frequency-dependent crossing impedance with an
-   identified reference load. `ImpedanceMatching.reflection`, `MassInterfaceCavity`
-   and `WallImpedanceModel` are real. They provide sign phases only. A reactive
+   identified reference load. `ImpedanceMatching.reflection` and
+   `MassInterfaceCavity` are real. They provide sign phases only. A reactive
    node response is not hidden in these budget or Schur-factorization laws.
 5. Clock/Protocol: a selected carrier program, rate, duration and mode.
    `RootTransferPhase`, `OddCarrierPhase` and `CompletedCarrierPhase`
