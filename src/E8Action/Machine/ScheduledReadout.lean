@@ -37,7 +37,7 @@ def rebase (mask : Fin E8Substrate.E8Values.Delta → Bool) : Equiv.Perm State w
 @[simp] theorem rebase_twice (mask : Fin E8Substrate.E8Values.Delta → Bool) (s : State) : rebase mask (rebase mask s) = s :=
   (rebase mask).left_inv s
 
-def clock : Equiv.Perm State := Equiv.prodCongr (Equiv.refl _) (finRotate E8Substrate.E8Values.Delta)
+def clock : Equiv.Perm State := CarrierReferenceCycle.prodClock Memory
 def tick (mask : Fin E8Substrate.E8Values.Delta → Bool) : Equiv.Perm State := (rebase mask).trans (clock.trans (rebase mask))
 def readCycle : Equiv.Perm State := tick CarrierReferenceCycle.excursionMask
 def prepared (x y : Lattice) : State := ((x,y,false),0)
@@ -69,26 +69,18 @@ theorem norms_preserved (mask : Fin E8Substrate.E8Values.Delta → Bool) (s : St
   exact ⟨rfl,rfl⟩
 
 theorem encoded_step (mask : Fin E8Substrate.E8Values.Delta → Bool) (m : Memory) (t : Fin E8Substrate.E8Values.Delta) :
-    tick mask (rebase mask (m,t)) = rebase mask (m,finRotate E8Substrate.E8Values.Delta t) := by
-  change rebase mask (clock (rebase mask (rebase mask (m,t)))) = _
-  rw [rebase_twice]
-  rfl
+    tick mask (rebase mask (m,t)) = rebase mask (m,finRotate E8Substrate.E8Values.Delta t) :=
+  CarrierReferenceCycle.encoded_step_of (rebase mask) clock (rebase_twice mask) (fun _ _ => rfl) m t
 
 theorem iterate_encoded (mask : Fin E8Substrate.E8Values.Delta → Bool) (m : Memory) (t : Fin E8Substrate.E8Values.Delta) (n : ℕ) :
-    (tick mask)^[n] (rebase mask (m,t)) = rebase mask (m,(finRotate E8Substrate.E8Values.Delta)^[n] t) := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    rw [Function.iterate_succ_apply', ih, encoded_step, Function.iterate_succ_apply']
+    (tick mask)^[n] (rebase mask (m,t)) = rebase mask (m,(finRotate E8Substrate.E8Values.Delta)^[n] t) :=
+  CarrierReferenceCycle.iterate_encoded_of (tick mask) (rebase mask) (encoded_step mask) m t n
 
-theorem cycle_closes (mask : Fin E8Substrate.E8Values.Delta → Bool) (s : State) : (tick mask)^[E8Substrate.E8Values.Delta] s = s := by
-  obtain ⟨u, hu⟩ := (rebase mask).surjective s
-  rw [← hu, iterate_encoded, CarrierReferenceCycle.clock_closes]
+theorem cycle_closes (mask : Fin E8Substrate.E8Values.Delta → Bool) (s : State) : (tick mask)^[E8Substrate.E8Values.Delta] s = s :=
+  CarrierReferenceCycle.cycle_closes_of (tick mask) (rebase mask) (encoded_step mask) s
 
-theorem cycles_repeat (mask : Fin E8Substrate.E8Values.Delta → Bool) (s : State) (n : ℕ) : (tick mask)^[E8Substrate.E8Values.Delta*n] s = s := by
-  have hc : (tick mask)^[E8Substrate.E8Values.Delta] = id := funext (cycle_closes mask)
-  rw [Function.iterate_mul, hc]
-  simp
+theorem cycles_repeat (mask : Fin E8Substrate.E8Values.Delta → Bool) (s : State) (n : ℕ) : (tick mask)^[E8Substrate.E8Values.Delta*n] s = s :=
+  CarrierReferenceCycle.cycles_repeat_of (tick mask) (rebase mask) (encoded_step mask) s n
 
 theorem read_after_one (x y : Lattice) :
     readCycle (prepared x y) = ((x,y,MatchedLatticeProbe.outcome y x),1) := by

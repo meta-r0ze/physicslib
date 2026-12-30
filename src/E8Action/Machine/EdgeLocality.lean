@@ -1,10 +1,10 @@
-import E8Action.Machine.RootWordControls
+import E8Action.Machine.FiniteRootWordControls
 
 /-!
 # An edge's link depends only on the controls along that edge
 
 To realize a general substrate configuration (every edge with its own root word) by one set of
-controls, the per-edge controls of `RootWordControls` must be put together without disturbing
+controls, the per-edge controls of `FiniteRootWordControls` must be put together without disturbing
 each other. This module proves the principle that makes that possible.
 
 * `transport_local`: two transports whose generators agree on `[0, s]` agree at `s`. This is the
@@ -15,10 +15,10 @@ each other. This module proves the principle that makes that possible.
 * `packetA_add`: the generator is additive in the controls.
 * `edge_add_vanishing`: adding controls that vanish on an edge's segment does not change that
   edge's link.
-* `root_word_add_vanishing`: so the root word of `RootWordControls.root_word_link` survives any
+* `root_word_add_vanishing`: so the root word of `FiniteRootWordControls.word_link` survives any
   added controls that vanish on its edge.
 
-`ConfigurationControls` uses this to realize every edge of a finite configuration at once.
+`FiniteConfigurationControls` uses this to realize every edge of a finite configuration at once.
 -/
 
 noncomputable section
@@ -79,14 +79,12 @@ theorem edge_add_vanishing (c : Fin 3) {w z : Controls} (r : Realization c (w + 
     rw [h0, add_zero]
 
 /-- **The root word survives added controls that vanish on its edge.** -/
-theorem root_word_add_vanishing (c : Fin 3) (f : V →L[ℝ] ℝ) (b : ℝ) (a : Fin 4 → ℝ)
-    {z : Controls} (r : Realization c (RootWordControls.stagger f b a + z))
+theorem root_word_add_vanishing {n : ℕ} (c : Fin 3) (f : V →L[ℝ] ℝ) (b : ℝ) (roots : Fin n → Fin 4) (a : Fin n → ℝ)
+    {z : Controls} (r : Realization c (FiniteRootWordControls.controls f b roots a + z))
     (y v : V) (hv : f v = 1) (hy : f y = b)
     (hz : ∀ t ∈ Icc (0 : ℝ) 1, ∀ j, z j (y + t • v) v = 0) :
-    r.packet y v 1 = NormedSpace.exp (RootWordControls.R c a 0) *
-      (NormedSpace.exp (RootWordControls.R c a 1) *
-        (NormedSpace.exp (RootWordControls.R c a 2) * NormedSpace.exp (RootWordControls.R c a 3))) := by
-  rw [edge_add_vanishing c r (realized c _ (RootWordControls.stagger_c2 f b a)) y v hz]
-  exact RootWordControls.root_word_link c f b a _ y v hv hy
+    r.packet y v 1 = FiniteRootWordControls.word c roots a := by
+  rw [edge_add_vanishing c r (realized c _ (FiniteRootWordControls.controls_c2 f b roots a)) y v hz]
+  exact FiniteRootWordControls.word_link c f b roots a _ y v hv hy
 
 end E8Action.EdgeLocality

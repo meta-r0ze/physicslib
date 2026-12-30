@@ -29,7 +29,7 @@ def controlled (fire : Fin E8Substrate.E8Values.Delta → Bool) : Equiv.Perm Sta
 @[simp] theorem controlled_twice (fire : Fin E8Substrate.E8Values.Delta → Bool) (s : State) :
     controlled fire (controlled fire s) = s := (controlled fire).left_inv s
 
-def clock : Equiv.Perm State := Equiv.prodCongr (Equiv.refl _) (finRotate E8Substrate.E8Values.Delta)
+def clock : Equiv.Perm State := CarrierReferenceCycle.prodClock Lattice
 def fire (mask : Fin E8Substrate.E8Values.Delta → Bool) (t : Fin E8Substrate.E8Values.Delta) : Bool := decide (mask (finRotate E8Substrate.E8Values.Delta t) ≠ mask t)
 def update (mask : Fin E8Substrate.E8Values.Delta → Bool) : Equiv.Perm State := (controlled (fire mask)).trans clock
 
@@ -57,20 +57,15 @@ theorem update_conjugate (mask : Fin E8Substrate.E8Values.Delta → Bool) :
 theorem encoded_step (mask : Fin E8Substrate.E8Values.Delta → Bool) (z : Lattice) (t : Fin E8Substrate.E8Values.Delta) :
     update mask (controlled mask (z,t)) = controlled mask (z,finRotate E8Substrate.E8Values.Delta t) := by
   rw [update_conjugate]
-  change controlled mask (clock (controlled mask (controlled mask (z,t)))) = _
-  rw [controlled_twice]
-  rfl
+  exact CarrierReferenceCycle.encoded_step_of (controlled mask) clock
+    (fun s => controlled_twice mask s) (fun _ _ => rfl) z t
 
 theorem iterate_encoded (mask : Fin E8Substrate.E8Values.Delta → Bool) (z : Lattice) (t : Fin E8Substrate.E8Values.Delta) (n : ℕ) :
-    (update mask)^[n] (controlled mask (z,t)) = controlled mask (z,(finRotate E8Substrate.E8Values.Delta)^[n] t) := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    rw [Function.iterate_succ_apply', ih, encoded_step, Function.iterate_succ_apply']
+    (update mask)^[n] (controlled mask (z,t)) = controlled mask (z,(finRotate E8Substrate.E8Values.Delta)^[n] t) :=
+  CarrierReferenceCycle.iterate_encoded_of (update mask) (controlled mask) (encoded_step mask) z t n
 
-theorem cycle_closes (mask : Fin E8Substrate.E8Values.Delta → Bool) (s : State) : (update mask)^[E8Substrate.E8Values.Delta] s = s := by
-  obtain ⟨u, hu⟩ := (controlled mask).surjective s
-  rw [← hu, iterate_encoded, CarrierReferenceCycle.clock_closes]
+theorem cycle_closes (mask : Fin E8Substrate.E8Values.Delta → Bool) (s : State) : (update mask)^[E8Substrate.E8Values.Delta] s = s :=
+  CarrierReferenceCycle.cycle_closes_of (update mask) (controlled mask) (encoded_step mask) s
 
 /-- The same phase control commutes with the existing D4-to-E8 embedding
 calculation; no new root or coefficient is selected by the clock. -/

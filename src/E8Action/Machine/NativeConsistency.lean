@@ -25,7 +25,7 @@ C² connection. This module joins them.
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 namespace E8Action.NativeConsistency
-open Matrix NativeCoherentLinks NativePacketUpdate D4EdgeSeparation ConfigurationControls Set
+open Matrix NativeCoherentLinks NativePacketUpdate D4EdgeSeparation FiniteConfigurationControls Set
 open scoped Matrix.Norms.L2Operator
 
 /-- **Compactly supported controls give a compactly supported generator.** -/
@@ -51,10 +51,11 @@ theorem native_premises (c : Fin 3) (w : Controls) (hw : ∀ j, ContDiff ℝ 2 (
 /-- **The configuration's controls can be taken with compact support.** -/
 theorem d4_configuration_compact {ι : Type*} [Fintype ι] (c : Fin 3) (Y : ι → Fin 4 → ℤ)
     (hY : ∀ e, Even (∑ i, Y e i)) (r : ι → AxisHop.Tri) (hr : ∀ e, AxisHop.IsRoot (r e))
-    (a : ι → Fin 4 → ℝ) (hdist : ∀ e e', e ≠ e' → ¬ sameSeg (Y e) (r e) (Y e') (r e')) :
+    (n : ι → ℕ) (roots : ∀ e, Fin (n e) → Fin 4) (a : ∀ e, Fin (n e) → ℝ)
+    (hdist : ∀ e e', e ≠ e' → ¬ sameSeg (Y e) (r e) (Y e') (r e')) :
     ∃ w : Controls, (∀ j, ContDiff ℝ 2 (w j)) ∧ (∀ j, HasCompactSupport (w j)) ∧
-      ∀ (R : Realization c w) (e : ι), R.packet (pt (Y e)) (dir (r e)) 1 = word c (a e) := by
-  obtain ⟨w, hw, hlink⟩ := d4_configuration_realized c Y hY r hr a hdist
+      ∀ (R : Realization c w) (e : ι), R.packet (pt (Y e)) (dir (r e)) 1 = FiniteRootWordControls.word c (roots e) (a e) := by
+  obtain ⟨w, hw, hlink⟩ := d4_configuration_realized c Y hY r hr n roots a hdist
   let S : Set V := ⋃ e, (fun t : ℝ => pt (Y e) + t • dir (r e)) '' Icc 0 1
   have hS : IsCompact S := isCompact_iUnion fun e => isCompact_Icc.image (by fun_prop)
   obtain ⟨R0, hR0⟩ := isBounded_iff_forall_norm_le.1 hS.isBounded
@@ -79,14 +80,15 @@ distinct `D₄` edges, each with its own root word, is realized by native packet
 cubically consistent with a `C^{1,1}` connection at every point. -/
 theorem d4_configuration_consistent {ι : Type*} [Fintype ι] (c : Fin 3) (Y : ι → Fin 4 → ℤ)
     (hY : ∀ e, Even (∑ i, Y e i)) (r : ι → AxisHop.Tri) (hr : ∀ e, AxisHop.IsRoot (r e))
-    (a : ι → Fin 4 → ℝ) (hdist : ∀ e e', e ≠ e' → ¬ sameSeg (Y e) (r e) (Y e') (r e')) :
+    (n : ι → ℕ) (roots : ∀ e, Fin (n e) → Fin 4) (a : ∀ e, Fin (n e) → ℝ)
+    (hdist : ∀ e e', e ≠ e' → ¬ sameSeg (Y e) (r e) (Y e') (r e')) :
     ∃ w : Controls, (∀ j, ContDiff ℝ 2 (w j)) ∧
-      (∀ (R : Realization c w) (e : ι), R.packet (pt (Y e)) (dir (r e)) 1 = word c (a e)) ∧
+      (∀ (R : Realization c w) (e : ι), R.packet (pt (Y e)) (dir (r e)) 1 = FiniteRootWordControls.word c (roots e) (a e)) ∧
       ∀ R : Realization c w, ∃ L K : ℝ, 0 ≤ L ∧ 0 ≤ K ∧
         (∀ y, HasFDerivAt (packetA c w) (fderiv ℝ (packetA c w) y) y) ∧
         (∀ x y, ‖fderiv ℝ (packetA c w) y - fderiv ℝ (packetA c w) x‖ ≤ L * ‖y - x‖) ∧
         ∀ x, LinkConsistency.CubicConsistent R.packet (packetA c w) x K := by
-  obtain ⟨w, hw, hwc, hlink⟩ := d4_configuration_compact c Y hY r hr a hdist
+  obtain ⟨w, hw, hwc, hlink⟩ := d4_configuration_compact c Y hY r hr n roots a hdist
   exact ⟨w, hw, hlink, fun R => native_premises c w hw hwc R⟩
 
 end E8Action.NativeConsistency

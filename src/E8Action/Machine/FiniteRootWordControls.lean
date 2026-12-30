@@ -1,4 +1,4 @@
-import E8Action.Machine.D4EdgeSeparation
+import E8Action.Machine.ProfileControls
 
 /-!
 # Smooth controls for arbitrary finite ordered root programs
@@ -22,6 +22,15 @@ open scoped Matrix.Norms.L2Operator
 local notation "M" => Matrix (Fin 4) (Fin 4) ℂ
 local notation "st" => Real.smoothTransition
 
+/-- The smooth transition is flat outside `(0, 1)`. -/
+theorem deriv_transition_zero_of_nonpos {t : ℝ} (h : t ≤ 0) : deriv st t = 0 :=
+  IsLocalMin.deriv_eq_zero (Filter.Eventually.of_forall fun x => by
+    rw [Real.smoothTransition.zero_of_nonpos h]; exact Real.smoothTransition.nonneg x)
+
+theorem deriv_transition_zero_of_one_le {t : ℝ} (h : 1 ≤ t) : deriv st t = 0 :=
+  IsLocalMax.deriv_eq_zero (Filter.Eventually.of_forall fun x => by
+    rw [Real.smoothTransition.one_of_one_le h]; exact Real.smoothTransition.le_one x)
+
 /-- Slot i of n, staggered inside the same middle half for every finite length. -/
 def G {n : ℕ} (i : Fin n) (t : ℝ) := st (2*(n : ℝ)*t - ((n : ℝ)/2 + (i.val : ℝ)))
 def g {n : ℕ} (i : Fin n) (t : ℝ) :=
@@ -41,9 +50,9 @@ lemma rate_ne {n : ℕ} {i : Fin n} {t : ℝ} (h : g i t ≠ 0) :
   unfold g at h
   constructor
   · by_contra hn
-    exact h (by rw [RootWordControls.deriv_transition_zero_of_nonpos (not_lt.1 hn), mul_zero])
+    exact h (by rw [deriv_transition_zero_of_nonpos (not_lt.1 hn), mul_zero])
   · by_contra hn
-    exact h (by rw [RootWordControls.deriv_transition_zero_of_one_le (not_lt.1 hn), mul_zero])
+    exact h (by rw [deriv_transition_zero_of_one_le (not_lt.1 hn), mul_zero])
 
 lemma rate_outside {n : ℕ} (i : Fin n) {t : ℝ} (ht : t ≤ 1/4 ∨ 3/4 ≤ t) : g i t = 0 := by
   by_contra h
@@ -92,6 +101,15 @@ lemma later_idle {n : ℕ} (c : Fin 3) (roots : Fin n → Fin 4) (a : Fin n → 
   unfold E G
   rw [Real.smoothTransition.zero_of_nonpos (by linarith), zero_smul, NormedSpace.exp_zero]
 
+/-- **Ordered product rule.** If `B` commutes with `U` at `s`, `T · U` solves the transport ODE
+with generator `B + C`. -/
+theorem stagger_mul {T U : ℝ → M} {B C : M} {s : ℝ}
+    (hT : HasDerivAt T (T s * B) s) (hU : HasDerivAt U (U s * C) s) (hc : B * U s = U s * B) :
+    HasDerivAt (fun t => T t * U t) ((T s * U s) * (B + C)) s := by
+  have h := hT.mul hU
+  convert h using 1
+  simp only [mul_add, mul_assoc, hc]
+
 /-- Product differentiation only needs an active generator to commute with
 later factors at that point; completed earlier factors need not commute. -/
 lemma ordered_derivative {n : ℕ} (F : Fin n → ℝ → M) (B : Fin n → M) (t : ℝ)
@@ -110,7 +128,7 @@ lemma ordered_derivative {n : ℕ} (F : Fin n → ℝ → M) (B : Fin n → M) (
       obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hA
       exact hc 0 i.succ (Fin.succ_pos i)
     simpa only [List.ofFn_succ, List.prod_cons, Fin.sum_univ_succ] using
-      RootWordControls.stagger_mul (hd 0) ht hcomm.eq
+      stagger_mul (hd 0) ht hcomm.eq
 
 lemma product_derivative {n : ℕ} (c : Fin 3) (roots : Fin n → Fin 4) (a : Fin n → ℝ) (t : ℝ) :
     HasDerivAt (product c roots a)
@@ -179,24 +197,6 @@ theorem word_link {n : ℕ} (c : Fin 3) (f : V →L[ℝ] ℝ) (b : ℝ)
     (fun t => product_derivative c roots a t) hU (r.packet_unitary y v) 1
   rw [← h]
   simp only [product, E_one, word]
-
-/-- Agreement with the original four-root slot profiles. -/
-lemma four_profile (i : Fin 4) (t : ℝ) : G i t = RootWordControls.G i t := by
-  norm_num [G, RootWordControls.G]
-
-lemma four_rate (i : Fin 4) (t : ℝ) : g i t = RootWordControls.g i t := by
-  norm_num [g, RootWordControls.g]
-
-/-- The previous single pass is a special case, in the same multiplication order. -/
-lemma single_pass_word (c : Fin 3) (a : Fin 4 → ℝ) : word c id a =
-    NormedSpace.exp (RootWordControls.R c a 0) * (NormedSpace.exp (RootWordControls.R c a 1) *
-      (NormedSpace.exp (RootWordControls.R c a 2) * NormedSpace.exp (RootWordControls.R c a 3))) := by
-  simp [word, R, RootWordControls.R, List.ofFn_succ]
-
-lemma single_pass_controls (f : V →L[ℝ] ℝ) (b : ℝ) (a : Fin 4 → ℝ) :
-    controls f b id a = RootWordControls.stagger f b a := by
-  funext j x
-  simp [controls, RootWordControls.stagger, four_rate]
 
 /-- A list interface preserves every supplied occurrence and its position. -/
 def listWord (c : Fin 3) (program : List (Fin 4 × ℝ)) : M :=

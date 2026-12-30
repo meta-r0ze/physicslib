@@ -1,10 +1,10 @@
-import E8Action.Machine.ConfigurationControls
+import E8Action.Machine.FiniteConfigurationControls
 import E8Action.Machine.SliceHop
 
 /-!
 # Distinct `D₄` edges are separated
 
-`ConfigurationControls.configuration_realized` needs each edge's middle half to miss every other
+`FiniteConfigurationControls.configuration_realized` needs each edge's middle half to miss every other
 edge's segment. This module proves it for the `D₄` lattice and closes the controls route for finite
 configurations.
 
@@ -29,7 +29,7 @@ A lattice edge is `Y + [0, 1] r` with `Y ∈ ℤ⁴` of even coordinate sum and 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 namespace E8Action.D4EdgeSeparation
-open AxisHop ConfigurationControls NativeCoherentLinks Set
+open AxisHop FiniteConfigurationControls NativeCoherentLinks Set
 
 lemma val_cases (x : Fin 3) : val x = -1 ∨ val x = 0 ∨ val x = 1 := by fin_cases x <;> decide
 
@@ -150,23 +150,27 @@ theorem d4_disjoint (Y Y' : Fin 4 → ℤ) (hY : Even (∑ i, Y i)) (hY' : Even 
   simp only [hey, hev, hey', hev', pt, dir, Pi.add_apply, Pi.smul_apply, smul_eq_mul] at this
   linarith
 
-/-- **A finite configuration of distinct `D₄` edges is realized by C² controls**, each edge
-carrying its own root word. -/
-theorem d4_configuration_realized {ι : Type*} [Fintype ι] (c : Fin 3) (Y : ι → Fin 4 → ℤ)
-    (hY : ∀ e, Even (∑ i, Y e i)) (r : ι → Tri) (hr : ∀ e, IsRoot (r e)) (a : ι → Fin 4 → ℝ)
-    (hdist : ∀ e e', e ≠ e' → ¬ sameSeg (Y e) (r e) (Y e') (r e')) :
-    ∃ w : NativeCoherentLinks.Controls, (∀ j, ContDiff ℝ 2 (w j)) ∧
-      ∀ (R : NativeCoherentLinks.Realization c w) (e : ι),
-        R.packet (pt (Y e)) (dir (r e)) 1 = word c (a e) := by
-  have hne : ∀ e, dir (r e) ≠ 0 := fun e h => by
-    obtain ⟨i, hi⟩ := root_nonzero (hr e)
+/-- **Arbitrary finite root programs on distinct `D₄` edges are realized by C² controls.** -/
+theorem d4_configuration_realized {ι : Type*} [Fintype ι] (c : Fin 3)
+    (Y : ι → Fin 4 → ℤ) (hY : ∀ e, Even (∑ i, Y e i))
+    (r : ι → AxisHop.Tri) (hr : ∀ e, AxisHop.IsRoot (r e))
+    (n : ι → ℕ) (roots : ∀ e, Fin (n e) → Fin 4) (a : ∀ e, Fin (n e) → ℝ)
+    (hdist : ∀ e e', e ≠ e' → ¬ D4EdgeSeparation.sameSeg (Y e) (r e) (Y e') (r e')) :
+    ∃ w : Controls, (∀ j, ContDiff ℝ 2 (w j)) ∧
+      ∀ (R : Realization c w) (e : ι),
+        R.packet (D4EdgeSeparation.pt (Y e)) (D4EdgeSeparation.dir (r e)) 1 =
+          FiniteRootWordControls.word c (roots e) (a e) := by
+  have hne : ∀ e, D4EdgeSeparation.dir (r e) ≠ 0 := fun e h => by
+    obtain ⟨i, hi⟩ := D4EdgeSeparation.root_nonzero (hr e)
     have h0 := congrFun h i
-    simp only [dir, Pi.zero_apply, Int.cast_eq_zero] at h0
-    exact hi ((val_eq_zero _).1 h0)
+    simp only [D4EdgeSeparation.dir, Pi.zero_apply, Int.cast_eq_zero] at h0
+    exact hi ((D4EdgeSeparation.val_eq_zero _).1 h0)
   choose f hf using fun e => SeparatingDual.exists_eq_one (R := ℝ) (hne e)
-  let E : ι → Edge := fun e => ⟨pt (Y e), dir (r e), f e, hf e, a e⟩
-  obtain ⟨w, hw, hlink⟩ := configuration_realized c E fun e e' h =>
-    d4_disjoint _ _ (hY e) (hY e') _ _ (hr e) (hdist e e' h) (E e) (E e') rfl rfl rfl rfl
+  let E : ι → FiniteConfigurationControls.Edge := fun e =>
+    ⟨D4EdgeSeparation.pt (Y e), D4EdgeSeparation.dir (r e), f e, hf e, n e, roots e, a e⟩
+  obtain ⟨w, hw, hlink⟩ := FiniteConfigurationControls.configuration_realized c E fun e e' h =>
+    D4EdgeSeparation.d4_disjoint _ _ (hY e) (hY e') _ _ (hr e) (hdist e e' h)
+      (E e) (E e') rfl rfl rfl rfl
   exact ⟨w, hw, fun R e => hlink R e⟩
 
 end E8Action.D4EdgeSeparation

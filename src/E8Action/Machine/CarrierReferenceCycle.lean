@@ -21,6 +21,18 @@ open Matrix Finset CarrierEvents
 
 abbrev State (c : Fin 3) := Carrier c × Fin E8Substrate.E8Values.Delta
 
+/-- The independent `Delta`-phase clock on any product state. -/
+def prodClock (α : Type*) : Equiv.Perm (α × Fin E8Substrate.E8Values.Delta) := Equiv.prodCongr (Equiv.refl _) (finRotate E8Substrate.E8Values.Delta)
+theorem encoded_step_of {α : Type*} (r clock : Equiv.Perm (α × Fin E8Substrate.E8Values.Delta)) (hr : ∀ s, r (r s) = s) (hc : ∀ a t, clock (a, t) = (a, finRotate E8Substrate.E8Values.Delta t)) (a : α) (t : Fin E8Substrate.E8Values.Delta) :
+    (r.trans (clock.trans r)) (r (a, t)) = r (a, finRotate E8Substrate.E8Values.Delta t) := by
+  change r (clock (r (r (a, t)))) = _
+  rw [hr (a, t), hc]
+theorem iterate_encoded_of {α : Type*} (tick r : Equiv.Perm (α × Fin E8Substrate.E8Values.Delta)) (hstep : ∀ a t, tick (r (a, t)) = r (a, finRotate E8Substrate.E8Values.Delta t)) (a : α) (t : Fin E8Substrate.E8Values.Delta) (n : ℕ) :
+    tick^[n] (r (a, t)) = r (a, (finRotate E8Substrate.E8Values.Delta)^[n] t) := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [Function.iterate_succ_apply', ih, hstep, Function.iterate_succ_apply']
+
 def rebase (c : Fin 3) (mask : Fin E8Substrate.E8Values.Delta → Bool) : Equiv.Perm (State c) where
   toFun s := (if mask s.2 then reflect c s.1 else s.1, s.2)
   invFun s := (if mask s.2 then reflect c s.1 else s.1, s.2)
@@ -30,8 +42,7 @@ def rebase (c : Fin 3) (mask : Fin E8Substrate.E8Values.Delta → Bool) : Equiv.
 @[simp] theorem rebase_twice (c : Fin 3) (mask : Fin E8Substrate.E8Values.Delta → Bool) (s : State c) :
     rebase c mask (rebase c mask s) = s := (rebase c mask).left_inv s
 
-def clock (c : Fin 3) : Equiv.Perm (State c) :=
-  Equiv.prodCongr (Equiv.refl _) (finRotate E8Substrate.E8Values.Delta)
+def clock (c : Fin 3) : Equiv.Perm (State c) := prodClock (Carrier c)
 
 def tick (c : Fin 3) (mask : Fin E8Substrate.E8Values.Delta → Bool) : Equiv.Perm (State c) :=
   (rebase c mask).trans ((clock c).trans (rebase c mask))
@@ -47,10 +58,8 @@ theorem state_card (c : Fin 3) : Fintype.card (State c) = 344 := by
   norm_num [State, Fintype.card_prod, carrier_card, E8Substrate.E8Values.Delta_eq]
 
 theorem encoded_step (c : Fin 3) (mask : Fin E8Substrate.E8Values.Delta → Bool) (r : Carrier c) (t : Fin E8Substrate.E8Values.Delta) :
-    tick c mask (rebase c mask (r,t)) = rebase c mask (r,finRotate E8Substrate.E8Values.Delta t) := by
-  change rebase c mask (clock c (rebase c mask (rebase c mask (r,t)))) = _
-  rw [rebase_twice]
-  rfl
+    tick c mask (rebase c mask (r,t)) = rebase c mask (r,finRotate E8Substrate.E8Values.Delta t) :=
+  encoded_step_of (rebase c mask) (clock c) (rebase_twice c mask) (fun _ _ => rfl) r t
 
 theorem reference_preserved (c : Fin 3) (mask : Fin E8Substrate.E8Values.Delta → Bool) (s : State c) :
     reference c mask (tick c mask s) = reference c mask s := by
@@ -76,15 +85,22 @@ theorem tick_gate_form (c : Fin 3) (mask : Fin E8Substrate.E8Values.Delta → Bo
 
 theorem iterate_encoded (c : Fin 3) (mask : Fin E8Substrate.E8Values.Delta → Bool) (r : Carrier c)
     (t : Fin E8Substrate.E8Values.Delta) (n : ℕ) :
-    (tick c mask)^[n] (rebase c mask (r,t)) = rebase c mask (r,(finRotate E8Substrate.E8Values.Delta)^[n] t) := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    rw [Function.iterate_succ_apply', ih, encoded_step, Function.iterate_succ_apply']
+    (tick c mask)^[n] (rebase c mask (r,t)) = rebase c mask (r,(finRotate E8Substrate.E8Values.Delta)^[n] t) :=
+  iterate_encoded_of (tick c mask) (rebase c mask) (encoded_step c mask) r t n
 
 theorem clock_closes : ∀ t : Fin E8Substrate.E8Values.Delta, (finRotate E8Substrate.E8Values.Delta)^[E8Substrate.E8Values.Delta] t = t := by decide +kernel
 
 theorem clock_visits : ∀ t : Fin E8Substrate.E8Values.Delta, (finRotate E8Substrate.E8Values.Delta)^[t.val] 0 = t := by decide +kernel
+
+/-- A conjugated `Delta`-phase clock closes on every state. -/
+theorem cycle_closes_of {α : Type*} (tick r : Equiv.Perm (α × Fin E8Substrate.E8Values.Delta)) (hstep : ∀ a t, tick (r (a, t)) = r (a, finRotate E8Substrate.E8Values.Delta t)) (s : α × Fin E8Substrate.E8Values.Delta) :
+    tick^[E8Substrate.E8Values.Delta] s = s := by
+  obtain ⟨⟨a, t⟩, hu⟩ := r.surjective s
+  rw [← hu, iterate_encoded_of tick r hstep a t E8Substrate.E8Values.Delta, clock_closes]
+theorem cycles_repeat_of {α : Type*} (tick r : Equiv.Perm (α × Fin E8Substrate.E8Values.Delta)) (hstep : ∀ a t, tick (r (a, t)) = r (a, finRotate E8Substrate.E8Values.Delta t)) (s : α × Fin E8Substrate.E8Values.Delta) (n : ℕ) :
+    tick^[E8Substrate.E8Values.Delta * n] s = s := by
+  have hc : tick^[E8Substrate.E8Values.Delta] = id := funext (cycle_closes_of tick r hstep)
+  rw [Function.iterate_mul, hc]; simp
 
 theorem trajectory_visits (c : Fin 3) (mask : Fin E8Substrate.E8Values.Delta → Bool) (r : Carrier c) (t : Fin E8Substrate.E8Values.Delta) :
     (tick c mask)^[t.val] (rebase c mask (r,0)) = rebase c mask (r,t) := by
@@ -92,15 +108,12 @@ theorem trajectory_visits (c : Fin 3) (mask : Fin E8Substrate.E8Values.Delta →
 
 /-- Closure holds on every state, not just a subset supplied with clean ancillas. -/
 theorem cycle_closes (c : Fin 3) (mask : Fin E8Substrate.E8Values.Delta → Bool) (s : State c) :
-    (tick c mask)^[E8Substrate.E8Values.Delta] s = s := by
-  obtain ⟨u, hu⟩ := (rebase c mask).surjective s
-  rw [← hu, iterate_encoded, clock_closes]
+    (tick c mask)^[E8Substrate.E8Values.Delta] s = s :=
+  cycle_closes_of (tick c mask) (rebase c mask) (encoded_step c mask) s
 
 theorem cycles_repeat (c : Fin 3) (mask : Fin E8Substrate.E8Values.Delta → Bool) (s : State c) (n : ℕ) :
-    (tick c mask)^[E8Substrate.E8Values.Delta*n] s = s := by
-  have hc : (tick c mask)^[E8Substrate.E8Values.Delta] = id := funext (cycle_closes c mask)
-  rw [Function.iterate_mul, hc]
-  simp
+    (tick c mask)^[E8Substrate.E8Values.Delta*n] s = s :=
+  cycles_repeat_of (tick c mask) (rebase c mask) (encoded_step c mask) s n
 
 theorem tick_unitary (c : Fin 3) (mask : Fin E8Substrate.E8Values.Delta → Bool) :
     (tick c mask).permMatrix ℂ ∈ unitary (Matrix (State c) (State c) ℂ) :=

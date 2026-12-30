@@ -40,7 +40,7 @@ E8Action/InvolutionSpectral.plus 1/2
 E8Action/LatticeGreen3D.greenRows 11/315 2/315 4/315 58/315
 E8Action/LatticeSiteAction.basisInv -1/2 1/2
 E8Action/LocalUnitary.coefficient 1/2
-E8Action/Machine/ConfigurationControls.mid 1/4 3/4
+E8Action/Machine/FiniteConfigurationControls.mid 1/4 3/4
 E8Action/Machine/InterferenceReadout.flagAmplitude 1/2
 E8Action/Machine/ReferenceSampling.refDensity 1/12
 E8Action/Machine/ReferenceSourceBoundary.uniformMixture 1/8
