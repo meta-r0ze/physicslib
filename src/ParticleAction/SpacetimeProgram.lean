@@ -84,6 +84,12 @@ structure RootExecution where
   event : ℕ → {r : E8Action.ClockRing.V // r ∈ E8Action.ClockAlignment.spacetimeRoots}
   next : ∀ t, position (t+1) = position t + (event t).val
 
+/-- Such an execution exists: the same root at each tick. -/
+theorem rootExecution_exists : Nonempty RootExecution := by
+  obtain ⟨r, h⟩ := List.exists_mem_of_length_pos
+    (show 0 < E8Action.ClockAlignment.spacetimeRoots.length by rw [E8Action.ClockAlignment.spacetimeRoots_length]; norm_num)
+  exact ⟨⟨fun t => t • r, fun _ => ⟨r, h⟩, fun t => succ_nsmul r t⟩⟩
+
 /-- Already one tick cannot remain on a fixed spatial clock line. -/
 theorem execution_changes_space (p : RootExecution) (t : ℕ) :
     ¬ (ClockSymmetry.chart (p.position (t+1)) 1 = ClockSymmetry.chart (p.position t) 1 ∧

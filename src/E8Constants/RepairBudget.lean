@@ -13,8 +13,7 @@ dimension. This module applies it to the reference's displacement space `D = ℝ
 
 * `drift_covers_neighborhood`: every displacement is the displacement of an electroweak drift with
   the same parameters (`displacement a z 0 = (a, z)`). So "every small electroweak drift is repaired
-  exactly" is the same statement as exactness on a neighbourhood of `0` in `D`; a finite list of
-  configurations is not enough (`stable_finite_reset_counterexample`).
+  exactly" is the same statement as exactness on a neighbourhood of `0` in `D`.
 * `repair_gain`: an exact repair of every small drift has total net-correction gain `3`, with no
   nilpotence premise and no per-tick linearity.
 * `BudgetReadout.budget_readout` gives the same three units under an additive,

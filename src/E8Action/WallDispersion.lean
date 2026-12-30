@@ -13,11 +13,11 @@ squared branches, but not that both occur or with what multiplicity.
 * `H_sq`, `X_quadratic`: `X = H² − (|k|² + δ²)` satisfies `X² = y² X + y²δ²`.
 * `branch_gap_squares`: the two roots give masses `m±² = δ² + (y² ± r)/2` with `r = √(y⁴ + 4y²δ²)`.
   Their product is `δ⁴` (the seesaw) and their sum is `y² + 2δ²`.
-* `spectral_decomposition`: four mutually orthogonal idempotents `R (b, σ)`, for branch `b` and
+* `branch_projector`, `complete`, `two_dirac_particles`: four mutually orthogonal idempotents `R (b, σ)`, for branch `b` and
   sign `σ`, sum to `1`. Each satisfies `H R = σ √(|k|² + m_b²) R` and has trace `2`. So the eight
   components are exactly two Dirac particles, of masses `m₋` and `m₊`. Each has two spin states
   at `E = +√(|k|² + m²)` and two at `−√(|k|² + m²)`.
-* `eigenvector_exists`: each of the four energies has a nonzero eigenvector.
+* `eigenvector_of_projector`: each of the four energies has a nonzero eigenvector.
 -/
 
 noncomputable section

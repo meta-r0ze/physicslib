@@ -12,7 +12,7 @@ the reserved cell is priced.
 sector whose refresh can read it (positive response to the reserved type) needs no further
 reference; any other sector needs a payload reference, costing `η > 0`.
 
-* `extra_cost`: the added reference cost of a reserved type `t` is `η · (3 - #served t)`.
+* `extraCost`: the added reference cost of a reserved type `t` is `η · (3 - #served t)`.
 * `reads_reserved`: between reading the reserved cell (added cost `0`) and a payload reference
   (`η > 0`), the reserved cell is the unique cheapest read; so whenever `t` serves weak and
   hypercharge, both read the reserved reference. This is the second input, given this pricing.

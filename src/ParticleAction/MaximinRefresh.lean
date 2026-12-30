@@ -148,6 +148,15 @@ structure IdleCycle (s : Finset (Fin 43)) where
   total : ∑ i, runs i = 32
   next : ∀ i, mark (i+1) = mark i + Fin.ofNat 43 (runs i + 1)
 
+/-- `idle` has such a description. -/
+def idleCycle : IdleCycle idle where
+  mark := idlePoint
+  covers := rfl
+  runs := activeRun
+  bounds := by decide +kernel
+  total := by decide +kernel
+  next := by decide +kernel
+
 private theorem point_next : ∀ k : Fin 10,
     idlePoint ⟨k.val+1, by omega⟩ =
       idlePoint ⟨k.val, by omega⟩ + (if k.val = 0 then 3 else 4 : Fin 43) := by

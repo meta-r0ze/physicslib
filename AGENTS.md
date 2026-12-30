@@ -98,11 +98,34 @@ Under the hood this is one Lake package with one `.lake` cache. The e8p binary i
   prediction ledger.
 - When adding or changing a theorem, update the relevant `OVERVIEW.md` and
   `TODO.md`.
+- `python3 tools/comment_check.py` runs before each `./build.sh`. `tools/Premises.lean` and `tools/gov.py` run in `./build.sh audit`.
 - After moving or renaming a theorem run `python3 tools/readme_links.py`. It corrects the links to Lean files in the top `README.md`
   and in the E8Transitions overview, and names the ones it can not find.
 - The papers were early drafts, this lean is the source of truth and when a formal
   proof find an error the papers will be updated to match the proofs derived here.
 - Run `./build.sh` on the appropriate change before finishing.
+
+## Claims and premises
+
+Lean checks that a conclusion follows. It does not check that a premise can be met, that a definition is what its name
+says, or that a sentence says what the theorem says. Most errors in this repo came in there. So:
+
+1. **Try each test on all the rivals.** If a test rules something out, show in the same module that the one you keep passes it.
+2. **Give an example for each bundle of premises**, next to the structure and not a trivial one. `tools/Premises.lean` fails without one.
+3. **Say what was supplied.** If a definition is a choice, its docstring says "supplied" and names one other choice that fits the same facts.
+4. **Ask if the premise is the answer.** If premise and conclusion give each other, call it a restatement and not a derivation.
+5. **No status in Lean comments.** A comment says what a definition is, what a theorem says and what is assumed. It does not say
+   how far the work is: no "still open", "not yet", "candidate module", dates, task numbers or retired names. Say "`x` is a premise" and
+   not "`x` is still open". Do not drop the premise with the status word. Open work is in TODO.md and SCOPE.md. `tools/comment_check.py` checks this and stale names.
+6. **In the md files use these words and no others**: *proved* (no premise is left), *proved given X* (X is a row in SCOPE), *by number*, *supplied*, *open*. "Derived" means proved.
+7. **Another reader checks the sentence.** Who wrote a theorem does not sign off what it means. Use `tools/ai_lint.txt` for this.
+
+**Solving one part of a system at a time is fine.** If you solve Capacity and take Protocol as given, add a row to SCOPE with
+"held for now" and what closes it. When the last part is done, go back through the rows of that system before you start the next one.
+
+**Gov session.** This closes named premises and adds none. `python3 tools/gov.py` says if one is due: at the end of a piece of work, or if
+the rows in SCOPE went up by 30 since the last one. Take the area that the next work reads, and first the rows that most results use.
+For each row: derive it, show that it is a cited reading, merge it with another row, or remove what rests on it. At the end run `python3 tools/gov.py --mark`.
 
 ## Where things live
 

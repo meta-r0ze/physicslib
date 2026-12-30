@@ -16,7 +16,7 @@ depend only exponentially weakly on polymers far from `γ`. This file proves tha
   `Z(T \ R) / Z T` differs between `T` and `T'` by at most
   `(Σ_{r∈R} ε_r / (1 − x_r)) / Π_{r∈R} (1 − x_r)` when each peeled ratio at `r` differs by at
   most `ε_r`.
-* `ratio_step`: combined with Dobrushin's condition the product cancels exactly, giving the
+* Combined with Dobrushin's condition the product cancels exactly, giving the
   influence recursion `|ρ_S(γ) − ρ_{S'}(γ)| ≤ x_γ · Σ_{r incompatible with γ} ε_r / (1 − x_r)`.
 * `ratio_decay`: with per-polymer `x` and a size weight `b ≥ 1` (typically `b γ = |γ|`), if
   `Σ_{r incompatible with γ} x_r b_r / (1 − x_r) ≤ θ · b_γ` for every `γ`, and `S`, `S'` agree to

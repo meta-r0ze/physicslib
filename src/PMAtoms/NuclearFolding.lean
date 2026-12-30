@@ -20,6 +20,13 @@ structure Folding (A : Nat) where
   pos : Fin A → Fin 3 → ℝ
   inj : Function.Injective pos
 
+/-- An example: the nucleons in a row, one apart. -/
+def Folding.row (A : Nat) : Folding A where
+  pos n i := if i = 0 then n else 0
+  inj n m h := by
+    have := congrFun h 0
+    exact Fin.ext (by simpa using this)
+
 /-- Euclidean distance in the 3D substrate. -/
 def dist (p q : Fin 3 → ℝ) : ℝ :=
   Real.sqrt (∑ i, (p i - q i) ^ 2)

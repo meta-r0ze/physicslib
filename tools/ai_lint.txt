@@ -63,6 +63,23 @@ Physical provenance and scope
 - Check that each proof establishes its advertised result or persistence claim,
   rather than only an equality obtained by unfolding a supplied definition.
 
+Claims (rules 1 to 7 in AGENTS.md, "Claims and premises")
+
+The scripts can not judge these. For each new or changed theorem that a doc cites:
+
+- Read the statement first and write in one sentence what it says. Then read the docstring and the md row.
+  Report each place where they say more.
+- Test on the rivals. If the theorem rules something out, run the same test on what is kept. Name each rival
+  that was not tried.
+- Is the model the machine? For each definition that the claim rests on, say if it is forced by an earlier theorem or
+  supplied. If it is supplied, name another choice that fits the same facts, and say if the claim survives it.
+- Is the premise the answer? Try to prove the premise from the conclusion. If that works, it is a restatement.
+- Is a parameter there because of the data? Say what would have been chosen with the measured value hidden.
+- Two things or one? Check each new name against "E8 objects and their one name". Do not take a label for a step, or
+  a count of ticks for a count of hops, cells, sites, records or nodes.
+- Numbers from Python are not proved. Repeat a number that a claim rests on with other settings or another method.
+- Status words in Lean comments and words other than the fixed ones in the md files.
+
 Documentation and report
 
 - Each library keeps README.md, OVERVIEW.md and TODO.md. TODO lists open items;

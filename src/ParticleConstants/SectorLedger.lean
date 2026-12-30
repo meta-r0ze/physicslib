@@ -3,7 +3,7 @@ import ParticleConstants.SectorMassReadings
 # The A/B/C six-pillar ledger
 
 `Subsystem` (A, B, C) and `Pillar` (the six pillars). `EventSource`, `SourcedEntry`: an entry with
-its event source. `SectorLedger`: all eighteen entries, Capacity booked once.
+its event source.
 -/
 noncomputable section
 namespace ParticleConstants.SectorCurrency
@@ -49,20 +49,5 @@ inductive Pillar | capacity | map | margin | protocol | toll | governor deriving
 
 instance : Fintype Subsystem := ⟨{.A,.B,.C}, by intro x; cases x <;> simp⟩
 instance : Fintype Pillar := ⟨{.capacity,.map,.margin,.protocol,.toll,.governor}, by intro x; cases x <;> simp⟩
-
-/-- All eighteen entries must be supplied, including unresolved ones. Missing
-mechanisms are not inferred to have a zero bill. Capacity is booked once. -/
-structure SectorLedger (base : LedgerSigns.Ledger Unit) where
- entry : Subsystem → Pillar → SourcedEntry
- capacity_once : ((entry .A .capacity).events).raw=base.entry ()
- savings_funded : (∑ i : Subsystem × Pillar,(entry i.1 i.2).saving.events.amount)≤
-   base.baseline+∑ i : Subsystem × Pillar,(entry i.1 i.2).provision.events.amount
-
-def SectorLedger.ledger {base : LedgerSigns.Ledger Unit} (sector : SectorLedger base) :
- LedgerSigns.Ledger (Subsystem × Pillar) where
- baselineName := base.baselineName
- baseline := base.baseline
- baseline_nonneg := base.baseline_nonneg
- entry := fun i => ((sector.entry i.1 i.2).events).raw
 
 end ParticleConstants.SectorCurrency

@@ -24,6 +24,9 @@ structure BetaLatticeChannel where
 
 namespace BetaLatticeChannel
 
+/-- An example: one active mode of two. -/
+def oneOfTwo : BetaLatticeChannel := ⟨2, 1, by decide⟩
+
 /-- Number of labels in the finite mode family. -/
 def size (c : BetaLatticeChannel) : Nat := c.modes + 1
 

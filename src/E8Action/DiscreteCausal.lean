@@ -5,8 +5,7 @@ import Mathlib.Logic.Equiv.Fin.Rotate
 # The causal structure the substrate update actually has
 
 We do not postulate a Lorentzian manifold. The substrate's own update is a finite
-matrix supported on the three-direction stencil `Reach e` (`SplitUpdate.update_supported`,
-at most 27 sites per tick, `reachable_card_le`). This module builds the **causal
+matrix supported on the three-direction stencil `Reach e` (`SplitUpdate.update_supported`). This module builds the **causal
 order** that stencil induces on spacetime `ℕ × X`, proves it is a genuine preorder
 with finite light speed, and shows that a vanishing *local clock speed* is **not** a
 horizon — because the causal reach is fixed by the axis permutations `e`, independent

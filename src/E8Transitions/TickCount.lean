@@ -17,7 +17,7 @@ are 22). The reading starts again after 43 ticks. The address does not.
 
 **Does a refresh lift a message to the tipping point?**
 * `symmetry_keeps`: no word of E8 reflections changes a cost. So a refresh that acts by them supplies nothing.
-* `still_right_angle`, `still_internal`, `still_tips`: one message of the least cost, with its opposite, is at a right angle to every forward
+* `untouched_right_angle`, `still_tips`: one message of the least cost, with its opposite, is at a right angle to every forward
   tick. It is internal, with no part in space or time. With any tick it is at the tipping point.
 * `one_tick_whole`: but a message of one tick has no split into two forward parts. So a tick by itself gives no second node.
 

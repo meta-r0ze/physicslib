@@ -99,8 +99,8 @@ theorem read_row_reflects_none (t : Fin Delta) :
     reflected (spatialReadCells t) (firedCells true t) = 0 := by
   simp [reflected, share, firedCells]
 
-/-- **An unread record fires none of its read cells** (`TopReading.top_unread`: no colour read). -/
-theorem unfired_of_unread {Γ : ℝ} (_h : TopReading.TopWidthBound Γ) (t : Fin Delta) :
+/-- An unread record fires none of its read cells. This is the definition of `firedCells`. That colour does not read the t is `TopReading.top_unread`. -/
+theorem unfired_of_unread (t : Fin Delta) :
     firedCells false t = ∅ := rfl
 
 /-- **The t reflects three of the 172 cells**, so `y² = 169/172`. -/

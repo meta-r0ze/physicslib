@@ -5,6 +5,8 @@ use of Economy has its symmetry or survival premise.
 
 # 1. Can the premises be met?
 
+`tools/Premises.lean` checks this for each structure in `./build.sh audit`. The tables below say what the examples are worth.
+
 Lean proves anything from a hypothesis that nothing satisfies. This section lists the premise
 structures, reading, postulate and identification bundles and global Prop hypotheses used in
 `src/` (excluding `src/PersistenceMechanics/Execution/`, and treating the vendored

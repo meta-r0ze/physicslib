@@ -19,7 +19,7 @@ composite, the level where owners exist.
   saves the closing path).
 * `eventPassages`: the records an event on `o` moves, its own plus a separate owner when `o` is not
   its own colour-neutral record. `eventPassages_eq_passages`: this is `ConductionRule.passages` with
-  "own record" in the place of "on the lepton axis". `quark_two`, `antiquark_two`, `lepton_one`.
+  "own record" in the place of "on the lepton axis". `quark_two`, `lepton_one`.
 
 * `event_probability`: the owner crosses at the runner's weight. The node prices a crossing by no
   internal label (Closure, `ParticleSubstrate.HandoffAdmittance.closure_one_price`), so every record the

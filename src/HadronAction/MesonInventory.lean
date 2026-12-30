@@ -32,8 +32,8 @@ the total is above `2π` and below `3π`, so one line cannot fit them on one or 
 (`cycle_slots_at_least_three`), and the three-tick schedule does fit (`colourReturnCycle_fits`).
 Under `TickRegistration.registered`, the step landing on the refresh state is the refresh itself
 and is excluded; the remaining eight distinct landings are registered events. Whether that refresh
-return is booked as the ninth paid return or is the already-paid refresh is the narrowest open
-premise (`colourReturn_registered_card` records the eight non-refresh registrations).
+return is booked as the ninth paid return or is the already-paid refresh is a
+premise (`colourRefresh_registered_card` has the eight registrations that are not the refresh).
 -/
 
 noncomputable section

@@ -113,6 +113,26 @@ structure SiteReadout where
   cell : (r ⁻¹' {0}).OrdConnected
 
 namespace SiteReadout
+
+/-- `round` is such a readout. -/
+def nearest : SiteReadout where
+  r := round
+  shift x := round_add_one x
+  reflect x h := by
+    rw [round_eq, round_eq, Int.floor_eq_iff]
+    have a := Int.floor_le (x + 1 / 2)
+    have b := Int.lt_floor_add_one (x + 1 / 2)
+    have c : (⌊x + 1 / 2⌋ : ℝ) ≠ x + 1 / 2 := fun e => h (⌊x + 1 / 2⌋ - 1) (by push_cast; linarith)
+    have d := lt_of_le_of_ne a c
+    push_cast
+    constructor <;> linarith
+  cell := by
+    have h : (round ⁻¹' {0} : Set ℝ) = Set.Ico (-1 / 2) (1 / 2) := by
+      ext x
+      simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_Ico, round_eq, Int.floor_eq_zero_iff]
+      constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
+    rw [h]; exact Set.ordConnected_Ico
+
 variable (R : SiteReadout)
 
 lemma shift_nat (x : ℝ) (n : ℕ) : R.r (x + n) = R.r x + n := by

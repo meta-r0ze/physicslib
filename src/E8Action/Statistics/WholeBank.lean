@@ -11,7 +11,7 @@ The tick and the root words of the machine move all that is in a bank at once. T
 * `one_phase`, `alone_phase`, `turns_fail`: **but it does not keep the operations.** The quarter turns of two roots at a right angle, one after the other, are for one carrier the quarter turn of both together, up to a phase. For two carriers that turn each by itself this stays so. For the whole bank it is so with no phase at all. This asks that the two roots together may make a quarter turn as well, and that is no single root event.
 * `one_triangle`: for the sign it is enough that the way past one full slot is minus the way through it. The rest of `SameOperation.Keeps` is not needed.
 
-**No fair test.** `(1 − R)(1 − S)` is nothing for one carrier and something for two, for the whole bank and also for carriers that turn each by itself. A sum of operations on one carrier is no operation on two. The theorem `event_fails` read it as a fault of the whole bank (git: `bff25477`).
+**No fair test.** `(1 − R)(1 − S)` is nothing for one carrier and something for two, for the whole bank and also for carriers that turn each by itself. A sum of operations on one carrier is no operation on two.
 -/
 noncomputable section
 namespace E8Action.WholeBank

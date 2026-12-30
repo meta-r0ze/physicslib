@@ -29,8 +29,8 @@ link is proved in HadronConstants).
 the same `9 − (σ − χ)α/χ` per refresh as for π⁺ (`chargedReturns_kaonPlus = 9`). However
 `kaonPlusOverhead` over a refresh is `K⁺ − 7πΔ`, which is strictly larger: the line cannot carry
 only the charged returns while the seven part lines are within `π`; the remaining content /
-strange residual sits on the same line (`kaonPlusOverhead_eq_row`, HadronConstants
-`pionPlusChargedTotal_lt_kaonPlusOverhead_refresh`). K⁰ likewise has one neutral line (its row
+strange residual sits on the same line (HadronConstants
+`kaonPlusChargedTotal_lt_kaonPlusOverhead_refresh`). K⁰ likewise has one neutral line (its row
 exceeds seven full lines).
 
 **The seven-line split and the u→d owner.** The seven parts are indexed by

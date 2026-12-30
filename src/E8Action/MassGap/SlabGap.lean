@@ -20,8 +20,7 @@ Assembly of the mass-gap chain for PM's distinction substrate on a slab `G □ [
   `⟨ψ,Sᴸψ⟩⟨v₀,Sᴸv₀⟩ - ⟨ψ,Sᴸv₀⟩²` is at most `C (μ²)ᴸ ⟨v₀,Sᴸv₀⟩²`. This uses the Walsh
   expansion of `ψ / v₀` in even characters and `transfer_clustering` for each pair.
 * `slab_gap`: every flip-even eigenvalue `λ` of `S` satisfies **either `λ ≤ μ² Λ`, or `λ = Λ`
-  with an eigenvector that overlaps `v₀`**. The even `Λ`-eigenspace is one-dimensional
-  (`top_simple`).
+  with an eigenvector that overlaps `v₀`**. The even `Λ`-eigenspace is one-dimensional.
 
 Since `μ < 1` is fixed by `q` and the degree bound `D` alone, the relative gap `1 - μ²` holds
 uniformly in the spatial volume `V` and in the slab length.

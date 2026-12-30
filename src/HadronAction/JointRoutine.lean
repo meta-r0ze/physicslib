@@ -43,6 +43,15 @@ structure Joint (S₁ S₂ S₃ : Set A) (R₁ R₂ R₃ : A → A → ℕ → P
   step : ∀ x, ∃ a b c, R₁ x.1 (next x).1 a ∧ R₂ x.2.1 (next x).2.1 b ∧ R₃ x.2.2 (next x).2.2 c ∧ time x = max a (max b c)
   kept : ∀ x, ((next x).1 + (next x).2.1 + (next x).2.2 : A) = x.1 + x.2.1 + x.2.2
 
+/-- **All parts stay where they are.** This is a joint routine if each part can stay. -/
+theorem Joint.stay (h₁ : ∀ x ∈ S₁, ∃ n, R₁ x x n) (h₂ : ∀ x ∈ S₂, ∃ n, R₂ x x n) (h₃ : ∀ x ∈ S₃, ∃ n, R₃ x x n) :
+    Nonempty (Joint S₁ S₂ S₃ R₁ R₂ R₃) := by
+  choose a ha using h₁
+  choose b hb using h₂
+  choose c hc using h₃
+  exact ⟨⟨1, fun x => max (a _ x.1.2) (max (b _ x.2.1.2) (c _ x.2.2.2)),
+    fun x => ⟨_, _, _, ha _ x.1.2, hb _ x.2.1.2, hc _ x.2.2.2, rfl⟩, fun _ => rfl⟩⟩
+
 /-- `f` turns the steps of a part round. -/
 def Turns (f : A ≃+ A) (S T : Set A) (R Q : A → A → ℕ → Prop) : Prop := (∀ x, x ∈ S ↔ f x ∈ T) ∧ ∀ x y n, R x y n → Q (f y) (f x) n
 
@@ -130,6 +139,18 @@ theorem light_turns (d : Bool) (c : Fin 3) : Turns turnTime (light d c) (light (
 
 /-- Three light quarks, one of each colour. -/
 abbrev Light3 (a b c : Bool) := Joint (light a 0) (light b 1) (light c 2) (lightStep a 0) (lightStep b 1) (lightStep c 2)
+
+theorem light_stays : ∀ c : Fin 3, ∀ s : Fin 2, ∀ x ∈ states 1 (.inl (c, s)),
+    ∃ m ∈ moves 1 (.inl (c, s)) (.inr (.inl (c, s))), m.1 = x ∧ m.2.1 = x := by decide +kernel
+
+/-- **Three light quarks do have a joint routine.** -/
+theorem light_routine (a b c : Bool) : Nonempty (Light3 a b c) := by
+  have k (d : Bool) (c : Fin 3) : ∀ x ∈ light d c, ∃ n, lightStep d c x x n := fun x hx => by
+    obtain ⟨⟨u, v, n⟩, hm, a, b⟩ := light_stays c _ x hx
+    obtain rfl : u = x := a
+    obtain rfl : v = u := b
+    exact ⟨n, hm⟩
+  exact Joint.stay (k a 0) (k b 1) (k c 2)
 
 /-- **No count of ticks over all states tells the proton (uud) from the neutron (ddu).** What one can do in `N` ticks in all, the other can too. -/
 theorem nucleon_ticks (N : ℕ) : (∃ J : Light3 false false true, ∑ x, J.time x = N) ↔ ∃ J : Light3 true true false, ∑ x, J.time x = N := by

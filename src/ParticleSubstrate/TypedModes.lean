@@ -207,6 +207,31 @@ structure EconomyPerType (d k : RequirementTable.Ty → Vec3)
  selected : ∀ t,RightSpecies t → ∀a v,v≠0 →
   Real.exp (-beta*price t a v)≤Real.exp (-beta*price t (δ t) (z t))
 
+/-- **Such a selection exists** for each reference with no zero entry and each `k`, at a flip on the resonance.
+The price is the squared size of what the operator leaves. -/
+theorem economy_exists (d k : RequirementTable.Ty → Vec3) (δ : RequirementTable.Ty → ℂ)
+ (hd : ∀ t i, d t i≠0) (hδ : ∀ t, (δ t)^3= -(k t 0*k t 1*k t 2)) :
+ ∃ z, Nonempty (EconomyPerType d k δ z) := by
+ choose z hz hM using fun t => resonance_kernel (δ t) (d t) (k t) (hδ t)
+ have zero (t) (a : ℂ) (v : Vec3) :
+   ∑ i, ‖(DetunedWire.detunedWireOperator a (d t) (k t)*ᵥv) i‖^2=0 ↔
+   DetunedWire.detunedWireOperator a (d t) (k t)*ᵥv=0 := by
+  rw [Finset.sum_eq_zero_iff_of_nonneg fun i _ => sq_nonneg _]
+  simp [funext_iff]
+ exact ⟨z,⟨{
+  price := fun t a v => ∑ i, ‖(DetunedWire.detunedWireOperator a (d t) (k t)*ᵥv) i‖^2
+  beta := 1
+  beta_pos := one_pos
+  reference_nonzero := fun t _ => hd t
+  nonnegative := fun _ _ _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
+  zero_iff := fun t _ => zero t
+  state_nonzero := fun t _ => hz t
+  selected := fun t _ a v _ => by
+   rw [(zero t (δ t) (z t)).2 (hM t)]
+   exact Real.exp_le_exp.2 (by
+    have := Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => sq_nonneg ‖(DetunedWire.detunedWireOperator a (d t) (k t)*ᵥv) i‖
+    linarith) }⟩⟩
+
 theorem economy_kernel {d k : RequirementTable.Ty → Vec3} {δ : RequirementTable.Ty → ℂ}
  {z : RequirementTable.Ty → Vec3} (h : EconomyPerType d k δ z)
  (t : RequirementTable.Ty) (ht : RightSpecies t) :

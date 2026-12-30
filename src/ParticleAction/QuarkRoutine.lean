@@ -94,4 +94,24 @@ theorem strange_least (c : Fin 3) (R : Routine (lefts c).toFinset (branchesC 0 (
   rw [E8Substrate.E8Values.D_eq, E8Substrate.E8Values.Delta_eq]
   linarith
 
+theorem can_stay : ∀ c : Fin 3, ∀ p ∈ lefts c, ∃ r ∈ branchesC 0 (.inl (c, 1)) (.inr (.inl (c, 1))) p,
+    r ∈ linkRoots 0 (.inl (c, 1)) (.inr (.inl (c, 1))) ∧ ticks r r = if time p = -1 then 43 else 0 := by decide +kernel
+
+/-- **The least is reached**: a strange quark that stays in each of its states takes just `D Δ`. -/
+theorem strange_stays (c : Fin 3) :
+    ∃ R : Routine (lefts c).toFinset (branchesC 0 (.inl (c, 1)) (.inr (.inl (c, 1)))) (linkRoots 0 (.inl (c, 1)) (.inr (.inl (c, 1)))),
+      ∑ p, R.time p = E8Substrate.E8Values.D * E8Substrate.E8Values.Delta := by
+  refine ⟨⟨1, fun p => if time p.1 = -1 then 43 else 0, fun p => ?_⟩, ?_⟩
+  · obtain ⟨r, a, b, e⟩ := can_stay c p.1 (List.mem_toFinset.1 p.2)
+    exact ⟨r, a, r, b, by simp, e.symm⟩
+  · obtain ⟨-, n, -⟩ := strange c
+    change ∑ p : (lefts c).toFinset, (if time p.1 = -1 then 43 else 0) = _
+    rw [sum_coe_sort (lefts c).toFinset fun p => if time p = -1 then 43 else 0, List.sum_toFinset _ (lefts_nodup c)]
+    rw [E8Substrate.E8Values.D_eq, E8Substrate.E8Values.Delta_eq]
+    have e : ((lefts c).map fun p => if time p = -1 then 43 else 0).sum = 43 * (lefts c).countP (fun p => decide (time p = -1)) := by
+      induction lefts c with
+      | nil => simp
+      | cons x l ih => simp only [List.map_cons, List.sum_cons, List.countP_cons, ih, decide_eq_true_eq]; split_ifs <;> ring
+    rw [e, show (lefts c).countP (fun p => decide (time p = -1)) = 4 from n]
+
 end ParticleAction.QuarkRoutine

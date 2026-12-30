@@ -11,7 +11,7 @@ repair, and shows they force the value.
 
 * `repair_derivative_id`: an exact repair's net correction has derivative exactly the identity on
   `D = ℝ × ℂ` (Paper II `net_correction_derivative`). So every readout of the repair is a readout
-  of `id_D`.
+  of the identity on `D`.
 * `readout_of_identity`: a readout `f` that is **linear** (independent repairs add) and
   **frame-independent** (`f (g K g⁻¹) = f K`, the persistence closure Covariance), counting a repair
   of a **single direction as one unit**, gives `f id = 3`. The proof splits `id` into three line

@@ -86,6 +86,9 @@ run_audits() {
     echo "No Audit*.lean files found under src/." >&2
     return 1
   fi
+  echo "== audit: tools/Premises.lean =="
+  "$LAKE" env lean tools/Premises.lean
+  python3 tools/gov.py --short
 }
 
 run_e8p_tests() {
@@ -97,6 +100,7 @@ run_e8p_tests() {
 if [[ "${1:-all}" != help && "${1:-all}" != --help && "${1:-all}" != -h ]]; then
   python3 tools/numeric_inputs.py
   python3 tools/library_level_check.py
+  python3 tools/comment_check.py
 fi
 
 case "${1:-all}" in

@@ -19,7 +19,7 @@ Main results:
 
 * `geometric_selects_e8`: the geometric postulates plus zero-bit Closure selection
   (`OneClassAtRank`) force `E₈`.
-* `e8_satisfies`: `E₈` satisfies every postulate (the set is consistent).
+* `e8_geometric`, `e8_sectors`, `e8_clock`, `postulates_consistent`: `E₈` satisfies every postulate (the set is consistent).
 * `vacuum_selects`: adding the clock postulates also forces `Δ = 43`, and the
   six-term index then lies in `(137.035999212381397211, 137.035999212381397213)`.
 

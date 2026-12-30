@@ -57,6 +57,13 @@ structure Curvature (R : Axis → Axis → Axis → Axis → ℝ) : Prop where
   flip : ∀ i j k l, R i j k l = -R j i k l
   swap : ∀ i j k l, R i j k l = R k l i j
 
+/-- An example: a space that is curved alike in all directions, with the strength `K`. -/
+theorem Curvature.round (K : ℝ) : Curvature fun i j k l =>
+    K * ((if i = k then 1 else 0) * (if j = l then 1 else 0) - (if i = l then 1 else 0) * (if j = k then 1 else 0)) where
+  flip i j k l := by ring
+  swap i j k l := by
+    simp only [eq_comm (a := k), eq_comm (a := l)]; ring
+
 /-- Ricci tensor of a curvature. -/
 def curvatureRicci (s : Vector) (R : Axis → Axis → Axis → Axis → ℝ) (i j : Axis) : ℝ :=
   ∑ k, s k * R k i k j

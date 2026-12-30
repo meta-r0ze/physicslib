@@ -553,8 +553,7 @@ theorem sample_event_not_admissible (rep : Equiv.Perm Packet)
 without any repair. So a per-cycle contract (check only at the end) admits
 lepton-touching roots in pairs, violating B − L in between. The derived
 restriction `R 0 = 0` requires per-step maintenance: every event root
-must avoid axis 0 at every tick. The former `ParticleTransfer.PerStepContract` candidate (removed) recorded:
-`run_roots_axis_zero` and `sampleEvent_pair_not_maintained`. -/ 
+must avoid axis 0 at every tick. -/ 
 theorem sampleEvent_involutive : Function.Involutive sampleEvent := by
   intro v
   simp [sampleEvent]
@@ -623,7 +622,7 @@ theorem diagonal_cycle_root_axis_zero
 /-- **Under the maintenance contract, the active Majorana term `L L` is unreachable.**
 The `B − L` charge of every lepton-axis carrier is preserved by admissible events
 (`event_bl_left`), so a pair starting at sum `−2` stays at `−2`.
-`Majorana_bl` fixes the sum for two lepton-axis carriers at `−2`.
+`MassTermLaw.majorana_bl` fixes the sum for two lepton-axis carriers at `−2`.
 The Dirac term starts at a different `B − L` sum (`dirac = 1`, `Majorana = −2`). -/
 theorem dirac_survival_active_majana_unreachable
     (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)

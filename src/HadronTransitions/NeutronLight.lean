@@ -193,6 +193,14 @@ structure Waves (J : Type*) where
   smooth : ∀ j, Continuous (m j)
   low : ∀ j w, 0 ≤ m j w
 
+/-- An example: one wave, and an electron that starts at rest pulls more on it the more it has. -/
+def oneWave : Waves Unit where
+  ω _ := 1
+  open_ _ := one_pos
+  m _ w := w ^ 2
+  smooth _ := by fun_prop
+  low _ w := sq_nonneg w
+
 section waves
 variable {J : Type*} [Fintype J] [DecidableEq J] (V : Waves J) (N : ℕ)
 

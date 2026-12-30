@@ -93,7 +93,7 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 
 **Space, time and matter**
 * [One time dimension](src/E8Substrate/DerivedParameters.lean#L32): requiring a built-in complex phase leaves one time and three space directions, up to sign convention.
-* [A speed limit](src/E8Action/DiscreteCausal.lean#L88): nothing reaches past its neighbors in one tick.
+* [A speed limit](src/E8Action/DiscreteCausal.lean#L87): nothing reaches past its neighbors in one tick.
 * [The lattice hides its grid](src/E8Action/D4Isotropy.lean#L53): its directions look perfectly round through fourth order. [A cubic grid fails this test](src/E8Action/D4Isotropy.lean#L97).
 * [Dirac equation](src/E8Action/Dirac.lean#L38): a first-order Hamiltonian has E² = p² + m² exactly when it has Dirac's algebra.
 * [Electron g = 2](src/E8Action/RunningResponse.lean#L50): the leading magnetic response of spin falls out of that algebra.
