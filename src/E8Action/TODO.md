@@ -38,7 +38,7 @@
 
 - The exchange of two carriers. `CarrierStatistics.one_per_slot` has the minus sign from one content for each slot, if two carriers with no coupling move each as if alone and any two slots can be brought together. Show both on the registers.
 - The sign of a loop. `CarrierStatistics.loop_sign` has it for two carriers. Do it for the filled lower waves in a field.
-- **What part of the unit that a hop writes goes off as light?** The hop writes one whole unit on its link (`LinkWorld.must_write`). `E8Transitions.Emission` has its amplitude for one wave of `LightMatter`, with the recoil. Show how much of the unit is in this wave, and how much is the field that goes with the charge, in the pulse of `LinkWorld`. This comes before the next two.
+- **What part of the unit that a hop writes goes off as light?** `E8Transitions.Write` has the split that Gauss makes, one sixth and five sixths. What goes off needs the field that goes with a moving charge (E8Transitions TODO, Records 3). This comes before the next two.
 - The weak operation and the hop on one charged record, in one execution.
 - The propagators between the two, and the measure of the products, for long waves. Then hold it against `ParticleTransitions.RadiativeDiagrams.emission`. The contact of two waves of light (`E8Transitions.Emission.same_contact`) enters at second order.
 - Derive the full soft summand and its zero-mode treatment for `SoftRegion.soft_cut`.

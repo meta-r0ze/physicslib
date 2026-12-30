@@ -10,10 +10,11 @@ import E8Transitions.LightMatter
 
 **2. The bills can agree.** `allowed`: for one mass and momentum the charge comes to rest, the light takes all, both the rate and the momentum are kept, and the amplitude is not zero. So on the lattice nothing forbids a free charge to give off light. For space without a lattice it is forbidden.
 
-**3. When?** `sheds`: a charge that is faster than long light (`4√2`) has more than enough for a long wave of light. `fast_sheds`: this is so if `m ≤ 16 (1 − cos q)`, with a momentum up to a quarter turn. For small `q` this is `q² ≥ m/8`. By number the border is `q² = (√2 − 1) m/4`, and there the rate is `1.82/√m` times that at rest. **So a charge has a top for its rate over its rest rate, and the top goes as one over the root of the mass.** By number a slower charge holds. For a charge that comes to rest this is proved (`LightSpeed.equal_holds`).
+**3. When?** `sheds`: a charge that is faster than long light (`4√2`) has more than enough for a long wave of light. `fast_sheds`: this is so if `m ≤ 16 (1 − cos q)`, with a momentum up to a quarter turn. For small `q` this is `q² ≥ m/8`. By number the border is `q² = (√2 − 1) m/4`, and there the rate is `1.82/√m` times that at rest. This is what it has enough for. That it goes off is not shown, so this is no top for the speed yet. By number a slower charge holds. For a charge that comes to rest this is proved (`LightSpeed.equal_holds`).
 
 **What this is not.**
 * No rate of decay. How long it takes is not worked out.
+* The start is a free wave of matter, without the field that goes with a charge. A charge that is held together with its field gives off nothing (`Write.stationary`).
 * The light is the wave that `LightMatter` uses. That the unit which the hop writes on its link is this wave, and not the field that goes with the charge, is not shown. `link_increment`: the price that a hop writes depends on what is on the link, so it is not the rate of a wave.
 -/
 
