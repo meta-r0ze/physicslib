@@ -36,7 +36,10 @@
 
 ## QED matching
 
-- The exchange of two carriers. `CarrierStatistics.one_per_slot` has the minus sign from one content for each slot, if two carriers with no coupling move each as if alone and any two slots can be brought together. Show both on the registers.
+- **The exchange of two carriers.** The minus sign follows if an operation is fixed by what it does to one carrier (`SameOperation.minus`, `RootMeet.bank_sign`). Open:
+  * **Why is it fixed by that?** Two rules in the repo break it: to block a full slot, and to move the whole bank with each root event. Derive the test from the update, or find which of the three rules the update is. Relabelings alone do not settle it (`SlotExchange.words`).
+  * **Where is the sign kept?** Not in the two slots, since a slot is full or empty. A hop has to write its link. See if the link, or the spin of the carrier (`CarrierStatistics.two_pi_rotation`), holds it.
+  * Which slots of two sites are in one bank. For the vector carriers `MeetingSites.propagate` has the way from site to site.
 - The sign of a loop. `CarrierStatistics.loop_sign` has it for two carriers. Do it for the filled lower waves in a field.
 - **What part of the unit that a hop writes goes off as light?** `E8Transitions.Write` has the split that Gauss makes, one sixth and five sixths. When the speed changes, what goes off is the old field less the new one (`E8Transitions.Following.after`, for weak waves), so it is no fixed part of the unit. For long waves the count is the one of `SuddenLight`. What is left is the contact at short waves.
 - The weak operation and the hop on one charged record, in one execution.

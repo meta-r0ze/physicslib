@@ -10,7 +10,8 @@ completion gives unitary evolution with exact readout on all configurations.
 
 This specifies a higher-occupation completion, rather than setting all other
 sectors to zero. Bank allocation, coherent hopping admission and prices are
-inputs. In particular it does not derive fermionic statistics or E8 gate costs.
+inputs. In particular it does not derive fermionic statistics or E8 gate costs. With two
+carriers in the first bank it is not free motion: see `Statistics/SameOperation`.
 -/
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

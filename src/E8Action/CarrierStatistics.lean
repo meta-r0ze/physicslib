@@ -31,7 +31,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 * `slots_not_enough`: one content for each slot at one tick alone does not give the sign. The motion is needed.
 * `one_state_iff`: the minus sign is the same as this: no two are in one state, for each state and not for slots only. `stays`: each motion with no coupling keeps it.
 
-So the premise "an exchange is a full turn" can be replaced by three: a slot holds one content, two carriers with no coupling move each as if alone, and any two slots can be brought together. **The second one does the work.** Two carriers that push each other off a slot need no sign.
+So the premise "an exchange is a full turn" can be replaced by three: a slot holds one content, two carriers with no coupling move each as if alone, and any two slots can be brought together. **The second one does the work.** Two carriers that push each other off a slot need no sign. The folder `Statistics/` has what the registers say to this: the root turns reach all pairs of a bank (`RootMeet.bank_sign`), and the second one follows if an operation is fixed by what it does to one carrier (`SameOperation.minus`).
 
 **This is for single carriers.** A whole of two carriers gets the sign twice when it is exchanged, so two such wholes may be in one state. It is no rule for all records.
 

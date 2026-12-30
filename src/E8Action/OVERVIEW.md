@@ -703,6 +703,17 @@ TypedModes separates spacetime spin from internal carrier coordinates. Physical 
 - **States, statistics and readout (B.1):** `ReadoutRule` (an additive, basis-invariant,
   monotone readout weight is `r²`: `born`), `ClassAdmission` (all three glue classes admitted),
   `CarrierStatistics` (the sign of an exchange is `−1`, from one content for each slot and free motion, `one_per_slot`, or from an exchange as a full turn; exclusion).
+  **Two carriers in one bank** (folder `Statistics/`):
+
+  | Question | Answer | Where |
+  | --- | --- | --- |
+  | Do the tick and the root words settle the sign? | No. They move slots and never bring two together. A state with the plus sign goes on for ever | `SlotExchange.words`, `symmetric_tick` |
+  | Do the quarter turns of the roots? | Yes, in each bank of eight and for all three classes, if they act on each carrier by itself | `RootMeet.bank_sign` |
+  | Which rule for two carriers is the same operation as for one? | The one with the minus sign. An exchange through an empty slot then gives `−1` | `SameOperation.minus`, `past`, `kept` |
+  | Is it the rule that blocks a full slot? | No. It gives `+1` there, and two ways to write one operation come apart | `SlotExchange.triangle`, `SameOperation.blocking_fails` |
+  | Is it one root event for the whole bank? | No. A sum of root words that is nothing for one carrier is something for two | `SameOperation.event_fails` |
+  | And between sites? | On the ring of the walk for the vector carriers. Not between banks that never mix | `MeetingSites.propagate`, `SlotExchange.cross_bank` |
+
   `Entanglement` (that sign makes two carriers in one mode a singlet, `shared_mode`; no signalling;
   the pair reaches `2√2` where a shared record reaches at most `2`).
   `DistinctionEvents` (Pauli coincidence of identical carriers: electrons, `pairs_split`,
