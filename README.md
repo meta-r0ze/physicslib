@@ -19,7 +19,7 @@ The Lean proofs are as follows, each building on what comes before it. When some
  * [E8 Substrate](src/E8Substrate): PM's Six pillars on the vacuum giving the E8 lattice with its split on D4, clock 43, invariants, etc. Note: D10 does not persist by itself.
  * [E8 Action](src/E8Action): PM's OperatorAction on the substrate resulting in both the Lagrangian and General Relativity and gauge/scalar transport.
  * [E8 Constants](src/E8Constants): PM's substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
- * [E8 Transitions](src/E8Transitions): How nodes grow/decay and how they get further apart.
+ * [E8 Transitions](src/E8Transitions): How one node becomes two: how it forms, divides, binds or decays.
  * [E8 Transfer](src/E8Transfer): PM's three transfer modes (conduction, promotion, jump).  How information crosses between nodes of the E8 substrate: node elimination, routes through or around the reference, transfer across a wall and its phase, and transfer rates.
 
 ### PM applied to the E8 Node to get Particles
