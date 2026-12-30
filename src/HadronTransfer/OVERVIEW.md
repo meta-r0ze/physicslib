@@ -39,6 +39,12 @@ An isotropic second moment gives the axial average since the factors are quadrat
 | Which joint states are there, if spin is part of the slot? | `56`, for all pairs. **Nothing is shut out, and what keeps nucleons apart has to be a price** | `OnePlace.spin_in_slot` |
 | And if the spin is what a slot holds? | `20`, for a proton with a neutron. **Two protons do not fit at one place, and two neutrons do not** | `OnePlace.spin_in_content`, `no_two_alike`, `mixed_fits` |
 | Which of the two is it? | The first, if each carrier hops by itself (SCOPE, "Exchange of two carriers"). The second then leaves no state of two carriers. This takes all three directions of space | `OnePlace.content_needs_whole`, `two_directions` |
+| How much of two nucleons is in it? | `1/9`, for spins alike and for spin zero. Nothing for two alike nucleons with spins alike (proved, given that each carrier hops by itself) | `SlotOverlap.overlap`, `forbidden` |
+| How many colourless states are there? | `50`. The two that hold a part of two nucleons occur once each (by number) | `tools/six_quarks.py` |
+| Is it two nucleons, or one record of six quarks? | **One record.** No place and no label says which three is a nucleon, and any three are colourless with the weight `1/5`. Apart, the place says it (proved, given that a record with colour does not persist) | `OneWhole.share`, `by_place` |
+| What does the spin exchange cost beyond two nucleons apart? | `63/2` lines for spins alike and `51/2` for spin zero (proved given "Pair flip pricing" for each of the 15 pairs) | `Contact.returns`, `bills` |
+| Do two nucleons keep apart? | **Yes, in both channels**, even if the one record saves the whole row of a nucleon (`1839` against `3442` and more). Proved given that the exchange is paid on top of the hold. That is open for one nucleon also | `OneWhole.repels`, `repels_from_two` |
+| What is the cover of the one record? | It closes, one u quark has no rest slot, and the cover has two returns in place of four | `JointCover.merged`, `apart` |
 
 ## What is elsewhere
 

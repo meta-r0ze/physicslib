@@ -2,6 +2,8 @@ import HadronTransfer.NucleonExchange
 import HadronTransfer.PionSpin
 import HadronTransfer.OverlapSlots
 import HadronTransfer.OnePlace
+import HadronTransfer.SlotOverlap
+import HadronTransfer.OneWhole
 
 /-! # HadronTransfer
 
