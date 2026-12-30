@@ -709,6 +709,10 @@ TypedModes separates spacetime spin from internal carrier coordinates. Physical 
 
   | Question | Answer | Where |
   | --- | --- | --- |
+  | **What gives the minus sign?** | Each carrier hops by itself, and no slot ever holds two. This is enough on any links that hang together, with a price at each place | `OwnHops.minus` |
+  | Why should each hop by itself? | **Then two held records keep their rates side by side.** With a full slot that blocks, or one event for all, each changes the rate of the other, and no term of the bill says so | `SpokeRead.rule_test`, `rest_waves`; `PersistenceMechanics.JointParts.bill_adds` |
+  | What would an observer see? | Two charges on three spokes go to the far state by two ways. With the minus sign the two cancel, at any price of the places. With the plus sign they add | `SpokeRead.interference`, `priced` |
+  | Can one event move two charges? | Not one term of the list in `LinkWorld`, and this list is supplied. Two hops in one pulse can | `DoubleHop.not_one`, `effective` |
   | Do the tick and the root words settle the sign? | No. They move slots and never bring two together. A state with the plus sign goes on for ever | `SlotExchange.words`, `symmetric_tick` |
   | Do the quarter turns of the roots? | Yes, in each bank of eight and for all three classes, if they act on each carrier by itself | `RootMeet.bank_sign` |
   | Which rule for two carriers is the same operation as for one? | The one with the minus sign. An exchange through an empty slot then gives `−1` | `SameOperation.minus`, `past`, `kept` |

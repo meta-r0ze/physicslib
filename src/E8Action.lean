@@ -366,6 +366,9 @@ import E8Action.Execution.NodeBill
 import E8Action.Execution.JointRest
 import E8Action.Execution.DefectPrice
 import E8Action.Execution.HandoffUpdate
+import E8Action.Statistics.OwnHops
+import E8Action.Statistics.SpokeRead
+import E8Action.Statistics.DoubleHop
 import E8Action.Statistics.RootMeet
 import E8Action.Statistics.MeetingSites
 import E8Action.Statistics.SameOperation

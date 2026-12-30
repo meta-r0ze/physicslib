@@ -36,10 +36,10 @@
 
 ## QED matching
 
-- **The exchange of two carriers.** The minus sign follows if an operation is fixed by what it does to one carrier (`SameOperation.minus`, `RootMeet.bank_sign`). Open:
-  * **Does a carrier keep its own part toward a slot that another one also goes to?** This is all that is left for the sign (`BankBill.infinitesimal`). The machine also has one event for the whole bank, which never tries either part (`WholeBank`, `BankRepair`). Persistence and the count of repairs do not decide.
-  * **A phase of the way.** No register holds the sign, and the law of Gauss gives none (`ExchangeLinks`). A hop to one side has a spin factor that squares to zero (`E8Transitions.RootHop.link_square`), so a product of such hops is no full turn. Left is a phase of the whole pulse with two carriers. Compare only ways that end with the same links and spins.
-  * Which slots of two sites are in one bank. For the vector carriers `MeetingSites.propagate` has the way from site to site.
+- **The exchange of two carriers.** The minus sign follows if each carrier hops by itself (`OwnHops.minus`, SCOPE). Open:
+  * **Do kept rates ask for own hops?** For the three rules on three spokes yes (`SpokeRead.rule_test`). Show it for each rule that keeps one carrier for each slot, or find another one that keeps the rates.
+  * **Derive own hops from the update.** The list of the terms in `LinkWorld.Move` has one charge for each hop and none that reads a second one. The list is supplied (`DoubleHop.not_one`). In the registers of one bank a root event moves all (`WholeBank`), so say how a hop of one carrier is made there.
+  * **The vacuum is full of lower waves** (`E8Transitions.Filling`). With a full slot that blocks, say if any record has a rate of its own in it. If none has, that rule can not be the one of a world with records.
 - The sign of a loop. `CarrierStatistics.loop_sign` has it for two carriers. Do it for the filled lower waves in a field.
 - **What part of the unit that a hop writes goes off as light?** `E8Transitions.Write` has the split that Gauss makes, one sixth and five sixths. When the speed changes, what goes off is the old field less the new one (`E8Transitions.Following.after`, for weak waves), so it is no fixed part of the unit. For long waves the count is the one of `SuddenLight`. What is left is the contact at short waves.
 - The weak operation and the hop on one charged record, in one execution.

@@ -38,7 +38,7 @@ An isotropic second moment gives the axial average since the factors are quadrat
 | What does a register hold of one nucleon? | What is at each colour. The part numbers are not needed | `HadronSubstrate.ColourNames` |
 | Which joint states are there, if spin is part of the slot? | `56`, for all pairs. **Nothing is shut out, and what keeps nucleons apart has to be a price** | `OnePlace.spin_in_slot` |
 | And if the spin is what a slot holds? | `20`, for a proton with a neutron. **Two protons do not fit at one place, and two neutrons do not** | `OnePlace.spin_in_content`, `no_two_alike`, `mixed_fits` |
-| Which of the two is it? | Open. If each carrier moves by itself it is the first, since the second then leaves no state of two carriers. This takes all three directions of space | `OnePlace.content_needs_whole`, `two_directions` |
+| Which of the two is it? | The first, if each carrier hops by itself (SCOPE, "Exchange of two carriers"). The second then leaves no state of two carriers. This takes all three directions of space | `OnePlace.content_needs_whole`, `two_directions` |
 
 ## What is elsewhere
 

@@ -4,7 +4,7 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 [SCOPE](../../SCOPE.md#named-premises).
 
 - **Two nucleons that overlap (first).** In this order:
-  1. **Is the spin of a carrier part of its slot, or what the slot holds?** `OnePlace` has the count for both. With the first, two nucleons fit at one place. With the second only a proton and a neutron do. This is one question with SCOPE, "Exchange of two carriers": if each carrier moves by itself, it is the first (`OnePlace.content_needs_whole`).
+  1. The spin is part of the slot, if each carrier hops by itself (SCOPE, "Exchange of two carriers"; `OnePlace.content_needs_whole`). So two nucleons fit at one place, and what keeps them apart is a price.
   2. **Which joint states have two nucleons in them**, for spins alike and not alike.
   3. **What do they pay** beyond two nucleons apart? Use the price of a pair of spins as in one nucleon (SCOPE, "Pair flip pricing"). This gives how close two nucleons can get, and how many neighbours one can have.
   Two things wait for it:
