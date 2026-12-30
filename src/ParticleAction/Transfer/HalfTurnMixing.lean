@@ -28,7 +28,7 @@ The amplitude-versus-probability split matches `NodeElimination` (quarks reach t
 by two legs, lepton-axis states by one). The share is derived, not fitted:
 `ParticleTransfer.HalfTurnAperture.in_cycle_share` (PM-4 interface conduction and Closure). The
 quark value is SCOPE "Coherent return interface". The lepton value rides on the 12 jump, which keeps
-one named premise, whole-jump conductance (ParticleTransfer TODO).
+one named premise, whole-jump conductance (a ParticleTransfer named premise).
 -/
 
 namespace ParticleAction.Transfer.HalfTurnMixing

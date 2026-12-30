@@ -3,9 +3,9 @@ import E8Action.LabelInsertion
 import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 
 /-!
-**Status (2026-11).** This module reads wire carriers' axis `0` as the reference (lepton) axis and as
-time; the lepton-axis reading on the wire is withdrawn (`ExchangeAxis` status). The counts stand as
-carrier facts.
+This module reads wire carriers' axis `0` as the reference (lepton) axis and as
+time. The counts stand as carrier facts; this does not place protocol identity or Dirac components
+on the wire (`ExchangeAxis`).
 
 # Where in the tick an insertion sits does not change its light-mode element
 

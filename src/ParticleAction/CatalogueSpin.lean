@@ -5,7 +5,7 @@ import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 /-!
 # A finite little-group restriction
 
-Superseded for the spin value: the continuous generators fix `j` on the records (ParticleSubstrate
+The continuous generators fix `j` on the records (ParticleSubstrate
 `RecordLabels.spin_casimir`: `j = 1/2`; `GaugeModes.vector_casimir`: `j = 1`; the scalar `j = 0`).
 This module keeps the finite occurrence certificate and the rotation parities.
 
@@ -21,8 +21,8 @@ The central sign certifies half-integral parity. Vector components have
 integral parity, but this does not establish transverse photon helicities.
 
 The spin fibre and the internal packet inventory are distinct factors.
-Attaching this fibre to a named physical particle still needs an admission
-map from the selected walk's modes. No spin degeneracy multiplies the
+The admission map from the selected walk's modes to a named physical particle
+is not settled here. No spin degeneracy multiplies the
 sixteen chiral channel count in Catalogue.
 -/
 noncomputable section

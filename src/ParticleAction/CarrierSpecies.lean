@@ -1,7 +1,6 @@
 import ParticleAction.ProtocolInventory
 
-/-! **Experimental/candidate module.**
-
+/-!
 # Carrier → species bridge
 
 The substrate link/channel labels live in E8Action/E8Substrate.  The base routing

@@ -10,18 +10,16 @@ quark doublet bit from a persisting massive label. Both inputs have the same act
 charge, with weight one half. This applies to arbitrary comparison schedules sharing
 the same record preparation and interacting only through packet hypercharge.
 
-**Legacy audit status.** The record Toll rows are derived as exact flag
-comparisons for the candidate reference record (`writeFlagCount_eq_hamming`), but the
-reference choice and the heavy-label weight remain premises/undetermined. The
-down geometric mean is conditional on the colour reference and a common bit
-price; it is not a persistence-derived mass. The P3 least-Toll reference is
-per label (up lepton, down colour, electron lepton, neutrino colour); the
-selected Tolls are all 1, so the geometric mean holds only as an equal-Toll
-case, not as a universal colour-row statement. Status: conditional/consistent,
-not contradicted; the single-reference heavy writer assumption is contradicted
-as universal.
+The record Toll rows are exact flag comparisons for the reference record
+(`writeFlagCount_eq_hamming`); the reference choice and the heavy-label weight
+are not settled here. The down geometric mean is conditional on the colour
+reference and a common bit price; it is not a persistence-derived mass. The
+P3 least-Toll reference is per label (up lepton, down colour, electron lepton,
+neutrino colour); the selected Tolls are all 1, so the geometric mean holds
+only as an equal-Toll case, not as a universal colour-row statement. The
+single-reference heavy writer assumption is contradicted as universal.
 
-The full and lepton-only comparison costs can still be evaluated as expected flag
+The full and lepton-only comparison costs can be evaluated as expected flag
 counts. Their minimum additive cost for a prescribed independent requirement table is
 separate from the ability of those comparisons to write a reversible control record.
 
@@ -76,11 +74,10 @@ adds a conditional half flag for a written-bit reset with a fresh
 zero. Actual writer traffic and the difference in remaining paid
 work still decide the polarity.
 
-Open premises.
-
-- Supply and renew the occupied seed, admit the joint current, controlled phases and crossing, and schedule the two wall insertions. Retain reset or export in the record trace. See the [clock ledger](../ParticleSubstrate/OVERVIEW.md#retained-classical-limits-and-counterexamples).
-- Derive the event and tariff. Choose which visits register, which polarity persists, and how the displacement and preparation prices enter. For a price on the node rather than the direct flip, use `node_toll_raises_heavy`.
-- The half-period and node-phase diagnostics suggest competing scores. Their selected cadence and paid visits remain open.
+The accounts are conditional on the record supply, current, phases, crossing, wall
+insertions, tariff and visit choices; these are not settled here. See the
+[clock ledger](../ParticleSubstrate/OVERVIEW.md#retained-classical-limits-and-counterexamples).
+For a price on the node rather than the direct flip, use `node_toll_raises_heavy`.
 
 
 

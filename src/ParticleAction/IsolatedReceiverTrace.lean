@@ -458,7 +458,7 @@ theorem localizedSum43Fast_eq_pattern :
       localizedSum43Fast either r x0 = patternSum (firingPattern either r) x0 := by
   decide +kernel
 
-/-- Task B(c): the 43-tick localized sum is the table entry of the exchange
+/-- The 43-tick localized sum is the table entry of the exchange
 pattern.  The state is `(tick 3 either)^[k] (localizedEmbed ...)` with
 `activePacket`. -/
 theorem localizedSum43_eq_pattern (either : Bool)
@@ -467,7 +467,7 @@ theorem localizedSum43_eq_pattern (either : Bool)
   rw [← localizedSum43Fast_eq]
   exact localizedSum43Fast_eq_pattern r x0 either
 
-/-- Task B(b): rotating both the packet site and the retained request field
+/-- Rotating both the packet site and the retained request field
 leaves the localized 43-tick sum unchanged. -/
 theorem localizedSum43_rotate (either : Bool)
     (r : IsolatedSite → IsolatedRequests) (x0 d : IsolatedSite) :
@@ -487,7 +487,7 @@ theorem localizedSum43_x0_depends :
   rw [localizedSum43_eq_pattern, localizedSum43_eq_pattern]
   decide +kernel
 
-/-- Task B(a): AND and OR sums differ exactly when their exchange-pattern
+/-- AND and OR sums differ exactly when their exchange-pattern
 table entries differ.  This is a decidable condition on the retained request
 field. -/
 def sumsDiffer (r : IsolatedSite → IsolatedRequests) (x0 : IsolatedSite) : Prop :=
@@ -768,7 +768,7 @@ theorem full_uniform_flag_count_six (x0 : Fin 6) (k : Fin 43) :
   revert x0 k
   decide +kernel
 
-/-! ## Task F: unconstrained least Toll
+/-! ## Unconstrained least Toll
 
 The table `patternSum` has minimum zero exactly on the empty firing pattern.
 -/
@@ -851,7 +851,7 @@ theorem localizedSumN_four_zero8_iff_empty :
         ∀ x : Fin 4, RingReceiver.exchange either (r x) = false := by
   decide +kernel
 
-/-- Task F Step 2: on the 4-ring, zero receiver sum is equivalent to an empty
+/-- On the 4-ring, zero receiver sum is equivalent to an empty
 firing pattern. -/
 theorem localizedSumN_four_zero_iff_empty (either : Bool)
     (r : Fin 4 → IsolatedRequests) (x0 : Fin 4) :
@@ -866,7 +866,7 @@ theorem localizedSumN_four_zero_iff_empty (either : Bool)
   · intro h
     exact localizedSumN_zero_of_empty_firing 4 43 either r x0 h
 
-/-! ## Task G: record bookkeeping and receiver flags -/
+/-! ## Record bookkeeping and receiver flags -/
 
 def bitInt (b : Bool) : ℤ := if b then 1 else 0
 

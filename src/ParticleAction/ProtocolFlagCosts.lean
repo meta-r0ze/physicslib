@@ -370,7 +370,7 @@ section evaluates the static flags under that conversion.
   conversion excludes is an ordinary schedule condition here.
 
 The steps and counts are not derived. This section shows only that the static flags with the
-derived conversion admit the charged order and any ratio size; the schedule remains open.
+derived conversion admit the charged order and any ratio size; the schedule is not settled here.
 -/
 section Survival
 open E8Action.TollAmplitude Real
@@ -454,7 +454,7 @@ The first is positive only for `d < ½`, the second only for `d > ¾` (`step_ord
 The two hypercharge steps already selected in the library: the charged selector's `3π/4`
 (`ChargedInsertion`) has `d = ½`. Electron and down tie, and up flags more (`selector_step_flags`).
 The vacancy preparation's `6π/5` (`VacancyPreparation`) has `d = (5 + √5)/8 > ¾` and orders down above up
-but electron below down (`vacancy_step`). A step with `d < ½` is still to be found natively.
+but electron below down (`vacancy_step`). No native step with `d < ½` is found here.
 -/
 
 /-- The down flag lies in `[0, 1]`. -/

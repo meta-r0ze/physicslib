@@ -9,8 +9,7 @@ HadronTransitions 9
 PMAtoms 32
 PMChecks 1
 PMCosmology 3
-ParticleAction 49
 ParticleConstants 6
 ParticleTransfer 24
-ParticleTransitions 26
+ParticleTransitions 25
 PersistenceMechanics 7

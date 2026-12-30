@@ -28,17 +28,16 @@ electron      0, 1, 2
 neutrino      0, 1, 2
 ```
 
-The per-tier mass/decay status is a provenance ledger, not a derivation.  A
-status records what the current library proves: `e8`, `comparison`, `partial`,
+The per-tier mass/decay entry is a provenance ledger, not a derivation. An
+entry records what the current library proves: `e8`, `comparison`, `partial`,
 `blocked`, `notModeled`, or `stable`.
 
-**Legacy audit status.** The tier sets are retained as a declared ledger and are
-not derived by the persistence rebuild. The bit-ring trace has no
-address-to-tier bit. Status: consistent premise, not contradicted.
+The tier sets are a declared ledger and are not derived by the persistence
+rebuild. The bit-ring trace has no address-to-tier bit.
 
 The isolated-excitation trace books a label Toll on a 43-tick receiver period.
 It carries no address-to-tier bit, so it does not replace this assignment.
-The tier sets stay premises; `wireTier` still takes the identification as an
+The tier sets are premises; `wireTier` takes the identification as an
 explicit input.
 
 ## Step counts checked against the tier hierarchy
@@ -168,7 +167,7 @@ theorem leading_three {shape : Shape} {capacity : Tier → ℝ} (h : TierLadder 
  · rw [(delta_counts .box).2.2.2,OccupancyCost.cost_oneEvent,mul_one] at hc
    simpa using hc
 
-/-- An event-count Capacity premise still needs the F2 currency bridge.
+/-- The F2 currency bridge from event-count Capacity to `OccupancyCost.massEvents` is not settled here.
 The existing massEvents definition alone selects no phase for the held cone. -/
 theorem tier_phase_bridge {shape : Shape} {capacity : Tier → ℝ} (h : TierLadder shape capacity)
  (tier : Tier) (phasePerTick : ℝ) :

@@ -38,8 +38,8 @@ With nonzero extra amplitude and a common bare resonant detuning,
 in the full two-wall Hamiltonian, with invertible crossing and reference
 flip. The channel selectors specify
 where a conditional pulse acts. The native law that admits and fires it,
-its pulse area, and the existence of a shared stationary calibration
-remain open.
+its pulse area, and the existence of a shared stationary calibration are
+not settled here.
 
 The [charged lift below](#the-charged-lift) counts the
 same selector and crossing support for every charged label.

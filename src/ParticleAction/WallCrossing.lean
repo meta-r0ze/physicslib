@@ -18,8 +18,8 @@ three concrete pairs are `generation_vector_crossing`,
 `generation_spinor_crossing` and `generation_conjugateSpinor_crossing`, each
 with the clock signature of its coset.
 
-The identification of the sixteen channels with the internal `D4` remains a
-named placement premise; the step-to-cost rule remains open.
+The sixteen channels are placed in the aligned internal `D4` in `ChannelPlacement`
+(`channelCoord_d4`); the step-to-cost rule is not settled here.
 -/
 
 namespace ParticleAction.WallCrossing

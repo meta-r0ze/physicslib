@@ -5,8 +5,7 @@ import E8Action.AmplitudeTrace
 import E8Constants.MatterRunning
 import Mathlib.Tactic
 
-/-! **Experimental/candidate module.**
-
+/-!
 # Carrier amplitudes from E8 couplings
 
 A base-species amplitude slot with electromagnetic, weak and strong E8 couplings.

@@ -10,7 +10,7 @@ Two paired root quarter phases give the marked half-bank phase for each
 binary mixer. Conjugating one root phase by the completed low mixer
 implements the single marked port. The common odd i phase restores the
 two binary mixers' accumulated phase. All operations here are on one
-carrier; the joint electric write on a payload and this bank remains open.
+carrier; the joint electric write on a payload and this bank is not settled here.
 -/
 
 noncomputable section

@@ -3,9 +3,9 @@ import Mathlib.Data.Matrix.Mul
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
-**Status (2026-11).** The algebra below (`partner_difference`, `projector_cross`,
-`reference_reading`, `odd_reference_no_split`) is general. Its application to "a protocol's carrier
-state `(o ± e)/√2` on the wire's axis mode" is withdrawn: wire modes are spinor components, not
+The algebra below (`partner_difference`, `projector_cross`,
+`reference_reading`, `odd_reference_no_split`) is general. It is not applied to "a protocol's carrier
+state `(o ± e)/√2` on the wire's axis mode": wire modes are spinor components, not
 protocols (`DoubletSign`, `E8Action.ColourRegister`).
 
 # The protocol readout: how a weak pair reads its shared wire mode
@@ -23,7 +23,7 @@ channel's carrier state. (Unnormalized below: `o ± e`; divide by `2` for unit s
 * `reference_reading`: adding `ε |r⟩⟨r|` to an operator with no cross term makes the partners differ
   by `4ε ⟨o|r⟩⟨r|e⟩`.
 
-**Which reference (correction, 2026-11).** On the wire the maintained reference is
+**Which reference.** On the wire the maintained reference is
 `ChiralityConvention.physicalBackground`, a vector of the wire's sites: it lies in the odd sector
 and has no even component. So maintenance acting on the wire splits no partners
 (`odd_reference_no_split`). The analysis below needs maintenance at the *channel* layer, where the

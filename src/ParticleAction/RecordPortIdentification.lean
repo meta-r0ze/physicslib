@@ -42,7 +42,7 @@ lepton = `(true,false)` (neutrino), in `(sector,position)` order. -/
 def refRecord (colourReference : Bool) : Record :=
   if colourReference then (false, false) else (true, false)
 
-/-- Task H Step 1: the reference records reproduce both ParticleAction rows. -/
+/-- The reference records reproduce both ParticleAction rows. -/
 theorem writeFlagCount_eq_hamming :
     ∀ (colourReference : Bool) (c : Channels),
       WireSchedule.writeFlagCount colourReference c =
@@ -351,7 +351,7 @@ theorem bitRingTotal43_hamming_zero (c : Channels) (colourReference : Bool)
   rw [ite_eq_right]
   simp [hb]
 
-/-! ## Task 1: stationarity bridge to the native background -/
+/-! ## Stationarity bridge to the native background -/
 
 /-- The bit-ring background as a native reference configuration: one constant
 reference value on every site and every carrier label. -/

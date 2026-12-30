@@ -1,7 +1,7 @@
 import ParticleAction.ElectricPrimitiveFlagCosts
 import E8Action.WallChiralCurrent
 
-/-! Abstract electric-kick masks and supplied state-flag accounts on spacetime spin times an independent packet. The internal-axis register current/readout is retired. These circuit identities do not select a microscopic implementation or minimum price.
+/-! Abstract electric-kick masks and supplied state-flag accounts on spacetime spin times an independent packet. No mass row uses the internal-axis register current/readout. These circuit identities supply no microscopic realization or minimum price.
 The rest line hamiltonian 0 δ is the aligned-root line at rest
 (`ParticleSubstrate.RootFermion.root_rest`). -/
 noncomputable section

@@ -316,7 +316,7 @@ In every mu packet exactly one branch runs on a time orientation (`t+` or `t-`, 
 wires, `RowTemplate.boundary_wires_are_time`) and three on the spatial lines; the time branch is
 long exactly when the spatial ones close. So a packet either closes on its three position wires and
 carries its boundary wire for a refresh, or closes on its boundary wire and carries the three
-position wires. Lattice fact for `BoundaryHolonomyOwnsPath` (ParticleConstants TODO): which execution owns the
+position wires. Lattice fact for `BoundaryHolonomyOwnsPath` (a cited reading in ParticleConstants): which execution owns the
 closing path depends on the packet. -/
 theorem mu_time_branch_opposes_space : ∀ p ∈ packets 0 (leptonL 1),
     ((hopsFrom 0 1 p).filter (fun r => direction r = some 0 ∨ direction r = some 1)).length = 1 ∧

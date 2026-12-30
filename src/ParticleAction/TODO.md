@@ -20,3 +20,14 @@ Questions about pricing the `MassHop` and `NeutralCarriers` routes belong in the
   `uniform_if_inherited` is the proved channel-symmetry route (requires the inherited law `hP`).
   Establish the writer's physical population/symmetry premise before reading these as uniform
   initial data. See `tools/premise_audit.md` §2.
+
+## Open questions
+
+- Spin-fibre admission: an admission map from the selected walk's modes to a named physical particle (`CatalogueSpin`).
+- Charged insertion: the native law that admits and fires a conditional pulse, its pulse area, and a shared stationary calibration (`ChargedInsertion`).
+- Joint electric write: the joint electric write on a payload and the four-coordinate carrier bank (`ElectricCoordinateDecoder`).
+- Heavy-flip record: the reference record and heavy-label weight; supply and renewal of the occupied seed; the joint current, controlled phases and crossing; scheduling the two wall insertions; retaining reset or export; the event, tariff, registered visits, persisting polarity and displacement/preparation prices; and the selected cadence and paid visits from the half-period and node-phase diagnostics (`HeavyFlipRecords`).
+- Charged Toll ladder: a schedule and a native static hypercharge step with down flag `d < ½` (`ProtocolFlagCosts`).
+- F2 currency bridge: from event-count Capacity to `OccupancyCost.massEvents` for `TierLedger.tier_phase_bridge` (`TierLedger`).
+- Wall-crossing cost: the step-to-cost rule (`WallCrossing`).
+- Wire writer account: physical seed supply, loading admission, visits and paid flags, joint coupling/scheduling/pricing, physical pulse tariff and allocation, export encodings/visits/tariffs, writer-to-receiver encoding, reference renewal, inverse uncompute and reuse tariff (`WireSchedule`).

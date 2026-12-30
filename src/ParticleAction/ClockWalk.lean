@@ -14,8 +14,7 @@ and moves the receiver site `n` places (`forward_walk`); the same holds backward
 (`backward_walk`). Every generation has a root in its coset (`exists_root_of_key`).
 
 This is the one-step, lattice form. The walk-operator form, for the whole amplitude walk, is ParticleSubstrate
-`AlignedRootWalk.walk_preserves_generation`. The record-level six pillars are in ParticleConstants `RowRecord`
-(the retired supplied-firing ring screen is in git history).
+`AlignedRootWalk.walk_preserves_generation`. The record-level six pillars are in ParticleConstants `RowRecord`.
 -/
 
 noncomputable section

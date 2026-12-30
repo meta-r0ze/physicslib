@@ -13,7 +13,7 @@ import PersistenceMechanics.Requirements
 import Mathlib.InformationTheory.Hamming
 
 /-!
-# Constraints from retired ParticleAction constructions
+# Constraints from ParticleAction constructions not used by mass rows
 
 These counterexamples constrain future particle identification. They do not
 select the amplitude generator, an energy reference or a particle identity.
@@ -26,16 +26,16 @@ resource ownership. The old label record cannot decode the generation.
 Nonzero root keys alone do not force a visit to key zero. Root-word length is
 not its modular clock reading. A zero-key lattice point is not a typed packet
 or an identified stationary vacuum. These are limits on inference, not a new
-vacuum admission. The withdrawn 2026-11-23 flat baseline-Toll lead is not a physical fit to
+vacuum admission. No mass row uses the flat baseline-Toll lead; it is not a physical fit to
 retry. Its apparent +0.18-sigma agreement failed one common sign rule:
 Capacity, Map and regulator signs were wrong; reversing all signs did not
 repair Toll/Margin, and Protocol+Governor differed from the proposed muon
 feedback by +226 sigma. Six pillar names and a residual supply no missing
-charges. These historical comparison notes add no measured source value.
+charges. These comparison notes add no measured source value.
 
 Full cycle parity lives in ParticleSubstrate.ClassicalLimit. The one-site
-nonclosure counterexamples are retained below. The supplied-firing ring screen
-and its countermodels are retired (git history). See OVERVIEW's tried-and-retired table for history.
+nonclosure counterexamples are retained below. No mass row uses the
+supplied-firing ring screen or its countermodels.
 -/
 noncomputable section
 namespace ParticleAction.NoGo
@@ -196,7 +196,7 @@ theorem price_support_not_determined_by_value :
 
 end ParticleAction.NoGo
 
-/-! Counterexamples retained from the retired receiver comparison. -/
+/-! Counterexamples from the receiver comparison, which no mass row uses. -/
 namespace ParticleAction.NoGo
 open ParticleSubstrate
 open ParticleAction.ReversalEvents ParticleAction.RingRates
