@@ -15,7 +15,7 @@ null vector is not only a leading-order statement:
 So at the resonance the lightest state of every protocol is exactly massless on the wire, to all
 orders in the light–gapped coupling. A nonzero lightest mass (`m_e`, `m_u`, `m_d`) is not a
 higher-order wire effect: it needs the flip off the resonance, which the stationary selection
-excludes, or a term from the protocol register (E8Action TODO, bridge (b); light mass per generation is FC's row;
+excludes, or a term from the protocol register (light mass per generation is FC's row;
 a price floor on persisting options, `PersistingSelection.floor_selects`; persistence in motion
 alone does not force it, ParticleConstants `NeutralAxial.no_floor`).
 -/

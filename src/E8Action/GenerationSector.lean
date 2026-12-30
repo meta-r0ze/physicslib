@@ -14,8 +14,7 @@ glue-class labels, exhaustively.
 A generation state puts a nontrivial class `b` on wall 1 and a nontrivial class `c ≠ b` on wall 2
 (`IsGen`), an off-diagonal coset of `D₄* ⊕ D₄*`; its label is `b + c`, the third class
 (`E8Action.GenerationLabel`). There are six ordered pairs (`gen_count`), two orientations per label.
-`E8Action.GenerationWalls` instead encodes a generation's modes as single carriers on one wall;
-relating the two state spaces is the next step (`TODO.md`).
+`E8Action.GenerationWalls` instead encodes a generation's modes as single carriers on one wall.
 
 **E₈ moves (translations by `(a, a)`).**
 * `E8Action.GenerationLabel.root_move_conserves`: they conserve the label.

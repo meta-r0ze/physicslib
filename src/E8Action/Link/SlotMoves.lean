@@ -8,7 +8,7 @@ Units on links could need three acts: a unit goes to the other end of its link, 
 
 | Act | By routing? | Why |
 | --- | --- | --- |
-| A unit goes to the other end | Yes: exchange two slots | `routing`. It still needs someone who chooses the link |
+| A unit goes to the other end | Yes: exchange two slots | `routing`. It needs someone who chooses the link |
 | All links of the world turn at once | Yes: go one hop, then take the opposite label | `stream_turn` |
 | Each carrier goes its own way and keeps its label | It breaks the share: a link can then hold two units or none | `stream_breaks` |
 | **A square turns if it goes round** | **No** | `square_not_even` |

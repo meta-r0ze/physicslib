@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.Matrix.Hermitian
 /-!
 # Within one convention the wall crossing is one-directional, so it is not Hermitian
 
-Step 5 of the generation sector (`E8Action/TODO.md`). `E8Action.WallExchange`: the
+`E8Action.WallExchange`: the
 inter-wall link `Y` is Hermitian exactly when the update is symmetric under the wall-parity
 exchange. `E8Action.InterWallDiagonal` and `LabelInsertion` split on whether it is. This module
 settles it for the equal-class crossing within one orientation convention.

@@ -3,7 +3,7 @@ import E8Action.BranchGateBoundary
 import E8Action.Machine.CarrierEvents
 
 /-!
-# Why the preparation still needs a primitive implementation and price
+# Why the preparation requires a primitive implementation and price
 
 In a fixed carrier/register basis, finite words of permutations and diagonal
 phases cannot prepare the required two-support coherent state from a basis
@@ -11,7 +11,7 @@ seed. The concrete beta preparation is outside that library. Thus pricing
 it as one existing permutation/root event is not justified by the current
 basis-label model. This does not exclude another coherent encoding, initially
 coherent resources or a richer E8-derived operator model; those resources
-and their preparation still need an implementation and tariff.
+and their preparation need an implementation and tariff.
 -/
 noncomputable section
 namespace E8Action.PrimitiveRecordBoundary

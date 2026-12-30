@@ -15,9 +15,6 @@ one rate solution: `(1/12,1/12,sqrt 2/12)`. Its bare Wilson cancellation is
 `W = m0 = 1 + sqrt 2`. The fourth-order Wilson operator need not be isotropic:
 its light mass contribution begins at order eight (`GenerationIndex`).
 
-(The orientation and mass-polynomial analysis of the retired light-operator mass route was
-removed 2026-12-17; git history.)
-
 `ReferenceDetuning` keeps the reference-wall flip at zero. For the supplied
 stationary pricing and flip options, `OtherWallStationary.economy_selects`
 gives the resonance. We reuse that equation without choosing kappa.
@@ -27,7 +24,7 @@ block they lie on the other wall; a supplied spin polarization embeds them
 with positive chirality, disjoint from ReferenceDetuning's negative-chirality
 reference wall. This construction does not
 supply a joint native carrier/address/charge intertwiner. In particular,
-a reference-wall kernel is not yet the specified reference background, and
+a reference-wall kernel is not the specified reference background, and
 no electric charge or charged-lepton identification is inferred here.
 The zero-product case is separate and has basis kernels at zero edges.
 -/

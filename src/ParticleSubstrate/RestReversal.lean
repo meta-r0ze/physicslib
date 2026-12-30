@@ -29,7 +29,7 @@ At zero root rates, every momentum symbol is the same on-site coin and
 there is no spatial transport. With identity coin it is the identity walk.
 A single chiral component at nontrivial momentum is then stationary, not
 proved moving. A physical kinetic/crossing split, vacuum and mode admission
-remain open. No mass or occupancy law is inferred from symmetry alone.
+are not settled here. No mass or occupancy law is inferred from symmetry alone.
 -/
 noncomputable section
 namespace ParticleSubstrate.RestReversal

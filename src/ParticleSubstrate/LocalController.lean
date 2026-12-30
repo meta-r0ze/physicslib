@@ -32,7 +32,7 @@ check the local operations against their certified forms. The same
 table applies at every site. The three-site stencil is a finite
 encoding of one update, and the global rule acts on the open line.
 One stream shift per encoded tick is part of this model. The physical
-shift duration on the substrate clock remains open.
+shift duration on the substrate clock is not settled here.
 
 This encoding restricts the guard to the arrivals and the local
 retained requests. In particular it keeps the probe and transport
@@ -112,8 +112,8 @@ same traces. Reversibility and the listed primitive operations do
 not give those inputs.
 
 The tie applies to the stated account and family. The full wire
-still needs its occupied state family, controller and paid work. The record reference remains
-undetermined. The reset-inclusive bounds `3/4`, `27/32` and `9/10`
+requires its occupied state family, controller and paid work. The record reference is
+not fixed. The reset-inclusive bounds `3/4`, `27/32` and `9/10`
 from the [writer schedule](../ParticleAction/WireSchedule.lean)
 still require the actual booked population, admitted writer polarities,
 separate balanced resets and the signed remaining price.
@@ -144,7 +144,7 @@ gives zero for the retained ring. `ring_erasure_survivor_eq`
 therefore leaves the normalized supplied prior. A mixed boundary
 export still requires a source port and disposition. Its prior
 requires the accessible initial family and its masses. On the
-electric writers, a physical erasure-reset threshold still needs
+electric writers, a physical erasure-reset threshold requires
 the difference of their booked bit counts.
 
 **Outcome.** No general AND/OR quotient and no selection follow.

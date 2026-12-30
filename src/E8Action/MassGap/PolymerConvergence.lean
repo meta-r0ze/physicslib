@@ -39,9 +39,9 @@ volume.
 
 The criterion gives a positive partition function and local ratio bounds. A mass gap also needs
 the ratio `Z S / Z (S − γ)` to depend only exponentially weakly on polymers far from `γ`
-(decay of correlations). That is the next step: the deletion recursion is a contraction under
-the same criterion. Also still open: turning ratio decay into a transfer-matrix gap, and the
-geometric bridge that derives the criterion's hypothesis from `ContourCount`.
+(decay of correlations). The deletion recursion is a contraction under the same criterion;
+ratio decay is in `PolymerDecay`, and the geometric bridge from `ContourCount` is in
+`PolymerBridge`.
 -/
 
 namespace E8Action.MassGap.PolymerConvergence

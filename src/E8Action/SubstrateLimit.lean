@@ -17,12 +17,12 @@ shift `d` (`|sin x − sin y| ≤ |x − y|`). Over the 24 roots `Σ_r (r·d)² 
 
 This is the domination a limit theorem needs: the combined kernel is bounded on the zone by
 `min(1/Δ₀³, (4π²)³/|k|⁶)`, a function that does not depend on the spacing and is integrable with a
-numerator up to `|k|` (bridge task B4 (i)).
+numerator up to `|k|`.
 
 * `vertex_tendsto`: with that domination, dominated convergence gives the limit: for any substrate
   numerator `w a` that tends to `w₀` and is bounded by `c(1 + |k|)` (a constant or linear Dirac
   numerator, such as `sin(a k)/a`), `∫_zone w a/combined³ → ∫_{ℝ⁴} w₀/combinedC³` as `a → 0`.
-  Matching the physical numerator and subtraction to the kernels below remains open.
+  Matching the physical numerator and subtraction to the kernels below is not settled here.
 * `symbol_diff_le`: a shift moves the symbol by at most `|d|(2|k| + |d|)`, uniformly; so two
   combined denominators of equal total weight differ by `C(1 + |k|)` (`combined_sub_le`).
 * `zone_dct`: dominated convergence on the growing zone, for any integrand bounded by `K/(1 + |k|)⁵`.

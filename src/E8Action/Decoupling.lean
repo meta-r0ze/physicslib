@@ -1,7 +1,7 @@
 import E8Action.LeadingLog
 
 /-!
-# A lepton runs only above its mass (bridge task B8, decoupling)
+# A lepton runs only above its mass (decoupling)
 
 The massless loop's shell gives the log (`LoopMeasure.log_shell`: `∫ 2π²/r = 2π² ln(M/μ)`). A
 lepton of mass `m` has the radial kernel `2π² r³/(r² + m²)²` instead.

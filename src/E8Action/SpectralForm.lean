@@ -2,7 +2,7 @@ import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
-# The dressed propagator has a spectral form (bridge task B6 (b))
+# The dressed propagator has a spectral form
 
 On a finite substrate the dressed photon's two-point function is a resolvent: a source `v` (the
 current acting on the vacuum) and a self-adjoint operator `T` (the substrate's squared mass on the
@@ -20,8 +20,8 @@ states the current makes). The response `x` to the source at parameter `z` solve
   `Rate[⟪v, x⟫] = Σᵢ |⟪bᵢ, v⟫|² Rate[1/(z − λᵢ)]`. With `Rate[1/(z − λ)]` the massive-photon rate
   `Gamma1(√λ)` this is the dispersive form `∫ ρ Gamma1` with `ρ = Σᵢ |⟪bᵢ, v⟫|² δ(· − λᵢ)`.
 
-Open: that the substrate's weights tend to the continuum electron-loop density
-(`ParticleTransitions.RadiativeDispersion.spectralDensity`) as the torus grows.
+That the weights of the substrate tend to the continuum electron-loop density
+(`ParticleTransitions.RadiativeDispersion.spectralDensity`) as the torus grows is not settled here.
 -/
 
 noncomputable section

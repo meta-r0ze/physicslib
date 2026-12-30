@@ -62,10 +62,10 @@ registrations by component owner. It equals
 boundary erasures. Each registration must be a single event in that
 list. Multiple readers do not prove multiple executed writes. The
 identity uses the uniform law on the supplied sample space of
-`EventCount`. A nonuniform law still needs its supplied masses and the
+`EventCount`. A nonuniform law requires supplied masses and the
 weighted accounting rule (`EventAccounting.weighted_linear`).
 
-| Component | Certifiable account | Stage still missing |
+| Component | Certifiable account | Stage requiring admission |
 | --- | --- | --- |
 | Clock | Clock phase and duration bounds. | Price of physically advancing and sharing the clock. |
 | Registers | Occupation is conserved under the encoded update. | Cost of a physical read, write or preparation outside the specified counters. |

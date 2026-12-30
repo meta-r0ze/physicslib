@@ -5,7 +5,7 @@ import E8Action.RectangularEvolution
 import Mathlib.Data.Fintype.Option
 
 /-!
-# Counterexamples from retired receiver particle constructions
+# Counterexamples for receiver particle constructions
 
 These theorems constrain node models and future comparisons. They do not
 supply particle dynamics. The native amplitude walk needs no gate to make

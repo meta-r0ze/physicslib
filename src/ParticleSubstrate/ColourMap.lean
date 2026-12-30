@@ -290,8 +290,7 @@ theorem colour_step (θ ξ : ℝ) :
 (E8Action `RootMaintenance.event_is_root`, `FactorRepair`), so a word of them permutes the colours,
 and the abelian phase riding on events is one scalar `c`. If the step `diag(u, 1, ū)` of
 `colour_step` were such a scalar times a permutation, then `u = 1`: no turn at all, rational or
-irrational. A recurring colour disturbance from E8 events is therefore a finite-order permutation
-(ParticleSubstrate TODO, "Colour record"). -/
+irrational. A recurring colour disturbance from E8 events is therefore a finite-order permutation. -/
 theorem colour_step_not_permutation (u c : ℂ) (hu : u ≠ 0) (σ : Equiv.Perm (Fin 3))
     (h : ∀ i j, diagonal ![u, 1, star u] i j = c * (if σ i = j then 1 else 0)) : u = 1 := by
   have h11 := h 1 1

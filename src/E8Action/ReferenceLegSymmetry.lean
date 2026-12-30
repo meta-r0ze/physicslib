@@ -16,7 +16,7 @@ and the native words intertwine the classes with one coordinate matrix (`Machine
 .intertwining`). So for a reference fixed by that reflection, an `s` leg and a `c` leg related by it
 have the same flag: this whole family of reference-readout mechanisms gives no magnitude asymmetry.
 A surviving mechanism needs a reference, preparation, projector or timing that the reflection does
-not fix. Recorded as a negative result (2026-11).
+not fix. Recorded as a negative result.
 -/
 
 namespace E8Action.ReferenceLegSymmetry

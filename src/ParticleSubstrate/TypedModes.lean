@@ -46,8 +46,7 @@ changes the zero's wall, not its charge. No rates or measured masses are chosen.
 
 The statements concern the supplied first-order light operator. The physical
 sector admission, its identification with the full ParticleSubstrate coin, and the event/rate
-law remain open. The internal-axis Dirac realization and its duplicate conflict records are
-retired. ColourRegister.colour_not_on_axes remains the placement-independent
+law are not settled here. ColourRegister.colour_not_on_axes remains the placement-independent
 no-go theorem. This is the canonical spin/type/generation placement.
 -/
 

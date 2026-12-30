@@ -23,8 +23,7 @@ The optional vacuum-lock screen is precisely the existing zero-momentum
 Hamiltonian kernel. Identifying it with a physical sector's coherence is a
 named premise; a general coin is not restricted to that kernel here.
 
-The survival screen that stored supplied pillar predicates per label (`Hypotheses`, `Survives`,
-`RealizesGeneric`) is retired: a record's six pillars are theorems of its execution (E8Action
+A record's six pillars are theorems of its execution (E8Action
 `Execution`: `ModeRecord.modeRecord_six_pillars`; ParticleConstants `RowRecord.electron_record_six_pillars`, the
 muon and tau composites), isolated colour fails by ParticleAction `ColourConfinement.isolated_colour_records`,
 and what a tick counts is `PersistenceMechanics.TickRegistration`. What remains here are the label

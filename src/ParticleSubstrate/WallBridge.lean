@@ -36,7 +36,7 @@ the unitary on-site path remain supplied. A native beta attempt probability
 is not equated to a classical turn workload. The economy selection and the
 multi-flavor seesaw remain conditional on their domain-wall inputs; no
 kappa_O or per-key coupling is selected. The physical directed-pair action,
-kinetic law, occupied mode, schedule and calibration remain open.
+kinetic law, occupied mode, schedule and calibration are not settled here.
 -/
 noncomputable section
 namespace ParticleSubstrate.WallBridge

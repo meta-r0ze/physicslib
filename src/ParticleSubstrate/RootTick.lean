@@ -21,8 +21,7 @@ root `r` is `-a_r τ/2`, the sign that makes the rotation run as `exp(-iτH)`.
   `0 ≤ τ ≤ 1`, with `C` independent of `k` (`OrderedProduct.list_product`, `prodRem_scale`).
 
 With `ClockAxis` (one tick is one lattice step along the photon's time axis) this puts the fermion's
-tick and the photon's D₄ time on one clock: the clock-slice candidate `root_tick_exp` of the
-E8Action TODO.
+tick and the photon's D₄ time on one clock: the clock-slice candidate `root_tick_exp`.
 -/
 
 set_option backward.isDefEq.respectTransparency false

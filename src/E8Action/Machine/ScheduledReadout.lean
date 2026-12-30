@@ -6,7 +6,7 @@ import E8Substrate.E8Values
 
 The input and substrate probe are retained lattice registers. A separate bit
 is the temporary readout, and a separate Delta-phase clock always advances. The
-read/undo coupling is explicit but is not yet derived as a physical E8 gate.
+read/undo coupling is explicit; its physical E8 gate admission is not settled here.
 Both a reading schedule and an idle schedule preserve the lattice data and
 close after Delta ticks. Static one-bit readability does not choose between them.
 -/

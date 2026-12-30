@@ -35,7 +35,7 @@ by the site-diagonal wall hop `B = −(i α₄ + r β)/2`. The total Hamiltonian
   **not** conserve `Σ_z`; only the wall part does. `⟨Σ_z⟩` of the lowest level is an
   expectation value below one, not a conserved spin.
 
-**Status of `g_A` (recorded so it is not fitted later).** With every input fixed by Persistence
+**The confined `g_A` (recorded so it is not fitted later).** With every input fixed by Persistence
 Mechanics or geometry, the single free confined carrier gives `(5/3)⟨Σ_z⟩ = 1.377`.
 
 | input | value | fixed by |

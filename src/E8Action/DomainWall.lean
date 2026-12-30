@@ -20,7 +20,7 @@ on-site mass vanishes at zero momentum and, with `Γ = i β α₄`,
 
 Numerically (outside Lean), every twin at the momentum-cell corners is gapped by at least
 `1.5`, and the modes stay localized on their sectors at small momentum. This is a
-continuous-time Hamiltonian check; the discrete-time walk version is still to be built.
+continuous-time Hamiltonian check.
 -/
 
 namespace E8Action.DomainWall

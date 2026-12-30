@@ -32,7 +32,7 @@ unmeasured history is not a classical turn-count distribution in this API.
 
 The exact exponential of a Hermitian line Hamiltonian conserves that
 Hamiltonian (`exp_energy_conserved`). The aligned-root and physical-charge sector
-transports remain open. Neither a positive minimum electron sector energy
+transports are not settled here. Neither a positive minimum electron sector energy
 nor a dependence of detuning on species is selected here.
 -/
 noncomputable section

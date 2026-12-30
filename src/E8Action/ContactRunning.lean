@@ -11,8 +11,7 @@ logarithm are inputs. The identities below evaluate that prescription.
 **The three kinds of photon exchange.**
 * Within one bilinear (legs `1,2` or `3,4`): the vertex exchange and the two legs' self-energies
   combine as `Q₁Q₂·(−W) + ½(Q₁² + Q₂²)·W = ½W(Q₁ − Q₂)²` (`ward_combination`). The relative weight is assumed in this combination.
-  `LoopWard.loop_ward` controls a contracted insertion. Extracting the two
-  physical log weights in the same scheme remains open. The
+  `LoopWard.loop_ward` controls a contracted insertion. The
   vertex's Dirac factor is the contraction `γ^σγ^μγ_σ = −2γ^μ` (`contraction`).
 * Between bilinears, same orientation (legs `1,3` and `2,4`): the loop momentum gives
   `¼ γ^ργ^σΓ ⊗ γ_ργ_σΓ`, and with `Γ = γ^μ(1−γ⁵)` this is `16 Γ ⊗ Γ`.

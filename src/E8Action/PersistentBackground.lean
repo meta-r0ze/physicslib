@@ -4,8 +4,7 @@ import E8Action.PersistenceSelection
 /-!
 # The initial background from persistence
 
-`TODO` item 3 asks for the initial background of the reference protocol. Under
-Paper I's survival law (`PersistenceSelection`), the most persistent configuration is the one of
+Under Paper I's survival law (`PersistenceSelection`), the most persistent configuration is the one of
 least excess price. Economy selects exactly the stationary fields
 (`NativeReferenceBackground.minimum_iff_fixed`). On a connected protocol those are exactly the
 uniform backgrounds, in which every live and record cell holds the same reference value
@@ -13,7 +12,7 @@ uniform backgrounds, in which every live and record cell holds the same referenc
 
 * `persistent_background`: the configuration that persists best is exactly a uniform background.
   This identifies the unrestricted excess-price minimizers. The clean initial supply in
-  `RecordSupply.clean_supply` and `lattice_forever` still needs an accessible preparation or
+  `RecordSupply.clean_supply` and `lattice_forever` requires an accessible preparation or
   initial-state contract; minimization is not the dynamics preparing it.
 
 Inputs include the positive excess-change price, β > 0, the admissible configuration family

@@ -13,8 +13,8 @@ substrate's unit speed only if `sin r = 0`, and then the twin at `k = π` return
 gapless quasi-energy `π` (`unit_speed_ungaps_twin`). Within this family, twin gapping and a fermion moving at
 the link speed are incompatible unless every field's update shares the reduced speed
 `|cos r|`. (Other local families, with momentum-dependent mixing, move faster than one; a
-unit-speed, twin-free update is possible only by tuning between them. That is a constraint
-to be met, not yet derived.)
+unit-speed, twin-free update is possible only by tuning between them. That constraint is
+not met here.)
 -/
 
 noncomputable section

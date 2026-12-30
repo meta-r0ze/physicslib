@@ -27,12 +27,12 @@ The hypothesis is per polymer and weighted by size, so it holds for contour gase
 every size (`PolymerBridge` derives it from `ContourCount`). Nothing depends on the number of
 polymers.
 
-## What is still open after this
+## Relation to `GapFromDecay`
 
 Exponential decay of the ratios is the polymer-gas form of decay of correlations. To use
 `GapFromDecay` the Euclidean correlation `⟨v, Tᵗ v⟩` of the transfer matrix must be written as such
 a ratio for a polymer gas of spacetime contours, with `t` the time separation. That spacetime
-encoding is the remaining bridge.
+encoding is not settled here.
 -/
 
 namespace E8Action.MassGap.PolymerDecay

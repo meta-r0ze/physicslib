@@ -13,7 +13,7 @@ import ParticleSubstrate.BoundaryErasure
 # KAutomaton values
 
 The period is a substrate count. The tick bounds, rate ratios and record
-thresholds have the premises stated below. See `TODO.md`.
+thresholds have the premises stated below. See the library task file.
 
 ## Interface, clock and admission notes
 
@@ -37,7 +37,7 @@ its theorem.
 
 ### Periods per route
 
-These bounds describe the supplied serial words and named layouts. The retired ParticleAction restoring-capacity mass route used some of these schedules. The clock certificates remain conditional on the stated word and clock.
+These bounds describe the supplied serial words and named layouts. The clock certificates remain conditional on the stated word and clock.
 
 Count elapsed serial ticks, with carry across periods allowed. For a
 block total of `B` whole ticks, a frame-aligned start and exclusive
@@ -72,7 +72,7 @@ restoring route, it pays that word's duration as well.
 | Heavy fresh record on the direct address | Two bit visits | Two bit visits | Two bit visits |
 | Charged-offset projector at the static vector address | Two matched tests | Two matched tests | Two matched tests |
 
-Timing for those visits and for their reset is still open. The logical
+Timing for those visits and for their reset is not settled here. The logical
 counts come from the slot table. A zero flag on a label does not remove
 the corresponding visit from an execution that applies the comparison.
 If a fresh inverse-decoder/forward-decoder record is required serially on
@@ -127,7 +127,7 @@ The recorded first-row wall-leakage diagnostic prefers
 explored duration options span `1/8 ≤ r ≤ 1/2`. The two conditional
 six-reflection ratios above are above the preferred range under equal
 normalization. Neither number selects a pulse, a clock, or a record.
-See [first-row wall leakage](../ParticleTransfer/TODO.md#first-row-wall-leakage)
+See the ParticleTransfer first-row wall-leakage task
 and the [ParticleAction readout comparison](../ParticleSubstrate/OVERVIEW.md#node-registration-records-and-decay).
 
 ### Per-instance rates
@@ -260,7 +260,7 @@ theorem balancedResetThreshold_eq (full probeVacancy : Bool) :
 D supplies the booked visits. This rate is for site zero on the
 certified mixed-basis ring trace. It prices only the specified
 comparison at unit registration Toll. The retained ring exports
-nothing. A physical comparison still needs O, D and K.
+nothing. A physical comparison requires O, D and K.
 -/
 
 def mixedReceiverFlagAt (either : Bool) (t : Fin Delta) : ℝ :=

@@ -157,7 +157,7 @@ private theorem preserves_adjoint {f : Fin 3 → Fin 3 → Sites → Fin 3} {A :
   simp [Matrix.conjTranspose_apply,hA key c j i (Ne.symm h)]
 
 /-- C2 holds for the complete ordered root tick with an identity coin, not
-only for its link entries. The independent class-sector reading still needs
+only for its link entries. The independent class-sector reading requires
 its native-mode intertwiner before being called a physical label. -/
 theorem kinetic_tick_preserves (candidate : Fin 4)
     (phase : SpinRootFamily.Root → ℂ) (hp : ∀ r, phase r*star (phase r)=1)

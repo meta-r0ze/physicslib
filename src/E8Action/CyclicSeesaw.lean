@@ -4,8 +4,7 @@ import E8Action.WallSeesaw
 /-!
 # The seesaw on the one-directional crossing link
 
-Step 6 of the generation sector (`E8Action/TODO.md`): what steps 1 to 5 give the flavor
-sector. Within one orientation convention the equal-class crossing puts the inter-wall link `Y`
+Within one orientation convention the equal-class crossing puts the inter-wall link `Y`
 (wall-`false` generation to wall-`true` generation) only at the positions `(h + 1, h)`
 (`E8Action.GenerationParity.crossing_entry`). So `Y` is a weighted cyclic shift `cyc y`, one
 crossing amplitude `y h` per class.

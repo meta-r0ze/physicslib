@@ -19,7 +19,7 @@ The stencil below is a general finite sum, with arbitrary matrix weights.
 It is an interface for conservation proofs, not a selected physical rule.
 Generation is conserved for every choice of these weights. A payload
 observable is conserved if each weight commutes with it. Physical electric
-charge still needs an admitted payload representation and its commutators.
+charge requires an admitted payload representation and its commutators.
 -/
 noncomputable section
 namespace ParticleSubstrate.AlignedAmplitude
@@ -57,7 +57,7 @@ theorem split_coefficient_not_scalar (j : Fin 3) :
       E8Action.ConcreteFermion.beta, E8Action.ConcreteFermion.alpha] at he
 
 /-- The product of the three forward Clifford links has a nonzero entry.
-This is a coefficient fact; identifying tick boundaries still needs a map. -/
+This is a coefficient fact; identifying tick boundaries requires a map. -/
 theorem split_triple_link_nonzero :
     E8Action.SplitUpdate.coefficient 0 * E8Action.SplitUpdate.coefficient 1 *
       E8Action.SplitUpdate.coefficient 2 ≠ 0 := by

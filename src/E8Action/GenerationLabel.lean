@@ -34,7 +34,7 @@ three changes, three classes. The class amplitudes, and
 how the reference (which singles out one class) and chirality (which separates the other two)
 break the triality `S₃` among them, are what determine the angles.
 
-**The resulting pattern (reading, not yet derived).** Call the reference's class `v` (the
+**The resulting pattern (a reading).** Call the reference's class `v` (the
 carriers use the vector class, `E8Constants.CarrierRepresentation`) and the other two `s`, `c`.
 Two generations contain `v` (labels `s` and `c`); one does not (label `v`, walls `{s, c}`). The
 two `v`-containing generations mix through `v` itself (`s + c = v`); each mixes with the

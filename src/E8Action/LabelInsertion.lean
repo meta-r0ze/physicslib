@@ -24,7 +24,7 @@ label `m = b + c`).
   node-suppressed mixings, and the other two mix with each other in-cycle.
 
 Names used below: `Y_gap` is the inter-wall link of `WallSeesaw`; `M_direct` a term joining the two
-light modes directly; `K_cc` the charged-current transfer network of the retired transfer-generator route (ParticleTransfer, git history).
+light modes directly.
 
 **Placement matters.** Direct mass proportional to insertion strength makes the
 unsuppressed label heaviest. An inverse singular-value law reverses that order.
@@ -49,9 +49,8 @@ Hamiltonian: the single-wall carrier sits in the on-site chirality-flip slot
 (`E8Action.CarrierFlip`), so it is a correction to `δ` and not a separate direct term.
 `CompositeSchur.composite_diag`: the two cyclic terms have no diagonal, so the diagonal mass is
 linear in the carrier amplitudes. `CompositeSchur.diag_class_independent`: with a class-independent
-crossing the three masses differ only by their carrier amplitudes. What stays open is the
-amplitudes themselves, and the size of the generation-off-diagonal cyclic terms
-(`E8Action/TODO.md`).
+crossing the three masses differ only by their carrier amplitudes. The amplitudes themselves,
+and the size of the generation-off-diagonal cyclic terms, are not settled here.
 
 What this does not give: the size of the node suppression of the two light generations' masses.
 It also makes their degeneracy structural at this order: they share one node amplitude, so

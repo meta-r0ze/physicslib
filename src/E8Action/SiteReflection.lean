@@ -24,7 +24,7 @@ and `D4ActionReflection`: geometric link reindexing, product Haar factorization,
 D₄ action split, and normalized Gibbs reflection positivity. Opposite directed links
 are independent in that model; `ReciprocalReflection` proves the reciprocal-link
 bridge and gauge invariance for one explicitly constructed physical measure.
-A transfer matrix, nonnegative Hamiltonian and quantum continuum limit remain open.
+A transfer matrix, nonnegative Hamiltonian and quantum continuum limit are not settled here.
 -/
 
 noncomputable section

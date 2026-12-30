@@ -18,7 +18,7 @@ internal carrier vectors gives zero instead (`packet_cancels`).
 
 The implemented reference protocol transports port doublets and fixes the
 unused coordinates. The Maxwell wave has transverse fields. Identifying
-a loaded refresh operator for those fields remains open.
+a loaded refresh operator for those fields is not settled here.
 -/
 
 noncomputable section

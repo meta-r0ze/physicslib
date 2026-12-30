@@ -51,7 +51,7 @@ positive-gamma zero mode differs from every supplied reference background;
 zero energy alone therefore cannot identify the reference. This does not
 classify the separate Economy-selected mode as reference or charged lepton.
 Its generation and electric-charge labels remain undetermined here.
-The retired light-wire factorization also used zero detuning on the reference wall
+The light-wire factorization, which no mass row uses, also used zero detuning on the reference wall
 and a generation-space flip on the other wall. The present scalar coin has
 equal detunings on both walls. No theorem here identifies its W-m0 with
 that asymmetric model's delta_O. ParticleAction's conditional glued-register crossing

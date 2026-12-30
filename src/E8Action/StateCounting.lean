@@ -4,7 +4,7 @@ import Mathlib.Topology.Algebra.Order.Floor
 import Mathlib.Analysis.BoxIntegral.UnitPartition
 
 /-!
-# Counting the substrate's momentum states (bridge task B1)
+# Counting the substrate's momentum states
 
 On a periodic torus of side `L` the substrate's momenta are `2π c/L`, `c ∈ ℤ` per direction
 (`2πc/(n+1)` in lattice units on `n+1` sites). This module counts them.
@@ -18,7 +18,7 @@ On a periodic torus of side `L` the substrate's momenta are `2π c/L`, `c ∈ �
   states in a momentum box is `V · vol/(2π)³`, `V = L³`. This is the `d³p/(2π)³` of every
   phase-space integral (`ParticleTransitions.ContinuumPair`, `PolarMeasure`), read from the
   substrate's own states.
-* `phaseSpace_tendsto` (bridge task U2): for any continuous integrand `F` and any bounded region
+* `phaseSpace_tendsto`: for any continuous integrand `F` and any bounded region
   with a null boundary, the substrate's mode sum `(1/V) Σ_p F(p)` on the torus of side `L = 2πn`
   (momenta `p = c/n`, `c ∈ ℤ^d`) tends to `∫ F d^dp/(2π)^d`. This is Mathlib's Riemann-sum theorem
   for the unit partition (`tendsto_tsum_div_pow_atTop_integral`), read on the torus modes.
@@ -117,7 +117,7 @@ theorem boxDensity_tendsto {a b : Fin 3 → ℝ} (hab : ∀ i, a i ≤ b i) :
 
 open MeasureTheory in
 open scoped Pointwise in
-/-- **Phase-space sums of continuous integrands (bridge task U2).** On the torus of side
+/-- **Phase-space sums of continuous integrands.** On the torus of side
 `L = 2πn`, the momenta are `c/n`, `c ∈ ℤ^d`, and `(2π/L)^d = 1/((2π)^d n^d)` is the momentum
 volume per state over `(2π)^d`. For a continuous integrand and a bounded region with a null
 boundary, `(1/V) Σ_p F(p) → ∫ F d^dp/(2π)^d`. -/

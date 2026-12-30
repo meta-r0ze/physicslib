@@ -138,7 +138,7 @@ theorem channel_inventory : Channels.channelTotal=32 ∧
  ⟨Channels.channel_total,Channels.minimal_vector,Channels.minimal_spinor,Channels.minimal_cospinor⟩
 
 /-- The symmetric aligned tick has this many root factors before its coin.
-These are algebraic factors, not yet primitive substrate-slot operations. -/
+These are algebraic factors, and not primitive substrate-slot operations. -/
 theorem root_factor_inventory :
  (AlignedRootWalk.order++AlignedRootWalk.order.reverse).length=48 := by
  rw [List.length_append,List.length_reverse,AlignedRootWalk.order_complete.1]

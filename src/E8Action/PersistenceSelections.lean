@@ -15,7 +15,7 @@ resonance (`OtherWallStationary.energyPrice`),
 `offset_price_pos`: the offset has positive price on every state with weight on its wall, while the
 coherent realization has none. So the coherent event is the cheaper realization of the same flip,
 and the light masses are the singular values of the wire's mass (`DetunedWire`),
-not their squares (the retired lazy-offset reading).
+not their squares.
 
 **2. The reference occupies one class (Margin, then Economy).**
 On the reference's wall the native exchanges are class-blind (`CarrierAdmittance.uniform_hop`), and

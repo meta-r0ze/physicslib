@@ -205,9 +205,8 @@ theorem osNull_cross (B : V → V → ℂ)
 /-- **The kernel of the OS form as a `Submodule`.** The null set `{F | B F F = 0}` is closed
 under `0`, `+` and scalar multiplication (`osNull_zero`/`osNull_add`/`osNull_smul`), so it is a
 `Submodule`. The physical Hilbert space of the OS reconstruction is the quotient
-`V ⧸ osNullSubmodule`; assembling the descended inner-product instance on that quotient is the
-remaining scaffolding (it needs the `SeparationQuotient`/`Matrix.PosSemidef.toInnerProductSpace`
-machinery, scoped in `E8Action/TODO.md`). -/
+`V ⧸ osNullSubmodule`; the descended inner-product instance on that quotient is
+`quotientInnerProductSpace`. -/
 def osNullSubmodule (B : V → V → ℂ)
     (hadd₁ : ∀ x y z, B (x + y) z = B x z + B y z)
     (hadd₂ : ∀ x y z, B x (y + z) = B x y + B x z)

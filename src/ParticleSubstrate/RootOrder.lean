@@ -17,7 +17,7 @@ import PersistenceMechanics.Execution.UpdateReach
 **Which error results apply.** `RootTick.root_tick_exp` is about the split pass (forward, coin, reverse, 49 factors). `RootTick.serial_tick_exp` is about the ordered pass. Each says: one pass differs from `exp(−iτH)` by at most `C τ²`, for `τ ≤ 1` and all momenta.
 The constant is not evaluated. So they give a limit for small `τ` and say nothing of use at `τ = 1`. They do not say that the pass is the evolution. Numerically the error is `1.9 τ²` for the ordered pass and `0.7 τ³` for the split one.
 
-**Status.** The Hamiltonian has the symmetry, and its rates are derived (`FixedWalk.fixed_unique`). The ordered pass is one of many realizations of it. The numbers of a moving state at a finite `τ` belong to the chosen order (`tools/pass_reach.py`).
+**The Hamiltonian and order.** The Hamiltonian has the symmetry, and its rates are derived (`FixedWalk.fixed_unique`). The ordered pass is one of many realizations of it. The numbers of a moving state at a finite `τ` belong to the chosen order (`tools/pass_reach.py`).
 -/
 
 noncomputable section

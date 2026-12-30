@@ -8,8 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 /-!
 # Two-stream dispersion algebra, restored upstream
 
-The determinant, trace and characteristic identities come from the retired
-EP Dispersion module (7757004 parent). They apply to the existing coherent
+The determinant, trace and characteristic identities apply to the existing coherent
 comparator and its two-stream shift. They do not identify that block with
 the full eight-component SplitUpdate, or with a walk on the 24 aligned roots.
 

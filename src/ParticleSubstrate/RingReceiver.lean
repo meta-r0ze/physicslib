@@ -51,9 +51,9 @@ this difference.
 
 The closed-ring test computes stationary traffic on three, four and five sites The receiver-flag minima tie and the
 historical Gibbs comparison depends on the prior. With the boundary
-account below the [open admission contract](TODO.md#node-machine-roadmap)
+account below, the admission contract is not settled here
 at the use of a mixed receiver output by an admitted downstream trace.
-The electric reference choice still requires its writer trace
+The electric reference choice requires its writer trace
 and prices. Choosing colour or lepton complements the electric
 sector bit and keeps the position bit
 (`ElectricHeavyRecord.reference_flags_from_orbit_bits`).

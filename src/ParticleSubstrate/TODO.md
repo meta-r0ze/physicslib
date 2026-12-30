@@ -35,6 +35,7 @@ premises of records that run on the automaton, not open pillars of the automaton
 - **Machine parameters** (SCOPE, Execution workload). `Interface` takes a workload, detector and tariff as client
   inputs. Test against set 1 (25 registrations per ordered tick) and the Tier Ladder prices before
   treating them as free.
+- **Intertwining theorem.** Relate the native single-edge hop and packet/class operators to a chosen 16-slot wire update (`Components`).
 
 - **Channel-service ownership (restated 2026-12-19).** Two layers must not be mixed.
   (i) The D4 channel layer: the refresh has 43 slots, 32 channel services and 11 idle slots
@@ -86,6 +87,8 @@ premises of records that run on the automaton, not open pillars of the automaton
   (`RecordMotion.electron_speed`) and a hop that is 43 times too slow for light (`record_tick`). The gap `1/43` agrees with light in one tick (`one_tick`) but is
   not the coin. Both are cases of one number, the hops in an update (`HopsPerUpdate.gap_is`), and for many hops the negative coefficient is gone (`fine`). Derive which one the record has, or a coin that changes with the momentum so that `c² = 1` with a gap.
   `RecordWays.walk_holds_record` shows what such a coin has to do: keep the detuning fixed as the momentum changes. Then the walk is the two-wall record.
+
+- **Clock calibration histories.** Admit the four equally counted histories, identify and price the two local registrations, and place the coherent pulse on the same clock (`RootClockCalibration`).
 
 ## Named premises (not worked unless a value needs them)
 

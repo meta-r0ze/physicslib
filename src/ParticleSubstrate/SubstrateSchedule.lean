@@ -33,7 +33,7 @@ GenerationEncoding. No D4-sector label is identified with a ParticleSubstrate ou
 Class permutations below are symmetries of this counting/label model,
 not asserted clock-preserving symmetries of the interacting walk.
 
-Fixed or state (2026-12-21). PM-1 Closure bars outside bits from the architecture, not from state.
+Fixed or state. PM-1 Closure bars outside bits from the architecture, not from state.
 The idle pattern is state: it is the history that `ScheduleReconstruction.Reconstructible` ranges
 over, so its freedom (`refresh_pattern_freedom`) is expected. `Refresh` records one such history and
 has no update law. The omitted class is state as well. A sector serves two of its three classes, and

@@ -16,7 +16,7 @@ A tick keeps a phase only up to a whole turn, so an event could gain a whole tur
 * `pulse_keeps`: `H` is kept exactly. It has the work of the hop in it, and not only the bills of the parts.
 * `pulse_unitary`: nothing is lost.
 * `no_whole_turn`: so an event that gains or loses whole turns of `H` has the amplitude zero (`full_turn_zero`).
-* `field_refuses`: let `H = W + M` with `W` the price of the field. Then the mean of `W` never changes by more than twice the bound of `M`, for all time. **So the field can refuse.** A step that does the turn, the hop and the prices one after the other has no such bound (git: PulseBalance.no_balance at `d30e8b61`).
+* `field_refuses`: let `H = W + M` with `W` the price of the field. Then the mean of `W` never changes by more than twice the bound of `M`, for all time. **So the field can refuse.** A step that does the turn, the hop and the prices one after the other has no such bound.
 * The same line with `W` the bills of the free parts and `M` the interaction: the bills of the parts move back and forth by at most `2B`, and **they never build up to a whole turn** if the interaction is small.
 * Two waves of light go over to a pair in it (`E8Transitions.PulseShare.some_tick`).
 

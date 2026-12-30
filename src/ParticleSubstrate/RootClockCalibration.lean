@@ -49,8 +49,8 @@ endpoint-change weight is `2p(1−p)` (`history_action_additive`,
 `no_endpoint_action`, `history_pmf_factorizes`,
 `expected_history_action`, `history_endpoint_weight`).
 
-The physical protocol still needs to admit the four equally counted
-histories, identify and price the two local registrations, and place its
+The physical protocol requires the four equally counted histories, the
+identification and price of the two local registrations, and placement of its
 coherent pulse on the same clock.
 
 The isolated trial's requests persist unchanged. Its carrier is idle
@@ -71,7 +71,7 @@ non-idle minimum are the same as for the prescribed excursion
 (`ClockControlledRoot.cycle_closes`,
 `Components.shifted_excursion_same_cost`,
 `CarrierReferenceCycle.minimum_nonidle_carrier_cost`). Fixing
-physical pulse or exchange slots still needs the joint placement
+physical pulse or exchange slots requires the joint placement
 and timing T/G. The shift example concerns the excursion family.
 It does not move a prescribed trial slot.
 -/

@@ -11,7 +11,7 @@ On E8 forward and backward hops give matter a fourth direction (`E8Transitions.O
 
 **So the twelve need a coin.** The other coin with the unit bill at rest is `2√2`, twice the sum of the twelve (`mirror_unit`). It turns the sign of the sum about. There the coefficient of motion is `4/3` (`mirror_rises`), and the wave at rest is the lowest. This is the side `m ≥ 0` of `E8Transitions.RootHop`, where the rest wave is the lowest for each momentum (`least`).
 
-**What is left open.** The coin is a mass that is put in, as before. The premise "coin one" of `ElectronCoin` is not saved by the twelve, and it has the same fault there (`RecordMotion.electron_not_lowest`).
+**The coin premise.** The coin is a mass that is put in, as before. The premise "coin one" of `ElectronCoin` is not saved by the twelve, and it has the same fault there (`RecordMotion.electron_not_lowest`).
 -/
 
 noncomputable section

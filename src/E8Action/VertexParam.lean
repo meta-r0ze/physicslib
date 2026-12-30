@@ -16,7 +16,7 @@ positive mass floor, the substrate's vertex integral tends to the continuum's at
 parameters. The domination is `combined_lower_uniform`, which depends on the parameters only
 through those bounds. `symbol_tendsto_param` is the moving-argument form of `symbol_tendsto`.
 
-This limit fixes the simplex weights. A spectral sum or outer loop still needs
+This limit fixes the simplex weights. A spectral sum or outer loop requires
 control of its endpoints and tails and a justified exchange of limits.
 -/
 

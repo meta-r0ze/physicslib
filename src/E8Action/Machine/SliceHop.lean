@@ -21,8 +21,8 @@ symmetries, so `slice_uniform` gives all four silent words the same weight; no
 word is chosen.  The coordinate picture (`AxisHop.epsAxis` and the `p 3 = 0`
 filter) is the triality image and is not used here.
 
-The hop's overall Hamiltonian rate still requires calibration against the
-inter-wall crossing and the substrate clock (`E8Action/TODO.md`).
+The hop's overall Hamiltonian rate requires calibration against the
+inter-wall crossing and the substrate clock.
 -/
 
 noncomputable section

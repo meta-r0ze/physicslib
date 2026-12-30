@@ -39,7 +39,7 @@ a particle spectrum. Renewal and resource restoration belong to decay.
 
 The exports keep the hypotheses and conclusions of the source theorems.
 The original namespaces remain available for existing callers. Premise
-names refer to `ParticleSubstrate/TODO.md`. The physical update is a
+names are in the library task file. The physical update is a
 client obligation. Phase, branch, reader and work choices appear in
 the original hypotheses. See the component contracts in `OVERVIEW.md`.
 
@@ -79,7 +79,7 @@ The [three reset-inclusive thresholds](../ParticleAction/WireSchedule.lean)
 are conditional cases of this account. The decisive missing inputs
 are the booked traffic and polarity traces from **Background occupancy
 and boundary supply** and the **Joint clocked controller**, followed
-by the signed remainder under the [Registration tariff](TODO.md#node-machine-roadmap).
+by the signed remainder under the registration tariff.
 For this decision only, under a common population it suffices to give
 the signed sector mass difference and enough unmatched paid work to
 bound the total on one side of zero. If the two admitted polarities
@@ -123,7 +123,7 @@ and destination or its executed comparison and booked flag
 through the relevant read. The missing choice is which of these
 observations a writer or insertion consumes. It bears on writer
 population and on the Toll in the wire amplitude. The
-[admission contract](TODO.md#node-machine-roadmap).
+admission contract is in the library task file.
 
 **Derived.** The no-export ring's erasure weights give the
 normalized supplied prior. **Conditional.** For reset erasure
@@ -149,7 +149,7 @@ the calibrated word. A physical common clock would feed
 
 ### Slot requirements for a wire cycle
 
-These bounds describe the supplied serial words and named layouts. The retired ParticleAction restoring-capacity mass route used some of these schedules. The clock certificates remain conditional on the stated word and clock.
+These bounds describe the supplied serial words and named layouts. The clock certificates remain conditional on the stated word and clock.
 
 Write `q` for the elapsed substrate ticks per quarter-time on a chosen
 common root clock. Use half-open intervals `[s,s+d)` for a block of
@@ -165,7 +165,7 @@ and the available timing constraints. The block starts remain variables.
 | Equal-class gapped crossing | Four swap steps then two amplitude parity steps on T→F, or the reverse word on F→T. The forward endpoint has address `g+2`. | Start `s_Y`. With serial principal half-pulses, reflection `j` occupies `[s_Y+2jq,s_Y+2(j+1)q)` for `j=0,…,5`. See `runGappedCrossing_encode` and `half_pulse_word`. |
 | Class-changing glued crossing | The ordered six-glued-root word gives the same-address endpoint. The heavy guarded variant checks the generation and matching record before it runs. | Start `s_C`. The same serial half-pulse budget applies if admitted. A separate execution costs another `12q`. Which event uses this word in addition to the gapped crossing is open. The endpoints have different support. |
 | Reference node passage | For `g=1`, `2→0` enters the reference class. For `g=2`, `0→1` leaves it. In both cases the node has an entry leg followed by an exit leg. For `g=0` the `1→2` insertion is direct. | `ReferenceClassHop.touches_reference_class` and `ReferenceNode.restoring_two_classes` give the route and leg count. The admittance `α/2` fixes no ticks for entry, dwell, exit or renewal. |
-| Charged-current doublet record | One position bit per charged-current event. The quark test needs the full static comparison. For lepton it can use the full or lepton-only comparison. One common full visit can serve both requirements if it reaches both. | Record must be available before the event consumes it. See `EventRequirements.pairs_of_sign`, `quark_bit_iff`, `full_reads_both` and `ProtocolFlagCosts.lepton_readout_iff`. A full visit also reads the position bit needed by the heavy record at the level of its static truth table. Shared physical preparation, polarity, storage and reuse remain open. |
+| Charged-current doublet record | One position bit per charged-current event. The quark test needs the full static comparison. For lepton it can use the full or lepton-only comparison. One common full visit can serve both requirements if it reaches both. | Record must be available before the event consumes it. See `EventRequirements.pairs_of_sign`, `quark_bit_iff`, `full_reads_both` and `ProtocolFlagCosts.lepton_readout_iff`. A full visit also reads the position bit needed by the heavy record at the level of its static truth table. Shared physical preparation, polarity, storage and reuse are not settled here. |
 | Heavy-flip charge record | Two bits if this candidate is used. The electric protocol reads position at charge phase `3π`, then sector at `3π/2` against the matching-position reference. `position_time_minimal` and `sector_time_minimal` bound these parameters in the stated charge-generator units. | A fresh write precedes the selected heavy crossing. Its reuse can move the write to an earlier period. Charge-generator parameters have no proved conversion to this root clock. `HeavyFlipRecords.orbit_record_minimum` counts required logical visits under its premises. |
 | Heavy bank preparation, use and reuse | On a supplied seed the short companion setup takes one root on F and two on T. A common two-root setup also works. The fresh inverse-decoder/forward-decoder alternative budgets `27q+25q`. The current-based candidate uses two kicks and an intervening swap. | Prepare before the record write, then hold the record through the guarded event. The inverse decoder pair alone exceeds one period for `q≥1` if serial. The companion transition leaves charged records occupied. Select export, explicit restoration or reuse with a supplied ready record. See `ElectricCompanionSetupFlagCosts.short_setup_on_seed_support`, `ElectricCoordinateDecoder.fresh_bank_serial_exceeds_clock` and `ElectricCompanionBank.written_port_ready_iff`. |
 | Lightest offset selector | Two matched comparisons on T for each charged target. The selected plus output of the first feeds the retained map of the second. The vector-class test is part of the joint guard. | Both tests precede use of the selected projector. Placement may share a prepared controller only after proving the corresponding joint control and reset. `ChargedInsertion.select_static`, `joint_selector` and `BranchPulseContract.program_correct` supply operators and conditional pulse words. |
@@ -193,7 +193,7 @@ nonidle masks, so it does not pick an absolute phase for any wire pulse.
 
 ### Which branch drives each pulse
 
-These bounds describe the supplied serial words and named layouts. The retired ParticleAction restoring-capacity mass route used some of these schedules. The clock certificates remain conditional on the stated word and clock.
+These bounds describe the supplied serial words and named layouts. The clock certificates remain conditional on the stated word and clock.
 
 `CoherentGate.unequal_needs_orthogonal` requires orthogonal records
 when the two weak outputs would otherwise overlap.
@@ -206,7 +206,7 @@ branch swap changes it to `diag(U,I)`. The `RegisterControl` encoding
 preserves the choice of control supplied to it. Conservation therefore
 does not decide which record value drives the physical pulse.
 
-| Event or visit | Branch fixed in the specified circuit | What the physical schedule still needs |
+| Event or visit | Branch fixed in the specified circuit | What the physical schedule needs |
 | --- | --- | --- |
 | Reference excursion and trial pair | The phase boundary and retained request control the reflection. A false request leaves the carrier idle at that slot. | A source of the requests and a registration test. A double fire can return to the same endpoint and still move twice. |
 | Bare beta and bare crossing words | Each word acts on its whole supplied carrier input. Intermediate coherent pulses evolve both components of that input. | A physical trigger and a proof that the relevant address, chirality and input bank see the word on the chosen clock. |
@@ -261,7 +261,7 @@ question, even when its flag is zero.
 | --- | --- | --- |
 | Ring and line receiver exchange flags | `RingReceiver.receiverFlag` and `LocalController.exchangeFlag` are observables. The core step reads the requests and arrivals and routes the values. The ring orbit average and uniform line flag ledgers are external evaluations. | Unregistered by the specified core tick. A local detector or persisted comparison output would need D/W. |
 | Two-site hop and exchange, open receiver | `TwoSiteHandoff.hop_flag`, `exchange_flag` and `OpenHandoff.receiver_flag` compare supplied coherent states. The record stream retains the displaced value. | No flag booking follows from carrying that value. A comparison consumer at that visit needs D. |
-| Root phase and carrier response, calibration and order comparisons | `RootPulseEvents.phase_flag`, `CarrierResponse.reflection_flag`, `RootClockCalibration.principal_flag_inj` and `RootOrderComparison.native_flag` evaluate supplied comparisons. The trial retains its requests and probe endpoint. | The trial endpoint is retained. A measured comparison of the endpoint, or a different phase detector, still needs D and the scheduled read. |
+| Root phase and carrier response, calibration and order comparisons | `RootPulseEvents.phase_flag`, `CarrierResponse.reflection_flag`, `RootClockCalibration.principal_flag_inj` and `RootOrderComparison.native_flag` evaluate supplied comparisons. The trial retains its requests and probe endpoint. | The trial endpoint is retained. A measured comparison of the endpoint, or a different phase detector, requires D and the scheduled read. |
 | Reference sampling and preparation/reset comparisons | `ReferenceSampling.ref_flag`, `SummedReference.sum_flag`, `RootReferencePreparation.setup_comparison_flag` and `OpenHandoff.balanced_basis_repair_flag` evaluate supplied reference states and detector comparisons. | Preparation and coherent return can write a state. A booked setup/reset comparison needs the specified support and consumer. Binary erasure is separate. |
 | Matched lattice, parity and in-band readers | `ScheduledReadout.readGate`, `ParityReadoutCircuit.prepared_read`, `InBandRootReadout.clean_record_reads` write a result to the designated register when the prepared read executes. | Recorded within those supplied read operations. Admission of the physical read, detector/accumulator support and its tariff are still D/G/K. |
 | Interference and diagonal phase flags, including ParticleAction massive flags | `InterferenceReadout.flag_formula`, `DiagonalReadout.state_flag` and `EventRequirements.massive_flag` are probabilities on supplied detector inputs. | The formula alone makes no registration. Need the detector support and visit. |
@@ -291,7 +291,7 @@ halves of split inputs are removed to ParticleAction; see the section below.
 Layering is a separate build decision in [the open list](OVERVIEW.md#node-registration-records-and-decay).
 It supplies no physical input to this ranking.
 
-**Certified coin (Task L).** The converter's pass/flip amplitudes are
+**Certified coin.** The converter's pass/flip amplitudes are
 `(1 ± e^{ix})/2` (`PhaseToRecord.converter_plus`, `converter_minus`), i.e.
 `cos(x/2)`/`sin(x/2)` up to phase. `encounter_unitary` is the coherent
 one-site encounter; `exact_bit_flip` gives the `x=π` full flip. The full-ring
@@ -300,7 +300,7 @@ Lean block spectrum was not completed; the script verifies
 The mass interpretation is a hypothesis. The conditional interface leaves these inputs open: T, L, B, D, J, Q and the tariff unit remain named
 machine inputs.
 
-**Phase-to-record converter (Task K).** `CoherentComparisonRepair.compare (phase x)`
+**Phase-to-record converter.** `CoherentComparisonRepair.compare (phase x)`
 is a certified unitary (`PhaseToRecord.converter_unitary`). Its minus output has
 probability `DiagonalReadout.flag x` (`minus_probability`), the expected receiver
 flag is `flag x` (`expected_receiver_flag`), and the converted branch records are
@@ -355,13 +355,13 @@ separate column. The hold/FIFO lifts do not determine booking ticks.
 
 ### What propagates downstream
 
-G remains open. The top-down checks narrow the admissible fibre
+G is not settled here. The top-down checks narrow the admissible fibre
 actions by equivariance and conservation, and leave at least the
 hold/FIFO witness pair in the certified interface. The previous
 [reach ranking](OVERVIEW.md#node-registration-records-and-decay) therefore still
 applies. Distinct outputs remain possible even at tied booked cost.
 
-| Input | Narrowed interface | Still needed |
+| Input | Narrowed interface | Needed |
 | --- | --- | --- |
 | W, attachment | A common read on a common tagged trace is invariant. Mixed receiver outputs and computed flags are local. | Name the live, record or comparison result read by the writer, and its tick. |
 | B, export | Identity stays bijective when a separate output is disposed of. Tagged exports agree under common disposal. The encoded ring exports zero. | Identify the physical booked output and disposition, including reset and return wiring. |
@@ -393,7 +393,7 @@ The conditional interface is complete for the certified operations.
 Use `ParticleSubstrate.Interface` for their original laws and
 `ParticleSubstrate.Values` for rates and thresholds with booking, work and
 erasure inputs visible. The physical joint update and ParticleAction admission
-remain open.
+are not settled here.
 
 | Certified interface | Physical contract left to the caller | Why the present laws leave it open |
 | --- | --- | --- |
@@ -407,7 +407,7 @@ ParticleAction can use the rate and amplitude laws on a specified trace. The
 booked mixed comparison uses `mixed_and_survives_iff`. A balanced
 reference-reset threshold can be used for a boundary erasure
 account only under `erasure_reset_matches_balanced_iff`.
-The [ParticleAction occupancy-cost task](../ParticleAction/TODO.md#identification) needs a physical recurring trace and a capacity unit. The interface supplies the conditional rate and accounting laws for that trace. The [ranked ledger](OVERVIEW.md#node-registration-records-and-decay)
+The ParticleAction occupancy-cost task needs a physical recurring trace and a capacity unit. The interface supplies the conditional rate and accounting laws for that trace. The [ranked ledger](OVERVIEW.md#node-registration-records-and-decay)
 retains all 12 entries.
 -/
 

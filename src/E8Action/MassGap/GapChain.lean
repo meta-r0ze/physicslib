@@ -6,7 +6,7 @@ import E8Action.MassGap.SpacetimeCost
 # The gap chain, assembled
 
 This file puts the contour route together into one explicit, volume-uniform statement and names
-the single link still open.
+the conditional link `EuclideanDecay`.
 
 ## What is proved
 

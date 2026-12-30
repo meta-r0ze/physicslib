@@ -4,7 +4,7 @@ import E8Action.CyclicSeesaw
 /-!
 # The detuned wire operator with carriers placed by glue arithmetic
 
-The retired light-wire factorization: the light-sector operator is `M = D_R (δ_O + cyc κ_O)`, `D_R` the reference wall's carriers
+The light-wire factorization, which no mass row uses: the light-sector operator is `M = D_R (δ_O + cyc κ_O)`, `D_R` the reference wall's carriers
 by label (row `g` carries `κ_R(e g)`), and `cyc c` puts `c h` at `(h + 1, h)` (`CyclicSeesaw.cyc`). The
 right factor acts on the other wall's single-wall modes. On those modes (`GenerationWalls`: a
 wall-`true` mode of class `c` belongs to generation `c − 1`) the move joining generations `h` and
@@ -13,8 +13,7 @@ choice: the class at `(h + 1, h)` is `h`. This is the assignment of `ParticleCon
 
 `ParticleAction.Transfer.GenerationCurrent.edge_carrier`'s class `e (h − 1)` is the carrier of a two-wall label change, which
 also needs a glue move `e (h + 1)` on both walls. A one-wall factor cannot contain that move, so it
-does not place the carriers in the single-wall operator. (A 2026-11 "bookkeeping correction" used it; it mixed the two
-state spaces of `GenerationSector` and is withdrawn, E8Action OVERVIEW.)
+does not place the carriers in the single-wall operator.
 
 * `shift κ_O`: the other wall's carrier entries, `shift κ_O h = κ_O h`, class `h` at `(h + 1, h)`.
 * `shift_entry`, `single_wall_class`.

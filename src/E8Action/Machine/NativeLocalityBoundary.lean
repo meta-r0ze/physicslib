@@ -1,7 +1,7 @@
 import E8Action.ExponentialLocality
 import E8Action.SplitUpdate
 
-/-! Generic second-neighbour block identity on a five-site cycle. The former internal-axis completion/locality example is retired; the general exponential-locality theorem remains in ExponentialLocality. -/
+/-! Generic second-neighbour block identity on a five-site cycle. The general exponential-locality theorem is in ExponentialLocality. -/
 noncomputable section
 namespace E8Action.NativeLocalityBoundary
 open Matrix

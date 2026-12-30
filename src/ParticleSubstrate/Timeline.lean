@@ -30,7 +30,7 @@ step, and not the same in all directions (numerical): `FixedWalk` has its rates 
 **What does not depend on the reading.** `pair_on_tick`: on the exact ordered product, for every coin and every argument `τ`, the light and the heavy state at rest differ by the phase `τ`. `beat_per_refresh`: this is one radian
 for each refresh in both readings. The electron's own level is not so.
 
-**Open.** Whether the factors of a pass are registered, and how many passes a refresh has. Reach alone leaves one, two and three. Registration of each factor leaves one. The billing of the electron uses 43. No reading is changed here.
+**Pass registration.** Whether the factors of a pass are registered, and how many passes a refresh has, are not settled here. Reach alone leaves one, two and three. Registration of each factor leaves one. The billing of the electron uses 43. No reading is changed here.
 -/
 
 noncomputable section

@@ -20,7 +20,7 @@ volume alone does not ensure a finite basis for every field.
 **Decay interpretation.** One must supply the dressed generator, the
 weak insertion, and a decomposition into physical final channels. At
 nonzero smearing this is a norm identity. The real and virtual split,
-zero-mode prescription and inclusive rate limit remain open. The finite
+zero-mode prescription and inclusive rate limit are not settled here. The finite
 identity alone gives no uniform bound as the smearing goes to zero.
 -/
 

@@ -36,7 +36,7 @@ Two markers separate the full walk into cycles of lengths 2w and 2(43-w).
 The width-w invariant arc has spacing pi/w and the sharp raw-phase product
 periodPhase*width = pi*Delta. Applying that spacing to the entire two-wall
 operator would omit its complementary arc. Marker maintenance and physical
-mode admission remain open, as in RestWorkload and NoGo.mirror43_not_robust.
+mode admission are not settled here, as in RestWorkload and NoGo.mirror43_not_robust.
 -/
 noncomputable section
 namespace ParticleSubstrate.WallRestPhase

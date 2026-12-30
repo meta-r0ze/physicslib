@@ -19,7 +19,7 @@ neither construction selects the physical event law. The result concerns the com
 operations may move even modes. Coherent root phases, a common rate and a
 schedule are inputs. Inverse parameters can be wrapped into a forward phase
 period on the stated interval. Primitive prices, physical clock calibration
-and selection as the native flip law remain open. The parameter controlling
+and selection as the native flip law are not settled here. The parameter controlling
 the output angle is not the full circuit duration. No measured input is used.
 -/
 noncomputable section

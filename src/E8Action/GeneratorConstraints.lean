@@ -24,7 +24,7 @@ one finite split tick or prove finite propagation of the exponential.
 Clock, reference and neither name relations to the two retained breakers.
 They are not native carrier-class indices. Coefficients may depend on this
 relation. The physical invariant data and spin/payload representation of the
-clock-fixing group are still needed to instantiate the envelope. Existence
+clock-fixing group are needed to instantiate the envelope. Existence
 of a nonzero physically admitted kernel is not asserted by this interface.
 
 The homogeneous constraints admit zero and real rescaling. A required

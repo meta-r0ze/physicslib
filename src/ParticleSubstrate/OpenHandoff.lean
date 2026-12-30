@@ -24,7 +24,7 @@ primitive root of `OpenHandoff.address_step`. A visit is a routing step.
 A theorem assigning these visits to particular substrate ticks is still
 needed.
 
-| Operation | Certified update | Admission still needed |
+| Operation | Certified update | Admission needed |
 | --- | --- | --- |
 | Root trial at phases 0 and 1 | `ClockedRootTrials.ticks_zero_one`, `ticks_one_two`, `pair_endpoint`. The requests are initial state fields. Each true request applies the same root. | The accessible controller states and the attachment of the clocked carrier probe to actual ports. |
 | Root trial at phases 2–42 | `iterate_controls`, `quiet_trial_tick`, `trial_period_endpoint`. In this trial the requests and carrier persist while the clock advances. | The other operations that may use these slots. |

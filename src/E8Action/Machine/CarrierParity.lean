@@ -6,8 +6,8 @@ import E8Action.Machine.FullCarrierIdentification
 
 Negation pairs the eight actual minimal vectors into four antipodal pairs.
 Linear coordinate readouts span the odd sector. The certified D4 root words
-preserve it; invariance under the full E8 Weyl group is not claimed. This is
-not yet a uniquely selected physical state space or a derivation of amplitudes.
+preserve it; invariance under the full E8 Weyl group is not claimed. The physical
+state space and amplitudes are not settled here.
 -/
 noncomputable section
 namespace E8Action.CarrierParity

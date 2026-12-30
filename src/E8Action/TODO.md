@@ -45,4 +45,22 @@
 - The weak operation and the hop on one charged record, in one execution.
 - The propagators between the two, and the measure of the products, for long waves. Then hold it against `ParticleTransitions.RadiativeDiagrams.emission`. The contact of two waves of light (`E8Transitions.Emission.same_contact`) enters at second order.
 - Derive the full soft summand and its zero-mode treatment for `SoftRegion.soft_cut`.
-- Control the massless endpoint and outer momentum region beyond `VertexParam`.
+- Control the massless endpoint and outer momentum region beyond `VertexParam`, and justify the exchange of limits for spectral sums or outer loops.
+
+## Open items named by modules
+
+- Extract the two physical log weights of the contact correction in one scheme (`ContactRunning`).
+- Complete the subtracted lattice polarization route: collect the per-root expansions of `PolarizationIngredients` and `PolarizationTaylor` into the lattice integrand's `q²` coefficient and compare with the continuum `coefC`.
+- Build the discrete-time walk version of the domain-wall model (`DomainWall`).
+- Derive the light mass per generation from the flip off the resonance or a protocol-register term (`ExactZeroMode`).
+- Derive the generation class-amplitude pattern and the triality breaking described as a reading in `GenerationLabel`.
+- Relate the glue-label states of `GenerationSector` to the single-carrier modes of `GenerationWalls`.
+- Determine whether the single-component crossing at a fixed class is physical (`GenerationWalls`).
+- Resolve whether the generation-diagonal mass is a composite crossing plus single-wall carrier shift or a flavor-dependent on-site term (`InterWallDiagonal`).
+- Derive the carrier amplitudes and the size of the generation-off-diagonal cyclic terms (`LabelInsertion`).
+- Determine the step weights between the two projection classes of `ClockRing` and check consistency with `SliceHop.silent_words_eq_orbit`.
+- Calibrate the hop rate of `SliceHop` against the inter-wall crossing and the substrate clock.
+- Exhibit a unit-speed, twin-free update in the local family of `WalkSpeed`, or show that the constraint cannot be met.
+- Establish an accessible preparation or initial-state contract for the clean initial supply (`RecordSupply.clean_supply`, `PersistentBackground`).
+- Derive the drift, service schedule and allocation of a multi-line part's orientation record (`PairSubRecord`).
+- Sharpen the D₄ zone lower bound in `ZoneBound` to the sharp `16/π²` or intermediate `12/π²` constant.
