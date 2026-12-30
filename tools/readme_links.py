@@ -1,13 +1,17 @@
-"""Keep the links from README files to theorems on the right lines.
+"""Keep the links from documents to theorems on the right lines.
 
 A link has the form [`name`](path/File.lean#L12). Its line is where `name` is declared in that file.
 Run with no argument to correct the lines, and with --check to report only.
+The links of the top README.md have words and no name: [words](path/File.lean#L12). There the name is the one
+that was on that line when the line of the README was last committed (git). Without git, as in a copy,
+only this is checked: the file is there and a declaration starts on the line.
 """
 import re
+import subprocess
 import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-FILES = [ROOT / "src/E8Transitions/README.md"]
+FILES = [ROOT / "src/E8Transitions/OVERVIEW.md"]
 LINK = re.compile(r"\[`([\w'.]+)`\]\(([^)#]+\.lean)(?:#L\d+)?\)")
 
 
@@ -19,7 +23,54 @@ def line_of(path, name):
     return None
 
 
-bad = 0
+TOP = ROOT / "README.md"
+PLAIN = re.compile(r"\]\((src/[^)#]+)(?:#L(\d+))?\)")
+START = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:noncomputable|private|protected)\s+)*(?:theorem|def|abbrev|structure|lemma|instance|inductive|class)\s+([\w'.]+)")
+
+
+def git(*args):
+    run = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    return run.stdout if run.returncode == 0 else None
+
+
+def name_at(text, number):
+    lines = text.splitlines() if text else []
+    match = START.match(lines[number - 1]) if number <= len(lines) else None
+    return match[1] if match else None
+
+
+def top_readme():
+    """The errors in the links of the top README, corrected if there is no --check."""
+    lines, errors = TOP.read_text().split("\n"), 0
+    blame = git("blame", "--line-porcelain", "README.md")
+    commits = re.findall(r"^([0-9a-f]{40}) \d+ \d+", blame, re.M) if blame else []
+    for i, line in enumerate(lines):
+        def fix(match):
+            nonlocal errors
+            path = ROOT / match[1]
+            if not path.exists():
+                errors += 1
+                print(f"not found: README.md line {i + 1}", match[1])
+                return match[0]
+            if not match[2]:
+                return match[0]
+            now = name_at(path.read_text(), int(match[2]))
+            was = name_at(git("show", f"{commits[i]}:{match[1]}"), int(match[2])) if commits and set(commits[i]) != {"0"} else now
+            if now and (now == was or not was):
+                return match[0]
+            number = line_of(path, was) if was else None
+            if "--check" in sys.argv or number is None:
+                errors += 1
+                print(f"line has moved: README.md line {i + 1}", match[1], match[2], was or "")
+                return match[0]
+            return f"]({match[1]}#L{number})"
+        lines[i] = PLAIN.sub(fix, line)
+    if "--check" not in sys.argv:
+        TOP.write_text("\n".join(lines))
+    return errors
+
+
+bad = top_readme()
 for file in FILES:
     text = file.read_text()
 

@@ -98,6 +98,8 @@ Under the hood this is one Lake package with one `.lake` cache. The e8p binary i
   prediction ledger.
 - When adding or changing a theorem, update the relevant `OVERVIEW.md` and
   `TODO.md`.
+- After moving or renaming a theorem run `python3 tools/readme_links.py`. It corrects the links to Lean files in the top `README.md`
+  and in the E8Transitions overview, and names the ones it can not find.
 - The papers were early drafts, this lean is the source of truth and when a formal
   proof find an error the papers will be updated to match the proofs derived here.
 - Run `./build.sh` on the appropriate change before finishing.

@@ -86,8 +86,8 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 
 **Quantum behavior**
 * [Born rule](src/E8Action/ReadoutRule.lean#L149): probability is amplitude squared. It's the only readout that adds up, never decreases with amplitude, and doesn't change under rotation.
-* [A full turn flips the sign](src/E8Action/CarrierStatistics.lean#L40): rotating a carrier by 360° gives −1. It takes 720° to get back.
-* [Pauli exclusion](src/E8Action/CarrierStatistics.lean#L102): two identical carriers can't share a slot (given that swapping them flips the sign).
+* [A full turn flips the sign](src/E8Action/CarrierStatistics.lean#L55): rotating a carrier by 360° gives −1. It takes 720° to get back.
+* [Pauli exclusion](src/E8Action/CarrierStatistics.lean#L133): two identical carriers can't share a slot (given that swapping them flips the sign).
 * [Entangled pairs](src/E8Action/Entanglement.lean#L138): two carriers sharing a mode must have opposite spins, in a single entangled state (given that swapping them flips the sign).
 * [Bell violation](src/E8Action/Entanglement.lean#L299): that pair reaches 2√2, and no answers agreed in advance can pass 2.
 
@@ -98,10 +98,10 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 * [Dirac equation](src/E8Action/Dirac.lean#L38): a first-order Hamiltonian has E² = p² + m² exactly when it has Dirac's algebra.
 * [Electron g = 2](src/E8Action/RunningResponse.lean#L50): the leading magnetic response of spin falls out of that algebra.
 * [CPT](src/ParticleSubstrate/Inversion.lean#L101): flip space, reverse the links and run time backwards, and a fermion line is unchanged in any gauge field.
-* [Schwarzschild gravity](src/E8Action/CapacityMetric.lean#L403): a mass uses up local capacity, and the resulting geometry solves Einstein's vacuum equations exactly (given that clocks slow as much as radial distance stretches).
-* [Black hole horizon](src/E8Action/CapacityMetric.lean#L436): outward light stops exactly where capacity is full.
+* [Schwarzschild gravity](src/E8Action/CapacityMetric.lean#L404): a mass uses up local capacity, and the resulting geometry solves Einstein's vacuum equations exactly (given that clocks slow as much as radial distance stretches).
+* [Black hole horizon](src/E8Action/CapacityMetric.lean#L437): outward light stops exactly where capacity is full.
 * [Symmetry gives conservation](src/E8Action/RestPhaseBridge.lean#L166): anything that commutes with the update keeps its value forever. [Energy](src/E8Action/RestPhaseBridge.lean#L177) is one case.
-* [A cosmological constant](src/E8Action/CapacityMetric.lean#L369): Einstein's equations with Λ. A closed lattice [has to balance its mass](src/E8Action/CapacityMetric.lean#L448), which makes that term positive.
+* [A cosmological constant](src/E8Action/CapacityMetric.lean#L370): Einstein's equations with Λ. A closed lattice [has to balance its mass](src/E8Action/CapacityMetric.lean#L449), which makes that term positive.
 * [Ampère's law in real time](src/E8Action/TimeSign.lean#L320): time's minus sign, which gives light waves, is the only one where every wave persists (reading the field equation as the rule that moves time forward).
 * [Gravitational waves](src/E8Action/LinearGravity.lean#L821): exactly two, at light speed. [Einstein's linear equations](src/E8Action/LinearGravity.lean#L584) are the only quadratic cost left (given that relabelling the sites costs nothing).
 
@@ -111,10 +111,10 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 * [Gauss's law](src/E8Action/DipoleProbe.lean#L79): every surface separating two charges carries the same flux.
 * [Coulomb's 1/r](src/E8Action/CubicGreenTail.lean#L1856): the lattice potential falls off as 1/(4πr), proved along an axis of an infinite cubic lattice.
 * [Color confinement](src/ParticleAction/ColourConfinement.lean#L323): a lone colored object can't persist, because its field costs more than any budget.
-* [Asymptotic freedom](src/E8Constants/RunningDerived.lean#L43): the strong force weakens at short distance for up to 16 quark flavors, and it's the gluon's spin that does it.
+* [Asymptotic freedom](src/E8Constants/RunningDerived.lean#L41): the strong force weakens at short distance for up to 16 quark flavors, and it's the gluon's spin that does it.
 * [Maxwell's action](src/E8Action/GaugeContinuum.lean#L98): the lattice gauge cost becomes the electromagnetic action at small spacing.
-* [Ward identity](src/E8Action/LoopWard.lean#L47): the charge bookkeeping of quantum electrodynamics holds exactly for the loop, not only approximately.
-* [Optical theorem](src/E8Action/InclusiveRate.lean#L97): what a state loses equals the total going into every final state.
+* [Ward identity](src/E8Action/LoopWard.lean#L43): the charge bookkeeping of quantum electrodynamics holds exactly for the loop, not only approximately.
+* [Optical theorem](src/E8Action/InclusiveRate.lean#L83): what a state loses equals the total going into every final state.
 * [One Higgs-like link](src/E8Constants/SectorLinks.lean#L39): all four mass links carry one unit of charge, so one field can carry them all.
 * [Faraday's law](src/E8Action/MaxwellLattice.lean#L144) and [no magnetic charge](src/E8Action/MaxwellLattice.lean#L122): exact on the lattice for every field.
 
@@ -125,17 +125,17 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 * [No strong CP violation](src/E8Constants/ThetaBarSelection.lean#L67): the vacuum with θ̄ = 0 costs strictly less than any other (given contributions from windings 0 and 1).
 
 **Quantum electrodynamics (QED / Feynman diagrams)**
-* [Charge conservation at a hop](src/E8Action/Link/WholeRate.lean#L57) [for a general charge](src/E8Action/Link/TickLight.lean#L51): a matter hop moves charge along its link, so Gauss's law changes by exactly the charge entering and leaving the vertex.
-* [Vertex and propagator at tree level](src/E8Action/SpinorVertex.lean#L61): the contracted photon insertion between two propagators is exactly their difference (given both propagators exist).
-* [Compton scattering](src/E8Action/Compton.lean#L45): the two tree diagrams cancel when the outgoing photon is replaced by its own momentum (given on-shell external states, invertible intermediate propagators, and the same vertex for the other photon in both diagrams).
-* [Coulomb exchange](src/E8Action/Link/WholeRate.lean#L122): two unit charges at rest exchange the lattice Coulomb phase, whose ratio to the light turn tends to √3 q/(4π) as their separation grows (along an axis of the infinite cubic lattice).
-* [A lone charge cannot radiate](src/E8Action/Link/LightPrice.lean#L93): a massive matter wave at the light price 1/3 never emits one light wave while keeping both phase and momentum (given a nonzero rest phase and a light wave with mean momentum below 1).
-* [Two photons make a pair](src/E8Transitions/PairBirth.lean#L254) [and one light has insufficient phase](src/E8Transitions/PairBirth.lean#L240): two head-on light waves have exactly the phase of a resting pair and cancel momentum, while one light wave never has more phase than the pair.
+* [Charge conservation at a hop](src/E8Action/Link/LinkWorld.lean#L52) [and for the whole step](src/E8Action/Link/LinkWorld.lean#L74): a matter hop moves charge along its link, so Gauss's law changes by exactly the charge entering and leaving the vertex.
+* [Vertex and propagator at tree level](src/E8Action/SpinorVertex.lean#L60): the contracted photon insertion between two propagators is exactly their difference (given both propagators exist).
+* [Compton scattering](src/E8Action/Compton.lean#L48): the two tree diagrams cancel when the outgoing photon is replaced by its own momentum (given on-shell external states, invertible intermediate propagators, and the same vertex for the other photon in both diagrams).
+* [Coulomb exchange](src/E8Transitions/OneNumber.lean#L103): the part of the field cost shared by two opposite charges at rest is the lattice Coulomb potential between them.
+* [A slow charge does not stop by giving off light](src/E8Transitions/LightSpeed.lean#L117): what is left at rest and the light together would need at least all the energy it has (given motion along an axis and a momentum that is small for its mass). [A fast enough one can give off light](src/E8Transitions/Emission.lean#L145).
+* [Two photons make a pair](src/E8Transitions/SilentPair.lean#L160) [and one light has too little energy](src/E8Transitions/LightSpeed.lean#L185): two head-on light waves can turn into a pair of matter waves, while one light wave always has less energy than the pair (along an axis).
 * [W exchange](src/E8Action/WeakVertex.lean#L82): the tree amplitude with the full unitary-gauge W propagator tends to the four-fermion V−A vertex as momentum transfer goes to zero (given nonzero W mass).
 * [Muon decay](src/ParticleTransitions/WExchangeRate.lean#L31): W exchange at zero momentum transfer gives the spin-averaged V−A squared amplitude 64 G_F²(p·k̄)(p_e·k) (given on-shell external spinor bases).
 * [Top decay to W and b](src/ParticleTransitions/TopWidth.lean#L89): the spin-averaged squared amplitude in the top rest frame is g²(m²−M²)(m²+2M²)/(4M²) (given a massless b and the W polarization sum).
 * [Photon and Z couplings](src/E8Constants/NeutralCurrent.lean#L33) [mixed](src/E8Constants/NeutralCurrent.lean#L39): the neutral mass form's massless direction gives the photon coupling eQ, and its orthogonal massive direction gives N(T₃−s²Q) (given the neutral mass form and mixing).
-* [Loops of matter screen charge](src/E8Constants/RunningDerived.lean#L62): active charged matter makes the Abelian one-loop coefficient negative (given the derived spin-1/2 and spin-0 terms).
+* [Loops of matter screen charge](src/E8Constants/RunningDerived.lean#L60): active charged matter makes the Abelian one-loop coefficient negative (given the derived spin-1/2 and spin-0 terms).
 * [Neutral pion to two photons](src/HadronTransitions/NeutralPionWidth.lean#L117): the anomaly coefficient is N_c(Q_u²−Q_d²) = 1, so the width has its standard form (given the standard triangle-loop factor and E8 inputs; the loop factor is supplied, not derived).
 
 **And the math underneath**
