@@ -711,7 +711,9 @@ TypedModes separates spacetime spin from internal carrier coordinates. Physical 
   | Do the quarter turns of the roots? | Yes, in each bank of eight and for all three classes, if they act on each carrier by itself | `RootMeet.bank_sign` |
   | Which rule for two carriers is the same operation as for one? | The one with the minus sign. An exchange through an empty slot then gives `−1` | `SameOperation.minus`, `past`, `kept` |
   | Is it the rule that blocks a full slot? | No. It gives `+1` there, and two ways to write one operation come apart | `SlotExchange.triangle`, `SameOperation.blocking_fails` |
-  | Is it one root event for the whole bank? | No. A sum of root words that is nothing for one carrier is something for two | `SameOperation.event_fails` |
+  | Is it one root event for the whole bank? | No. It gives `+1` too. Two quarter turns that are one for one carrier are not one for two | `WholeBank.whole_loop`, `turns_fail` |
+  | Does it follow from this that a record persists? | No. The rule for the whole bank holds a record of two carriers as well | `WholeBank.common` |
+  | Do the links hold the sign? | No. An exchange round a triangle leaves a round on the links. One that closes gives `+1` | `ExchangeLinks.open_path`, `spokes`, `phases` |
   | And between sites? | On the ring of the walk for the vector carriers. Not between banks that never mix | `MeetingSites.propagate`, `SlotExchange.cross_bank` |
 
   `Entanglement` (that sign makes two carriers in one mode a singlet, `shared_mode`; no signalling;

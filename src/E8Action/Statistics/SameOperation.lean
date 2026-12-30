@@ -10,7 +10,7 @@ Two carriers can move in one bank of slots in more than one way, and each way is
 | --- | --- | --- |
 | Each moves as if alone | The parts that would meet in one slot cancel | Yes |
 | A full slot blocks (`RegisterHamiltonian.hop`) | The parts that would meet are cut off | **No** (`blocking_fails`) |
-| One root event moves the whole bank (`whole`) | Both turn, or neither | **No** (`event_fails`, on the roots of E8) |
+| One root event moves the whole bank (`WholeBank.whole`) | Both turn, or neither | **No**, for quarter turns (`WholeBank.turns_fail`, on the roots of E8) |
 
 **The test.** Let there be two ways to write one operation: for one carrier they give the same. They should give the same when a second carrier is there. `Keeps` says this for the moves from slot to slot. It holds no sign, and it does not say that the two are independent.
 
@@ -18,7 +18,7 @@ Two carriers can move in one bank of slots in more than one way, and each way is
 * `minus`: **two carriers that change places through an empty slot get the factor `−1`.** With the blocking rule it is `+1` (`SlotExchange.triangle`).
 * `kept`: there is such a rule, here for three slots. So nothing is asked for that can not be.
 
-**What is left.** The premise is now: *what an operation does to one carrier fixes what it is*. The machine has all relabelings of slots, and these keep the test by themselves. It has no rule yet for their coherent sums on two carriers, and the two that are written down fail. `Keeps` is asked for all moves between slots of one bank, as `RegisterHamiltonian` takes them, and not only for those that root turns give. For the root turns see `RootMeet.bank_sign`.
+**What is left.** The premise is now: *what an operation does to one carrier fixes what it is*. The machine has all relabelings of slots, and these keep the test by themselves. It has no rule yet for their coherent sums on two carriers, and the two that are written down fail. **That a record persists does not give the premise**: the rule for the whole bank holds a record of two carriers too (`WholeBank.common`). `Keeps` is asked for all moves between slots of one bank, as `RegisterHamiltonian` takes them, and not only for those that root turns give. For the root turns see `RootMeet.bank_sign`.
 
 **Which register holds the sign?** A slot is full or empty, and `both x y` has no order. So the sign is no content of the two slots. It has to be in the amplitude, or in a register that a move writes.
 -/
@@ -165,49 +165,5 @@ theorem kept : Keeps fun i j => (signed i j).map (Int.cast : ℤ → ℂ) where
     simp only [Matrix.map_sub _ (map_sub (Int.castRingHom ℂ)), Matrix.map_mul] at e
     refine e.trans ?_
     split_ifs <;> simp
-
-/-! ## One root event for the whole bank -/
-
-section
-variable {X : Type} [Fintype X] [DecidableEq X]
-
-/-- The whole bank moved by a relabeling, as the machine does it. -/
-def whole (e : Equiv.Perm X) : Matrix (Configuration X Unit) (Configuration X Unit) ℂ :=
-  (update e (Equiv.refl Unit)).permMatrix ℂ
-
-theorem one_zero (e f : Equiv.Perm X) (s : ∀ a, e a = a ∨ (f a = a ∧ f (e a) = e a)) :
-    (1 - e.permMatrix ℂ) * (1 - f.permMatrix ℂ) = 0 := by
-  rw [sub_mul, one_mul, mul_sub, mul_one, ← permMatrix_mul]
-  ext a c
-  simp only [Matrix.sub_apply, Matrix.one_apply, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply,
-    Equiv.toPEquiv_apply, Option.mem_def, Option.some.injEq, Equiv.Perm.mul_apply, Matrix.zero_apply]
-  rcases s a with h | ⟨h, k⟩
-  · simp [h]
-  · simp [h, k]
-
-theorem two_left (e f : Equiv.Perm X) (q : Configuration X Unit)
-    (he : update e (Equiv.refl Unit) q ≠ q) (hf : update f (Equiv.refl Unit) q ≠ q)
-    (hfe : update f (Equiv.refl Unit) (update e (Equiv.refl Unit) q) ≠ q) :
-    ((1 - whole e) * (1 - whole f)) q q = 1 := by
-  rw [sub_mul, one_mul, mul_sub, mul_one, whole, whole, ← permMatrix_mul]
-  simp only [Matrix.sub_apply, Matrix.one_apply_eq, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply,
-    Equiv.toPEquiv_apply, Option.mem_def, Option.some.injEq, Equiv.Perm.mul_apply, he, hf, hfe, ite_false, sub_zero]
-end
-
-open CarrierEvents CarrierWeyl in
-/-- **On the carriers of E8**: a sum of root words that is nothing for each one carrier, and not for two, if each root event moves the whole bank. -/
-theorem event_fails :
-    (1 - (simple 0 0).permMatrix ℂ) * (1 - (simple 0 2).permMatrix ℂ) = 0 ∧
-    (1 - whole (simple 0 0)) * (1 - whole (simple 0 2)) ≠ 0 := by
-  refine ⟨one_zero _ _ (by decide +kernel), fun z => ?_⟩
-  have w : ∃ q : Configuration (Carrier 0) Unit,
-      update (simple 0 0) (Equiv.refl Unit) q ≠ q ∧ update (simple 0 2) (Equiv.refl Unit) q ≠ q ∧
-      update (simple 0 2) (Equiv.refl Unit) (update (simple 0 0) (Equiv.refl Unit) q) ≠ q := by
-    refine ⟨both (SiteSeparation.axisLabel 0) (SiteSeparation.axisLabel 2), ?_⟩
-    decide +kernel
-  obtain ⟨q, a, c, d⟩ := w
-  have t := two_left _ _ q a c d
-  rw [z] at t
-  exact zero_ne_one t
 
 end E8Action.SameOperation

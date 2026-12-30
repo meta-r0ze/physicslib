@@ -37,8 +37,8 @@
 ## QED matching
 
 - **The exchange of two carriers.** The minus sign follows if an operation is fixed by what it does to one carrier (`SameOperation.minus`, `RootMeet.bank_sign`). Open:
-  * **Why is it fixed by that?** Two rules in the repo break it: to block a full slot, and to move the whole bank with each root event. Derive the test from the update, or find which of the three rules the update is. Relabelings alone do not settle it (`SlotExchange.words`).
-  * **Where is the sign kept?** Not in the two slots, since a slot is full or empty. A hop has to write its link. See if the link, or the spin of the carrier (`CarrierStatistics.two_pi_rotation`), holds it.
+  * **Which operation do two carriers in one bank have?** One root event for the bank, or one for each carrier. Both hold records (`WholeBank.common`), so persistence alone does not say. See who pays: if each carrier has its own bill and its own upkeep, one event can not serve both. Set the generator `1 − R⊗R` against `(1−R)⊗1 + 1⊗(1−R)` in the billing of `PersistenceMechanics`.
+  * **A phase of the way.** No register holds the sign, and the law of Gauss gives none (`ExchangeLinks`). A hop to one side has a spin factor that squares to zero (`E8Transitions.RootHop.link_square`), so a product of such hops is no full turn. Left is a phase of the whole pulse with two carriers. Compare only ways that end with the same links and spins.
   * Which slots of two sites are in one bank. For the vector carriers `MeetingSites.propagate` has the way from site to site.
 - The sign of a loop. `CarrierStatistics.loop_sign` has it for two carriers. Do it for the filled lower waves in a field.
 - **What part of the unit that a hop writes goes off as light?** `E8Transitions.Write` has the split that Gauss makes, one sixth and five sixths. When the speed changes, what goes off is the old field less the new one (`E8Transitions.Following.after`, for weak waves), so it is no fixed part of the unit. For long waves the count is the one of `SuddenLight`. What is left is the contact at short waves.
