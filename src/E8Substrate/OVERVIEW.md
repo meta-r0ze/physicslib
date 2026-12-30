@@ -17,7 +17,7 @@ Fine-Structure Constant*.
 
 `E8Substrate.Main.postulates_satisfiable`: E8 with the 43-cycle, one time direction and the sphere
 satisfies every postulate, so the set is consistent. Comparison with measured α is separate
-(`E8Substrate.alpha_deviations`) and is not part of the theorem.
+(`E8PConstants.ExperimentalComparison.alpha_deviations`, in e8p) and is not part of the theorem.
 
 ## Canonical constants and units
 

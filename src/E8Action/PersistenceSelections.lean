@@ -21,7 +21,7 @@ the series value; with equal legs `α` (Closure) it is `α/2` (`free_boundary_eq
 `c · P_O` (`c = gap/2 > 0`) on its wall; the coherent paired-root and class-blind programs
 (`PairedRootFlip`, `ClassBlindFlip`) realize the same net `β` rotation with no offset. Pricing a
 state by the squared energy of a term, as for the reference background and the other wall's
-resonance (`OtherWallStationary.energyPrice`) and the even complement (`EvenComplement`),
+resonance (`OtherWallStationary.energyPrice`),
 `offset_price_pos`: the offset has positive price on every state with weight on its wall, while the
 coherent realization has none. So the coherent event is the cheaper realization of the same flip,
 and the light masses are the singular values of the wire's mass (`DetunedWire`),

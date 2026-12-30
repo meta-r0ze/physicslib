@@ -31,62 +31,19 @@ lemma carrier_gram : ∀ v w : C,
 lemma contrast_gram : ∀ i j : Fin 4,
     (∑ v : C, vector v i * indicator v j) = 0 := by decide +kernel
 
-def embedding : Matrix C (Fin 4) ℂ := fun v i => VectorEvenFrame.scale * (indicator v i : ℂ)
+def embedding : Matrix C (Fin 4) ℂ := VectorEvenFrame.frame indicator
 
-theorem isometry : embeddingᴴ * embedding = 1 := by
-  ext i j
-  have hg := congrArg (fun z : ℤ => (z : ℂ)) (pair_gram i j)
-  push_cast at hg
-  have he (v : C) : star (embedding v i) * embedding v j =
-      (1/2 : ℂ) * ((indicator v i : ℂ) * (indicator v j : ℂ)) := by
-    simp only [embedding, star_mul, star_intCast]
-    calc
-      _ = (star VectorEvenFrame.scale * VectorEvenFrame.scale) *
-          ((indicator v i : ℂ) * (indicator v j : ℂ)) := by ring
-      _ = _ := by rw [VectorEvenFrame.scale_sq]
-  simp only [mul_apply, conjTranspose_apply]
-  simp_rw [he]
-  rw [← Finset.mul_sum, hg]
-  by_cases h : i = j <;> simp [h, Matrix.one_apply]
+theorem isometry : embeddingᴴ * embedding = 1 := VectorEvenFrame.isometry_of pair_gram
 
 theorem projector : embedding * embeddingᴴ =
-    (1/2 : ℂ) • (1 + (CarrierParity.antipode 1).permMatrix ℂ) := by
-  ext v w
-  have hg := congrArg (fun z : ℤ => (z : ℂ)) (carrier_gram v w)
-  push_cast at hg
-  have he (i : Fin 4) : embedding v i * star (embedding w i) =
-      (1/2 : ℂ) * ((indicator v i : ℂ) * (indicator w i : ℂ)) := by
-    simp only [embedding, star_mul, star_intCast]
-    calc
-      _ = (star VectorEvenFrame.scale * VectorEvenFrame.scale) *
-          ((indicator v i : ℂ) * (indicator w i : ℂ)) := by ring
-      _ = _ := by rw [VectorEvenFrame.scale_sq]
-  simp only [mul_apply, conjTranspose_apply]
-  simp_rw [he]
-  rw [← Finset.mul_sum, hg]
-  by_cases hv : v = w
-  · subst w
-    norm_num [Equiv.Perm.permMatrix, PEquiv.toMatrix_apply, CarrierParity.no_fixed_antipode]
-  · by_cases ha : CarrierParity.antipode 1 v = w <;>
-      norm_num [Equiv.Perm.permMatrix, PEquiv.toMatrix_apply, hv, ha]
+    (1/2 : ℂ) • (1 + (CarrierParity.antipode 1).permMatrix ℂ) := VectorEvenFrame.projector_of carrier_gram
 
 theorem complete : CarrierParity.embedding 1 * (CarrierParity.embedding 1)ᴴ +
     embedding * embeddingᴴ = 1 := by
   rw [CarrierParity.projector, projector]
   module
 
-theorem odd_orthogonal : (CarrierParity.embedding 1)ᴴ * embedding = 0 := by
-  ext i j
-  have hg := congrArg (fun z : ℤ => (z : ℂ)) (contrast_gram i j)
-  push_cast at hg
-  simp only [mul_apply, conjTranspose_apply, CarrierParity.embedding, embedding, star_mul,
-    star_intCast, Matrix.zero_apply]
-  have he (v : C) : (vector v i : ℂ) * star CarrierParity.scale *
-      (VectorEvenFrame.scale * (indicator v j : ℂ)) =
-      (star CarrierParity.scale * VectorEvenFrame.scale) *
-        ((vector v i : ℂ) * (indicator v j : ℂ)) := by ring
-  simp_rw [he]
-  rw [← Finset.mul_sum, hg, mul_zero]
+theorem odd_orthogonal : (CarrierParity.embedding 1)ᴴ * embedding = 0 := VectorEvenFrame.odd_orthogonal_of contrast_gram
 
 /-- Agreement on the complete odd and even frames determines the full operator. -/
 theorem eq_of_frames (A B : Matrix C C ℂ)

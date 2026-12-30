@@ -1,5 +1,6 @@
 import E8Action.CoherentComparisonRepair
 import E8Action.LinkEvolution
+import E8Action.RectangularEvolution
 
 /-! The explicit Hamiltonian of the existing coherent comparison controller.
 This is an operator identity, not a proof that the extended generator and flag
@@ -51,37 +52,6 @@ lemma compare_conjugate (U : M) :
   rw [fromBlocks_inj]
   refine ⟨?_,?_,?_,?_⟩ <;> module
 
-/-- A continuous block-diagonal ring homomorphism, used only to transport
-matrix exponential. It supplies no physical composition or locality premise. -/
-def blockHom : (M × M) →+* CM where
-  toFun p := fromBlocks p.1 0 0 p.2
-  map_one' := fromBlocks_one
-  map_zero' := by ext i j; cases i <;> cases j <;> rfl
-  map_add' p q := by ext i j; cases i <;> cases j <;> simp
-  map_mul' p q := by simp [fromBlocks_multiply]
-
-lemma blockHom_continuous : Continuous (blockHom (n := n)) := by
-  apply continuous_matrix
-  intro i j
-  cases i <;> cases j
-  · exact continuous_fst.matrix_elem _ _
-  · exact continuous_const
-  · exact continuous_const
-  · exact continuous_snd.matrix_elem _ _
-
-open scoped Matrix.Norms.Operator in
-lemma exp_block (A B : M) :
-    NormedSpace.exp (fromBlocks A 0 0 B)=fromBlocks (NormedSpace.exp A) 0 0 (NormedSpace.exp B) := by
-  have he := NormedSpace.map_exp (blockHom (n := n)) blockHom_continuous (A,B)
-  change fromBlocks (NormedSpace.exp (A,B)).1 0 0 (NormedSpace.exp (A,B)).2=
-    NormedSpace.exp (fromBlocks A 0 0 B) at he
-  have hf : (NormedSpace.exp (A,B)).1=NormedSpace.exp A :=
-    NormedSpace.map_exp (RingHom.fst M M) continuous_fst (A,B)
-  have hg : (NormedSpace.exp (A,B)).2=NormedSpace.exp B :=
-    NormedSpace.map_exp (RingHom.snd M M) continuous_snd (A,B)
-  rw [hf,hg] at he
-  exact he.symm
-
 omit [Fintype n] [DecidableEq n] in
 lemma lift_smul (z : ℂ) (H : M) : lift (z • H)=z • lift H := by
   simp [lift,fromBlocks_smul,smul_smul,mul_comm]
@@ -95,7 +65,7 @@ theorem exponential_smul (H : M) (z : ℂ) :
   have he := Matrix.exp_units_conj (branchUnits (n := n)) (fromBlocks 0 0 0 (z • H))
   change NormedSpace.exp (branchChange*fromBlocks 0 0 0 (z • H)*branchInverse)=
     branchChange*NormedSpace.exp (fromBlocks 0 0 0 (z • H))*branchInverse at he
-  rw [he,exp_block,NormedSpace.exp_zero]
+  rw [he,RectangularEvolution.exp_block,NormedSpace.exp_zero]
   exact (compare_conjugate _).symm
 
 open scoped Matrix.Norms.Operator in

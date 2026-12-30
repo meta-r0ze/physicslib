@@ -5,14 +5,12 @@ import E8Action.Survival
 import E8Action.Gauge
 import E8Action.Potential
 import E8Action.Dirac
-import E8Action.Governor
 import E8Action.Entanglement
 import E8Action.Measurement
 import E8Action.Operators
 import E8Action.OsterwalderSchrader
 import E8Action.Protocol
 import E8Action.Reconstruction
-import E8Action.DiscreteEvolution
 import E8Action.Doubling
 import E8Action.TwinTests
 import E8Action.TwinSheets
@@ -41,7 +39,6 @@ import E8Action.Link.PortRecord
 import E8Action.Link.FiniteWorld
 import E8Action.Exchange
 import E8Action.Link.FluxParts
-import E8Action.AppendixChecks
 import E8Action.D4Gauge
 import E8Action.DomainWall
 import E8Action.DetuningGap
@@ -158,7 +155,6 @@ import E8Action.ConfinedAxialCurrent
 import E8Action.ColourRegister
 import E8Action.CarrierAdmittance
 import E8Action.ExactZeroMode
-import E8Action.EvenComplement
 import E8Action.ReferenceNodeBoundary
 import E8Action.PersistenceSelections
 import E8Action.NativeDetuning
@@ -269,7 +265,6 @@ import E8Action.ClassicalYangMills
 import E8Action.D4Isotropy
 import E8Action.LatticeGibbs
 import E8Action.LatticeGibbsU1
-import E8Action.ReflectionKernel
 import E8Action.D4Reflection
 import E8Action.SiteReflection
 import E8Action.GaugeInvariance
@@ -366,7 +361,6 @@ import E8Action.CubicGreenTail
 import E8Action.TorusGreenTail
 import E8Action.FoundationInstances
 import E8Action.SpatialResponse
-import E8Action.TensorEvolution
 import E8Action.TensorKernel
 import E8Action.OrderComparison
 import E8Action.OrderRestoration

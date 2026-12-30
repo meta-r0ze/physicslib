@@ -1,4 +1,6 @@
-import E8Action.ControllerHamiltonian
+import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Tactic
 
 /-! Exact evolution transports through a rectangular intertwiner.
 No continuum limit or surjectivity of the representation is assumed. -/

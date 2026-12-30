@@ -1,5 +1,6 @@
 import E8Constants.StrongLedgerTest
 import E8Constants.GaugeStiffness
+import E8Action.D4Gauge
 
 /-!
 # What fixes the colour ledger: an exploration
@@ -22,16 +23,9 @@ The service rule and the readout scale must be specified independently.
 -/
 noncomputable section
 namespace E8Constants.ColourCount
-open E8Constants CertifiedConstants StrongLedgerTest
+open E8Constants CertifiedConstants StrongLedgerTest E8Action.D4Gauge
 
 /-! ## D₄ counts -/
-
-/-- Coordinates in `{-1, 0, 1}`. -/
-def vec (k : Fin 4 → Fin 3) (i : Fin 4) : ℤ := (k i : ℤ) - 1
-
-def dot (a b : Fin 4 → ℤ) : ℤ := ∑ i, a i * b i
-
-def roots : Finset (Fin 4 → Fin 3) := Finset.univ.filter fun k => dot (vec k) (vec k) = 2
 
 /-- First nonzero coordinate positive. -/
 def positive (k : Fin 4 → Fin 3) : Prop :=

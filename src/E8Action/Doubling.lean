@@ -7,7 +7,7 @@ import Mathlib.Tactic
 /-!
 # Species doubling of the Paper II quantum-walk update
 
-`DiscreteEvolution.step` applies a real rotation (angle `θ`) to two channels and streams
+A step applies a real rotation (angle `θ`) to two channels and streams
 channel 0 one site right and channel 1 one site left. On the infinite chain a plane wave
 `ψ_x = e^{ikx} u` is mapped to `e^{ikx} W(k) u` with symbol `W(k) = S(k) C(θ)`.
 

@@ -46,7 +46,7 @@ lemma even_intertwines (a : Bool) (j : Fin 4) :
   rw [permMatrix_mulVec, vecMul_permMatrix]
   change VectorEvenFrame.scale * (SpinorEvenFrame.indicator (rootEvent 1 (if a then 1 else 0) j v) k : ℂ) = _
   rw [even_certificate]
-  simp only [SpinorEvenFrame.embedding, pairMap, Equiv.symm_swap, Function.comp_apply]
+  simp only [SpinorEvenFrame.embedding, VectorEvenFrame.frame, pairMap, Equiv.symm_swap, Function.comp_apply]
 
 lemma even_observed (a : Bool) (j : Fin 4) :
     NativeObservation.Obs SpinorEvenFrame.embedding

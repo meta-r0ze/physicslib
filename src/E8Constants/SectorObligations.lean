@@ -14,7 +14,7 @@ events (weak's confinement to the reference row, and colour's separate per-chann
 an exact refresh. Each now
 follows from a proved fact plus the definition of an independently drifting resource.
 
-* `no_spare_no_ownership`: if a sector's setting is fixed uniquely by the reference repair, it
+* `E8Action.ReferenceMaintenance.no_spare_no_ownership`: if a sector's setting is fixed uniquely by the reference repair, it
   cannot also maintain a resource whose drift varies independently of the reference. That
   resource's drift set would have at most one element. This turns `SpareFreedom`'s rule ("owning
   needs spare freedom") into a theorem.
@@ -44,11 +44,6 @@ noncomputable section
 namespace E8Constants.SectorObligations
 open E8Constants ReferenceDirections
 
-/-- **No spare freedom, no ownership.** -/
-theorem no_spare_no_ownership {P T D : Type*} [Nonempty T] (ρ : P → T) (σ : P → D)
-    (huniq : ∀ t, ∃! p, ρ p = t) (hmaint : ∀ t d, ∃ p, ρ p = t ∧ σ p = d) : Subsingleton D :=
-  E8Action.ReferenceMaintenance.no_spare_no_ownership ρ σ huniq hmaint
-
 /-- Weak's correction is fixed by the reference repair, for every hypercharge setting. -/
 theorem weak_fixed (b : ℝ) (t : ℝ × ℂ) : ∃! p : ℝ × ℂ, displacement p.1 p.2 b = t := by
   refine ⟨(t.1 + b / 2, t.2), by simp [displacement], ?_⟩
@@ -65,7 +60,7 @@ targets forces the resource's drift set to be trivial. -/
 theorem weak_cannot_own {D : Type*} (b : ℝ) (σ : ℝ × ℂ → D)
     (hmaint : ∀ (t : ℝ × ℂ) (d : D), ∃ p : ℝ × ℂ, displacement p.1 p.2 b = t ∧ σ p = d) :
     Subsingleton D :=
-  no_spare_no_ownership (fun p : ℝ × ℂ => displacement p.1 p.2 b) σ (weak_fixed b) hmaint
+  E8Action.ReferenceMaintenance.no_spare_no_ownership (fun p : ℝ × ℂ => displacement p.1 p.2 b) σ (weak_fixed b) hmaint
 
 /-- **Weak alone repairs every reference drift.** -/
 theorem weak_repairs_all (t : ℝ × ℂ) : ∃ p : ℝ × ℂ, displacement p.1 p.2 0 = t :=
