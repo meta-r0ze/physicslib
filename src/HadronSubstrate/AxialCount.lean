@@ -16,8 +16,9 @@ Inputs, each already in the tree:
 * **one bit of spin per carrier** — `E8Substrate.PersistenceCounts.leg_state_binary`;
 * **the `u/d` doublet with unit raising/lowering entries** — `E8Action.ChargedCurrent`
   (`raising_entries`, the su(2) doublet algebra);
-* **the composite is symmetric in spin ⊗ label** — the colour part of a three-colour singlet is
-  antisymmetric, and the carriers are fermions, so the rest is symmetric.
+* **the composite is symmetric in spin ⊗ label** — what is at each colour is symmetric
+  if a relabeling of the colours gives the record back (`HadronSubstrate.ColourNames`). Or: the colour part of the singlet
+  is antisymmetric and so is the exchange of two carriers.
 
 The proton (spin up) is the symmetrization over the six carrier orderings of
 `u u d ⊗ (2↑↑↓ − ↑↓↑ − ↓↑↑)`; the neutron is the label-lowering of the proton (`T₋`), so the

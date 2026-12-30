@@ -30,6 +30,16 @@ Assume a step proportional to (σ·k)τ. For a unit direction with component z a
 
 An isotropic second moment gives the axial average since the factors are quadratic. The two charged time orders in `crossing` give the full pn swap amplitude 2c. Both neutral orders have gap −ω₀ (`orders`). With radial weights c and h per component, the averages are (−2c−h)/3 and −2c+h. They agree exactly when c = h (`split_iff`). The directional part survives before averaging. Its effect on binding needs a nuclear wave.
 
+## Two nucleons at one place (`OnePlace`, `OverlapSlots`)
+
+| Question | Answer | Where |
+| --- | --- | --- |
+| Do the labels of the catalogue say if two nucleons meet in a slot? | No. They fix one order of the colours, and each order is in the singlet | `OverlapSlots.fixed`, `rival` |
+| What does a register hold of one nucleon? | What is at each colour. The part numbers are not needed | `HadronSubstrate.ColourNames` |
+| Which joint states are there, if spin is part of the slot? | `56`, for all pairs. **Nothing is shut out, and what keeps nucleons apart has to be a price** | `OnePlace.spin_in_slot` |
+| And if the spin is what a slot holds? | `20`, for a proton with a neutron. **Two protons do not fit at one place, and two neutrons do not** | `OnePlace.spin_in_content`, `no_two_alike`, `mixed_fits` |
+| Which of the two is it? | Open. If each carrier moves by itself it is the first, since the second then leaves no state of two carriers. This takes all three directions of space | `OnePlace.content_needs_whole`, `two_directions` |
+
 ## What is elsewhere
 
 | Topic | Where it is | Note |
