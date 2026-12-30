@@ -15,7 +15,7 @@ import PersistenceMechanics.HeldRecord
 
 **4. The whole** (`nucleon_held`). Put the three parts and the colours in one update: the generators of the parts and the exchange with the strength `c`. **Then the nucleon is one held record**, with the rate `E₀ + E₁ + E₂ − 3c`. It is held as a whole by its colours, exactly if `c` is not zero (`needs_exchange`), and by the walls of each part. It is the same for the proton and the neutron.
 
-**What is missing.** The strength `c` is not derived, and `PairExchange` says that neither the cover nor the permutation of the colours supplies one. So the rate is not the mass of the nucleon, and no row is read here.
+**What is missing.** The strength `c` is not derived, and `PairExchange` says that neither the cover nor the permutation of the colours supplies one. The price of a spin flip does not give it either (`HadronAction.ColourSpin`). So the rate is not the mass of the nucleon, and no row is read here.
 -/
 
 noncomputable section

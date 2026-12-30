@@ -7,21 +7,18 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 Built: nucleon, π⁰, π⁺, K⁺, K⁰ (executions, induced wholes, persistence, six pillars, derived
 bindings for π and K, refresh inventories). See OVERVIEW.
 
-## Baryon spin
+## The total of a nucleon (first)
 
-- **Binding generator and clock.** Identify the local spin interaction in the occupied
-  cover and colour execution. Derive its integrated strength θ and common phase relative
-  to free part ticks. Equal pair strengths reproduce a collective projector plus a
-  common term, so relative phases cannot distinguish these descriptions. If using
-  a serial realization, prove its ordering respects carrier relabelling and specify
-  any retained schedule. Resolve separate phase modes before charging colour returns.
+The operations of a nucleon are terms of one total and no visits (`SpinRate`). Three terms are known: the walls of each quark, an exchange of colours with the strength `c`, and an exchange of spins with the price `k` of a flip. Colour and spin are two terms (`ColourSpin`).
+
+1. **What is the term that is missing?** The interface has more in it than colours and spins can fill (`ConeTest.room`, `match_iff`). With no other term, `c` is below zero and the singlet is the dearest state. The hop of a quark from place to place is not in the list yet.
+2. **The strength `c`.** The nucleon is held as a whole exactly if `c` is not zero (`HeldNucleon.needs_exchange`), and the price of a spin flip does not give it. Each colour root moves the clock, and only a pair with opposite roots does not (`ColourSpin.only_in_pairs`). The spin roots of the slice do not move it. So no symmetry of the clock makes the two strengths alike.
+3. **Why does an aligned pair pay `π` in each tick?** This is "Pair flip pricing" in SCOPE. In a total it is a strength like `c`.
+4. **Is the cone of `1849` units the rate of this total?** `NucleonGross` has it as a schedule.
 
 ## π⁰ occupied link
 
-- **Aligned reversal.** Derive why re-assertion must reverse the aligned sector on
-  every tick. A gate call or final sign leaves the intermediate word free.
-- **Return additivity.** Exhibit separately occupied phase modes for the held
-  colour returns. A faithful colour index alone allows a single common phase.
+- **Aligned reversal and the colour returns.** As a term of the total the pairs add up (`SpinRate.rate_adds`), and no reversal by a visit is asked for. Left: why the strength of a pair counts each colour return (`3` for two quarks, `9` for a quark and an antiquark).
 - **Pion upkeep.** The two cells' upkeep (3.895 per refresh) is each cell's own non-Capacity terms, not
   colour work. Find its owned operations and the preparation of the relative orientation. A colour
   permutation alone preserves the direct embedding obstruction.
@@ -55,7 +52,7 @@ bindings for π and K, refresh inventories). See OVERVIEW.
   (`ExchangePhase.spin_blind_phase`). Still open: which visit carries it, and the changed gross work or
   saving beyond the fixed cone that produces a net price.
 - **Nucleon service assignment.** Determine the u,d phases and the line, tick and
-  state update for electric refresh, outlet load, wire flux, colour, repairs and pair spin.
+  state update for electric refresh, outlet load, wire flux and repairs. Colour and pair spin are terms of the total and no visits.
 - **Held pair.** Identify the two ports, trusted target, disturbance, repair carrier and
   tolerance. A single coherent port cannot hold an absolute orientation.
 
@@ -109,7 +106,3 @@ These are services on the refresh; see ParticleSubstrate TODO "Registration step
   quark channels. `PionLink` (and `PionMaintenance`) use `unitShare`
   as a mode coupling with no group premise. See `tools/premise_audit.md` §2; no values
   changed.
-
-## The held nucleon
-
-- **The strength of the exchange of colours.** `HeldNucleon` has the nucleon as one held record, with the exchange of colours at a strength `c` that is put in. The nucleon is held as a whole exactly if `c` is not zero (`needs_exchange`). Derive `c`. This is the same open number as the binding generator above, for colour in the place of spin.

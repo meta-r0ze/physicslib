@@ -64,8 +64,10 @@ def main():
                 ours = re.fullmatch(r"([A-Z]\w+\.)+\w[\w']*", k[1]) or re.match(r"[a-z][a-z0-9]{2,}_[a-z]{2,}", last)
                 if ours and last not in code and last not in ("lean", "md", "py", "txt"):
                     stale.append(f"src/{rel}:{line(k.start())}: `{k[1]}`")
+            # The target of a link is a file name and no word about the work, so a link to a TODO.md is fine.
+            words = re.sub(r"\]\([^)\n]*\)", lambda l: "]" + " " * (len(l[0]) - 1), m[0])
             for p in STATUS:
-                for k in p.finditer(m[0]):
+                for k in p.finditer(words):
                     status[lib] += 1
                     if show == lib:
                         print(f"src/{rel}:{line(k.start())}: {k[0].strip()}")

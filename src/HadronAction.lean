@@ -23,6 +23,8 @@ import HadronAction.BaryonTick
 import HadronAction.PairExchange
 import HadronAction.ExchangePhase
 import HadronAction.SpinRate
+import HadronAction.ColourSpin
+import HadronAction.ConeTest
 
 /-! # HadronAction
 

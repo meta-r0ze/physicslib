@@ -19,7 +19,7 @@ commute and for terms that do not.** So overlapping pairs add up, and no order o
 
 **What follows for the row.** The mass is the whole rate. So the row of the nucleon has the `9/2` lines in it, as a share of the rate and not as visits. A row with the exchange on top would name something else than the mass.
 
-**Premises.** The step is the pulse of one total. The exchange of a pair is a term of it, with the price of a flip (SCOPE, "Pair flip pricing").
+**Premises.** The step is the pulse of one total, and the row is its whole rate. The exchange of a pair is a term of it, with the price of a flip (SCOPE, "Pair flip pricing").
 -/
 
 noncomputable section

@@ -77,14 +77,11 @@ operation word (SCOPE). The proton's `−1` is solved since: it was half of a do
 
 ## 2. Spin
 
-- **Light flip.** Derive the baryon pair angle and common phase against free part work (HadronAction `PairExchange`), and justify any additive work beyond
-  the common singlet (`BaryonTick.on_singlet`) before using three full lines. Establish
-  aligned reversal and independent return phases separately for the meson.
+- **Light flip.** The price of a pair is a strength in the total of the nucleon (HadronAction TODO, "The total of a nucleon"). For pairs that share a quark the prices add up (`HadronAction.SpinRate.rate_adds`).
 - **Unequal parts.** Derive the reversal duty or partial phase from joint dynamics.
   In the binary model the product requires exactly Δ·rᵢrⱼ reversal ticks per return.
   Identify spectator dependence or additional spin work to break the additive gap tie.
-- **Signed baseline.** Identify gross work that funds the three-unit subtraction
-  per pair, or its compensation elsewhere in the rest row (`strange_baseline_shift`).
+- **Signed baseline.** A pair with spin zero pays nothing, and the signed form is for differences between wholes with the same pairs (`HadronTransfer.SpinFloor.pion`). Write `CompositeTemplate.spin` from that zero, and say what then makes up for the shift that is the same in all rows (`strange_baseline_shift`).
 - **Δ.** Derive the charge-dependent Δ boundary terms.
 - **Vector versus pseudoscalar.** Derive the difference in non-spin work.
 
