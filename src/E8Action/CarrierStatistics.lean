@@ -1,4 +1,5 @@
 import E8Action.LocalUnitary
+import Mathlib.LinearAlgebra.Matrix.Trace
 
 /-!
 # Carrier statistics: exchange is a relative full turn, and a full turn is `−1`
@@ -21,6 +22,20 @@ import E8Action.LocalUnitary
    This does not identify it with the two-carrier swap.
 4. Hence the exchange phase is `−1` (`exchange_is_minus_one`), two-carrier states are
    antisymmetric, and two carriers never share a slot (`exclusion`).
+
+**The other way round, with no turn of space.** Start from what a slot is.
+
+1. **A slot holds one content** (`E8Action.NativeCarrierState.Config` is a function of the slot). So a state of two carriers has no part with both at one slot.
+2. This has to stay so at each tick. Let two carriers with no coupling move, each by the same update (`together`).
+3. `one_per_slot`: **let there be, for each two slots, a motion that brings a part of both to one slot. If one content for each slot survives it, then the exchange is `−1`.** The parts that would meet have to cancel, and only the minus sign does it.
+* `slots_not_enough`: one content for each slot at one tick alone does not give the sign. The motion is needed.
+* `one_state_iff`: the minus sign is the same as this: no two are in one state, for each state and not for slots only. `stays`: each motion with no coupling keeps it.
+
+So the premise "an exchange is a full turn" can be replaced by three: a slot holds one content, two carriers with no coupling move each as if alone, and any two slots can be brought together. **The second one does the work.** Two carriers that push each other off a slot need no sign.
+
+**This is for single carriers.** A whole of two carriers gets the sign twice when it is exchanged, so two such wholes may be in one state. It is no rule for all records.
+
+**The sign of a loop.** `loop_sign`: summed over all states of two carriers, going around once through both comes with a minus sign, against the two that go around each by itself. This is the sign for two carriers. For the filled lower waves in a field it is not proved here.
 
 A coordinate count does not select occupied fermion modes or their statistics.
 KA TypedModes keeps spacetime spin separate from internal carrier coordinates.
@@ -122,6 +137,88 @@ theorem exclusion (Ψ : X → X → ℂ) (h : swap Ψ = (-1 : ℂ) • Ψ) (a : 
   rcases mul_eq_zero.mp h2 with h0 | h0
   · norm_num at h0
   · exact h0
+
+/-! ### The sign from one content for each slot -/
+
+/-- Two carriers with no coupling, each moved by `V`. -/
+def together [Fintype X] (V : Matrix X X ℂ) (Ψ : X → X → ℂ) : X → X → ℂ := fun a b => ∑ i, ∑ j, V a i * V b j * Ψ i j
+
+/-- **One content for each slot, before and after two slots are brought together, forces the minus sign.** -/
+theorem one_per_slot [Fintype X] [DecidableEq X] {Ψ : X → X → ℂ} (one : ∀ a, Ψ a a = 0)
+    (meet : ∀ a b, a ≠ b → ∃ (V : Matrix X X ℂ) (p : X) (x y : ℂ), x ≠ 0 ∧ y ≠ 0 ∧ V p = Pi.single a x + Pi.single b y ∧ together V Ψ p p = 0) :
+    swap Ψ = (-1 : ℂ) • Ψ := by
+  funext a b
+  change Ψ b a = -1 * Ψ a b
+  by_cases h : a = b
+  · subst h; rw [one]; ring
+  obtain ⟨V, p, x, y, hx, hy, row, stay⟩ := meet a b h
+  have e : together V Ψ p p = x * y * (Ψ a b + Ψ b a) := by
+    simp only [together, row, Pi.add_apply, add_mul, mul_add, Finset.sum_add_distrib, Pi.single_apply, ite_mul, mul_ite, zero_mul, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true, one]
+    ring
+  rw [e] at stay
+  have := (mul_eq_zero.1 stay).resolve_left (mul_ne_zero hx hy)
+  linear_combination this
+
+/-- **One content for each slot at one tick is not enough**: a state of two slots that is the same after the exchange. -/
+theorem slots_not_enough : ∃ Ψ : Bool → Bool → ℂ, Ψ ≠ 0 ∧ (∀ a, Ψ a a = 0) ∧ swap Ψ = Ψ := by
+  refine ⟨fun a b => if a = b then 0 else 1, fun h => ?_, fun a => by simp, ?_⟩
+  · simpa using congrFun (congrFun h true) false
+  · funext a b; simp [swap, eq_comm]
+
+/-- **The minus sign says that no two are in one state**, for each state `φ`. -/
+theorem one_state_iff [Fintype X] [DecidableEq X] (Ψ : X → X → ℂ) :
+    (∀ φ : X → ℂ, ∑ a, ∑ b, φ a * φ b * Ψ a b = 0) ↔ swap Ψ = (-1 : ℂ) • Ψ := by
+  constructor
+  · intro h
+    have one : ∀ a, Ψ a a = 0 := fun a => by simpa [Pi.single_apply] using h (Pi.single a 1)
+    funext a b
+    change Ψ b a = -1 * Ψ a b
+    by_cases c : a = b
+    · subst c; rw [one]; ring
+    have e := h (Pi.single a 1 + Pi.single b 1)
+    simp only [Pi.add_apply, add_mul, mul_add, Finset.sum_add_distrib, Pi.single_apply, ite_mul, mul_ite, zero_mul, mul_zero, one_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true, one] at e
+    linear_combination e
+  · intro h φ
+    have s : ∑ a, ∑ b, φ a * φ b * Ψ a b = -∑ a, ∑ b, φ a * φ b * Ψ a b := by
+      conv_lhs => rw [Finset.sum_comm]
+      rw [← Finset.sum_neg_distrib]
+      refine Finset.sum_congr rfl fun a _ => ?_
+      rw [← Finset.sum_neg_distrib]
+      refine Finset.sum_congr rfl fun b _ => ?_
+      have : Ψ b a = -1 * Ψ a b := congrFun (congrFun h a) b
+      rw [this]; ring
+    exact self_eq_neg.1 s
+
+/-- **Each motion with no coupling keeps the sign.** -/
+theorem stays [Fintype X] (V : Matrix X X ℂ) {Ψ : X → X → ℂ} (h : swap Ψ = (-1 : ℂ) • Ψ) : swap (together V Ψ) = (-1 : ℂ) • together V Ψ := by
+  funext a b
+  change ∑ i, ∑ j, V b i * V a j * Ψ i j = -1 * ∑ i, ∑ j, V a i * V b j * Ψ i j
+  rw [Finset.sum_comm, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  have : Ψ j i = -1 * Ψ i j := congrFun (congrFun h i) j
+  rw [this]; ring
+
+/-- The part of a state of two that changes its sign. -/
+def odd (Ψ : X → X → ℂ) : X → X → ℂ := fun a b => (Ψ a b - Ψ b a) / 2
+
+/-- **The sign of a loop.** The sum over all states of two carriers, with `V` for each. One loop through both has the minus sign. -/
+theorem loop_sign [Fintype X] [DecidableEq X] (V : Matrix X X ℂ) :
+    ∑ a, ∑ b, together V (odd fun i j => if i = a ∧ j = b then 1 else 0) a b = (V.trace ^ 2 - (V * V).trace) / 2 := by
+  have e : ∀ a b, together V (odd fun i j => if i = a ∧ j = b then 1 else 0) a b = (V a a * V b b - V a b * V b a) / 2 := by
+    intro a b
+    have : ∀ i j, V a i * V b j * odd (fun i j => if i = a ∧ j = b then (1 : ℂ) else 0) i j
+        = (if i = a then (if j = b then V a i * V b j / 2 else 0) else 0) - (if j = a then (if i = b then V a i * V b j / 2 else 0) else 0) := by
+      intro i j
+      unfold odd
+      simp only [ite_and]
+      split_ifs <;> ring
+    simp only [together, this, Finset.sum_sub_distrib]
+    rw [Finset.sum_comm (f := fun i j => if j = a then (if i = b then V a i * V b j / 2 else 0) else 0)]
+    simp [Finset.sum_ite_eq']
+    ring
+  simp only [e, Matrix.trace, Matrix.diag, Matrix.mul_apply, sq, Finset.sum_mul_sum, ← Finset.sum_div, Finset.sum_sub_distrib]
 
 end Exchange
 

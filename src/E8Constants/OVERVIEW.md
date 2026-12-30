@@ -199,7 +199,7 @@ for comparison programs; numeric bounds are strings to preserve their exact digi
 
 The initial catalogue contains 14 entries: the impedance and admittance, partition
 fractions, current colour-ledger coupling, current electron Yukawa, VEV ratio,
-and the mass-scale quantities. `E8Constants.ConstantReport.catalog_sound` checks every
+and the mass-scale quantities. `E8PConstants.ConstantReport.catalog_sound` checks every
 catalogue endpoint against its named real-valued model formula. Building
 `pm-constants` requires this certificate module, while the executable links only
 the lightweight runtime modules. No noncomputable real expression is evaluated.

@@ -124,7 +124,6 @@ operators; they add no physical generator, species law or measured input.
 | Existing lazy transfer | `exp(-H) = T(p)^2`; original-tick generator `r I-r P`, with `r=-log(1-2p)/2` | `RootTransferPhase.heat_matches`; `RestPhaseBridge.tick_generator_split`, `frame_phase`, `original_tick_encounter`. Uncentred energies are 0 and 2r; centred energies are ±r. |
 | Classical occupancy | Mean cost of the integer zero/one-event footprints is p; N-step expected reversals are Np | `mean_event_cost`, `classical_flip_weight`, `classical_turns`. No fractional event field or residual is introduced. |
 | Classical Kac limit | `0 ≤ N r-N p ≤ N*2p^2/(1-2p)` for `0 ≤ p < 1/2`; `r/p -> 1` | `frame_kac_error`, `classical_kac_ratio`. This is the lazy-transfer/centred-phase link, not a Born-history identity. |
-| Exact conserved energy | At each fixed momentum, the exact exponential preserves the Wilson Hamiltonian quadratic form | `exact_generator_commutes`, `exact_energy_conserved`. Not a conservation claim for the same Hamiltonian under a finite split tick. |
 | Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | ParticleSubstrate `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
 | Electron unit | A nonzero reference divided by itself is one | `unit_normalization`; `SignedSpectrum.origin_charpoly` gives the fixed undetuned origin energies 0 and ±1, so its positive reference gap is 1. This does not identify the electron sector. Free detuning has arbitrarily small positive gaps and no finite ceiling (`arbitrarily_small_positive_gap`, `unbounded_detuning_gap`). |
 
@@ -340,6 +339,7 @@ Hermitian `H`, unitary transport of a normalized `φ`, with two-branch response
 | Sign of time | `TimeSign` | `ampere_wave_iff`: a source-free wave obeys `s A'' = k² A`. `bounded_iff`: every wave stays bounded exactly when `s < 0`. `all_persist_iff`: with time weighted like space, every wave persists (`Distinguishability.Persists`) exactly when `s = −1`. `real_time_ampere`: so `curl B − ∂₀E = J` | The field equation is read as the rule that moves time forward |
 | The triangle action as a rule in time | `TriangleTime` | `two_clock_links`: a sign for time has one weight `w` to choose. `clock_split`: the triangles with clock links read `96 E² + 48 B²`, the others `48 B²`. `equal_weight_stops`: with equal weight light has speed zero. `unit_speed_iff`: speed one needs `w = 1/3`. `runs_away`, `no_weight`: for each `w` below one a field runs away, and from one on no long wave travels. | |
 | A link with a rate | `LinkRate` | Conditional: the rate and its price `g` are supplied. For every `g`: `step_injective`, `step_frame`, `charge_kept`, `closed_surface`, `pair_surface`, `energy_kept`. On the slice: `cost_wave`, `light` (`1 − cos ω = 2g(1 − cos h)`, two transverse waves), `top_runs` (`g ≥ 1/2` runs away), `slow` (below that, less than half a hop for each update). | |
+| Why there is a link at all | `Protocol` | No node has the phase of another. A fixed factor between neighbours that is the same for each choice of phases is zero (`fixed_transport_vanishes`), so nothing goes over. With a factor that turns with both ends the term is the same for each choice (`connection_transport_invariant`) | Proved. That each node has a phase of its own is the premise |
 | **The link system** | `Link/`, start at `LinkPillars` (names stay `E8Action.X`) | All six pillars in one table. `few_at_all_times`: large numbers on a link are rare at all times, from the kept bill, with no top and no budget put in. `ends_read`, `one_apart`, `hop_writes`, `least_toll` | No register holds the number, and the form of its price is a premise |
 | The six pillars of a link with a rate (older step) | `LinkRecord` | A link read as a channel of information theory. `LinkRate` has Protocol, a supplied Toll, and Governor below `g = 1/2`; it lacks Capacity, Map and Margin. `whole_price`: whole messages need a whole price. `no_whole_rule`: then the links do not act on one another, or a field runs away. | |
 | Charges and links in one pulse | `LinkWorld` | `must_write`: a hop that does not write its link breaks the law of Gauss. `move_keeps`, `pulse_law`: with hops that write, rounds and prices the whole pulse keeps the law at each place, to all orders. | The sizes of the terms. `E8Transitions.OneNumber` leaves one. |
@@ -457,7 +457,7 @@ Five questions are kept apart. **Written down:** is there such a map? **On the r
 | `PortWorld`, `PortPrice`, `PortRecord`: links with no top | None | **Candidate.** Kept for what they exclude: no finite range (`no_finite_range`), and a cost without a top that PM allows (`straight_grows`) |
 | `FiniteLink`, `UnitStock`, `FiniteWorld`: links with a top | None. Routing does not turn a square (`SlotMoves.square_not_even`) | **Candidate.** Kept since they show that finite links and a moving charge go together |
 | `Exchange`: nodes that meet | None. It is about nodes, and the machine is about carriers | **Candidate** |
-| `ForwardStep`, the walk of the six ticks | None. The certified walk of ParticleSubstrate is another one (`WilsonRoots`, `FixedWalk`), with another speed for all directions (`OneHop.diagonal_speed`). Which is the electron's is open (ParticleSubstrate TODO) | **Candidate**, and the matter of `LightPrice` and `E8Transitions.LinkShift` |
+| `ForwardStep`, the walk of the six ticks | None. The certified walk of ParticleSubstrate is another one (`WilsonRoots`, `FixedWalk`), with another speed for all directions (`OneHop.diagonal_speed`). Which is the electron's is open (ParticleSubstrate TODO) | **Candidate**, and the matter of `LightPrice` and `PMCosmology.LinkShift` |
 
 **The shortest way from a root to an exchange of two carriers.**
 
@@ -738,7 +738,7 @@ TypedModes separates spacetime spin from internal carrier coordinates. Physical 
   combination and the `16`/`4` Dirac identities, proved on the Weyl blocks via `triple_blk`).
 - **States, statistics and readout (B.1):** `ReadoutRule` (an additive, basis-invariant,
   monotone readout weight is `r²`: `born`), `ClassAdmission` (all three glue classes admitted),
-  `CarrierStatistics` (exchange is a relative full turn, `−1`; antisymmetry and exclusion).
+  `CarrierStatistics` (the sign of an exchange is `−1`, from one content for each slot and free motion, `one_per_slot`, or from an exchange as a full turn; exclusion).
   `Entanglement` (that sign makes two carriers in one mode a singlet, `shared_mode`; no signalling;
   the pair reaches `2√2` where a shared record reaches at most `2`).
   `DistinctionEvents` (Pauli coincidence of identical carriers: electrons, `pairs_split`,
