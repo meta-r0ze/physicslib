@@ -94,7 +94,7 @@ Cascading Persistence Mechanics across these substrates produces formal analogue
 **Particles and decays**
 * [CPT](src/ParticleSubstrate/Inversion.lean#L101): flip space, reverse the links and run time backwards, and a fermion line is unchanged in any gauge field.
 * [Color confinement](src/ParticleAction/ColourConfinement.lean#L323): a lone colored object can't persist, because its field costs more than any budget.
-* [Muon decay](src/ParticleTransitions/WExchangeRate.lean#L31): W exchange at zero momentum transfer gives the spin-averaged V−A squared amplitude 64 G_F²(p·k̄)(p_e·k) (given on-shell external spinor bases).
+* [Muon decay](src/ParticleTransitions/WExchangeRate.lean#L33): W exchange at zero momentum transfer gives the spin-averaged V−A squared amplitude 64 G_F²(p·k̄)(p_e·k) (given on-shell external spinor bases).
 * [Top decay to W and b](src/ParticleTransitions/TopWidth.lean#L89): the spin-averaged squared amplitude in the top rest frame is g²(m²−M²)(m²+2M²)/(4M²) (given a massless b and the W polarization sum).
 * [Neutral pion to two photons](src/HadronTransitions/NeutralPionWidth.lean#L117): the anomaly coefficient is N_c(Q_u²−Q_d²) = 1, so the width has its standard form (given the standard triangle-loop factor and E8 inputs; the loop factor is supplied, not derived).
 
