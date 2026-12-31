@@ -269,4 +269,10 @@ theorem zero_bit_selection_needed :
   refine ⟨e8e8_geometric, d16_geometric, d16_e8e8_inequivalent, ?_⟩
   simpa using E8Substrate.RankZeroBits.not_oneClassAtRank_mul_eight 2 (by norm_num)
 
+/-- **No substrate has rank ten.** The rank of a geometric substrate is a multiple of eight, so ten coordinates can not persist by themselves. This speaks of the lattice of the substrate. It does not speak of the number of dimensions of space and time. -/
+theorem no_rank_ten (s : Substrate) (h : Geometric s) : 8 ∣ s.n ∧ s.n ≠ 10 := by
+  obtain ⟨hp, he, hd, _⟩ := (geometric_iff s).mp h
+  have d := RankEight.rank_dvd_eight s.A hp he hd
+  exact ⟨d, by omega⟩
+
 end E8Substrate.Vacuum

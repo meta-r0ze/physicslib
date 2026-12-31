@@ -3,6 +3,21 @@
 Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 [SCOPE](../../SCOPE.md#named-premises).
 
+## The three systems and their pillars
+
+A composite is three systems: **A** the room that it holds, **B** the record in it, **C** the interface. Work one pillar at a time ([AGENTS](../../AGENTS.md#how-to-solve-a-system)). *Closed* means proved or proved given a cited reading.
+
+| | A. Room | B. Record | C. Interface |
+| --- | --- | --- | --- |
+| **Nucleon** (`ThreeSystems`) | All six closed, given that a closed whole holds its cone | Five closed. **Protocol: the price of a flip** | Protocol, Map, Governor closed. Toll and Margin closed given one switch. **Capacity: the content `σ/2`** |
+| **Pion** | All six closed: two cells, and each has the six terms of a minimal defect | Five closed. **Protocol: the price of a flip** | All closed (`Content.pion_content`, nine returns, charge load) |
+| **Kaon, Λ** | **Capacity: the line of s** | As above | **Capacity: the content**, five draft terms for the kaons |
+
+So three things are left for all composites:
+1. **What a strange part costs a whole.** It is the Capacity of A and most of C for each whole with an s. The s is a system by itself, one layer below: make its six pillars first (`ParticleAction.QuarkRoutine`, `StrangeLine`, `HadronAction.KaonExecution`), and then ask what the whole adds. No row is to be tuned.
+2. **The price of a flip** (B). Waits on the size of a nucleon ([HadronAction](../HadronAction/TODO.md)).
+3. **The content of the neutron** (C). A reserve of the clock gives `σ/2` and `0`, and it fails the sum rule for wholes with an s (`HadronAction.ClockReserve`). So it comes after 1.
+
 ## Order of work
 
 Ranked by what waits on it, and not by the size of the miss (scoreboard of e8p).
@@ -12,7 +27,7 @@ Ranked by what waits on it, and not by the size of the miss (scoreboard of e8p).
 | 1 | What a moving part costs the whole (Λ, below) | Λ mass, both kaon masses, the share of s in the moments of Λ and Ω, and the emission count of the kaon (`f_K`, the K/π ratio) | Yes |
 | 2 | The emission counts `1890` and `1593` (HadronTransitions TODO) | `f_π`, `f_K`, K/π, π⁰, and the cloud of `g_A` | The pion can. The kaon waits on 1 |
 | 3 | `g_A` beyond the first order of the cloud | The lifetime of the neutron | Waits on the joint spin record |
-| 4 | The last terms of p and n | Two terms that data selected. Their masses fit already | No. Waits on the sub-visit operation word (SCOPE) |
+| 4 | The last terms of p and n | One switch for Toll and Margin (`ThreeSystems.counts`). Their masses fit already | No. Waits on the sub-visit operation word (SCOPE) |
 
 The miss of the pion's lifetime is `24` errors of the measurement, but the supplied radiative correction has an error of `0.2 %` of its own, and with it the miss is about `2.3` errors.
 
@@ -29,6 +44,7 @@ finer" (`NucleonGross`, `NucleonAllocation`). The common missing object is the s
 operation word (SCOPE). The proton's `−1` is solved since: it was half of a double booking (`chargedReturns`). Covering and reference are cited readings (Row ledger). Open:
 
 - **The neutron's σ/2.** Find what pays it. Data fixes the number (the row matches to 1e-11), and nothing derives it.
+  A lead: a reserve of the clock (`HadronAction.ClockReserve.nucleon`). It needs one bit, the wall at which a refresh starts. It fails for wholes with an s (`not_for_strange`). By hand it gives `10` for `Σ⁻ − Σ⁺` and `5` for `Ξ⁻ − Ξ⁰`, and `15.8` and `13.4` are measured, all in electron masses.
   What it is not:
   * Not work in ticks. The proton and the neutron have the same joint routines over all states (HadronAction `JointRoutine.nucleon_ticks`), and at rest their totals are forced and are mirror images (`RestTotal.nucleon_rest`).
   * Not a move inside the cone (`cone_reallocation`).
@@ -44,6 +60,7 @@ operation word (SCOPE). The proton's `−1` is solved since: it was half of a do
   * That the five directions have the same weight is a premise.
   The line of s (`strangeStep = (σ/2) · G`) is not the same half: the link of s has the sum `σ` (`strange_advance`).
   A lead that is not used: with the half-step, Λ still asks for `4.563 ± 0.012`, and the d and u rows differ by `4π − 8 = 4.566`. It was found with the data in view. Against it: the neutron has a d in place of a u too, and its row has `2.5` and not `4.566`.
+- **One switch for Toll and Margin.** The counts `(5, 2)` and `(3, 1)` are one fact, the wires of the boundary with flux (`ThreeSystems.counts`). By hand, of all pairs up to twelve only `(5, 2)` is within three errors of the mass of the proton, and four are for the neutron. What is left: why each wire in use registers one Toll in a refresh, and why the wires with flux share one Margin term.
 - **Toll legs and Margin divisors (S).** The cell and particle currencies differ
   (`reflection_exceeds_cell`; `margin_currency_iff`: equal only at provision Δ·j). They stay
   data-selected unless a composite Toll or Margin event is derived.

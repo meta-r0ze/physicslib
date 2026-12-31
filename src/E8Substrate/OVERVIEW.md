@@ -129,7 +129,7 @@ The share is signed and is given as a percent. A zero entry is exact.
 | Path | Contents |
 |---|---|
 | `E8Substrate/MainTheorem.lean` | main theorem and satisfiability |
-| `E8Substrate/Vacuum.lean`, `VacuumIndependence.lean` | postulates, zero-bit E8 and clock selection, independence, rank-16 `E₈ ⊕ E₈`/`D₁₆⁺` witnesses |
+| `E8Substrate/Vacuum.lean`, `VacuumIndependence.lean` | postulates, no substrate of rank ten (`no_rank_ten`), zero-bit E8 and clock selection, independence, rank-16 `E₈ ⊕ E₈`/`D₁₆⁺` witnesses |
 | `E8Substrate/RankZeroBits.lean` | explicit `D₁₆⁺`, roots-span invariant, rank `8k` two-class theorem, `OneClassAtRank` |
 | `E8Substrate/Lattices`, `RankEight`, `ThetaE8`, `E8Unique`, `Translation*`, `Postulates`, `ClaimBoundary` | lattice classification: theta series, rank divisible by 8, uniqueness of E8 |
 | `E8Substrate/Splitting` | how a message splits: free exactly at right angles, the minimum stays whole, every message of cost 4 has 7 free splits and they are alike |

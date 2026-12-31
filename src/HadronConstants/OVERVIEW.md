@@ -11,6 +11,7 @@ Open work is in [TODO](TODO.md); decays are in [HadronTransitions](../HadronTran
 | `NucleonBase` | proposed nucleon base on the cone; proton/neutron footprints | occupied cone and funded covering saving |
 | `NucleonBooking` | conditional gross-to-net booking, boundary requirements and comparison of Toll and Margin prices | identify the paid occurrences and disturbance domains |
 | `NucleonLedger` | proposed rows sum to the nucleon ledgers; split-pricing identities; proposed Delta spin increment | primitive ownership, joint spin service and boundary/binding dynamics |
+| `ThreeSystems` | **the row of a nucleon by its three systems (room, record, interface) and their pillars**. One switch, the wires of the boundary with flux, gives the counts of Toll and Margin of both nucleons (`counts`). `nucleon_row` has the whole row from it | one Toll for each wire in use, and one Margin term shared by the wires with flux; the content |
 | `MesonLines` | ceilings of mass phases, conditional binding fits, pi0 phase partition, π⁰ refresh row identity, π⁺/K⁺ interface line prices, kaon seven-line binding fits, K⁺ row-vs-charged-line bound | actual line modes, mass equalities and reservation ownership; timing of the nine returns and refresh-landing convention; shared-term recheck for the kaon content gap |
 | `SpinFlip` | algebra of the proposed signed pair-price spectrum | joint spin dynamics and environment dependence; absolute rests |
 | `MagneticShare` | magnetic operator counts; each quark of p and n has one third of each reading, from their state (`part_share`); proposed core moments | probe-response operator and effective inertia |
@@ -38,7 +39,7 @@ Status key: **D** derived in Lean; **C** cited PM reading; **P** paper draft (pr
 | Line cost σ/2·G per line part (`strangeStep`) | K, Λ | 342.590 | P | half-step; no occupation or currency (`lineCost`) |
 | Covering −πD | closed | −12.566 | C | Same reading as the particle holonomy −πχ (HadronSubstrate pillar map). `covering_removed` gives the saving if four π traversals are in the gross bill; locating them needs the sub-visit operation word (SCOPE) |
 | Reference −1/D | closed | −0.25 | C | Same reading as the particle Rule-1 credit (SCOPE: one shared cell booked once across D rows; `SingletReference`). `reference_funding` gives one event shared by D claims; locating it needs the sub-visit operation word (SCOPE) |
-| Toll legs × `tollTerm` | p: σ, n: σ−χ | 5.9e-5, 3.6e-5 | S | position and charged boundary wires (`nucleon_binding_legs`). The cover word does not select these registrations |
+| Toll legs × `tollTerm` | p: σ, n: σ−χ | 5.9e-5, 3.6e-5 | S | position and charged boundary wires (`nucleon_binding_legs`). With the Margin divisor this is one switch and not two (`ThreeSystems.counts`). The cover word does not select these registrations |
 | Margin `marginTerm`/divisor | p: χ, n: 1 | −1.5e-6, −2.9e-6 | S | `closed_coverage` verifies support under the cutoff. Independent repair domains open |
 | Charged returns | π⁺ 9, K⁺ 9 | | D | `held_return_counts` (C) on `validReturns`. Interface electric hold. A closed whole has paid its one return in its hold |
 | Charge load | p: −(D+1/D)α; open: −(σ−χ)α/χ | −0.031, −0.011 | C | Outlet update and incremental price open |
