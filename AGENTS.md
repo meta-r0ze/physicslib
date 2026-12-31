@@ -47,6 +47,7 @@ The hint can go the other way too. A known result of physics may say where to lo
 ./build.sh lean PMAtoms.TwoLedger   # typecheck one module. The quick check while you edit
 ./build.sh lean                     # typecheck your changed files
 ./build.sh fast PMAtoms.TwoLedger   # build one module (OLean only)
+./build.sh fast E8                  # build a group: all E8 libraries. Also Particle, Hadron, or one library
 ./build.sh E8Action                 # build one library
 ./build.sh                          # build all, audits, e8p checks
 ./build.sh audit                    # axioms, imports, premises, gov

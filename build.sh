@@ -13,8 +13,11 @@ Usage:
   ./build.sh build          Build libraries only
   ./build.sh audit          Run audits only
   ./build.sh e8p            Build e8p and run its formatter/reporter checks
-  ./build.sh fast <module|file.lean>...
+  ./build.sh fast <group|library|module|file.lean>...
                             Build only OLean artifacts (no C/ilean), e.g.
+                            ./build.sh fast E8           all E8* libraries
+                            ./build.sh fast E8 Particle  all E8* and Particle*
+                            ./build.sh fast E8Action     one whole library
                             ./build.sh fast E8Action.WallExchange
                             ./build.sh fast src/E8Action/WallExchange.lean
                             FAST_OLD=1 skips transitive dependency checks
@@ -27,12 +30,17 @@ Usage:
                               a module   E8Action.Foo
                               a dir      src/E8Action
                               a library  E8Action  (its root + all files)
+                              a group    E8  (each library that starts with E8)
                             With no target, checks the changed/untracked .lean
                             files from `git status`.
   ./build.sh watch <file>   Poll and typecheck one file on every change
-  ./build.sh <module>       Build one target, e.g. ./build.sh E8Action
+  ./build.sh <group|module> Build a group or one target, e.g. ./build.sh E8
+                            or ./build.sh E8Action
   ./build.sh <file.lean>    Build one file's OLean, e.g. ./build.sh src/E8Action.lean
   ./build.sh help           This text
+
+A group is the start of library names: E8, Particle, Hadron, PM, ... A full
+library name is that library alone. PMChecks is never part of a group.
 
 Heavy certificates with no importers belong in PMChecks; `fast`, `build` and
 the default target skip it, `full` builds it.
@@ -42,10 +50,42 @@ Set LEAN_JOBS to control `./build.sh lean` threads (default 4).
 USAGE
 }
 
+# The libraries that a name stands for, one on each line: the library itself, or
+# each one whose name starts with it. Prints nothing for a module or a file.
+expand_libraries() {
+  local name="$1" root lib
+  case "$name" in
+    ''|*[!A-Za-z0-9]*) return 0 ;;
+  esac
+  if [ -f "src/$name.lean" ]; then
+    if [ -d "src/$name" ]; then printf '%s\n' "$name"; fi
+    return 0
+  fi
+  for root in "src/$name"*.lean; do
+    lib="$(basename "$root" .lean)"
+    if [ "$lib" != PMChecks ] && [ -d "src/$lib" ]; then printf '%s\n' "$lib"; fi
+  done
+}
+
+# All modules of a library, its root first.
+library_modules() {
+  printf '%s\n' "$1"
+  find "src/$1" -name '*.lean' -not -path '*/.lake/*' | sort \
+    | sed -e 's|^src/||' -e 's|\.lean$||' -e 's|/|.|g'
+}
+
 # Resolve lean targets (files, dirs, dotted module names, libraries) to .lean paths.
 resolve_lean_targets() {
-  local t path
+  local t path libs lib
   for t in "$@"; do
+    libs="$(expand_libraries "$t")"
+    if [ -n "$libs" ]; then
+      for lib in $libs; do
+        printf '%s\n' "src/$lib.lean"
+        find "src/$lib" -name '*.lean' -not -path '*/.lake/*' | sort
+      done
+      continue
+    fi
     if [[ "$t" == *.lean && -f "$t" ]]; then
       printf '%s\n' "$t"
     elif [ -d "$t" ]; then
@@ -110,14 +150,20 @@ case "${1:-all}" in
   fast)
     shift
     if [ "$#" -eq 0 ]; then
-      echo "usage: ./build.sh fast <module>..." >&2
+      echo "usage: ./build.sh fast <group|library|module|file.lean>..." >&2
       exit 2
     fi
     old=()
     if [ "${FAST_OLD:-0}" = "1" ]; then old=(--old); fi
     targets=()
     for t in "$@"; do
-      if [[ "$t" == +* ]]; then
+      libs="$(expand_libraries "$t")"
+      if [ -n "$libs" ]; then
+        echo "build.sh fast: $t ->" $libs
+        for lib in $libs; do
+          while IFS= read -r m; do targets+=("+$m:olean"); done < <(library_modules "$lib")
+        done
+      elif [[ "$t" == +* ]]; then
         targets+=("$t")
       elif [ -f "$t" ] && [[ "$t" == *.lean ]]; then
         targets+=("$t:olean")
@@ -218,7 +264,17 @@ case "${1:-all}" in
     if [ -f "$1" ] && [[ "$1" == *.lean ]]; then
       "$LAKE" build "$1:olean"
     else
-      "$LAKE" build "$@"
+      targets=()
+      for t in "$@"; do
+        libs="$(expand_libraries "$t")"
+        if [ -n "$libs" ]; then
+          if [ "$libs" != "$t" ]; then echo "build.sh: $t ->" $libs; fi
+          for lib in $libs; do targets+=("$lib"); done
+        else
+          targets+=("$t")
+        fi
+      done
+      "$LAKE" build "${targets[@]}"
     fi
     ;;
 esac
