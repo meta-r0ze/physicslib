@@ -30,7 +30,7 @@ E8 had two ticks and nothing that joins them. **The triangles** of the D₄ acti
 
 **Premises.** Histories have weights, as in `Reconstruction`, and the state then goes on by `exp(−i H t)`. Nothing is lost: `L` takes no two states to one.
 
-**Limits.** Finitely many states. The time of the bill is two ticks. **Matter is not in the triangles.** By hand: take the hops on all 24 roots alike, with an even part as large as the odd one (`E8Transitions.RootHop.even_forced`). At rest and with no mass the waves are at `72 (1 − c)(3 − c) = 0` with `c = cosh E` (`two_waves`). So there is a second one at `c = 3`, and by number it counts as much as the first and with the other sign. **So such matter is no act of this form.** With an even part of `1/√2` the second one is gone at rest, but not for a wave that moves. Matter on the silent roots is (`with_hops`). With links that are alike in four directions and matter that is not, the two have one speed only if the price of a hop is the right one (`E8Transitions.LightSpeed`).
+**Limits.** Finitely many states. The time of the bill is two ticks. **Matter is not in the triangles.** By hand: take the hops on all 24 roots alike, with an even part as large as the odd one (`E8Transitions.RootHop.even_forced`). At rest and with no mass the waves are at `72 (1 − c)(3 − c) = 0` with `c = cosh E` (`two_waves`). So there is a second one at `c = 3`, and by number it counts as much as the first and with the other sign. **So such matter is no act of this form.** `always_second`: **no even part takes the second wave away for all momenta.** At rest it takes `1/√2`, and then a wave that moves has it. By number, for 900 momenta and three even parts, the two waves always count with opposite signs or have no real rate. Matter on the silent roots is (`with_hops`). With links that are alike in four directions and matter that is not, the two have one speed only if the price of a hop is the right one (`E8Transitions.LightSpeed`).
 -/
 
 noncomputable section
@@ -141,5 +141,21 @@ theorem two_waves (c : ℝ) : 72 * (1 - c ^ 2) + (12 * (1 - c)) ^ 2 = 0 ↔ c = 
     · left; linarith
     · right; linarith
   · rintro (rfl | rfl) <;> norm_num
+
+/-- What the six forward hops give two times over, at the momentum `k`, if the even part of a hop is `w` of the odd one. The time part of the odd one is `2 ∑ cos`, and the part along an axis is `2 i sin`.
+The condition for a wave has the square of `cosh E` in it exactly if this is not zero. -/
+def ahead (w : ℝ) (k : Fin 3 → ℝ) : ℂ := (w * (2 * ∑ j, (Real.cos (k j) : ℂ))) ^ 2 - ((2 * ∑ j, (Real.cos (k j) : ℂ)) ^ 2 + ∑ j, (2 * Complex.I * Real.sin (k j)) ^ 2) / 2
+
+theorem ahead_is (w : ℝ) (k : Fin 3 → ℝ) : ahead w k = (((4 * w ^ 2 - 2) * (∑ j, Real.cos (k j)) ^ 2 + 2 * ∑ j, Real.sin (k j) ^ 2 : ℝ) : ℂ) := by
+  simp only [ahead, Fin.sum_univ_three, mul_pow, Complex.I_sq]; push_cast; ring
+
+/-- **Hops on all 24 roots alike always have a second wave.** -/
+theorem always_second (w : ℝ) : ∃ k, ahead w k ≠ 0 := by
+  by_contra! h
+  have a := h 0
+  have b := h ![Real.pi / 2, 0, 0]
+  rw [ahead_is, Complex.ofReal_eq_zero] at a b
+  simp [Fin.sum_univ_three] at a b
+  nlinarith
 
 end E8Action.MirrorTick
