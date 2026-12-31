@@ -5,6 +5,8 @@ What lines give: the filled waves of tools/nucleon_wide.py, for a line with the 
 (src/E8Action/Link/LineWeight.lean). The hold for a volume is 3/pi^2 * sum over the momenta p^2 s(p), for three colours and one kind of quark.
 What is asked for: a pion is a small turn of the hold, so (m_u + m_d) times the hold for a volume is f^2 m^2, with f the decay constant over the
 root of two and m the mass of a pion. These four are rows of E8 (HadronTransitions.PionWidth, HadronConstants.CompositeMasses, ParticleConstants.LightPair).
+The weight is put in to first order in the speeds, and tools/vacuum_speed.py shows that the filled state is then not the least one. A line that acts at once
+also breaks the speed limit for a pion. So the first lines are a record of what fails.
 The price of a line in MeV is not a row, so the last lines take it from 400 to 460 MeV for its root. This is by hand.
 
     python3 tools/vacuum_hold.py

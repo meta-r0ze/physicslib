@@ -42,6 +42,7 @@ import HadronAction.TurnedVacuum
 import HadronAction.WideJoin
 import HadronAction.EvenSplit
 import HadronAction.FilledWaves
+import HadronAction.TurnSpeed
 
 /-! # HadronAction
 

@@ -139,7 +139,7 @@ Only where to start. The full list of modules is in the OVERVIEW of each library
 | Decay widths and lifetimes | ParticleTransitions | `MuonDecay`, `Values` |
 | Change of generation, mixing | ParticleTransfer | `CKM`, `FlavorCurrent`, `Values` |
 | Parts and counts of a composite | HadronSubstrate | `Composite`, `Nucleon`, `Units`, `SpinFlavor` |
-| How a composite holds | HadronAction | `TotalPillars`, `HeldNucleon`, `AnyBaryon`, `PairPillars`, `HadronForm`, `FieldPillars`, `VacuumRoom`, `FilledWaves` |
+| How a composite holds | HadronAction | `TotalPillars`, `HeldNucleon`, `AnyBaryon`, `PairPillars`, `HadronForm`, `FieldPillars`, `VacuumRoom`, `FilledWaves`, `TurnSpeed` |
 | Composite masses | HadronConstants | `CompositeMasses`, `ThreeSystems`, `IsospinSteps`, `Values` |
 | Hadron decays | HadronTransitions | `NeutronPillars`, `PionCloud`, `OnePlace`, `Values` |
 | Transfer between hadrons | HadronTransfer | `NucleonExchange`, `VertexStrength` |

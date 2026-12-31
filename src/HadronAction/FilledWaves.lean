@@ -23,11 +23,11 @@ A line gives a quark no hold (`E8Action.LineWeight.no_join`). So hold comes from
 **So the pion measures the size of the hold.** By hand, with the rows of the pion, of its decay constant and of u and d, it is the cube of `291` MeV for a volume.
 
 **What this asks of the lines and gives to a nucleon, by number** (`tools/vacuum_hold.py`).
-* Lines with their weight make about one part in 15 of it. The entry `—` in the table is this.
+* A line that acts at once makes far too little of it. But such a line breaks the speed limit for a pion (`HadronAction.TurnSpeed`), so this number is of the wrong bill. The entry `—` in the table is open.
 * **Put this hold and this stiffness in, and the join of a quark in a nucleon is `0.51` to `0.59`**, for each form of the hold that was tried and each price of a line between `420` and `460` MeV. With no nucleon put in. Lines alone gave `0.25`, and `0.715` is asked for. So `g_A` is `1.07` to `1.15` for `1.275`.
 * The gap to the Δ is then `60` to `70` MeV for `294`. The better number of `EvenSplit` was for quarks with too little hold.
 
-**Limits.** The turn is alike at all places. The stiffness is a row and is not derived here. The price of a line is measured. `no_twist` says that the state is not turned to begin with.
+**Limits.** The turn is alike at all places; for one that is not see `TurnSpeed`. In the numbers for a nucleon the line still acts at once. The stiffness is a row and is not derived here. The price of a line is measured. `no_twist` says that the state is not turned to begin with.
 -/
 
 noncomputable section
