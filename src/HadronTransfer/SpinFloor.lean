@@ -9,7 +9,7 @@ import HadronConstants.CompositeMasses
 * `included`: the exchange is in the row of each nucleon. The six then cost more than the two rows, **with `7` lines to spare for all credits** that the one record may have.
 * `additional`: the exchange is on top of each row. It still costs more, if the one record saves the row of a neutron.
 
-`HadronAction.SpinRate` has the reason for the first one. The second is not needed for the sign, and it does not change it.
+Both have the same six quarks, so a rate that all their states share drops out (`HadronAction.CommonRate`). **What is left of the exchange is `51/2` lines more, or `63/2`.** The two readings only differ in what the rows are taken to have.
 
 **Which zero is right?** (`pion`) A pair with spin zero turns no phase in an exchange, so it pays nothing. The signed form gives the pion a price below zero. It is for differences between wholes with the same pairs, where its zero drops out.
 

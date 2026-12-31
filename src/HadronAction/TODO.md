@@ -9,12 +9,11 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 
 ## The total of a nucleon (first)
 
-The operations of a nucleon are terms of one total and no visits (`SpinRate`). Three terms are known: the walls of each quark, an exchange of colours with the strength `c`, and an exchange of spins with the price `k` of a flip. Colour and spin are two terms (`ColourSpin`).
+The operations of a nucleon are terms of one total and no visits (`SpinRate`). The terms are the walls of each quark, the hop with its write on a link, the price of a link with colour, the exchange of colours, and the exchange of spins with the price `k` of a flip. The zero of the total and the strength of the colour exchange at one place say nothing (`CommonRate`). Three strengths are left: the hop, the link and `k`.
 
-1. **What is the term that is missing?** The interface has more in it than colours and spins can fill (`ConeTest.room`, `match_iff`). With no other term, `c` is below zero and the singlet is the dearest state. The hop of a quark from place to place is not in the list yet.
-2. **The strength `c`.** The nucleon is held as a whole exactly if `c` is not zero (`HeldNucleon.needs_exchange`), and the price of a spin flip does not give it. Each colour root moves the clock, and only a pair with opposite roots does not (`ColourSpin.only_in_pairs`). The spin roots of the slice do not move it. So no symmetry of the clock makes the two strengths alike.
-3. **Why does an aligned pair pay `π` in each tick?** This is "Pair flip pricing" in SCOPE. In a total it is a strength like `c`.
-4. **Is the cone of `1849` units the rate of this total?** `NucleonGross` has it as a schedule.
+1. **What does a link with colour cost in the pulse?** There are two numbers and no price. `ColourConfinement.fluxFloor` is a floor, `171/172` for a refresh. The tools `three_carrier_string*.py` use `g² C_F / 2` with `g² = 4`. For light, one number is left when light has the speed of matter (`E8Transitions.OneNumber`). Do the same for colour: which total has its links, and does the gauge price `β = 1/2` (`E8Action.GaugePriceScale`) then fix the price of a link over the price of a hop?
+2. **The orbit.** With that ratio, the least state of three quarks on the silent links, with the length counted on them and not along the axes of a cube (`Orbit.two_axes`). Is the cube of `3 × 3 × 3` places then a result?
+3. **Why does an aligned pair pay `π` in each tick?** This is "Pair flip pricing" in SCOPE. In a total it is a strength.
 
 ## π⁰ occupied link
 

@@ -24,7 +24,8 @@ import HadronAction.PairExchange
 import HadronAction.ExchangePhase
 import HadronAction.SpinRate
 import HadronAction.ColourSpin
-import HadronAction.ConeTest
+import HadronAction.CommonRate
+import HadronAction.Orbit
 
 /-! # HadronAction
 

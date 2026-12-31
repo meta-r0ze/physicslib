@@ -17,9 +17,9 @@ The three quarks of a nucleon have `9/2` lines of spin exchange. Which operation
 commute and for terms that do not.** So overlapping pairs add up, and no order of the pairs is asked for. The three quarks of a nucleon share their pairs, and so do the six of two nucleons at one place. There each of the sums over the 15 pairs has the state of the six for an own state
 (`tools/six_quarks.py`), so the sum of the means is the rate itself.
 
-**What follows for the row.** The mass is the whole rate. So the row of the nucleon has the `9/2` lines in it, as a share of the rate and not as visits. A row with the exchange on top would name something else than the mass.
+**What follows for the row.** The total has no zero of its own (`HadronAction.CommonRate`), so it does not say if the row of the nucleon has the `9/2` lines in it. It says what the Δ costs more, and what six quarks at one place cost more than two times three.
 
-**Premises.** The step is the pulse of one total, and the row is its whole rate. The exchange of a pair is a term of it, with the price of a flip (SCOPE, "Pair flip pricing").
+**Premises.** The step is the pulse of one total. The exchange of a pair is a term of it, with the price of a flip (SCOPE, "Pair flip pricing").
 -/
 
 noncomputable section

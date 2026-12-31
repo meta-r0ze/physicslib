@@ -18,7 +18,7 @@ The columns two and three are `distinguish`. If u and d go along as well, there 
 
 **A quark can not change its colour alone and keep the clock** (`only_in_pairs`). Each internal root moves the clock. A pair with opposite roots does not. So the exchange is the least change of colour that the clock does not see.
 
-**Premises.** Each quark of an exchange takes one root. A term made of two roots for each quark is not shut out by this. The strengths `c` and `k` are put in.
+**Premises.** Each quark of an exchange takes one root. A term made of two roots for each quark is not shut out by this. The strengths `c` and `k` are put in. At one place `c` is a part of the common rate (`HadronAction.CommonRate.colour_is_common`).
 -/
 
 noncomputable section
