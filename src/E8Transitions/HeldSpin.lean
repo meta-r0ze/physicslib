@@ -28,7 +28,7 @@ def spin (j : Fin 3) : Spin := alpha j * gamma
 def turn (V : Fin 3 → ℝ) (W E : ℝ) : Spin := ((E + W : ℝ) : ℂ) • 1 + (∑ j, (V j : ℂ) • alpha j) * beta
 
 /-- The upper waves at rest. -/
-def rest : Spin := (1 / 2 : ℂ) • (1 + beta)
+def rest : Spin := (2 : ℂ)⁻¹ • (1 + beta)
 
 /-- **The step goes to the upper waves of the total.** -/
 theorem turns {V : Fin 3 → ℝ} {W E : ℝ} (rate : E ^ 2 = V 0 ^ 2 + V 1 ^ 2 + V 2 ^ 2 + W ^ 2) :
