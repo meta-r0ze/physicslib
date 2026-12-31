@@ -17,7 +17,7 @@ The number is `ρ` (`ParticleSubstrate.HopsPerUpdate`). **The clock, the held re
 * `windows`: a comparison that is done again before its flag is cleared counts once. After each clearing it counts again. So the question is what clears the flag.
   The return of a link does not (`E8Action.ReturnFlag.same`). A new step of the clock does.
 * `transfer`: with `n` readings in a tick, each at the price `L` for a link with the colour of a quark, `(ρ/n)² = 3 L/8`.
-* `one_for_one`: **light goes one link in one step of the clock of the links** (`E8Action.CoupledStep.speed`), so there is one reading for each link that light goes over, `n = ρ`. Then `L = 8/3`, and `ρ` drops out of the prices. So the links have their own clock, and `ρ` is how many of its steps fit into one update of the electron.
+* `one_for_one`: **light goes one link in one step of the clock of the links** (`E8Action.CoupledStep.speed`), so there is one reading for each link that light goes over, `n = ρ`. Then `L = 8/3` for weak waves, and `ρ` drops out of the prices. So the links have their own clock, and `ρ` is how many of its steps fit into one update of the electron.
 
 `corner`: the walk of `E8Action.D4Dispersion` and light on the silent links are not one thing at short waves. They can agree at long waves.
 

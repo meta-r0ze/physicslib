@@ -13,14 +13,14 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 * `stiffness`: for long waves they add as much stiffness as the silent ones. **So the silent triangles count two times in the pulse.** A bill `B` for a triangle of D4 is the bill `2 B` for a silent triangle in the total of `LinkWorld`.
 * `pole`, `speed`: **light goes one link along an axis in one step of the clock.** No hop of matter and no price goes in. For the generic direction this holds by number (`tools/coupled_step.py`).
 * `uniform`: at long waves four links move as one. The other ways to move them have no inertia.
-* `price`: so the bill of `n` units is `e n²/2` with `e = 2/B`, if the four share it alike. **With a triangle read once, `B = 1/2`, a link with the colour of a quark costs `8/3` for a step.** `not_half`: the relation with the silent triangles alone gives two times this.
+* `price`: so the bill of `n` units is `e n²/2` with `e = 2/B`, if the four share it alike. For `B = 1/2` this is `8/3` for a link with the colour of a quark. `not_half`: the relation with the silent triangles alone gives two times this.
 * `no_single`: one link by itself has no number of its own in this step, since only the sum of the inertia is there. So `8/3` is the share of one link, and no rate of one link that is read alone.
 
 **When the links are put together to longer ones** (`grouped`, `cosine`): the bill of a weak flux does not change with the length, since four directions give `n⁴`. The bill of a large flux does. So the length where `g² = 2` holds has to come from large fluxes.
 
 **By number** the two waves of light have two rates in this step at short waves in a generic direction. The part is `7 · 10⁻⁵` at a momentum of `1.26`, and it goes with the eighth power of the momentum or so. On the silent triangles alone the rates are one (`E8Transitions.NoTwist.two_waves`).
 
-**Limits.** Weak waves. At `g² = 2` the fluxes are not weak, and one cell alone gives `4.74` (`TickTransfer`). Which of the two is nearer for a link with colour is open. (Codex, with the count of the triangles added.)
+**Limits.** Weak waves. For colour with a triangle read once the fluxes are not weak, and a line costs `4.7` for a link (`ColourLine`). So `price` is for light and for colour with a larger bill. (Codex, with the count of the triangles added.)
 -/
 
 noncomputable section

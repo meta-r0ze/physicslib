@@ -22,7 +22,7 @@ This is written for values that commute, as the three of the centre of colour. F
 | of a gluon | `9.41` | `3.14` |
 | of two quarks, symmetric | `10.06` | `3.02` |
 
-**So the bill of a link in the pulse, a price times the usual factor, is right to about one part in seven.** With the square cells the mean over the six forward roots is `6.3` or less. For weak fluxes and all links together it is `8/3` (`E8Action.CoupledStep.price`).
+**So the bill of a link in the pulse, a price times the usual factor, is right to about one part in seven.** With the square cells the mean over the six forward roots is `6.3` or less. A long line costs `4.7` for a link at this bill (`E8Action.ColourLine`).
 
 **Limits.** One cell for itself. The links next to it, and the triangles of space, are left out. The six forward roots are not weighed here.
 -/

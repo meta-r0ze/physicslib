@@ -14,23 +14,23 @@ This library has two accounts, and no theorem joins them.
 * **The book.** Lines, visits, returns and the cone for a refresh (`NucleonInterface`, `NucleonInventory`, `HadronForm`, the pions and the kaons). The rows of HadronConstants read this one.
 * **The total.** The terms of one pulse and their strengths (`HeldNucleon` to `SpinRoom`). No row reads it.
 
-| Pillar | In the book, at rest | In the total |
+| Pillar | In the book, at rest | In the total (`TotalPillars`) |
 | --- | --- | --- |
-| Protocol | Closed (`coverBinding_coherent`) | The singlet is held if colours are exchanged (`HeldNucleon.needs_exchange`). The strengths are open |
-| Map | Closed for one record at rest. Tolerance and the source of errors are open | Which quark is where, and who reads it, is open |
-| Margin | The place is safe (`slot_pillars`). The surface and its neighbours are open | Links hold the quarks together (`Orbit.separated`). The size is open |
-| Capacity | Closed given the price of `43` for a tick. Whose work it is, is open | The cone selects no term (`CommonRate`). Open |
-| Toll | One tick at least. The prices of the returns are open | Open |
-| Governor | Closed at rest (gain one) | Kept by the pulse. A nucleon that moves is open |
+| Protocol | Closed (`coverBinding_coherent`) | **Closed for colour and place** (`HeldNucleon.nucleon_held`, `held_place`). The price of a flip is open |
+| Map | Closed for one record at rest. Tolerance and the source of errors are open | **Closed**: a quark that leaves writes on the links, and their bill reads it (`read`) |
+| Margin | The place is safe (`slot_pillars`). The surface and its neighbours are open | **Closed as a bound**: `1.47` links at most in the mean, at all times (`few_links`) |
+| Toll | One tick at least. The prices of the returns are open | **Closed**: to leave costs one link (`read`) |
+| Governor | Closed at rest (gain one) | **Closed**: what the links take the hops have to give (`few_links`) |
+| Capacity | Closed given the price of `43` for a tick. Whose work it is, is open | **Open.** The room is finite. The bill as a mass is not read |
 
-**Work the total one pillar at a time**, in this order: Protocol without spin (colour and links alone), Margin (the size), Map, Capacity, Toll, Governor. Spin comes after the size.
+Two things are left: the mass of the whole (Capacity), and the price of a flip (Protocol).
 
 ## The total of a nucleon
 
 The operations of a nucleon are terms of one total and no visits (`SpinRate`). The terms are the walls of each quark, the hop with its write on a link, the price of a link with colour, the triangles of the links, the exchange of colours, and what sees the spins. `tools/three_quarks.py` leaves out the triangles. The zero of the total and the strength of the colour exchange at one place say nothing (`CommonRate`).
 
-1. **Count in steps of the clock of the links.** Light goes one link in one such step (`E8Action.CoupledStep.speed`), so `t = 1/(4√2)` for a step holds with no choice. What nothing fixes is how many steps fit into one update of the electron ([E8Transitions](../E8Transitions/TODO.md)). So ask first for numbers in which this drops out, as the gap times the size (`SpinRoom.no_pace`) or a mass over a mass.
-2. **The price of a link at strong fluxes.** It is `8/3` for a step with weak ones and `4.74` for one cell alone. The size of a nucleon depends on it: all three quarks are at one place for `0.76` or for `0.95` of the time (`tools/three_quarks.py`). See the [E8Action TODO](../E8Action/TODO.md).
+1. **The mass from motion (first).** The zero of the total is free (`CommonRate.any_rate`), so the rate at rest is no mass. The inertia is: `E(P) − E(0)` for a small momentum `P` of the whole. It has no zero and no length in it, if it is taken times the size. The rows ask for `4`. By number (`tools/whole_moves.py`, with no price of a flip) it does not settle on the lattices that were tried. For a link of `4.7` and six and eight places the product is `5.4` and `8.7`, and the inertia `33` and `53`. Find it for the whole lattice, or a bound. Then `zero_from_motion` gives the zero.
+2. **Does the whole keep the common speed?** For a link of `4.7` the inertia so far is far more than the rate at rest (`7`), before the zero is moved. Look at `E(P)` for larger `P`. A whole that is one link wide feels the lattice.
 3. **The row of the Δ.** The hop with its write sees the spin, with the right signs (`E8Transitions.SpinWrite`). At one link for a tick it can not give `9/2` lines (`SpinRoom.too_small`), and by number it gives `4 · 10⁻⁵` (`tools/spin_contact.py`). The rows with three lines for a flip rest on a premise that has no reason now (SCOPE, "Pair flip pricing"). Their values stay.
 4. **Where does a nucleon get its size?** Say what the radius `4ħ/(m_p c)` measures. The three quarks are at one place or a link apart (`tools/three_quarks.py`).
 

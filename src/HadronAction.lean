@@ -30,6 +30,7 @@ import HadronAction.ProtonNeutron
 import HadronAction.Together
 import HadronAction.ReturnRate
 import HadronAction.SpinRoom
+import HadronAction.TotalPillars
 import HadronAction.AxialRoom
 
 /-! # HadronAction

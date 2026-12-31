@@ -19,7 +19,7 @@ A total for colour on the silent links has three prices: `t` for a hop, `(e/2) C
 | `1/2` | `15` | `27` |
 | `3` | `2.5` | `6` |
 
-The first is right for weak fluxes. The second holds for strong ones, and it takes one way of four over the step. Which is nearer at `w = 1/2` is open.
+The first is right for weak fluxes and the second for strong ones. **At `w = 1/2` the fluxes are strong, and the second holds** (`ColourLine`): `4.7` for a step.
 
 **Premises.** The weight of a tick and the pulse belong to one total: the weight of a step from a configuration to the next gives rates (`TickTransfer` for one link, `Reconstruction`), and these are taken as those of the pulse. The form of the bill of a link. Matter goes one step along an axis in a tick.
 -/
