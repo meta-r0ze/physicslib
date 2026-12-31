@@ -56,12 +56,14 @@ Each of these is given the cited readings and the premises in SCOPE that its mod
 | `0.74` | `0.826` | `0.943` | `1.298` | The box, three places on an edge. The scored value |
 | `0.715` | `0.81` | `0.945` | `1.276` | What the measured `1.275` asks for |
 | `0.70` | `0.80` | `0.947` | `1.262` | About the upper waves of a free quark |
+| `0.25` | `0.50` | about `0.97` | about `0.8` | All filled waves, a nucleon that is very many links wide |
 
 * **The pairs can not do it.** At `J = 0.96` they leave `0.92`, and `0.79` is asked for. So of the two ways that were left one is closed.
-* **So it is the length of a link.** On links as long as a nucleon a quark hardly moves, so `J` is near one. A nucleon is very many links wide, and there a quark has room to move.
+* **The length of a link alone does not do it either** (`HadronAction.WideJoin`). If a nucleon is very many links wide, `J` is one number for all prices of a line. By number it is `0.19`, or `0.25` with the motion of the middle taken out, so `g_A` is about `0.8`. A pull at short distance does not change this. So long links give far too much, and short ones far too little.
+* **Something is missing in the bill**, and it has to give each quark more hold, about half of the root of the price of a line. That bill reads only where the quarks are, so it has no price for a flip either (`WideJoin.no_flip`). **So the open entry of A and that of B are one thing: what a hop writes by its spin.**
 * The rows of the quarks give no `J`. A d for a u costs `5` in a nucleon and `4.57` in the rows, and an s costs `343` for about `164`. These slopes are above one, and a join is not. So a row is not the hold that a quark has in a whole.
 
-**Next:** find `J` for a nucleon that is many links wide. The bill has then no price of one link in it (`PriceOut.any_price`), and `J` is a pure number of the shape. Do it with all filled waves and the turn kept (`E8Transitions.EvenFalls`), or find a bound for the slope.
+**Next:** put the write of the spin (`E8Transitions.SpinWrite`) in the bill of a wide nucleon, for the filled waves and for the three quarks. It has to give two numbers with one strength: `J` of about `0.7`, and the gap to the Δ. One strength for two numbers is a test.
 
 **With the whole cloud `g_A` is `1.298`** against the measured `1.275`, and the lifetime is `853 s`. The cloud can not mend this, and the gap to the Δ is not booked twice in it (`tools/nucleon_cloud_gap.py`). What is left is the join: three places on an edge is the smallest cube, and it is not the fine lattice that light needs ([E8Transitions TODO](../E8Transitions/TODO.md)). So this is again the question of the length of a link.
 
@@ -77,7 +79,7 @@ Ranked by what waits on it, and not by the size of the miss (scoreboard of e8p).
 | --- | --- | --- | --- |
 | 1 | What a moving part costs the whole (Λ, below) | Λ mass, both kaon masses, the share of s in the moments of Λ and Ω, and the emission count of the kaon (`f_K`, the K/π ratio) | Yes |
 | 2 | The emission counts `1890` and `1593` (HadronTransitions TODO) | `f_π`, `f_K`, K/π, π⁰, and the cloud of `g_A` | The pion can. The kaon waits on 1 |
-| 3 | `g_A`: the join `J` of a quark in a nucleon that is many links wide | The lifetime of the neutron | Yes |
+| 3 | `g_A` and the gap to the Δ: what a hop writes by its spin, in a nucleon that is many links wide | The lifetime of the neutron | Yes |
 | 4 | The last terms of p and n | One switch for Toll and Margin (`ThreeSystems.counts`). Their masses fit already | No. Waits on the sub-visit operation word (SCOPE) |
 
 The miss of the pion's lifetime is `24` errors of the measurement, but the supplied radiative correction has an error of `0.2 %` of its own, and with it the miss is about `2.3` errors.

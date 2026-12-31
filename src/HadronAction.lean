@@ -39,6 +39,7 @@ import HadronAction.AxialRoom
 import HadronAction.AnyBaryon
 import HadronAction.PairPillars
 import HadronAction.TurnedVacuum
+import HadronAction.WideJoin
 
 /-! # HadronAction
 

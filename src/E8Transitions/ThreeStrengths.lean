@@ -24,7 +24,7 @@ import E8Action.Link.ColourFall
 
 **So the count of 32 fits two of the three to two parts in fifty, and half or two times the count does not.** The third fails. This is the known failure of one strength for all with these states alone.
 
-**Where to look.** The right wall has the same two signs on each axis (`E8Constants.CarrierActions.same_axis_iff`), and in the rest they are read and not swapped. If they are swapped on short links too, the rest loses readers there. By hand it then fits if this goes on for half of the way. This is fitted, and it is no evidence. What ends the swap on the right wall is not known here.
+**A road that is closed.** If the two signs on the right wall were swapped on short links too, the rest would lose readers there. By hand it then fits, if this goes on for half of the way. But that length is fitted. E8 allows the swap and nothing asks for it (`BothWalls`).
 
 **Premises.** Those of `ChannelReaders` and of `Grouped`. That a link has the length of gravity is not derived.
 -/

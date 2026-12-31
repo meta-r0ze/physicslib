@@ -34,6 +34,7 @@ import E8Transitions.Pace
 import E8Transitions.Readers
 import E8Transitions.ChannelReaders
 import E8Transitions.ThreeStrengths
+import E8Transitions.BothWalls
 import E8Transitions.HeldSpin
 import E8Transitions.JoinSlope
 import E8Transitions.FilledHold
