@@ -64,9 +64,25 @@ Each of these is given the cited readings and the premises in SCOPE that its mod
 * **The write of the spin is a part of it, and it is not enough.** With one strength it brings `J` to `0.7`, and then the gap to the Δ is three to seven times too small. The strength has to be ten times that of the readers or more. So this is no derivation.
 * The rows of the quarks give no `J`. A d for a u costs `5` in a nucleon and `4.57` in the rows, and an s costs `343` for about `164`. These slopes are above one, and a join is not. So a row is not the hold that a quark has in a whole.
 
-**Where this stands.** At the size of a nucleon colour is strong, and no bill with one or two terms gives a sharp number. All that is asked for there (`J`, the price of a flip, the cost of an s, the decay constant) is one problem: all links and filled waves together. There are two ways on.
-1. **Relations that ask for no strength (first).** The labels that a nucleon gives and takes at one wall close on themselves, so the sum over all wholes that it can go to is fixed. For three quarks at rest it is `(5/3)² − 16/9 = 1`: the nucleon less the Δ. So `g_A` is tied to how strongly a nucleon goes over to a Δ and to what lies above. Prove this for the whole with its pairs, and see what it leaves open.
-2. **All links by number.** The bill of the triangles with quarks on it, on a large lattice. This is a heavy computation and is not done here.
+**What was overlooked** (zoom out, two things).
+1. **What reads a line decides, and not how strong it is** (`HadronAction.EvenSplit`). If what a line costs is hold for the quarks, `J` is `0.71` to `0.83` with nothing put in, and `g_A` is `1.27` to `1.36`. If it is only a price for a place, `J` is `0.19`. And in that bill a quark drags its lines along for nothing.
+2. **One keep for all is wrong.** With the measured decays that swap a label, by hand. `k` is what `5/3 · k`, `k`, `−k/3`, `k/3` and `5/3 · k` ask for:
+
+| Decay | Count | Measured | `k` |
+| --- | --- | --- | --- |
+| n → p | `5/3` | `1.275` | `0.765` |
+| Λ → p | `1` | `0.718 ± 0.015` | `0.72` |
+| Σ⁻ → n | `−1/3` | `−0.340 ± 0.017` | `1.02` |
+| Ξ⁻ → Λ | `1/3` | `0.25 ± 0.05` | `0.75` |
+| Ξ⁰ → Σ⁺ | `5/3` | `1.21 ± 0.05` | `0.73` |
+
+No `J` can do this, for `J` is one factor in front of all. So the count of B is not exact in a whole that has a price for a flip. Σ⁻ → n is the test for this: a small count, and with the `k` of the neutron it is off by `5` errors.
+
+**Order.**
+1. **What does a line weigh? (upstream, first.)** Take one line of links with a quark at its end that moves. Is what the line costs also its inertia, and does the quark have it as hold? This is a question for the link system ([E8Action](../E8Action/TODO.md)), and it asks for no nucleon.
+2. **Relations that ask for no strength.** The labels that a nucleon gives and takes at one wall close on themselves, so the sum over all wholes that it can go to is fixed. For three quarks at rest it is `(5/3)² − 16/9 = 1`: the nucleon less the Δ. Prove this for the whole with its pairs.
+3. **The five decays above in one table**, with the count, the join and the pairs of each. One `J` and one price of a flip then have five numbers to meet, and not one.
+4. All links by number, on a large lattice. This is a heavy computation and is not done here.
 
 **With the whole cloud `g_A` is `1.298`** against the measured `1.275`, and the lifetime is `853 s`. The cloud can not mend this, and the gap to the Δ is not booked twice in it (`tools/nucleon_cloud_gap.py`). What is left is the join: three places on an edge is the smallest cube, and it is not the fine lattice that light needs ([E8Transitions TODO](../E8Transitions/TODO.md)). So this is again the question of the length of a link.
 
@@ -82,7 +98,7 @@ Ranked by what waits on it, and not by the size of the miss (scoreboard of e8p).
 | --- | --- | --- | --- |
 | 1 | What a moving part costs the whole (Λ, below) | Λ mass, both kaon masses, the share of s in the moments of Λ and Ω, and the emission count of the kaon (`f_K`, the K/π ratio) | Yes |
 | 2 | The emission counts `1890` and `1593` (HadronTransitions TODO) | `f_π`, `f_K`, K/π, π⁰, and the cloud of `g_A` | The pion can. The kaon waits on 1 |
-| 3 | `g_A`: the sum over all wholes that a nucleon can go to (`What g_A is`) | The lifetime of the neutron | Yes |
+| 3 | `g_A`: what a line weighs, and then the sum over all wholes that a nucleon can go to (`What g_A is`) | The lifetime of the neutron | Yes |
 | 4 | The last terms of p and n | One switch for Toll and Margin (`ThreeSystems.counts`). Their masses fit already | No. Waits on the sub-visit operation word (SCOPE) |
 
 The miss of the pion's lifetime is `24` errors of the measurement, but the supplied radiative correction has an error of `0.2 %` of its own, and with it the miss is about `2.3` errors.

@@ -25,6 +25,8 @@ This library has two accounts, and no theorem joins them.
 
 **For the proton and the neutron all six are there**, given that premise and that the bill of the hops is not negative. The price of a flip is asked for by the Δ and not by them. One test is left: the inertia of the whole has to be its rate at rest.
 
+**The book goes when no row reads it.** `NucleonGross`, `NucleonAllocation`, `PionLink`, `PionMaintenance` and `NucleonBooking` (HadronConstants) are of the book. Delete them as the rows of HadronConstants come from the total.
+
 ## All hadrons, pillar by pillar
 
 What holds a whole does not read which kinds its parts are (`AnyBaryon`, `PairPillars`). So most of the work on the nucleon goes over.
