@@ -10,10 +10,12 @@ The result preserves EFT's working structure while proposing values for constant
 
 ## Lean src/ overview
 
-The Lean modules are as follows, each building on what comes before it. When something in or on the substrate matches something from Physics, the standard name is used for readability.
+The Lean modules are as follows, each building on what comes before it. When something in or on the substrate matches something from Physics, the standard name is used for readability. Cascading Persistence Mechanics across these substrates produces formal analogues, limiting forms, and structural counterparts to familiar results in the Standard Model, effective field theory, and general relativity.
 
 ### Lean proofs for Persistence Mechanics
- * [Persistence Mechanics](src/PersistenceMechanics): survival/hazard, selection, etc
+ * [Persistence Mechanics](src/PersistenceMechanics): survival/hazard, selection, etc. Everything rests on [distinguishability](src/PersistenceMechanics/Distinguishability.lean) across occurrences.
+   * Action, conservation and time: [least cost wins](src/PersistenceMechanics/Selection.lean#L77), [why decay is exponential](src/PersistenceMechanics/HazardForm.lean#L109), [everything finite returns](src/PersistenceMechanics/Distinguishability.lean#L99), [no infinite rush](src/PersistenceMechanics/Pillars.lean#L154)
+   * Six pillars: [all six are needed](src/PersistenceMechanics/PillarNecessity.lean#L190), [the six are enough](src/PersistenceMechanics/PillarSufficiency.lean#L107), [there is no seventh](src/PersistenceMechanics/PillarSufficiency.lean#L135)
 
 We then solve like we do for other PM systems: the substrate, its action, constants, transitions and transfers.
 
@@ -31,19 +33,30 @@ We then solve like we do for other PM systems: the substrate, its action, consta
 
 ### PM applied to the E8 Node to get Particles
  * [Particle Substrate](src/ParticleSubstrate): Each E8 node is a reversible cellular automaton transferring information between nodes (OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
+   * [CPT](src/ParticleSubstrate/Inversion.lean#L101)
  * [Particle Action](src/ParticleAction): Carrier catalogue, labels and generation geometry.
+   * [Color confinement](src/ParticleAction/ColourConfinement.lean#L323), [photon helicity ±1](src/ParticleAction/GaugeModes.lean#L174)
  * [Particle Constants](src/ParticleConstants): Fermion-sector partition coefficients: Tier Ladder subsystems.
+   * Mass ratios: [muon](src/ParticleConstants/RowTemplate.lean#L266), [tau](src/ParticleConstants/RowTemplate.lean#L271), [top](src/ParticleConstants/TopReserve.lean#L150), [up/down](src/ParticleConstants/LightPair.lean#L234), [strange/down](src/ParticleConstants/LightPair.lean#L236), [charm/strange](src/ParticleConstants/RowTemplate.lean#L385), [bottom/charm](src/ParticleConstants/RowTemplate.lean#L388)
  * [Particle Transitions](src/ParticleTransitions): Decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
+   * [Muon decay](src/ParticleTransitions/WExchangeRate.lean#L33) and [muon lifetime](src/ParticleTransitions/MuonDecay.lean#L875), [tau to electron or muon](src/ParticleTransitions/TauLeptonic.lean#L190), [top decay to W and b](src/ParticleTransitions/TopWidth.lean#L89), [the electron is stable](src/ParticleTransitions/ElectronThreshold.lean#L135)
  * [Particle Transfer](src/ParticleTransfer): Particle's information crosses between generations: each transfer moves the whole record packet by one of three routes through the node. Flavor (the CKM and PMNS matrices) is its readout.
+   * Quarks: [Cabibbo angle](src/ParticleTransfer/Values.lean#L116), [V_ub](src/ParticleTransfer/Values.lean#L117), [V_cb](src/ParticleTransfer/Values.lean#L118), [CP phase](src/ParticleTransfer/Values.lean#L124), [CP violation J](src/ParticleTransfer/Values.lean#L70), [unitarity triangle](src/ParticleTransfer/UnitarityTriangle.lean#L53)
+   * Neutrinos: [mixing angles](src/ParticleTransfer/Values.lean#L129), [CP violation J](src/ParticleTransfer/Values.lean#L135), [PMNS unitarity](src/ParticleTransfer/PMNS.lean#L70)
 
 ### PM applied on Particle to get Hadrons
  * [Hadron Substrate](src/HadronSubstrate): What a hadron is: composites of catalogue objects, the nucleon systems on the colour axes, minimum room, the one-cycle causal cone, and the counts a composite reads (line, cell, spin-flavour, axial, channel shares, strange register).
+   * [Spin-flavor 5/3](src/HadronSubstrate/AxialCount.lean#L92)
 
 *Status*: Lean above this line has derivations in place with minor todos or work to support what comes below, below this line is currently partially done or drafts.
 
  * [Hadron Action](src/HadronAction): The composite's own execution: closure and charge switches, hold and covering, the closed hold, the nucleon as parts + binding + interface + whole, and the records an event moves.
+   * [Three quarks are one whole](src/HadronAction/AnyBaryon.lean#L45), [quark and antiquark are one whole](src/HadronAction/PairPillars.lean#L79), [a turn of the filled waves is free without quark mass](src/HadronAction/FilledWaves.lean#L83) (why the pion is light)
  * [Hadron Constants](src/HadronConstants): Masses and spectrum: the proton, neutron, pion and kaon ledgers as template + rest, the nucleon ledger by system rows, the pair spin price, magnetic shares.
+   * Masses: [proton](src/HadronConstants/CompositeMasses.lean#L65), [neutron](src/HadronConstants/CompositeMasses.lean#L72), pions [π⁺](src/HadronConstants/CompositeMasses.lean#L123) and [π⁰](src/HadronConstants/CompositeMasses.lean#L106), kaons [K⁺](src/HadronConstants/CompositeMasses.lean#L141) and [K⁰](src/HadronConstants/CompositeMasses.lean#L132)
+   * Also: [proton radius](src/HadronConstants/CompositeMasses.lean#L159), [Coleman–Glashow relation](src/HadronConstants/ColemanGlashow.lean#L27)
  * [Hadron Transitions](src/HadronTransitions): One hadron becomes its products: species decay ledger, channel class, neutron, pion and kaon widths and lifetimes, f_π, f_K, g_A from the pion cloud, the tau's hadronic width.
+   * [The proton is held](src/HadronTransitions/OpenChannel.lean#L361) and [the free neutron is not](src/HadronTransitions/OpenChannel.lean#L367), [neutral pion to two photons](src/HadronTransitions/NeutralPionWidth.lean#L117) (the loop factor is supplied, not derived)
  * [Hadron Transfer](src/HadronTransfer): Information transfer between hadrons (nucleon–nucleon).
 
 ### PM applied on Hadrons to get Atoms
@@ -80,26 +93,6 @@ Some other examples (see complete list in the e8p output) include:
  * E8Constants: fermi_constant or higgs_mass
  * ParticleConstants: muon_ratio
  * ParticleTransfer: cabibbo
-
-## Familiar Physics Counterparts
-
-Cascading Persistence Mechanics across these substrates produces formal analogues, limiting forms, and structural counterparts to familiar results in the Standard Model, effective field theory, and general relativity. Here are some more direct links:
-
-**Action, conservation and time**
-* [Least cost wins](src/PersistenceMechanics/Selection.lean#L77): histories that cost more per unit time vanish from what survives.
-* [Why decay is exponential](src/PersistenceMechanics/HazardForm.lean#L109): it's the only survival law with no memory, where more exposure never helps.
-* [Everything finite returns](src/PersistenceMechanics/Distinguishability.lean#L99): a finite system that never merges two states must come back to where it started.
-* [No infinite rush](src/PersistenceMechanics/Pillars.lean#L154): if every step takes some minimum time, only finitely many fit in any interval.
-
-**Particles and decays**
-* [CPT](src/ParticleSubstrate/Inversion.lean#L101): flip space, reverse the links and run time backwards, and a fermion line is unchanged in any gauge field.
-* [Color confinement](src/ParticleAction/ColourConfinement.lean#L323): a lone colored object can't persist, because its field costs more than any budget.
-* [Muon decay](src/ParticleTransitions/WExchangeRate.lean#L33): W exchange at zero momentum transfer gives the spin-averaged V−A squared amplitude 64 G_F²(p·k̄)(p_e·k) (given on-shell external spinor bases).
-* [Top decay to W and b](src/ParticleTransitions/TopWidth.lean#L89): the spin-averaged squared amplitude in the top rest frame is g²(m²−M²)(m²+2M²)/(4M²) (given a massless b and the W polarization sum).
-* [Neutral pion to two photons](src/HadronTransitions/NeutralPionWidth.lean#L117): the anomaly coefficient is N_c(Q_u²−Q_d²) = 1, so the width has its standard form (given the standard triangle-loop factor and E8 inputs; the loop factor is supplied, not derived).
-
-**All of these rest on this root Lean proof from the Persistence Mechanics paper:**
-* [Distinguishability](src/PersistenceMechanics/Distinguishability.lean): defines persistence as distinguishability across occurrences.
 
 ## Audit
 
