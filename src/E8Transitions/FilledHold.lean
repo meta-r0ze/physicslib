@@ -8,13 +8,14 @@ import E8Transitions.Filling
 
 * `lower`, `upper`: the parts of a total `V · α + W β` with the rate `E`. `half`: a filled wave less one half of all is `−(total)/(2E)`. So the trade adds the totals of the filled waves, each over its rate, with the weight `w/2`.
 * `trade`: **the record is one of the same form again**, with a new motion and a new hold.
-* `more_hold`: **the hold never gets less, and a record with no hold of its own gets one**, if one of the filled waves has a hold. `none_from_none`: if none has, it gets none.
+* `more_hold`: if all weights are positive, the hold never gets less, and a record with no hold of its own gets one, if one of the filled waves has a hold. `none_from_none`: if none has, it gets none.
 * `at_rest`: with filled waves that come in pairs of opposite ways, the motion that they add is zero. So all that they give to a record at rest is hold.
 * `no_spin`: the filled waves have no spin. So all the spin of a whole is that of what is above them, if they stay as they are.
 
-**So a quark with no mass of its own is no quark with no hold.** On E8 each hop has an even part (`RootHop.even_forced`), and this is a hold. The price of colour then hands it on to the waves near rest. The spin that a quark keeps goes with its hold (`HeldSpin.kept`), so this brings it up.
+**What the weights are.** The price of colour is `K₀` for two in one cell, less what a line costs. In a whole with no colour the part `K₀` drops out (HadronAction `VacuumRoom`), and it only adds the same number times the total over its rate to each wave. What is left has weights of both signs.
+Then `more_hold` does not apply to the sum. By number (`tools/nucleon_shell.py` and the vacuum in it) most waves have more hold than without the trade, and the few near rest have less.
 
-**Limits.** One trade for each pair of waves, and the weights `w` are given. In a nucleon the filled waves do not stay as they are: they give way to the three quarks. How much this moves the size and the spin of a nucleon is not fixed by this.
+**Limits.** One trade for each pair of waves, and the weights `w` are given.
 -/
 
 noncomputable section

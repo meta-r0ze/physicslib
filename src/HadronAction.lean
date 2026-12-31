@@ -7,6 +7,7 @@ import HadronAction.JointRoutine
 import HadronAction.ElectricSplit
 import HadronAction.FieldPillars
 import HadronAction.PriceOut
+import HadronAction.VacuumRoom
 import HadronAction.RestTotal
 import HadronAction.OddQuark
 import HadronAction.ClockReserve

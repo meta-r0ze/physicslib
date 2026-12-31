@@ -51,12 +51,25 @@ This library has two accounts, and no theorem joins them.
 | `2.4` | `0.74` | `0.89` | does not settle | | | |
 
 * **Rate and inertia have to be one number for a whole with the common speed.** They meet at `n = 2.13` or so (`PriceOut.meets`, `tools/nucleon_moves.py`). The zero is not chosen to fit, and neither the radius nor the mass of a proton is put in.
-* **There the product is `3.83`.** With the pull of the pion cloud on mass and size the radius of the proton comes to `0.774` fm and `g_A` to `1.249`, and the mass times the radius to `3.7`. The rows ask for `4`, and `0.841` and `1.275` are measured. So one total gives both within a tenth.
+* **There the product is `3.83`** (upper waves of a free quark alone, see below). With the pull of the pion cloud on mass and size the radius of the proton comes to `0.774` fm and `g_A` to `1.249`, and the mass times the radius to `3.7`. The rows ask for `4`, and `0.841` and `1.275` are measured. So one total gives both within a tenth.
 * **`n` is no whole number, and this is as it should be.** The channels of E8 give `4 k` at a small link (`E8Transitions.ChannelReaders`). Links put together have fewer readers for each length (`E8Action.OddBlock`). So `2.13` says how long a link of the size of a nucleon is, and is no law of a link.
 * Left out: the lower waves of a quark, the spin in the hop, and the exact cost of three lines. The inertia is for `12` and `14` places, with an error that goes as one over `N⁴`.
 
-**The lower waves.** They are filled, and a quark that trades places with them gets hold (`E8Transitions.FilledHold.more_hold`). This brings up the spin that it keeps, so it moves `g_A` up. How much is open. Three quarks with one place in common and one of each colour are a closed shell, so with the
-filled waves they are one matrix. This was tried by number for 4 and 6 places, and it does not settle: the filled waves give way as far as the lattice goes. **Next:** show that a whole with no colour asks the filled waves for a finite change only. This is the Capacity of the whole with its vacuum.
+**The lower waves.** They are filled. Three quarks with one place in common and one of each colour are a closed shell, so with the filled waves they are one matrix.
+
+* **A whole moves only a finite part of its vacuum** (`VacuumRoom.finite`, `near`): at most its cost over the gap. This is the Capacity of the whole with its vacuum. It asks for a vacuum that is at rest in its own bill, and for a gap.
+* By number (`tools/nucleon_shell.py`) it is far less: one part in a thousand of a wave. So the vacuum stays quiet, and 4 and 6 places give the same.
+
+| `n` | Places | Rate | Size, about a fixed place | Spin that a quark keeps |
+| --- | --- | --- | --- | --- |
+| `2.1` | 4 | `5.913` | `0.66` | `0.972` |
+| `2.1` | 6 | `5.915` | `0.66` | `0.972` |
+| `2.2` | 6 | `5.63` | `1.12` | `0.965` |
+
+* **But a quark keeps nearly all of its spin.** With no filled waves it was `0.83` at `n = 2.1`. So `g_A` is about `1.5` here and not `1.25`. The near match of the model with upper waves alone (above) was in part luck.
+* The reason: at these prices a wave of the vacuum has nearly all of its bill in the hold, `0.97` in the mean, and this is from the even part of a hop (`E8Transitions.RootHop.even_forced`). It is the largest where links are long.
+* **Next:** the motion that takes spin from a quark has to come from links that are short beside the nucleon, or from the pairs with no colour that the closed shell leaves out. Do the first with `n = 3` and more places, or find what the even part becomes when links are put together. The inertia with filled waves is not done, so `n` is not fixed here.
+* A vacuum with no hold of its own has nearly no gap near rest, so `finite` asks for a quark with some hold.
 
 **The fall of the readers.** `E8Action.Grouped` brings the `4 k` of a small link to the `2.13` here, by a rule of thumb. **Next:** prove a fall for colour, and find `k`.
 
