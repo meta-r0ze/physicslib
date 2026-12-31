@@ -20,9 +20,24 @@ import HadronAction.PriceOut
 
 The digits do not change with the grid. **The measured `g_A` asks for `0.715`.** So one end is far too high and the other one far too low.
 
-**What this says.** The wide end does not mend `g_A`, so the length of a link is not the only thing that is open. This bill gives a quark too little hold: about a half of `√s` is missing. The bill reads places and no spin, and so it has no price for a flip either. **Both are asked of the same missing term: what a hop writes by its spin** (`E8Transitions.SpinWrite`), over very many links.
+**What this says.** The wide end does not mend `g_A`, so the length of a link is not the only thing that is open. This bill gives a quark too little hold: about a half of `√s` is missing. The bill reads places and no spin, and so it has no price for a flip either.
 
-**Limits.** The filled waves are at rest and do not answer the quark. On long links they answer by one part in a thousand (`VacuumRoom`). The line is straight and follows at once.
+**The write of the spin put in** (`E8Transitions.SpinWrite`, `nucleon_wide.py` with `write`). One hop reads what another one writes across the way, with the same strength `Q` as the pull at short distance. So one number has to give two: `J`, and the gap to the Δ. `r` is the size.
+
+| The write gets there | `Q` | `J`, middle taken out | Gap to the Δ times `r` |
+| --- | --- | --- | --- |
+| | `0` | `0.25` | `0` |
+| at once | `0.6` | `0.40` | `0.19` |
+| at once | `1.0` | `0.70` | `0.21` |
+| late | `1.3` | `0.37` | `0.42` |
+| late | `2.5` | `0.70` | `0.50` |
+| Asked for, by hand | | `0.715` | `1.4` |
+
+* **It goes the right way in both.** The filled waves get far more hold from the write, and spins alike cost more.
+* **The test fails.** Where `J` is right, the gap is three to seven times too small. More strength does not mend it, for the whole gets smaller too.
+* The strength is not that of the readers. `2.13` sets give `Q = 0.1`, and one to two and a half are asked for. And `J` rises steeply there, so it is no sharp number.
+
+**Limits.** The filled waves are at rest and do not answer the quark. On long links they answer by one part in a thousand (`VacuumRoom`). The line is straight and follows at once. The write is taken to second order in each reading, and `Q` is one number for all distances.
 -/
 
 namespace HadronAction.WideJoin

@@ -40,7 +40,7 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   fraction as an E8 input. Keep the triangle-loop normalization in
   `NeutralPionWidth` identified as supplied until derived.
 - **Kaon multibody kinematics and amplitudes.** Give the electron and muon modes
-  distinct massive phase spaces in `ParticleChannels`. Derive the form-factor
+  distinct massive phase spaces. Derive the form-factor
   normalization and slope, radiative and isospin corrections, and bound-state
   amplitudes for the semileptonic and nonleptonic channels.
 - **Axial and spin-flavour currents (from HadronSubstrate).** Derive the current behind the

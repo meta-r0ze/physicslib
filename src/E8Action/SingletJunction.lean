@@ -12,8 +12,7 @@ The least total length is `spread`. On each axis it is the largest carrier
 coordinate minus the smallest. A median coordinate attains this bound.
 Choose that median on each axis to obtain a lattice junction. The total
 counts each flux line, even when two lines share a lattice link.
-This is the string-length term used by `tools/three_carrier_string.py`.
-On the 3x3x3 cube, the string term in `tools/three_carrier_string_dirac.py`
+On the 3x3x3 cube this length
 lies between 0 and 6 links. It is zero exactly when all three carriers occupy
 one site (`spread_eq_zero_iff`).
 The link price, g^2 C_F / 2 at the derived coupling, is not in this file.

@@ -36,7 +36,7 @@ Open work is in [TODO](TODO.md).
 | `AnyBaryon` | **The pillars of the nucleon for any three quarks.** The three are one held record, of whatever kinds they are (`held`). The field reads the squares of the charges and the whole charge (`bill_is`), and at one place only the whole charge (`together`). With the hops this gives the steps of the four Δ (`delta`) | the price of a flip, the price of an s; the four Δ are not in order by hand |
 | `PairPillars` | **The same for a quark and an antiquark**, so for pions and kaons (`held`). The start costs less than one link (`start_small`). A neutral pair pays only for being apart (`neutral`), and a charged one half of a unit (`charged`) | the zero of the total, since a pair holds no cone; `1.3` MeV for the `4.6` of the pions |
 | `TurnedVacuum` | **A small turn of the hold is a pair with no colour and no spin** (`is_a_pair`, `no_spin`). A turn alike at all places costs no line (`lines_same`), so all it costs is in the hold (`only_hold`) | that the lightest pair is this one; the even part of a hop, which makes it dear on E8 |
-| `WideJoin` | **The join of a quark if a nucleon is very many links wide is one number, the same for each price of a line** (`pure`). By number it is `0.19`, or `0.25` with the motion of the middle taken out (`tools/nucleon_wide.py`), and `0.715` is asked for. A bill that reads only places has no price for a flip (`no_flip`) | the part of the bill that sees the spin |
+| `WideJoin` | **The join of a quark if a nucleon is very many links wide is one number, the same for each price of a line** (`pure`). By number it is `0.19`, or `0.25` with the motion of the middle taken out (`tools/nucleon_wide.py`), and `0.715` is asked for. A bill that reads only places has no price for a flip (`no_flip`). With the write of the spin `J` can be right, and then the gap to the Δ is too small | the strength of colour at the size of a nucleon |
 | `HeldNucleon` | **The nucleon as one held record.** Each part passes the test of `HeldRecord` (`part_held`, `slot_held`). Three quarks with their own colours are no whole (`no_whole`). The singlet is held against each split of its colours (`singlet_held`), and so is the whole nucleon, exactly if there is an exchange of colours (`nucleon_held`, `needs_exchange`) | the strength of the exchange, and so the rate |
 | `SpinRate` | **The spin exchange of a nucleon is a rate, and no visit.** It repairs nothing (`restores_nothing`): a nucleon gets one phase from it. No set of whole visits of the interface costs `9/2` lines (`no_whole_visits`), and the visits can not make the exchanges of two pairs (`no_read`). As a term of the total it adds up for all pairs, also for pairs that share a quark (`rate_adds`). It says what the Δ costs more, and not what is in the row. Proved given that the step is the pulse of one total |
 | `ColourSpin` | **Colour and spin of a pair are two terms.** One term could hold the nucleon and give its spin gap too (`with_walls`), and so can two (`separate`). They differ in one entry: do the colours change and the spins stay (`distinguish`)? One root of E8 can not change both, since a change of colour has the whole length of a root (`no_joint_root`). Then the one term has no strength (`one_term_is_none`). A quark that changes its colour alone moves the clock, and a pair does not (`only_in_pairs`). Proved given that each quark of an exchange takes one root |
@@ -99,8 +99,7 @@ one-line bounds, capacity, reserve and rest-model calibration.
 
 ## Nucleon whole: pillar and operational-action map
 
-The detailed table, ownership audit and reproducible candidate tests are in
-`tools/hadron_action_report.md` / `tools/hadron_action_tests.py`. Here `w` denotes the induced rest whole. The open column concerns extension beyond this reading.
+Here `w` denotes the induced rest whole. The open column concerns extension beyond this reading.
 
 | Whole pillar | In-Lean slot / necessity | Cited reading; open physical object |
 | --- | --- | --- |
@@ -266,4 +265,3 @@ ownership remain open. `kaon_held_valid_returns` still gives nine charged return
   reservation gaps, not a derived reserve.
 - `pion0_phase_partition` books the π⁰ mass once, with overhead 2·upkeep/Δ.
 
-Details and candidate tests: `tools/hadron_action_report.md`, `tools/hadron_action_tests.py`.

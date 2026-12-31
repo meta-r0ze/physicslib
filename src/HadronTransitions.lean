@@ -23,7 +23,6 @@ import HadronTransitions.NeutronPillars
 import HadronTransitions.NeutronTransition
 import HadronTransitions.OpenChannel
 import HadronTransitions.Particle
-import HadronTransitions.ParticleChannels
 import HadronTransitions.PionCloud
 import HadronTransitions.OnePlace
 import HadronTransitions.PairToLight

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How wide is a nucleon in links, and what is its mass times its size? By number, no measured number goes in.
 
-Three quarks with no mass on the silent links, as in tools/whole_moves.py: upper waves only, a price s for each link of the shortest
+Three quarks with no mass on the silent links: upper waves only, a price s for each link of the shortest
 net that joins them, no price of a flip. For each s: the rate at rest (its zero is that no hop and no link cost nothing), the root mean
 square distance of a quark from the middle, their product, and the spin that a quark keeps, (1 + 2 <W/E>) / 3.
 The rows ask for 4 for the mass times the size (HadronConstants.CompositeMasses.protonRadius_value).

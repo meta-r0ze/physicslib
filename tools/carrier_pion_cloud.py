@@ -28,7 +28,7 @@ intermediates; measured 1.2754, +0.8%). (Reading r_p as one carrier's rms instea
 g_A = 1.229; that is not the observable.)
 So the cloud sets g_A at 1.26-1.30 (measured 1.2754) across these readings, 1.284 at the observable one; N-Delta is nearly all
 the contact spin-spin term, which at first order leaves g_A unchanged with positive-energy
-intermediates (tools/three_carrier_contact.py). Open: how r_p fixes a (the cloud's own share of the
+intermediates. Open: how r_p fixes a (the cloud's own share of the
 charge radius, the centre-of-mass reading); first order only (c ~ 0.1-0.2).
 
 Usage: python3 tools/carrier_pion_cloud.py   (needs numpy, scipy)

@@ -107,7 +107,6 @@ still open.
 | --- | --- | --- |
 | `Particle` | species masses, conserved-label/lighter-final channels and stability within the supplied catalogue | dynamical channel admission and complete final catalogue |
 | `ChannelClass` | channel classification from flavour/lepton labels and fastest-class statements | coupling/rate law; labels alone do not establish Margin failure |
-| `ParticleChannels` | `ParticleChannel`, `RateStatus`, `totalRate`, `branching`, `totalLifetime`, `modeledLifetime`; concrete π/K inventories with provenance labels (μ/τ rebuilt in ParticleConstants); `K_ℓ3` at E8 leading order (`e8LeadingOrder`); nonleptonic kaon modes blocked on the bound-state matrix element | hadronic matrix elements |
 | `CompositePhaseSpace` | `twoBodyPhaseSpace`, `kaonPionPhase` and its positivity (K⁺→π⁺π⁰ above threshold). |  |
 | `HadronicMatrixElement` | `BoundStateMatrixElement` with supplied `value`; `kaonPionFinal`, `kaonPion`, `kaonPionRate`, `kaonPionRate_eq`, `kaonPionRate_nonneg`; explicit nonperturbative-input interface. |  |
 | `BoundStateOverlap` | finite constituent `Wavefunction`, `overlap`, `toMatrixElement`, `rate_eq`; overlap as inner product. |  |

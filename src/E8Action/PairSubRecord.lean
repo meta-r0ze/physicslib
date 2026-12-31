@@ -25,8 +25,8 @@ level as a line reserves N lines. This does not fill them: Capacity Partitioning
 by reservation (`occupied_le_reserved`) but does not select the pair's orientation demand.
 `flipPrice` retains the proposed product `rᵢ rⱼ`, motivated by a borrowed moment `1/m` reading;
 its algebraic identities are not a pillar derivation of that product. The drift, service schedule
-and allocation of a multi-line part's orientation record are not settled here
-(`tools/spin_level_occupancy.py`). A single colour-singlet state needs no separating metadata
+and allocation of a multi-line part's orientation record are not settled here.
+A single colour-singlet state needs no separating metadata
 (`singlet_pair_contact`); the physical contact price is still an application input.
 
 * `baryon_flip`: one light flip in a baryon is `3` lines; `meson_flip`: in a meson, `9` lines;

@@ -186,7 +186,6 @@ a finite register cardinality, feedback cap or store with discarded supply does 
 that hypothesis with the required exact recurrence. `Selection` ranks supplied asymptotic
 costs; `WorkSelection` already assumes bounded queues; `LawSelection` normalizes probabilities;
 `MinimumMargin` saturates an error tolerance. None identifies or bounds this physical reserve.
-Evidence and the nucleon application are in `tools/hadron_action_report.md`.
 
 A mean traffic rate alone gives no deadline guarantee. The clock-gap rule,
 constant arrival model and one-unit update capacity are explicit premises.

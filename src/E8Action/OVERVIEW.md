@@ -752,7 +752,7 @@ TypedModes separates spacetime spin from internal carrier coordinates. Physical 
   reserved capacity, while `flipPrice` retains the unproved product occupation reading;
   `baryon_flip` 3 lines, `meson_flip` 9, `delta_minus_nucleon_lines` `9/2`; hadron rows in
   HadronConstants `SpinFlip`). ParticleConstants-row drift/line-count candidates fail the meson and baryon
-  comparisons (`tools/spin_level_occupancy.py`); the orientation demand and service law are missing.
+  comparisons; the orientation demand and service law are missing.
   `PairSpin.alignedPairs` is the canonical triplet-projector sum; its sharp value does not
   construct classical pair records or disjoint service requests.
 - **Colour inside a hadron:** `ColourSinglet` (the three-carrier singlet has zero mean colour

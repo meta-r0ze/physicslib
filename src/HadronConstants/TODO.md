@@ -60,10 +60,13 @@ Each of these is given the cited readings and the premises in SCOPE that its mod
 
 * **The pairs can not do it.** At `J = 0.96` they leave `0.92`, and `0.79` is asked for. So of the two ways that were left one is closed.
 * **The length of a link alone does not do it either** (`HadronAction.WideJoin`). If a nucleon is very many links wide, `J` is one number for all prices of a line. By number it is `0.19`, or `0.25` with the motion of the middle taken out, so `g_A` is about `0.8`. A pull at short distance does not change this. So long links give far too much, and short ones far too little.
-* **Something is missing in the bill**, and it has to give each quark more hold, about half of the root of the price of a line. That bill reads only where the quarks are, so it has no price for a flip either (`WideJoin.no_flip`). **So the open entry of A and that of B are one thing: what a hop writes by its spin.**
+* **Something is missing in the bill**, and it has to give each quark more hold. That bill reads only where the quarks are, so it has no price for a flip either (`WideJoin.no_flip`).
+* **The write of the spin is a part of it, and it is not enough.** With one strength it brings `J` to `0.7`, and then the gap to the Δ is three to seven times too small. The strength has to be ten times that of the readers or more. So this is no derivation.
 * The rows of the quarks give no `J`. A d for a u costs `5` in a nucleon and `4.57` in the rows, and an s costs `343` for about `164`. These slopes are above one, and a join is not. So a row is not the hold that a quark has in a whole.
 
-**Next:** put the write of the spin (`E8Transitions.SpinWrite`) in the bill of a wide nucleon, for the filled waves and for the three quarks. It has to give two numbers with one strength: `J` of about `0.7`, and the gap to the Δ. One strength for two numbers is a test.
+**Where this stands.** At the size of a nucleon colour is strong, and no bill with one or two terms gives a sharp number. All that is asked for there (`J`, the price of a flip, the cost of an s, the decay constant) is one problem: all links and filled waves together. There are two ways on.
+1. **Relations that ask for no strength (first).** The labels that a nucleon gives and takes at one wall close on themselves, so the sum over all wholes that it can go to is fixed. For three quarks at rest it is `(5/3)² − 16/9 = 1`: the nucleon less the Δ. So `g_A` is tied to how strongly a nucleon goes over to a Δ and to what lies above. Prove this for the whole with its pairs, and see what it leaves open.
+2. **All links by number.** The bill of the triangles with quarks on it, on a large lattice. This is a heavy computation and is not done here.
 
 **With the whole cloud `g_A` is `1.298`** against the measured `1.275`, and the lifetime is `853 s`. The cloud can not mend this, and the gap to the Δ is not booked twice in it (`tools/nucleon_cloud_gap.py`). What is left is the join: three places on an edge is the smallest cube, and it is not the fine lattice that light needs ([E8Transitions TODO](../E8Transitions/TODO.md)). So this is again the question of the length of a link.
 
@@ -79,7 +82,7 @@ Ranked by what waits on it, and not by the size of the miss (scoreboard of e8p).
 | --- | --- | --- | --- |
 | 1 | What a moving part costs the whole (Λ, below) | Λ mass, both kaon masses, the share of s in the moments of Λ and Ω, and the emission count of the kaon (`f_K`, the K/π ratio) | Yes |
 | 2 | The emission counts `1890` and `1593` (HadronTransitions TODO) | `f_π`, `f_K`, K/π, π⁰, and the cloud of `g_A` | The pion can. The kaon waits on 1 |
-| 3 | `g_A` and the gap to the Δ: what a hop writes by its spin, in a nucleon that is many links wide | The lifetime of the neutron | Yes |
+| 3 | `g_A`: the sum over all wholes that a nucleon can go to (`What g_A is`) | The lifetime of the neutron | Yes |
 | 4 | The last terms of p and n | One switch for Toll and Margin (`ThreeSystems.counts`). Their masses fit already | No. Waits on the sub-visit operation word (SCOPE) |
 
 The miss of the pion's lifetime is `24` errors of the measurement, but the supplied radiative correction has an error of `0.2 %` of its own, and with it the miss is about `2.3` errors.
