@@ -16,18 +16,18 @@ A composite is three systems: **A** the room that it holds, **B** the record in 
 So three things are left for all composites:
 1. **What a strange part costs a whole.** It is the Capacity of A and most of C for each whole with an s. **It is one cost, about `347`, in mesons and in baryons, if the spins are taken out** (`StrangeCost.one_cost`). The rows of the kaons have a second step in A that belongs to the spins, in B. There are two rows for a kaon now, `CompositeTemplate.row` and `SpinFlip.meson`. Keep the second form, and find why it is `30` too low: the price of a flip of a light pair in a meson. For the `347` two forms are within its error, `2 D Δ + π` and `(σ/2) α⁻¹ + 4π − 8`, so the data can not choose. The s is a system by itself, one layer below: make its six pillars first (`ParticleAction.QuarkRoutine`, `StrangeLine`, `HadronAction.KaonExecution`), and then ask what the whole adds. No row is to be tuned.
 2. **The price of a flip** (B). Waits on the size of a nucleon ([HadronAction](../HadronAction/TODO.md)).
-3. **The content of the neutron** (C). A reserve of the clock gives `σ/2` and `0`, and it fails the sum rule for wholes with an s (`HadronAction.ClockReserve`). So it comes after 1.
+3. **The content of the neutron** (C). **It is no single cost** (`IsospinSteps`). A d in place of a u is `σ`, as the hops of `HadronAction.OddQuark` say, and the charge of the proton takes `σ/2` of it back. With the price of a spin the same `σ` then gives `Σ⁻ − Σ⁺` and `Ξ⁻ − Ξ⁰` within the errors, with no new number. Left: why the electric part is `σ/2`, and why the `σ` stands after the spin has its share. It has a system of its own, the field of the three charges, so make its six pillars.
 
 ## The proton and the neutron all the way through
 
 | Step | Proton | Neutron | What is left |
 | --- | --- | --- | --- |
-| Action (`HadronAction.TotalPillars`) | Six of six | Six of six | A test: the inertia of a whole that moves |
-| Constants (`ThreeSystems`) | All three systems | All but one entry | The content `σ/2` of the neutron |
+| Action (`HadronAction.TotalPillars`) | Six of six | Six of six | The six are how a nucleon holds. The size of its link is a number of another system, the link (`E8Action.LinkPillars`, `E8Transitions.Readers`). A test: the inertia of a whole that moves |
+| Constants (`ThreeSystems`) | All three systems | All but one entry | The electric part of the content, `σ/2` in the proton |
 | Transition (`HadronTransitions.NeutronPillars`) | None. Its way out is closed (`OpenChannel.proton_held`) | Five of six | Protocol: `g_A` |
 | Transfer (`HadronTransfer.VertexStrength`) | Five of six | Five of six | Toll: `g_A` again |
 
-Each of these is given the cited readings and the premises in SCOPE that its module names. **So two numbers are left for the pair: `σ/2` and `g_A`.**
+Each of these is given the cited readings and the premises in SCOPE that its module names. **So two numbers are left for the pair: the electric `σ/2` and `g_A`.**
 
 **`g_A` by its pillars** (`HadronTransitions.PionCloud`). By hand: with the measured `g_A` the other five pillars give the measured lifetime, within its error. So the whole miss of the lifetime is in `g_A`.
 
@@ -69,7 +69,7 @@ finer" (`NucleonGross`, `NucleonAllocation`). The common missing object is the s
 operation word (SCOPE). The proton's `−1` is solved since: it was half of a double booking (`chargedReturns`). Covering and reference are cited readings (Row ledger). Open:
 
 - **The neutron's σ/2.** Find what pays it. Data fixes the number (the row matches to 1e-11), and nothing derives it.
-  A lead: a reserve of the clock (`HadronAction.ClockReserve.nucleon`). It needs one bit, the wall at which a refresh starts. It fails for wholes with an s (`not_for_strange`). By hand it gives `10` for `Σ⁻ − Σ⁺` and `5` for `Ξ⁻ − Ξ⁰`, and `15.8` and `13.4` are measured, all in electron masses.
+  `IsospinSteps` has a rule that holds with an s too: `15.6` and `13.1`. An older lead: a reserve of the clock (`HadronAction.ClockReserve.nucleon`). It needs one bit, the wall at which a refresh starts. It fails for wholes with an s (`not_for_strange`). By hand it gives `10` for `Σ⁻ − Σ⁺` and `5` for `Ξ⁻ − Ξ⁰`, and `15.8` and `13.4` are measured, all in electron masses.
   What it is not:
   * Not work in ticks. The proton and the neutron have the same joint routines over all states (HadronAction `JointRoutine.nucleon_ticks`), and at rest their totals are forced and are mirror images (`RestTotal.nucleon_rest`).
   * Not a move inside the cone (`cone_reallocation`).
