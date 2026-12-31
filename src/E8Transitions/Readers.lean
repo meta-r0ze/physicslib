@@ -16,7 +16,7 @@ The system is the reading of one triangle of links in one step. Its bill sets th
 | Margin | A flag is between zero and one, for each reader | `flag_range` |
 | Toll | One flag counts one | `E8Action.TollAmplitude`, `E8Action.GaugePriceScale.basis_flags` |
 | Governor | A new step clears the flags. The return of a link does not | `E8Action.ReturnFlag` |
-| Capacity | **How many sets of readers `n` read a triangle in one step** | supplied |
+| Capacity | **How many sets of readers `n` read a triangle in one step** | given a reading for light: `per_slot` |
 
 **So the number of readers is the coupling, and no pillar but Capacity speaks of it.**
 * `light`: `n` readers with one unit of charge give `α = 1/(4π n)`. `colour`: `n` sets of the three colours give `g² = 2/n`.
@@ -24,6 +24,14 @@ The system is the reading of one triangle of links in one step. Its bill sets th
 * `once_is_not_light`: **one reader gives `α = 1/(4π)`, and light has `1/Z`.** So "each triangle is read once" is no law for the strength of a link. It fails for light. Light has `Z/(4π)` readers, between `10.9` and `10.92` (`light_readers`).
 * `at_most`: what the Map asks is one set or more. So `g² = 2` is the strongest that colour can be at a link, and not its value.
 * `common`: **if one set of readers reads both light and colour** and is alike for all directions of E8, the bill of a direction goes as its length squared. The charge has `4/3` and a direction of colour `1/2`, so colour has the strength `8/3 · α` at a link. This is `1/51.4`, with about `8.2` sets of readers (`common_readers`).
+
+**How many for light?** A pass has `43` slots, and the walk goes one update in it (`PersistenceMechanics` `CompletedWord.round_word`). Let each slot read each link once, with its two ends, so with two flags. A link is a side of eight triangles (`eight`), and they share the reading alike.
+* `per_slot`: **then the strength is `1/(43 π)`.** Nothing about `Z` goes in: the `4` is from the triangles of D4 and the `4π` from the field around a charge.
+* `is_capacity`: **this is the Capacity term of `Z`, exactly.** So the largest term of `1/α`, and the count of readers of a link, are one number.
+* `rest_of_index`: the other five terms of `Z` are `1.947` to `1.948`. If `1/Z` is the strength far away, this has to be what the full lower waves of matter take away (`TwoStrengths.yields`). By number (`tools/link_length.py`) this is `1.7` for links of the length of the carrier cube, for the charged records up to the τ, with quarks as a third of a nucleon. It is `1.95` for links of `0.45` fm.
+* `other_counts`: one flag for a slot, or the `32` slots with a service alone, would leave more than `36` to the vacuum.
+
+**Two lengths of a link.** This count goes with links as long as a part of a nucleon, as colour with one reading does (`E8Action.ColourLine`). `common` goes with links that are far smaller. They are two readings, and not both hold for one link.
 
 **Premises.** The flag of `E8Action.CommonResponse`, and survival with one unit for each flag. The number `n` is a mean, so it need not be whole. `common` asks that the readers are alike for all directions of E8. That `α = 1/Z` is the strength at a link, and not only far away, is supplied (`TwoStrengths.not_both`).
 -/
@@ -124,5 +132,39 @@ theorem common_readers {Z n g : ℝ} (low : 137 < Z) (high : Z < 137.1) (hn : 0 
     nlinarith [pi_lt_d4]
   · by_contra c
     nlinarith [pi_gt_d4]
+
+/-! ## One reading for each slot -/
+
+open D4Gauge in
+/-- **Each link is a side of eight triangles.** -/
+theorem eight : ∀ r ∈ roots, (roots.filter fun t => dot (vec t) (vec r) = 1).card = 8 := by decide +kernel
+
+/-- **If each of the `Δ` slots reads a link with two flags**, a triangle has a share of `2 Δ/8` readers, and the strength of light is `1/(π Δ)`. -/
+theorem per_slot {Δ n e : ℝ} (hΔ : 0 < Δ) (share : 8 * n = 2 * Δ) (strength : e ^ 2 = 1 / n) : e ^ 2 / (4 * π) = 1 / (π * Δ) := by
+  have h : n = Δ / 4 := by linarith
+  have p := pi_pos
+  rw [strength, h]; field_simp
+
+/-- **This is the Capacity term of the index.** -/
+theorem is_capacity {n e : ℝ} (share : 8 * n = 2 * (E8Substrate.baseline.period : ℝ)) (strength : e ^ 2 = 1 / n) :
+    1 / (e ^ 2 / (4 * π)) = E8Substrate.capacityTerm E8Substrate.baseline := by
+  have d : (0 : ℝ) < E8Substrate.baseline.period := by norm_num [E8Substrate.baseline]
+  rw [per_slot d share strength, one_div_one_div]; rfl
+
+/-- The other five terms together. -/
+theorem rest_of_index : 1.947 < E8Substrate.geometricIndex - E8Substrate.capacityTerm E8Substrate.baseline ∧
+    E8Substrate.geometricIndex - E8Substrate.capacityTerm E8Substrate.baseline < 1.948 := by
+  have g := E8Substrate.geometricIndex_bounds
+  have a := pi_gt_d6
+  have b := pi_lt_d6
+  have c : E8Substrate.capacityTerm E8Substrate.baseline = π * 43 := by norm_num [E8Substrate.capacityTerm, E8Substrate.baseline]
+  rw [c]
+  constructor <;> linarith [g.1, g.2]
+
+/-- Two other counts, one flag for a slot and the `32` services alone, are more than `36` below the index. -/
+theorem other_counts : 36 < E8Substrate.geometricIndex - π * 43 / 2 ∧ 36 < E8Substrate.geometricIndex - π * 32 := by
+  have g := E8Substrate.geometricIndex_bounds
+  have b := pi_lt_d2
+  constructor <;> linarith [g.1]
 
 end E8Transitions.Readers
