@@ -20,7 +20,6 @@ import E8Substrate.PillarValues
 import E8Substrate.OccupancyCost
 import E8Substrate.E8Values
 import E8Substrate.E8Margin
-import E8Substrate.MainResult
 import E8Substrate.PhysicalBridge
 import E8Substrate.ClassNumber
 import E8Substrate.Clock

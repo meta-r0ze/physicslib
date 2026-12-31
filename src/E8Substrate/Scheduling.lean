@@ -18,7 +18,7 @@ models reversible advancement; the bound also holds when it has multiple cycles.
 In particular it holds for advancement around a single periodic cycle.
 
 On a cycle this is "every idle run has length at most one". In this file and in
-`Selection`, `ClassNumber`, `Clock` and `MainResult` it is a hypothesis. It is
+`Selection`, `ClassNumber` and `Clock` it is a hypothesis. It is
 derived from reconstruction under gap-only observation in `Sectors.obs_injOn_iff`, and
 `ScheduleReconstruction` discharges it (with the serialization map) for every theorem
 that takes it. -/

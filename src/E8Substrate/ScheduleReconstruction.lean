@@ -1,13 +1,14 @@
 import E8Substrate.SchedulingComplete
 import E8Substrate.Sectors
 import E8Substrate.Channels
-import E8Substrate.MainResult
+import E8Substrate.Selection
+import E8Substrate.Impedance
 import E8Substrate.Clock
 
 /-!
 # Scheduling from reconstruction
 
-The older scheduling route (`Scheduling`, `Selection`, `ClassNumber`, `Clock`, `MainResult`)
+The older scheduling route (`Scheduling`, `Selection`, `ClassNumber`, `Clock`)
 takes the slot-level condition `NoAdjacentIdle` as a hypothesis. This module derives it.
 
 The premise used instead is the one in `Vacuum.ClockPostulates.schedule`: a cycle serializes
@@ -82,14 +83,6 @@ theorem schedule_selects_43_of_reconstructible {Δ : ℕ} (h : Reconstructible 3
     (hc : Δ ∈ discriminantCandidates) : Δ = 43 := by
   obtain ⟨e, a, he, ha, hg⟩ := slot_schedule_of_reconstructible h
   exact schedule_selects_43 e he (finRotate Δ) a ha hg hc
-
-/-- `schedule_impedance_bounds` with the scheduling hypotheses derived from reconstruction. -/
-theorem schedule_impedance_bounds_of_reconstructible {Δ : ℕ} (h : Reconstructible 32 Δ)
-    (hc : Δ ∈ discriminantCandidates) :
-    (137.035999212381397211 : ℝ) < impedance { baseline with period := Δ } ∧
-    impedance { baseline with period := Δ } < (137.035999212381397213 : ℝ) := by
-  obtain ⟨e, a, he, ha, hg⟩ := slot_schedule_of_reconstructible h
-  exact schedule_impedance_bounds e he (finRotate Δ) a ha hg hc
 
 /-- `Clock.schedule_selects_43_of_clock` with the scheduling hypotheses derived. -/
 theorem schedule_selects_43_of_clock_reconstructible {Δ : ℕ} (D : ℤ) (hΔ : (Δ : ℤ) = -D)

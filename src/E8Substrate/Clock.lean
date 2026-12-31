@@ -1,6 +1,7 @@
 import Mathlib.Tactic
 import Mathlib.Data.ZMod.Basic
-import E8Substrate.MainResult
+import E8Substrate.Selection
+import E8Substrate.Impedance
 
 /-!
 # The clock: integral binary forms and the period `Δ = |D|`
@@ -335,18 +336,6 @@ theorem schedule_selects_43_of_clock {Δ : ℕ} (D : ℤ) (hΔ : (Δ : ℤ) = -D
   simp only [Fintype.card_fin, hactive] at h2
   have := (clock_unique_iff D (by omega) (by omega)).mp hU
   omega
-
-/-- End-to-end: an integral clock with unique geometry and the scheduling hypotheses give the
-certified enclosure of the geometric index. -/
-theorem schedule_impedance_bounds_of_clock {Δ : ℕ} (D : ℤ) (hΔ : (Δ : ℤ) = -D)
-    (hU : UniqueClock D) (encode : Fin 32 → Fin Δ) (hinj : Function.Injective encode)
-    (advance : Equiv.Perm (Fin Δ)) (active : Finset (Fin Δ))
-    (hactive : active.card = 32) (hgap : NoAdjacentIdle advance active) :
-    (137.035999212381397211 : ℝ) < impedance { baseline with period := Δ } ∧
-    impedance { baseline with period := Δ } < (137.035999212381397213 : ℝ) := by
-  have h := schedule_selects_43_of_clock D hΔ hU encode hinj advance active hactive hgap
-  subst h
-  exact geometricIndex_bounds
 
 /-- **43 is the least admissible period.** Serialization gives `Δ ≥ 32` (one distinct state per
 slot, Paper I causal aliasing, `serialization_bound`), and the clock must be unique

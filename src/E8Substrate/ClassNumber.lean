@@ -1,5 +1,6 @@
 import Classification
-import E8Substrate.MainResult
+import E8Substrate.Selection
+import E8Substrate.Impedance
 
 /-!
 Integration of the vendored class-number-one classification (`classification/`) with the
@@ -29,20 +30,6 @@ theorem schedule_selects_43_of_field {Δ : ℕ} (K : Type*) [Field K] [NumberFie
     (advance : Equiv.Perm (Fin Δ)) (active : Finset (Fin Δ))
     (hactive : active.card = 32) (hgap : NoAdjacentIdle advance active) : Δ = 43 :=
   schedule_selects_43 encode hinj advance active hactive hgap
-    (hΔ ▸ class_one_discr_mem K hK m hm hsq hc)
-
-/-- End-to-end conditional result with the period identified with the discriminant of an
-imaginary quadratic field of class number one. -/
-theorem schedule_impedance_bounds_of_field {Δ : ℕ} (K : Type*) [Field K] [NumberField K]
-    (hK : Module.finrank ℚ K = 2) (m : ℕ) (hm : Squarefree m)
-    (hsq : ∃ α : K, α ^ 2 = -(m : K)) (hc : NumberField.classNumber K = 1)
-    (hΔ : Δ = (NumberField.discr K).natAbs)
-    (encode : Fin 32 → Fin Δ) (hinj : Function.Injective encode)
-    (advance : Equiv.Perm (Fin Δ)) (active : Finset (Fin Δ))
-    (hactive : active.card = 32) (hgap : NoAdjacentIdle advance active) :
-    (137.035999212381397211 : ℝ) < impedance { baseline with period := Δ } ∧
-    impedance { baseline with period := Δ } < (137.035999212381397213 : ℝ) :=
-  schedule_impedance_bounds encode hinj advance active hactive hgap
     (hΔ ▸ class_one_discr_mem K hK m hm hsq hc)
 
 end E8Substrate

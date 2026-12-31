@@ -1,4 +1,5 @@
-import E8Substrate.MainResult
+import E8Substrate.Selection
+import E8Substrate.Impedance
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Logic.Function.Iterate
 
