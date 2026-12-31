@@ -1,10 +1,11 @@
 # E8Constants — open work
 
-- Derive the **Electric response calibration** receiver phase law. Identify the additive phase observable and prove attempts per crossing × radians per success = 1 (`receiver_matching_iff`).
+- Derive the **Electric response calibration** receiver phase law: that the asymptotic unwrapped interaction phase is `attempts * causalCoupling * kick` (the `hread` hypothesis of `DipoleMatching.receiver_matching_iff`). Given this, `DipoleMatching` proves that the matching holds exactly if `attempts * kick = 1`. That this product is one is open too.
 - Derive **Preparation and availability** and **Ledger price comparison** for the occupied tasks. The relevant exposure assumptions are in SCOPE.
 - Complete **Electroweak pole completion** and the integrated **Field limits and polarization** estimates.
 - Establish **Interface transport realization**, including stream renewal for retained displacement records and scalar reserve allocation. Complete **Wall transfer currency** and **Gravity handoff interpretation**.
-- For **Winding support and vacuum action**, certify both Wilson inertia counts, the history weights and the selected survival objective. For **Reference sampling and VEV**, derive series slots, fan, event population and the distinction between summed doublet and single-event calibration.
+- For **Winding support and vacuum action**, certify both Wilson inertia counts for `UnitTransferWitness`; `WindingWeights` and `ThetaBarSelection` have the weights and the choice of zero for them. That survival selects by this weighted sum of histories is open.
+- For **Reference sampling and VEV**, determine the sampled state population, why the slots are in series and not in parallel, and which comparison events enter the margin. Given slots in series, `VevImpedance` has the sum and the fan. `VevEvent` has the spatial share given an event, and `VevHandoff.calibration_units` tells the summed doublet from the single event.
 
 ## Charge response
 

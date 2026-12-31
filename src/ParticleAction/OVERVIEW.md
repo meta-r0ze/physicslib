@@ -174,6 +174,8 @@ no vertex or rate. `neutral_radiation_unbounded`: no finite complete final list.
 [ParticleConstants](../ParticleConstants/OVERVIEW.md) owns the Tier Ladder:
 held cones, the colour record, mass interfaces, partition coefficients and
 fermion rows. ParticleAction supplies its catalogue and label inputs.
+`TierLedger.tier_capacity_eq_massEvents` has a capacity of events in the units of
+`OccupancyCost.massEvents`, at the phase `coneCount / Δ` for each tick.
 
 ## Decays
 

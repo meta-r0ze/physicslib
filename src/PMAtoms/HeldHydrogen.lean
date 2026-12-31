@@ -26,7 +26,8 @@ theorem scattering {p g : ℝ} (hp : 0 < p) (hg : 0 < g) :
   obtain ⟨y,v,a,b,c,d,_⟩ := E8Transitions.PulledWave.wave hp (div_pos hg hp).ne'
   refine ⟨y,v,a,b,fun r hr => ⟨c r,?_⟩⟩
   convert d r hr using 1
-  field_simp <;> ring
+  field_simp
+  ring
 
 /-- Positive half-line with the reduced radial wave zero at both ends. -/
 def Bound (g k : ℝ) (y : ℝ → ℝ) : Prop :=

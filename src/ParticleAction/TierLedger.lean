@@ -167,12 +167,20 @@ theorem leading_three {shape : Shape} {capacity : Tier → ℝ} (h : TierLadder 
  · rw [(delta_counts .box).2.2.2,OccupancyCost.cost_oneEvent,mul_one] at hc
    simpa using hc
 
-/-- The F2 currency bridge from event-count Capacity to `OccupancyCost.massEvents` is not settled here.
-The existing massEvents definition alone selects no phase for the held cone. -/
+/-- The phase-per-tick form of the event-count capacity bridge. -/
 theorem tier_phase_bridge {shape : Shape} {capacity : Tier → ℝ} (h : TierLadder shape capacity)
  (tier : Tier) (phasePerTick : ℝ) :
  capacity tier=OccupancyCost.massEvents phasePerTick ↔
  (tierConeCount shape tier:ℝ)=(Delta:ℝ)*phasePerTick := by
  rw [h tier,OccupancyCost.cost_oneEvent,mul_one,OccupancyCost.massEvents_eq]
+
+/-- **From events to mass units.** For a tier whose capacity is its event count, the capacity is `massEvents` at the phase
+`coneCount / Δ` for each tick. This is a change of units. That the held cone turns by this phase is not said. -/
+theorem tier_capacity_eq_massEvents {shape : Shape} {capacity : Tier → ℝ}
+    (h : TierLadder shape capacity) (tier : Tier) :
+    capacity tier = OccupancyCost.massEvents ((tierConeCount shape tier : ℝ) / (Delta : ℝ)) := by
+  rw [tier_phase_bridge h tier]
+  have hD : (Delta : ℝ) ≠ 0 := by rw [Delta_eq]; norm_num
+  rw [mul_div_cancel₀ _ hD]
 
 end ParticleAction.TierLedger
