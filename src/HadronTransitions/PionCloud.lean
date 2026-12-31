@@ -8,7 +8,7 @@ import HadronSubstrate.SpinFlavor
 
 * **Bare.** `(5/3)⟨Σ_z⟩`: the spin–flavor count `5/3 = 4⟨G³³⟩` (`HadronSubstrate.AxialCount`, `x0 = 5/12`) times the single carrier's spin fraction on the `3³` cube, `⟨Σ_z⟩ = 0.826`
   (`E8Action.ConfinedCarrier`, `tools/confined_carrier.py`; `sigmaZ`). `1.377`.
-* **Cloud.** The pion couples to each carrier through its on-site spin, the axial current (`E8Action.ConfinedAxialCurrent`), with `1/(2f_π)`. The least state of the nucleon with its pions keeps the part `cloudKeeps`
+* **Cloud.** The pair that leaves is a turn of the hold of a quark, and a hop reads its slope by the spin, with one half (`E8Transitions.WallTurn.slope`, `half`). With the price of a slope this is `1/(2f_π)`. The least state of the nucleon with its pions keeps the part `cloudKeeps`
   of the bare charge. This is the whole cloud and not its first order (`tools/nucleon_cloud_exact.py`): up to four pions, `0.19` of them in the mean. More waves for a pion or more pions change `g_A` by less than `0.001`.
 * **Scale.** The cube spacing is fixed by the proton's charge radius, read as the dressed composite's charge radius about its centre of mass (core plus charged cloud): `r_ch(a) = 0.841` fm
   (`CompositeMasses.protonRadius_value`) gives `a = 0.701` fm.

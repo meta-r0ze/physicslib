@@ -8,6 +8,7 @@ import E8Transfer.SelectiveCarrierRouting
 import E8Transfer.WallTransfer
 import E8Transfer.WallHopPhase
 import E8Transfer.CertainTransferRate
+import E8Transfer.HeavyLink
 
 /-! E8Transfer: how information crosses between nodes of the E8 substrate. The three
 transfer modes are `PersistenceMechanics.InformationTransfer`; this library is their E8

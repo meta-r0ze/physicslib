@@ -152,9 +152,9 @@ operation word (SCOPE). The proton's `−1` is solved since: it was half of a do
 
 ## Borrowed terms to replace
 
-Names are fine. Here a borrowed term does work that PM or E8 has to do. Say each one as an operation of a held system, and then derive it or put it in SCOPE as a premise.
+Names are fine. Here a borrowed term did work that PM or E8 has to do. The operation that takes its place is named, and what is left of the borrowed one is in the last column.
 
-| Borrowed | Where | What it has to be in PM |
+| Borrowed | In its place | Left |
 | --- | --- | --- |
-| The colour magnetic price of a flip, one over both masses | `SpinFlip`, `MagneticShare`, `IsospinSteps` | Why a pair with spins alike costs more, and why a part that holds more pays less. The hop with its write sees the spin (`E8Transitions.SpinWrite`). The part of its bill that a quark spends on motion goes as one over its mass, so begin with `E8Transitions.HeldSpin` |
-| Coefficients of the strong expansion | `StrongDressing`, and the tau rows of `HadronTransitions.TauHadronic` that read it | The readers of a triangle at the length of the tau (`E8Action.Grouped`) |
+| The magnetic price of a flip, one over both masses | `E8Transitions.SpinShare`: a hop writes the spin with one over two times the hold (`writes`, `share`), so two records have the product (`pair`) | The size of the price, one line for each return. It is in SCOPE, Pair flip pricing |
+| Coefficients of the strong expansion | None yet | **Still published numbers**, in `StrongDressing` and the tau rows that read it |

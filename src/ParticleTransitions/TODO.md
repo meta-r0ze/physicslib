@@ -40,10 +40,9 @@ remainder (about `+0.009` in `Δr`) use the same machinery at one loop.
 
 ## Borrowed terms to replace
 
-Names are fine. Here a borrowed term does work that PM or E8 has to do. Say each one as an operation of a held system, and then derive it or put it in SCOPE as a premise.
+Names are fine. Here a borrowed term did work that PM or E8 has to do. The operation that takes its place is named, and what is left of the borrowed one is in the last column.
 
-| Borrowed | Where | What it has to be in PM |
+| Borrowed | In its place | Left |
 | --- | --- | --- |
-| Loop coefficients of the muon and tau widths | `MuonDecay`, `TauLeptonic`, `DaughterCorrection` | What the light takes along when a label changes, first with one wave of light (`HadronTransitions.NeutronLight` has the outer part) |
-| Exchange of a W between two currents | `WExchangeRate`, `TopWidth` | One read of a label at one wall by a link that costs much, so that it is over in a short time (`E8Transfer.NodeElimination`) |
-| The flux `1/(2m)` of a rate | `MuonRate`, `ElectronMeasure` | The number of ticks that a held record has for each unit of time (`E8Transitions.HowFast` has a rate from a pulse alone) |
+| Loop coefficients of the muon and tau widths | The outer light by waves is in HadronTransitions `NeutronLight` | **All of the numbers are still published ones** (`MuonDecay`, `TauLeptonic`, `DaughterCorrection`). First do one wave of light for the muon, given off and taken back, on the links |
+| Exchange of a W | `E8Transfer.HeavyLink`: a link that costs far more than what goes through it, in both orders (`both_orders`), and one contact if nothing is given (`contact`) | That the link swings as one record |

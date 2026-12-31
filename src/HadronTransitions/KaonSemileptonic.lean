@@ -10,7 +10,7 @@ import Mathlib.Tactic
 The semileptonic kaon modes are not blocked by a bound-state wavefunction at
 leading order. With the vector form factor at zero momentum transfer set to its
 flavor-symmetric value `f₊(0) = 1` (the corrections start at second order in the
-`s`–`u` mass difference, Ademollo–Gatto) and `m_ℓ → 0`, the width is
+`s`–`u` mass difference, `OnePlace.second_order`) and `m_ℓ → 0`, the width is
 
 ```
 Γ(K⁺ → π⁰ ℓ⁺ ν) = G_F² |V_us|² m_K⁵ · ½ · (phase(z)/4) / (192π³),

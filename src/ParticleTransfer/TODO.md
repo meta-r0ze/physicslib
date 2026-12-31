@@ -76,8 +76,8 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 
 ## Borrowed terms to replace
 
-Names are fine. Here a borrowed term does work that PM or E8 has to do. Say each one as an operation of a held system, and then derive it or put it in SCOPE as a premise.
+Names are fine. Here a borrowed term did work that PM or E8 has to do. The operation that takes its place is named, and what is left of the borrowed one is in the last column.
 
-| Borrowed | Where | What it has to be in PM |
+| Borrowed | In its place | Left |
 | --- | --- | --- |
-| Conductance of a lead with ten channels (Landauer) | `LeptonRoutes`, `PMNSGeometry` | The chance of a handoff through ten slots that no reader tells apart. Whether this is `π/10` has to follow from the pulse |
+| Conductance of a lead with ten channels | `E8Transitions.OneWay.through`, `one_for_a_tick`: one way hands on one record for a tick at most. The share of a way was already from two streams (`ParticleSubstrate.HandoffAdmittance.through_eq_conductance`) | The number `π` for the whole jump. `OneWay.half_turn` has a window of `π` as half a record. So say why the angle reads the phase of the window and not the count |

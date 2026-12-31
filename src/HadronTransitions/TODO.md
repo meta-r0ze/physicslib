@@ -109,12 +109,12 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 ## Borrowed terms to replace
 
-Names are fine. Here a borrowed term does work that PM or E8 has to do. Say each one as an operation of a held system, and then derive it or put it in SCOPE as a premise.
+Names are fine. Here a borrowed term did work that PM or E8 has to do. The operation that takes its place is named, and what is left of the borrowed one is in the last column.
 
-| Borrowed | Where | What it has to be in PM |
+| Borrowed | In its place | Left |
 | --- | --- | --- |
-| Conservation of the axial current: a pion couples with one over the decay constant | `PionCloud`; it feeds the scored `g_A` and the life of the neutron | What a quark reads and writes when a pair with no colour leaves it. It reads one wall, as the change of a label does, so both read the hold (`E8Transitions.HeldSpin`) |
-| Decay constants | `PionWidth` (`1890`), `KaonWidth` (`1593`) | The chance that both parts of a pair are at one place, where one can read the other. The total of a pair gives this, as `HadronAction.PriceOut` does for three |
-| The loop of a triangle for π⁰ to light (anomaly) | `NeutralPionWidth` | A pair that is held and ends as two waves of light (`E8Transitions.SilentPair`, read the other way) |
-| Form factor of the kaon, set to one | `KaonSemileptonic` | The chance that the rest of the whole is the same held record after one label has changed |
-| Inner and outer radiative corrections | `NeutronContinuum.deltaRV`, `ChargedCurrentRate`, `ShortDistanceRunning` | What light takes along when a label changes, by waves short and long (`NeutronLight`) |
+| A pion couples to the axial current with one over two decay constants | `E8Transitions.WallTurn`: the pair is a turn of the hold of a quark. A hop reads its slope by the spin (`slope`), and with one half (`half`) | That the pair is such a turn. The price of a slope is the decay constant |
+| Decay constants | `OnePlace.at_rest`: the chance that both parts are at one place | That the counts `1890` and `1593` are this chance. Take the pair from the total, as `HadronAction.PriceOut` does for three |
+| The loop of a triangle for π⁰ to light | `PairToLight.width_is`: filled waves that go from one wall to the other, by count (`E8Transitions.OneWay.flow`). The same width, number for number | That the pair is a turn of the hold |
+| Form factor of the kaon, set to one | `OnePlace.second_order`: what the rest of the whole has in common before and after. It is one but for a second order | The size of the second order, for an s and a u |
+| Inner and outer corrections by light | The outer part for one electron by waves (`NeutronLight`) | **Still published numbers**: `NeutronContinuum.deltaRV`, `ChargedCurrentRate.deltaPi`, `deltaK` |

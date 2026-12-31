@@ -60,6 +60,7 @@ import E8Constants.ScalarNormalization
 import E8Constants.RunningResponseLink
 import E8Constants.LatticeOrbital
 import E8Constants.RunningDerived
+import E8Constants.ReadersRun
 import E8Constants.WeakSpectrumLinks
 import E8Constants.VevEntry
 import E8Constants.SectorObligations

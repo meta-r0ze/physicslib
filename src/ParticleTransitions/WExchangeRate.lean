@@ -13,6 +13,8 @@ zero-momentum-transfer limit of W exchange with the charged-current vertex `(g/â
 * `WeakVertex.basis_exists`: the orthonormal kernel bases that the amplitude theorem assumes exist for every
   momentum (`WeakVertex.basis_exists`).
 
+The exchange itself is a link that costs far more than what goes through it (`E8Transfer.HeavyLink`).
+
 Still inputs: on-shell external states and their identification with substrate carriers, and
 the decay probability rule and phase-space measure.
 -/

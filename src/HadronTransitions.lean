@@ -25,6 +25,8 @@ import HadronTransitions.OpenChannel
 import HadronTransitions.Particle
 import HadronTransitions.ParticleChannels
 import HadronTransitions.PionCloud
+import HadronTransitions.OnePlace
+import HadronTransitions.PairToLight
 import HadronTransitions.PionTransition
 import HadronTransitions.PionWidth
 import HadronTransitions.ShortDistanceRunning

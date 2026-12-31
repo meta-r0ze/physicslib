@@ -20,8 +20,8 @@ With `fπ` in the `130 MeV` convention, the identical-photon factor is `32`.
 `SubstrateLedger.colour_axes_exist`) and `Q_u`, `Q_d` are Paper V's protocol charges
 (`Quark.charge_eq_protocol`), so `A = 3 · (4/9 − 1/9) = 1` is computed from the substrate
 content (`anomalyCoefficient_eq_one`), and the width above is the `A = 1` case
-(`neutralPionWidthE8_anomaly`). The remaining `1/(32π³)` is the standard triangle-loop and
-two-photon normalization; that loop factor is the one model input left in this formula.
+(`neutralPionWidthE8_anomaly`). The remaining `1/(32π³)` is a count of filled waves
+that go from one wall to the other, and the room of two waves of light (`PairToLight.width_is`).
 -/
 
 noncomputable section

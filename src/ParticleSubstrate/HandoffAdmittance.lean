@@ -16,7 +16,7 @@ left: the probability of the handoff event that carries a signal across one laye
 PM's `α` is an admittance: `α = 1/Z_geo`, the inverse of the node's impedance
 (`E8Substrate.causalCoupling`). `ProtocolToll` treats channels as Ohmic: admittances of parallel
 channels add (`parallel_current`), and a unit admittance is one open channel
-(`protocol_from_unit_channels`). Landauer's reading of a channel is the same: its dimensionless
+(`protocol_from_unit_channels`). The share of a one-way wave is the same (`E8Transitions.OneWay`; Landauer's reading): its dimensionless
 conductance is its transmission probability, `G/G₀ = Σ Tᵢ`.
 
 **Transmission is admittance.** The probability that a layer passes the signal on is a linear

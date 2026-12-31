@@ -35,6 +35,9 @@ import E8Transitions.Readers
 import E8Transitions.ChannelReaders
 import E8Transitions.HeldSpin
 import E8Transitions.FilledHold
+import E8Transitions.WallTurn
+import E8Transitions.SpinShare
+import E8Transitions.OneWay
 import E8Transitions.SilentReturn
 import E8Transitions.OpenRoom
 import E8Transitions.LinkLadder

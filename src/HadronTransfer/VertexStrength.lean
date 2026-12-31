@@ -16,12 +16,12 @@ The system is one transfer: a pair with no colour leaves one nucleon and goes in
 | Protocol | How spin and label go together: the nine parts of three quarks are `5/3` of those of one | `PionSpin.nine` |
 | Toll | The strength of one step | `strength` |
 
-* `strength`: **the step has no number of its own.** The pion takes hold of the axial current of a quark, as in the cloud of `HadronTransitions.PionCloud`. So the strength for a nucleon is `g_A` over the decay constant of the pion.
+* `strength`: **the step has no number of its own.** The pair is a turn of the hold of a quark, and its slope is read by the spin (`E8Transitions.WallTurn`), as in the cloud of `HadronTransitions.PionCloud`. So the strength for a nucleon is `g_A` over the decay constant of the pion.
 * `strength_is`: with the values of E8 its square over `4π` is between `0.0768` and `0.0771`.
 
 So the transfer waits on the same number as the decay of the neutron (`HadronTransitions.NeutronPillars`): `g_A`.
 
-**Premises.** The pion takes hold of the axial current, and the strength is read at a pion of no momentum. The unit is the mass of the charged pion.
+**Premises.** The pair is a turn of the hold, and the strength is read at a pion of no momentum. The unit is the mass of the charged pion.
 -/
 
 noncomputable section

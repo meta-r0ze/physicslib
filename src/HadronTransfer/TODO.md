@@ -15,8 +15,8 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 
 ## Borrowed terms to replace
 
-Names are fine. Here a borrowed term does work that PM or E8 has to do. Say each one as an operation of a held system, and then derive it or put it in SCOPE as a premise.
+Names are fine. Here a borrowed term did work that PM or E8 has to do. The operation that takes its place is named, and what is left of the borrowed one is in the last column.
 
-| Borrowed | Where | What it has to be in PM |
+| Borrowed | In its place | Left |
 | --- | --- | --- |
-| The coupling of a pion to a nucleon | `VertexStrength` | The same one act as in the cloud of `HadronTransitions.PionCloud`. See the table there |
+| The coupling of a pion to a nucleon | The slope of the hold, read by the spin (`E8Transitions.WallTurn`). The same act as in the pion cloud | As in the table of HadronTransitions |
