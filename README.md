@@ -16,7 +16,7 @@ The Lean proofs are as follows, each building on what comes before it. When some
  * [Persistence Mechanics](src/PersistenceMechanics): survival/hazard, selection, etc
 
 ### PM applied to the Vacuum to get E8
- * [E8 Substrate](src/E8Substrate): PM's Six pillars on the vacuum giving the E8 lattice with its split on D4, clock 43, invariants, etc. Note: D10 does not persist by itself.
+ * [E8 Substrate](src/E8Substrate): PM's Six pillars on the vacuum giving the E8 lattice with its split on D4 and constrained attributes (Δ=43,ν=16,σ=5,χ=2,D=4). Note: D10 does not persist by itself.
  * [E8 Action](src/E8Action): PM's OperatorAction on the substrate resulting in both the Lagrangian and General Relativity and gauge/scalar transport.
  * [E8 Constants](src/E8Constants): PM's substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
  * [E8 Transitions](src/E8Transitions): How one node becomes two: how it forms, divides, binds or decays.
@@ -59,7 +59,7 @@ I also have these three draft papers which provide a narrative walkthrough of th
 
 Beyond the fact that applying PM recursively resulted in the same shape of physics, the Lean proofs generate values that can be compared against the Standard Model, known physics equations, and experimental constants. This can be seen via tools/e8p (aka E8-Persistence), which can output all or any specific Lean values alongside the matching experimental reference.
 
-A copy of the current output can be viewed here: [tools/e8p/e8p_output.txt](tools/e8p/e8p_output.txt)
+A copy of the current output can be viewed here: [tools/e8p/e8p_output.txt](tools/e8p/e8p_output.txt).  This includes the formulas for each value and the lean files with the derivations to back it up.
 
 Every value has a Lean proof chain that can also be outputted:
 
