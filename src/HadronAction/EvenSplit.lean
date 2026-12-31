@@ -22,7 +22,8 @@ The join `J` is `W/E`, the part of the bill of a quark that is hold (`E8Transiti
 
 **So what a line is read by decides, and not its strength.** If it is hold, `J` is `0.7` to `0.8` with nothing put in. If it is a price for a place, `J` is far too small.
 
-**What is not known.** In the total of E8 a hop writes on its link alike for both walls, so a line reads places (`E8Action.LinkWorld`). And in the bill of `WideJoin` a line has a price and no weight: a quark drags it along for nothing. What a line adds to the hold of the quark at its end is open. `even` is given the first premise, and it does not choose it.
+**A line is no hold by itself** (`E8Action.LineWeight.no_join`): it does not tell the walls apart. So the first premise of `even` is not met by a bare line. All hold comes from filled waves that are turned.
+**And it is no price for a place alone.** Across, it weighs what it costs (`E8Action.LineWeight.weight`), so the two ends feel each other's motion. By hand, with this put in to first order (`nucleon_wide.py` with `line`, `C = 1/6`), `J` goes from `0.25` to `0.41`, and the gap to the Δ times the size from `0` to `1.7`. `0.715` and `1.4` are asked for. No strength is in this. A quark is fast, so first order is not enough.
 -/
 
 noncomputable section

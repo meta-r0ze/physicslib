@@ -12,7 +12,10 @@ With Q there is a pull -Q/l between places. With "write" the hops write with the
 "late" has the time that the write needs to get there, "at_once" has not. The two are not the same, and the truth is not known to be either.
 Q is taken up in steps, so that the state is the one that goes on from Q = 0.
 
-    python3 tools/nucleon_wide.py [own hold of a quark] [Q] [cut of Q, 10] [write: none, at_once, late]
+With "line" there is no Q. The line has its weight across (src/E8Action/Link/LineWeight.lean): its two ends feel each other's motion, with the part C of its
+price, and C is given in the place of Q. To first order in the speeds C = 1/6. A quark is fast, so this is no small number of the model.
+
+    python3 tools/nucleon_wide.py [own hold of a quark] [Q] [cut of Q, 10] [write: none, at_once, late, line]
 """
 import sys
 import numpy as np
@@ -40,12 +43,12 @@ def vacuum(N, m, Q, cut, write, f=None):
     return p, f, (pp * c + m * s)[:, 0] + (W * (s * S * I0 + c * C * I1 - still)).sum(1), knots
 
 
-def quark(p, f, e, knots, Q, pairs, N=130, top=6.5, M=900):
+def quark(p, f, e, knots, Q, pairs, N=130, top=6.5, M=900, C=0):
     """pairs: the sum of the products of two spins, -3 for the nucleon, 3 for the Delta, 0 with no write."""
     dp = top / N; q = (np.arange(N) + .5) * dp; f = CubicSpline(knots, np.concatenate([[np.pi / 2], f, [0]]))(q / (q + L)); e = CubicSpline(p, e)(np.maximum(q, p[0]))
     s = np.sin(f); R = np.pi / dp; r = (np.arange(M) + .5) * R / M; X = np.outer(r, q); j0 = np.sin(X) / X; j1 = np.where(X < 1e-2, X / 3, (j0 - np.cos(X)) / X)
     w = np.sqrt(2 / np.pi * dp * R / M) * r[:, None]; up = w * j0 * q * np.sqrt((1 + s) / 2); low = w * j1 * q * np.sqrt((1 - s) / 2)
-    hi, lo = np.maximum.outer(r, r), np.minimum.outer(r, r); line = hi + lo**2 / (3 * hi) - Q / hi; mag = lo / hi**2; c = Q * pairs / 6
+    hi, lo = np.maximum.outer(r, r), np.minimum.outer(r, r); line = hi + lo**2 / (3 * hi) - Q / hi; mag = 2 * (lo - lo**3 / (5 * hi**2)) if C else lo / hi**2; c = (C or Q) * pairs / 6
     y = q * np.exp(-q * q); y /= np.linalg.norm(y)
     for _ in range(3000):
         G, F = up @ y, low @ y; v = line @ (G * G + F * F); x = (up.T * (mag @ (2 * G * F))) @ low
@@ -60,6 +63,12 @@ if __name__ == "__main__":
     A = sys.argv[1:] + ["0", "0", "10", "none"][len(sys.argv) - 1:]; m, Q, cut = map(float, A[:3]); write = A[3]
     for N in (100, 140):
         f = None
+        if write == "line":  # the filled waves see the price 1 + 2 C, and all momenta go with its root
+            p, f, e, knots = vacuum(N, m, 0, cut, "none"); k = (1 + 2 * Q)**.5; g = CubicSpline(knots, np.concatenate([[np.pi / 2], f, [0]]))
+            v = p, g(p / k / (p / k + L)), k * CubicSpline(p, e)(np.clip(p / k, p[0], p[-1])), knots
+            a, J, Jin, size = quark(*v, 0, -3, top=8, C=Q); gap = 3 * (quark(*v, 0, 3, top=8, C=Q)[0] - a)
+            print(f"grid {N}: J {J:.3f} size {size:.3f}; middle taken out: J {Jin:.3f} g_A {5/9*(1+2*Jin):.3f}; gap to the Delta {gap:.3f}, times the size {gap*size:.3f}", flush=True)
+            continue
         for q in np.linspace(0, Q, 1 + int(np.ceil(abs(Q) / .1))) if write != "none" else [Q]: v = vacuum(N, m, q, cut, write, f); f = v[1]
         a, J, Jin, size = quark(*v, Q, -3 if write != "none" else 0); gap = 3 * (quark(*v, Q, 3)[0] - a) if write != "none" else 0
         print(f"grid {N}: J {J:.3f} size {size:.3f} g_A with no pairs {5/9*(1+2*J):.3f}; middle taken out: J {Jin:.3f} g_A {5/9*(1+2*Jin):.3f}; gap to the Delta {gap:.3f}, times the size {gap*size:.3f}", flush=True)

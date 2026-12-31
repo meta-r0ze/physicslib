@@ -22,8 +22,8 @@ Single import for the hadron decay values that `PMAtoms` and `e8p` use. Masses a
 * Lifetimes, all on one charged-current normalization (`ChargedCurrentRate`):
   `neutronLifetimeContinuumCompleteSeconds` (the canonical E8 neutron: continuum route with the
   full Fermi factor and electron outer radiative correction, `852.7–853.1 s`);
-  `neutronLifetimeContinuumSeconds` (no Coulomb, `910.95–911.24 s`) and
-  `neutronLifetimeContinuumCoulombSeconds` (leading Coulomb only, `881.41–881.68 s`) are
+  `neutronLifetimeContinuumSeconds` (no Coulomb, `895.0–895.4 s`) and
+  `neutronLifetimeContinuumCoulombSeconds` (leading Coulomb only, `865.9–866.4 s`) are
   labelled intermediates; `pionMuLifetimeSeconds`, `kaonMuLifetimeSeconds` and
   `kaonPionRatioRadiative`, `neutralPionFiniteLifetimeSeconds`, with bounds;
   `kaonPionWidthRatio` (tree ratio).

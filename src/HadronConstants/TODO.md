@@ -79,7 +79,7 @@ Each of these is given the cited readings and the premises in SCOPE that its mod
 No `J` can do this, for `J` is one factor in front of all. So the count of B is not exact in a whole that has a price for a flip. Σ⁻ → n is the test for this: a small count, and with the `k` of the neutron it is off by `5` errors.
 
 **Order.**
-1. **What does a line weigh? (upstream, first.)** Take one line of links with a quark at its end that moves. Is what the line costs also its inertia, and does the quark have it as hold? This is a question for the link system ([E8Action](../E8Action/TODO.md)), and it asks for no nucleon.
+1. **The line (upstream, first).** It is a system of its own (`E8Action.LineWeight`). Across, it weighs what it costs, and it is no hold by itself. With its weight in the bill, to first order and with no new number, the gap to the Δ comes out at the right size (`1.7` for `1.4`, times the size) and `J` goes from `0.25` to `0.41`. What is missing is what a line does to the filled waves beside it ([E8Action](../E8Action/TODO.md)). Then do the bill for fast quarks and not to first order.
 2. **Relations that ask for no strength.** The labels that a nucleon gives and takes at one wall close on themselves, so the sum over all wholes that it can go to is fixed. For three quarks at rest it is `(5/3)² − 16/9 = 1`: the nucleon less the Δ. Prove this for the whole with its pairs.
 3. **The five decays above in one table**, with the count, the join and the pairs of each. One `J` and one price of a flip then have five numbers to meet, and not one.
 4. All links by number, on a large lattice. This is a heavy computation and is not done here.

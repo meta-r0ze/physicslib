@@ -15,7 +15,7 @@ import HadronTransitions.NeutronContinuum
 
 **The law** (`decays_by`). Start with the neutron. For the coupling `f` and the time `τ/f²`, the part that is left goes to `exp(−2π F τ)` as `f` goes to zero. `F` is the sum over the products with the bill of the neutron (`dense`, `at_bill`): the phase integral. It holds for the free electron (`neutron_decays`) and for the pulled one (`pulled_decays`). So the exponential law and the phase integral both come from one pulse that loses nothing. `neutron_goes`: at the end nothing is left.
 
-**The pull.** The way out is at the proton, so a wave that is higher there gives a faster way out. `E8Transitions.PulledWave.wave` proves how much: `2πη/(1 − exp(−2πη))`, with `η = α w/p`. **This is the Fermi factor of `NeutronContinuum`, and it is no supplied number any more.** The neutron lives less than `881.68 s` with it (`pulled_seconds`), and `911 s` without.
+**The pull.** The way out is at the proton, so a wave that is higher there gives a faster way out. `E8Transitions.PulledWave.wave` proves how much: `2πη/(1 − exp(−2πη))`, with `η = α w/p`. **This is the Fermi factor of `NeutronContinuum`, and it is no supplied number any more.** The neutron lives less than `866.4 s` with it (`pulled_seconds`), and `895 s` without.
 
 **The same rate** (`same_rate`). With the square of the coupling `f² = G_F² q²|V_ud|² (1 + Δ_R^V)(1 + 3 g_A²) · 16π²/(2π)⁶` this is the rate of `NeutronContinuum`. `16π²` are the two angles, and `(2π)⁶` is the count of two momenta. **So `2π³` in that formula is no input any more**: it is `(2π)⁶/(2π · 16π²)`.
 
@@ -306,8 +306,8 @@ theorem pulled_more : neutronPhaseSpace + Real.pi * E8Constants.Values.alpha * n
     _ ≤ _ := k
     _ = _ := by simp only [free]; ring
 
-/-- **With the pull the neutron lives less than `881.68` seconds.** Without it `NeutronContinuum` has `911`. The light that goes off is not in this. -/
-theorem pulled_seconds : neutronContinuumSeconds (pulledFactor neutronCutoffExact) < 881.68 := by
+/-- **With the pull the neutron lives less than `866.4` seconds.** Without it `NeutronContinuum` has `895`. The light that goes off is not in this. -/
+theorem pulled_seconds : neutronContinuumSeconds (pulledFactor neutronCutoffExact) < 866.4 := by
   refine lt_of_le_of_lt ?_ neutronLifetimeContinuumCoulombSeconds_bounds.2
   have a0 := alpha_low
   have pi := Real.pi_pos

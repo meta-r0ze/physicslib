@@ -16,6 +16,8 @@ This module is the place to see if the link system is done. The system is that o
 
 **Capacity is not a premise of its own.** The budget is `w + 2B`, and this is what the kept bill leaves.
 
+**This is a link, and not a line.** A line of many links with a charge at each end is a system of its own, with its own weight (`LineWeight`). Do not use the price of a link as the whole bill of a line whose ends move.
+
 **This is one of three systems.** A link has a room, a record and an interface, as a nucleon has. This table is the record. The room is the reading of the triangles (`E8Transitions.Readers`), and the interface is the hop that writes (`LinkWorld`, `E8Transitions.RootHop`). `PriceFromReading` has the three side by side.
 
 **What is asked of the link system beyond this module:**

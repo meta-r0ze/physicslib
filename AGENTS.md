@@ -128,7 +128,7 @@ Only where to start. The full list of modules is in the OVERVIEW of each library
 | Six pillars, persistence, selection. No substrate | PersistenceMechanics | `PillarNecessity`, `UnitaryPillars`, `HeldRecord` (the test of a held record), `FloorSelection`, `DecayChannel` |
 | E8 numbers (`D`, `Delta`, `sigma`, `chi`, `nu`), `alpha`, SI units | E8Substrate | `E8Values`, `Impedance` (`causalCoupling`), `SIUnits` |
 | Lattice gauge action, execution of records, mass gap | E8Action | `LatticeGibbs`, `Execution/`, `OnePulse`, `ForwardStep`, `MassGap/` |
-| Links and light on them, their price and readers | E8Action, `Link/` | `PriceFromReading` (its three systems), `LinkPillars`, `LinkWorld`, `CoupledStep`, `ColourFall` |
+| Links and light on them, their price and readers | E8Action, `Link/` | `PriceFromReading` (a link), `LineWeight` (a line), `LinkPillars`, `LinkWorld`, `CoupledStep`, `ColourFall` |
 | The sign of an exchange | E8Action, `Statistics/` | `OwnHops`, `CarrierStatistics` |
 | Couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |
 | What a node is, and what divides, binds, moves or ends | E8Transitions | its OVERVIEW, "The chain". `ClockStep`, `RootHop`, `SilentLight`, `HeldSpin`, `OpenOrClosed`, `HowFast` |

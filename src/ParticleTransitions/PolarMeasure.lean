@@ -94,7 +94,7 @@ Neutron decay shows all three rules (`tools/beta_channel_modes.py`).
    space as the muon (`ParticleTransitions.MuonRate`, `PolarMeasure`). All inputs are E8
    values. The canonical scored route (`HadronTransitions.NeutronContinuum.neutronLifetimeContinuumCompleteSeconds_bounds`)
    gives `852.7–853.1 s` with the full Fermi factor and the electron's outer radiative correction;
-   the no-Coulomb (`910.95–911.24 s`) and leading-Coulomb-only (`881.41–881.68 s`) values are
+   the no-Coulomb (`895.0–895.4 s`) and leading-Coulomb-only (`865.9–866.4 s`) values are
    labelled intermediates. Experimental comparisons are in e8p.
 4. The small cube was `0.6%` from the continuum value without Coulomb. That was a coincidence of
    the neutron's energy, not a law.

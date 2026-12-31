@@ -37,6 +37,8 @@ The digits do not change with the grid. **The measured `g_A` asks for `0.715`.**
 * **The test fails.** Where `J` is right, the gap is three to seven times too small. More strength does not mend it, for the whole gets smaller too.
 * The strength is not that of the readers. `2.13` sets give `Q = 0.1`, and one to two and a half are asked for. And `J` rises steeply there, so it is no sharp number.
 
+**A line has no weight here**, and this is wrong for ends that move (`E8Action.LineWeight`). So the numbers above are for a bill that lacks a part.
+
 **Limits.** The filled waves are at rest and do not answer the quark. On long links they answer by one part in a thousand (`VacuumRoom`). The line is straight and follows at once. The write is taken to second order in each reading, and `Q` is one number for all distances.
 -/
 
