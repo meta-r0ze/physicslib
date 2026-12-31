@@ -34,6 +34,7 @@
   * That the bill of small ripples holds at each scale by the count `N b³`.
   * That the depth is passed on with none lost is a premise. Derive it from the hops.
   * A finite top on the cost at an address closes the list of the ways to grow (`PMCosmology.WaysToGrow.with_top`). The cells of the native machine have it, and links do not yet.
+- **At what length is the coupling of colour two?** `GaugePriceScale.coupling_once` has `g² = 2` for one triangle of links, and no length in units of a record goes with it. With a coupling of this size at a link, the links hold three quarks within about one link (by number, `tools/three_quarks.py`). A proton of many links asks for a smaller coupling at a link. Derive the step of all links over one step of light, with the triangles next to them and the law of Gauss. Read from it the speed of light, the price of a link, and how both change with the length.
 - Gravity: `CountedEvents` reduces equal shares and free relabelling to **Events are counted, not named** (SCOPE). Derive its three readings from the lattice: volume counts events (this asks that a load stretches a cell along the radius only, `E8Transitions.LoadedSite.bend_by_tie`), a volume-keeping shift is a permutation of sites, and that the rule at a site is linear in second differences (`FreeFall` then gives the strong field). Then check the ripple cost on the D4 stencil, and relate `ρ` to the load's mass and to `Depth.gravity`.
 
 ## QED matching

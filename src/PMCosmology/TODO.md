@@ -1,6 +1,6 @@
 # PMCosmology — open work
 
-Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises). Items 4 to 6 are parked.
+Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises). Items 4 to 7 are parked.
 
 1. **Dark to ordinary matter.** The ratio is a count and nothing in the repo is a dark record. Each record uses capacity, so each pulls (`E8Action.CapacityMetric`). No step of E8, and no sum of steps, is unseen by both light and matter (`ParticleAction.DarkStep.seen`, `only_nothing`). The quiet node, which light does not see, turns quarks into leptons if each reflection is allowed (`quiet_changes`), and has no event with matter if a meeting is blind to the local frames (`ParticleAction.ChargeMeeting.quiet_passes`). But it never moves, so it cannot go with a sky (`E8Transitions.QuietNode.no_sky`), and it is not the dark matter of galaxies. Find a record that hops with the spacetime ticks, has mass, and has no charge and no colour. Then show how much of it there is.
    Then show what the 248 directions and the 48 active labels weigh when the substrate
@@ -22,5 +22,6 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 6. **Does a full vacuum have a bill?** On fixed places the only steady push goes as the fourth power of a mass
    (`EvenSky.steady_iff`), and the full lower waves have such a term, next to far larger ones
    (`tools/vacuum_bill.py`). Do not use the sky to choose, and do not match a mass.
+7. **Does the plane of old light turn?** Light alone gives no turn (`E8Transitions.NoTwist.both_hands`). A turn needs a handed phase of the mass of a charge that changes on the way, and gives `α θ/(2π)` for one charge and the phase `θ`. Is there an operation of E8 that changes this phase by a half turn, once and everywhere? If there is none, the turn is zero. The sky has `0.28 ± 0.06` degrees by one count, and the angle of the detectors is in question. Do not use it to choose. A half turn for one charge would be `0.21`.
 
-Items 4 to 6 are parked until the libraries of PM on E8 are done.
+Items 4 to 7 are parked until the libraries of PM on E8 are done.

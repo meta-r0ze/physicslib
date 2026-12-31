@@ -29,6 +29,8 @@ import E8Transitions.SilentLight
 import E8Transitions.RootHop
 import E8Transitions.SilentPair
 import E8Transitions.SpinWrite
+import E8Transitions.NoTwist
+import E8Transitions.Pace
 import E8Transitions.SilentReturn
 import E8Transitions.OpenRoom
 import E8Transitions.LinkLadder

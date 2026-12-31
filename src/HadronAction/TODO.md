@@ -7,12 +7,30 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 Built: nucleon, π⁰, π⁺, K⁺, K⁰ (executions, induced wholes, persistence, six pillars, derived
 bindings for π and K, refresh inventories). See OVERVIEW.
 
-## The total of a nucleon (first)
+## Two accounts of a nucleon
 
-The operations of a nucleon are terms of one total and no visits (`SpinRate`). The terms are the walls of each quark, the hop with its write on a link, the price of a link with colour, the exchange of colours, and the exchange of spins with the price `k` of a flip. The zero of the total and the strength of the colour exchange at one place say nothing (`CommonRate`). Three strengths are left: the hop, the link and `k`.
+This library has two accounts, and no theorem joins them.
 
-1. **How many links does light go over in a tick, in a nucleon (first)?** Two parts of the repo do not agree. The total of the nucleon takes one (`t = 1/(4√2)` for a tick). The carrier cube with the size `4ħ/(m_p c)` asks for more than ten (`HadronTransitions.CubeScales.links_in_tick`, by number `14.4`). The number is `ρ` (`ParticleSubstrate.HopsPerUpdate`), and it is not derived. Say if the hop of the total and the spacing of the cube are one thing. Say also if a triangle is read once for each tick or for each hop: this decides if the price of a link grows with `ρ` or with its square.
-2. **Is the row of the Δ a rate of this total, or a bill of room?** The hop with its write does see the spin, with the right signs (`E8Transitions.SpinWrite`). At one hop in a tick it can not give `9/2` lines (`SpinRoom.too_small`), and by number it gives `10⁻⁴` for a tick (`tools/spin_contact.py`). A pace alone does not mend this (`SpinRoom.no_pace`). Work this out after item 1. The rows with three lines for a flip rest on a premise that has no reason now (SCOPE, "Pair flip pricing"). Their values stay.
+* **The book.** Lines, visits, returns and the cone for a refresh (`NucleonInterface`, `NucleonInventory`, `HadronForm`, the pions and the kaons). The rows of HadronConstants read this one.
+* **The total.** The terms of one pulse and their strengths (`HeldNucleon` to `SpinRoom`). No row reads it.
+
+| Pillar | In the book, at rest | In the total |
+| --- | --- | --- |
+| Protocol | Closed (`coverBinding_coherent`) | The singlet is held if colours are exchanged (`HeldNucleon.needs_exchange`). The strengths are open |
+| Map | Closed for one record at rest. Tolerance and the source of errors are open | Which quark is where, and who reads it, is open |
+| Margin | The place is safe (`slot_pillars`). The surface and its neighbours are open | Links hold the quarks together (`Orbit.separated`). The size is open |
+| Capacity | Closed given the price of `43` for a tick. Whose work it is, is open | The cone selects no term (`CommonRate`). Open |
+| Toll | One tick at least. The prices of the returns are open | Open |
+| Governor | Closed at rest (gain one) | Kept by the pulse. A nucleon that moves is open |
+
+**Work the total one pillar at a time**, in this order: Protocol without spin (colour and links alone), Margin (the size), Map, Capacity, Toll, Governor. Spin comes after the size.
+
+## The total of a nucleon
+
+The operations of a nucleon are terms of one total and no visits (`SpinRate`). The terms are the walls of each quark, the hop with its write on a link, the price of a link with colour, the triangles of the links, the exchange of colours, and what sees the spins. `tools/three_quarks.py` leaves out the triangles. The zero of the total and the strength of the colour exchange at one place say nothing (`CommonRate`).
+
+1. **Waits on the scale of a link.** The total takes one link for a tick. This number is the mass of the electron in links, and nothing fixes it ([E8Transitions](../E8Transitions/TODO.md), "What is the mass of the electron in units of the links"). Until then ask only for numbers in which it drops out, as the gap times the size (`SpinRoom.no_pace`).
+2. **The row of the Δ.** The hop with its write sees the spin, with the right signs (`E8Transitions.SpinWrite`). At one link for a tick it can not give `9/2` lines (`SpinRoom.too_small`), and by number it gives `10⁻⁴` (`tools/spin_contact.py`). The rows with three lines for a flip rest on a premise that has no reason now (SCOPE, "Pair flip pricing"). Their values stay.
 3. **Where does a nucleon get its size?** Say what the radius `4ħ/(m_p c)` measures. The three quarks are at one place or a link apart (`tools/three_quarks.py`).
 
 ## π⁰ occupied link

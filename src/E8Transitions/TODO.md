@@ -18,7 +18,11 @@ The [chain](OVERVIEW.md#the-chain) is complete. These items make it sharper, and
 
 1. **What holds the clock and the length of a site?** No register has them, nothing in the machine waits (`LoadedSite.never_waits`), and no operation uses up the capacity `K` of `E8Action.WeakField`. Name the state, and say if they are one thing or two.
 2. **May a hop near a load differ along and across?** `LoadedSite` has it alike. The count of `E8Action.CountedEvents` asks for a difference.
-3. **How many hops of space fit into one update of a record?** The number is `ρ` (`ParticleSubstrate.HopsPerUpdate`), and nothing fixes it. With `ρ` of one or less records do not fall alike and light has a top (`RestAndInertia`). The carrier cube of a nucleon asks for more than ten (`HadronTransitions.CubeScales.links_in_tick`), and the total of the nucleon takes one. Find what sets it, or show that nothing does. `Δ`, `Z` and `α` stay as they are.
+3. **What is the mass of the electron in units of the links?** This is the number `ρ` (`Pace.held`, `ParticleSubstrate.HopsPerUpdate`), and the clock, the speeds and `α` leave it free (`Pace.family`). A length is needed that is known in links and in units of the electron. Three places in the repo speak of one, and they do not agree:
+   * Gravity. If one link is the length of gravity, `√α_G` (`E8Constants.Depth.gravity`) gives `ρ = 5.6 · 10²⁰`. That one full cell is one link is not derived (`E8Action.CapacityMetric`).
+   * The carrier cube with the size of the proton gives more than ten (`HadronTransitions.CubeScales.links_in_tick`).
+   * Fast electrons that last ask for `1.6 · 10⁹` or more. This is a test and no input.
+   With `ρ` of one or less records do not fall alike and light has a top (`RestAndInertia`). `Δ`, `Z` and `α` stay as they are.
 4. **The far pull at a load** (`LoadedSite.price_follows`). One `α` at all loads asks that the price of the links follows, or that the flow of `tools/link_screening.py` is not right. Prove or replace the flow first. The value of `α` stays.
 
 How things get apart, and what pushes a sky, is parked in [PMCosmology](../PMCosmology/TODO.md).
