@@ -4,23 +4,25 @@ This repository contains Lean proofs for the Physics application of Persistence 
 
 Persistence Mechanics describes the basic mechanics for any complex system that persists. The paper on Persistence Mechanics can be found here: https://github.com/meta-r0ze/Persistence-Mechanics.
 
-This repository applies Persistence Mechanics to a vacuum structure to see what type of universe it creates. It is a playground for testing the limits of Persistence Mechanics in an environment where there is no outside influence. It does not insert experimental Standard Model constant values, equations, any free parameters, or searching over combinations, it only satisfies the structural and informational constraints of Persistence Mechanics. This is done recursively using Lean. We then compare the output to the standard model and experimental physics values.
+This repository is a playground for testing the limits of Persistence Mechanics in an environment where there is no outside influence (aka a vacuum structure with no external inputs, to see what structure emerges). The goal is to not insert experimental Standard Model constant values, equations, or free parameters and instead only satisfies the structural and informational constraints of Persistence Mechanics. This is done recursively in Lean, keeping a traceable dependency chain back to the PM axioms. We then compare the output to the Standard Model and experimental physics values.
 
-The result is a candidate information-theoretic dual to the Standard Model. It preserves EFT's working structure while deriving its unexplained constants and gaps from persistence alone. It is an open, falsifiable hypothesis rather than a replacement. Persistence Mechanics' primary addition to obtain this result is utilizing the presumption that the universe persists.
+The result is a candidate information-theoretic dual to the Standard Model. It preserves EFT's working structure while proposing values for constants and structural gaps from persistence alone. It is an open, falsifiable hypothesis rather than a replacement. Persistence Mechanics' primary addition to obtain this result is utilizing the presumption that the universe persists.
 
 ## Lean src/ overview
 
-The Lean proofs are as follows, each building on what comes before it. When something in or on the substrate matches something from Physics, the standard name is used for readability. 
+The Lean modules are as follows, each building on what comes before it. When something in or on the substrate matches something from Physics, the standard name is used for readability.
 
 ### Lean proofs for Persistence Mechanics
  * [Persistence Mechanics](src/PersistenceMechanics): survival/hazard, selection, etc
 
+We then solve like we do for other PM systems the substrate, its action, constants, transitions and transfers, but here we do it recursively from the vacuum applied to geometry:
+
 ### PM applied to the Vacuum to get E8
- * [E8 Substrate](src/E8Substrate): PM's Six pillars on the vacuum giving the E8 lattice with its split on D4 and constrained attributes (Δ=43,ν=16,σ=5,χ=2,D=4). Note: D10 does not persist by itself.
- * [E8 Action](src/E8Action): PM's OperatorAction on the substrate resulting in both the Lagrangian and General Relativity and gauge/scalar transport.
+ * [E8 Substrate](src/E8Substrate): PM's Six pillars on the vacuum giving the E8 lattice with its split on D4 and constrained attributes (Δ = 43, ν = 16, σ = 5, χ = 2, D = 4). Note: D10 does not persist by itself.
+ * [E8 Action](src/E8Action): PM's OperatorAction on the substrate resulting in operational Lagrangian that is analogous to both the Lagrangian and General Relativity.
  * [E8 Constants](src/E8Constants): PM's substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
- * [E8 Transitions](src/E8Transitions): How one node becomes two: how it forms, divides, binds or decays.
- * [E8 Transfer](src/E8Transfer): PM's three transfer modes (conduction, promotion, jump).  How information crosses between nodes of the E8 substrate: node elimination, routes through or around the reference, transfer across a wall and its phase, and transfer rates.
+ * [E8 Transitions](src/E8Transitions): How one node becomes two: how it forms, divides, binds or decays. Two light waves make a matter pair, which flies apart, stays bound, or ends as light. Also how charges emit light, and exponential decay.
+ * [E8 Transfer](src/E8Transfer): PM's three transfer modes (conduction, promotion, jump).  How information crosses between nodes of the E8 substrate: This covers direct hops, passing through a node (the effective coupling left when you remove it, as with a heavy exchanged particle), and tunnelling between walls. The quark and neutrino mixing angles build on it.
 
 ### PM applied to the E8 Node to get Particles
  * [Particle Substrate](src/ParticleSubstrate): Each E8 node is a reversible cellular automaton transferring information between nodes (OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
@@ -55,7 +57,7 @@ I also have these three draft papers which provide a narrative walkthrough of th
 * https://github.com/meta-r0ze/PM_Quantum_Vacuum_II
 * https://github.com/meta-r0ze/PM_Quantum_Vacuum_III
 
-## Results
+## Results / Predictions
 
 Beyond the fact that applying PM recursively resulted in the same shape of physics, the Lean proofs generate values that can be compared against the Standard Model, known physics equations, and experimental constants. This can be seen via tools/e8p (aka E8-Persistence), which can output all or any specific Lean values alongside the matching experimental reference.
 
@@ -178,7 +180,7 @@ You can point your AI at this repo without compiling the Lean and ask questions 
  * Can this make falsifiable predictions, how many?
  * Can you create a new proof to contribute back?
  * What is the E8 Substrate equivalent and answers to these: the origin of mass, constancy of c, quantum phase, matter/radiation split, a hard UV cutoff at ν=16, the hierarchy problem, equivalence principle, dark energy (Λ), and gravity/Standard Model unification? You can refer to the paper 2 narrative, but explain it using the Lean proofs.
- * Does this cross the "too many coincidences and requires further investigation" line?
+ * Does this cross the "too many coincidences and suggests further investigation" line?
 
 # Documentation map
 
