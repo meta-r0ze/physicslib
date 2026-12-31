@@ -27,7 +27,7 @@ Numbers from the lattice of the strong force tell the parts apart (arXiv:1406.40
 
 **What is not derived.**
 * That the quarks give `σ` after the spin has its share, and not before. If `X` is `σ` itself, the Σ comes out at `5.3` MeV, and this fails.
-* **Why the electric part is `σ/2`.** Two charges as far apart as the quarks of a nucleon give about `0.7` MeV of the `1.28`, by hand. The price of a charge has the factor `α` (`E8Transitions.OneNumber`), and `σ/2` has none.
+* **Why the electric part is `σ/2`, exactly.** By number the field of the three charges gives `1.35` MeV for the `1.28` (`HadronAction.FieldPillars`). There the quarks are not always at one place, so `S` and `K` are not alike, and `0.5` MeV of the Σ goes.
 * The price of a flip is a premise (SCOPE). It is taken to first order in `X`.
 
 The rule needs no reading of the clock one way only (`OddQuark`, c), and no reserve (`HadronAction.ClockReserve`), and it holds for wholes with an s.

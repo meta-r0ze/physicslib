@@ -5,6 +5,7 @@ import HadronAction.EventPassages
 import HadronAction.HadronForm
 import HadronAction.JointRoutine
 import HadronAction.ElectricSplit
+import HadronAction.FieldPillars
 import HadronAction.RestTotal
 import HadronAction.OddQuark
 import HadronAction.ClockReserve
