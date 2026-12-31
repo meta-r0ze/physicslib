@@ -9,6 +9,7 @@ import HadronConstants.NucleonBase
 import HadronConstants.NucleonBooking
 import HadronConstants.NucleonLedger
 import HadronConstants.ThreeSystems
+import HadronConstants.StrangeCost
 import HadronConstants.SpinFlavorMasses
 import HadronConstants.SpinFlip
 import HadronConstants.StrongDressing

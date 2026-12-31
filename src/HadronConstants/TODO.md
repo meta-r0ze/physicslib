@@ -14,7 +14,7 @@ A composite is three systems: **A** the room that it holds, **B** the record in 
 | **Kaon, Λ** | **Capacity: the line of s** | As above | **Capacity: the content**, five draft terms for the kaons |
 
 So three things are left for all composites:
-1. **What a strange part costs a whole.** It is the Capacity of A and most of C for each whole with an s. The s is a system by itself, one layer below: make its six pillars first (`ParticleAction.QuarkRoutine`, `StrangeLine`, `HadronAction.KaonExecution`), and then ask what the whole adds. No row is to be tuned.
+1. **What a strange part costs a whole.** It is the Capacity of A and most of C for each whole with an s. **It is one cost, about `347`, in mesons and in baryons, if the spins are taken out** (`StrangeCost.one_cost`). The rows of the kaons have a second step in A that belongs to the spins, in B. There are two rows for a kaon now, `CompositeTemplate.row` and `SpinFlip.meson`. Keep the second form, and find why it is `30` too low: the price of a flip of a light pair in a meson. For the `347` two forms are within its error, `2 D Δ + π` and `(σ/2) α⁻¹ + 4π − 8`, so the data can not choose. The s is a system by itself, one layer below: make its six pillars first (`ParticleAction.QuarkRoutine`, `StrangeLine`, `HadronAction.KaonExecution`), and then ask what the whole adds. No row is to be tuned.
 2. **The price of a flip** (B). Waits on the size of a nucleon ([HadronAction](../HadronAction/TODO.md)).
 3. **The content of the neutron** (C). A reserve of the clock gives `σ/2` and `0`, and it fails the sum rule for wholes with an s (`HadronAction.ClockReserve`). So it comes after 1.
 
@@ -29,11 +29,17 @@ So three things are left for all composites:
 
 Each of these is given the cited readings and the premises in SCOPE that its module names. **So two numbers are left for the pair: `σ/2` and `g_A`.**
 
-**`g_A` is the next system** (`HadronTransitions.PionCloud`). By hand: with the measured `g_A` the other five pillars give the measured lifetime, within its error. So the whole miss of the lifetime is in `g_A`, which is `0.7 %` too high. What goes into it:
-* the count `5/3` (closed),
-* how much of its spin a held quark has, `0.826`, from the cube of three places. This is about the size of the nucleon (Margin),
-* the cloud to first order. If the state with one pion is kept with its full weight, `g_A` is `1.300` and not `1.284`. So the first order is not good to better than about one part in a hundred, and the miss is inside this,
-* the gap to the Δ of `9/2` lines, which has no reason now (SCOPE, "Pair flip pricing"). With no gap `g_A` is `1.31`.
+**`g_A` by its pillars** (`HadronTransitions.PionCloud`). By hand: with the measured `g_A` the other five pillars give the measured lifetime, within its error. So the whole miss of the lifetime is in `g_A`.
+
+| Pillar | Its part | Is it closed? |
+| --- | --- | --- |
+| Map | The count `5/3` | Closed (`HadronSubstrate.AxialCount`) |
+| Toll | How strong a quark takes hold of a pion, one over the decay constant | Given the count `1890` |
+| Governor, Capacity | How many pions are there | **Closed by number**: the least state with up to four pions (`tools/nucleon_cloud_exact.py`), with the same inputs. It is `0.19` pions in the mean |
+| Protocol | The gap to the Δ | Open. `9/2` lines have no reason now. No gap gives `1.322` |
+| Margin | How much of its spin a held quark keeps, `0.826`, from a cube with three places on an edge | **Open, and this decides.** It goes from `0.92` to `0.69` for two to six places |
+
+**With the whole cloud `g_A` is `1.298` and not `1.284`**, at the same radius of the proton. So the first order was near the measured `1.275` in part by luck, and the lifetime would be about `853 s`. The scored value is still that of the first order. The cloud can not mend this. What is left is Margin: three places on an edge is the smallest cube, and it is not the fine lattice that light needs ([E8Transitions TODO](../E8Transitions/TODO.md)). So this is again the question of the length of a link.
 
 ## Order of work
 
