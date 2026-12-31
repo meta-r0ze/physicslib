@@ -5,6 +5,7 @@ One matrix for the waves that are taken. First the vacuum, then one more wave at
 price of a line is from tools/link_price.cpp. Each round takes the lowest waves of the total less a number times what is taken: this keeps the taken
 waves and lets the bill only go down, so it comes to rest. Prints the rate, what is moved, the square of the size about a fixed place, and the spin.
 The place of the whole is fixed here, so the size has the motion of the whole in it. M=0.3 in front gives a quark a hold of its own.
+R=2 to 6 in front takes a hop that keeps a turn of the walls, so that its even part is no hold (src/E8Transitions/EvenFalls.lean).
 
     python3 tools/nucleon_shell.py N n [n ...]       (N = 4 takes seconds, N = 6 minutes)
 """
@@ -29,7 +30,9 @@ def h0(sh):
         for i in I:
             h[i,:,j[i],:]+=hop*ph[i]; h[j[i],:,i,:]+=(hop*ph[i]).conj().T
     return h.reshape(4*Vv,4*Vv)
-K0=h0(.5)
+K0=h0(.5);R=float(os.environ.get('R','0'))
+if R:  # the sign of the hop, with its hold taken down by R
+    E=np.kron(np.eye(Vv),be); wA,vA=eigh(K0-t*R*E); K0=t*R*(E+(vA*np.sign(wA))@vA.conj().T)
 def place(z):
     z=z%N; c=np.stack([(z-N*np.array(e))@B for e in np.ndindex(2,2,2)]); return (c**2).sum(-1).min(0)
 own=place(x)

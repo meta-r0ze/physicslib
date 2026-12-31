@@ -12,8 +12,8 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 * `gets_there`: **if a number falls by at least `d` in each step, it goes below each bound**, after at most `(n₀ − x)/d` steps and one. So a start at any number of readers comes to the number where a nucleon holds.
 * `passes`: and if no step takes more than `D`, it is within `D` of that bound when it passes.
 
-**By number** (`tools/readers_fall.py`), by a rule of thumb for colour with `m = 3`: about `0.45` of a set is lost for each step after the first. From the `4` or `8` sets of the channels of E8 (`E8Transitions.ChannelReaders`) it takes six or seven, or fourteen or
-fifteen steps to come to the `2.13` of a nucleon (`HadronAction.PriceOut`). So a nucleon is `10³` or `10⁷` links wide.
+**How much is lost for colour is in `ColourFall`**: `(1 − 1/m²)/2` of a set in a step, by the rule of thumb. **By number** (`tools/readers_fall.py`), with `m = 3`: about `0.45` of a set is lost for each step after the first. From the `8` sets of the states of E8 (`E8Transitions.ChannelReaders.states`) it takes fourteen or
+fifteen steps to come to the `2.13` of a nucleon (`HadronAction.PriceOut`). So a nucleon is about `10⁷` links wide.
 
 **Limits.** That the two steps give what the links really do is exact in two directions, and for weak light. For colour in four directions it is a rule of thumb. The fall `d` is by number.
 -/

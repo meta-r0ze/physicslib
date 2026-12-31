@@ -42,7 +42,7 @@ What holds a whole does not read which kinds its parts are (`AnyBaryon`, `PairPi
 So three things are left for all of them, and none is of one hadron alone: **the price of a link, the price of a flip, and what an s costs.** The first is a number of the link system ([E8Action](../E8Action/TODO.md)).
 
 * **The steps within a family.** Hops and field give p and n, the Σ and the Ξ. By hand they fail for two others: `0.2` MeV for the step from the Δ with charge two to that with none, where two to three are seen, and `6.2` for the kaons, where `3.93` is seen. The pions have `1.3` for `4.6`.
-* **The pion as a turn of the hold.** A small turn is such a pair (`TurnedVacuum`). **Next:** the even part of a hop is a hold too, so on E8 the turn is dear. Find what it becomes when links are put together. The spin of a nucleon asks for the same.
+* **The pion as a turn of the hold.** A small turn is such a pair (`TurnedVacuum`). For waves that are long beside a link the even part of a hop falls away, and a long link has a turn that it keeps (`E8Transitions.EvenFalls`). So a turn of the long waves is cheap. **Next:** do `only_hold` for the turn that a long link keeps, with the price of the lines in it.
 
 ## The total of a nucleon
 
@@ -86,11 +86,11 @@ So three things are left for all of them, and none is of one hadron alone: **the
 | `2.2` | 6 | `5.63` | `1.12` | `0.965` |
 
 * **But a quark keeps nearly all of its spin.** With no filled waves it was `0.83` at `n = 2.1`. So `g_A` is about `1.5` here and not `1.25`. The near match of the model with upper waves alone (above) was in part luck.
-* The reason: at these prices a wave of the vacuum has nearly all of its bill in the hold, `0.97` in the mean, and this is from the even part of a hop (`E8Transitions.RootHop.even_forced`). It is the largest where links are long.
-* **Next:** the motion that takes spin from a quark has to come from links that are short beside the nucleon, or from the pairs with no colour that the closed shell leaves out. Do the first with `n = 3` and more places, or find what the even part becomes when links are put together. The inertia with filled waves is not done, so `n` is not fixed here.
+* The reason: at these prices a wave of the vacuum has nearly all of its bill in the hold, `0.97` in the mean. **This is not from the even part of a hop.** With a hop that keeps the turn a quark keeps `0.96` to `0.99` all the same (`R` in the tool). It is from the price of a long link.
+* **Next:** two ways are left to take spin from a quark. Links that are short beside the nucleon (`n = 3`, more places), or the pairs with no colour that the closed shell leaves out. A pair is a turn of the vacuum, and it is cheap if a long link keeps a turn. So take the pairs first. The inertia with filled waves is not done, so `n` is not fixed here.
 * A vacuum with no hold of its own has nearly no gap near rest, so `finite` asks for a quark with some hold.
 
-**The fall of the readers.** `E8Action.Grouped` brings the `4 k` of a small link to the `2.13` here, by a rule of thumb. **Next:** prove a fall for colour, and find `k`.
+**The fall of the readers.** `E8Action.ColourFall` brings the eight sets of a small link to the `2.13` here in about 15 steps of three, by a rule of thumb.
 
 The operations of a nucleon are terms of one total and no visits (`SpinRate`). The terms are the walls of each quark, the hop with its write on a link, the price of a link with colour, the triangles of the links, the exchange of colours, and what sees the spins. `tools/three_quarks.py` leaves out the triangles. The zero of the total and the strength of the colour exchange at one place say nothing (`CommonRate`).
 

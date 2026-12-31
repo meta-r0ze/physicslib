@@ -13,7 +13,7 @@ import E8Transitions.WallTurn
 
 **So one half of the premise is proved: each small turn of the hold is such a pair.** The other half is that the lightest pair is this one.
 
-**On E8** the even part of a hop is a hold too (`E8Transitions.RootHop.even_forced`), so it also reads the turn, and it is large. By this module alone a pion on E8 is not light. What makes it light has to come from what the even part does to a turned vacuum.
+**On E8** the even part of a hop is a hold too (`E8Transitions.RootHop.even_forced`), so it also reads the turn, and it is large. So a turn that is the same for all waves is dear there. But for long waves the even part falls away, and a long link has a turn that it keeps exactly (`E8Transitions.EvenFalls`). So the cheap one is a turn of the long waves.
 -/
 
 noncomputable section

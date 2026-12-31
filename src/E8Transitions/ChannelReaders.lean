@@ -18,12 +18,15 @@ So here the readers are counted and not supplied.
 * `room`: a refresh serves each channel in a slot of its own, and there are 32. It has room for one round of them and not for two.
 * `at_most_two`: the vacuum of charged matter only weakens the pull on the way to far (`TwoStrengths.far_less`). So with `1/Z` far away `k` is one or two. `two`: with two it is `3/(128 π)`, `1/134.04`, and the vacuum has to take `2.99` to `3`.
 
-`k = 2` is what the two spins of a channel, or the 32 channels with the outer D4, would give. This is not derived.
+**Two, for a wave of matter has two spins.** A link moves a state at a place, and this is a channel and a spin. The wall is in the channel (`CarrierChannels.wall`).
+* `must_read`: if each state has to know for itself if its triangle is flat, no state may go without a reader. More than one for a state is no event of its own (`E8Action.LoopReading.one_event`). So the readers are the states.
+* `states`: **these are 32, with eight sets of three colours, and `32/3` for the squares of the charges.** So `k = 2`. This is the most that `at_most_two` leaves. A wall of the spin that is not the wall of the channel would give four, and this is too much (`not_four`).
+* **So no clock is asked for.** One pulse takes all states at once (`E8Action.OnePulse`), and the readers are not spread over the slots of a refresh. The reading by slots (`Readers.per_slot`) is another one, and the two do not go together: it gives `1/(43 π)` and this one `3/(128 π)`.
 
 **What is against one length for all.** By hand, with the usual laws for the strengths: colour with `k = 2` has its value at links far smaller than a nucleon, near the length of gravity, and the charge at links of `0.13` fm. So these counts
 and the usual laws do not go with one length of a link.
 
-**Premises.** Each state that a link moves reads it, and all alike. The flag of `E8Action.CommonResponse`, for weak waves (`weak_flag`). The charges of the channels (SCOPE, Representation content).
+**Premises.** Each state that a link moves is a record with a Map of its own, and so reads for itself. One pulse for all. The flag of `E8Action.CommonResponse`, for weak waves (`weak_flag`). The charges of the channels (SCOPE, Representation content).
 -/
 
 noncomputable section
@@ -47,6 +50,30 @@ theorem weak_flag {q θ : ℝ} (small : |q * θ| ≤ 1) : |(1 - Real.cos (q * θ
   have e : (1 - Real.cos (q * θ)) / 2 - q ^ 2 * θ ^ 2 / 4 = -(Real.cos (q * θ) - (1 - (q * θ) ^ 2 / 2)) / 2 := by ring
   rw [e, abs_div, abs_neg, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
   linarith
+
+/-! ## The states -/
+
+/-- **No state may go without a reader.** `θ` is the flux as each state sees it. If the readers `S` find all flat only when it is flat for each state, then all states are readers. -/
+theorem must_read {ι : Type} [DecidableEq ι] (S : Finset ι) : (∀ θ : ι → ℝ, (∀ s ∈ S, (1 - Real.cos (θ s)) / 2 = 0) → ∀ s, Real.cos (θ s) = 1) ↔ ∀ s, s ∈ S := by
+  constructor
+  · intro h s
+    by_contra c
+    have := h (Pi.single s π) (fun t ht => by rw [Pi.single_eq_of_ne (fun e => c (by rw [← e]; exact ht))]; simp) s
+    rw [Pi.single_eq_same, Real.cos_pi] at this
+    norm_num at this
+  · intro h θ flat s
+    linarith [flat s (h s)]
+
+/-- A state at a place: a channel and a spin. -/
+abbrev State := Channels × Fin 2
+
+/-- **The states of a place are two readings of each channel.** -/
+theorem states : Fintype.card State = E8Substrate.Channels.channelTotal ∧ (Finset.univ.filter fun s : State => axis s.1 ≠ 0).card = 4 * 2 * 3 ∧
+    ∑ s : State, electric s.1 ^ 2 = 16 / 3 * 2 := by
+  refine ⟨by rw [E8Substrate.Channels.channel_total]; decide +kernel, by decide +kernel, ?_⟩
+  rw [Fintype.sum_prod_type]
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ← Finset.mul_sum, charges]
+  norm_num
 
 /-! ## The strengths -/
 
@@ -77,6 +104,9 @@ theorem at_most_two (k : ℕ) (weaker : 64 * π * k / 3 ≤ E8Substrate.geometri
   have k3 : (3 : ℝ) ≤ k := by exact_mod_cast (by omega : 3 ≤ k)
   have g := E8Substrate.geometricIndex_bounds.2
   nlinarith [pi_gt_three]
+
+/-- Four readings are too many. -/
+theorem not_four : ¬ 64 * π * ((4 : ℕ) : ℝ) / 3 ≤ E8Substrate.geometricIndex := fun h => absurd (at_most_two 4 h) (by norm_num)
 
 /-- **With two readings**: `1/134.04` at a link, and what is left for the vacuum. -/
 theorem two : 134.041 < 64 * π * 2 / 3 ∧ 64 * π * 2 / 3 < 134.042 ∧ 2.99 < E8Substrate.geometricIndex - 64 * π * 2 / 3 ∧ E8Substrate.geometricIndex - 64 * π * 2 / 3 < 3 := by

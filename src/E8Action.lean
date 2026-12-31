@@ -19,6 +19,8 @@ import E8Action.Link.SlotMoves
 import E8Action.Link.FieldMoves
 import E8Action.Link.LinkWorld
 import E8Action.Link.LinkPillars
+import E8Action.Link.PriceFromReading
+import E8Action.Link.OneLink
 import E8Action.Link.OnePulse
 import E8Action.SixWays
 import E8Action.Exchange
@@ -366,6 +368,7 @@ import E8Action.Link.CentrePulse
 import E8Action.Link.CoupledStep
 import E8Action.Link.OddBlock
 import E8Action.Link.Grouped
+import E8Action.Link.ColourFall
 import E8Action.Link.ColourLine
 import E8Action.Link.ReturnFlag
 import E8Action.Execution.RestProtocol
