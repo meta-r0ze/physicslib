@@ -17,7 +17,7 @@ Three quarks with no mass hop, and a line that joins them has a price `s` for it
 **3. What fixes `n` with no reading of the zero** (`meets`). The zero of the total is free (`TotalPillars.zero_from_motion`), so the rate at rest can be any number. The inertia can not. If the total with no zero put in is to keep the common speed, its rate and its
 inertia are one number. They go apart to both sides, so there is an `n` where they meet.
 
-**By number** (`tools/link_price.cpp`, `tools/nucleon_moves.py`; HadronAction TODO): the inertia is above the rate for `n = 2.1` and below it for `n = 2.2`. They meet at about `2.13`. There the rate times the size is about `3.83`, and nothing was asked of it. A quark
+**By number** (`tools/link_price.cpp`, `tools/nucleon_moves.py`): the inertia is above the rate for `n = 2.1` and below it for `n = 2.2`. They meet at about `2.13`. There the rate times the size is about `3.83`, and nothing was asked of it. A quark
 spends `0.70` of its bill on its hold (`E8Transitions.HeldSpin`).
 
 **Limits.** Quarks with no mass, and only their upper waves. `continuous` and the two sides in `meets` are by number for the total of a nucleon.
