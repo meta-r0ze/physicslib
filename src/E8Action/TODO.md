@@ -57,3 +57,13 @@
 - The propagators between the two, and the measure of the products, for long waves. Then hold it against `ParticleTransitions.RadiativeDiagrams.emission`. The contact of two waves of light (`E8Transitions.Emission.same_contact`) enters at second order.
 - Derive the full soft summand and its zero-mode treatment for `SoftRegion.soft_cut`.
 - Control the massless endpoint and outer momentum region beyond `VertexParam`, and justify the exchange of limits for spectral sums or outer loops.
+
+## Borrowed terms to replace
+
+Names are fine. Here a borrowed term does work that PM or E8 has to do. Say each one as an operation of a held system, and then derive it or put it in SCOPE as a premise.
+
+| Borrowed | Where | What it has to be in PM |
+| --- | --- | --- |
+| The box of a quark (a bag with a hard wall) | `ConfinedCarrier`; it feeds the scored `g_A` | How much of its bill a quark spends on its hold (`E8Transitions.HeldSpin`). The total of the nucleon says this with no box (`HadronAction.PriceOut`) |
+| Conservation of an axial current as the source of a pion | `ConfinedAxialCurrent`, last paragraph | What a quark reads and writes when a pair with no colour leaves it |
+| The spin term of a gluon in the running | `RunningCoefficients`, `RunningResponse` | How the readers of a triangle fall when links are put together (`Grouped`) |

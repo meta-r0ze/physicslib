@@ -73,3 +73,11 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
   `FootprintNoGo.generation_preserved_iff`). Decay needs the bound before inferring long lifetimes.
 - Derive mu → e gamma suppression from the current, the transfers and a loop kernel
   (ParticleConstants `RowRecord.muonComposite`, `CompositeTransition`).
+
+## Borrowed terms to replace
+
+Names are fine. Here a borrowed term does work that PM or E8 has to do. Say each one as an operation of a held system, and then derive it or put it in SCOPE as a premise.
+
+| Borrowed | Where | What it has to be in PM |
+| --- | --- | --- |
+| Conductance of a lead with ten channels (Landauer) | `LeptonRoutes`, `PMNSGeometry` | The chance of a handoff through ten slots that no reader tells apart. Whether this is `π/10` has to follow from the pulse |

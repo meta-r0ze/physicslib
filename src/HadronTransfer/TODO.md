@@ -12,3 +12,11 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 - **The pion vertex.** The strength at no momentum is `g_A` over the decay constant of the pion (`VertexStrength.strength`), so it waits on `g_A` ([HadronTransitions](../HadronTransitions/TODO.md)). By hand: `0.0769` against measured values from `0.075` to `0.077`. Derive the momentum dependence and the dressing of the axial step from the slots. Relate the charged and neutral radial weights with their own gaps.
 - **Which mode of transfer it is.** Conduction, promotion or jump (`PersistenceMechanics.InformationTransfer`). The state between holds one more record than the two nucleons for a time. Say if this is what promotion means there.
 - **Moving nucleons.** The nucleons stand still while the pion crosses. Let them take the momentum `k`.
+
+## Borrowed terms to replace
+
+Names are fine. Here a borrowed term does work that PM or E8 has to do. Say each one as an operation of a held system, and then derive it or put it in SCOPE as a premise.
+
+| Borrowed | Where | What it has to be in PM |
+| --- | --- | --- |
+| The coupling of a pion to a nucleon | `VertexStrength` | The same one act as in the cloud of `HadronTransitions.PionCloud`. See the table there |

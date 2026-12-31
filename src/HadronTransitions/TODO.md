@@ -106,3 +106,15 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   * How far the law is off at the real strength. `HowFast.near_law` has a bound for each coupling, by the mean of `W` less its end. Bound this mean.
   * The strength. It is taken from `NeutronContinuum`, and `OpenChannel.neutron_not_held` still asks that it is weak enough.
 - **The inside of the nucleon.** In `OpenChannel` the nucleon is one state. Put the held state of `HadronAction.HeldNucleon` there, so that the way out is one d that turns to u.
+
+## Borrowed terms to replace
+
+Names are fine. Here a borrowed term does work that PM or E8 has to do. Say each one as an operation of a held system, and then derive it or put it in SCOPE as a premise.
+
+| Borrowed | Where | What it has to be in PM |
+| --- | --- | --- |
+| Conservation of the axial current: a pion couples with one over the decay constant | `PionCloud`; it feeds the scored `g_A` and the life of the neutron | What a quark reads and writes when a pair with no colour leaves it. It reads one wall, as the change of a label does, so both read the hold (`E8Transitions.HeldSpin`) |
+| Decay constants | `PionWidth` (`1890`), `KaonWidth` (`1593`) | The chance that both parts of a pair are at one place, where one can read the other. The total of a pair gives this, as `HadronAction.PriceOut` does for three |
+| The loop of a triangle for π⁰ to light (anomaly) | `NeutralPionWidth` | A pair that is held and ends as two waves of light (`E8Transitions.SilentPair`, read the other way) |
+| Form factor of the kaon, set to one | `KaonSemileptonic` | The chance that the rest of the whole is the same held record after one label has changed |
+| Inner and outer radiative corrections | `NeutronContinuum.deltaRV`, `ChargedCurrentRate`, `ShortDistanceRunning` | What light takes along when a label changes, by waves short and long (`NeutronLight`) |

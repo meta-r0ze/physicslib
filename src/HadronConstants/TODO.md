@@ -149,3 +149,12 @@ operation word (SCOPE). The proton's `−1` is solved since: it was half of a do
 ## The test of a held record
 
 - **The test of a held record.** `PersistenceMechanics.HeldRecord.Held` reads the state and the update alone. In `MesonLines` a record is an argument and is not built. Build it, or say what is missing.
+
+## Borrowed terms to replace
+
+Names are fine. Here a borrowed term does work that PM or E8 has to do. Say each one as an operation of a held system, and then derive it or put it in SCOPE as a premise.
+
+| Borrowed | Where | What it has to be in PM |
+| --- | --- | --- |
+| The colour magnetic price of a flip, one over both masses | `SpinFlip`, `MagneticShare`, `IsospinSteps` | Why a pair with spins alike costs more, and why a part that holds more pays less. The hop with its write sees the spin (`E8Transitions.SpinWrite`). The part of its bill that a quark spends on motion goes as one over its mass, so begin with `E8Transitions.HeldSpin` |
+| Coefficients of the strong expansion | `StrongDressing`, and the tau rows of `HadronTransitions.TauHadronic` that read it | The readers of a triangle at the length of the tau (`E8Action.Grouped`) |

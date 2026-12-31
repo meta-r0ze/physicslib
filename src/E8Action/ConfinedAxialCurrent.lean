@@ -18,8 +18,8 @@ weak vertex is `u† J^μ P_L w` with `P_L = (1 − Γ)/2` (`native_current`). S
 
 **Numerically** (`tools/slice_axial.py`, spin-up ground doublet of the confined carrier on `n³`
 cubes): the weak axial charge `⟨Σ_z⟩` is `0.826, 0.759, 0.717, 0.692` for `n = 3…6`, tending to about
-`0.65` (the MIT-bag value), while the slice current gives `0.22–0.40`. The pion source is the same
-operator (its divergence, through PCAC). The carrier's size, and so the value of `⟨Σ_z⟩`, is the
+`0.65` (the value of a ball with a hard wall), while the slice current gives `0.22–0.40`. The pion source is the same
+operator, if the pion is given off by the axial current. This is borrowed and not from PM. The carrier's size, and so the value of `⟨Σ_z⟩`, is the
 carrier level and radius certificate and HadronSubstrate' calculation.
 -/
 

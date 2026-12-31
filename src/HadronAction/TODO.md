@@ -55,7 +55,10 @@ This library has two accounts, and no theorem joins them.
 * **`n` is no whole number, and this is as it should be.** The channels of E8 give `4 k` at a small link (`E8Transitions.ChannelReaders`). Links put together have fewer readers for each length (`E8Action.OddBlock`). So `2.13` says how long a link of the size of a nucleon is, and is no law of a link.
 * Left out: the lower waves of a quark, the spin in the hop, and the exact cost of three lines. The inertia is for `12` and `14` places, with an error that goes as one over `N⁴`.
 
-**Next, in Lean and not by number:** the product `3.8` against `4` with the lower waves of a quark in it. And how `n` falls when links are put together.
+**The lower waves.** They are filled, and a quark that trades places with them gets hold (`E8Transitions.FilledHold.more_hold`). This brings up the spin that it keeps, so it moves `g_A` up. How much is open. Three quarks with one place in common and one of each colour are a closed shell, so with the
+filled waves they are one matrix. This was tried by number for 4 and 6 places, and it does not settle: the filled waves give way as far as the lattice goes. **Next:** show that a whole with no colour asks the filled waves for a finite change only. This is the Capacity of the whole with its vacuum.
+
+**The fall of the readers.** `E8Action.Grouped` brings the `4 k` of a small link to the `2.13` here, by a rule of thumb. **Next:** prove a fall for colour, and find `k`.
 
 The operations of a nucleon are terms of one total and no visits (`SpinRate`). The terms are the walls of each quark, the hop with its write on a link, the price of a link with colour, the triangles of the links, the exchange of colours, and what sees the spins. `tools/three_quarks.py` leaves out the triangles. The zero of the total and the strength of the colour exchange at one place say nothing (`CommonRate`).
 
