@@ -15,11 +15,19 @@ library fix the scale with no free parameter:
   probability `|phi - U phi|^2 / 4`.
 
 `basis_flags`: the flags of all basis carriers on a unitary loop sum to `Re tr(1 - U) / 2`. So the
-survival weight of a configuration is `exp(-(1/2) S)` with `S = sum Re tr(1 - U)`, the D4 lattice
-action (`LatticeGibbs.action`): `survival_is_gibbs`. The gauge coupling is `beta = 1/2` on
-`Re tr(1 - U)`; in the usual normalization `beta_W (1 - Re tr U / N)` this is `beta_W = N / 2`
-(`3/2` for colour). That is the strong-coupling side, where the Wilson-loop area law holds at
-leading order of the character expansion; a proof of the area law at this `beta` is not here.
+survival weight of a configuration is `exp(-(1/2) S)` with `S = sum Re tr(1 - U)` over the terms of
+`LatticeGibbs.action`: `survival_is_gibbs`.
+
+**How often is a triangle in that sum? Six times** (`D4Gauge.tri_card_sixfold`): it has three places to start and two ways
+round. So there are two readings, and they are not the same strength.
+
+| Reading | Weight for one triangle | `g²` with the normalization of `ClassicalYangMills` |
+| --- | --- | --- |
+| Each term is read once (`survival_is_gibbs`) | `3` | `1/3` (`coupling_each_term`) |
+| Each triangle is read once (`survival_once`) | `1/2` | `2` (`coupling_once`) |
+
+The second is what "each loop once per tick" says. No value of the constants uses either. The usual formula for squares on a
+cube, `g² = 4` at `1/2`, does not hold for the triangles of D4.
 -/
 
 noncomputable section
@@ -89,5 +97,26 @@ theorem survival_is_gibbs {N : ℕ} (X : Finset (Fin 4 → ℝ))
   simp only [Finset.mul_sum, ← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun p _ => ?_
   ring
+
+/-- **Each triangle once.** The flags of the six terms of a triangle count as one reading. -/
+theorem survival_once (S flags : ℝ) (h : flags = S / 2) : Real.exp (-(flags / 6)) = Real.exp (-(1 / 12) * S) := by
+  rw [h]; congr 1; ring
+
+/-- The bill of a place is the density of `LinkConsistency.linkDensity` at `β = 1/g²` on a cell of volume two. If it is `w` for each term of the sum, this gives `g²`. -/
+theorem coupling_of_weight {g w S : ℝ} (hg : g ≠ 0) (hw : w ≠ 0) (hS : S ≠ 0) :
+    2 * ((1 / g ^ 2) / 12 * S) = w * S ↔ g ^ 2 = 1 / (6 * w) := by
+  have h2 : g ^ 2 ≠ 0 := pow_ne_zero 2 hg
+  constructor
+  · intro h
+    field_simp at h ⊢
+    linarith
+  · intro h
+    rw [h]; field_simp; ring
+
+theorem coupling_each_term {g S : ℝ} (hg : g ≠ 0) (hS : S ≠ 0) : 2 * ((1 / g ^ 2) / 12 * S) = 1 / 2 * S ↔ g ^ 2 = 1 / 3 := by
+  rw [coupling_of_weight hg (by norm_num) hS]; norm_num
+
+theorem coupling_once {g S : ℝ} (hg : g ≠ 0) (hS : S ≠ 0) : 2 * ((1 / g ^ 2) / 12 * S) = 1 / 12 * S ↔ g ^ 2 = 2 := by
+  rw [coupling_of_weight hg (by norm_num) hS]; norm_num
 
 end E8Action.GaugePriceScale

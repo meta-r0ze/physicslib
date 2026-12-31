@@ -20,6 +20,9 @@ a = 0.692 fm from r_p), so the interior string is at most about 0.05/a, where <d
 10%. So the mass and the radius together keep the bag reading (free inside, the field at the wall),
 and the colour string between the carriers does not supply the pair density N-Delta needs.
 
+The 2.67 is g^2 C_F / 2 at g^2 = 4, from the formula for squares on a cube. The triangles of D4 do not have it:
+g^2 is 2 or 1/3 there, by how often a triangle is read (src/E8Action/GaugePriceScale.lean).
+
 Usage: python3 tools/three_carrier_string_dirac.py [sigma_link]
 """
 import numpy as np, itertools, time, sys

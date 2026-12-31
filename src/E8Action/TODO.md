@@ -5,7 +5,9 @@
   2. **The price of `n` units.** `q n²/2` is the only even price of second order. Derive it, or its first correction.
   3. **Does the tick of E8 act as this pulse?** The registers have an exchange that acts on a pair and keeps the sum (`RegisterExchange.exchange_realized`), and no program of relabelings gives it (`carrier_exchange`). So it is not a question of what the registers can hold. It is steps 4 and 5 of the table in the [overview](OVERVIEW.md#who-owns-what-two-carriers-links-and-conditions).
   4. **A bound for one link by itself.** `LinkPillars.few_at_all_times` has the bound of all other terms in it, and this grows with the region.
-  5. **The rounds and the D₄ action.** The pulse has the cosine of the flux of a triangle. The gauge action has the triangles of D₄ (`GaugeContinuum`), and `GaugePriceScale` has a price of its own. Say how they go together.
+  5. **The rounds and the D₄ action.** The pulse has the cosine of the flux of a triangle, and the gauge action has the triangles of D₄ (`GaugeContinuum`). `ColourPrice` puts them together for colour by number. Two things are open.
+     * **Is a triangle read once in a tick or six times?** It has three places to start and two ways round, and `LatticeGibbs.action` has all six. "Each loop once per tick" (Economy) says once. Derive which readings are one registration. The price of a link with colour is about `30` or about `5` prices of a hop.
+     * **Do the weight of a tick and the pulse belong to one total?** `ColourPrice` and `TwoStrengths` both take this. The two ways to the price agree by number, which speaks for it.
   6. **A link as an `AdmittedExecution`**, with the pulse as its step.
   Closed roads: a step in ordered parts, with a forced hop, keeps no bill (`E8Transitions.WhichHop.no_bill`), a small price times a triangle cost cannot keep messages whole (git: `d30e8b61`, `LinkRecord.no_whole_rule`), the triangle action with a sign for time does not persist (`TriangleTime.no_weight`), and single vector carriers have no transverse waves (`E8Transitions.AllAxes.no_transverse`).
 

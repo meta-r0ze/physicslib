@@ -299,7 +299,8 @@ Hermitian `H`, unitary transport of a normalized `φ`, with two-branch response
 | Area | Canonical modules | Checked result and retained inputs | Not covered |
 | --- | --- | --- | --- |
 | Execution | `Execution/` (namespace `E8Action.Execution`) | The E8 records, wholes and vacuum cell, instances of `PersistenceMechanics.Execution`: see the section Execution below. | |
-| Gauge price scale | `GaugePriceScale.basis_flags`, `survival_is_gibbs` | The flags of all colour basis carriers on a unitary loop sum to `Re tr(1 - U)/2`. With Tolls counted in registrations (`TollAmplitude`, `beta c_0 = 1`) and each loop read once per tick by the complete basis (`FlatPersistence.flat_iff`, Economy), survival is the D4 Gibbs weight at `beta = 1/2` on `Re tr(1 - U)`: `beta_W = N/2` (3/2 for colour), the strong-coupling side. | |
+| Gauge price scale | `GaugePriceScale.basis_flags`, `survival_is_gibbs` | The flags of all colour basis carriers on a unitary loop sum to `Re tr(1 - U)/2`. With Tolls counted in registrations (`TollAmplitude`, `beta c_0 = 1`) and each loop read once per tick by the complete basis (`FlatPersistence.flat_iff`, Economy), survival is the D4 Gibbs weight at `beta = 1/2` on `Re tr(1 - U)` for each term of `LatticeGibbs.action`. **That sum has each triangle six times**, so this is `3` for one triangle and `g² = 1/3` (`coupling_each_term`). If each triangle is read once in a tick it is `1/2` and `g² = 2` (`survival_once`, `coupling_once`). The two are different strengths. | |
+| Price of a link with colour | `ColourPrice.ratio`, `over_a_tick`; `CentrePulse.keeps` | One number is left, the bill `B` of a triangle over the price of a hop. Two ways to the price agree by number (`tools/colour_link_price.py`): `30` and `27` prices of a hop if a triangle is read once in a tick, `5` and `6` if six times. Proved given a total with the usual bill of a link, and that the weight of a tick and the pulse belong to one total. | |
 | Colour-singlet flux junction | `SingletJunction` | `sum_abs_ge` and `sum_abs_median` prove the one-axis bound and median equality. `junction_least` and `junction_attained` give the least total L1 length, `spread`. `spread_nonneg` and `spread_le_six` bound it by 0..6 links on the 3x3x3 cube. `spread_eq_zero_iff` says zero means all carriers occupy one site. Link price and interacting dynamics are separate. | |
 | Minimal persistent cube | `MinimalCube` | `cube_interior_iff`: an `n³` cube has an interior vertex iff `n ≥ 3`, so `3×3×3` is the smallest volume-persistent cube; vertex counts `1`/`26`/`27` (moved from HadronSubstrate) | |
 | Discrete causal structure | `DiscreteCausal` | The causal preorder on `ℕ × X` induced by the update stencil `Reach` (≤27 sites/tick): `causal_refl`, `causal_trans`, `causal_one_tick`; `CausallyTrapped`; `zero_clock_not_horizon` (a capacity point is not trapped) | Continuum metric / Lorentzian comparison |
@@ -591,8 +592,8 @@ shows closed injective updates cannot finitely prepare a stationary state.
 
 ## Gauge, Yang–Mills and limits
 
-**Colour overhead bound without an area law.** `GaugePriceScale` fixes the gauge price scale
-`β = 1/2` on `Re tr(1 − U)` (`β_W = N/2`). The earlier named lattice input for a Wilson-loop area
+**Colour overhead bound without an area law.** `GaugePriceScale` fixes the gauge price scale,
+`β = 1/2` on `Re tr(1 − U)` for one triangle if each is read once in a tick. The earlier named lattice input for a Wilson-loop area
 law is retired: the plain surface-counting bound has character activity `u = 0.093` and growth
 about `20`, so `u · 20 ≈ 1.9 > 1` (`tools/area_law_surface_count.py`), and it does not prove the
 input. The colour overhead used downstream is instead derived from the flux floor:

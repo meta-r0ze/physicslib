@@ -26,6 +26,7 @@ import HadronAction.SpinRate
 import HadronAction.ColourSpin
 import HadronAction.CommonRate
 import HadronAction.Orbit
+import HadronAction.ProtonNeutron
 
 /-! # HadronAction
 

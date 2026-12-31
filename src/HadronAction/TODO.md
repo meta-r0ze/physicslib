@@ -11,8 +11,8 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 
 The operations of a nucleon are terms of one total and no visits (`SpinRate`). The terms are the walls of each quark, the hop with its write on a link, the price of a link with colour, the exchange of colours, and the exchange of spins with the price `k` of a flip. The zero of the total and the strength of the colour exchange at one place say nothing (`CommonRate`). Three strengths are left: the hop, the link and `k`.
 
-1. **What does a link with colour cost in the pulse?** There are two numbers and no price. `ColourConfinement.fluxFloor` is a floor, `171/172` for a refresh. The tools `three_carrier_string*.py` use `g² C_F / 2` with `g² = 4`. For light, one number is left when light has the speed of matter (`E8Transitions.OneNumber`). Do the same for colour: which total has its links, and does the gauge price `β = 1/2` (`E8Action.GaugePriceScale`) then fix the price of a link over the price of a hop?
-2. **The orbit.** With that ratio, the least state of three quarks on the silent links, with the length counted on them and not along the axes of a cube (`Orbit.two_axes`). Is the cube of `3 × 3 × 3` places then a result?
+1. **What does a link with colour cost?** About `30` prices of a hop if a triangle is read once in a tick, and about `5` if six times (`E8Action.ColourPrice`, E8Action TODO "The rounds and the D₄ action"). `ColourConfinement.fluxFloor` is a floor, and it is far below both.
+2. **Where does a nucleon get its size?** At `30` all three quarks are at one place for `99` parts in a hundred, and at `5` for about a half (`tools/quark_orbit.py`). So the size is no orbit on many links. The cube of `3 × 3 × 3` places in `E8Action.ConfinedWalk` is then no result of the links. Say what the radius `4ħ/(m_p c)` measures.
 3. **Why does an aligned pair pay `π` in each tick?** This is "Pair flip pricing" in SCOPE. In a total it is a strength.
 
 ## π⁰ occupied link

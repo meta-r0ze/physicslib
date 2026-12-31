@@ -35,6 +35,8 @@ operation word (SCOPE). The proton's `−1` is solved since: it was half of a do
   * Not electric. Electric work makes the proton dearer, so it has the wrong sign (`ElectricSplit.proton_pays_more`), and it has the factor `α`. The row leaves room for less than `0.005 α` in the neutron.
   * Not the difference of the d and u rows less the electric work, as far as this can be seen. That difference is `4π − 8 = 4.566`, so the electric part would have to be `2.035`. A charge cloud with the radius of the proton gives `1.56` to `1.81`, by its shape. The sign and the size are right and the number is not. The colour rows are also compared only as ratios (`ReadoutScale`).
 
+  * **Not a hop at all.** There and back the hops of u and of d are one matrix (`HadronAction.ProtonNeutron.hops_alike`). In one total for both nucleons only the walls and the electric field tell them apart. So the neutron costs more by d less u, less the electric part. The row has `σ/2` in the place of this. The two accounts do not agree yet: `4π − 8` asks for an electric part of `2.035`, and three quarks at one place of the silent links give `0.44`.
+
   **What is found** (HadronAction `OddQuark`). Summed over the five directions, the clock moves `σ/2` with the hops of d and `−σ/2` with those of u. A u and a d can hop together with no step of the clock, and the third quark is left over. So the odd d of the neutron has `σ/2`, and the first d has none.
   **What is open.** The odd u of the proton has `−σ/2`, and its row needs `0`. This is one question now:
   * **Why is the pair of walls read one way?** There and back no price at all tells u from d (`OddQuark.there_and_back`), so what pays has to see the way. Derive this from what the whole reads, or drop the reading.

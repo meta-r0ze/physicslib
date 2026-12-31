@@ -5,7 +5,7 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 
 - **Two nucleons that overlap (first).** In this order:
   1. **How does the price fall with distance?** At one place six quarks cost more than two nucleons (`SpinFloor.included`), and the pairs add up as terms of one total (`HadronAction.SpinRate.rate_adds`). Two quarks of two nucleons exchange only where they meet. Find the bill for a part of the slots in common, and then how much is in common at a distance, from the orbit of a held nucleon. This gives how close two nucleons can get, and how many neighbours one can have.
-  2. This waits on the total of one nucleon (HadronAction TODO, first item): the price of a link with colour, and with it the size of the orbit.
+  2. This waits on the total of one nucleon (HadronAction TODO, first item): the price of a link with colour. By number it is so high that the three quarks are at one place. Then two nucleons exchange quarks only at one place, and one link apart the price is small. Show this.
   Two things wait for it:
   * One pion. By number it can bind the pair with spins alike and not the other one, and only through the part that depends on direction. But the size of the binding follows from the closest distance: from `15` MeV to nothing between `0.40` and `0.55` fm. So this distance has to be derived. Do not choose it by the binding of the deuteron.
   * The nucleus. The cap of four links, the least of two links and the cubic block are assumptions in PMAtoms, and two of them do not agree (SCOPE, Nuclear coordination and Nuclear block geometry).

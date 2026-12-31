@@ -18,6 +18,9 @@ with Dirac carriers and the nucleon's mass budget, the derived-strength string c
 and the string the mass allows (about 0.05/a) gains under 10%. Scalar model: spin and the Dirac
 structure are left out; t is matched, not derived.
 
+The 2.67 is g^2 C_F / 2 at g^2 = 4, from the formula for squares on a cube. The triangles of D4 do not have it:
+g^2 is 2 or 1/3 there, by how often a triangle is read (src/E8Action/GaugePriceScale.lean).
+
 Usage: python3 tools/three_carrier_string.py   (numpy only)
 """
 import numpy as np, itertools
