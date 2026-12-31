@@ -92,7 +92,7 @@ all six at once.** This has worked again and again: four or five of the six clos
    you start the next one.
 
 If the work goes round in circles, look which pillar it is about. If it is about more than one, or always about the same hard one, go
-back to step 2. A pillar that will not close often waits on a system one layer below.
+back to step 2. A pillar that will not close often waits on a system one layer below. If a pillar is messy check it if is actually a full system on its own or even a full 3 sub system.
 
 Examples: `E8Action/Link/LinkPillars` (a link), `HadronAction/TotalPillars` (a nucleon), `HadronAction/FieldPillars` (its electric field),
 `HadronConstants/ThreeSystems` (a row with three systems), `E8Transitions/Readers` (one reading).
