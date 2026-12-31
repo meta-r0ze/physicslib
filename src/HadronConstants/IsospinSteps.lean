@@ -46,7 +46,12 @@ def more (X : ℝ) : Kind → ℝ | .u => -X/2 | .d => X/2 | .s => 0
 /-- The mass of a light quark over its own mass. -/
 def light (r : ℝ) : Kind → ℝ | .u => 1 | .d => 1 | .s => r
 
-def charge : Kind → ℝ | .u => 2/3 | .d => -1/3 | .s => -1/3
+/-- The charges of the carriers (`E8Constants.Hypercharge.electric`). -/
+def charge : Kind → ℝ | .u => (E8Constants.Hypercharge.electric false true : ℚ) | .d => (E8Constants.Hypercharge.electric false false : ℚ) | .s => (E8Constants.Hypercharge.electric false false : ℚ)
+
+theorem charges : charge .u = 2 / 3 ∧ charge .d = -(1 / 3) ∧ charge .s = -(1 / 3) := by
+  simp only [charge, E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign]
+  norm_num
 
 /-- The price of a pair for one unit of spin: one over both masses, to first order in `X`. -/
 def pair (k m r X : ℝ) (a b : Kind) : ℝ := k * light r a * light r b * (1 - (more X a * light r a + more X b * light r b) / m)
@@ -73,7 +78,7 @@ theorem electric (S K : ℝ) :
     field S K .d .u - field S K .u .d = -(S + 2 * K) / 6 ∧
     field S K .d .s - field S K .u .s = (K - S) / 3 ∧
     field S K .s .d - field S K .s .u = (4 * K - S) / 6 := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp only [field, charge] <;> ring
+  refine ⟨?_, ?_, ?_⟩ <;> simp only [field, charges.1, charges.2.1, charges.2.2] <;> ring
 
 theorem alike (K : ℝ) :
     field K K .d .u - field K K .u .d = -K / 2 ∧ field K K .d .s - field K K .u .s = 0 ∧ field K K .s .d - field K K .s .u = K / 2 := by
@@ -81,7 +86,7 @@ theorem alike (K : ℝ) :
   exact ⟨by rw [a]; ring, by rw [b]; ring, by rw [c]; ring⟩
 
 /-- The unit price of a spin over the mass of a light quark. -/
-def share : ℝ := 3 / 4 * HadronSubstrate.Units.line / SpinFlip.lightPart
+def share : ℝ := E8Action.PairSubRecord.unitPrice E8Action.PairSubRecord.quarkPairStates HadronSubstrate.Units.line 1 1 / SpinFlip.lightPart
 
 theorem share_is : 0.16542 < share ∧ share < 0.16543 := by
   have p := CompositeMasses.proton_value
@@ -91,7 +96,7 @@ theorem share_is : 0.16542 < share ∧ share < 0.16543 := by
   have l : HadronSubstrate.Units.line = π * 43 := by simp [HadronSubstrate.Units.line, E8Values.Delta_eq]
   have q : 0 < SpinFlip.lightPart := by unfold SpinFlip.lightPart; linarith [p.1, n.1]
   unfold share
-  rw [l, lt_div_iff₀ q, div_lt_iff₀ q]
+  rw [SpinFlip.baryon_unit, l, lt_div_iff₀ q, div_lt_iff₀ q]
   unfold SpinFlip.lightPart
   constructor <;> linarith [p.1, p.2, n.1, n.2]
 
