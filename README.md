@@ -4,7 +4,7 @@ This repository contains Lean proofs for the Physics application of Persistence 
 
 Persistence Mechanics describes the basic mechanics for any complex system that persists. The paper on Persistence Mechanics can be found here: https://github.com/meta-r0ze/Persistence-Mechanics.
 
-This repository is a sandbox for testing the completeness/limits of Persistence Mechanics in an environment where there is no outside influence (aka a vacuum structure), to see what structure emerges. PM describes the attributes of systems that can persist which we use to filter out candidates that can't or list the only thing that can. The goal is to not insert experimental Standard Model constant values, equations, or free parameters and instead satisfy only the structural and informational constraints of PM. This is done recursively in Lean, keeping a traceable dependency chain back to the PM axioms. We then compare the output to the Standard Model and experimental physics values.
+This repository is a sandbox for testing the completeness/limits of Persistence Mechanics in an environment where there is no outside influence (aka a vacuum structure), to see what structures emerge. PM describes the attributes of systems that can persist which we use to filter out candidates that can't or list the only thing that can. The goal is to not insert experimental Standard Model constant values, equations, or free parameters and instead satisfy only the structural and informational constraints of PM. This is done recursively in Lean, keeping a traceable dependency chain back to the PM axioms. We then compare the output to the Standard Model and experimental physics values.
 
 The result preserves EFT's working structure while proposing values for constants and structural gaps from PM alone. It is an open, falsifiable hypothesis for a candidate information-theoretic dual to the Standard Model, not a replacement. PM's primary addition to obtain this result is starting from the requirement that the universe persists.
 
@@ -83,7 +83,7 @@ Some other examples (see complete list in the e8p output) include:
 
 ## Familiar Physics Counterparts
 
-Cascading Persistence Mechanics across these substrates produces formal analogues, limiting forms, and structural counterparts to familiar results in the Standard Model, effective field theory, and general relativity. The E8 ones are linked in the [module list](#pm-applied-to-the-vacuum-to-get-e8) above. Here are some of the others:
+Cascading Persistence Mechanics across these substrates produces formal analogues, limiting forms, and structural counterparts to familiar results in the Standard Model, effective field theory, and general relativity. Here are some more direct links:
 
 **Action, conservation and time**
 * [Least cost wins](src/PersistenceMechanics/Selection.lean#L77): histories that cost more per unit time vanish from what survives.
