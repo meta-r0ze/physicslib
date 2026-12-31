@@ -14,7 +14,7 @@ own parts and binding are its action (HadronAction).
 | With what amplitude? | Two steps of one unit, in two orders: `−2 v² ω/(ω² − δ²)`. `ω` is the bill of the pion and `δ` that by which the neutron costs more | `crossing` |
 | How far? | The coupling is `−f²/(k² + M² − δ²)`, so it falls off over `1/√(M² − δ²)`, about the length of the pion | `as_range`, `range_real` |
 
-**The six pillars of this transfer** are in `VertexStrength`. Five are there. The Toll, the strength of one step, is no number of its own: it is `g_A` over the decay constant of the pion (`strength`), and its square over `4π` is `0.0752` to `0.0755` with the values of E8 (`strength_is`, proved given that the pion takes hold of the axial current).
+**The six pillars of this transfer** are in `VertexStrength`. Five are there. The Toll, the strength of one step, is no number of its own: it is `g_A` over the decay constant of the pion (`strength`), and its square over `4π` is `0.0768` to `0.0771` with the values of E8 (`strength_is`, proved given that the pion takes hold of the axial current).
 
 Put in: the size `f`, the pion as a free wave with `v² = f²/2ω`, and nucleons that do not move.
 

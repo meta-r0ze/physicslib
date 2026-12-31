@@ -16,7 +16,7 @@ The system is the reading of one triangle of links in one step. Its bill sets th
 | Margin | A flag is between zero and one, for each reader | `flag_range` |
 | Toll | One flag counts one | `E8Action.TollAmplitude`, `E8Action.GaugePriceScale.basis_flags` |
 | Governor | A new step clears the flags. The return of a link does not | `E8Action.ReturnFlag` |
-| Capacity | **How many sets of readers `n` read a triangle in one step** | given a reading for light: `per_slot` |
+| Capacity | **How many sets of readers `n` read a triangle in one step** | supplied |
 
 **So the number of readers is the coupling, and no pillar but Capacity speaks of it.**
 * `light`: `n` readers with one unit of charge give `α = 1/(4π n)`. `colour`: `n` sets of the three colours give `g² = 2/n`.
@@ -25,13 +25,18 @@ The system is the reading of one triangle of links in one step. Its bill sets th
 * `at_most`: what the Map asks is one set or more. So `g² = 2` is the strongest that colour can be at a link, and not its value.
 * `common`: **if one set of readers reads both light and colour** and is alike for all directions of E8, the bill of a direction goes as its length squared. The charge has `4/3` and a direction of colour `1/2`, so colour has the strength `8/3 · α` at a link. This is `1/51.4`, with about `8.2` sets of readers (`common_readers`).
 
-**How many for light?** A pass has `43` slots, and the walk goes one update in it (`PersistenceMechanics` `CompletedWord.round_word`). Let each slot read each link once, with its two ends, so with two flags. A link is a side of eight triangles (`eight`), and they share the reading alike.
-* `per_slot`: **then the strength is `1/(43 π)`.** Nothing about `Z` goes in: the `4` is from the triangles of D4 and the `4π` from the field around a charge.
-* `is_capacity`: **this is the Capacity term of `Z`, exactly.** So the largest term of `1/α`, and the count of readers of a link, are one number.
-* `rest_of_index`: the other five terms of `Z` are `1.947` to `1.948`. If `1/Z` is the strength far away, this has to be what the full lower waves of matter take away (`TwoStrengths.yields`). By number (`tools/link_length.py`) this is `1.7` for links of the length of the carrier cube, for the charged records up to the τ, with quarks as a third of a nucleon. It is `1.95` for links of `0.45` fm.
-* `other_counts`: one flag for a slot, or the `32` slots with a service alone, would leave more than `36` to the vacuum.
+**How many for light?** Let `k` slots of a clock fall in one step of light. Let each slot read each link once, with its two ends, so with two flags. A link is a side of eight triangles (`eight`), and they share the reading alike.
+* `slots`: then a triangle has `k/4` readers, and the Map asks for `k ≥ 4`.
+* `per_slot`, `is_capacity`: **with a whole refresh in a step, `k = 43`, the strength is `1/(43 π)`, exactly the Capacity term of `Z`.** Nothing about `Z` goes in: the `4` is from the triangles of D4 and the `4π` from the field around a charge.
+* `rest_of_index`: the other five terms of `Z` are `1.947` to `1.948`. If `1/Z` is the strength far away, this has to be what the full lower waves of matter take away (`TwoStrengths.yields`).
 
-**Two lengths of a link.** This count goes with links as long as a part of a nucleon, as colour with one reading does (`E8Action.ColourLine`). `common` goes with links that are far smaller. They are two readings, and not both hold for one link.
+**The clock is against this reading.** In E8 a step of light goes on by one slot, and not by a refresh: a forward root adds one to the reading (`ClockStep.ticked_clock`, `E8Action.CoupledStep`). Then `k = 1`, and this is not enough
+(`one_slot_fails`). Longer steps do not help: put together, the links have the same bill for a weak flux (`E8Action.CoupledStep.grouped`), so a step of 43 slots gets no factor of 43 from its length.
+* `one_clock`: if the clock of the links is also that of the electron, a step of `k ≥ 4` slots means at most a quarter of a link in a slot. By number the vacuum then takes `0.49` at most, and `0.05` for a whole refresh, and `1.948` is asked for
+  (`tools/link_length.py`).
+* So the reading is only left if each step of light is a whole refresh of a clock that the links have for themselves, with a forward root as a step of that refresh as a whole. By number this clock then does about 870 refreshes in one of the electron
+  with all charged records, or `550` to `620` for links of the length of the carrier cube, where the vacuum takes `1.68` to `1.74`.
+* `other_counts`: one flag for a slot, or the `32` slots with a service alone, would leave more than `36` to the vacuum.
 
 **Premises.** The flag of `E8Action.CommonResponse`, and survival with one unit for each flag. The number `n` is a mean, so it need not be whole. `common` asks that the readers are alike for all directions of E8. That `α = 1/Z` is the strength at a link, and not only far away, is supplied (`TwoStrengths.not_both`).
 -/
@@ -144,6 +149,22 @@ theorem per_slot {Δ n e : ℝ} (hΔ : 0 < Δ) (share : 8 * n = 2 * Δ) (strengt
   have h : n = Δ / 4 := by linarith
   have p := pi_pos
   rw [strength, h]; field_simp
+
+/-- **With `k` slots in a step a triangle has `k/4` readers, and the Map asks for four slots at least.** -/
+theorem slots {k n : ℝ} (share : 8 * n = 2 * k) : n = k / 4 ∧ (1 ≤ n ↔ 4 ≤ k) := by
+  constructor
+  · linarith
+  · constructor <;> intro h <;> linarith
+
+/-- **One slot in a step is not enough.** -/
+theorem one_slot_fails {n : ℝ} (share : 8 * n = 2 * 1) : ¬ 1 ≤ n := by linarith
+
+/-- With one clock for the links and the electron, light goes over a quarter of a link in a slot at most. -/
+theorem one_clock {k ρ n : ℝ} (share : 8 * n = 2 * k) (map : 1 ≤ n) (step : ρ * k = 1) : ρ ≤ 1 / 4 := by
+  have h : 4 ≤ k := (slots share).2.1 map
+  have e : ρ = 1 / k := by field_simp; linarith
+  rw [e]
+  exact one_div_le_one_div_of_le (by norm_num) h
 
 /-- **This is the Capacity term of the index.** -/
 theorem is_capacity {n e : ℝ} (share : 8 * n = 2 * (E8Substrate.baseline.period : ℝ)) (strength : e ^ 2 = 1 / n) :

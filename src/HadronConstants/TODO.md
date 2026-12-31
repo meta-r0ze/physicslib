@@ -39,7 +39,7 @@ Each of these is given the cited readings and the premises in SCOPE that its mod
 | Protocol | The gap to the Δ | Open. `9/2` lines have no reason now. No gap gives `1.322` |
 | Margin | How much of its spin a held quark keeps, `0.826`, from a cube with three places on an edge | **Open, and this decides.** It goes from `0.92` to `0.69` for two to six places |
 
-**With the whole cloud `g_A` is `1.298` and not `1.284`**, at the same radius of the proton. So the first order was near the measured `1.275` in part by luck, and the lifetime would be about `853 s`. The scored value is still that of the first order. The cloud can not mend this. What is left is Margin: three places on an edge is the smallest cube, and it is not the fine lattice that light needs ([E8Transitions TODO](../E8Transitions/TODO.md)). So this is again the question of the length of a link.
+**With the whole cloud `g_A` is `1.298`** against the measured `1.275`, and the lifetime is `853 s`. The cloud can not mend this, and the gap to the Δ is not booked twice in it (`tools/nucleon_cloud_gap.py`). What is left is Margin: three places on an edge is the smallest cube, and it is not the fine lattice that light needs ([E8Transitions TODO](../E8Transitions/TODO.md)). So this is again the question of the length of a link.
 
 ## Order of work
 
@@ -49,7 +49,7 @@ Ranked by what waits on it, and not by the size of the miss (scoreboard of e8p).
 | --- | --- | --- | --- |
 | 1 | What a moving part costs the whole (Λ, below) | Λ mass, both kaon masses, the share of s in the moments of Λ and Ω, and the emission count of the kaon (`f_K`, the K/π ratio) | Yes |
 | 2 | The emission counts `1890` and `1593` (HadronTransitions TODO) | `f_π`, `f_K`, K/π, π⁰, and the cloud of `g_A` | The pion can. The kaon waits on 1 |
-| 3 | `g_A` beyond the first order of the cloud | The lifetime of the neutron | Waits on the joint spin record |
+| 3 | `g_A`: the spin that a held quark keeps | The lifetime of the neutron | Waits on the joint spin record |
 | 4 | The last terms of p and n | One switch for Toll and Margin (`ThreeSystems.counts`). Their masses fit already | No. Waits on the sub-visit operation word (SCOPE) |
 
 The miss of the pion's lifetime is `24` errors of the measurement, but the supplied radiative correction has an error of `0.2 %` of its own, and with it the miss is about `2.3` errors.

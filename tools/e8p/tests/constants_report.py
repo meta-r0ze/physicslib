@@ -63,7 +63,7 @@ def check_disclosures(rows):
         "ParticleTransitions/MuonDecay": "twoLoop threeLoop electronMassTwoLoop tauLoopTwoLoop muonLoopThreeLoop",
         "HadronConstants/StrongDressing": "fopt2 fopt3 fopt4",
         "HadronTransitions/TauHadronic": "alphaStrongMid strangeFopt1 strangeFopt2 msOverMtauSq sEWMtau deltaNPMid",
-        "HadronTransitions/PionCloud": "sigmaZ jNN jND jDD",
+        "HadronTransitions/PionCloud": "sigmaZ cloudKeeps",
         "HadronTransitions/ChargedCurrentRate": "deltaPi deltaK",
         "HadronTransitions/NeutronContinuum": "deltaRV neutronRadiativeIntegral",
     }.items():

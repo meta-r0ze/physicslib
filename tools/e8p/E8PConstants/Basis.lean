@@ -78,7 +78,7 @@ def Key.shortFormula : Key → String
   | .tauLifetimeDressed => "ττ = Bₑ,dressed τμ / universality"
   | .pionPlusMeV => "mπ⁺ = mπ⁰ + (9−(σ−χ)α/χ)mₑ"
   | .lambda0MeV => "mΛ = (hold + covering)mₑ"
-  | .gANucleon => "gA = 4x₀⟨Σz⟩(1 + cloud correction)"
+  | .gANucleon => "gA = 4x₀⟨Σz⟩ × cloud part"
   | .lambdaMomentCore => "μΛ/μN = −mₚ/(3 × strange share)"
   | .omegaMomentCore => "μΩ/μN = −mₚ/strange share"
   | .fPiMeV => "fπ = v/(Δ²+Δ−χ)"
@@ -205,7 +205,7 @@ def Key.basis : Key → String
   | .fKMeV =>
     "derived given KaonWidth · assigned kaon count"
   | .gANucleon | .neutronLifetimePredicted =>
-    "uses supplied calculations · PionCloud first order, assumed Δ gap 9/2 lines"
+    "uses supplied calculations · PionCloud whole cloud, proposed Δ gap 9/2 lines (pair-flip premise)"
   | .tauMuOverE | .tauUniversality | .muonLifetimeSeconds =>
     "uses supplied calculations · QED (DecayPremises)"
   | .tauBeUndressed | .tauBeDressed | .rTauUndressed | .rTauDressed | .tauLifetimeUndressed | .tauLifetimeDressed =>
@@ -242,7 +242,7 @@ def Key.inputDetails (k : Key) : List String := Id.run do
       | _ => "p (5,2), n (3,1)"
     xs := xs ++ [pairs ++ bindingSource]
   if k == .gANucleon || k == .neutronLifetimePredicted then
-    xs := xs ++ ["Σz=0.826 (confined_carrier.py), JNN,ND,DD=(613.2,331.2,184.7) MeV² (carrier_pion_cloud.py)"]
+    xs := xs ++ ["Σz=0.826 (confined_carrier.py), cloud=0.9428 (nucleon_cloud_exact.py)"]
   if k == .neutronLifetimePredicted then
     xs := xs ++ ["ΔRV=0.02467 (1807.10197), Iβ=1.717128983844162 (neutron_rc_certificate.py)"]
   if [.fKMeV,.kaonMuLifetimeSeconds,.kaonPionRatio,.kaonFiniteWidth,.kaonFiniteLifetime,.kaonFiniteLifetimeSeconds].contains k then

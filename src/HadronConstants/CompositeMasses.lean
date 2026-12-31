@@ -155,7 +155,7 @@ theorem kaonPlus_mev_value :
 /-- E8 proton charge radius `4ħ/(m_p c)` in fm: `0.84123564…`. [Reading: this is the charge
 radius of the whole dressed proton, the three-carrier core and its charged pion cloud, about its
 centre of mass. `HadronTransitions.PionCloud` uses it to fix the carrier cube's spacing,
-`a = 0.692` fm (`tools/carrier_pion_cloud.py`).] -/
+`a = 0.701` fm (`tools/nucleon_cloud_exact.py`).] -/
 theorem protonRadius_value :
     (0.8412356 : ℝ) < 4 * hbarc / (proton * me) ∧ 4 * hbarc / (proton * me) < 0.8412357 := by
   have h := proton_value

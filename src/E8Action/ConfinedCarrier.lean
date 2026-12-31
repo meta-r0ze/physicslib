@@ -77,7 +77,7 @@ Mechanics assigns none. The soft-wall rows are sensitivity checks only.
 **Result:** `⟨Σ_z⟩ = 0.826`, so `(5/3)⟨Σ_z⟩ = 1.377`. This is the **single free carrier's
 value**: the count `5/3` times one free confined carrier's spin fraction. It is **not the
 neutron's `g_A`**: the neutron rate uses the carrier dressed by its pion cloud
-(`HadronTransitions.PionCloud.gA`, `1.2842–1.2844`).
+(`HadronTransitions.PionCloud.gA`, `1.2979–1.2980`).
 
 **Cube size.** With a hard wall, `⟨Σ_z⟩` depends only on the number of sites per edge
 (`r = M = 1` are fixed by `DomainWall`; the lattice-to-energy unit does not enter):

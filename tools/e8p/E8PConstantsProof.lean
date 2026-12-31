@@ -704,7 +704,7 @@ def checkedInputs : List (Name × String) :=
    (`HadronConstants.StrongDressing.fopt2, "FOPT"),
    (`HadronTransitions.TauHadronic.alphaStrongMid, "αₛ(mτ)="),
    (`HadronTransitions.KaonWidth.kaonDecayConstantE8, "kaon count="),
-   (`HadronTransitions.PionCloud.jNN, "JNN"),
+   (`HadronTransitions.PionCloud.cloudKeeps, "cloud="),
    (`HadronTransitions.NeutronContinuum.neutronRadiativeIntegral, "Iβ="),
    (`HadronTransitions.ChargedCurrentRate.deltaPi, "δπ="),
    (`HadronTransitions.ChargedCurrentRate.deltaK, "δK=")]

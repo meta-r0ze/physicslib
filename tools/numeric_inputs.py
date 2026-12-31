@@ -41,7 +41,7 @@ register("HadronTransitions/TauHadronic", "msMtau_lo msMtau_hi msMtau msOverMtau
 register("HadronTransitions/TauHadronic", "strangeFopt1 strangeFopt2", "published maths", "hep-ph/0412350 (12)")
 register("HadronTransitions/TauHadronic", "deltaNPMid", "chosen using data", "Assigned midpoint of allowance scaled using arXiv:1312.1501")
 register("HadronTransitions/PionCloud", "sigmaZ", "script output", "tools/confined_carrier.py")
-register("HadronTransitions/PionCloud", "jNN jND jDD", "script output", "tools/carrier_pion_cloud.py")
+register("HadronTransitions/PionCloud", "cloudKeeps", "script output", "tools/nucleon_cloud_exact.py")
 register("HadronTransitions/ChargedCurrentRate", "deltaPi deltaK", "published maths", "Supplied radiative calculations, arXiv:1509.02220")
 register("HadronTransitions/NeutronContinuum", "deltaRV", "published maths", "Supplied inner correction, arXiv:1807.10197")
 register("HadronTransitions/NeutronContinuum", "neutronRadiativeIntegral", "script output", "tools/neutron_rc_certificate.py")

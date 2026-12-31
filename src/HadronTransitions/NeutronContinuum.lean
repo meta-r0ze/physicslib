@@ -27,7 +27,7 @@ the mesons' one charged-current normalization (`ChargedCurrentRate`): ParticleTr
 **supplied** (Seng, Gorchtein, Patel, Ramsey-Musolf, arXiv:1807.10197), as `δ_π` is for the pion;
 its short-distance part is `ShortDistanceRunning`'s `R − 1 = 0.0212`. `E₀ = m_n − m_p`
 (`neutronCutoffExact`) is an E8 value; `g_A` is the carrier dressed by its pion cloud
-(`PionCloud.gA`, `1.2842–1.2844`).
+(`PionCloud.gA`, `1.2979–1.2980`).
 
 * `phase_integral`: `f` in closed form, `√(E₀²−1)(2E₀⁴−9E₀²−8)/60 + (E₀/4) log(E₀ + √(E₀²−1))`,
   proved as the integral (fundamental theorem of calculus).
@@ -39,11 +39,11 @@ its short-distance part is `ShortDistanceRunning`'s `R − 1 = 0.0212`. `E₀ = 
   `∫₁^{E₀} F(E) √(E²−1) E (E₀−E)² [1 + α/(2π) g(E,E₀)] dE`, with the interval-arithmetic
   enclosure `tools/neutron_rc_certificate.py` (`neutronRadiativeIntegral_bounds`). This is
   supplied mathematics like `PionCloud`'s cloud integrals; the interval proof is not in Lean.
-* `neutronLifetimeContinuumCompleteSeconds_bounds`: `867.9–868.3 s` for the canonical complete
+* `neutronLifetimeContinuumCompleteSeconds_bounds`: `852.7–853.1 s` for the canonical complete
   continuum lifetime. It includes the full Fermi factor and the electron's outer radiative
   correction on top of the E8 `G_F`, dressed `q²|V_ud|²(1+Δ_R^V)`, `g_A` from `PionCloud`,
   `α`, and `m_n − m_p`; the remaining miss is dominated by the first-order cloud's `g_A`.
-* The earlier no-Coulomb (`910.95–911.24 s`) and leading-Coulomb-only (`881.41–881.68 s`)
+* The earlier no-Coulomb (`895.0–895.4 s`) and leading-Coulomb-only (`865.9–866.4 s`)
   lifetimes are retained only as labelled intermediates; neither is the scored route.
 -/
 
@@ -190,7 +190,7 @@ def secondsOf (x : ℝ) : ℝ :=
 /-- `1 + 3 g_A²` with the dressed `g_A`. -/
 def axialFactor : ℝ := 1 + 3 * PionCloud.gA ^ 2
 
-theorem axialFactor_bounds : (5.9475 : ℝ) < axialFactor ∧ axialFactor < 5.94906 := by
+theorem axialFactor_bounds : (6.0536 : ℝ) < axialFactor ∧ axialFactor < 6.0545 := by
   have h := PionCloud.gA_bounds
   have hp : (0 : ℝ) < PionCloud.gA := by linarith [h.1]
   unfold axialFactor
@@ -367,9 +367,9 @@ private lemma seconds_bounds {f lo hi a b : ℝ} (hlo : lo < f) (hhi : f < hi) (
   · rw [div_lt_iff₀ hB0]
     linarith
 
-/-- **The E8 neutron on the continuum route, no Coulomb pull: `910.95–911.24 s`.** -/
+/-- **The E8 neutron on the continuum route, no Coulomb pull: `895.0–895.4 s`.** -/
 theorem neutronLifetimeContinuumSeconds_bounds :
-    (910.95 : ℝ) < neutronLifetimeContinuumSeconds ∧ neutronLifetimeContinuumSeconds < 911.24 := by
+    (895 : ℝ) < neutronLifetimeContinuumSeconds ∧ neutronLifetimeContinuumSeconds < 895.4 := by
   obtain ⟨h1, h2⟩ := neutronPhaseSpace_bounds
   obtain ⟨n1, n2⟩ := neutronNorm_bounds
   obtain ⟨g1, g2⟩ := axialFactor_bounds
@@ -379,10 +379,10 @@ theorem neutronLifetimeContinuumSeconds_bounds :
   have hx2 := mul_lt_mul'' hna2 h2 (by nlinarith) (by linarith)
   exact seconds_bounds hx1 hx2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- **With the Fermi factor's leading term: `881.41–881.68 s`**. The outer correction is omitted. -/
+/-- **With the Fermi factor's leading term: `865.9–866.4 s`**. The outer correction is omitted. -/
 theorem neutronLifetimeContinuumCoulombSeconds_bounds :
-    (881.41 : ℝ) < neutronLifetimeContinuumCoulombSeconds ∧
-      neutronLifetimeContinuumCoulombSeconds < 881.68 := by
+    (865.9 : ℝ) < neutronLifetimeContinuumCoulombSeconds ∧
+      neutronLifetimeContinuumCoulombSeconds < 866.4 := by
   obtain ⟨f1, f2⟩ := neutronPhaseSpace_bounds
   obtain ⟨c1, c2⟩ := neutronCoulombLinear_bounds
   have hpi := SharedUnits.pi_b
@@ -403,13 +403,13 @@ theorem neutronLifetimeContinuumCoulombSeconds_bounds :
   have hx2 := mul_lt_mul'' hna2 hf2 (by nlinarith) (by linarith)
   exact seconds_bounds hx1 hx2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- **Complete E8 neutron lifetime on the continuum route: `867.9–868.3 s`.** This is the
+/-- **Complete E8 neutron lifetime on the continuum route: `852.7–853.1 s`.** This is the
 canonical scored lifetime: it includes the full Fermi factor and the electron's outer radiative
 correction on top of the E8 normalization and `PionCloud.gA`. The integral is the supplied
 `neutronRadiativeIntegral` enclosed by `tools/neutron_rc_certificate.py`. -/
 theorem neutronLifetimeContinuumCompleteSeconds_bounds :
-    (867.9 : ℝ) < neutronLifetimeContinuumCompleteSeconds ∧
-      neutronLifetimeContinuumCompleteSeconds < 868.3 := by
+    (852.7 : ℝ) < neutronLifetimeContinuumCompleteSeconds ∧
+      neutronLifetimeContinuumCompleteSeconds < 853.1 := by
   obtain ⟨f1, f2⟩ := neutronRadiativeIntegral_bounds
   obtain ⟨n1, n2⟩ := neutronNorm_bounds
   obtain ⟨g1, g2⟩ := axialFactor_bounds

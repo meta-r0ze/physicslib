@@ -17,7 +17,7 @@ The system is one transfer: a pair with no colour leaves one nucleon and goes in
 | Toll | The strength of one step | `strength` |
 
 * `strength`: **the step has no number of its own.** The pion takes hold of the axial current of a quark, as in the cloud of `HadronTransitions.PionCloud`. So the strength for a nucleon is `g_A` over the decay constant of the pion.
-* `strength_is`: with the values of E8 its square over `4π` is between `0.0752` and `0.0755`.
+* `strength_is`: with the values of E8 its square over `4π` is between `0.0768` and `0.0771`.
 
 So the transfer waits on the same number as the decay of the neutron (`HadronTransitions.NeutronPillars`): `g_A`.
 
@@ -34,7 +34,7 @@ def strength (g : ℝ) : ℝ := g * (CompositeMasses.pionPlus * CompositeMasses.
 /-- It goes with `g`, and nothing else of the nucleon is in it. -/
 theorem only_axial (g h : ℝ) : strength g * h = strength h * g := by unfold strength; ring
 
-theorem strength_is : (0.0752 : ℝ) < strength gA ^ 2 / (4 * Real.pi) ∧ strength gA ^ 2 / (4 * Real.pi) < 0.0755 := by
+theorem strength_is : (0.0768 : ℝ) < strength gA ^ 2 / (4 * Real.pi) ∧ strength gA ^ 2 / (4 * Real.pi) < 0.0771 := by
   obtain ⟨g1, g2⟩ := gA_bounds
   obtain ⟨m1, m2⟩ := CompositeMasses.pionPlus_mev_value
   have F := HadronTransitions.PionWidth.pionDecayConstantMeV_bounds
@@ -46,12 +46,12 @@ theorem strength_is : (0.0752 : ℝ) < strength gA ^ 2 / (4 * Real.pi) ∧ stren
   have e : strength gA ^ 2 / (4 * Real.pi) = (gA * (CompositeMasses.pionPlus * CompositeMasses.me)) ^ 2 / (8 * Real.pi * fpiMeV ^ 2) := by
     unfold strength; rw [div_pow, mul_pow (√2), s, div_div]; congr 1; ring
   set x := gA * (CompositeMasses.pionPlus * CompositeMasses.me)
-  have x1 : (179.236 : ℝ) < x := by nlinarith
-  have x2 : x < 179.265 := by nlinarith
+  have x1 : (181.14 : ℝ) < x := by nlinarith
+  have x2 : x < 181.17 := by nlinarith
   have y1 : (130.27 : ℝ) ^ 2 < fpiMeV ^ 2 := by gcongr
   have y2 : fpiMeV ^ 2 < (130.28 : ℝ) ^ 2 := by gcongr
-  have z1 : (179.236 : ℝ) ^ 2 < x ^ 2 := by gcongr
-  have z2 : x ^ 2 < (179.265 : ℝ) ^ 2 := by gcongr
+  have z1 : (181.14 : ℝ) ^ 2 < x ^ 2 := by gcongr
+  have z2 : x ^ 2 < (181.17 : ℝ) ^ 2 := by gcongr
   have d : 0 < 8 * Real.pi * fpiMeV ^ 2 := by positivity
   rw [e]
   constructor

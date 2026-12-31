@@ -47,14 +47,13 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   finite `AxialCount` and `SpinFlavor` coefficients and its coupling to the shared carrier state (HadronAction `NucleonSpin`)
   before reading them as g_A inputs.
 - **Neutron low-energy matching.** Derive the axial radiative shift, including the nucleon
-  low-energy constants and counterterm. `g_A = 1.2843` is the carrier dressed by its pion cloud at
-  first order (`PionCloud`); the axial radiative shift and electromagnetic effects are separate
+  low-energy constants and counterterm. `g_A = 1.2979` is the carrier dressed by its whole pion cloud
+  (`PionCloud`); the axial radiative shift and electromagnetic effects are separate
   corrections on top of it. The full Fermi factor and outer radiative correction are now in the
   scored route as the supplied interval-certified integral `neutronRadiativeIntegral`
-  (`tools/neutron_rc_certificate.py`), giving `867.9–868.3 s`; the remaining lifetime miss is
-  dominated by the first-order cloud's `g_A` (0.7% high, about 1.2% in `1 + 3g_A²`) and its
-  truncation error, which is far above the experimental 0.1%. The PM part is the bare count
-  `(5/3)⟨Σ_z⟩ = 1.377`; the dressing needs the whole's joint spin record (HadronConstants §2,
+  (`tools/neutron_rc_certificate.py`), giving `852.7–853.1 s`; the remaining lifetime miss is
+  all in `g_A` (1.8% high, 2.9% in the lifetime), and the cloud can not mend it. The PM part is the bare count
+  `(5/3)⟨Σ_z⟩ = 1.377`; what is left needs the whole's joint spin record (HadronConstants §2,
   ParticleSubstrate "Joint spin readout"). The published 1.4–2.6% axial-shift estimate sets an
   unknown counterterm contribution to zero; its 871–889 s diagnostic band is not a parameter-free
   E8 lifetime prediction. Do not insert measured `g_A` as the derivation.

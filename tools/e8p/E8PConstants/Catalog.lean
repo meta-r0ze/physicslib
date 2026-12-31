@@ -233,7 +233,7 @@ def bounds : Key → Rat × Rat
   | .baryonPm3J => (6.07e-10, 6.08e-10)
   | .pionPlusMeV => (139.570411, 139.570412)
   | .lambda0MeV => (1113.47878, 1113.47879)
-  | .gANucleon => (1.2842, 1.2844)
+  | .gANucleon => (1.2979, 1.2980)
   | .lambdaMomentCore => (-0.64085, -0.64084)
   | .omegaMomentCore => (-1.92255, -1.92252)
   | .fPiMeV => (130.27, 130.28)
@@ -261,7 +261,7 @@ def bounds : Key → Rat × Rat
   | .bRes => (15.3260359807, 15.3260359808)
   | .neutronSpectralFraction => (0.45, 1)
   | .muonLifetimeSeconds => (2.1969728e-6, 2.1969821e-6)
-  | .neutronLifetimePredicted => (867.9, 868.3)
+  | .neutronLifetimePredicted => (852.7, 853.1)
   | .pionLifetimePredicted => (2.61592e-8, 2.61602e-8)
   | .kaonMuLifetimeSeconds => (1.99692e-8, 1.99700e-8)
   | .kaonPionRatio => (1.309978, 1.309980)
@@ -576,7 +576,7 @@ def Key.decayInfo : Key → Option DecayInfo
       "E8 G_F and the canonical muon row; hadronic terms are a model allowance, not an E8 input"⟩
   | .neutronLifetimePredicted => some ⟨"inclusive beta-channel lifetime approximation", "n -> p e nubar [gamma]",
       "continuum; full Fermi factor and electron outer radiative correction; axial EM matching and recoil omitted",
-      "dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 1.2843 from the carrier and its pion cloud (PionCloud); full Fermi factor and electron outer radiative correction included via the interval-certified supplied integral tools/neutron_rc_certificate.py"⟩
+      "dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 1.2979 from the carrier and its pion cloud (PionCloud); full Fermi factor and electron outer radiative correction included via the interval-certified supplied integral tools/neutron_rc_certificate.py"⟩
   | .pionFiniteWidth => some ⟨"muonic partial width", "pi+ -> mu+ nu",
       "two-body tree; all finite modes open", "no CKM or radiative factor; intermediate"⟩
   | .pionFiniteLifetime | .pionFiniteLifetimeSeconds => some ⟨"inverse muonic partial width", "pi+ -> mu+ nu",
@@ -641,7 +641,7 @@ def Key.caveat : Key → String
   | .pionLifetimePredicted => "Inclusive muonic partial lifetime. The pull excludes uncertainty in δπ."
   | .kaonMuLifetimeSeconds => "Shares comparison inputs with the scored K/π width ratio."
   | .muonLifetimeSeconds => "Three-loop central calculation with the Tier Ladder muon. The hadronic allowance is separate."
-  | .neutronLifetimePredicted => "Continuum β decay. Iβ includes the Fermi factor and outer radiative correction. The axial calculation is first order."
+  | .neutronLifetimePredicted => "Continuum β decay. Iβ includes the Fermi factor and outer radiative correction. The axial calculation has the whole pion cloud."
   | .pionFiniteWidth | .pionFiniteLifetime | .pionFiniteLifetimeSeconds =>
       "raw muonic partial channel; no CKM or radiative factor; finite modes all open; broad intermediate enclosure"
   | .kaonFiniteWidth | .kaonFiniteLifetime | .kaonFiniteLifetimeSeconds =>
@@ -651,7 +651,7 @@ def Key.caveat : Key → String
   | .rydbergEV | .bohrRadius => "atoms comparison; unit-sensitive"
   | .generations => "nonzero glue cosets of the aligned D4+D4 placement (exact count, no input); the total singlet is invisible (ProgramClasses.invisible_iff); N_nu counts light neutrinos (m < m_Z/2) only"
   | .lambda0MeV => "template only (hold plus covering), no rest term"
-  | .gANucleon => "cloud calculation uses the proposed Δ gap of 9/2 lines (SpinFlip); cloud integrals supplied from tools/carrier_pion_cloud.py; first order (PionCloud)"
+  | .gANucleon => "cloud calculation uses the proposed Δ gap of 9/2 lines (SpinFlip, pair-flip pricing premise); the whole cloud, supplied from tools/nucleon_cloud_exact.py (PionCloud)"
   | .lambdaMomentCore | .omegaMomentCore => "core only: each part read at the whole's share (MagneticShare); no kaon cloud"
   | _ => ""
 
@@ -739,7 +739,7 @@ def Key.leanFormula : Key → String
   | .baryonPm3J => "ParticleTransfer.Values.jarlskogGeo / ↑E8Substrate.E8Values.nu / (Real.pi * ↑E8Substrate.E8Values.Delta * (↑E8Substrate.E8Values.intrinsicLoad + ↑E8Substrate.E8Values.chi / ↑E8Substrate.E8Values.D))"
   | .pionPlusMeV => "HadronConstants.CompositeMasses.pionPlus * ParticleAction.SharedUnits.me"
   | .lambda0MeV => "HadronConstants.CompositeTemplate.template HadronSubstrate.Composite.lambda0 * ParticleAction.SharedUnits.me"
-  | .gANucleon => "4 * HadronTransitions.PionCloud.x0 * HadronTransitions.PionCloud.sigmaZ * (1 + 8 / (3 * HadronTransitions.PionCloud.fpiMeV ^ 2) / HadronTransitions.PionCloud.x0 * HadronTransitions.PionCloud.bracket)"
+  | .gANucleon => "4 * HadronTransitions.PionCloud.x0 * HadronTransitions.PionCloud.sigmaZ * HadronTransitions.PionCloud.cloudKeeps"
   | .lambdaMomentCore => "-(1 / 3) * (HadronConstants.CompositeMasses.proton / HadronConstants.MagneticShare.strangeShare)"
   | .omegaMomentCore => "-(HadronConstants.CompositeMasses.proton / HadronConstants.MagneticShare.strangeShare)"
   | .fPiMeV => "HadronTransitions.PionWidth.pionDecayConstantE8 * ParticleAction.SharedUnits.me"
