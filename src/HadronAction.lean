@@ -36,6 +36,9 @@ import HadronAction.ReturnRate
 import HadronAction.SpinRoom
 import HadronAction.TotalPillars
 import HadronAction.AxialRoom
+import HadronAction.AnyBaryon
+import HadronAction.PairPillars
+import HadronAction.TurnedVacuum
 
 /-! # HadronAction
 

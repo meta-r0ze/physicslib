@@ -101,6 +101,7 @@ operation word (SCOPE). The proton's `−1` is solved since: it was half of a do
 
 ### Kaons (after the nucleons)
 
+- **The step between the two.** The rule of p and n gives `14.6` electrons from the quarks (`WaysOut.kaon_step`), and with half a unit for the charge `6.2` MeV for the `3.93` that is measured. With the nine returns of a pion it is `2.9`. So the rule is not that of a pair. The quarks give nothing to the step of the pions (`pion_step`), so this one tests the charge alone: do it first.
 - **K⁺ offset −9 (O).** Delete it (value change, +9 m_e). Hold until K⁺'s binding and the K⁰ work
   below are derived, so the kaon rows change once.
 - **Binding.** `halfTurnShare` is over the 14 type-preserving quark channels; K⁰ = d s̄ is

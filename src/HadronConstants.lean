@@ -13,6 +13,7 @@ import HadronConstants.StrangeCost
 import HadronConstants.SpinFlavorMasses
 import HadronConstants.SpinFlip
 import HadronConstants.IsospinSteps
+import HadronConstants.WaysOut
 import HadronConstants.StrongDressing
 import HadronConstants.Values
 

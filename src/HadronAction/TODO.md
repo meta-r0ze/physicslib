@@ -25,6 +25,25 @@ This library has two accounts, and no theorem joins them.
 
 **For the proton and the neutron all six are there**, given that premise and that the bill of the hops is not negative. The price of a flip is asked for by the Δ and not by them. One test is left: the inertia of the whole has to be its rate at rest.
 
+## All hadrons, pillar by pillar
+
+What holds a whole does not read which kinds its parts are (`AnyBaryon`, `PairPillars`). So most of the work on the nucleon goes over.
+
+| Pillar | p, n | Λ, Σ, Ξ, Ω | Δ, Σ*, Ξ* | Pions | Kaons |
+| --- | --- | --- | --- | --- | --- |
+| Protocol | Closed | Closed | Closed. They ask for the price of a flip | Closed | Closed |
+| Map | Closed | Closed | Closed | Closed | Closed |
+| Margin, inside | Closed as a bound | The same | The same | The same, less than one link at the start | The same |
+| Margin, ways out with the kinds kept (HadronConstants `WaysOut`) | None | Closed, given both prices | **Open: they do not last**, given both prices | None | None |
+| Toll | Closed | Closed | Closed | Closed | Closed |
+| Governor | Closed | Closed | Closed | Closed | Closed |
+| Capacity | Closed given the premise of the row | The same premise. How the vacuum gives way with an s in it is open | As before | **Open: a pair holds no cone, so its zero is not fixed** | **Open, the same**, and what an s costs |
+
+So three things are left for all of them, and none is of one hadron alone: **the price of a link, the price of a flip, and what an s costs.** The first is a number of the link system ([E8Action](../E8Action/TODO.md)).
+
+* **The steps within a family.** Hops and field give p and n, the Σ and the Ξ. By hand they fail for two others: `0.2` MeV for the step from the Δ with charge two to that with none, where two to three are seen, and `6.2` for the kaons, where `3.93` is seen. The pions have `1.3` for `4.6`.
+* **The pion as a turn of the hold.** A small turn is such a pair (`TurnedVacuum`). **Next:** the even part of a hop is a hold too, so on E8 the turn is dear. Find what it becomes when links are put together. The spin of a nucleon asks for the same.
+
 ## The total of a nucleon
 
 **How wide is a nucleon in links?** By number (`tools/nucleon_scaling.py`), for quarks with no mass and a price `s` for a link, with the zero of the total where no hop and no link cost nothing:
