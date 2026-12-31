@@ -246,7 +246,7 @@ ParticleConstants
     basis   = derived given ParticleConstants.CoefficientPremises · perLeg and margin
     Lean    = ParticleConstants.RowTemplate.leptonRowValue ParticleConstants.RowTemplate.LeptonRow.mu
     theorem = ParticleConstants.Values.muon_value
-    note    = canonical row (RowTemplate); -2.3 sigma against CODATA (HFS with bound-state QED theory error, disputed), -0.2 sigma against the direct moment-ratio route (FC TODO)
+    note    = canonical row (RowTemplate); -2.3 sigma against CODATA (HFS with bound-state QED theory error, disputed), -0.2 sigma against the direct moment-ratio route (ParticleConstants TODO)
     exp[1]  = 206.768282700000 ± 0.000004600000  (mohr_codata_2025)
     diff[1] = -0.000010450000
     σ[1]    = -2.28
@@ -258,7 +258,7 @@ ParticleConstants
     basis   = derived given ParticleConstants.CoefficientPremises · holonomy and configuration
     Lean    = ParticleConstants.RowTemplate.strangeRow / ParticleConstants.RowTemplate.downRow
     theorem = ParticleConstants.Values.sOverD_value
-    note    = colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair)
+    note    = colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (ParticleConstants.LightPair)
     comparison = PDG mass-input interval envelope; individual inputs have 90% confidence, with no asserted joint confidence or Gaussian sigma; ratio is scheme-specified, and common QCD running cancels.
     exp  = 19.893617021276 ± 0.480000000000  (pdg_2024_msbar_2gev_propagated_90pct_inputs)
     diff = 0.071382978723
@@ -268,7 +268,7 @@ ParticleConstants
     basis   = derived given ParticleConstants.CoefficientPremises · holonomy and configuration
     Lean    = ParticleConstants.RowTemplate.strangeRow / ((ParticleConstants.RowTemplate.upRow + ParticleConstants.RowTemplate.downRow) / 2)
     theorem = ParticleConstants.Values.sOverMud_value
-    note    = colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair)
+    note    = colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (ParticleConstants.LightPair)
     exp  = 27.227000000000 ± 0.081000000000  (flag_2024)
     diff = -0.007000000000
     σ    = -0.09
@@ -277,7 +277,7 @@ ParticleConstants
     basis   = derived given ParticleConstants.CoefficientPremises · holonomy and configuration
     Lean    = ParticleConstants.RowTemplate.upRow / ParticleConstants.RowTemplate.downRow
     theorem = ParticleConstants.Values.uOverD_value
-    note    = colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair)
+    note    = colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (ParticleConstants.LightPair)
     exp  = 0.465000000000 ± 0.024000000000  (flag_2024)
     diff = 0.001950000000
     σ    = +0.08
@@ -307,7 +307,7 @@ ParticleConstants
     basis   = derived given ParticleConstants.CoefficientPremises · carriedArea and returnCoordination
     Lean    = ParticleConstants.RowTemplate.bottomRow / ParticleConstants.RowTemplate.strangeRow
     theorem = ParticleConstants.Values.bOverS_value
-    note    = colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)
+    note    = colour rows compared only as ratios at one scale (ReadoutScale); c row uses the carried provision of RowTemplate.row_c
     exp  = 53.930000000000 ± 0.120000000000  (fnal_milc_tumqcd_2018)
     diff = 0.098000000000
     σ    = +0.81
@@ -316,7 +316,7 @@ ParticleConstants
     basis   = derived given ParticleConstants.CoefficientPremises · carriedArea and returnCoordination
     Lean    = ParticleConstants.RowTemplate.charmRow / ParticleConstants.RowTemplate.strangeRow
     theorem = ParticleConstants.Values.cOverS_value
-    note    = colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)
+    note    = colour rows compared only as ratios at one scale (ReadoutScale); c row uses the carried provision of RowTemplate.row_c
     exp[1]  = 11.766000000000 ± 0.030000000000  (flag_2024)
     diff[1] = 0.029500000000
     σ[1]    = +0.98
@@ -328,7 +328,7 @@ ParticleConstants
     basis   = derived given ParticleConstants.CoefficientPremises · carriedArea and returnCoordination
     Lean    = ParticleConstants.RowTemplate.bottomRow / ParticleConstants.RowTemplate.charmRow
     theorem = ParticleConstants.Values.bOverC_value
-    note    = colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)
+    note    = colour rows compared only as ratios at one scale (ReadoutScale); c row uses the carried provision of RowTemplate.row_c
     exp[1]  = 4.577000000000 ± 0.008000000000  (fnal_milc_tumqcd_2018)
     diff[1] = 0.003500000000
     σ[1]    = +0.43
@@ -618,11 +618,11 @@ HadronTransitions
     σ    = -1.00
   g_a_nucleon  —  gA = 4x₀⟨Σz⟩(1 + cloud correction)
     value   = [1.284200000000000000, 1.284400000000000000] dimensionless
-    basis   = uses supplied calculations · PionCloud first order, assumed Δ gap 9/2 lines
+    basis   = uses supplied calculations · PionCloud first order, proposed Δ gap 9/2 lines (pair-flip premise)
     inputs  = mₑ=0.51099895069 MeV (CODATA 2022, SIUnits) · Σz=0.826 (confined_carrier.py), JNN,ND,DD=(613.2,331.2,184.7) MeV² (carrier_pion_cloud.py)
     Lean    = 4 * HadronTransitions.PionCloud.x0 * HadronTransitions.PionCloud.sigmaZ * (1 + 8 / (3 * HadronTransitions.PionCloud.fpiMeV ^ 2) / HadronTransitions.PionCloud.x0 * HadronTransitions.PionCloud.bracket)
     theorem = HadronTransitions.PionCloud.gA_bounds
-    note    = cloud calculation uses the proposed Δ gap of 9/2 lines (SpinFlip); cloud integrals supplied from tools/carrier_pion_cloud.py; first order (PionCloud)
+    note    = cloud calculation uses the proposed Δ gap of 9/2 lines (SpinFlip, pair-flip pricing premise); cloud integrals supplied from tools/carrier_pion_cloud.py; first order (PionCloud)
     exp  = 1.275400000000 ± 0.001300000000  (pdg_2024)
     diff = 0.008900000000
     σ    = +6.84
@@ -631,8 +631,8 @@ HadronTransitions
     basis   = derived given finite channel choice · MesonFiniteChannels / NeutronPrediction
     inputs  = cube side=3, cutoff=253/100 (NeutronPrediction)
     Lean    = (1 * 1 * ∑ p ∈ ParticleTransitions.betaOpenModes HadronTransitions.neutronCube HadronTransitions.neutronCutoff, ParticleTransitions.betaSpectralWeight HadronTransitions.neutronCube (↑p.1 + 1) (↑p.2.1 + 1) (↑p.2.2 + 1)) / ∑ p, ParticleTransitions.betaSpectralWeight HadronTransitions.neutronCube (↑p.1 + 1) (↑p.2.1 + 1) (↑p.2.2 + 1)
-    theorem = HadronTransitions.neutronSpectralFraction_bounds
-    note    = finite 3x3x3 channel; only lowest mode open; crude bounds
+    theorem = HadronTransitions.neutronSpectralFraction_bounds_weighted
+    note    = finite 3x3x3 channel; only the lowest mode is open; bounds from the exact mode-weight decomposition
   kaon_pion_width_ratio  —  ΓKμ/Γπμ = tree ratio × (1+δK)/(1+δπ)
     value   = [1.309978000000000000, 1.309980000000000000] dimensionless
     basis   = uses supplied calculations · ChargedCurrentRate, SCOPE.md#outside-comparisons
@@ -1000,7 +1000,7 @@ HadronTransitions
     σ    = -3.79
   neutron_lifetime_predicted_s  —  τₙ = 2π³ tₑ/[GF(1)² × neutron normalization × axial factor × Iβ]
     value   = [867.900000000000000000, 868.300000000000000000] s
-    basis   = uses supplied calculations · PionCloud first order, assumed Δ gap 9/2 lines
+    basis   = uses supplied calculations · PionCloud first order, proposed Δ gap 9/2 lines (pair-flip premise)
     inputs  = mₑ=0.51099895069 MeV (CODATA 2022, SIUnits) · ℏc=197.3269804593024659 MeV fm (SIUnits) · c=299792458 m/s (SI) · p (5,2), n (3,1) Toll legs and Margin divisor (CompositeTemplate.proposed, selected against data) · Σz=0.826 (confined_carrier.py), JNN,ND,DD=(613.2,331.2,184.7) MeV² (carrier_pion_cloud.py) · ΔRV=0.02467 (1807.10197), Iβ=1.717128983844162 (neutron_rc_certificate.py)
     Lean    = 2 * (ParticleAction.PhysicalUnits.electronTime * Real.pi ^ 3) / (Values.fermi 1 ^ 2 * (HadronTransitions.NeutronContinuum.neutronNorm * HadronTransitions.NeutronContinuum.axialFactor * HadronTransitions.NeutronContinuum.neutronRadiativeIntegral))
     theorem = HadronTransitions.NeutronContinuum.neutronLifetimeContinuumCompleteSeconds_bounds
@@ -1142,20 +1142,20 @@ E8Constants
 ParticleConstants
   ! muon_ratio: model [206.768272200000000000, 206.768272300000000000] dimensionless
       exp 206.768282700000 ± 0.000004600000 (mohr_codata_2025); diff -0.000010450000; σ -2.28
-      note: canonical row (RowTemplate); -2.3 sigma against CODATA (HFS with bound-state QED theory error, disputed), -0.2 sigma against the direct moment-ratio route (FC TODO)
+      note: canonical row (RowTemplate); -2.3 sigma against CODATA (HFS with bound-state QED theory error, disputed), -0.2 sigma against the direct moment-ratio route (ParticleConstants TODO)
   ✓ muon_ratio: model [206.768272200000000000, 206.768272300000000000] dimensionless
       exp 206.768277000000 ± 0.000024000000 (liu_lampf_1999_moment_ratio); diff -0.000004750000; σ -0.20
-      note: canonical row (RowTemplate); -2.3 sigma against CODATA (HFS with bound-state QED theory error, disputed), -0.2 sigma against the direct moment-ratio route (FC TODO)
+      note: canonical row (RowTemplate); -2.3 sigma against CODATA (HFS with bound-state QED theory error, disputed), -0.2 sigma against the direct moment-ratio route (ParticleConstants TODO)
   · ms_over_md: model [19.964000000000000000, 19.966000000000000000] dimensionless
       exp 19.893617021276 ± 0.480000000000 (pdg_2024_msbar_2gev_propagated_90pct_inputs); diff 0.071382978723; σ n/a (non-Gaussian input interval)
-      note: colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair)
+      note: colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (ParticleConstants.LightPair)
       comparison: PDG mass-input interval envelope; individual inputs have 90% confidence, with no asserted joint confidence or Gaussian sigma; ratio is scheme-specified, and common QCD running cancels.
   ✓ ms_over_mud: model [27.219000000000000000, 27.221000000000000000] dimensionless
       exp 27.227000000000 ± 0.081000000000 (flag_2024); diff -0.007000000000; σ -0.09
-      note: colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair)
+      note: colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (ParticleConstants.LightPair)
   ✓ mu_over_md: model [0.466900000000000000, 0.467000000000000000] dimensionless
       exp 0.465000000000 ± 0.024000000000 (flag_2024); diff 0.001950000000; σ +0.08
-      note: colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair)
+      note: colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (ParticleConstants.LightPair)
   ✓ tau_ratio: model [3477.360000000000000000, 3477.370000000000000000] dimensionless
       exp 3477.360000000000 ± 0.180000000000 (pdg_2024); diff 0.005000000000; σ +0.02
       note: canonical row (RowTemplate), carried legs included
@@ -1167,19 +1167,19 @@ ParticleConstants
       note: budget level v/sqrt2 times sqrt(169/172): the t reflects its three unfired colour-read cells (TopReserve); direct mass, pole ambiguity about 0.5 GeV
   ✓ mb_over_ms: model [54.027000000000000000, 54.029000000000000000] dimensionless
       exp 53.930000000000 ± 0.120000000000 (fnal_milc_tumqcd_2018); diff 0.098000000000; σ +0.81
-      note: colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)
+      note: colour rows compared only as ratios at one scale (ReadoutScale); c row uses the carried provision of RowTemplate.row_c
   ✓ mc_over_ms: model [11.795000000000000000, 11.796000000000000000] dimensionless
       exp 11.766000000000 ± 0.030000000000 (flag_2024); diff 0.029500000000; σ +0.98
-      note: colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)
+      note: colour rows compared only as ratios at one scale (ReadoutScale); c row uses the carried provision of RowTemplate.row_c
   ✓ mc_over_ms: model [11.795000000000000000, 11.796000000000000000] dimensionless
       exp 11.784000000000 ± 0.022000000000 (fnal_milc_tumqcd_2018); diff 0.011500000000; σ +0.52
-      note: colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)
+      note: colour rows compared only as ratios at one scale (ReadoutScale); c row uses the carried provision of RowTemplate.row_c
   ✓ mb_over_mc: model [4.580000000000000000, 4.581000000000000000] dimensionless
       exp 4.577000000000 ± 0.008000000000 (fnal_milc_tumqcd_2018); diff 0.003500000000; σ +0.43
-      note: colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)
+      note: colour rows compared only as ratios at one scale (ReadoutScale); c row uses the carried provision of RowTemplate.row_c
   ✓ mb_over_mc: model [4.580000000000000000, 4.581000000000000000] dimensionless
       exp 4.586000000000 ± 0.012000000000 (hpqcd_2021); diff -0.005500000000; σ -0.46
-      note: colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)
+      note: colour rows compared only as ratios at one scale (ReadoutScale); c row uses the carried provision of RowTemplate.row_c
 
 ParticleTransitions
   ~ tau_mu_over_e: model [0.972500000000000000, 0.973000000000000000] dimensionless
@@ -1316,7 +1316,7 @@ HadronTransitions
       comparison: PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings
   ! g_a_nucleon: model [1.284200000000000000, 1.284400000000000000] dimensionless
       exp 1.275400000000 ± 0.001300000000 (pdg_2024); diff 0.008900000000; σ +6.84
-      note: cloud calculation uses the proposed Δ gap of 9/2 lines (SpinFlip); cloud integrals supplied from tools/carrier_pion_cloud.py; first order (PionCloud)
+      note: cloud calculation uses the proposed Δ gap of 9/2 lines (SpinFlip, pair-flip pricing premise); cloud integrals supplied from tools/carrier_pion_cloud.py; first order (PionCloud)
   ✓ f_pi_mev: model [130.270000000000000000, 130.280000000000000000] MeV
       exp 130.200000000000 ± 0.800000000000 (flag_2024); diff 0.075000000000; σ +0.09
       note: EmissionSpace counts the cone and surviving exits.
@@ -1556,7 +1556,7 @@ Unknown correlations and omitted physical corrections are not supplied as fitted
 | quantity | model midpoint | reference | why not scored |
 |---|---:|---|---|
 | `electron_yukawa` | 2.9350284e-6 | 2.9350000e-6 ± 1.0e-9 (navas_review_2024) | closure value; repeats the vev comparison; no direct measurement of y_e exists |
-| `ms_over_md` | 19.965000 | 19.893617 ± 0.48 (pdg_2024_msbar_2gev_propagated_90pct_inputs) | colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair) |
+| `ms_over_md` | 19.965000 | 19.893617 ± 0.48 (pdg_2024_msbar_2gev_propagated_90pct_inputs) | colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (ParticleConstants.LightPair) |
 | `baryon_pmJ` | 5.9300000e-10 | 6.1200000e-10 ± 4.0e-12 (planck_2018) | Paper IV J; disagrees with Paper III (papers_disagree); not scored, compare baryon_pm3J |
 | `z_eq` | 3377.2121 | 3387.0000 ± 21 (planck_2018) | the multiplier 1075 is assigned; not scored |
 | `dark_raw` | 5.1666666 | 5.3600000 ± 0.050 (planck2018) | raw ratio before correction; not scored, compare omega_ratio |

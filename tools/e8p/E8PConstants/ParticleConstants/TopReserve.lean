@@ -4,14 +4,16 @@ import E8Constants.Values
 # The t row's reserve against the measured top mass (comparison leaf)
 
 The t row is at the budget level: `m_t = y v/√2`, with `y` the transmission amplitude of the
-interface (FC `MassInterface.coupling_bounds`: `y = 1` exactly when the interface is matched).
-`v` is the E8 VEV (`E8Constants.Values.vev_bounds`). Against the measured top mass
+interface (`ParticleConstants.MassInterface.coupling_bounds`: `y = 1` exactly when the interface
+is matched). `v` is the E8 VEV (`E8Constants.Values.vev_bounds`). Against the measured top mass
 172.57(29) GeV (PDG; ATLAS + CMS 172.52(33)):
 
-* `zero_reserve_excluded`: `y = 1` (the retired zero reserve; the B-only reservation
-  policy `ColourRecord.reserved` for an unread record) gives `v/√2 = 174.10`, more than `5σ` high.
-* `three_cells_fit`: a reserve of three of the `D × Δ = 172` grid cells, `y² = 169/172`, gives
-  `172.578`, inside `1σ`. A candidate reading, not adopted (FC TODO).
+* `zero_reserve_excluded`: the zero-reserve reading `y = 1` (the B-only reservation policy
+  `ColourRecord.reserved` for an unread record) gives `v/√2 = 174.10`, more than `5σ` high.
+* `three_cells_fit`: the t row's reserve of three of the `D × Δ = 172` grid cells,
+  `y² = 169/172` (`ParticleConstants.TopReserve.top_amplitude_sq`), gives `172.578`, inside `1σ`.
+  The row uses this transmitted share (`ParticleConstants.TopReserve.top`), conditional on the
+  colour-read allocation premise (`TopReserve.blind_allocation`; SCOPE "Top read allocation").
 -/
 
 noncomputable section
