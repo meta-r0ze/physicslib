@@ -14,6 +14,8 @@ The twelve silent roots let a quark move with no step of the clock (`E8Transitio
 
 **By number** (`tools/quark_orbit.py`): one quark in the field of the other two. The distance depends on one ratio, the price of a link over the price of a hop. It is about `8` links for `0.13`, `2.4` for `1`, `1.2` for `3` and `0.3` for `8`.
 
+With a price for spins alike this changes (`HadronAction.Together`).
+
 **Premises.** The law of Gauss for colour, and the price of a link with colour in `ParticleAction.ColourConfinement`. That is a floor and no price of a pulse. The prices of the hops and the masses are put in.
 -/
 

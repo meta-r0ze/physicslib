@@ -105,6 +105,7 @@ E8Transitions/SecondOrder.second 1/2
 HadronAction/NucleonGross.book 1/43
 HadronAction/NucleonGross.update 1/43
 HadronAction/NucleonSpin.triplets 1/2
+HadronAction/Together.nucleon 3/2
 HadronConstants/MagneticShare.lambdaCore 1/3
 HadronConstants/MagneticShare.magSigma -1/3 2/3
 HadronSubstrate/Composite.isospin3 -1/2 1/2

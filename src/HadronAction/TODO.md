@@ -11,9 +11,11 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 
 The operations of a nucleon are terms of one total and no visits (`SpinRate`). The terms are the walls of each quark, the hop with its write on a link, the price of a link with colour, the exchange of colours, and the exchange of spins with the price `k` of a flip. The zero of the total and the strength of the colour exchange at one place say nothing (`CommonRate`). Three strengths are left: the hop, the link and `k`.
 
-1. **What does a link with colour cost?** About `30` prices of a hop if a triangle is read once in a tick, and about `5` if six times (`E8Action.ColourPrice`, E8Action TODO "The rounds and the D₄ action"). `ColourConfinement.fluxFloor` is a floor, and it is far below both.
-2. **Where does a nucleon get its size?** At `30` all three quarks are at one place for `99` parts in a hundred, and at `5` for about a half (`tools/quark_orbit.py`). So the size is no orbit on many links. The cube of `3 × 3 × 3` places in `E8Action.ConfinedWalk` is then no result of the links. Say what the radius `4ħ/(m_p c)` measures.
-3. **Why does an aligned pair pay `π` in each tick?** This is "Pair flip pricing" in SCOPE. In a total it is a strength.
+1. **The price of a flip and the price of a link do not fit (first).** In one total three quarks stay at one place only if a link costs `3/2` flips or more. A link costs `16/3` for a tick (`E8Action.ColourPrice`), and `3/2` flips are `14.1`. So one of three things has to go (`Together`):
+   * a flip costs three lines in this total. This is "Pair flip pricing" in SCOPE. A rate above one line can not be read off one pulse (`Together.same_step`), so ask first what three lines for one pair are;
+   * the three quarks are at one place, in the nucleon and in the Δ. The gap of `9/2` lines and the `5/3` of the axial count both take this;
+   * the bill of a link.
+2. **Where does a nucleon get its size?** With no price for a flip all three quarks are at one place for `99` parts in a hundred (`tools/quark_orbit.py`). With it a pair and a third quark one link away cost less. Say what the radius `4ħ/(m_p c)` measures.
 
 ## π⁰ occupied link
 

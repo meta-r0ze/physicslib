@@ -359,6 +359,7 @@ import E8Action.Execution.ModeRecord
 import E8Action.Execution.PersistingSelection
 import E8Action.GaugePriceScale
 import E8Action.ColourPrice
+import E8Action.LoopReading
 import E8Action.Link.CentrePulse
 import E8Action.Execution.RestProtocol
 import E8Action.Execution.WallDrives
