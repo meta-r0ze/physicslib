@@ -25,7 +25,9 @@ So here the readers are counted and not supplied.
 
 **One length for all.** `ThreeStrengths` takes light apart into two turns. By hand 32 readers then fit colour and the left turn at one length of a link, and the third part does not fit.
 
-**Premises.** Each state that a link moves is a record with a Map of its own, and so reads for itself. One pulse for all. The flag of `E8Action.CommonResponse`, for weak waves (`weak_flag`). The charges of the channels (SCOPE, Representation content).
+* `unread_drifts`: a state with no reader drifts at no cost, and PM's Map does not allow this. So each state reads for itself.
+
+**Premises.** The phase that a state gets in a round is a part of its record. All states are read in one tick. The flag of `E8Action.CommonResponse`, for weak waves (`weak_flag`). The charges of the channels (SCOPE, Representation content).
 -/
 
 noncomputable section
@@ -62,6 +64,13 @@ theorem must_read {ι : Type} [DecidableEq ι] (S : Finset ι) : (∀ θ : ι �
     norm_num at this
   · intro h θ flat s
     linarith [flat s (h s)]
+
+/-- **A state with no reader drifts.** There is a flux that costs nothing for all readers, and takes the phase of this state past each bound, a little more in each round. So it has no Map (`PersistenceMechanics.PillarNecessity.map_necessary`: with no gain toward its reference a record that drifts does not persist). -/
+theorem unread_drifts {ι : Type} [DecidableEq ι] (S : Finset ι) {s : ι} (unread : s ∉ S) : ∃ θ : ι → ℝ, (∀ t ∈ S, (1 - Real.cos (θ t)) / 2 = 0) ∧ ∀ bound : ℝ, ∃ rounds : ℕ, bound < rounds * θ s := by
+  refine ⟨Pi.single s 1, fun t ht => ?_, fun B => ?_⟩
+  · rw [Pi.single_eq_of_ne (fun e => unread (by rw [← e]; exact ht))]; simp
+  · obtain ⟨n, h⟩ := exists_nat_gt B
+    exact ⟨n, by rw [Pi.single_eq_same, mul_one]; exact h⟩
 
 /-- A state at a place: a channel and a spin. -/
 abbrev State := Channels × Fin 2

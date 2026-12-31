@@ -16,7 +16,9 @@ A line weighs across what it costs (`LineWeight.weight`), so its pull and its in
 * `wider`, `not_much`: two times as many waves add between `1/4` and `1/2` to `W`. **So a line has no width of its own**: it gets wider with its length without end, and only slowly.
 * By hand, for a line in a nucleon this is about `0.65/√s` for each way at a length of about `3/√s`. So it is no thin line there.
 
-**Premises.** Each wave has half of its rate in its least state, as an oscillator has. The swings are small. The mean square is by the usual count of an oscillator and is not proved here.
+**That each wave has half of its rate** in its least state is a theorem for small swings (`HalfRate.half`, `state`), and so is its mean square `1/(2ω)` (`HalfRate.spread`), from which `W` comes.
+
+**Limits.** The swings are small.
 -/
 
 noncomputable section

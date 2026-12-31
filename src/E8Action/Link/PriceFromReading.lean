@@ -12,7 +12,7 @@ A link is three systems, as a nucleon and a fermion are: **A** the room that it 
 | Protocol | To compare two routes is one event (`LoopReading.one_event`) | The law of Gauss after each tick (`LinkWorld.pulse_law`) | A hop has to write its link (`LinkWorld.must_write`) |
 | Map | A reader for each state that the link moves (`E8Transitions.ChannelReaders`) | `n`, with an angle as its partner. The two ends read `n` and `−n` (`LinkPillars.ends_read`) | One unit for one hop (`LinkPillars.hop_writes`) |
 | Margin | A flag is between zero and one (`Readers.flag_range`) | Two numbers differ by one at least (`LinkPillars.one_apart`) | The even part of a hop is `1` or `−1` of the odd one, and nothing between (`E8Transitions.RootHop.even_forced`) |
-| Toll | One flag counts one | **Made by A** (`toll`) | One price for a hop, alike in all twelve directions (`E8Transitions.RootHop.matter_step`). It is put in |
+| Toll | One flag counts one | **Made by A** (`toll`) | One price for a hop, alike in all twelve directions (`AnyTick.one_price`). It is a unit (`AnyTick.unit`) |
 | Governor | A new step clears the flags (`E8Action.ReturnFlag`) | The price of all numbers has a bound for all times (`OnePulse.field_refuses`) | The bill is kept, so a hop is paid by the links (`OnePulse.pulse_keeps`) |
 | Capacity | How many readers: one for each state | Large numbers are rare (`rare`), for each link by itself (`OneLink.one_link`) | One place in each wave (`E8Transitions.Filling`) |
 
@@ -25,7 +25,7 @@ A link is three systems, as a nucleon and a fermion are: **A** the room that it 
 * `rare`: **this is all that Capacity asks for.** The chance to be where the price is `p` or more is at most `(w + 2 B)/p`. The form `q n²/2` is not used.
 * That form is the one of a weak flux, `CoupledStep.price`. For large numbers the price goes up more slowly.
 
-**What the table rests on.** One pulse for all, a Map for each state, and the price of a hop.
+**What the table rests on.** A tick that keeps a bill with hops and prices in it (`AnyTick`), and that the phase of a state in a round is a part of its record. Then each state reads for itself, for one with no reader drifts (`E8Transitions.ChannelReaders.unread_drifts`).
 
 **Limits.** The values of a link are finite in number and commute here. For colour the mean of a kind takes the place of `winding`.
 -/

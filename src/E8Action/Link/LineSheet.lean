@@ -7,7 +7,7 @@ import E8Action.Link.TickTransfer
 **1. The area** (Protocol and Toll of a line). A line over time is a sheet, and its bill is one price for each triangle of it.
 * `flat`: **in the plane of two roots that make a triangle this is the area, exactly**, for a line along each direction of the plane and a step along each other one. `count` is the number of triangles.
 * `square`: for a line and a step at a right angle there is no triangle in the plane. Such a cell has four triangles (`TickTransfer.apex`), and two are what its area asks for, up to the factor `2/√3`. **So there a sheet costs `√3` times as much.**
-* So on few links the rule of the area holds in some planes and not in all. For a line that is long beside a link the sheet is rough and takes all directions. That the difference goes away then is the premise of `LineWeight`.
+* So on few links the rule of the area holds in some planes and not in all. For a line that is long beside a link the sheet is rough and takes all directions. The roots have no direction up to the fourth power (`QuietLink.four`), so the difference goes away then. That a long sheet is rough is the premise of `LineWeight`.
 
 **2. When does it break?** (Margin of a line.) A filled wave beside the line can be lifted, and the pair ends the line. Then two wholes are left.
 * `breaks`: this costs less than the line exactly if the line is longer than `(a + b)/s`, with `a` and `b` the bills of the two ends that come in, and `s` the price for a length.

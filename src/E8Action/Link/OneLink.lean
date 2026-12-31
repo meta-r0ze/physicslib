@@ -11,7 +11,8 @@ import E8Action.Link.OnePulse
 * `quiet`: a state where the link has the number zero gets nothing from `P` and nothing from `N` in the mean.
 * `one_link`: **the mean price on the link is at most `b` and what the state costs over a quiet one, at all times.** `b` is the bound of the few terms at this link. Neither of the two grows with the region: a far piece of the world adds the same to both bills.
 
-**Premise.** The rest of the world has its least bill in a state where the link has the number zero. The rest sees this number as one charge too much at one end and one too little at the other. So this says that the world costs no less with such a pair put in than without it.
+**What `rest` asks.** The rest of the world has its least bill in a state where the link has the number zero. The rest sees this number as one charge too much at one end and one too little at the other. So this says that the world costs no less with such a pair put in than without it.
+**For links and rounds alone this is a theorem** (`QuietLink.least`). With matter that hops it is a premise: the filled waves have signs of their own.
 -/
 
 noncomputable section

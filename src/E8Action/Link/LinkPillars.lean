@@ -20,8 +20,10 @@ This module is the place to see if the link system is done. The system is that o
 
 **This is one of three systems.** A link has a room, a record and an interface, as a nucleon has. This table is the record. The room is the reading of the triangles (`E8Transitions.Readers`), and the interface is the hop that writes (`LinkWorld`, `E8Transitions.RootHop`). `PriceFromReading` has the three side by side.
 
+**What the link rests on.** Not on the pulse: each tick that loses nothing and keeps the bill gives the same pillars and the same held records (`AnyTick`). The price of a hop is a unit, and it is one for all twelve roots (`AnyTick.unit`, `one_price`).
+
 **What is asked of the link system beyond this module:**
-1. That the tick of E8 is this pulse, with prices and hops at once (`OnePulse`, "What speaks for it").
+1. That the tick of E8 keeps a bill with hops and prices in it. This is the Governor of a record. That the machine has such a tick is not shown.
 2. Which slots of the machine hold the value of a link.
 3. The size of `q`. It is made by the number of readers (`E8Transitions.ChannelReaders`), and `α` stays as it is.
 -/

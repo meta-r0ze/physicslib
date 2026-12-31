@@ -33,7 +33,9 @@ There are three sizes in the link system, and they are not one thing.
 
 **So a price by place alone is the wrong bill for a line with ends that move.** It leaves out the weight across, and with it all that one end feels of the motion of the other.
 
-**Limits.** That the bill of a sheet goes by its area is for lines that are long beside a link, and alike in all directions. For links as long as a nucleon the price differs by direction (`ColourLine`). The line is straight.
+**Premise: a long sheet is rough**, so its pieces go along all roots alike. Then no direction is preferred, up to the fourth power of a step (`QuietLink.two`, `four`), and its bill goes by the area. In the plane of a triangle this holds with no premise (`LineSheet.flat`).
+
+**Limits.** For links as long as a nucleon the price differs by direction (`ColourLine`). The line is straight.
 -/
 
 noncomputable section
