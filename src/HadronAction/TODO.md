@@ -38,13 +38,28 @@ This library has two accounts, and no theorem joins them.
 | `0.5` | `0.004` | `5.7` | `0.58` |
 
 * **So the price `4.7` is not the one of a nucleon.** With it the quarks sit at one place, and this holds for the numbers of `TotalPillars` too (`1.47`, `6.88`). Its six pillars do not depend on the price.
-* **The row itself fixes the price**, at about `1.65`. A nucleon is then a link or so wide. No count of readers gives this price yet.
-* **If links are far smaller, the product goes past `4`**, to `6` or so, and does not settle on these lattices. Then an attraction at short distance has to take a third away. The exchange of colour is one, and it has no length of its own. Its strength is that of `E8Transitions.ChannelReaders`.
-* The zero is a reading. The inertia below has none.
+* **If links are far smaller, the price drops out** (`PriceOut.balance`, `any_price`). Then the product is one number of the shape. By number it goes to `6` or so and not to `4`, and only the exchange of colour can change it (`exchange`).
+
+**What fixes the price?** One number `n`, the sets of readers of a triangle, gives the price of each length of a line (`tools/link_price.cpp`). It falls fast and smoothly between `2` and `2.4`:
+
+| `n` | One link | Two links | Rate | Inertia | Size | Rate times size |
+| --- | --- | --- | --- | --- | --- | --- |
+| `1` | `4.7` | `9.4` | `6.50` | more than `50` | `0.16` | `1.0` |
+| `2` | `2.53` | `4.4` | `6.17` | `11.0` | `0.45` | `2.76` |
+| `2.1` | `2.21` | `3.9` | `6.01` | `7.2` | `0.57` | `3.45` |
+| `2.2` | `1.79` | `3.05` | `5.62` | `3.9` | `0.84` | `4.74` |
+| `2.4` | `0.74` | `0.89` | does not settle | | | |
+
+* **Rate and inertia have to be one number for a whole with the common speed.** They meet at `n = 2.13` or so (`PriceOut.meets`, `tools/nucleon_moves.py`). The zero is not chosen to fit, and neither the radius nor the mass of a proton is put in.
+* **There the product is `3.83`.** With the pull of the pion cloud on mass and size the radius of the proton comes to `0.774` fm and `g_A` to `1.249`, and the mass times the radius to `3.7`. The rows ask for `4`, and `0.841` and `1.275` are measured. So one total gives both within a tenth.
+* **`n` is no whole number, and this is as it should be.** The channels of E8 give `4 k` at a small link (`E8Transitions.ChannelReaders`). Links put together have fewer readers for each length (`E8Action.OddBlock`). So `2.13` says how long a link of the size of a nucleon is, and is no law of a link.
+* Left out: the lower waves of a quark, the spin in the hop, and the exact cost of three lines. The inertia is for `12` and `14` places, with an error that goes as one over `N⁴`.
+
+**Next, in Lean and not by number:** the product `3.8` against `4` with the lower waves of a quark in it. And how `n` falls when links are put together.
 
 The operations of a nucleon are terms of one total and no visits (`SpinRate`). The terms are the walls of each quark, the hop with its write on a link, the price of a link with colour, the triangles of the links, the exchange of colours, and what sees the spins. `tools/three_quarks.py` leaves out the triangles. The zero of the total and the strength of the colour exchange at one place say nothing (`CommonRate`).
 
-1. **The mass from motion (first).** The zero of the total is free (`CommonRate.any_rate`), so the rate at rest is no mass. The inertia is: `E(P) − E(0)` for a small momentum `P` of the whole. It has no zero and no length in it, if it is taken times the size. The rows ask for `4`. By number (`tools/whole_moves.py`, with no price of a flip) it does not settle on the lattices that were tried. For a link of `4.7` and six and eight places the product is `5.4` and `8.7`, and the inertia `33` and `53`. Find it for the whole lattice, or a bound. Then `zero_from_motion` gives the zero.
+1. **The mass from motion.** The zero of the total is free (`CommonRate.any_rate`), so the rate at rest is no mass. The inertia is: `E(P) − E(0)` for a small momentum `P` of the whole. It has no zero and no length in it, if it is taken times the size. The rows ask for `4`. By number (`tools/whole_moves.py`, with no price of a flip) it does not settle on the lattices that were tried. For a link of `4.7` and six and eight places the product is `5.4` and `8.7`, and the inertia `33` and `53`. Find it for the whole lattice, or a bound. Then `zero_from_motion` gives the zero.
 2. **Does the whole keep the common speed?** For a link of `4.7` the inertia so far is far more than the rate at rest (`7`), before the zero is moved. Look at `E(P)` for larger `P`. A whole that is one link wide feels the lattice.
 3. **The row of the Δ.** The hop with its write sees the spin, with the right signs (`E8Transitions.SpinWrite`). At one link for a tick it can not give `9/2` lines (`SpinRoom.too_small`), and by number it gives `4 · 10⁻⁵` (`tools/spin_contact.py`). The rows with three lines for a flip rest on a premise that has no reason now (SCOPE, "Pair flip pricing"). Their values stay.
 4. **Where does a nucleon get its size?** Say what the radius `4ħ/(m_p c)` measures. The three quarks are at one place or a link apart (`tools/three_quarks.py`).

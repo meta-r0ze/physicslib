@@ -37,11 +37,13 @@ Each of these is given the cited readings and the premises in SCOPE that its mod
 | Toll | How strong a quark takes hold of a pion, one over the decay constant | Given the count `1890` |
 | Governor, Capacity | How many pions are there | **Closed by number**: the least state with up to four pions (`tools/nucleon_cloud_exact.py`), with the same inputs. It is `0.19` pions in the mean |
 | Protocol | The gap to the Δ | Open. `9/2` lines have no reason now. No gap gives `1.322` |
-| Margin | How much of its bill a quark spends on its own hold, and not on motion. It keeps `(1 + 2 W/E)/3` of its spin (`E8Transitions.HeldSpin.kept`). `0.826` is from a cube with three places on an edge | **Open, and this decides.** It is one number, `W/E`: `0.74` in the cube and `0.68` with no box. It goes with the price of a link |
+| Margin | How much of its bill a quark spends on its own hold, and not on motion. It keeps `(1 + 2 W/E)/3` of its spin (`E8Transitions.HeldSpin.kept`). `0.826` is from a cube with three places on an edge | **Open, and this decides.** It is one number, `W/E`: `0.74` in the cube, and `0.70` in the total where rate and inertia meet (`HadronAction.PriceOut`) |
 
 **With the whole cloud `g_A` is `1.298`** against the measured `1.275`, and the lifetime is `853 s`. The cloud can not mend this, and the gap to the Δ is not booked twice in it (`tools/nucleon_cloud_gap.py`). What is left is Margin: three places on an edge is the smallest cube, and it is not the fine lattice that light needs ([E8Transitions TODO](../E8Transitions/TODO.md)). So this is again the question of the length of a link.
 
 **`g_A` with no box** (`tools/nucleon_scaling.py`, `tools/nucleon_no_box.py`). The box is a reading. In the total of the nucleon no quark has a box: its spin follows from how it moves, and the price of a link is fixed by the row itself, mass times size `4`. A quark then keeps `0.784`, and with the cloud `g_A` is `1.240`. The box gives `1.298`, and `1.275` is measured. So two shapes that are fixed in other ways lie on both sides, by two or three parts in a hundred. The scored value stays with the box. What the total leaves out: the lower waves of a quark, the exchange of colour, and the price of a flip.
+
+**The same with the price of a link fixed by the link** (HadronAction TODO, `PriceOut`). Rate and inertia of the nucleon have to be one number, and this fixes the price with no row and no radius put in. A quark then spends `0.70` of its bill on its hold and keeps `0.803` of its spin. `g_A` is `1.249`, and the radius `0.774` fm.
 
 ## Order of work
 
