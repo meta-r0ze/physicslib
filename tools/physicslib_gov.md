@@ -14,7 +14,7 @@ Meta: While this could be a full blown classic CI/CD with lints that are run eve
 [Build e8p] build e8p and update the e8p_output.txt (the default output when no arguments are passed in) 
 
 [e8p notes cleanup] Review the e8p_output.txt TODO's for any that can be closed and see if you can write the valid lean with no premise's etc that close it.  We are not trying to close everything, but doing basic cleanup of any todo that should have been closed, but we just have not got around to it. FOr example we proved out a bunch of other stuff that makes this easy to also do.
-[Lean AI linter] Review the repo for anything that would be flagged by ai_linter.md and fix that in module order.
+[Lean AI linter] Review the repo for anything that would be flagged by ai_lint.md and fix that in module order.
 [Do unblocked TODOs] Review the module TODO's files that the README says is "done" for anything simple to do and if you find anything do them.  Leave anything that isn't obvious alone, this is just a quick cleanup pass, noticing todos that might have become easily closable by recent works for example.
 
 # MAP tasks
@@ -34,6 +34,6 @@ Meta: While this could be a full blown classic CI/CD with lints that are run eve
 [Waste] Any obvious waste in the build system, here, or elsewhere whose improvement wouldn't introduce complexity?
 
 # MAR tasks
-
+[Split Work] If tasks are unable to finish because they have to much to do, they timeout, etc figure out if there is a tweak to help do the work in smaller chunks. (for example rather than building everything, build the modules one at a time)
 
 # The final task is to decide based on the work that just occurred when the next run should happen. This might be updating the job timer or a shell script depending on the environment it is being running.  (Then an hour or a week from now this file is re-read and we start all over)
