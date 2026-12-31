@@ -27,7 +27,20 @@ This library has two accounts, and no theorem joins them.
 
 ## The total of a nucleon
 
-**The links here are long ones.** The price `4.7` is for one set of readers, the least there is (`E8Transitions.Readers.at_most`). A link of the substrate has more, so colour is weak there and holds a nucleon over many links. So this total is for links as long as colour reaches. Which numbers do not depend on this is the first thing to say.
+**How wide is a nucleon in links?** By number (`tools/nucleon_scaling.py`), for quarks with no mass and a price `s` for a link, with the zero of the total where no hop and no link cost nothing:
+
+| Price of a link | All three at one place | Rate times size (the rows ask for `4`) | Spin that a quark keeps |
+| --- | --- | --- | --- |
+| `4.7`, one set of readers | `0.95` | `1.01` | `0.93` |
+| `2.0` | `0.52` | `3.3` | `0.84` |
+| `1.7` | `0.34` | `3.9` | `0.79` |
+| `1.0` | `0.05` | `5.2` | `0.68` |
+| `0.5` | `0.004` | `5.7` | `0.58` |
+
+* **So the price `4.7` is not the one of a nucleon.** With it the quarks sit at one place, and this holds for the numbers of `TotalPillars` too (`1.47`, `6.88`). Its six pillars do not depend on the price.
+* **The row itself fixes the price**, at about `1.65`. A nucleon is then a link or so wide. No count of readers gives this price yet.
+* **If links are far smaller, the product goes past `4`**, to `6` or so, and does not settle on these lattices. Then an attraction at short distance has to take a third away. The exchange of colour is one, and it has no length of its own. Its strength is that of `E8Transitions.ChannelReaders`.
+* The zero is a reading. The inertia below has none.
 
 The operations of a nucleon are terms of one total and no visits (`SpinRate`). The terms are the walls of each quark, the hop with its write on a link, the price of a link with colour, the triangles of the links, the exchange of colours, and what sees the spins. `tools/three_quarks.py` leaves out the triangles. The zero of the total and the strength of the colour exchange at one place say nothing (`CommonRate`).
 

@@ -41,6 +41,8 @@ Each of these is given the cited readings and the premises in SCOPE that its mod
 
 **With the whole cloud `g_A` is `1.298`** against the measured `1.275`, and the lifetime is `853 s`. The cloud can not mend this, and the gap to the Δ is not booked twice in it (`tools/nucleon_cloud_gap.py`). What is left is Margin: three places on an edge is the smallest cube, and it is not the fine lattice that light needs ([E8Transitions TODO](../E8Transitions/TODO.md)). So this is again the question of the length of a link.
 
+**`g_A` with no box** (`tools/nucleon_scaling.py`, `tools/nucleon_no_box.py`). The box is a reading. In the total of the nucleon no quark has a box: its spin follows from how it moves, and the price of a link is fixed by the row itself, mass times size `4`. A quark then keeps `0.784`, and with the cloud `g_A` is `1.240`. The box gives `1.298`, and `1.275` is measured. So two shapes that are fixed in other ways lie on both sides, by two or three parts in a hundred. The scored value stays with the box. What the total leaves out: the lower waves of a quark, the exchange of colour, and the price of a flip.
+
 ## Order of work
 
 Ranked by what waits on it, and not by the size of the miss (scoreboard of e8p).
