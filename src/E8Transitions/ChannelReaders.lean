@@ -16,15 +16,14 @@ So here the readers are counted and not supplied.
 
 **How often?**
 * `room`: a refresh serves each channel in a slot of its own, and there are 32. It has room for one round of them and not for two.
-* `at_most_two`: the vacuum of charged matter only weakens the pull on the way to far (`TwoStrengths.far_less`). So with `1/Z` far away `k` is one or two. `two`: with two it is `3/(128 π)`, `1/134.04`, and the vacuum has to take `2.99` to `3`.
+* `at_most_two`, `not_four`: **if** the vacuum only weakens the pull on the way to far (`TwoStrengths.far_less`), `k` is one or two with `1/Z` far away. This holds for a turn that swaps no states. Light on short links has a part that swaps (`ThreeStrengths.stronger`), so there this is no bound. `two`: with two it is `3/(128 π)`, `1/134.04`, at a link.
 
 **Two, for a wave of matter has two spins.** A link moves a state at a place, and this is a channel and a spin. The wall is in the channel (`CarrierChannels.wall`).
 * `must_read`: if each state has to know for itself if its triangle is flat, no state may go without a reader. More than one for a state is no event of its own (`E8Action.LoopReading.one_event`). So the readers are the states.
-* `states`: **these are 32, with eight sets of three colours, and `32/3` for the squares of the charges.** So `k = 2`. This is the most that `at_most_two` leaves. A wall of the spin that is not the wall of the channel would give four, and this is too much (`not_four`).
+* `states`: **these are 32, with eight sets of three colours, and `32/3` for the squares of the charges.** So `k = 2`.
 * **So no clock is asked for.** One pulse takes all states at once (`E8Action.OnePulse`), and the readers are not spread over the slots of a refresh. The reading by slots (`Readers.per_slot`) is another one, and the two do not go together: it gives `1/(43 π)` and this one `3/(128 π)`.
 
-**What is against one length for all.** By hand, with the usual laws for the strengths: colour with `k = 2` has its value at links far smaller than a nucleon, near the length of gravity, and the charge at links of `0.13` fm. So these counts
-and the usual laws do not go with one length of a link.
+**One length for all.** `ThreeStrengths` takes light apart into two turns. By hand 32 readers then fit colour and the left turn at one length of a link, and the third part does not fit.
 
 **Premises.** Each state that a link moves is a record with a Map of its own, and so reads for itself. One pulse for all. The flag of `E8Action.CommonResponse`, for weak waves (`weak_flag`). The charges of the channels (SCOPE, Representation content).
 -/

@@ -29,17 +29,41 @@ So three things are left for all composites:
 
 Each of these is given the cited readings and the premises in SCOPE that its module names. **So two numbers are left for the pair: the electric `σ/2` and `g_A`.**
 
-**`g_A` by its pillars** (`HadronTransitions.PionCloud`). By hand: with the measured `g_A` the other five pillars give the measured lifetime, within its error. So the whole miss of the lifetime is in `g_A`.
+**What `g_A` is.** A d gives its label away at one wall and is a u after it (`E8Action.ConfinedAxialCurrent.vertex_split`). `g_A` says how much of the spin of the nucleon goes with the label. It is no system of its own. **It is one reading that goes through the three systems of the nucleon**, and each gives a factor:
 
-| Pillar | Its part | Is it closed? |
-| --- | --- | --- |
-| Map | The count `5/3` | Closed (`HadronSubstrate.AxialCount`) |
-| Toll | How strong a quark takes hold of a pion, one over the decay constant | Given the count `1890` |
-| Governor, Capacity | How many pions are there | **Closed by number**: the least state with up to four pions (`tools/nucleon_cloud_exact.py`), with the same inputs. It is `0.19` pions in the mean |
-| Protocol | The gap to the Δ | Open. `9/2` lines have no reason now. No gap gives `1.322` |
-| Margin | How much of its bill a quark spends on its own hold, and not on motion. It keeps `(1 + 2 W/E)/3` of its spin (`E8Transitions.HeldSpin.kept`). `0.826` is from a cube with three places on an edge | **Open, and this decides.** It is one number, `W/E`: `0.74` in the cube, `0.70` with the upper waves of a free quark (`HadronAction.PriceOut`), and nearly one with all filled waves on long links (`HadronAction.VacuumRoom`). What takes it down is the open part |
+`g_A = 5/3 · (1 + 2 J)/3 · c`
 
-**With the whole cloud `g_A` is `1.298`** against the measured `1.275`, and the lifetime is `853 s`. The cloud can not mend this, and the gap to the Δ is not booked twice in it (`tools/nucleon_cloud_gap.py`). What is left is Margin: three places on an edge is the smallest cube, and it is not the fine lattice that light needs ([E8Transitions TODO](../E8Transitions/TODO.md)). So this is again the question of the length of a link.
+| | A. The room: a quark in the whole | B. The record: spin and label | C. The interface: the pairs around it |
+| --- | --- | --- | --- |
+| Its factor | `(1 + 2 J)/3`, the spin that a quark keeps. `J` is the join of its two walls | `5/3`, the count | `c`, what the pairs leave |
+| Its value | `0.826` in the box, `J = 0.74` | exact | `0.943` |
+| Protocol | Two walls are one held record (`E8Transitions.RootHop.wave_held`) | The singlet of colours, so spin and label go together (`HadronAction.HeldNucleon`, `HadronSubstrate.AxialCount`) | A pair is a turn of the hold (premise; `HadronAction.TurnedVacuum`) |
+| Map | One wall is read, and the spin with it (`E8Transitions.HeldSpin.kept`) | `5/3` (`AxialCount`) | The slope is read by the spin, with one half (`E8Transitions.WallTurn.half`) |
+| Margin | **The join `J` itself. Open, and this decides** | One common wave for all three keeps `5/3`, any other one takes from it (`HadronAction.AxialRoom.deficit`) | A pair costs the mass of a pion at least |
+| Toll | The price of a link. It is made by the readers ([E8Action](../E8Action/TODO.md)) | The price of a flip, the gap to the Δ. **No reason.** With no gap `g_A` is `1.322` for `1.298` | One over the decay constant, given the count `1890` |
+| Governor | Hops and lines cost the same at rest (`HadronAction.PriceOut.balance`), for a price in proportion | The record turns at one rate | The least state with its pairs. By number |
+| Capacity | How far a quark goes: the size of the nucleon | One state of colour | `0.19` pions in the mean. By number |
+
+**So B and C are done but for two prices, and A has one number that nobody has worked out.** It was one entry of six before, and it is a system.
+
+**What `J` is** (`E8Transitions.JoinSlope`). It is what the whole costs more if each quark gets a little more hold of its own. No box and no wave is in this. It is one if a quark stands still, and zero if it only moves.
+
+**By hand, what each `J` gives**, with the cloud done again for each one (`tools/nucleon_cloud_exact.py`):
+
+| `J` | Spin kept | Cloud leaves | `g_A` | Which |
+| --- | --- | --- | --- | --- |
+| `0.96` | `0.97` | `0.920` | `1.49` | All filled waves, links as long as a nucleon |
+| `0.74` | `0.826` | `0.943` | `1.298` | The box, three places on an edge. The scored value |
+| `0.715` | `0.81` | `0.945` | `1.276` | What the measured `1.275` asks for |
+| `0.70` | `0.80` | `0.947` | `1.262` | About the upper waves of a free quark |
+
+* **The pairs can not do it.** At `J = 0.96` they leave `0.92`, and `0.79` is asked for. So of the two ways that were left one is closed.
+* **So it is the length of a link.** On links as long as a nucleon a quark hardly moves, so `J` is near one. A nucleon is very many links wide, and there a quark has room to move.
+* The rows of the quarks give no `J`. A d for a u costs `5` in a nucleon and `4.57` in the rows, and an s costs `343` for about `164`. These slopes are above one, and a join is not. So a row is not the hold that a quark has in a whole.
+
+**Next:** find `J` for a nucleon that is many links wide. The bill has then no price of one link in it (`PriceOut.any_price`), and `J` is a pure number of the shape. Do it with all filled waves and the turn kept (`E8Transitions.EvenFalls`), or find a bound for the slope.
+
+**With the whole cloud `g_A` is `1.298`** against the measured `1.275`, and the lifetime is `853 s`. The cloud can not mend this, and the gap to the Δ is not booked twice in it (`tools/nucleon_cloud_gap.py`). What is left is the join: three places on an edge is the smallest cube, and it is not the fine lattice that light needs ([E8Transitions TODO](../E8Transitions/TODO.md)). So this is again the question of the length of a link.
 
 **`g_A` with no box** (`tools/nucleon_scaling.py`, `tools/nucleon_no_box.py`). The box is a reading. In the total of the nucleon no quark has a box: its spin follows from how it moves, and the price of a link is fixed by the row itself, mass times size `4`. A quark then keeps `0.784`, and with the cloud `g_A` is `1.240`. The box gives `1.298`, and `1.275` is measured. So two shapes that are fixed in other ways lie on both sides, by two or three parts in a hundred. The scored value stays with the box. What the total leaves out: the lower waves of a quark, the exchange of colour, and the price of a flip.
 
@@ -53,7 +77,7 @@ Ranked by what waits on it, and not by the size of the miss (scoreboard of e8p).
 | --- | --- | --- | --- |
 | 1 | What a moving part costs the whole (Λ, below) | Λ mass, both kaon masses, the share of s in the moments of Λ and Ω, and the emission count of the kaon (`f_K`, the K/π ratio) | Yes |
 | 2 | The emission counts `1890` and `1593` (HadronTransitions TODO) | `f_π`, `f_K`, K/π, π⁰, and the cloud of `g_A` | The pion can. The kaon waits on 1 |
-| 3 | `g_A`: the spin that a held quark keeps | The lifetime of the neutron | Waits on the joint spin record |
+| 3 | `g_A`: the join `J` of a quark in a nucleon that is many links wide | The lifetime of the neutron | Yes |
 | 4 | The last terms of p and n | One switch for Toll and Margin (`ThreeSystems.counts`). Their masses fit already | No. Waits on the sub-visit operation word (SCOPE) |
 
 The miss of the pion's lifetime is `24` errors of the measurement, but the supplied radiative correction has an error of `0.2 %` of its own, and with it the miss is about `2.3` errors.

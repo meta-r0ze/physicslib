@@ -13,7 +13,7 @@ bell over the angles `θ` of the three colours. It has a factor `(x/2)/sin(x/2)`
 * `fall`: side by side the bill at flat gets the factor `m²`, and so has the half. In a row only the number of sets is shared out. **What is lost in one step of `m` is `(1 − 1/m²)/2`**, the same at each number of sets. For `m = 3` it is `4/9` (`three_fall`).
 * `after`, `steps`: so from the eight sets of the states of E8 (`E8Transitions.ChannelReaders`) to `2.13` it takes between 13 and 14 steps of three.
 
-**By number** (`tools/readers_fall.py`) the loss is `0.4444` for each step at 40 sets and `0.445` to `0.45` down to about eight, with nothing put in. Below four it is more, `0.6` to `0.9`. With the first step, which changes the form, it is fourteen or fifteen steps from eight, so a nucleon is about `10⁷` links wide.
+**By number** (`tools/readers_fall.py`) the loss is `0.4444` for each step at 40 sets and `0.445` to `0.45` down to about eight, with nothing put in. Below four it is more, `0.6` to `0.9`. With the first step, which changes the form, it is fourteen or fifteen steps from eight, so by this rule a nucleon is about `10⁷` links wide. The rule takes too much for a step, and it has no matter in it. With the usual size of both (E8Constants `ReadersRun`) it is about `10¹⁸`.
 
 **Limits.** The two steps are the rule of thumb of `Grouped`, for colour in four directions. `fall` reads the number of sets at the flat point, and this is good for many sets.
 -/

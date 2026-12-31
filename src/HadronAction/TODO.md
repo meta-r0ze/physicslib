@@ -87,7 +87,7 @@ So three things are left for all of them, and none is of one hadron alone: **the
 
 * **But a quark keeps nearly all of its spin.** With no filled waves it was `0.83` at `n = 2.1`. So `g_A` is about `1.5` here and not `1.25`. The near match of the model with upper waves alone (above) was in part luck.
 * The reason: at these prices a wave of the vacuum has nearly all of its bill in the hold, `0.97` in the mean. **This is not from the even part of a hop.** With a hop that keeps the turn a quark keeps `0.96` to `0.99` all the same (`R` in the tool). It is from the price of a long link.
-* **Next:** two ways are left to take spin from a quark. Links that are short beside the nucleon (`n = 3`, more places), or the pairs with no colour that the closed shell leaves out. A pair is a turn of the vacuum, and it is cheap if a long link keeps a turn. So take the pairs first. The inertia with filled waves is not done, so `n` is not fixed here.
+* **Next:** the pairs with no colour leave `0.92` of such a `g_A`, and `0.79` is asked for ([HadronConstants](../HadronConstants/TODO.md)). So links that are short beside the nucleon are the one way left. What is asked for is the join `J`, the slope of the bill (`E8Transitions.JoinSlope`). The inertia with filled waves is not done, so `n` is not fixed here.
 * A vacuum with no hold of its own has nearly no gap near rest, so `finite` asks for a quark with some hold.
 
 **The fall of the readers.** `E8Action.ColourFall` brings the eight sets of a small link to the `2.13` here in about 15 steps of three, by a rule of thumb.
