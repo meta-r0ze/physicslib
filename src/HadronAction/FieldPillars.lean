@@ -12,7 +12,7 @@ The system is what the three charges write on the links of light, and what it co
 | Protocol | At each place the field that goes out is the charge there, after each tick. A hop that does not write breaks this | `E8Action.LinkWorld.pulse_law`, `must_write` |
 | Map | Far away the field reads the whole charge, one or none (`far`). Near by it reads how far apart the charges are (`apart`) | here |
 | Margin | A pair costs no more than the two by themselves (`pair_below`). So the proton pays more than the neutron at each shape, between a sixth and a half of the price `S` of a unit charge (`between`) | here |
-| Toll | **The price of a unit charge at a place, `S`.** At one place the proton has `S/2` and the neutron nothing (`together`). The rows ask for `S = σ` | not derived |
+| Toll | **The price of a unit charge at a place, `S`.** At one place the proton has `S/2` and the neutron nothing (`together`). The rows ask for `S = σ` | `HadronConstants.IsospinSteps` asks for it |
 | Governor | The bill of field and hops is one, and it is kept | `E8Action.OnePulse.field_refuses` |
 | Capacity | Large numbers on a link are rare, so the bill is finite | `E8Action.LinkPillars.few_at_all_times` |
 
@@ -22,7 +22,7 @@ The system is what the three charges write on the links of light, and what it co
 **By number** (`tools/nucleon_field.py`), with the three quarks as they move in the total of a nucleon, the strength `1/Z` and the length of a link from the radius of the proton: the proton pays `1.35` MeV more than the neutron, and `σ/2` is `1.28`. No number
 was fitted for this. A smooth ball of charge of the same size gives `0.7`, for it leaves out what each quark pays for its own field.
 
-**What is not done.** `S = σ`, exactly. By number a unit charge costs `3.7` MeV at a place, and `σ` is `2.6`, so the quarks are not always at one place, and `S` and `K` are not alike: this takes `0.5` MeV from `Σ⁻ − Σ⁺`. The magnetic part is left out.
+**The exact price.** `S = σ` is a premise. By number a unit charge costs `3.7` MeV at a place, and `σ` is `2.6`, so the quarks are not always at one place, and `S` and `K` are not alike: this takes `0.5` MeV from `Σ⁻ − Σ⁺`. The magnetic part is left out.
 -/
 
 namespace HadronAction.FieldPillars
