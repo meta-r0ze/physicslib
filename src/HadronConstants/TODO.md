@@ -79,7 +79,7 @@ operation word (SCOPE). The proton's `−1` is solved since: it was half of a do
 
 ## 2. Spin
 
-- **Light flip.** The price of a pair is a strength in the total of the nucleon (HadronAction TODO, "The total of a nucleon"). For pairs that share a quark the prices add up (`HadronAction.SpinRate.rate_adds`).
+- **Light flip.** **The three lines of a flip have no reason now**: the colour returns are alternatives of one pair and no lines (`E8Action.PairSubRecord.one_share`). The Δ, the ρ and all rows with a flip rest on this. No value is changed until HadronAction has the price from the hop and the links. The price of a pair is a strength in the total of the nucleon (HadronAction TODO, "The total of a nucleon"). For pairs that share a quark the prices add up (`HadronAction.SpinRate.rate_adds`).
 - **Unequal parts.** Derive the reversal duty or partial phase from joint dynamics.
   In the binary model the product requires exactly Δ·rᵢrⱼ reversal ticks per return.
   Identify spectator dependence or additional spin work to break the additive gap tie.

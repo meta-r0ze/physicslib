@@ -19,7 +19,7 @@ A total for colour on the silent links has three prices: `t` for a hop, `(e/2) C
 
 **So `B` is the one number.** `GaugePriceScale` has it: `1/2` if each triangle is read once in a tick, and `3` if it is read six times. By `LoopReading.one_event` it is once.
 
-**Premises.** The weight of a tick and the pulse belong to one total: the weight of a step from a configuration to the next gives rates (`Reconstruction`), and these are taken as those of the pulse. The form of the bill of a link. Matter goes one step along an axis in a tick.
+**Premises.** The weight of a tick and the pulse belong to one total: the weight of a step from a configuration to the next gives rates (`TickTransfer` for one link, `Reconstruction`), and these are taken as those of the pulse. The form of the bill of a link. Matter goes one step along an axis in a tick.
 -/
 
 noncomputable section

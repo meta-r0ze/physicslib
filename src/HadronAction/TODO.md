@@ -11,15 +11,13 @@ bindings for π and K, refresh inventories). See OVERVIEW.
 
 The operations of a nucleon are terms of one total and no visits (`SpinRate`). The terms are the walls of each quark, the hop with its write on a link, the price of a link with colour, the exchange of colours, and the exchange of spins with the price `k` of a flip. The zero of the total and the strength of the colour exchange at one place say nothing (`CommonRate`). Three strengths are left: the hop, the link and `k`.
 
-1. **The price of a flip and the price of a link do not fit (first).** In one total three quarks stay at one place only if a link costs `3/2` flips or more. A link costs `16/3` for a tick (`E8Action.ColourPrice`), and `3/2` flips are `14.1`. So one of three things has to go (`Together`):
-   * a flip costs three lines in this total. This is "Pair flip pricing" in SCOPE. A rate above one line can not be read off one pulse (`Together.same_step`), so ask first what three lines for one pair are;
-   * the three quarks are at one place, in the nucleon and in the Δ. The gap of `9/2` lines and the `5/3` of the axial count both take this;
-   * the bill of a link.
-2. **Where does a nucleon get its size?** With no price for a flip all three quarks are at one place for `99` parts in a hundred (`tools/quark_orbit.py`). With it a pair and a third quark one link away cost less. Say what the radius `4ħ/(m_p c)` measures.
+1. **What sees the spin of two quarks (first)?** A flip is not three lines (`E8Action.PairSubRecord.one_share`, `ReturnRate`), and a hop that is blind to the spin gives no gap (`ReturnRate.blind`). The hop of matter turns the spin (`E8Transitions.RootHop.turn`) and writes on a link. A second quark reads this link. Derive the price of a pair with spins alike from this, with the price of a link from `E8Action.ColourPrice`. If it is there, a price of its own would count it twice.
+2. **What the rows then have.** The rows of HadronConstants with three lines for a flip rest on a premise that has no reason now (SCOPE, "Pair flip pricing"). Their values stay until item 1 has a number.
+3. **Where does a nucleon get its size?** Say what the radius `4ħ/(m_p c)` measures. The three quarks are at one place or a link apart (`tools/three_quarks.py`).
 
 ## π⁰ occupied link
 
-- **Aligned reversal and the colour returns.** As a term of the total the pairs add up (`SpinRate.rate_adds`), and no reversal by a visit is asked for. Left: why the strength of a pair counts each colour return (`3` for two quarks, `9` for a quark and an antiquark).
+- **Aligned reversal and the colour returns.** As a term of the total the pairs add up (`SpinRate.rate_adds`), and no reversal by a visit is asked for. That each colour return counts for itself is not given: they are alternatives of one pair (`ReturnRate.meson`). So the `9` lines of a flip in a meson need another reason.
 - **Pion upkeep.** The two cells' upkeep (3.895 per refresh) is each cell's own non-Capacity terms, not
   colour work. Find its owned operations and the preparation of the relative orientation. A colour
   permutation alone preserves the direct embedding obstruction.

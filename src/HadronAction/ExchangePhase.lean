@@ -23,7 +23,8 @@ exchange per tick then costs one line per refresh for an aligned pair and nothin
 * `spin_blind_phase`: a gate that does not read spin has one phase for both spins, so an orientation
   reversed once costs `π`, not `π` for each spin.
 
-Not shown here: a reversal at each tick, and that the colour returns add up.
+`flip_price` takes one exchange with a line of its own for each colour return. **The returns are alternatives of one pair and no lines** (`E8Action.PairSubRecord.one_share`), so this
+count is not derived. Not shown here either: a reversal at each tick.
 PM-1 §6 requires re-assertion. Link.coupledTick runs a gate, but a gate
 may preserve the ports. Neither assertion specifies its spin action. An exchange re-asserts nothing in a nucleon
 (`HadronAction.SpinRate.restores_nothing`), so the re-assertion is no source for it. As a term of the total it adds up for all pairs (`rate_adds`).

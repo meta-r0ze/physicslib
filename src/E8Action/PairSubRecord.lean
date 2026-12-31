@@ -41,6 +41,13 @@ spin-alignment sum is `PairSpin.alignedPairs`, not a count of simultaneous class
 
 The pair multiplicities constrain encoding capacity. A price per
 flip and its dependence on the two carrier scales are separate inputs.
+
+**The three colour states are no three lines.** They are alternatives of one pair. No reading that is free of the
+colour frame tells them apart (`returns_alike`), and a rate that each of them has is the rate of the pair, and not three times it
+(`one_share`). More lines need parts that are read each for itself (`E8Action.TickReading.lines_read`). A turned sign gives one line
+at most, up to whole turns (`TickReading.shift_unseen`). **So `flipPrice` is a count of returns times a line, and it is not derived as a
+rate.** The rows of HadronConstants that use three lines for a flip rest on the premise that each return is paid for itself
+(SCOPE, "Pair flip pricing").
 -/
 
 namespace E8Action.PairSubRecord
@@ -120,8 +127,8 @@ flavor content only flips matter; across contents the credit of the spin-0 pairs
 (HadronConstants `SpinFlip`). -/
 noncomputable def unitPrice (states : ℕ) (line rᵢ rⱼ : ℝ) : ℝ := (states : ℝ) * line * rᵢ * rⱼ / 4
 
-/-- **The proposed price of one flip**: reserved lines times the product reading
-`rᵢ rⱼ`. The pillars do not derive this occupation fraction. -/
+/-- **The proposed price of one flip**: a line for each colour return, times the product reading
+`rᵢ rⱼ`. The pillars do not derive this. A pair does not have the returns as lines of its own (`one_share`). -/
 def flipPrice (states : ℕ) (line rᵢ rⱼ : ℝ) : ℝ := (states : ℝ) * line * rᵢ * rⱼ
 
 theorem flipPrice_eq_four_units (states : ℕ) (line rᵢ rⱼ : ℝ) :
@@ -144,6 +151,20 @@ theorem delta_minus_nucleon_lines (line : ℝ) :
       flipPrice quarkPairStates line 1 1 = 9 / 2 * line := by
   rw [PairSpin.delta_minus_nucleon, baryon_flip]; push_cast; ring
 
+
+/-- **The returns are alike.** A reading that is the same for each new naming of the colours (`cycle`) and does not see the order in the pair (`symm`)
+gives one value on all three. -/
+theorem returns_alike {T : Type*} (f : Fin 3 → Fin 3 → T) (symm : ∀ i j, f i j = f j i) (cycle : ∀ i j, f i j = f (i + 1) (j + 1)) :
+    ∀ x ∈ quarkPairColours, f x.1 x.2 = f 0 1 := by
+  rintro ⟨i, j⟩ h
+  have a : f 0 1 = f 1 2 := cycle 0 1
+  have b : f 1 2 = f 2 0 := cycle 1 2
+  have c := (a.trans b).trans (symm 2 0)
+  fin_cases i <;> fin_cases j <;> first | exact rfl | exact a.symm | exact c.symm | exact absurd h (by decide)
+
+/-- **One share each, and one price in all.** `p` is the weight of each colour state. -/
+theorem one_share {ι : Type*} [Fintype ι] (p : ι → ℝ) (whole : ∑ i, p i = 1) (k : ℝ) : ∑ i, p i * k = k := by
+  rw [← Finset.sum_mul, whole, one_mul]
 
 /-- **Held states need levels.** On `states` colour states that the whole reads alike, an
 injective encoding needs at least `states` metadata levels. -/

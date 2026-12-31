@@ -15,7 +15,7 @@ Both have the same six quarks, so a rate that all their states share drops out (
 
 **Does a reservation do it?** (`allowance`) If each baryon has a fixed amount of exchange free of charge, the gap from the nucleon to the Δ is `9/2` lines only if that amount is `9/2` lines or less. So the nine lines are not paid ahead in both.
 
-**Premises.** The price of a flip, and that the exchange of a pair is a term of the total. All six quarks are at one place. With the price of a link in `E8Action.ColourPrice` they would not stay there (`HadronAction.Together`).
+**Premises.** The price of a flip, and that the exchange of a pair is a term of the total. All six quarks are at one place. With the price of a link in `E8Action.ColourPrice` they would not stay there (`HadronAction.Together`), and three lines for a flip are not derived (`HadronAction.ReturnRate`).
 -/
 
 noncomputable section

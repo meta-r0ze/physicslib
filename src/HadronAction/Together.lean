@@ -17,7 +17,7 @@ In one total there are the price `k` of a pair with spins alike, and the price `
 
 **So the two prices do not go together in one total**, if the three are at one place in both. One of these has to go: that they are at one place, that a flip costs three lines in this total, or that the bill of a link is as in `ColourPrice`.
 
-**What may be behind it** (`same_step`). One pulse for a tick sees a rate only up to `2π`. `k = 3π` and `k = π` give the same step. So a price above one line for a tick can not be read off one pulse. It needs lines of its own, or it is no rate of this total.
+**The first one goes: a flip is not three lines** (`same_step`). The three lines were read off a turned sign, one for each colour return. One pulse sees a rate only up to whole turns, and `k = 3π` and `k = π` give the same step (`E8Action.TickReading.shift_unseen`). The returns are alternatives of one pair and no lines (`E8Action.PairSubRecord.one_share`). What a flip costs in this total is in `HadronAction.ReturnRate`.
 -/
 
 noncomputable section

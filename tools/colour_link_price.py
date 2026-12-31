@@ -40,15 +40,16 @@ def over_a_tick():
     return len(forward), found
 
 
-def mean(B, n=400):
-    """u = <tr U>/3 for the weight exp(B Re tr U) on SU(3), over the angles of U."""
+def mean(B, n=400, colour="quark"):
+    """The mean of the colour over its size, for the weight exp(B Re tr U) on SU(3), over the angles of U."""
     a = 2 * np.pi * (np.arange(n) + 0.5) / n
     x, y = np.meshgrid(a, a)
     z = [np.exp(1j * x), np.exp(1j * y), np.exp(-1j * (x + y))]
     haar = np.prod([abs(z[i] - z[j]) ** 2 for i, j in ((0, 1), (0, 2), (1, 2))], axis=0)
-    tr = sum(z).real
-    w = haar * np.exp(B * (tr - 3))
-    return (w * tr).sum() / w.sum() / 3
+    one, two = sum(z), sum(x * x for x in z)
+    form, size = {"quark": (one, 3), "gluon": (abs(one) ** 2 - 1, 8), "two quarks": ((one * one + two) / 2, 6)}[colour]
+    w = haar * np.exp(B * (one.real - 3))
+    return (w * form).sum().real / w.sum() / size
 
 
 if __name__ == "__main__":
@@ -61,3 +62,7 @@ if __name__ == "__main__":
     for B in (0.5, 1.0, 1.5, 3.0):
         u = mean(B)
         print("%14.2f %14.3f %20.2f %25.1f" % (B, u, -2 * np.log(u), -2 * np.log(u) / hop))
+    print("Rates for a tick at B = 1/2 on two triangles, and over the usual factor of the colour (E8Action.TickTransfer)")
+    for name, factor in (("quark", 4 / 3), ("gluon", 3), ("two quarks", 10 / 3)):
+        r = -2 * np.log(mean(0.5, colour=name))
+        print("%12s %8.2f %8.2f" % (name, r, r / factor))
