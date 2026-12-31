@@ -29,6 +29,7 @@ import HadronAction.Orbit
 import HadronAction.ProtonNeutron
 import HadronAction.Together
 import HadronAction.ReturnRate
+import HadronAction.SpinRoom
 import HadronAction.AxialRoom
 
 /-! # HadronAction

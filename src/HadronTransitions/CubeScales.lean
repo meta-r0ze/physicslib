@@ -21,6 +21,9 @@ Two readings use `MinimalCube`'s `3×3×3` cube:
 * `two_units`: for any carrier mode with `ρ ≥ 1`, the carrier unit exceeds the lepton unit by more
   than a factor `300` (numerically `≈ 430`: `318 MeV` against `≤ 0.74 MeV`).
 
+* `links_in_tick`: with this spacing light goes over more than `10` links in a tick. The total of
+  the nucleon in HadronAction takes one. So the two do not use the same hop.
+
 Both inputs are E8 values (the masses `m_n`, `m_p` and the radius `D/m_p`), so this is forced by
 the substrate's own numbers, not by a modelling choice.
 
@@ -93,6 +96,16 @@ theorem two_units (uc ul ρ : ℝ) (hul : 0 < ul) (hρ : 1 ≤ ρ)
   have hge : CompositeMasses.proton ≤ ρ * CompositeMasses.proton := by nlinarith [hp.1]
   have hul' := lepton_unit_lt ul hul hopen
   have : (300 : ℝ) * (2.531 / 1.75) < 1836.15 / 4 := by norm_num
+  linarith [hp.1]
+
+/-- **The carrier cube asks for more than ten links in a tick.** A tick is `1/43` of the time of the electron. With the size `4/m_p` and one site or more for the carrier, light goes over more than `10` spacings of this cube in one tick. By number, with `1.354` sites, it is `14.4`. -/
+theorem links_in_tick (uc ρ : ℝ) (hρ : 1 ≤ ρ) (hrad : ρ = uc * (4 / CompositeMasses.proton)) : 10 < uc / 43 := by
+  have hp := CompositeMasses.proton_value
+  have hpos : 0 < CompositeMasses.proton := by linarith [hp.1]
+  have huc : ρ * CompositeMasses.proton = 4 * uc := by
+    rw [hrad, mul_assoc, div_mul_cancel₀ (4 : ℝ) hpos.ne', mul_comm]
+  have hge : CompositeMasses.proton ≤ ρ * CompositeMasses.proton := by nlinarith [hp.1]
+  rw [lt_div_iff₀ (by norm_num)]
   linarith [hp.1]
 
 /-- The lepton cube's spacing `a_e = 1/√2` (in `ħ/(m_e c)`). -/

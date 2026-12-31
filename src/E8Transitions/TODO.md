@@ -18,7 +18,7 @@ The [chain](OVERVIEW.md#the-chain) is complete. These items make it sharper, and
 
 1. **What holds the clock and the length of a site?** No register has them, nothing in the machine waits (`LoadedSite.never_waits`), and no operation uses up the capacity `K` of `E8Action.WeakField`. Name the state, and say if they are one thing or two.
 2. **May a hop near a load differ along and across?** `LoadedSite` has it alike. The count of `E8Action.CountedEvents` asks for a difference.
-3. **How many hops of space fit into one update of a record?** The number is `ρ` (`ParticleSubstrate.HopsPerUpdate`), and nothing fixes it. With `ρ` of one or less records do not fall alike and light has a top (`RestAndInertia`). Find what sets it, or show that nothing does. `Δ`, `Z` and `α` stay as they are.
+3. **How many hops of space fit into one update of a record?** The number is `ρ` (`ParticleSubstrate.HopsPerUpdate`), and nothing fixes it. With `ρ` of one or less records do not fall alike and light has a top (`RestAndInertia`). The carrier cube of a nucleon asks for more than ten (`HadronTransitions.CubeScales.links_in_tick`), and the total of the nucleon takes one. Find what sets it, or show that nothing does. `Δ`, `Z` and `α` stay as they are.
 4. **The far pull at a load** (`LoadedSite.price_follows`). One `α` at all loads asks that the price of the links follows, or that the flow of `tools/link_screening.py` is not right. Prove or replace the flow first. The value of `α` stays.
 
 How things get apart, and what pushes a sky, is parked in [PMCosmology](../PMCosmology/TODO.md).
