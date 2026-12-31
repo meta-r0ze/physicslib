@@ -17,7 +17,7 @@ E8 had two ticks and nothing that joins them. **The triangles** of the D₄ acti
 | Margin | No weight of the act is below zero (`never_below`) | No whole turn can slip in, for a weight has none | No root goes further than one tick (`one_step`) |
 | Toll | The weight of a triangle | The bill: hops and prices together, for any order in the tick (`with_hops`) | Only ratios are read (`AnyTick.unit`) |
 | Governor | All four directions alike (`D4Gauge.area_isotropic`) | The bill is kept (`tick`) | The mirror keeps the lattice (`back_dot`, `back_sub`) |
-| Capacity | Finitely many values of a link | Large numbers are rare (`AnyTick.rare`) | — what matter does in a tick |
+| Capacity | Finitely many values of a link | Large numbers are rare (`AnyTick.rare`) | Matter takes the twelve silent hops, each at `√2/8` for a tick (`E8Transitions.HopPrice`). One carrier for each wave (`E8Transitions.Filling`) |
 
 * `next_only`: the corners of a triangle are at two times that follow each other, or at one time. So the weight of a history is a product of ticks, with nothing that goes over two of them.
 * `mirrored`: the mirror of a set of triangles weighs the mirror of the links alike. `next_is_back`: so the step of the next tick is the one of this tick the other way round, with all links in time summed.
@@ -30,7 +30,7 @@ E8 had two ticks and nothing that joins them. **The triangles** of the D₄ acti
 
 **Premises.** Histories have weights, as in `Reconstruction`, and the state then goes on by `exp(−i H t)`. Nothing is lost: `L` takes no two states to one.
 
-**Limits.** Finitely many states. The time of the bill is two ticks. **Matter is not in the triangles.** By hand: take the hops on all 24 roots alike, with an even part as large as the odd one (`E8Transitions.RootHop.even_forced`). At rest and with no mass the waves are at `72 (1 − c)(3 − c) = 0` with `c = cosh E` (`two_waves`). So there is a second one at `c = 3`, and by number it counts as much as the first and with the other sign. **So such matter is no act of this form.** `always_second`: **no even part takes the second wave away for all momenta.** At rest it takes `1/√2`, and then a wave that moves has it. By number, for 900 momenta and three even parts, the two waves always count with opposite signs or have no real rate. Matter on the silent roots is (`with_hops`). With links that are alike in four directions and matter that is not, the two have one speed only if the price of a hop is the right one (`E8Transitions.LightSpeed`).
+**Limits.** Finitely many states. The time of the bill is two ticks. **Matter is not in the triangles.** By hand: take the hops on all 24 roots alike, with an even part as large as the odd one (`E8Transitions.RootHop.even_forced`). At rest and with no mass the waves are at `72 (1 − c)(3 − c) = 0` with `c = cosh E` (`two_waves`). So there is a second one at `c = 3`, and by number it counts as much as the first and with the other sign. **So such matter is no act of this form.** `always_second`: **no even part takes the second wave away for all momenta.** At rest it takes `1/√2`, and then a wave that moves has it. By number, for 900 momenta and three even parts, the two waves always count with opposite signs or have no real rate. Matter on the silent roots is (`with_hops`). With links that are alike in four directions and matter that is not, the two have one speed only if the price of a hop is the right one. For long waves and weak links it is `√2/8` (`E8Transitions.HopPrice`).
 -/
 
 noncomputable section

@@ -24,6 +24,8 @@ import HadronAction.FilledWaves
 * **The weight of a line (`E8Action.LineWeight`), put in to first order in the speeds, is no way out.** The filled state is then not the least one: a turn with a slope in time has a wave with a price below zero.
 * **With time and place alike the last column is about right, and no row of the pion went in.** What is left is one factor for all: each momentum is too low by `2.3` to `3.4`.
 
+**With real links** (`tools/filled_waves.py`): no line that acts at once and no cut. A first look, with 24 draws and links of half a fermi, gives a size with the cube root `170` to `180` MeV, where `291` is asked for and the line that acts at once gives `100`. The counts of `0`, `1` and `2` unpaired waves agree on it. These links are far too coarse for an answer.
+
 **Limits.** The angles are small. That the numbers `a` and `b` are the only ones is so for long waves. In the table with time and place alike the line is cut off at a length, `1/μ` with `μ` from `0.1` to `0.3`, and this length is not derived. The numbers for the decay constant there leave out a part, by the usual sum.
 -/
 

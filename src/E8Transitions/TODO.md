@@ -31,4 +31,4 @@ How things get apart, and what pushes a sky, is parked in [PMCosmology](../PMCos
 
 * **Where the first light comes from.** A step with a kept bill can not make it. It is a part of the start.
 * **Why a world starts with a relative step in space.** PM permits it and does not force it (`Still.lasting_iff`).
-* **The values** of the mass and the price of a hop. The chain holds for each mass above zero and below `π`. The price of light follows from that of a hop, if charges and light are to last (`LightSpeed`).
+* **The values** of the mass and the price of a hop. The chain holds for each mass above zero and below `π`. The price of a hop is `√2/8` for a tick, if charges and light are to last and the bill is that of the triangles (`HopPrice`). This is for weak links: find it for rough ones. The mass is left.

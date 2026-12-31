@@ -62,6 +62,7 @@ import E8Transitions.BoundPair
 import E8Transitions.WidePair
 import E8Transitions.FieldOfOne
 import E8Transitions.OneNumber
+import E8Transitions.HopPrice
 import E8Transitions.LoadedSite
 import E8Transitions.TwoStrengths
 import E8Transitions.SecondOrder
