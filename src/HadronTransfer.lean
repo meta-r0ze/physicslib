@@ -1,5 +1,6 @@
 import HadronTransfer.NucleonExchange
 import HadronTransfer.PionSpin
+import HadronTransfer.VertexStrength
 import HadronTransfer.OverlapSlots
 import HadronTransfer.OnePlace
 import HadronTransfer.SlotOverlap

@@ -21,9 +21,9 @@ This library has two accounts, and no theorem joins them.
 | Margin | The place is safe (`slot_pillars`). The surface and its neighbours are open | **Closed as a bound**: `1.47` links at most in the mean, at all times (`few_links`) |
 | Toll | One tick at least. The prices of the returns are open | **Closed**: to leave costs one link (`read`) |
 | Governor | Closed at rest (gain one) | **Closed**: what the links take the hops have to give (`few_links`) |
-| Capacity | Closed given the price of `43` for a tick. Whose work it is, is open | **Open.** The room is finite. The bill as a mass is not read |
+| Capacity | Closed given the price of `43` for a tick. Whose work it is, is open | **Closed given the same premise as the row**: a closed whole holds its cone, and this fixes the zero (`room_fixes_zero`, `CommonRate.closes`). The test is a whole that moves |
 
-Two things are left: the mass of the whole (Capacity), and the price of a flip (Protocol).
+**For the proton and the neutron all six are there**, given that premise and that the bill of the hops is not negative. The price of a flip is asked for by the Δ and not by them. One test is left: the inertia of the whole has to be its rate at rest.
 
 ## The total of a nucleon
 

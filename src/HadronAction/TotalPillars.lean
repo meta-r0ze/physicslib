@@ -14,13 +14,13 @@ One pulse of one total: the hops of three quarks, and the price `s` for each lin
 | Margin | The mean number of links has a bound, and far is rare: `N` links have the chance `1.47/N` at most | `few_links`, `far_is_rare`, `start_small` |
 | Toll | To leave costs `s` at least | `read` |
 | Governor | **The bound holds at each step for all time**, with no top put in. What the links take, the hops have to give | `few_links` |
-| Capacity | The room is finite, by the same bound. **The size of the bill is not read**: the zero of the total is free (`CommonRate.any_rate`). A whole that moves fixes it (`zero_from_motion`) | open: the inertia |
+| Capacity | The room is finite, by the same bound. The zero of the total is free (`CommonRate.any_rate`). **If a closed whole holds its cone, this fixes the zero**, and there is such a total for each strength of the colours (`room_fixes_zero`, `CommonRate.closes`). So the book of the row and the total are one account | the cone is a premise. A whole that moves is the test (`zero_from_motion`) |
 
 So the whole is held, read and brought back with one premise more than for a link: that the bill of the hops is not negative. The start with all three at one place has the bill `6.88` at most (`one_quark`, `start_small`).
 
-**What this does not have.** What a flip of the spin costs, the inertia of the whole, and `4` for the mass times the size.
+**What this does not have.** The inertia of the whole, and `4` for the mass times the size. What a flip of the spin costs is not needed for the proton and the neutron: their rows are the least state.
 
-**Premises.** The price of a link is `s` for each link with colour, `4.7` for a step at the bill `1/2` (`E8Action.ColourLine`). The bill of the hops is not negative, as for the upper waves (`RootHop.rate`). Finitely many places. For the number `6.88`: the mass of a quark is zero, and the bill of a hop is at most the size of what it makes of the state.
+**Premises.** A closed whole holds the cone of its boundary, `43` for each of `43` ticks (SCOPE). The price of a link is `s` for each link with colour, `4.7` for a step at the bill `1/2` (`E8Action.ColourLine`). The bill of the hops is not negative, as for the upper waves (`RootHop.rate`). Finitely many places. For the number `6.88`: the mass of a quark is zero, and the bill of a hop is at most the size of what it makes of the state.
 -/
 
 noncomputable section
@@ -126,6 +126,9 @@ theorem start_small : 3 * (√168 * (1 / (4 * √2))) < 6.88 ∧ (6.88 : ℝ) / 
   nlinarith
 
 /-! ## Capacity -/
+
+/-- **The room fixes the zero.** If the whole takes `43` for each of the `43` ticks of a refresh, there is one zero of the total for it. -/
+theorem room_fixes_zero (E : ℝ) : ∃! c : ℝ, 43 * (E + c) = 1849 := ⟨43 - E, by ring, fun c h => by linarith⟩
 
 /-- **Motion fixes the zero.** The rate of a whole at rest is `E` up to a number that the total does not say. The inertia `m` is read from motion alone. One zero, and only one, makes the bill at rest equal to the inertia, as for each record that goes with the common speed. -/
 theorem zero_from_motion (E m : ℝ) : ∃! c : ℝ, E + c = m := ⟨m - E, by ring, fun c h => by linarith⟩

@@ -15,10 +15,10 @@ The Lean modules are as follows, each building on what comes before it. When som
 ### Lean proofs for Persistence Mechanics
  * [Persistence Mechanics](src/PersistenceMechanics): survival/hazard, selection, etc
 
-We then solve like we do for other PM systems the substrate, its action, constants, transitions and transfers, but here we do it recursively from the vacuum applied to geometry:
+We then solve like we do for other PM systems: the substrate, its action, constants, transitions and transfers.
 
 ### PM applied to the Vacuum to get E8
- * [E8 Substrate](src/E8Substrate): PM's Six pillars on the vacuum giving the E8 lattice with its split on D4 and constrained attributes (Δ = 43, ν = 16, σ = 5, χ = 2, D = 4). Note: D10 does not persist by itself.
+ * [E8 Substrate](src/E8Substrate): PM's Six pillars on the vacuum giving the E8 lattice with its split on D4 and constrained attributes (Δ = 43, ν = 16, σ = 5, χ = 2, D = 4). Note: only E8 persists by itself ([proof](src/E8Substrate/Vacuum.lean#L166)). Rank 10 [isn't even an option](src/E8Substrate/VacuumIndependence.lean#L273), and rank 16 [gives two choices](src/E8Substrate/VacuumIndependence.lean#L264), E8×E8 and D16⁺, with nothing inside to pick one (sorry not sorry, heterotic string theory).
  * [E8 Action](src/E8Action): PM's OperatorAction on the substrate resulting in operational Lagrangian that is analogous to both the Lagrangian and General Relativity.
  * [E8 Constants](src/E8Constants): PM's substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
  * [E8 Transitions](src/E8Transitions): How one node becomes two: how it forms, divides, binds or decays. Two light waves make a matter pair, which flies apart, stays bound, or ends as light. Also how charges emit light, and exponential decay.

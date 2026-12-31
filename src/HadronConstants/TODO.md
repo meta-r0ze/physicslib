@@ -18,6 +18,23 @@ So three things are left for all composites:
 2. **The price of a flip** (B). Waits on the size of a nucleon ([HadronAction](../HadronAction/TODO.md)).
 3. **The content of the neutron** (C). A reserve of the clock gives `σ/2` and `0`, and it fails the sum rule for wholes with an s (`HadronAction.ClockReserve`). So it comes after 1.
 
+## The proton and the neutron all the way through
+
+| Step | Proton | Neutron | What is left |
+| --- | --- | --- | --- |
+| Action (`HadronAction.TotalPillars`) | Six of six | Six of six | A test: the inertia of a whole that moves |
+| Constants (`ThreeSystems`) | All three systems | All but one entry | The content `σ/2` of the neutron |
+| Transition (`HadronTransitions.NeutronPillars`) | None. Its way out is closed (`OpenChannel.proton_held`) | Five of six | Protocol: `g_A` |
+| Transfer (`HadronTransfer.VertexStrength`) | Five of six | Five of six | Toll: `g_A` again |
+
+Each of these is given the cited readings and the premises in SCOPE that its module names. **So two numbers are left for the pair: `σ/2` and `g_A`.**
+
+**`g_A` is the next system** (`HadronTransitions.PionCloud`). By hand: with the measured `g_A` the other five pillars give the measured lifetime, within its error. So the whole miss of the lifetime is in `g_A`, which is `0.7 %` too high. What goes into it:
+* the count `5/3` (closed),
+* how much of its spin a held quark has, `0.826`, from the cube of three places. This is about the size of the nucleon (Margin),
+* the cloud to first order. If the state with one pion is kept with its full weight, `g_A` is `1.300` and not `1.284`. So the first order is not good to better than about one part in a hundred, and the miss is inside this,
+* the gap to the Δ of `9/2` lines, which has no reason now (SCOPE, "Pair flip pricing"). With no gap `g_A` is `1.31`.
+
 ## Order of work
 
 Ranked by what waits on it, and not by the size of the miss (scoreboard of e8p).
