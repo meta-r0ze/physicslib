@@ -94,6 +94,8 @@ all six at once.** This has worked again and again: four or five of the six clos
 
 If the work goes round in circles, look which pillar it is about. If it is about more than one, or always about the same hard one, go
 back to step 2. A pillar that will not close often waits on a system one layer below. If a pillar is messy check it if is actually a full system on its own or even a full 3 sub system.
+Before you search for a number, list the systems that it rests on. If one of them is not derived, do that one first. If two forms of one
+thing are in use (as the triangles and the pulse were for a tick), join them first.
 
 Examples: `E8Action/Link/LinkPillars` (a link), `HadronAction/TotalPillars` (a nucleon), `HadronAction/FieldPillars` (its electric field),
 `HadronConstants/ThreeSystems` (a row with three systems), `E8Transitions/Readers` (one reading).
@@ -129,6 +131,7 @@ Only where to start. The full list of modules is in the OVERVIEW of each library
 | E8 numbers (`D`, `Delta`, `sigma`, `chi`, `nu`), `alpha`, SI units | E8Substrate | `E8Values`, `Impedance` (`causalCoupling`), `SIUnits` |
 | Lattice gauge action, execution of records, mass gap | E8Action | `LatticeGibbs`, `Execution/`, `OnePulse`, `ForwardStep`, `MassGap/` |
 | Links and light on them, their price and readers | E8Action, `Link/` | `PriceFromReading` (a link), `LineWeight` (a line), `LinkPillars`, `LinkWorld`, `CoupledStep`, `ColourFall` |
+| What a tick is, and where its bill comes from | E8Action, `Link/` | `MirrorTick`, `AnyTick`, `OnePulse` |
 | The sign of an exchange | E8Action, `Statistics/` | `OwnHops`, `CarrierStatistics` |
 | Couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |
 | What a node is, and what divides, binds, moves or ends | E8Transitions | its OVERVIEW, "The chain". `ClockStep`, `RootHop`, `SilentLight`, `HeldSpin`, `OpenOrClosed`, `HowFast` |

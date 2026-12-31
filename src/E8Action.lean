@@ -22,6 +22,7 @@ import E8Action.Link.LinkPillars
 import E8Action.Link.PriceFromReading
 import E8Action.Link.OneLink
 import E8Action.Link.AnyTick
+import E8Action.Link.MirrorTick
 import E8Action.Link.QuietLink
 import E8Action.Link.HalfRate
 import E8Action.Link.OnePulse

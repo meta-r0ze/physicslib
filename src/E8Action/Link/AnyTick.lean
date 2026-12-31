@@ -12,7 +12,7 @@ import E8Action.D4Gauge
 
 **2. The pulse adds nothing to what lasts.** `one_law`: if no two waves of the total have one rate, all that keeps the bill goes together. So each such tick keeps all that the pulse keeps, the law of Gauss with it (`gauss`), and each wave of the total only turns in it (`only_turns`). **The held records are those of the total, for each tick.** Which tick it is only says how fast they turn.
 
-So what is asked for is the kept bill, with hops and prices in it. That is Governor. A step in ordered parts has no such bill (`E8Transitions.WhichHop.no_bill`), and no order of the roots is fair (`E8Transitions.ClockStep.only_idle`).
+So what is asked for is the kept bill, with hops and prices in it. That is Governor. A tick that is followed by its mirror has one (`MirrorTick.one_bill`). A step in ordered parts has no such bill (`E8Transitions.WhichHop.no_bill`), and no order of the roots is fair (`E8Transitions.ClockStep.only_idle`).
 
 **3. The price of a hop is a unit and no input.** `unit`: with all prices `c` times as large, the held waves are the same and all rates are `c` times as large. So only ratios are read. `one_price`: **and a price that the silent reflections do not see is one number for all twelve silent roots.**
 

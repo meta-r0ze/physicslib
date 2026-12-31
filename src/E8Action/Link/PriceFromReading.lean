@@ -25,7 +25,7 @@ A link is three systems, as a nucleon and a fermion are: **A** the room that it 
 * `rare`: **this is all that Capacity asks for.** The chance to be where the price is `p` or more is at most `(w + 2 B)/p`. The form `q n²/2` is not used.
 * That form is the one of a weak flux, `CoupledStep.price`. For large numbers the price goes up more slowly.
 
-**What the table rests on.** A tick that keeps a bill with hops and prices in it (`AnyTick`), and that the phase of a state in a round is a part of its record. Then each state reads for itself, for one with no reader drifts (`E8Transitions.ChannelReaders.unread_drifts`).
+**What the table rests on.** A tick that keeps a bill with hops and prices in it (`AnyTick`). A tick and its mirror do (`MirrorTick`). And that the phase of a state in a round is a part of its record. Then each state reads for itself, for one with no reader drifts (`E8Transitions.ChannelReaders.unread_drifts`).
 
 **Limits.** The values of a link are finite in number and commute here. For colour the mean of a kind takes the place of `winding`.
 -/
