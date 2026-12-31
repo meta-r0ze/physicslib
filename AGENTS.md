@@ -50,7 +50,7 @@ The hint can go the other way too. A known result of physics may say where to lo
 ./build.sh fast E8                  # build a group: all E8 libraries. Also Particle, Hadron, or one library
 ./build.sh E8Action                 # build one library
 ./build.sh                          # build all, audits, e8p checks
-./build.sh audit                    # axioms, imports, premises, gov
+./build.sh audit                    # axioms, imports, premises
 ./build.sh e8p                      # e8p and its checks
 ```
 
@@ -75,9 +75,8 @@ says, or that a sentence says what the theorem says. Most errors in this repo ca
 
 See [How to solve a system](#how-to-solve-a-system) for the order of work.
 
-**Gov session.** This closes named premises and adds none. `python3 tools/gov.py` says if one is due: at the end of a piece of work, or if
-the rows in SCOPE went up by 30 since the last one. Take the area that the next work reads, and first the rows that most results use.
-For each row: derive it, show that it is a cited reading, merge it with another row, or remove what rests on it. At the end run `python3 tools/gov.py --mark`.
+**Closing premises.** At the end of a piece of work, look at the rows under "Named premises" in SCOPE.md. A session for this closes premises and adds none.
+For each row: derive it, show that it is a cited reading, merge it with another row, or remove what rests on it. The regular upkeep tasks are in `tools/MAP.md`.
 
 ## How to solve a system
 
