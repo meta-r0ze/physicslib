@@ -2,108 +2,60 @@
 
 ## What this repo is
 
-Lean 4 formalization of **Persistence Mechanics** applied to the vacuum. It
-contains the paper-series libraries, their audits, and the `e8p` value tool.
+Lean 4 formalization of **Persistence Mechanics** (PM) applied to the vacuum. PM forces the E8 lattice, and the libraries work out what E8 then has:
+its action, constants, transitions and transfers, first for the vacuum and then for particles, hadrons and atoms. `e8p` prints the values beside
+the measured ones.
 
-The Lean source is the ground truth. The prose docs (`README.md`,
-`src/*/OVERVIEW.md`, `src/*/TODO.md`, `tools/e8p/README`) are maps;
-when they disagree with a theorem, the theorem wins.
+- **The Lean source is the ground truth.** `README.md`, `OVERVIEW.md`, `TODO.md` and `SCOPE.md` are maps. If one disagrees with a theorem, the theorem wins.
+  The papers were early drafts, and they are corrected from the proofs here.
+- **First find what E8 has, then compare.** A measured value never decides a reading and never goes into a theorem.
+- A new proof builds on the proofs that are here, or shows that something persists.
 
-Any new proofs are finding the values of the E8 substrate and *then* comparing it to
-SM values. The tools/e8p contains experimental values.
+## Physics terms
 
-When creating new proofs they should either prove out something on top of existing proofs
-or show that something persists.  See the PersistenceMechanics.lean
+**This is an E8 solution. We use the names of physics so that a reader knows where he is. A name is a label on an E8 object, and never a reason.**
 
-The git repositories of the papers might be helpful if cloned for explaining more of the logic
-behind the proofs.
+A physics word is fine as a name (`gA`, `muon`, "Higgs link"). It is a slip if it does work: if a proof, a formula or a number is there because
+"the weak force does this" or "the axial current is conserved". That is a premise with no row in SCOPE, and it hides what has to be derived. So:
 
-## Layout
+1. **Say it first with no physics word**: what system persists, what one step does, what is read, and what it costs.
+2. **Find or prove that operation on E8.**
+3. **Then give the name**, in one line: "In standard terms this is ...".
+4. If step 2 fails, the borrowed term is a premise. Put it in SCOPE, and in the table "Borrowed terms to replace" of the library's TODO.
 
-```text
-src/PersistenceMechanics.lean + src/PersistenceMechanics/
-src/E8Substrate.lean         + src/E8Substrate/
-src/E8Action.lean            + src/E8Action/
-src/E8Constants.lean         + src/E8Constants/
-src/E8Transitions.lean       + src/E8Transitions/
-src/E8Transfer.lean          + src/E8Transfer/
-src/ParticleSubstrate.lean         + src/ParticleSubstrate/
-src/ParticleAction.lean + src/ParticleAction/
-src/ParticleConstants.lean  + src/ParticleConstants/
-src/ParticleTransfer.lean            + src/ParticleTransfer/
-src/ParticleTransitions.lean + src/ParticleTransitions/
-src/HadronSubstrate.lean       + src/HadronSubstrate/
-src/HadronAction.lean          + src/HadronAction/
-src/HadronConstants.lean       + src/HadronConstants/
-src/HadronTransitions.lean     + src/HadronTransitions/
-src/HadronTransfer.lean        + src/HadronTransfer/
-src/AtomSubstrate.lean       + src/AtomSubstrate/
-src/PMAtoms.lean             + src/PMAtoms/
-src/PMCosmology.lean         + src/PMCosmology/
+| Said with physics words | Said with E8 | What this showed |
+| --- | --- | --- |
+| "`g_A` is how strongly the spin of a nucleon answers to the weak force" | A link reads one of the two walls of a quark and changes a label. How much spin it finds is how much of its bill the quark spends on its own hold (`E8Transitions.HeldSpin.kept`) | `g_A` is a question about what holds a quark, and not about a force. So work on the hold |
+| "A pion couples to the axial current" | A pair with no colour turns the hold of a quark. A hop reads the slope of the turn by its spin, with one half (`E8Transitions.WallTurn`) | The one half is proved. What is left is one premise: that the pair is such a turn |
 
-src/classification/          vendored class-number-one proof (Apache-2.0)
-tools/e8p/                   E8-Persistence value CLI + reporter tests
-src/AuditStrict.lean         standard-axiom audit
-src/AuditDependencies.lean   paper import-boundary audit
-```
+The hint can go the other way too. A known result of physics may say where to look. It may not say that we are done.
 
-Each paper library has its own `README.md`, `OVERVIEW.md` and
-`TODO.md`. Read those before changing a module.
+## Ground rules
+
+- No `sorry`, `admit`, `axiom`, or `native_decide`. Use `decide +kernel`. Only `propext`, `Classical.choice` and `Quot.sound` are allowed (`src/AuditStrict.lean`).
+- No measured constant in a theorem statement. They belong in `tools/e8p/E8PConstants/Experimental.lean`.
+- Keep the import order (below). `src/AuditDependencies.lean` rejects the rest.
+- Do not edit `src/classification/`. It is vendored (Apache-2.0) with its own `Audit.lean`.
+- With a theorem, update the `OVERVIEW.md` and `TODO.md` of its library. A new module goes into the list in that OVERVIEW, and into this file only if it is
+  a place to start. Each library has `README.md`, `OVERVIEW.md` and `TODO.md` and no other md file. Read them before you change a module.
+- After you move or rename a theorem run `python3 tools/readme_links.py`.
+- Before you finish, build what you changed.
 
 ## Build and check
 
 ```sh
-./build.sh                # build everything, run audits, run e8p checks
-./build.sh build          # build only
-./build.sh audit          # axiom + dependency audits only
-./build.sh e8p            # build e8p + formatter/reporter checks
-./build.sh E8Action       # one library
-./build.sh src/E8Action/LatticeSiteAction.lean   # one file (OLean)
+./build.sh lean PMAtoms.TwoLedger   # typecheck one module. The quick check while you edit
+./build.sh lean                     # typecheck your changed files
+./build.sh fast PMAtoms.TwoLedger   # build one module (OLean only)
+./build.sh E8Action                 # build one library
+./build.sh                          # build all, audits, e8p checks
+./build.sh audit                    # axioms, imports, premises, gov
+./build.sh e8p                      # e8p and its checks
 ```
 
-Fast inner loop while editing one proof. `lean` typechecks *without* writing
-OLeans, so it is the quick "is my edit correct?" check; reach for `fast` only
-when you actually need the compiled artifact:
-
-```sh
-./build.sh lean PMAtoms.TwoLedger   # typecheck one module (no OLean)
-./build.sh lean                     # typecheck your changed/untracked .lean files
-./build.sh lean PMAtoms             # typecheck a whole library (slower, one file at a time)
-./build.sh fast PMAtoms.TwoLedger   # now actually build the OLean
-./build.sh check src/PMAtoms/TwoLedger.lean
-./build.sh watch src/PMAtoms/TwoLedger.lean
-LEAN_JOBS=8 ./build.sh lean src/PMAtoms/TwoLedger.lean
-```
-
-`fast` builds only OLean artifacts (no C/ilean); `FAST_OLD=1` additionally
-skips transitive dependency checks when imports are unchanged.
-Heavy certificates with no importers belong in `PMChecks`; `fast`, `build`, and
-the default target skip it, `full` builds it.
-
-Under the hood this is one Lake package with one `.lake` cache. The e8p binary is
-`.lake/build/bin/e8p`.
-
-## Ground rules
-
-- No `sorry`, `admit`, `axiom`, or `native_decide` in shipped proofs. Use
-  `decide +kernel`.
-- Shipped declarations may depend only on `propext`, `Classical.choice`, and
-  `Quot.sound`. `src/AuditStrict.lean` enforces this.
-- Preserve the paper dependency direction. `src/AuditDependencies.lean` rejects
-  a paper importing a later paper.
-- Do not edit `src/classification/` except for its license/provenance files; it
-  is vendored Apache-2.0 code with its own `Audit.lean`.
-- Do not put measured constants into theorem statements. Measured references
-  belong in `tools/e8p/E8PConstants/Experimental.lean` or the falsifiable
-  prediction ledger.
-- When adding or changing a theorem, update the relevant `OVERVIEW.md` and
-  `TODO.md`.
-- `python3 tools/comment_check.py` runs before each `./build.sh`. `tools/Premises.lean` and `tools/gov.py` run in `./build.sh audit`.
-- After moving or renaming a theorem run `python3 tools/readme_links.py`. It corrects the links to Lean files in the top `README.md`
-  and in the E8Transitions overview, and names the ones it can not find.
-- The papers were early drafts, this lean is the source of truth and when a formal
-  proof find an error the papers will be updated to match the proofs derived here.
-- Run `./build.sh` on the appropriate change before finishing.
+Fast checks with no build: `python3 tools/library_level_check.py` (expect `upward edges: 0`), `tools/numeric_inputs.py`, `tools/comment_check.py`,
+`tools/readme_links.py --check`. `./build.sh watch FILE` checks on each save. `FAST_OLD=1` skips dependency checks if imports are unchanged. Heavy
+certificates that nothing imports belong in `PMChecks`, and only `full` builds it. If `lake` is not on `PATH`: `source ~/.elan/env`.
 
 ## Claims and premises
 
@@ -142,74 +94,60 @@ all six at once.** This has worked again and again: four or five of the six clos
 If the work goes round in circles, look which pillar it is about. If it is about more than one, or always about the same hard one, go
 back to step 2. A pillar that will not close often waits on a system one layer below.
 
-Examples: `E8Action/Link/LinkPillars` (a link), `HadronAction/TotalPillars` (a nucleon), `HadronAction/FieldPillars` (its electric field), `HadronAction/PriceOut` (what the price of a link decides), `HadronAction/VacuumRoom` (a whole and its vacuum), `HadronConstants/ThreeSystems` (a row with three systems), `E8Transitions/Readers` (one reading).
+Examples: `E8Action/Link/LinkPillars` (a link), `HadronAction/TotalPillars` (a nucleon), `HadronAction/FieldPillars` (its electric field),
+`HadronConstants/ThreeSystems` (a row with three systems), `E8Transitions/Readers` (one reading).
 
 ## Where things live
 
-One canonical definition per concept. Search the owning library first; other libraries read it.
+`src/<Library>.lean` imports `src/<Library>/`. The libraries, in order (`src/AuditDependencies.lean` enforces this):
 
-**Before you add a definition or a module:**
-
-1. Look for the object in the table "E8 objects and their one name" below. If it is there, use that name.
-2. Search the repo for the idea and not only for your word for it (`grep -rniE "word|synonym" src --include=*.lean`). Read the header of each hit, also in later libraries.
-3. If you need a second reading of the same object (another basis, another scale), prove the theorem that ties it to the canonical one, next to it. Example: `ForwardTicks.place_is_chart`.
-4. If a new definition replaces an old one, delete the old one and its results in the same commit.
-5. Name the object and not the idea of the day. Do not reuse a word that has a meaning in "The words" (`src/E8Transitions/OVERVIEW.md`).
-6. After a build of the particle libraries, run `lake env lean tools/Duplicates.lean`. It lists definitions with the same E8 value and theorems with the same statement.
-
-Three groups (`src/AuditDependencies.lean` enforces them):
-
-| Group | Libraries, in default order | May import |
+| Group | Libraries | May import |
 | --- | --- | --- |
 | Foundation | PersistenceMechanics, E8Substrate, E8Action with `E8Action.Machine`, E8Constants, E8Transitions, E8Transfer | Only earlier Foundation libraries |
-| Particles | the rest of ParticleSubstrate (transport), ParticleAction, ParticleConstants, ParticleTransitions, ParticleTransfer | Foundation and each other. An import against the default order is a back-edge: list it in the audit's `backEdges` and in the importing library's OVERVIEW |
+| Particles | ParticleSubstrate, ParticleAction, ParticleConstants, ParticleTransitions, ParticleTransfer | Foundation and each other. An import against the order is a back-edge: list it in the audit's `backEdges` and in the OVERVIEW. It may read a concept and never redefine it |
 | Composites | HadronSubstrate, HadronAction, HadronConstants, HadronTransitions, HadronTransfer, AtomSubstrate, PMAtoms, PMCosmology | Everything earlier, one way |
 
-A fast static check of this order at library level: `python3 tools/library_level_check.py` (expect
-`upward edges: 0`). The Lean audit is `src/AuditDependencies.lean`.
+PersistenceMechanics has no E8 in it. PMAtoms and PMCosmology are parked.
 
-A record's mass and its lifetime are readings of one system, so the Particles libraries may read
-each other. One canonical definition still holds: a back-edge reads a concept, it never redefines it.
+**One canonical definition per concept.** Before you add a definition or a module:
 
-| Concept | Owner | Canonical names |
+1. Look in the two tables below. If the object is there, use that name.
+2. Search for the idea and not only for your word (`grep -rniE "word|synonym" src --include=*.lean`), also in later libraries. Read the header of each hit.
+3. A second reading of the same object (another basis or scale) needs a theorem that ties it to the first, next to it. Example: `ForwardTicks.place_is_chart`.
+4. If a new definition replaces an old one, delete the old one and its results in the same commit.
+5. Name the object and not the idea of the day. Do not reuse a word that has a meaning in "The words" (`src/E8Transitions/OVERVIEW.md`).
+6. After a build of the particle libraries run `lake env lean tools/Duplicates.lean`.
+
+### Who owns what
+
+Only where to start. The full list of modules is in the OVERVIEW of each library.
+
+| Concept | Owner | Start with |
 | --- | --- | --- |
-| Six pillars, persistence, selection, floors (substrate-free) | PersistenceMechanics | `PillarNecessity` (`Model`, `Persists`), `UnitaryPillars`, `StationaryNecessity`, `FloorSelection`, `DecayChannel`, `Capture`, `CoherentRecord` and `RecordBounds` (when an amplitude lasts), `TimeDirection` (entropy and which way time goes), `KeptMove` (a step that is done only if a reading stays), `Population` (how many records a closed world holds) |
-| Paper III interface rules (substrate-free) | PersistenceMechanics | `CapacityPartitioning`, `ReversibleEncoding`, `ImpedanceMatching` |
-| E8 numbers (`D`, `Delta`, `sigma`, `chi`, `nu`), `alpha` | E8Substrate | `E8Values`, `causalCoupling` (`Impedance`) |
-| SI units, electron mass in eV/MeV/GeV/u | E8Substrate | `SIUnits` (exports: `E8Constants.Values.electronGeV`, PMAtoms `Hydrogen.electronMassEV`) |
-| Generic dynamics, lattice gauge action, mass gap, `beta` | E8Action | `LatticeGibbs`, `GaugePriceScale`, `LoopReading` (a triangle is read once), `CoupledStep` (all links over one step of the clock, weak waves), `OddBlock` (which rounds of steps are steps again), `Grouped` (the readers when links are put together), `ColourLine` (the price of a line of colour), `ReturnFlag`, `TickTransfer` (the step of a link over a tick), `TickReading` (what a tick can read of a rate), `ColourPrice` (a link with colour over a hop), `MassGap/` |
-| Execution: records, interfaces, transitions (pillars applied to E8 objects) | E8Action | `Execution/` (`ModeRecord`, `RestProtocol.restRecord`, `MovingRecord.lightRecord`, `CompositeExecution`, `TransitionExecution`) |
-| One-tick unitary steps: limits of one hop, twins, the step of the six forward ticks | E8Action | `OneHop`, `TwinSheets`, `ForwardStep`, `StayStep`; which steps keep a bill `OnePulse` |
-| Tree-level Compton scattering Ward identity | E8Action | `Compton` (`comptonAmplitude`, `compton_ward`) |
-| What a link can do, and nodes that exchange a step | E8Action | `SlotMoves` (what routing can not do), `FieldMoves` (the least change of the field and of a hop), `Exchange`, `Machine.RegisterExchange` (two carriers in one act), `TriangleTime` |
-| Which meetings keep the charge; dark steps | ParticleAction | `ChargeMeeting`, `DarkStep` |
-| Vacuum constants: couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |
-| Transfer between E8 nodes: node elimination, reference routes, wall transfer and phase, transfer rates | E8Transfer | `NodeElimination`, `HeavyLink` (a link that costs far more than what it carries), `ReferenceNode`, `ReferenceNodeBoundary`, `ReferenceRouting`, `ReferenceClassHop`, `CarrierAdmittance`, `WallTransfer`, `WallHopPhase`, `CertainTransferRate`; modes in PersistenceMechanics `InformationTransfer` |
-| Root walk, typed modes, colour readout | ParticleSubstrate | `TypedModes`, `ColourMap`, `RecordMotion`, `Packet`, `RecordWays`, `RelativeClock` (speeds, spread and clock of a moving record), `ElectronAudit`, `Timeline`, `PassReach`, `RootOrder`, `ForwardTicks`, `ClockParts`, `Values` |
-| Node machine, records, laws, boundary, flavour transfer | ParticleAction | `NodeInterface`, `NodeBoundary`, `NodeRecord`, `NodeLaws`, `NodeReferenceSelection`, `DensityGrain`, `Transfer.ActiveAddress`, `Transfer.FirstTransfer` |
-| Particle catalogue, labels, conservation, thresholds | ParticleAction | `Catalogue`, `CatalogueSelection`, `Values` |
-| Fermion masses (Tier Ladder rows) | ParticleConstants | `RowTemplate.row`, `Values` (`muon`, `tau`, quark ratios). The only mass definition. |
-| Decay widths and lifetimes, decay transitions | ParticleTransitions | `Values`, `MuonDecay`, `MuonTransition` |
-| Generation change, CKM/mixing | ParticleTransfer | `CKM`, `FlavorCurrent`, `Values` |
-| Composites, counts and per-line hadron constants | HadronSubstrate | `Composite`, `Nucleon`, `Occupancy`, `CausalCone`, `Units` (`line`, `upkeep`, `strangeStep`, `inverseD`), `AxialCount`, `ColourNames` (colour names the parts of a nucleon), `EqualParts` (the quarks of a nucleon read alike), `SpinFlavor`, `SingletReference`, `TollGovernor`, `StrangeCarrier`, `ChannelShares` |
-| The composite's execution: switches and hold, closed hold, nucleon interface, event passages | HadronAction | `HadronForm`, `ClosedHold`, `NucleonInterface`, `HeldNucleon` (the nucleon as one held record), `SpinRate`, `ColourSpin`, `CommonRate`, `Orbit`, `Together` and `ReturnRate` (the terms of its total), `SpinRoom` (how much the hop can give), `TotalPillars` (its six pillars), `AxialRoom`, `ProtonNeutron` (which terms tell the two apart), `EventPassages` |
-| Composite masses and spectrum | HadronConstants | `CompositeMasses`, `HadronTemplate`, `NucleonLedger`, `ThreeSystems` (the row by systems and pillars), `IsospinSteps` (d for u in a whole), `StrangeCost` (one s in mesons and baryons), `SpinFlip`, `StrongDressing`, `Values` |
-| Hadron decays (species ledger, channel class, neutron, pion, kaon widths and lifetimes) | HadronTransitions | `Particle.mass`, `ChannelClass`, `OpenChannel` (the neutron with its way out in the update), `NeutronRate` (its law and rate from the pulse), `NeutronLight` (the light that goes off with it), `NeutronPillars` (its six pillars), `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
-| Transfer between hadrons | HadronTransfer | `NucleonExchange` (crossing and range), `PionSpin` (spin and label factors), `OverlapSlots`, `OnePlace`, `SlotOverlap`, `Contact`, `JointCover`, `OneWhole` and `SpinFloor` (two nucleons at one place) |
-| Nuclear and atomic structure | AtomSubstrate | `Nucleus`, `Labels`, `ElectronCloud`, `Shells`, `PairCounts`, `NuclearGraph`, `NuclearPacking`, `NuclearTopology` |
-| Atomic models and system ladder | PMAtoms | `System`, `SystemTower`, `Values`, `Hydrogen` (readouts), `HeldHydrogen` (radial spectrum) |
-| What a node is, and what divides, binds or ends | E8Transitions | `Division`, `JointEnds`, `OneToTwo`, `Filling` (which waves are taken), `ClockStep` (what the clock asks of a step), `SilentLight` (light on the twelve silent roots), `RootHop` (the step of matter on them), `SilentPair`, `SpinWrite` (what a hop writes with its spin), `NoTwist` (the plane of light does not turn), `Pace` (links that light goes over in a tick), `Readers` (what reads a triangle, and the strength of a link), `ChannelReaders` (the channels of E8 as the readers), `HeldSpin` (the spin that a moving record keeps), `FilledHold` (what the filled lower waves do to it), `WallTurn` (how a pair with no colour is felt), `SpinShare` (what of a hop sees the spin), `OneWay` (records through a way in a tick), `LightMatter`, `PulseShare`, `LinkLadder`, `MovingLight`, `SilentReturn`, `OpenRoom` (light to a pair, and if it comes back), `MixedStep` (forward hops beside the common tick), `WhichHop`, `OwnCount`, `EvenCount` (which hops are left), `Reach` (how far a pulse goes), `RoundLight`, `OneWave`, `LightSpeed` (the speed of light), `ManyLinks` (how much light a wave holds), `OutForGood` (the pair leaves while the pulse goes on), `FallInStep` (bright waves feed dim ones), `Brightest`, `RareBright` (light does not run away), `InSpace` (the pair leaves in three directions), `StaysTogether`, `BoundPair`, `WidePair`, `FieldOfOne` (when two do not part, the state, and the field that holds them), `OneNumber`, `TwoStrengths` (the strength of the links, and the impedance; the total is `E8Action.LinkWorld`), `SecondOrder` (light to a pair, from one unit on a link), `LinkPair` (that coupling in the moving world), `Emission` (one charge gives off one wave of light), `Write` (what a hop writes on its link), `Current` (the pull of a charge on light is its group speed), `Following` (the field that goes with a charge), `OpenOrClosed` (a state is held if its way out is closed), `HowFast` (the law of decay from the pulse), `PulledWave` (a wave at a charge that pulls it), `SuddenLight` (the light of a charge that starts to move), `UnitPull` (how hard it pulls, from the bill of a link), `MovingLights`, `HeavyLight`, `LoadedSite` (what a load does to a site), `Birth`, `Reproduction`, `SplitRecord`. The node: `E8Action.Execution.RestProtocol.restRecord`; its price `NodeBill`; two entangled ones `JointRest`; one at a place `E8Action.Circulation`; the test `PersistenceMechanics.HeldRecord`; which way an exchange goes `PersistenceMechanics.Direction`; `PersistenceMechanics.Upkeep`, `JointParts` |
-| Ticks, steps, seeds and splits, and what an event keeps | E8Transitions | `TickCount`, `TickRecord`, `RestTicks`, `TickSpeeds`, `StepCharge`, `Space`, `Relative`, `Meeting`, `Redshift` (the clock and the shift of a record), `Split`, `Spread`, `Volume`, `Seed`, `Still`, `Release`, `Opening`, `OwnRoute`, `PortRoots`, `QuietNode`, `AllAxes`, `KeptStep`, `RestAndInertia` |
-| What fills the universe: dark count, equality, baryon excess | PMCosmology | `Composition`, `Primordial` |
-| The sky, parked: how things get apart, what pushes, what an observer sees, the test against data | PMCosmology, folder `Sky/` (names stay `PMCosmology.X`) | `Growth`, `Alike`, `Continuity`, `Waves`, `Region`, `Smallest`, `Differences`, `Fill`, `Stretch`, `TwoAccounts`, `Quadratic`, `Observer`, `Ceiling`, `Horizon`, `EvenSky`, `Flow`, `OneLaw`, `Pull`, `Neighbours`, `WaysToGrow`, `RestScale`, `NewNodes`, `MovingPull`, `ClosedStart`, `CoherentOpening`, `OwnTurn`, `KeptRate`, `LoadCurve`, `Brightness`, `LoadedLight`, `Ruler`, `SeenByAtoms`, `OnePlace`, `Shares` |
-| The sign of an exchange, and two carriers in one bank | E8Action, folder `Statistics/` (names stay `E8Action.X`), and `CarrierStatistics` | `OwnHops` (start here), `SpokeRead` (the test of the three rules), `DoubleHop`, `SameOperation`, `WholeBank`, `BankRepair`, `BankBill`, `RootMeet`, `SlotExchange`, `MeetingSites`, `ExchangeLinks` |
-| Links and light on them: the number on a link, its price, its six pillars | E8Action, folder `Link/` (names stay `E8Action.X`) | `LinkPillars` (start here), `LinkWorld`, `OnePulse`, `FieldMoves`, `SlotMoves`; the names of the six ways `SixWays`. |
-| Experimental values and comparisons | `tools/e8p` | never in `src/` |
+| Six pillars, persistence, selection. No substrate | PersistenceMechanics | `PillarNecessity`, `UnitaryPillars`, `HeldRecord` (the test of a held record), `FloorSelection`, `DecayChannel` |
+| E8 numbers (`D`, `Delta`, `sigma`, `chi`, `nu`), `alpha`, SI units | E8Substrate | `E8Values`, `Impedance` (`causalCoupling`), `SIUnits` |
+| Lattice gauge action, execution of records, mass gap | E8Action | `LatticeGibbs`, `Execution/`, `OnePulse`, `ForwardStep`, `MassGap/` |
+| Links and light on them, their price and readers | E8Action, `Link/` | `LinkPillars`, `LinkWorld`, `CoupledStep`, `ColourLine`, `Grouped` |
+| The sign of an exchange | E8Action, `Statistics/` | `OwnHops`, `CarrierStatistics` |
+| Couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |
+| What a node is, and what divides, binds, moves or ends | E8Transitions | its OVERVIEW, "The chain". `ClockStep`, `RootHop`, `SilentLight`, `HeldSpin`, `OpenOrClosed`, `HowFast` |
+| Transfer between nodes | E8Transfer | `NodeElimination`, `HeavyLink`, `WallTransfer`, `ReferenceRouting` |
+| Root walk, typed modes, colour readout | ParticleSubstrate | `TypedModes`, `ColourMap`, `RecordMotion`, `Timeline`, `Values` |
+| Node machine, catalogue, labels, conservation | ParticleAction | `NodeInterface`, `Catalogue`, `MassHop`, `Values` |
+| Fermion masses. The only mass definition | ParticleConstants | `RowTemplate.row`, `Values` |
+| Decay widths and lifetimes | ParticleTransitions | `MuonDecay`, `Values` |
+| Change of generation, mixing | ParticleTransfer | `CKM`, `FlavorCurrent`, `Values` |
+| Parts and counts of a composite | HadronSubstrate | `Composite`, `Nucleon`, `Units`, `SpinFlavor` |
+| How a composite holds | HadronAction | `TotalPillars`, `HeldNucleon`, `HadronForm`, `FieldPillars`, `VacuumRoom` |
+| Composite masses | HadronConstants | `CompositeMasses`, `ThreeSystems`, `IsospinSteps`, `Values` |
+| Hadron decays | HadronTransitions | `NeutronPillars`, `PionCloud`, `OnePlace`, `Values` |
+| Transfer between hadrons | HadronTransfer | `NucleonExchange`, `VertexStrength` |
+| Nuclei and atoms | AtomSubstrate, PMAtoms | `Nucleus`, `Shells`; `System`, `Hydrogen`, `Values` |
+| The sky | PMCosmology, and `Sky/` | `Composition`, `Primordial` |
+| Measured values and comparisons | `tools/e8p` | never in `src/` |
 
-Names reused with a different meaning in another library are local helpers, not competing
-definitions. Examples: `E8Substrate.Channels.channelCapacity = 8` (per glue class) vs
-`E8Values.nu = 16`; `E8Constants.Partition.strongCoupling` (the coupling formula) vs ParticleAction
-`CarrierAmplitude.strongCharge` (`g_s`).
+The same name with another meaning in another library is a local helper and no rival. Example: `E8Substrate.Channels.channelCapacity = 8` (for a glue class)
+and `E8Values.nu = 16`.
 
 ### E8 objects and their one name
 
@@ -230,17 +168,7 @@ definitions. Examples: `E8Substrate.Channels.channelCapacity = 8` (per glue clas
 | Field of a load, electric or not | `ResponseLaw.lap`. | |
 | Speed and clock of a moving record | `RecordMotion` on the lattice, `Redshift` for long waves. They are different functions | |
 
-## Finding things
+## Out of scope
 
-- `source ~/.elan/env` if `lake` is not on `PATH`.
-- `rg "theorem .*yang" src/E8Action`
-- `#check E8Action.LatticeSiteAction.d4_yang_mills_action`
-- `#print axioms ...`
-- `lake env lean src/E8Action/Foo.lean`
-
-## Scope reminder
-
-The Yang–Mills branch is a test of persistence mechanics, not a construction of
-quantum Yang–Mills. Its classical continuum limit and finite-volume Euclidean
-setup are in scope; the Clay-level quantum program is not. See
-`src/E8Action/OVERVIEW.md` and `src/E8Action/TODO.md`.
+The Yang–Mills branch is a test of persistence mechanics and no construction of quantum Yang–Mills. Its classical continuum limit and the finite-volume
+setup are in scope. The Clay-level program is not (`src/E8Action/OVERVIEW.md`).
