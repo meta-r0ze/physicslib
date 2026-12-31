@@ -13,16 +13,16 @@ There are three sizes in the link system, and they are not one thing.
 | **A line** | Many links in a row with one number, from a charge to another one | here, `ColourLine` |
 | **The field** | All links with small numbers. Light is a wave of it | `CoupledStep`, `E8Transitions.OneNumber`, `SilentLight` |
 
-**A line as three systems.** An empty entry is what no module has.
+**A line as three systems.**
 
-| Pillar | A. The room: the triangles around it | B. The record: the line | C. The interface: its two ends |
+| Pillar | A. The room beside it | B. The record: the line | C. The interface: its two ends |
 | --- | --- | --- | --- |
 | Protocol | Two ways to go on for each length (`ColourLine.two_lines`) | One number all the way (`LinkWorld.law`) | A charge writes it as it hops (`LinkWorld.must_write`) |
-| Map | As for a link | The two ends read opposite numbers (`LinkPillars.ends_read`) | **An end does not tell the walls apart** (`no_join`) |
-| Margin | — how wide a line is | — when a line breaks and a pair is made | — |
-| Toll | The rate for a link (`ColourLine.long`) | Price times length | — |
-| Governor | — what a line does that swings | **It weighs what it costs, across and not along** (`sheet`, `weight`) | **An end takes one third of it** (`ends`) |
-| Capacity | — | Bounded by the kept bill (`HadronAction.TotalPillars.few_links`) | — |
+| Map | A reader for each state, as for a link (`E8Transitions.ChannelReaders`) | It is as long as its ends are apart (`ColourLine.straight`) | The two ends read opposite numbers (`LinkPillars.ends_read`). An end does not tell the walls apart (`no_join`) |
+| Margin | No width of its own: it gets wider with its length, slowly (`LineSwing.wider`, `not_much`) | It breaks if a pair costs less, so it has a longest length (`LineSheet.breaks`, `held`) | Two ends differ by a whole unit (`LinkPillars.one_apart`) |
+| Toll | The rate for a link (`ColourLine.long`) | One price for each triangle of its sheet (`LineSheet.flat`) | A fixed part for the ends (`LineSwing.swing_high`, the part `1/2`) |
+| Governor | It swings, and this pulls the ends together by `π/24` over the length for each way (`LineSwing.all`) | It weighs what it costs, across and not along (`sheet`, `weight`) | An end takes one third of it (`ends`) |
+| Capacity | **What the filled waves beside it do. No module has this** | Bounded by the kept bill (`HadronAction.TotalPillars.few_links`) | One line for a charge, and three that meet for a whole of three (`E8Action.SingletJunction`) |
 
 **What a line weighs.** A line that goes on over time is a sheet of triangles, and its bill goes by the area of the sheet.
 * `sheet`: the area of the sheet of a line `ℓ` with the speed `v` is `ℓ² (1 − v²) + (v·ℓ)²`. `along`: **along itself a line has no motion**: its bill does not change. `across`: across it has the factor `√(1 − v²)` of a record.
