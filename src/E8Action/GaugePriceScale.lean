@@ -26,7 +26,7 @@ round. So there are two readings, and they are not the same strength.
 | Each term is read once (`survival_is_gibbs`) | `3` | `1/3` (`coupling_each_term`) |
 | Each triangle is read once (`survival_once`) | `1/2` | `2` (`coupling_once`) |
 
-**The second holds** if what an event is has to be a reading that does not depend on the frame (`LoopReading.one_event`). No value of the constants uses either. The usual formula for squares on a
+**The second holds** if what an event is has to be a reading that does not depend on the frame (`LoopReading.one_event`). That is for one set of readers. How many sets read a triangle in one step is supplied, and it sets the strength (`E8Transitions.Readers`). No value of the constants uses either. The usual formula for squares on a
 cube, `g² = 4` at `1/2`, does not hold for the triangles of D4.
 -/
 

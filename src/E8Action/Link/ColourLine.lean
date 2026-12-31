@@ -26,7 +26,7 @@ A line of colour on the silent links goes on over the triangles that cross the c
 
 So at this bill the count of triangles is good to one or two parts in a hundred, and **a link with the colour of a quark costs `4.7` for a step.** The weak waves of `CoupledStep` (`8/3`) are not near this bill. In other directions a line has more ways, `2.5` for a link along an axis. For a unit of length the rate is `3.3` along a root and `3.8` or `3.9` in the other directions that were tried.
 
-**What the length means.** A nucleon held by these lines is about one link wide. If a link is far smaller than a nucleon, the bill of a triangle for one link has to be far larger than `1/2`.
+**What the length means.** A nucleon held by these lines is about one link wide. If a link is far smaller than a nucleon, the bill of a triangle for one link has to be far larger than `1/2`. The bill `1/2` is for one set of readers, and that is the least there can be (`E8Transitions.Readers.at_most`). So these numbers are for links as long as colour reaches.
 
 **Limits.** That the whole count of triangles goes to a sum with this first term is by number and not proved. The factor `u` for each triangle is taken in `long` and `block`.
 -/

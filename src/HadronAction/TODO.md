@@ -27,6 +27,8 @@ Two things are left: the mass of the whole (Capacity), and the price of a flip (
 
 ## The total of a nucleon
 
+**The links here are long ones.** The price `4.7` is for one set of readers, the least there is (`E8Transitions.Readers.at_most`). A link of the substrate has more, so colour is weak there and holds a nucleon over many links. So this total is for links as long as colour reaches. Which numbers do not depend on this is the first thing to say.
+
 The operations of a nucleon are terms of one total and no visits (`SpinRate`). The terms are the walls of each quark, the hop with its write on a link, the price of a link with colour, the triangles of the links, the exchange of colours, and what sees the spins. `tools/three_quarks.py` leaves out the triangles. The zero of the total and the strength of the colour exchange at one place say nothing (`CommonRate`).
 
 1. **The mass from motion (first).** The zero of the total is free (`CommonRate.any_rate`), so the rate at rest is no mass. The inertia is: `E(P) − E(0)` for a small momentum `P` of the whole. It has no zero and no length in it, if it is taken times the size. The rows ask for `4`. By number (`tools/whole_moves.py`, with no price of a flip) it does not settle on the lattices that were tried. For a link of `4.7` and six and eight places the product is `5.4` and `8.7`, and the inertia `33` and `53`. Find it for the whole lattice, or a bound. Then `zero_from_motion` gives the zero.
