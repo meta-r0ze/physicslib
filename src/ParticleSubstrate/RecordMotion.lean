@@ -1,4 +1,6 @@
 import E8Transitions.TickSpeeds
+import E8Transitions.Redshift
+import E8Action.MaxwellLattice
 import ParticleSubstrate.ElectronCoin
 import ParticleSubstrate.RecordLabels
 import ParticleSubstrate.RootFermion
