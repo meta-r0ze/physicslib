@@ -41,6 +41,7 @@ import HadronAction.PairPillars
 import HadronAction.TurnedVacuum
 import HadronAction.WideJoin
 import HadronAction.EvenSplit
+import HadronAction.FilledWaves
 
 /-! # HadronAction
 

@@ -23,7 +23,7 @@ The join `J` is `W/E`, the part of the bill of a quark that is hold (`E8Transiti
 **So what a line is read by decides, and not its strength.** If it is hold, `J` is `0.7` to `0.8` with nothing put in. If it is a price for a place, `J` is far too small.
 
 **A line is no hold by itself** (`E8Action.LineWeight.no_join`): it does not tell the walls apart. So the first premise of `even` is not met by a bare line. All hold comes from filled waves that are turned.
-**And it is no price for a place alone.** Across, it weighs what it costs (`E8Action.LineWeight.weight`), so the two ends feel each other's motion. By hand, with this put in to first order (`nucleon_wide.py` with `line`, `C = 1/6`), `J` goes from `0.25` to `0.41`, and the gap to the Δ times the size from `0` to `1.7`. `0.715` and `1.4` are asked for. No strength is in this. A quark is fast, so first order is not enough.
+**And it is no price for a place alone.** Across, it weighs what it costs (`E8Action.LineWeight.weight`), so the two ends feel each other's motion. By hand, with this put in to first order (`nucleon_wide.py` with `line`, `C = 1/6`), `J` goes from `0.25` to `0.41`, and the gap to the Δ times the size from `0` to `1.7`. `0.715` and `1.4` are asked for. No strength is in this. A quark is fast, so first order is not enough. **And the filled waves have too little hold there.** With the hold that the pion asks for `J` is `0.51` to `0.59`, and the gap to the Δ is `60` to `70` MeV for `294` (`HadronAction.FilledWaves`). So the good number for the gap was luck.
 -/
 
 noncomputable section
