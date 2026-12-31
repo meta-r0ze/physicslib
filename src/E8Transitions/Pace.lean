@@ -15,12 +15,13 @@ The number is `ρ` (`ParticleSubstrate.HopsPerUpdate`). **The clock, the held re
 
 **When is a triangle read again?** `E8Action.LoopReading.one_event` says that the six views of a triangle are one event. It does not say how often it comes.
 * `windows`: a comparison that is done again before its flag is cleared counts once. After each clearing it counts again. So the question is what clears the flag.
-* `transfer`: with `n` readings in a tick, each at the price `L` for a link with the colour of a quark, `(ρ/n)² = 3 L/16`.
-* `own_clock`: **if the links clear the flag by their own coming and going, `n` goes with `ρ`, and `ρ` drops out.** What is left is a test: `3 L k² = 16`, with `k` readings for each step of light. The two estimates `4.74` and `6.3` for `L` (`E8Action.TickTransfer`) give `k` between `0.92` and `1.07`. So one reading for each step of light fits. If a triangle is read once in a tick and not more, the same numbers give a `ρ` near one.
+  The return of a link does not (`E8Action.ReturnFlag.same`). A new step of the clock does.
+* `transfer`: with `n` readings in a tick, each at the price `L` for a link with the colour of a quark, `(ρ/n)² = 3 L/8`.
+* `one_for_one`: **light goes one link in one step of the clock of the links** (`E8Action.CoupledStep.speed`), so there is one reading for each link that light goes over, `n = ρ`. Then `L = 8/3`, and `ρ` drops out of the prices. So the links have their own clock, and `ρ` is how many of its steps fit into one update of the electron.
 
 `corner`: the walk of `E8Action.D4Dispersion` and light on the silent links are not one thing at short waves. They can agree at long waves.
 
-**Premises.** A bill of comparisons is the bill of the flux, with the half of `E8Action.ColourPrice`. The prices `L` are for one cell alone.
+**Premises.** A bill of comparisons is the bill of the flux, for weak waves. The triangles that cross the clock add as much stiffness as the silent ones (`E8Action.CoupledStep.stiffness`), so `n` readings give the bill `n` for a silent triangle in the total. The four links that move as one share the inertia alike.
 -/
 
 noncomputable section
@@ -29,14 +30,14 @@ open Real Matrix ClockStep PersistenceMechanics.TickRegistration
 
 /-! ## A family with one free number -/
 
-/-- For `ρ` steps of light and `n` readings of a triangle in a tick: the price of a hop, the gap of the record, the prices of the links, and `α`. -/
+/-- For `ρ` steps of light and `n` readings of a triangle in a tick: the price of a hop, the gap of the record, the prices of colour, those of light, and `α`. -/
 theorem family (r n a : ℝ) (hr : 0 < r) (hn : 0 < n) (ha : 0 < a) :
     let t := r / (4 * √2)
-    let B := n / 2
-    let e := 8*r^2/n
+    let B := n
+    let e := 4*r^2/n
     let q := 8*π*r*a
     let b := 2*r^2/q
-    0 < t ∧ 4*√2*t = r ∧ (1/43 : ℝ)/r = 1/(43*r) ∧ e*B = 128*t^2 ∧ e/2*(4/3) = 16*r^2/(3*n) ∧ q*b = 64*t^2 ∧ OneNumber.alpha q t = a := by
+    0 < t ∧ 4*√2*t = r ∧ (1/43 : ℝ)/r = 1/(43*r) ∧ e*B = 128*t^2 ∧ e/2*(4/3) = 8*r^2/(3*n) ∧ q*b = 64*t^2 ∧ OneNumber.alpha q t = a := by
   have h : (√2)^2 = 2 := sq_sqrt (by norm_num)
   have v : 4*√2*(r / (4*√2)) = r := by field_simp
   have u : (r / (4*√2))^2 = r^2/32 := by rw [div_pow,mul_pow,h]; norm_num
@@ -89,24 +90,24 @@ theorem windows {T : Type} [DecidableEq T] (v : List (Step T Bool)) (k : T) (one
   simp [h,one]
 
 /-- One speed and the price of a link give the number of readings. -/
-theorem calibration {r n t e s : ℝ} (speed : 4*√2*t = r) (matchPrice : e*(n/2) = 128*t^2) (link : s = e/2*(4/3)) : 3*s*n = 16*r^2 := by
+theorem calibration {r n t e s : ℝ} (speed : 4*√2*t = r) (matchPrice : e*n = 128*t^2) (link : s = e/2*(4/3)) : 3*s*n = 8*r^2 := by
   rw [← speed, mul_pow, mul_pow, sq_sqrt (by norm_num), link]
-  linear_combination 4 * matchPrice
+  linear_combination 2 * matchPrice
 
 /-- **The price of one reading gives the steps of light for a reading.** -/
-theorem transfer {r n L : ℝ} (hn : 0 < n) (bill : 3*(n*L)*n = 16*r^2) : (r/n)^2 = 3*L/16 := by
+theorem transfer {r n L : ℝ} (hn : 0 < n) (bill : 3*(n*L)*n = 8*r^2) : (r/n)^2 = 3*L/8 := by
   rw [div_pow]
   field_simp
   nlinarith
 
-/-- **With `k` readings for each step of light, `ρ` drops out.** -/
-theorem own_clock {r k L : ℝ} (hr : 0 < r) : 3*((k*r)*L)*(k*r) = 16*r^2 ↔ 3*L*k^2 = 16 := by
+/-- **With one reading for each link that light goes over, the price is `8/3`, for each `ρ`.** -/
+theorem one_for_one {r L : ℝ} (hr : 0 < r) : 3*(r*L)*r = 8*r^2 ↔ L = 8/3 := by
   constructor <;> intro h
-  · have : r^2 * (3*L*k^2 - 16) = 0 := by linear_combination h
+  · have : r^2 * (3*L - 8) = 0 := by linear_combination h
     rcases mul_eq_zero.1 this with z | z
     · exact absurd z (by positivity)
     · linarith
-  · linear_combination r^2 * h
+  · rw [h]; ring
 
 open SilentPair E8Action in
 /-- At the momentum `π` along an axis the two laws for a wave with no mass part. -/

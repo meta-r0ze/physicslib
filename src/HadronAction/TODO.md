@@ -29,9 +29,10 @@ This library has two accounts, and no theorem joins them.
 
 The operations of a nucleon are terms of one total and no visits (`SpinRate`). The terms are the walls of each quark, the hop with its write on a link, the price of a link with colour, the triangles of the links, the exchange of colours, and what sees the spins. `tools/three_quarks.py` leaves out the triangles. The zero of the total and the strength of the colour exchange at one place say nothing (`CommonRate`).
 
-1. **Waits on the scale of a link.** The total takes one link for a tick. This number is the mass of the electron in links, and nothing fixes it ([E8Transitions](../E8Transitions/TODO.md), "What is the mass of the electron in units of the links"). Until then ask only for numbers in which it drops out, as the gap times the size (`SpinRoom.no_pace`).
-2. **The row of the Δ.** The hop with its write sees the spin, with the right signs (`E8Transitions.SpinWrite`). At one link for a tick it can not give `9/2` lines (`SpinRoom.too_small`), and by number it gives `10⁻⁴` (`tools/spin_contact.py`). The rows with three lines for a flip rest on a premise that has no reason now (SCOPE, "Pair flip pricing"). Their values stay.
-3. **Where does a nucleon get its size?** Say what the radius `4ħ/(m_p c)` measures. The three quarks are at one place or a link apart (`tools/three_quarks.py`).
+1. **Count in steps of the clock of the links.** Light goes one link in one such step (`E8Action.CoupledStep.speed`), so `t = 1/(4√2)` for a step holds with no choice. What nothing fixes is how many steps fit into one update of the electron ([E8Transitions](../E8Transitions/TODO.md)). So ask first for numbers in which this drops out, as the gap times the size (`SpinRoom.no_pace`) or a mass over a mass.
+2. **The price of a link at strong fluxes.** It is `8/3` for a step with weak ones and `4.74` for one cell alone. The size of a nucleon depends on it: all three quarks are at one place for `0.76` or for `0.95` of the time (`tools/three_quarks.py`). See the [E8Action TODO](../E8Action/TODO.md).
+3. **The row of the Δ.** The hop with its write sees the spin, with the right signs (`E8Transitions.SpinWrite`). At one link for a tick it can not give `9/2` lines (`SpinRoom.too_small`), and by number it gives `4 · 10⁻⁵` (`tools/spin_contact.py`). The rows with three lines for a flip rest on a premise that has no reason now (SCOPE, "Pair flip pricing"). Their values stay.
+4. **Where does a nucleon get its size?** Say what the radius `4ħ/(m_p c)` measures. The three quarks are at one place or a link apart (`tools/three_quarks.py`).
 
 ## π⁰ occupied link
 

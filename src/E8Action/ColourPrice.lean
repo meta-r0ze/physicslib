@@ -10,14 +10,16 @@ A total for colour on the silent links has three prices: `t` for a hop, `(e/2) C
 
 **2. The triangles over a tick give the price too** (`over_a_tick`). A silent link goes on for one tick over two triangles, and there are four ways. If each triangle has the weight `u`, the mean colour at the bill `B`, the first term of the rate is `−2 log u` for a tick.
 
-**The two agree by number** (`tools/colour_link_price.py`), with one step along an axis for a tick, `t = 1/(4√2)`:
+**What is `B` for the weight of a triangle of D4?** The triangles that cross the clock make the links stiffer too, as much as the silent ones. So a bill `w` for each triangle of D4 is `B = 2 w` here (`CoupledStep.stiffness`). `GaugePriceScale` has `w = 1/2` if each triangle is read once in a step, and `3` if it is read six times. By `LoopReading.one_event` it is once, so `B = 1`.
 
-| `B` for one triangle in a tick | From the speed | From the triangles, first term |
+**The two ways differ by number** (`tools/colour_link_price.py`), with one step along an axis for a step of the clock, `t = 1/(4√2)`. In prices of a hop:
+
+| `w` for one triangle | From the speed, weak waves | From the triangles, one cell, first term |
 | --- | --- | --- |
-| `1/2` | `30` | `27` |
-| `3` | `5` | `6` |
+| `1/2` | `15` | `27` |
+| `3` | `2.5` | `6` |
 
-**So `B` is the one number.** `GaugePriceScale` has it: `1/2` if each triangle is read once in a tick, and `3` if it is read six times. By `LoopReading.one_event` it is once.
+The first is right for weak fluxes. The second holds for strong ones, and it takes one way of four over the step. Which is nearer at `w = 1/2` is open.
 
 **Premises.** The weight of a tick and the pulse belong to one total: the weight of a step from a configuration to the next gives rates (`TickTransfer` for one link, `Reconstruction`), and these are taken as those of the pulse. The form of the bill of a link. Matter goes one step along an axis in a tick.
 -/

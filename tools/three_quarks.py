@@ -2,8 +2,8 @@
 """Three quarks that hop on the silent links, with a price for links and one for spins alike. (Codex)
 
 Used by src/HadronAction (ReturnRate, AxialRoom). All three move, with no momentum in all. The rate of a hop is that of
-E8Transitions.RootHop, upper waves only and with no turn of the spin. A link with colour costs 16/3 for a tick
-(E8Action.ColourPrice), and the links are the shortest that join the three. A pair with spins alike pays k if it is at one place.
+E8Transitions.RootHop, upper waves only and with no turn of the spin. A link with colour costs 8/3 for a tick
+(E8Action.CoupledStep, weak fluxes), and the links are the shortest that join the three. A pair with spins alike pays k if it is at one place.
 The lattice has N places along each direction and closes on itself. These are the least waves that the solver finds from a start
 at one place. No bound is certified.
 
@@ -21,7 +21,7 @@ N=int(sys.argv[1]) if len(sys.argv)>1 else 4
 D=(N,)*3
 V=N**3
 t=1/(4*np.sqrt(2))
-s=16/3
+s=8/3
 six=np.array([[1,0,0],[0,1,0],[0,0,1],[1,-1,0],[1,0,-1],[0,1,-1]])
 B=np.array([[1,1,0],[1,0,1],[0,1,1]])
 x=np.indices(D).reshape(3,V).T

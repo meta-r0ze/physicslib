@@ -10,7 +10,7 @@ import E8Transitions.LinkPair
 * `colour`: the product of the two colours is `−2/3` for a pair in a whole of three, and `−4/3` for a quark and an antiquark.
 * `contact`: so spins alike cost more in both, and in a meson two times as much as in a pair of a baryon.
 
-**The signs are right and the size is small.** By number (`tools/spin_contact.py`) the gap from the nucleon to the Δ is about `10⁻⁴` for a tick, and the row has `14.1`. That number takes both quarks at one place, a weak field with no colour of its own, and a field that follows at once. `HadronAction.SpinRoom` has a bound with none of these.
+**The signs are right and the size is small.** By number (`tools/spin_contact.py`) the gap from the nucleon to the Δ is about `4 · 10⁻⁵` for a tick, and the row has `14.1`. That number takes both quarks at one place, a weak field with no colour of its own, and a field that follows at once. `HadronAction.SpinRoom` has a bound with none of these.
 
 **Premises.** The two waves meet a response of the link of the same positive size for each direction. The antiquark writes with the conjugate colour. `contact` compares equal waves.
 -/

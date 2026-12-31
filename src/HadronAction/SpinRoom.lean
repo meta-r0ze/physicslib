@@ -16,7 +16,7 @@ The hop of a quark has two parts: one with the way of the hop, which turns the s
 
 A quark that hops and comes back leaves its spin as it was, for the square of `one_way` is one. So two hops of one quark do not see the spin of another.
 
-By number, with one hop in a tick, the gap is far below the bound. The second order at one place gives about `10⁻⁴` for a tick (`E8Transitions.SpinWrite`, `tools/spin_contact.py`).
+By number, with one hop in a tick, the gap is far below the bound. The second order at one place gives about `4 · 10⁻⁵` for a tick (`E8Transitions.SpinWrite`, `tools/spin_contact.py`).
 
 **Premises.** Only the hop sees the spin. The least rates are alike without it, in the two sets of states. The price of a hop is `ρ/(4√2)` for a tick.
 -/

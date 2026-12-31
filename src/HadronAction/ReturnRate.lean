@@ -7,17 +7,17 @@ import PersistenceMechanics.HeldRecord
 The three colour returns of a pair are no three lines (`E8Action.PairSubRecord.one_share`, `returns_alike`). For a quark and an antiquark the same holds: nine states of colour can be reached, and the state with no colour has one number (`meson`). So what is the price of a flip?
 
 * `collective`: **the nucleon could tell `π` from `3π`.** For one pair both give the same step. The three pairs of a nucleon together get `i` from the one and `−i` from the other.
-* `one_line`: with one line for a flip and `16/3` for a link, the nucleon stays at one place, and in the Δ one quark is one link away. This leaves out the hop.
+* `one_line`: with one line for a flip and `8/3` for a link, the least nucleon has one quark one link away, and in the Δ all three are at different places. The gap is one link. This leaves out the hop.
 * `leaves`: a hop always lowers the least bill, so the quarks are never all at one place all the time.
 * `blind`: **a hop that does not see the spin gives no gap.** Each state of the places then goes with each state of the spins at the same rate. With no price of a flip the nucleon and the Δ are alike, also by number (`tools/three_quarks.py`). **So the gap needs a term that sees the spin of two quarks**: the turn of the spin in the hop (`E8Transitions.RootHop.turn`) with a write on a link that the other one reads, or a price of its own.
 
-**By number**, with the hop, `16/3` for a link, six places along each direction, and mass zero:
+**By number**, with the hop, `8/3` for a link (`E8Action.CoupledStep.price`), six places along each direction, and mass zero:
 
 | Price of a flip | All at one place, nucleon | Δ | Gap for a tick | Axial count |
 | --- | --- | --- | --- | --- |
-| `0` | `0.96` | `0.96` | `0` | `1.667` |
-| `π` | `0.39` | `0.06` | `2.69` | `1.45` |
-| `3π` | `0.004` | `0.0001` | `3.96` | `1.09` |
+| `0` | `0.76` | `0.76` | `0` | `1.667` |
+| `π` | `0.028` | `0.003` | `1.10` | `1.38` |
+| `3π` | `0.002` | `0.00002` | `1.39` | `1.23` |
 
 **So the gap of `9/2` lines, `14.1` for a tick, does not follow from this total at any of these prices.** It takes three quarks that do not move, and three lines for a flip.
 -/
@@ -54,17 +54,9 @@ theorem collective :
   · rw [← neg_one_mul (Complex.exp _), ← Complex.exp_pi_mul_I, ← Complex.exp_add, Complex.exp_eq_exp_iff_exists_int]
     exact ⟨-2, by push_cast; ring⟩
 
-/-- Single-line rates, before hopping. -/
-theorem one_line :
-    3/2*π < 16/3 ∧ π+16/3 < 3*π ∧ π+16/3 < 2*(16/3) ∧
-    π+16/3 - 3/2*π = 16/3 - π/2 := by
-  constructor
-  · linarith [pi_lt_d2]
-  constructor
-  · linarith [pi_gt_three]
-  constructor
-  · linarith [pi_lt_d2]
-  ring
+/-- One line for a flip, before hopping: the least nucleon costs one link, the least Δ two, and the gap is one. -/
+theorem one_line : 8/3 < 3/2*π ∧ 2*(8/3) < π+8/3 ∧ 2*(8/3) < 3*π ∧ 2*(8/3) - 8/3 = (8/3 : ℝ) := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith [pi_gt_three]
 
 /-- A nonzero matrix element out of a configuration lowers its
 Rayleigh quotient, for every finite difference of diagonal bills.

@@ -160,7 +160,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Paper III interface rules (substrate-free) | PersistenceMechanics | `CapacityPartitioning`, `ReversibleEncoding`, `ImpedanceMatching` |
 | E8 numbers (`D`, `Delta`, `sigma`, `chi`, `nu`), `alpha` | E8Substrate | `E8Values`, `causalCoupling` (`Impedance`) |
 | SI units, electron mass in eV/MeV/GeV/u | E8Substrate | `SIUnits` (exports: `E8Constants.Values.electronGeV`, PMAtoms `Hydrogen.electronMassEV`) |
-| Generic dynamics, lattice gauge action, mass gap, `beta` | E8Action | `LatticeGibbs`, `GaugePriceScale`, `LoopReading` (a triangle is read once), `TickTransfer` (the step of a link over a tick), `TickReading` (what a tick can read of a rate), `ColourPrice` (a link with colour over a hop), `MassGap/` |
+| Generic dynamics, lattice gauge action, mass gap, `beta` | E8Action | `LatticeGibbs`, `GaugePriceScale`, `LoopReading` (a triangle is read once), `CoupledStep` (all links over one step of the clock), `ReturnFlag`, `TickTransfer` (the step of a link over a tick), `TickReading` (what a tick can read of a rate), `ColourPrice` (a link with colour over a hop), `MassGap/` |
 | Execution: records, interfaces, transitions (pillars applied to E8 objects) | E8Action | `Execution/` (`ModeRecord`, `RestProtocol.restRecord`, `MovingRecord.lightRecord`, `CompositeExecution`, `TransitionExecution`) |
 | One-tick unitary steps: limits of one hop, twins, the step of the six forward ticks | E8Action | `OneHop`, `TwinSheets`, `ForwardStep`, `StayStep`; which steps keep a bill `OnePulse` |
 | Tree-level Compton scattering Ward identity | E8Action | `Compton` (`comptonAmplitude`, `compton_ward`) |

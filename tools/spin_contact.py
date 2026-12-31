@@ -48,8 +48,8 @@ def contact(m):
         R+=(J.T@K@J).real/len(x)
     r=np.trace(R)/3
     assert np.max(abs(R-r*np.eye(3)))<1e-10
-    # inverse static stiffness = (2/B) K, B=1/2. triplet minus singlet = 4.
-    return 4*(2/3)*4*r
+    # inverse static stiffness = (2/B) K, B=1 (E8Action.CoupledStep.stiffness). triplet minus singlet = 4.
+    return 2*(2/3)*4*r
 if "--only" in sys.argv:
     print(N,contact(0.1))
     sys.exit()
