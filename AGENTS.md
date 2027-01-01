@@ -39,7 +39,8 @@ The hint can go the other way too. A known result of physics may say where to lo
 - With a theorem, update the `OVERVIEW.md` and `TODO.md` of its library. A new module goes into the list in that OVERVIEW, and into this file only if it is
   a place to start. Each library has `README.md`, `OVERVIEW.md` and `TODO.md` and no other md file. Read them before you change a module.
 - After you move or rename a theorem run `python3 tools/readme_links.py`.
-- Before you finish, build what you changed.
+- Before you finish, build what you changed. If a statement, a bound or a value changed, build also what reads it (`grep` its name, or `./build.sh fast` for the later group).
+- If you delete or rename a file, `grep` its name in `build.sh`, the md files and `tools/` first. `python3 tools/readme_links.py --check` finds tools that are gone.
 
 ## Build and check
 

@@ -5,6 +5,7 @@ Run with no argument to correct the lines, and with --check to report only.
 The links of the top README.md have words and no name: [words](path/File.lean#L12). There the name is the one
 that was on that line when the line of the README was last committed (git). Without git, as in a copy,
 only this is checked: the file is there and a declaration starts on the line.
+Each file of tools/ that a document, a comment or build.sh names has to be there.
 """
 import re
 import subprocess
@@ -25,6 +26,7 @@ def line_of(path, name):
 
 TOP = ROOT / "README.md"
 PLAIN = re.compile(r"\]\((src/[^)#]+)(?:#L(\d+))?\)")
+TOOL = re.compile(r"(?<![\w/])tools/[\w/]+\.(?:py|cpp|lean|md|txt)\b")
 START = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:noncomputable|private|protected)\s+)*(?:theorem|def|abbrev|structure|lemma|instance|inductive|class)\s+([\w'.]+)")
 
 
@@ -90,5 +92,10 @@ for file in FILES:
             print("lines have moved:", file.relative_to(ROOT))
         else:
             file.write_text(new)
+for file in sorted([*ROOT.glob("*.md"), *(ROOT / "src").rglob("*.md"), *(ROOT / "src").rglob("*.lean"), *(ROOT / "tools").rglob("*.md"), *(ROOT / "tools").glob("*.py"), ROOT / "build.sh"]):
+    for name in sorted(set(TOOL.findall(file.read_text())) if "classification" not in file.parts else ()):
+        if not (ROOT / name).exists():
+            bad += 1
+            print("no such tool:", file.relative_to(ROOT), name)
 print("README links:", "failed" if bad else "passed")
 sys.exit(bool(bad))

@@ -128,6 +128,7 @@ run_audits() {
   fi
   echo "== audit: tools/Premises.lean =="
   "$LAKE" env lean tools/Premises.lean
+  python3 tools/readme_links.py --check
 }
 
 run_e8p_tests() {

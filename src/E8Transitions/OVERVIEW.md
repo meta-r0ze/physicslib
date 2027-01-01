@@ -357,7 +357,7 @@ These were closed and nothing uses them. The proofs are in git at `371d6d5a`.
 | Records that break up push the sky | No. The centres go on as before | `SlowRecord` |
 | Gaps in the links weaken the pull, or look like dark mass | No. All links of the machine are active, and what goes out is the source inside | `ActiveLinks` |
 | Single events change the law with distance | No. The mean goes as the chance, for each answer | `RareEvents` |
-| `Λ` from the scatter of the count in a cone | It is a steady term `c/t²`, so the growth is that of matter alone | `CountScatter`, `tools/cone_count.py` |
+| `Λ` from the scatter of the count in a cone | It is a steady term `c/t²`, so the growth is that of matter alone | `CountScatter` |
 | The cost of an empty cell drifts with the age of the world | No. A cell has finitely many states | `EmptyCell` |
 | A pull that travels by itself | It has a third wave, and on a closed lattice it passes each capacity | `PMCosmology.MovingPull.runs_away` |
 

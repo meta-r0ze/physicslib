@@ -10,7 +10,7 @@
 3. On the confined ground mode, the slice-odd axial operators.
 
 4. On the confined ground mode, per cube edge n: the on-site <Sigma_z> against the link current
-   sym(gamma5 v_z), v_z = i[H, z] (formerly tools/axial_link.py).
+   sym(gamma5 v_z), v_z = i[H, z].
 
 Usage: python3 tools/axial_ward.py
 """
