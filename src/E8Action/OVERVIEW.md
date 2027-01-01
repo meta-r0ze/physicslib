@@ -215,7 +215,6 @@ E8Action supplies operator spectra and rest-energy branches. It identifies no ph
 - `PrimitivePolarization` constructs the scalar-link response directly on `N` periods along each physical D₄ site generator. `root_coordinates` certifies integral coordinates for every hopping root in `E8Substrate.Channels.d4Basis`; `root_projection`, `symbol_wrap` and `leg_wrap` prove the reciprocal-grid phase and wrapping identities. The response tensor includes `D4MomentumMeasure.sampleWeight`. `weighted_response` reconstructs its physical Fourier-weighted response, and `tensor_symmetric`, `left_transverse`, `right_transverse` prove symmetry and both Ward contractions at positive regulator. This completes a normalized primitive-period finite model. Its transverse continuum and regulator limits remain open.
 - `IntegratedSecondVariation` integrates `LatticeToContinuum.ym_second_difference` on any bounded region, deriving integrability from continuity. For a bounded measurable region with null boundary, continuously differentiable skew-Hermitian background and fluctuation fields with derivatives Lipschitz on compact sets, and parallel-transport links, `lattice_second_difference` gives convergence of the actual D₄ site-action second difference. `iterated_hessian` then takes the fluctuation-amplitude limit and obtains twice the integrated `q2` density. Spacing tends to zero first. This is the ungauge-fixed classical second variation; joint-limit and operator-domain control remain open.
 - The classical gauge continuum theorems in `VaryingFields` and `LinkConsistency` fix the matrix size, representation-valued field and ordinary matrix trace before taking the spacing limit. Shared representation and trace across that limit are part of their parametrization. Selecting the physical group, representation and coupling remains an application premise.
-- Admit the occupied typed sector and its supplied observation; derive its event schedule and price.
 - `CyclicSeesaw.crossing_isometry_iff` characterizes a common crossing weight of unit norm by the isometry of its cyclic link.
 - `CrossingScale` separates the crossing's map norm from its Hamiltonian rate. The actual gapped block `WallSeesaw.G Y` is Hermitian and has unitary coherent evolution for every link `Y`, including a cyclic link of weight 2 that fails `YᴴY = 1`. Evolution unitarity therefore supplies no unit-norm constraint on the Hamiltonian coupling. A common nonzero real rate can be absorbed into the isolated crossing's time parameter (`rate_time`, `normalize_rate`). A standalone isometric crossing contract, ratios to the other Hamiltonian terms, and a clock calibration require their own premises.
 - `OtherWallStationary`: the wire has a nontrivial kernel exactly when the other wall's flip solves `δ³ = −κ_O0κ_O1κ_O2` (`nontrivial_kernel_iff`, `det_factor`); then `(1, −κ_O0/δ, κ_O0κ_O1/δ²)` is a stationary light state on the other wall (`null_vector`, `light_zero_mode`) occupying every label (`null_all_labels`), and `δ ≠ 0` (`flip_nonzero`). Economy selects it: with the flip and a light state as the option and any price zero exactly on stationary states (`energyPrice`), the most persistent options are exactly the stationary light states (`economy_selects`), so the flip is a root (`selected_flip`, `root_exists`): `|δ_O| = (K k²)^{1/3}`.
@@ -276,9 +275,7 @@ E8Action supplies operator spectra and rest-energy branches. It identifies no ph
 - `CompletedCarrierPhase` constructs the **common odd i phase with identity on every even mode**. Three completed three-quarter rotations of the existing balanced diagonal involutions multiply to i (`diagonal_product`, `phase_completed`), with one involution obtained by primitive-root conjugation. This enlarged composite family leaves `EvenRootPhase`'s four-root obstruction intact. `phase_unitary` / `phase_fixes_even` check the full carrier action; `reflection_completed` removes the common i factor from the five quarter-turn internal instructions, giving their completed Hermitian generators. The program is class-blind and uses the existing coherent root-phase/common-rate contract; physical duration, primitive price and law selection remain inputs.
 - `FiniteRootWordControls` extends smooth packet-link programming to **any finite ordered root word**, including repeated passes and the empty program. `ordered_derivative` uses only active-generator/later-factor commutation; staggered slots make later factors idle, without requiring root generators to commute. `word_link` realizes the supplied word, and `listWord_append` retains concatenation order. `FiniteConfigurationControls.configuration_realized` localizes independently sized programs on separated edges; `D4EdgeSeparation.d4_configuration_realized` supplies the existing D₄ geometry, giving one C² control field for all those finite programs. These are supplied packet/gauge-link data, distinct from the completed carrier-phase circuits above. Smooth spatial interpolation does not select a physical walk, derive event durations, or establish microscopic admission/prices.
 - `ExactZeroMode`: a null vector of the light mass `D₂ Y⁻¹ D₁ᴴ` gives a nonzero exact zero mode of the full two-wall Hamiltonian `[[0, V], [Vᴴ, G]]` (`exact_zero_mode`, with `x = (v, 0)` and the gapped part `−G⁻¹Vᴴx`). So at the economy resonance every protocol's lightest state is exactly massless on the wire, to all orders in the light–gapped coupling.
-- Admit the occupied typed sector and its supplied observation; derive its event schedule and price.
 - `PersistenceSelections` settles two admitted choices by pillars already used in the library. (1) Economy with the squared-energy price: the lazy `β` event's wall offset has positive price on every state with weight on its wall (`offset_price_pos`), the coherent paired-root and class-blind programs have none (`no_offset_price`), so the flip is the coherent event and the light masses are the wire's singular values. (3) Margin then Economy: a reference survives independent class phases exactly when every exchange column on its support vanishes (`robust_iff`); support on two or more classes touches every exchange (`two_classes_touch_all`), one class spares the opposite one (`one_class_spares_one`), under the stated Economy reading that each additional routed native exchange has positive cost, the cheapest robust reference occupies one class. The three formal support/robustness statements do not themselves define that candidate price or minimizer.
-- Earlier class-record maintenance and finite class-pair schedule candidates were removed; details remain in git history. The reference-support selection is in `PersistenceSelections` (2). These retired candidates are not open tasks.
 - `VectorEvenFrame` constructs all four normalized antipodal-pair sums of the eight actual vector-class carriers. `isometry`, `projector` and `range_iff_even` identify the complete even sector, while `odd_orthogonal` separates it from the carrier-coordinate contrasts. `axis_orbits` gives the singleton reference axis and the three other axes under coordinate permutations fixing it. `root_word` and `write_marker` certify explicit existing D4 simple-root words that move the reference-axis marker to each pair marker; their lengths are not minimum prices. `bank_even` retains the internal record-bank parity statement. No physical wall Hamiltonian is identified on these carrier coordinates. This supplies a carrier record space, not an independent protocol factor inside each generation.
 - The earlier protocol-register calculations in `tools/register_candidates_check.py` are internal-coordinate diagnostics. They do not supply a physical Dirac placement or an admitted event price. The canonical spin/type/generation factors are in ParticleSubstrate `TypedModes`.
 - **The reference's class (numerical, `tools/reference_class_check.py`).** With each native class exchange kept (the common scalar of `uniform_hop`) or suppressed, the stationary references are one class (the opposite exchange kept), an antisymmetric two-class combination (the two exchanges into the third class kept), or anything with no exchange. The numerical two-class test gives two heavy generations and makes the transfer through the reference's class the node one. The selection of one class is `PersistenceSelections` (2).
@@ -528,9 +525,9 @@ shows closed injective updates cannot finitely prepare a stationary state.
   `δ₂ (a, b, 0, 0)` (`second_wall_action`), so it is a zero mode exactly when `δ₂ = 0`
   (`stationary_iff`); the other wall's detuning is free. If the reference persists as a stationary
   zero mode of the update the flavor fermions see, the on-site chirality flip lives only on the
-  wall without the reference: the maximal wall asymmetry `ParticleConstants.LightSplit` (retired; git history) needs, from a
+  wall without the reference: a maximal wall asymmetry, from a
   structural source.
-- `ReferenceWallRotation`: with `M = D_R (δ_O + cyc κ_O)` (the retired light-wire factorization), the reference-wall
+- `ReferenceWallRotation`: with `M = D_R (δ_O + cyc κ_O)` (the light-wire factorization), the reference-wall
   Gram matrix is `D_R (X Xᴴ) D_Rᴴ` (`left_gram`); `cyc κ (cyc κ)ᴴ` is diagonal (`cyc_gram_offdiag`), so
   each off-diagonal entry is `dᵢ (δ̄ (cyc κ)ᵢⱼ + δ conj (cyc κ)ⱼᵢ) d̄ⱼ` (`left_gram_entry`): first order
   in the carriers and scaled by `dᵢ d̄ⱼ`. The persistence rotation on the reference's wall is then about
@@ -655,7 +652,7 @@ condition is `ε < 1/2`). At `p = exp(−β)` the survival weight is the Gibbs d
 the coupling (`gap_eq_coupling`). This is a gap for PM's diagonal cost, not for the continuum quantum
 theory: for a lattice gauge transfer matrix `ε` is extensive, so it is volume-uniform only when
 the off-diagonal part is bounded uniformly in volume. This diagonal half is *complementary* to the
-linearized Hessian/Schur gap of the retired cubic split (git history).
+linearized Hessian/Schur gap.
 
 **The substrate gap (closed).** `MassGap/` proves a volume-uniform mass gap for PM's distinction
 substrate, carrying the contour route to the end. The PM history sum is a contour polymer gas (`ContourGas`, `HistorySum`). On the
@@ -682,18 +679,15 @@ controls/admission premises and the selection of group, representation and β.
 
 ## Established results
 
-- **States and observation:** native representation, dependent-sector observation
-TypedModes separates spacetime spin from internal carrier coordinates. Physical observation and admission remain inputs.
-  modes.
+- **States and observation:** native representation, dependent-sector observation.
+  ParticleSubstrate `TypedModes` separates spacetime spin from internal carrier coordinates. Physical observation and admission are inputs.
 - **Completion selection:** `LocalIsometricDynamics` (finite-support on-site completion, unitary on
   all labels, same stencil); `CompletionSelection` (persistence selects it:
   `most_persistent_completion`, `selected_is_identity`).
-- Admit the occupied typed sector and its supplied observation; derive its event schedule and price.
-  `HomogeneousRouting`), stationary preparation (`PersistentBackground`, `ReversibleStationarity`),
+- **The reference:** routing (`HomogeneousRouting`), stationary preparation (`PersistentBackground`, `ReversibleStationarity`),
   unboundedness from persistence (`HomogeneousRouting.forever_iff_open`, `forever_needs_infinite`);
   boundary results `ReferenceSourceBoundary`, `PrimitiveRecordBoundary.cannot_prepare`;
   `ReferenceSelection` (the reference is selected, not prepared; per-tick ledger).
-- Admit the occupied typed sector and its supplied observation; derive its event schedule and price.
 - **Gauge transport and OS:** `CompositionalTransport`, `NativePacketUpdate`, `GeometricGauge`,
   `ReciprocalReflection`, `OsterwalderSchrader` (OS semi-inner-product, `os_cauchy_schwarz`), the
   assembled OS quotient (`osCore_normSq_eq`, `mem_osNullSubmodule_iff`, `quotientForm`,
@@ -813,13 +807,11 @@ projector with `P_L`; the flavor generator and mediator remain Paper IV inputs.
 
 Run `./build.sh E8Action` and `./build.sh audit`. No Paper III–VI imports; permitted axioms `propext`, `Classical.choice`, `Quot.sound`.
 
-## Results of the 2026-11-16 review (the wire)
+## The wire
 
 - **Carrier placement.** The light mass's right factor acts on the other wall's single-wall modes; the
   move between generations `h`, `h + 1` changes the class by `e h` (`ParticleConstants.GenerationDiagonal.single_wall_class`). This
-  fixes the placement (`DetunedWire.shift`). A 2026-11 "correction" that used `ParticleAction.Transfer.GenerationCurrent`'s carrier
-  `e (h − 1)` (a two-wall label change with a glue move on both walls) mixed two state spaces and was
-  withdrawn along with the light-pair placement, GST relation, margins and second-ratio fits.
+  fixes the placement (`DetunedWire.shift`).
 - **The weak refresh keeps the label** (`SignFlip`; `ParticleAction.Transfer.RefreshLabel`).
 - **The wire's inputs, tested by persistence.** (a) One `δ_O` per wall: forced in size (one `β` event
   per wall; `β` is an involution on every class). Per class `β` fixes `0`, `4`, `0` of the `8` carriers
@@ -830,8 +822,6 @@ Run `./build.sh E8Action` and `./build.sh audit`. No Paper III–VI imports; per
   and anticommuting generators cannot share a fixed mode, so the Dirac structure lives on the odd
   sector. The odd modes are the wire's spinor components, so protocol identity (and the doublet sign) is a
   separate register (`ColourRegister`; ParticleAction OVERVIEW, "Protocols are not wire modes").
-- Admit the occupied typed sector and its supplied observation; derive its event schedule and price.
-  carry separate on-site flips on the two walls.
 - **Excluded or withdrawn** (details in git history): the up protocol's undetuned heavy entry (built on
   the withdrawn placement); an on-site term on the reference wall's heavy row (`13×`); economy-minimal
   `δ_O` (a crossover, not a point); reference-readout leg prices as an `s/c` asymmetry.
@@ -928,7 +918,7 @@ Generic wall, Schur and response algebra stays here.
 | Key-parametric identity/encoding and generic wall, Schur, response and spectrum algebra | E8Substrate.GenerationKeys; Channels | ParticleSubstrate and E8Constants for algebra; ParticleConstants for mass readings; ParticleTransfer for currents | Check the generic input hypotheses. Do not add a clock/key/family premise here. |
 
 The generic wall algebra here takes symbolic coefficients, not clock keys or family names.
-(The light-spectrum / carrier-ratio mass route was retired 2026-12-17; git history.) ParticleConstants supplies generation mass
+ParticleConstants supplies generation mass
 readings; ParticleSubstrate and ParticleAction consume the generic bounds without an upward import.
 Modules that stay here because ParticleSubstrate, E8Constants or ParticleAction import them: Generations,
 GenerationEncoding, GenerationLabel, GenerationSector, GenerationWalls,

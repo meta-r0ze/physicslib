@@ -150,11 +150,9 @@ changed.
 |---|---|---|---|---|
 | E1 | `PersistenceMechanics.Selection.selection_principle`; `LawSelection.law_selection`, `selected_uniform_average`, `selected_uniform_worst` | candidate action functions `S i T` supplied; common `β`; composition not required by the theorem | common time `T` and asymptotic rates explicit | proved conditional |
 | E2 | `E8Action.PersistenceSelection.most_persistent_iff_cheapest`, `within_family_iff_cheapest` | costs `C` supplied; common `β`; monotone `exp(-β C)` | common cost/exposure `C` in the theorem | proved conditional |
-| E3 | `Vacuum.e8_economical_of_hazard` | retired with `Vacuum.Economical`; zero-bit rank selection replaces it | — | retired |
 | E4 | `Clock.least_unique_clock_most_persistent` (added) | per-slot survival `r ^ Δ`, common `0 < r < 1` | one-period exposure `Δ` slots common | proved conditional |
 | E5 | `VacuumIndependence.zero_bit_selection_needed` | geometric `E₈ ⊕ E₈` and `D₁₆⁺`; inequivalent by the norm-two span invariant; rank 16 not one-class | not applicable | proved counterexample |
 | E6 | `ReferenceMaintenanceLedger.alternative_same_total`, `alternative_unreachable` | no hazard; equal additive total cost and equal executable work | same supplied ledger currency | proved counterexample |
-| E7 | `Vacuum.economy_from_hazard`; `least_rank_most_persistent` | retired with the least-rank route; rank selection now uses zero-bit Closure (`OneClassAtRank`) | — | retired |
 | E8 | `Vacuum.OneClassAtRank`, `RankZeroBits.oneClassAtRank_eight`, `RankZeroBits.not_oneClassAtRank_mul_eight`, `Vacuum.geometric_selects_e8`, `MainTheorem`, `DerivedParameters`, `RequirementMap` consumers | zero-bit Closure class count; rank 8 unique, rank `8k` (`k ≥ 2`) has at least two classes | not applicable; `MainTheorem` assumes `hclass : OneClassAtRank s.n` | proved |
 | E9 | `E8Action.OtherWallStationary.economy_selects` | common `β`, supplied price `p`; no independent hazard composition proof | same price model on all `(δ,v)` options | cited reading |
 | E10 | `PreparationSelection.preparation_selected`, `any_family_selects_uniform` | explicit candidate family `{uniform, rescue}` or arbitrary containing uniform; average-rate action supplied | common `T`, `β`; physical hazard identification explicitly open | cited reading |
