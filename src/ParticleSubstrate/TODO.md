@@ -3,12 +3,7 @@
 Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are in
 [SCOPE](../../SCOPE.md#named-premises). Mass rows are owned by ParticleConstants.
 
-**Status.** The automaton's six pillars are closed: set 1 (architecture) in `AutomatonRequirements`
-and `TollBooking`, set 2 (the unit record on the exact serial tick) in `RefreshCost`, priced by
-ParticleConstants `RowTemplate.row_e` (`RowRecord.serial_unit_iff`). What remains below are named
-premises of records that run on the automaton, not open pillars of the automaton.
-
-[Reference record](OVERVIEW.md#reference-record) is closed, on the torus (viable within `W ≤ R` after the first orbit, `RecordSupply.run_preserves`) and on the open lattice (exact).
+The six pillars of the automaton and the [reference record](OVERVIEW.md#reference-record) are in the OVERVIEW. What is below are named premises of records that run on the automaton.
 
 ## Colour record
 
@@ -72,12 +67,12 @@ premises of records that run on the automaton, not open pillars of the automaton
   2. the bridge between a sector and its mirror. Two candidates are closed. The wall hop takes one half of the states (`StayStep.wall_hop_half`). The tick that stays moves the internal address and does not come back (`only_hops_return`, `addressed_iff`). What is left: an exchange on
      the place, at the same tick as the hop, that moves no address (`ForwardStep.pair`). Find it in the carrier or reference operations. Or show that the internal address is not kept, by a reference that restores it;
   3. its angle `μ`. One radian for each refresh would be `μ = 1/43` for each tick. That is a reading and not a derivation;
-  4. the speed: `1/√3` of a hop for each tick. `FixedWalk` asks for `1`. Light must have the same speed (E8Action TODO, **Speed of light and of the fermion**).
+  4. the speed: `1/√3` of a hop for each tick. `FixedWalk` asks for `1`. Light goes one place for each tick (`E8Transitions.HopPrice.light_rate`), and matter has to have the same speed.
   Then compare the gap, the light and heavy clock and the generation index. Stop before a value changes.
 - **The twelve silent roots alone.** On E8 forward and backward hops give matter a fourth direction (`E8Transitions.OwnCount`), and `WilsonRoots` has them. 74 declarations use `FixedWalk.fixedRates`, directly or through others, in 15 files here and 5 in ParticleConstants. None of them reaches e8p.
   * **With no coin they are not the electron** (`SilentElectron`). At the price `√2/12` the wave at rest has the bill `1` (`rest_unit`), but a wave at the momentum `π/2` along each axis costs nothing, at each price (`zero_wave`). The vacuum would fill with free pairs.
   * **They need the coin `2√2`.** It has the same bill at rest (`mirror_unit`), and the wave at rest is the lowest near it (`mirror_rises`). Derive it, or a coin that depends on the momentum. Twice the sum of the twelve is a hint: it is the same walk with the other sign of the sum.
-  * The speed is `2/3` at this price and not `1`, and matter is not round to the next order (`tools/which_hop.py`).
+  * The speed is `2/3` at this price and not `1` (`E8Transitions.HopPrice.share`). With silent hops alone the speed of light asks for the price `√2/8`, so first find the coin and the bill at rest for that price. And matter is not round to the next order (`tools/which_hop.py`).
 - **Units of the electron's walk.** `HopsPerUpdate` has it as one number `ρ`, the hops of light in an update. What fixes it is open. Do not take it from what is measured. `ElectronAudit`: the coin `1` reads the lattice step as one electron unit, and `ClockAxis` with `recordTick` reads it as `1/43`. Derive the step of the lattice in
   electron units. No value depends on it: the row `1` comes from `RowTemplate.row_e`, and `RowRecord.serial_unit_iff` fixes only the phase for each tick. On the ordered tick
   (`tools/serial_curvature.py`) the negative coefficient stays, and at the gap `1/43` with a tick of one hop the rest level is `0.318`. The coins found there with the phase `1/43` have `c²` below `0.2`.

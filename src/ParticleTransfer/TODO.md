@@ -29,7 +29,6 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 - **Chart and order.** Outlets and the one-leg chart are reduced to cited readings (SCOPE, Lepton 13).
   The ordered completion (jump → promotion → conduction leaves 13 bare) is a named booking, like the
   quark passage order.
-- **12.** Moved to Named premises (whole-jump conductance).
 - **23.** Reduced to cited readings (SCOPE, Lepton 23: `conducted_offset`, `atmospheric_wall`). Audit one step:
   the conducted share is held on the owner's wall.
 
