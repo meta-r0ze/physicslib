@@ -6,6 +6,7 @@ import ParticleTransfer.CabibboDressing
 import ParticleTransfer.PMNSIntervals
 import ParticleTransfer.TriangleGamma
 import ParticleTransfer.WolfensteinBar
+import ParticleTransfer.QuarkPaths
 
 /-!
 # ParticleTransfer canonical values
@@ -21,7 +22,7 @@ Single source for the CKM magnitudes used by later libraries, mirroring
 * `jarlskog = pmJ`, `jarlskogGeo = pm3J`.
 * `cabibbo = s₁₂`, `ckmS13 = s₁₃`, `ckmS23 = s₂₃`; Wolfenstein `wolfLambda`, `wolfA`, and the barred `wolfRho = ρ̄`, `wolfEta = η̄` (definition,
   `WolfensteinBar`; the paper's unbarred `ρ`, `η` are `wolfRhoPaper`, `wolfEtaPaper`);
-  `ckmDeltaDeg` (`CPPhases.δdeg`), `sin2Beta`, `gammaDeg` (the triangle angles).
+  `ckmDeltaDeg` (`CPPhases.δdeg`), `sin2Beta`, `gammaDeg` (the triangle angles). `vtd`, `vts`: the third row (`QuarkPaths`).
 * PMNS: `pmnsSin2 j` (12, 23, 13), `pmnsEntry i j = |U_ij|²`, `pmnsJarlskog`.
 * Re-exported facts: the angle bounds, Pythagorean identities, signs, `vus/vud = s₁₂/c₁₂`, and an
   enclosure for every value above.
@@ -106,6 +107,10 @@ abbrev ckmDeltaDeg : ℝ := CPPhases.δdeg
 abbrev sin2Beta : ℝ := TriangleAngles.sin2β
 /-- The triangle angle `γ` in degrees. -/
 abbrev gammaDeg : ℝ := TriangleGamma.value * 180 / Real.pi
+/-- `|V_td|`. -/
+abbrev vtd : ℝ := √(Complex.normSq (CKM.ckm CKM.c12 CKM.s12 CKM.c23 CKM.s23 CKM.c13 CKM.s13 QuarkPaths.phase 2 0))
+/-- `|V_ts|`. -/
+abbrev vts : ℝ := √(Complex.normSq (CKM.ckm CKM.c12 CKM.s12 CKM.c23 CKM.s23 CKM.c13 CKM.s13 QuarkPaths.phase 2 1))
 /-- PMNS squared sines in 12, 23, 13 order. -/
 abbrev pmnsSin2 (j : Fin 3) : ℝ := PMNS.sineSquared j
 /-- PMNS squared moduli `|U_ij|²`. -/
@@ -126,6 +131,12 @@ theorem ckmDeltaDeg_bounds : (67.733 : ℝ) < ckmDeltaDeg ∧ ckmDeltaDeg < 67.7
 theorem sin2Beta_bounds : (0.7019 : ℝ) < sin2Beta ∧ sin2Beta < 0.7023 :=
   TriangleAngles.sin2β_bounds
 theorem gammaDeg_bounds : (67.698 : ℝ) < gammaDeg ∧ gammaDeg < 67.702 := TriangleGamma.gamma_degrees
+theorem vtd_bounds : (0.008577 : ℝ) < vtd ∧ vtd < 0.00858 :=
+  ⟨Real.lt_sqrt_of_sq_lt (lt_trans (by norm_num) QuarkPaths.vtd_sq_bounds.1),
+    (Real.sqrt_lt' (by norm_num)).2 (lt_trans QuarkPaths.vtd_sq_bounds.2 (by norm_num))⟩
+theorem vts_bounds : (0.04056 : ℝ) < vts ∧ vts < 0.04058 :=
+  ⟨Real.lt_sqrt_of_sq_lt (lt_trans (by norm_num) QuarkPaths.vts_sq_bounds.1),
+    (Real.sqrt_lt' (by norm_num)).2 (lt_trans QuarkPaths.vts_sq_bounds.2 (by norm_num))⟩
 theorem pmnsSin2_bounds (j : Fin 3) :
     ![0.314159, 0.57479, 0.0218920] j < pmnsSin2 j ∧ pmnsSin2 j < ![0.314160, 0.57481, 0.0218921] j :=
   PMNSIntervals.input_bounds j

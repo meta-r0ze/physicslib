@@ -22,7 +22,7 @@ inductive Key where
   | gaugeHyper | gaugeColour | zEq | darkRaw
   | cLight | vonKlitzing | planckChargeAtt | planckChargeRatio | planckMass | ckmS13 | ckmS23 | ckmVcb
   | wMassUnc | zMassUnc | gWeak | gPrime | electronClosure
-  | vud | vudDressed | bRes
+  | vud | vudDressed | vtd | vts | sin2Beta | bRes
   | neutronSpectralFraction
   | muonLifetimeSeconds | neutronLifetimePredicted
   | pionLifetimePredicted | kaonMuLifetimeSeconds | kaonPionRatio
@@ -51,7 +51,7 @@ def keys : List Key := [.inverseAlpha, .alpha, .overhead, .footprint, .weakFract
   .gaugeHyper, .gaugeColour, .zEq, .darkRaw,
   .cLight, .vonKlitzing, .planckChargeAtt, .planckChargeRatio, .planckMass, .ckmS13, .ckmS23, .ckmVcb,
   .wMassUnc, .zMassUnc, .gWeak, .gPrime, .electronClosure,
-  .vud, .vudDressed, .bRes,
+  .vud, .vudDressed, .vtd, .vts, .sin2Beta, .bRes,
   .neutronSpectralFraction,
   .muonLifetimeSeconds, .neutronLifetimePredicted,
   .pionLifetimePredicted, .kaonMuLifetimeSeconds, .kaonPionRatio,
@@ -137,6 +137,7 @@ def Key.id : Key → String
   | .electronClosure => "electron_closure"
   | .vud => "vud"
   | .vudDressed => "vud_dressed"
+  | .vtd => "vtd" | .vts => "vts" | .sin2Beta => "sin2_beta"
   | .bRes => "b_res"
   | .neutronSpectralFraction => "neutron_spectral_fraction"
   | .muonLifetimeSeconds => "muon_lifetime_s"
@@ -258,6 +259,9 @@ def bounds : Key → Rat × Rat
   | .electronClosure => (0.99972687, 0.99972689)
   | .vud => (0.97449, 0.974499)
   | .vudDressed => (0.97354, 0.97357)
+  | .vtd => (0.008577, 0.00858)
+  | .vts => (0.04056, 0.04058)
+  | .sin2Beta => (0.7019, 0.7023)
   | .bRes => (15.3260359807, 15.3260359808)
   | .neutronSpectralFraction => (0.45, 1)
   | .muonLifetimeSeconds => (2.1969728e-6, 2.1969821e-6)
@@ -407,6 +411,9 @@ def Key.theoremName : Key → String
   | .electronClosure => "E8Constants.Values.electron_closure_bounds"
   | .vud => "ParticleTransfer.Values.vud_bounds"
   | .vudDressed => "ParticleTransfer.Values.vudDressed_bounds"
+  | .vtd => "ParticleTransfer.Values.vtd_bounds"
+  | .vts => "ParticleTransfer.Values.vts_bounds"
+  | .sin2Beta => "ParticleTransfer.Values.sin2Beta_bounds"
   | .bRes => "E8Constants.Values.residual_tight_bounds"
   | .neutronSpectralFraction => "HadronTransitions.neutronSpectralFraction_bounds_weighted"
   | .muonLifetimeSeconds => "ParticleTransitions.Values.muonLifetimeSeconds_bounds"
@@ -541,6 +548,9 @@ def Key.formula : Key → String
   | .gPrime => "g'"
   | .electronClosure => "y_e v/(\\sqrt2\\,m_e)"
   | .vud => "|V_{ud}|=c_{12}c_{13}"
+  | .vtd => "|V_{td}|=|s_{12}s_{23}-c_{12}c_{23}s_{13}e^{i\\delta}|"
+  | .vts => "|V_{ts}|=|c_{12}s_{23}+s_{12}c_{23}s_{13}e^{i\\delta}|"
+  | .sin2Beta => "2\\bar\\eta(1-\\bar\\rho)/((1-\\bar\\rho)^2+\\bar\\eta^2)"
   | .bRes => "B_{res}=\\nu-\\chi/(\\sigma-\\chi)-\\alpha"
   | .rydbergEV => "R_\\infty=\\alpha^2 m_e c^2/2"
   | .bohrRadius => "a_0=\\hbar c/(\\alpha m_e c^2)"
@@ -763,6 +773,9 @@ def Key.leanFormula : Key → String
   | .gPrime => "√Values.hyperchargeSquared"
   | .electronClosure => "ElectroweakE8.electronYukawa E8Substrate.causalCoupling * ElectroweakE8.vevRatio E8Substrate.causalCoupling / √2"
   | .vud => "ParticleTransfer.CKM.c12 * ParticleTransfer.CKM.c13"
+  | .vtd => "√(Complex.normSq (ParticleTransfer.CKM.ckm ParticleTransfer.CKM.c12 ParticleTransfer.CKM.s12 ParticleTransfer.CKM.c23 ParticleTransfer.CKM.s23 ParticleTransfer.CKM.c13 ParticleTransfer.CKM.s13 ParticleTransfer.QuarkPaths.phase 2 0))"
+  | .vts => "√(Complex.normSq (ParticleTransfer.CKM.ckm ParticleTransfer.CKM.c12 ParticleTransfer.CKM.s12 ParticleTransfer.CKM.c23 ParticleTransfer.CKM.s23 ParticleTransfer.CKM.c13 ParticleTransfer.CKM.s13 ParticleTransfer.QuarkPaths.phase 2 1))"
+  | .sin2Beta => "2 * ParticleTransfer.TriangleAngles.re * ParticleTransfer.TriangleAngles.im / (ParticleTransfer.TriangleAngles.re ^ 2 + ParticleTransfer.TriangleAngles.im ^ 2)"
   | .vudDressed => "√ParticleTransfer.CKMDressing.q2 * (ParticleTransfer.CKM.c12 * ParticleTransfer.CKM.c13)"
   | .bRes => "↑E8Substrate.E8Values.nu - ↑E8Substrate.E8Values.chi / (↑E8Substrate.E8Values.sigma - ↑E8Substrate.E8Values.chi) - Values.alpha"
   | .neutronSpectralFraction => "(1 * 1 * ∑ p ∈ ParticleTransitions.betaOpenModes HadronTransitions.neutronCube HadronTransitions.neutronCutoff, ParticleTransitions.betaSpectralWeight HadronTransitions.neutronCube (↑p.1 + 1) (↑p.2.1 + 1) (↑p.2.2 + 1)) / ∑ p, ParticleTransitions.betaSpectralWeight HadronTransitions.neutronCube (↑p.1 + 1) (↑p.2.1 + 1) (↑p.2.2 + 1)"

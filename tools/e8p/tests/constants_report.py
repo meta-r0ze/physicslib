@@ -28,7 +28,7 @@ EXPECTED = {
     "sin2_theta12", "sin2_theta23", "sin2_theta13", "pmns_jarlskog",
     "pmns_e11", "pmns_e12", "pmns_e13", "pmns_e21", "pmns_e22", "pmns_e23",
     "pmns_e31", "pmns_e32", "pmns_e33",
-    "ckm_s13", "ckm_s23", "ckm_vcb", "vud", "vud_dressed",
+    "ckm_s13", "ckm_s23", "ckm_vcb", "vud", "vud_dressed", "vtd", "vts", "sin2_beta",
     "l_intrinsic", "l_embed", "l_substrate", "n", "rm",
     "nc", "weinberg_gut", "boundary_storage", "beta_0",
     "alpha_G", "w_ratio", "gauge_hyper", "gauge_colour",

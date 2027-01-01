@@ -126,6 +126,9 @@ def expRefs : Key → List ExpRef
   -- (Janot and Jadach, PLB 803 (2020) 135319; PDG 2024 average). Light means m < m_Z/2.
   | .generations => [⟨2.9963, 0.0074, "janot_jadach_2020"⟩]
   | .vud | .vudDressed => [⟨0.97367, 0.00032, "pdg_2024"⟩]
+  | .vtd => [⟨0.0086, 0.0002, "pdg_2024"⟩]
+  | .vts => [⟨0.0415, 0.0009, "pdg_2024"⟩]
+  | .sin2Beta => [⟨0.709, 0.011, "pdg_2024"⟩]
   | .neutronLifetimePredicted => [⟨878.4, 0.5, "pdg_2024"⟩]
   | .pionLifetimePredicted => [⟨DecayReferences.pionMuonPartialLifetime, 5.001e-12, "pdg_2024_pi_mu2_inclusive_partial"⟩]
   | .kaonPionRatio => [⟨DecayReferences.muonicWidthRatio, 0.003176, "pdg_2024_inclusive_muonic_partial_ratio"⟩]
@@ -219,6 +222,7 @@ context, with `·` instead of a glyph:
 * `baryon_pmJ`, the Paper IV Jarlskog proposal that `ParticleTransfer.CKM.papers_disagree` sets against
   Paper III's `baryon_pm3J` (the scored candidate);
 * `z_eq`: its multiplier 1075 is assigned;
+* `vtd`, `vts`, `sin2_beta`: they follow from the scored CKM rows, and the measured `ρ̄`, `η̄` already contain them;
 * `hubble_age`, `deceleration_q0`: the length of the growth law is not shown to be the distance of an observer. The distance from the reference is printed with the row;
 * `neutron_lifetime_unified_s`: the `3³` spectral template, kept as a comparison; the scored E8
   neutron is `neutron_lifetime_predicted_s` (continuum route);
@@ -231,6 +235,7 @@ def scoredRef (k : Key) (_r : ExpRef) : Bool :=
   | .msOverMd | .electronYukawa | .electronClosure
   | .wMassUnc | .zMassUnc | .darkRaw | .baryonPmJ | .zEq
   | .kaonMuLifetimeSeconds | .kaonFiniteLifetimeSeconds
+  | .vtd | .vts | .sin2Beta
   | .hubbleAge | .deceleration => false
   | _ => true
 

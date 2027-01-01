@@ -105,6 +105,9 @@ def Key.shortFormula : Key → String
   | .electronClosure => "yₑ(v/mₑ)/√2"
   | .vud => "|Vud| = c₁₂c₁₃"
   | .vudDressed => "q|Vud| = √(515/516)c₁₂c₁₃"
+  | .vtd => "|Vtd| = |s₁₂s₂₃ − c₁₂c₂₃s₁₃e^{iδ}|"
+  | .vts => "|Vts| = |c₁₂s₂₃ + s₁₂c₂₃s₁₃e^{iδ}|"
+  | .sin2Beta => "sin 2β = 2η̄(1−ρ̄)/((1−ρ̄)²+η̄²)"
   | .bRes => "ν−χ/Nc−α"
   | .neutronSpectralFraction => "open β-mode weight / total weight"
   | .muonLifetimeSeconds => "τμ = τtree/[(1+Δq/f)W]"
@@ -173,7 +176,7 @@ def Key.basis : Key → String
     "derived given SCOPE.md#cited-readings · Coherent return interface"
   | .ckmVcb =>
     "derived given SCOPE.md#cited-readings · Signed promotion return"
-  | .wolfRho | .wolfEta | .jarlskog =>
+  | .wolfRho | .wolfEta | .jarlskog | .vtd | .vts | .sin2Beta =>
     "derived given SCOPE.md#particles · Quark transfer bookings, removal corner"
   | .wolfLambda | .wolfA | .ckmS13 | .ckmS23 | .vud | .vudDressed =>
     "derived given SCOPE.md#particles · Quark transfer bookings"

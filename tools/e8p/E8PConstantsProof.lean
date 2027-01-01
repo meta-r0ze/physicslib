@@ -151,6 +151,9 @@ def value : Key → ℝ
   | .electronClosure => E8Constants.Values.electronClosureRatio
   | .vud => ParticleTransfer.Values.vud
   | .vudDressed => ParticleTransfer.Values.vudDressed
+  | .vtd => ParticleTransfer.Values.vtd
+  | .vts => ParticleTransfer.Values.vts
+  | .sin2Beta => ParticleTransfer.Values.sin2Beta
   | .neutronSpectralFraction => HadronTransitions.neutronSpectralFraction
   | .muonLifetimeSeconds => ParticleTransitions.Values.muonLifetimeSeconds
   | .neutronLifetimePredicted => HadronTransitions.Values.neutronLifetimeContinuumCompleteSeconds
@@ -361,6 +364,18 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     have h := ParticleTransfer.Values.vud_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
+  | vtd =>
+    have h := ParticleTransfer.Values.vtd_bounds
+    norm_num [bounds, value] at ⊢
+    constructor <;> linarith [h.1, h.2]
+  | vts =>
+    have h := ParticleTransfer.Values.vts_bounds
+    norm_num [bounds, value] at ⊢
+    constructor <;> linarith [h.1, h.2]
+  | sin2Beta =>
+    have h := ParticleTransfer.Values.sin2Beta_bounds
+    norm_num [bounds, value] at ⊢
+    constructor <;> linarith [h.1, h.2]
   | vudDressed =>
     have h := ParticleTransfer.Values.vudDressed_bounds
     norm_num [bounds, value] at h ⊢
