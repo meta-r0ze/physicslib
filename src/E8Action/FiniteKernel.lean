@@ -20,6 +20,8 @@ is the continuum's on the substrate, with an explicit bound.
   in `‖k‖ ≤ 2π/a`.
 * `outer_zone_bound`: on the zone outside `‖k‖ > √6/a`, `∫ finKernel ≤ π⁸ a²/6`.
 * `continuum_tail`: `∫_{‖k‖ > M} |k|⁻⁶ = π²/M²`.
+* `zone_cut`: an integral over the zone outside `μ` is one over a shell and one over the outer part `outer a`, for each
+  kernel. `MassiveKernel.zone_massive` uses it too.
 * `zone_finite`: over the whole D₄ zone outside `‖k‖ > μ`, the substrate kernel is `π²/μ²` up to
   `4π²a² ln(√6/(aμ)) + π⁸a²/6 + π²a²/6`.
 
@@ -453,206 +455,102 @@ lemma symbol_zone_lower' {a : ℝ} (ha : 0 < a) {k : Mom}
   rw [hk6, sq4_norm] at h
   simpa [div_eq_mul_inv, mul_comm] using h
 
+lemma measurable_finKernel (a : ℝ) : Measurable (finKernel a) := by
+  have hsc : Continuous fun k : Mom => symbol a (fun i => k i) := by
+    unfold symbol rk; fun_prop
+  exact measurable_const.div (hsc.measurable.pow_const 3)
+
+/-- The outer part of the zone, `√6/a < ‖k‖`. -/
+def outer (a : ℝ) : Set Mom := zoneSet a ∩ {k : Mom | Real.sqrt 6 / a < ‖k‖}
+
+lemma measurableSet_outer (a : ℝ) : MeasurableSet (outer a) :=
+  (measurableSet_zoneSet a).inter (measurable_norm measurableSet_Ioi)
+
+/-- `outer a` lies in a ball, so what is bounded on it is integrable. -/
+lemma outer_finite {a : ℝ} (ha : 0 < a) : volume (outer a) < ⊤ :=
+  (measure_mono fun k hk => by
+    rw [mem_closedBall_zero_iff]; exact zone_sub_ball ha hk.1).trans_lt
+    (measure_closedBall_lt_top (x := (0 : Mom)) (r := 2 * π / a))
+
+lemma symbol_outer_pos {a : ℝ} (ha : 0 < a) {k : Mom} (hk : k ∈ outer a) :
+    0 < symbol a (fun i => k i) := by
+  have hkn : 0 < ‖k‖ := lt_trans (by positivity) hk.2
+  exact lt_of_lt_of_le (by positivity) (symbol_zone_lower' ha hk.1)
+
+lemma integrableOn_outer {a : ℝ} (ha : 0 < a) : IntegrableOn (finKernel a) (outer a) := by
+  have hM : 0 < Real.sqrt 6 / a := by positivity
+  refine IntegrableOn.of_bound (outer_finite ha) (measurable_finKernel a).aestronglyMeasurable
+    (1 / ((Real.sqrt 6 / a) ^ 2 / π ^ 2) ^ 3) ?_
+  refine (ae_restrict_iff' (measurableSet_outer a)).2 (Filter.Eventually.of_forall fun k hk => ?_)
+  have hs := symbol_outer_pos ha hk
+  have hle : (Real.sqrt 6 / a) ^ 2 / π ^ 2 ≤ symbol a (fun i => k i) :=
+    (div_le_div_of_nonneg_right (pow_le_pow_left₀ hM.le (le_of_lt hk.2) 2) (by positivity)).trans
+      (symbol_zone_lower' ha hk.1)
+  rw [Real.norm_eq_abs, abs_of_nonneg (by unfold finKernel; positivity)]
+  exact one_div_le_one_div_of_le (by positivity) (pow_le_pow_left₀ (by positivity) hle 3)
+
+/-- **The zone outside `μ` is a shell and the outer part.** The sphere between them weighs nothing. -/
+lemma zone_cut {a μ : ℝ} (ha : 0 < a) (hμM : μ ≤ Real.sqrt 6 / a) {f : Mom → ℝ}
+    (hS : IntegrableOn f (shell μ (Real.sqrt 6 / a))) (hO : IntegrableOn f (outer a)) :
+    ∫ k in zoneSet a ∩ {k : Mom | μ < ‖k‖}, f k =
+      (∫ k in shell μ (Real.sqrt 6 / a), f k) + ∫ k in outer a, f k := by
+  set M : ℝ := Real.sqrt 6 / a with hMdef
+  have hM : 0 < M := by positivity
+  have hball {k : Mom} (hk : ‖k‖ < M) : k ∈ zoneSet a := by
+    refine ball_sub_zone ha ?_
+    have : a * M = Real.sqrt 6 := by rw [hMdef]; field_simp
+    change a ^ 2 * ‖k‖ ^ 2 ≤ 6
+    rw [← mul_pow, ← Real.sq_sqrt (show (0 : ℝ) ≤ 6 by norm_num), ← this]
+    exact pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_left hk.le ha.le) 2
+  have hae : (zoneSet a ∩ {k : Mom | μ < ‖k‖} : Set Mom) =ᵐ[volume] (shell μ M ∪ outer a : Set Mom) := by
+    have hsphere : ∀ᵐ k : Mom, k ∉ sphere (0 : Mom) M :=
+      measure_eq_zero_iff_ae_notMem.1 (Measure.addHaar_sphere volume 0 M)
+    filter_upwards [hsphere] with k hk
+    have hne : ‖k‖ ≠ M := by simpa [mem_sphere_iff_norm] using hk
+    refine propext ⟨fun h => ?_, fun h => ?_⟩
+    · rcases lt_or_gt_of_ne hne with hlt | hgt
+      · exact Or.inl ⟨h.2, hlt⟩
+      · exact Or.inr ⟨h.1, hgt⟩
+    · rcases h with h | h
+      · exact ⟨hball h.2, h.1⟩
+      · exact ⟨h.1, lt_of_le_of_lt hμM h.2⟩
+  have hdisj : Disjoint (shell μ M) (outer a) :=
+    Set.disjoint_left.2 fun k hk hk' => lt_asymm hk.2 hk'.2
+  rw [setIntegral_congr_set hae, setIntegral_union hdisj (measurableSet_outer a) hS hO]
+
+/-- Over the whole zone outside `‖k‖ > μ`, the substrate kernel is the continuum's `π²/μ²` up to an explicit gap. -/
 theorem zone_finite {a μ : ℝ} (ha : 0 < a) (hμ : 0 < μ) (hμM : μ ≤ Real.sqrt 6 / a) :
     |(∫ k in zoneSet a ∩ {k : Mom | μ < ‖k‖}, finKernel a k) - π ^ 2 * μ⁻¹ ^ 2| ≤
       4 * π ^ 2 * a ^ 2 * Real.log (Real.sqrt 6 / (a * μ)) + π ^ 8 * a ^ 2 / 6 +
         π ^ 2 * a ^ 2 / 6 := by
   set M : ℝ := Real.sqrt 6 / a with hMdef
-  have hM : 0 < M := by rw [hMdef]; positivity
-  have hμM' : μ ≤ M := by rwa [hMdef] at hμM
-  have hMsq : M ^ 2 = 6 / a ^ 2 := by
-    rw [hMdef, div_pow, Real.sq_sqrt (by norm_num)]
-  have hMa : a ^ 2 * M ^ 2 ≤ 6 := by
-    rw [hMsq]
-    have : a ^ 2 * (6 / a ^ 2) = 6 := by field_simp
-    linarith
-  let S : Set Mom := shell μ M
-  let O : Set Mom := zoneSet a ∩ {k : Mom | M < ‖k‖}
-  let Oge : Set Mom := (zoneSet a ∩ {k : Mom | μ < ‖k‖}) ∩ {k : Mom | M ≤ ‖k‖}
-  let R : Set Mom := zoneSet a ∩ {k : Mom | μ < ‖k‖}
-  have hSmeas : MeasurableSet S := measurable_norm measurableSet_Ioo
-  have hOge_meas : MeasurableSet Oge :=
-    ((measurableSet_zoneSet a).inter (measurable_norm measurableSet_Ioi)).inter
-      (measurableSet_le (measurable_const : Measurable fun _ : Mom => M) measurable_norm)
-  have hSsubR : S ⊆ R := by
-    intro k hk
-    have hk' : μ < ‖k‖ ∧ ‖k‖ < M := by simpa [S, shell] using hk
-    have hball : a ^ 2 * ‖k‖ ^ 2 ≤ 6 := by
-      have hkM : ‖k‖ ^ 2 ≤ M ^ 2 := pow_le_pow_left₀ (norm_nonneg k) hk'.2.le 2
-      have : a ^ 2 * ‖k‖ ^ 2 ≤ a ^ 2 * M ^ 2 :=
-        mul_le_mul_of_nonneg_left hkM (sq_nonneg a)
-      linarith
-    exact ⟨ball_sub_zone ha hball, hk'.1⟩
-  have hOgesubR : Oge ⊆ R := by
-    intro k hk
-    exact ⟨hk.1.1, hk.1.2⟩
-  have hR : R = S ∪ Oge := by
-    ext k
-    constructor
-    · intro hk
-      have hk' : k ∈ zoneSet a ∧ μ < ‖k‖ := hk
-      by_cases hlt : ‖k‖ < M
-      · exact Or.inl (by simp [S, shell, hk'.2, hlt])
-      · exact Or.inr (by simp [Oge, hk'.1, hk'.2, le_of_not_gt hlt])
-    · intro hk
-      rcases hk with hk | hk
-      · exact hSsubR hk
-      · exact hOgesubR hk
-  have hdisj : Disjoint S Oge := by
-    rw [Set.disjoint_left]
-    intro k hkS hkO
-    have hkS' : μ < ‖k‖ ∧ ‖k‖ < M := by simpa [S, shell] using hkS
-    have h1 : ‖k‖ < M := hkS'.2
-    have h2 : M ≤ ‖k‖ := hkO.2
-    linarith
-  have hlm : Measurable fun k : Mom => finKernel a k := by
-    have hsc : Continuous fun k : Mom => symbol a (fun i => k i) := by
-      unfold symbol rk; fun_prop
-    unfold finKernel
-    exact measurable_const.div (hsc.measurable.pow_const 3)
-  have hSfin : volume S < ⊤ := by
-    have hsub : S ⊆ ball 0 M := by
-      intro k hk
-      rw [mem_ball_zero_iff]
-      have hk' : μ < ‖k‖ ∧ ‖k‖ < M := by simpa [S, shell] using hk
-      exact hk'.2
-    exact (measure_mono hsub).trans_lt measure_ball_lt_top
-  have hfinS : IntegrableOn (fun k : Mom => finKernel a k) S := by
-    refine IntegrableOn.of_bound hSfin hlm.aestronglyMeasurable (8 / μ ^ 6) ?_
-    refine (ae_restrict_iff' hSmeas).2 (Filter.Eventually.of_forall fun k hk => ?_)
-    have hk' : μ < ‖k‖ ∧ ‖k‖ < M := by simpa [S, shell] using hk
-    have hkM : ‖k‖ ^ 2 ≤ M ^ 2 := pow_le_pow_left₀ (norm_nonneg k) hk'.2.le 2
-    have hball : a ^ 2 * sq4 (fun i => k i) ≤ 6 := by
+  have hM : 0 < M := by positivity
+  have hMsq : M ^ 2 = 6 / a ^ 2 := by rw [hMdef, div_pow, Real.sq_sqrt (by norm_num)]
+  have hMa : a ^ 2 * M ^ 2 ≤ 6 := by rw [hMsq]; exact (mul_div_cancel₀ _ (by positivity)).le
+  have hS : IntegrableOn (finKernel a) (shell μ M) := by
+    refine IntegrableOn.of_bound ((measure_mono fun k hk => mem_ball_zero_iff.2 hk.2).trans_lt
+      (measure_ball_lt_top (x := (0 : Mom)) (r := M))) (measurable_finKernel a).aestronglyMeasurable
+      (1 / (μ ^ 2 / 2) ^ 3) ((ae_restrict_iff' (measurable_norm measurableSet_Ioo)).2
+        (Filter.Eventually.of_forall fun k hk => ?_))
+    have hs := half_le_symbol ha (w := fun i => k i) (by
       rw [sq4_norm]
-      have : a ^ 2 * ‖k‖ ^ 2 ≤ a ^ 2 * M ^ 2 :=
-        mul_le_mul_of_nonneg_left hkM (sq_nonneg a)
-      linarith
-    have hs := half_le_symbol ha hball
+      exact (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg k) hk.2.le 2)
+        (sq_nonneg a)).trans hMa)
     rw [sq4_norm] at hs
-    have hbase : μ ^ 2 / 2 ≤ symbol a (fun i => k i) := by
-      have hμ2 : μ ^ 2 ≤ ‖k‖ ^ 2 := by nlinarith [hk'.1, norm_nonneg k]
-      linarith
-    have hbase0 : 0 < μ ^ 2 / 2 := by positivity
-    have hs0 : 0 < symbol a (fun i => k i) := hbase0.trans_le hbase
-    have hcube : (μ ^ 2 / 2) ^ 3 ≤ symbol a (fun i => k i) ^ 3 :=
-      pow_le_pow_left₀ hbase0.le hbase 3
-    have hle : finKernel a k ≤ 1 / (μ ^ 2 / 2) ^ 3 := by
-      calc finKernel a k = 1 / symbol a (fun i => k i) ^ 3 := rfl
-        _ ≤ 1 / (μ ^ 2 / 2) ^ 3 := one_div_le_one_div_of_le (by positivity) hcube
-    have he : 1 / (μ ^ 2 / 2) ^ 3 = 8 / μ ^ 6 := by field_simp [hμ.ne']; ring
-    have hf0 : 0 ≤ finKernel a k := by
-      unfold finKernel
-      positivity
-    rw [Real.norm_eq_abs, abs_of_nonneg hf0]
-    rw [he] at hle
-    exact hle
-  have hOgefin : volume Oge < ⊤ := by
-    have hsub : Oge ⊆ ball 0 (4 * π / a) := by
-      intro k hk
-      rw [mem_ball_zero_iff]
-      have hnorm : ‖k‖ ≤ 2 * π / a := zone_sub_ball ha hk.1.1
-      have h12 : 2 * π / a < 4 * π / a := by
-        rw [div_lt_div_iff_of_pos_right ha]
-        nlinarith [pi_pos]
-      exact hnorm.trans_lt h12
-    exact (measure_mono hsub).trans_lt measure_ball_lt_top
-  have hfinOge : IntegrableOn (fun k : Mom => finKernel a k) Oge := by
-    refine IntegrableOn.of_bound hOgefin hlm.aestronglyMeasurable (π ^ 6 * M⁻¹ ^ 6) ?_
-    refine (ae_restrict_iff' hOge_meas).2 (Filter.Eventually.of_forall fun k hk => ?_)
-    have hs := symbol_zone_lower' ha hk.1.1
-    have hkn : 0 < ‖k‖ := lt_of_lt_of_le hM hk.2
-    have hbase : ‖k‖ ^ 2 / π ^ 2 ≤ symbol a (fun i => k i) := hs
-    have hbase0 : 0 < ‖k‖ ^ 2 / π ^ 2 := by positivity
-    have hcube : (‖k‖ ^ 2 / π ^ 2) ^ 3 ≤ symbol a (fun i => k i) ^ 3 :=
-      pow_le_pow_left₀ hbase0.le hbase 3
-    have hle : finKernel a k ≤ π ^ 6 * ‖k‖⁻¹ ^ 6 := by
-      calc finKernel a k = 1 / symbol a (fun i => k i) ^ 3 := rfl
-        _ ≤ 1 / (‖k‖ ^ 2 / π ^ 2) ^ 3 := one_div_le_one_div_of_le (by positivity) hcube
-        _ = π ^ 6 * ‖k‖⁻¹ ^ 6 := by field_simp [hkn.ne']
-    have hinv : ‖k‖⁻¹ ^ 6 ≤ M⁻¹ ^ 6 := by
-      have h1 : ‖k‖⁻¹ ≤ M⁻¹ := inv_anti₀ hM hk.2
-      exact pow_le_pow_left₀ (by positivity) h1 6
-    have hf0 : 0 ≤ finKernel a k := by
-      unfold finKernel
-      have := hbase0.trans_le hbase
-      positivity
-    rw [Real.norm_eq_abs, abs_of_nonneg hf0]
-    exact hle.trans (mul_le_mul_of_nonneg_left hinv (by positivity))
-  have hsplit : (∫ k in R, finKernel a k) =
-      (∫ k in S, finKernel a k) + (∫ k in Oge, finKernel a k) := by
-    rw [hR, Measure.restrict_union hdisj hOge_meas]
-    exact integral_add_measure (by simpa [IntegrableOn] using hfinS)
-      (by simpa [IntegrableOn] using hfinOge)
-  have hsphere : volume (sphere (0 : Mom) M) = 0 := Measure.addHaar_sphere volume 0 M
-  have hOge_eqO : Oge =ᵐ[volume] O := by
-    rw [ae_eq_set]
-    constructor
-    · apply measure_mono_null _ hsphere
-      intro k hk
-      have hk1 : k ∈ Oge := hk.1
-      have hk2 : k ∉ O := hk.2
-      have hzone : k ∈ zoneSet a := hk1.1.1
-      have hMk : M ≤ ‖k‖ := hk1.2
-      have hnot : ¬ M < ‖k‖ := by
-        intro hlt
-        exact hk2 ⟨hzone, hlt⟩
-      have heq : ‖k‖ = M := le_antisymm (le_of_not_gt hnot) hMk
-      simpa [mem_sphere_iff_norm] using heq
-    · have hempty : O \ Oge = ∅ := by
-        apply Set.not_nonempty_iff_eq_empty.1
-        rintro ⟨k, hk⟩
-        have hzone : k ∈ zoneSet a := hk.1.1
-        have hMk : M < ‖k‖ := hk.1.2
-        have hμk : μ < ‖k‖ := lt_of_le_of_lt hμM' hMk
-        exact hk.2 ⟨⟨hzone, hμk⟩, le_of_lt hMk⟩
-      rw [hempty]
-      simp
-  have hOint : ∫ k in Oge, finKernel a k = ∫ k in O, finKernel a k := by
-    rw [Measure.restrict_congr_set hOge_eqO]
-  have hSbound := shell_finite ha hμ hμM' hMa
-  have hObound := (outer_zone_bound ha).2
-  have hMsq_inv : M⁻¹ ^ 2 = a ^ 2 / 6 := by
-    have hMne : M ≠ 0 := hM.ne'
-    rw [show M⁻¹ ^ 2 = (M ^ 2)⁻¹ by rw [inv_pow]]
-    rw [hMsq]
-    field_simp
-  have hlog : Real.log (M / μ) = Real.log (Real.sqrt 6 / (a * μ)) := by
-    rw [hMdef]
-    congr 1
-    field_simp
-  have hπM : π ^ 2 * M⁻¹ ^ 2 = π ^ 2 * a ^ 2 / 6 := by
-    rw [hMsq_inv]
-    ring
-  have hshell : |(∫ k in S, finKernel a k) - π ^ 2 * (μ⁻¹ ^ 2 - M⁻¹ ^ 2)| ≤
-      4 * π ^ 2 * a ^ 2 * Real.log (M / μ) := by
-    have h := hSbound
-    rw [show 2 * a ^ 2 * (2 * π ^ 2 * Real.log (M / μ)) =
-        4 * π ^ 2 * a ^ 2 * Real.log (M / μ) by ring] at h
-    simpa [S] using h
-  have htarget : π ^ 2 * μ⁻¹ ^ 2 = π ^ 2 * (μ⁻¹ ^ 2 - M⁻¹ ^ 2) + π ^ 2 * M⁻¹ ^ 2 := by ring
-  have hOabs : |(∫ k in O, finKernel a k) - π ^ 2 * M⁻¹ ^ 2| ≤
-      π ^ 8 * a ^ 2 / 6 + π ^ 2 * a ^ 2 / 6 := by
-    have hnon : 0 ≤ ∫ k in O, finKernel a k := (outer_zone_bound ha).1
-    have hub : ∫ k in O, finKernel a k ≤ π ^ 8 * a ^ 2 / 6 := hObound
-    have hπ : π ^ 2 * M⁻¹ ^ 2 = π ^ 2 * a ^ 2 / 6 := hπM
-    have hpi_non : 0 ≤ π ^ 2 * a ^ 2 / 6 := by positivity
-    rw [hπ]
-    rw [abs_le]
-    constructor <;> nlinarith
-  have hdiff : (∫ k in R, finKernel a k) - π ^ 2 * μ⁻¹ ^ 2 =
-      ((∫ k in S, finKernel a k) - π ^ 2 * (μ⁻¹ ^ 2 - M⁻¹ ^ 2)) +
-        ((∫ k in O, finKernel a k) - π ^ 2 * M⁻¹ ^ 2) := by
-    rw [hsplit, hOint]
-    ring
-  rw [hdiff]
-  calc |((∫ k in S, finKernel a k) - π ^ 2 * (μ⁻¹ ^ 2 - M⁻¹ ^ 2)) +
-        ((∫ k in O, finKernel a k) - π ^ 2 * M⁻¹ ^ 2)| ≤
-      |(∫ k in S, finKernel a k) - π ^ 2 * (μ⁻¹ ^ 2 - M⁻¹ ^ 2)| +
-        |(∫ k in O, finKernel a k) - π ^ 2 * M⁻¹ ^ 2| := abs_add_le _ _
-    _ ≤ 4 * π ^ 2 * a ^ 2 * Real.log (M / μ) +
-        (π ^ 8 * a ^ 2 / 6 + π ^ 2 * a ^ 2 / 6) := add_le_add hshell hOabs
-    _ = 4 * π ^ 2 * a ^ 2 * Real.log (Real.sqrt 6 / (a * μ)) +
-        π ^ 8 * a ^ 2 / 6 + π ^ 2 * a ^ 2 / 6 := by rw [hlog]; ring
-
+    have hle : μ ^ 2 / 2 ≤ symbol a (fun i => k i) := by
+      linarith [pow_le_pow_left₀ hμ.le hk.1.le 2]
+    have hs0 : 0 < symbol a (fun i => k i) := lt_of_lt_of_le (by positivity) hle
+    rw [Real.norm_eq_abs, abs_of_nonneg (by unfold finKernel; positivity)]
+    exact one_div_le_one_div_of_le (by positivity) (pow_le_pow_left₀ (by positivity) hle 3)
+  have hshell := shell_finite ha hμ hμM hMa
+  have hO := outer_zone_bound ha
+  have hlog : M / μ = Real.sqrt 6 / (a * μ) := by rw [hMdef, div_div]
+  have hMinv : M⁻¹ ^ 2 = a ^ 2 / 6 := by rw [inv_pow, hMsq, inv_div]
+  have hpi : 0 ≤ π ^ 2 * a ^ 2 / 6 := by positivity
+  rw [zone_cut ha hμM hS (integrableOn_outer ha)]
+  rw [hlog, hMinv] at hshell
+  change 0 ≤ ∫ k in outer a, finKernel a k ∧ ∫ k in outer a, finKernel a k ≤ _ at hO
+  rw [abs_le] at hshell ⊢
+  constructor <;> linarith [hshell.1, hshell.2, hO.1, hO.2]
 
 end E8Action.FiniteKernel
