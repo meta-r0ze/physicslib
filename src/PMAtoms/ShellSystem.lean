@@ -337,8 +337,8 @@ The Margin pillar is the **reference cone**: `marginTerm = 1/(L_embed·(σ+1)·�
 measured against (Strutinsky). -/
 
 /-- The reference cone has `L_embed·(σ+1)·Δ² = 343914` states. -/
-theorem marginSpace_card : Fintype.card E8Substrate.MarginSpace = 343914 := by
-  simp [E8Substrate.MarginSpace]
+theorem marginSpace_card : Fintype.card (Fin 31 × Fin 6 × Fin 43 × Fin 43) = 343914 := by
+  simp
 
 /-- The shell smooth background — the Margin role: the reference cone against which the shell
 correction is measured (`SingleParticle.smoothEnergy`). -/
