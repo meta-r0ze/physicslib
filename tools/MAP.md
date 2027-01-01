@@ -23,12 +23,14 @@ Meta: While this could be a full blown classic CI/CD with lints that are run eve
 
 # PRO tasks
 [Patterns in errors] Review recent commits for any pattern in errors, could those errors have been prevented or are they caused by something that exists in the repo that could be improved to reduce the frequency.
+[Lean status] Look for status in the Lean comments (what is done, open, planned, old or experimental) and remove it. Keep what is assumed as a plain premise, and move real open work to the TODO of the library (`python3 tools/comment_check.py --list LIBRARY` shows many of them).
 [Lean readability] Pick 1 random lean file and review to see it can get any readability improvements, for example function and variable names or docs (following lean doc rules) or even the file name itself.  
 
 # GOV tasks
 [Old WIP] Look for lean, python, etc files that were created during earlier R&D that has been replaced by the correct formal lean proofs, nothing imports or mentions etc and need to be removed.
 [Overgrowth] Look for files that have grown over time and can/should be trimmed back (for example an overview.md file with a lot of churn and should be trimmed back)
 [Complex Lean] Look for a lean file that is overly complex that can be made *simpler*, if it can't be made simpler don't change.
+[Premises] Review the "Named premises" in SCOPE.md for any that are open but should be closed: recent proofs close them, two of them contradict, they repeat another one, or they are listed under the wrong library.
 [Task errors] Review previous runs in the commit log for any errors and ponder how they could have been prevented, potentially reverting previous run commits (and no one else's)
 
 # TOL tasks
