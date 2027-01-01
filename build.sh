@@ -37,6 +37,8 @@ Usage:
   ./build.sh <group|module> Build a group or one target, e.g. ./build.sh E8
                             or ./build.sh E8Action
   ./build.sh <file.lean>    Build one file's OLean, e.g. ./build.sh src/E8Action.lean
+  ./build.sh prune [--yes]  List what is left in .lake/build of modules that are gone;
+                            with --yes delete it
   ./build.sh help           This text
 
 A group is the start of library names: E8, Particle, Hadron, PM, ... A full
@@ -131,13 +133,32 @@ run_audits() {
   python3 tools/readme_links.py --check
 }
 
+# Build files of modules that have no source any more (renamed or deleted).
+prune_build() {
+  python3 - "${1:-}" <<'PY'
+import sys
+from pathlib import Path
+roots = [Path("src"), Path("src/classification"), Path("tools/e8p")]
+have = {str(p.relative_to(r).with_suffix("")) for r in roots for p in r.rglob("*.lean")}
+gone = [p for d in ("lib/lean", "ir") for p in (Path(".lake/build") / d).rglob("*")
+        if p.is_file() and str(p.relative_to(Path(".lake/build") / d)).split(".")[0] not in have]
+size = sum(p.stat().st_size for p in gone) / 1e9
+if sys.argv[1] == "--yes":
+    for p in gone:
+        p.unlink()
+    print(f"build.sh prune: deleted {len(gone)} files, {size:.1f} GB")
+else:
+    print(f"build.sh prune: {len(gone)} files, {size:.1f} GB, of modules that are gone. Delete them with --yes")
+PY
+}
+
 run_e8p_tests() {
   "$LAKE" build e8p
   "$LAKE" env lean tools/e8p/ConstantsFormatTests.lean
   python3 tools/e8p/tests/constants_report.py .lake/build/bin/e8p
 }
 
-if [[ "${1:-all}" != help && "${1:-all}" != --help && "${1:-all}" != -h ]]; then
+if [[ "${1:-all}" != help && "${1:-all}" != --help && "${1:-all}" != -h && "${1:-all}" != prune ]]; then
   python3 tools/numeric_inputs.py
   python3 tools/library_level_check.py
   python3 tools/comment_check.py
@@ -240,6 +261,9 @@ case "${1:-all}" in
       fi
       sleep 1
     done
+    ;;
+  prune)
+    prune_build "${2:-}"
     ;;
   audit|audits)
     run_audits

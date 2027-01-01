@@ -53,6 +53,7 @@ The hint can go the other way too. A known result of physics may say where to lo
 ./build.sh                          # build all, audits, e8p checks
 ./build.sh audit                    # axioms, imports, premises
 ./build.sh e8p                      # e8p and its checks
+./build.sh prune                    # list build files of modules that are gone, --yes deletes them
 ```
 
 Fast checks with no build: `python3 tools/library_level_check.py` (expect `upward edges: 0`), `tools/numeric_inputs.py`, `tools/comment_check.py`,
