@@ -221,7 +221,7 @@ lemma typed_uniform : CarrierReadoutOrbits.typed uniformWeights=
 
 /-- If the existing average-return minimization is applied to these probes over
 the symmetric positive laws, it selects the uniform result, not equal indices.
-That application itself still needs a physical return-cost interpretation. -/
+That application needs a physical return-cost interpretation, which is a premise. -/
 theorem return_minimum_raw_mixing (w : Ty → ℝ)
     (hp : PersistenceMechanics.LawSelection.PosLaw (CarrierReadoutOrbits.typed w))
     (hopt : ∀ z : Ty → ℝ, PersistenceMechanics.LawSelection.PosLaw (CarrierReadoutOrbits.typed z) →

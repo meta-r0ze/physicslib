@@ -3,9 +3,9 @@ import E8Action.GenerationLabel
 /-!
 # Node routing from the reference's class
 
-`ParticleAction.NodeBoundary.inCycle_iff` split the three generation transfers (one in-cycle, two node crossings)
-with the protocols' lepton-axis rule applied to wire carriers, which the 2026-11 correction withdrew
-(`ExchangeAxis` status). The wire supplies the split another way. `E8Transfer.ReferenceClassHop`: on
+`ParticleAction.NodeBoundary.inCycle_iff` splits the three generation transfers (one in-cycle, two node crossings)
+with the protocols' lepton-axis rule applied to wire carriers. That rule does not hold for them
+(`E8Constants.ExchangeAxis`). The wire supplies the split another way. `E8Transfer.ReferenceClassHop`: on
 the reference's wall, a direct (Hamiltonian) exchange into or out of the reference's class would move
 the reference out of its class, so the reference stays a stationary zero mode only if such
 exchanges vanish there; they need a process that restores the reference (through its node). The

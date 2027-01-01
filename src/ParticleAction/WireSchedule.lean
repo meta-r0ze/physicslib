@@ -154,9 +154,9 @@ The [ParticleSubstrate closeout](../ParticleSubstrate/OVERVIEW.md#node-registrat
 identifies the scope of tagged symmetry, mixed-input differences
 and the conditional rates. O supplies the writer population and H
 its prior. G, U and W attach the writer to a clocked operation on
-that population. See the [ParticleAction blockers](TODO.md).
+that population.
 
-## Selection and the unresolved minimum
+## Selection and the minimum
 
 `minima` gives the exact finite minimizer set for a supplied scalar cost.
 `minima_nonempty` requires a nonempty admitted family.
@@ -307,8 +307,7 @@ last use. The flag certificate supplies no writer export itinerary.
 replacement threshold `B − (E_C − E_L)`, with output flag threshold
 `B` and booked erase counts per input `E_C` and `E_L`. Equal erase
 counts leave `B`. The tagged receiver train does not supply the
-difference between the two writer counts. See the
-[boundary stopping point](../ParticleSubstrate/TODO.md#node-machine-roadmap).
+difference between the two writer counts.
 
 | Common sampling policy | Output-bit gap `G` | Conditional reset contribution to `ΔR` | Colour wins with output flags and those resets if |
 | --- | ---: | ---: | ---: |
@@ -323,9 +322,7 @@ thresholds. The packet identities are `packet_record_difference_eq_values`
 and `balanced_reset_gap_eq_values`. For any common booked population,
 `booked_balanced_reset_difference` gives
 `U + (3/2)(M_colourless − M_coloured)` under the separate balanced
-resets. See ParticleSubstrate's
-[Admission](../ParticleSubstrate/TODO.md#node-machine-roadmap) and
-[Registration tariff](../ParticleSubstrate/TODO.md#node-machine-roadmap).
+resets.
 The factor-pulse ledger by itself
 has gap `G/2` (`factor_flag_difference`). If the two reset
 comparisons are additionally paid and distinct from the writer

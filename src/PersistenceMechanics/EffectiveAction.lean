@@ -1,9 +1,7 @@
 import PersistenceMechanics.CoherentAction
 import Mathlib.Tactic
 
-/-! **Experimental/candidate module.**
-
-# Effective phase/cost action
+/-! # Effective phase/cost action
 
 Physics usually writes a complex effective action:
 

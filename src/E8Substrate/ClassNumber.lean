@@ -4,7 +4,7 @@ import E8Substrate.Impedance
 
 /-!
 Integration of the vendored class-number-one classification (`classification/`) with the
-scheduling argument. The candidate list in `E8Substrate.Selection` is no longer an assumption:
+scheduling argument. The candidate list in `E8Substrate.Selection` is not an assumption:
 it is derived from the actual field discriminant of an imaginary quadratic number field of
 class number one. The physical identification of the clock period with that discriminant
 remains a hypothesis (`hΔ`).

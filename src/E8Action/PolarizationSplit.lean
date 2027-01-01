@@ -14,7 +14,7 @@ import E8Action.PolarizationTaylor
   `(Σ_r |r·u||r·v| |x_r|³/16)/6`.
 
 All three need `|x_r| ≤ 1` for every root (`2|q| ≤ lo`, `a·hi ≤ 1` give it on the shell). The
-zeroth-, first- and second-order parts are explicit root sums; the next step compares them with the
+zeroth-, first- and second-order parts are explicit root sums, to compare with the
 continuum's `2k`, `q`, `0`, `2k·q`, `q²`, `2δ`, `0`.
 -/
 

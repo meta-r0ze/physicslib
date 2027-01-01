@@ -3,7 +3,7 @@ import E8Action.Machine.CarrierResponse
 import E8Action.Machine.SummedReference
 
 /-!
-# From event prices to gauge couplings (moved from E8Constants, Nov 2026)
+# From event prices to gauge couplings
 
 Paper II mechanics that turn the common event price into a lattice stiffness and a coupling,
 with no Paper III ledger. `E8Constants.GaugeStiffness`, `EventStiffness` and `ChainCouplings`

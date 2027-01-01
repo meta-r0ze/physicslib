@@ -4,8 +4,8 @@ import E8Action.Execution.ModeRecord
 /-!
 # External states are on-shell mass eigenstates, from persistence
 
-`TODO` item 1 keeps "positive on-shell energies" of the external states as a
-hypothesis. Part of it follows from persistence.
+"Positive on-shell energies" of the external states is a
+hypothesis of the widths. Part of it follows from persistence.
 
 Write a state in an energy eigenbasis of its Hamiltonian, with energies `E j` and
 `E j² = p² + m j²` (for the two-wall fermion, `E8Action.WallSpectrumLink.wall_energies`). It evolves by
@@ -59,7 +59,7 @@ parent flux. Its integrated weight `massiveContactWidth` is a one-dimensional
 integral over the physical daughter-energy interval and vanishes for a closed
 channel. The two-massless-spectator limit agrees exactly with the earlier
 integrated width. The native amplitude and physical state assignment
-are still needed to apply these contact weights.
+are needed to apply these contact weights.
 `E8Action.NativeWallOffset.rest_offset_breaks_chirality` shows that a retained
 one-wall lazy offset breaks the chiral anticommutation even after a common
 energy shift. In that case the off-diagonal model's paired-window factor

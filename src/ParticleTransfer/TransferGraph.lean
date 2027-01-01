@@ -3,9 +3,9 @@ import ParticleAction.Transfer.ExchangeConventions
 import ParticleAction.Transfer.ExchangeChirality
 
 /-!
-**Status (2026-11).** `ParticleAction.NodeBoundary.inCycle_iff` is a carrier fact. Reading "the other two transfers change the
-channel type and cross the reference node" from it uses the lepton-axis rule on wire carriers, which the
-2026-11 correction withdraws (`ExchangeAxis` status). The same routing (only the transfer through the
+**Scope.** `ParticleAction.NodeBoundary.inCycle_iff` is a carrier fact. Reading "the other two transfers change the
+channel type and cross the reference node" from it uses the lepton-axis rule on wire carriers, and that rule
+does not hold for them (`E8Constants.ExchangeAxis`). The same routing (only the transfer through the
 reference's class is direct) is derived from the reference's stationarity in `ReferenceRouting`.
 
 # The label state transfers on E8 and their types
@@ -23,7 +23,7 @@ reference-free label state.
   label states `1` and `2`) stays inside the maintenance cycle; the other two change the channel type
   and need the reference node's class supply. The class vertex has degree two
   (`LinkKronComparison.two_leg_from_incidence`); identifying these legs with timed node entry
-  and exit still needs the adjacency execution below.
+  and exit needs the adjacency execution below.
 * `node_walls_opposite`, `reference_omitted_exchange_flips_wall`: the two node-crossing classes sit on opposite walls of the
   reference-free label state (`GenerationOrientation.side_classes`), and the class swap fixing
   the reference exchanges them while flipping the wall.
@@ -52,7 +52,7 @@ reference wall therefore fixes neither a hop's first primitive nor its slot.
 booking consists of the signed lepton-axis vectors in both banks. The
 class-2 route label does not name any particular return service. Full
 credit needs a feasible return doing the signed comparisons at the booked
-slots (SCOPE, "Signed promotion return", ParticleTransfer TODO).
+slots (SCOPE, "Signed promotion return").
 
 **Which label states each joins.** `mode_ends`: the in-cycle change joins label states `1` and `2`, the
 promotion `0` and `1`, the other-wall change `0` and `2`; label state `0` is the label-`v` label state, the one whose

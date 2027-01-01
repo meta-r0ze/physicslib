@@ -98,7 +98,7 @@ theorem spinor_seed_is_coherent :
   rw [RootWalkEncoding.interface, ← mulVec_mulVec, seed_decode, Matrix.mulVec_smul]
   rfl
 
-/-- The previously specified moving walk reference is exactly this basis carrier. -/
+/-- The moving walk reference is exactly this basis carrier. -/
 theorem walk_reference :
     RootWalkEncoding.interface *ᵥ WalkReferenceCoupling.pack (Sum.elim 0 reference) =
       Pi.single recordLabel 1 := by

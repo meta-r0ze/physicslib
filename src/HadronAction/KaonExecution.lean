@@ -45,9 +45,7 @@ and is priced `π` per refresh on the existing stream reading. The moving s̄ al
 time orientations (`HadronForm.cover_sbar`; `sbar_already_covers_d_extra`), so the extra
 orientation of `d` is already inside the s̄'s cover and reaches no s̄ register line;
 `registerLines_card_directionRegister` fixes the register count independently of the light
-flavour. The stored `Content.kaon_content` slope is not derived from this local price and is
-left unchanged; the shared binding/charge-load/hold/charged-return recheck is listed in the
-HadronConstants TODO.
+flavour. The stored `Content.kaon_content` slope is not derived from this local price.
 -/
 
 noncomputable section

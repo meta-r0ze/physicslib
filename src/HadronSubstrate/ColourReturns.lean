@@ -16,7 +16,7 @@ no irrational colour turn, ParticleConstants SCOPE "Colour disturbance contract"
 * `common_exchange_splits`: a single exchange applied to both payloads at once keeps
   `c = c'` fixed, so it splits the nine states into 3 and 6 and reaches neither from the other.
 
-Use (lead, ParticleSubstrate TODO "Registration step word"): a held reading must be
+Use, on the reading of registration (a premise): a held reading must be
 re-established on every reachable landing, and each distinct landing is one registered event
 (`PersistenceMechanics.TickRegistration`). Per-payload refresh is what makes that count 9.
 -/

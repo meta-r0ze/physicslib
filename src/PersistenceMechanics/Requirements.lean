@@ -25,8 +25,7 @@ consequence that Conservation + Causality is reversibility.
 
 Generic model-class necessity is in `PillarNecessity.six_necessary`.
 The downstream typed application is `ParticleSubstrate.SectorPillars`, with named
-physical identifications. The former receiver-only pillar enumeration is
-retired; requirement names alone do not select a physical survivor set.
+physical identifications. Requirement names alone do not select a physical survivor set.
 -/
 
 namespace PersistenceMechanics.Requirements

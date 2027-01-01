@@ -20,7 +20,7 @@ minimum is isolated and a positive transfer can never be free.
 * `zero_is_only_free_route` — the price vanishes **iff** the total weight does, so
   the free route is exactly no transfer.
 
-So the mixing amount still needs an external update rule to fix its value, but the
+So the mixing amount needs an external update rule to fix its value, but the
 framework is not vacuous: a required positive transfer forces a positive work bill,
 and only the trivial (no-transfer) policy is free.
 -/

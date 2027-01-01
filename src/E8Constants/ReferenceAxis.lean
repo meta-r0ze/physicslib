@@ -20,7 +20,7 @@ The reserved reference supplies the axis.
 * `bl_unique`: `bl` is the only axis charge that commutes with colour, is traceless and reads `−1`
   on the reference axis. `diagonal_commutant` is the step: commuting with the colour generators
   makes the charge equal on the three colour axes, which `CarrierRepresentation.bl_traceless`
-  previously read off the colour interpretation. So the hypercharge generator is the reference
+  reads off the colour interpretation. So the hypercharge generator is the reference
   axis's consequence, not a separate choice, and `PacketGaugeActions` needs neither the colour
   subgroup nor the `U(1)` direction as an input.
 * `skipped_maintenance_fails`: with a drift `d > 0` per update and no repair, the displacement

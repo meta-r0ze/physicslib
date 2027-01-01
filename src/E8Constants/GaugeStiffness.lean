@@ -18,7 +18,7 @@ cost `c₀ W Σ(1 − cos θ)` per cycle (`refresh_ledger`). Its lattice stiffne
 * `strong_workload`: the same rule gives `α_s/α = N_sys/W₃`. The paper's
   `α_s = (16η + 1/4)α` corresponds to `W₃ = N_sys/(16η + 1/4)`, which lies strictly between
   11 and 12 (`strong_workload_not_integer`). So the paper's strong formula does not fit the rule with
-  an integer workload. It has been replaced by the colour ledger `12η` (`ColourChannels`).
+  an integer workload. The formula in use has the colour ledger `12η` (`ColourChannels`).
 
 Scope: the rule uses one normalization constant for every sector. Non-abelian Wilson
 actions carry group factors (`β = 2N/g²` in the usual SU(N) convention) and hypercharge has

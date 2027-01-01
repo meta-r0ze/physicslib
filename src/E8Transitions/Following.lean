@@ -14,7 +14,7 @@ A charge that moves at a steady speed `v` drives each wave of light of the links
 
 **A free charge is another case: it has to pay.** `needs`: the light can not cost more than the rate of the charge above rest. A slow charge has little, so short light is shut to it. By number (`tools/recoil.py`), with the recoil and in eight directions, the first wave of light opens where the charge gets as fast as long light. **So the short waves do no harm to a slow charge that starts from rest in its band.** A wave high in the band can have the group speed zero and still give off light. So the speed alone does not decide it.
 
-**Open.** That a charge and its field are held together in the whole pulse.
+**Not shown here:** that a charge and its field are held together in the whole pulse.
 -/
 noncomputable section
 namespace E8Transitions.Following

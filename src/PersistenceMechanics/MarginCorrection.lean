@@ -1,8 +1,6 @@
 import Mathlib.Tactic
 
-/-! **Experimental/candidate module.**
-
-# Supplied margin correction
+/-! # Supplied margin correction
 
 A finite multiplicative margin/self-energy correction to a channel weight.
 This is the substrate-language replacement for an imported radiative correction.

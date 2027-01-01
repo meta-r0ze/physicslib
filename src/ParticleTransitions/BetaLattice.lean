@@ -2,7 +2,7 @@ import ParticleTransitions.RateModel
 import ParticleTransitions.LatticeSpectral
 import Mathlib.Tactic
 
-/-! **Experimental/candidate module.** Not part of `certifiedMass`.
+/-! **Scope.** Not part of `certifiedMass`.
 
 # Finite E8 beta channel
 

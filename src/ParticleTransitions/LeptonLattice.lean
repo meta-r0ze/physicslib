@@ -1,13 +1,13 @@
 import ParticleTransitions.BetaLattice
 import Mathlib.Tactic
 
-/-! **Experimental/candidate module.** Not part of `certifiedMass`.
+/-! **Scope.** Not part of `certifiedMass`.
 
 # Lepton spectral channel
 
 The finite E8 beta channel is reused for lepton decays.  This replaces the
 continuum contact/phase-space treatment of `MuonRate`/`MassiveDaughterSpectrum`
-with the same finite spectral family.  The channel weights still need a lepton
+with the same finite spectral family.  The channel weights need a lepton
 eigenvalue input; the structural rate and lifetime are shared with `BetaLattice`.
 -/
 

@@ -10,7 +10,7 @@ for every input, the step moves no amplitude between the two channels in either 
 first order: the locked channel gives its partner no transfer amplitude and no first-order energy.
 
 Substrate-independent. Application: the sterile channel `ν_R` (E8Constants
-`ReferenceLink.sterile_singlet`, ParticleConstants TODO "Neutrino rows").
+`ReferenceLink.sterile_singlet`).
 -/
 
 namespace PersistenceMechanics.LockedChannel

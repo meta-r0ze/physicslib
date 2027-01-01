@@ -103,7 +103,7 @@ theorem singlet_phase (z : ℂ) (v : Fibre)
   simp [step,hv]
 
 /-- Removing the common z leaves exactly the collective gate.
-At z = -1 this is the previously constructed reflection. -/
+At z = -1 this is the reflection of `spinStep`. -/
 theorem reflection (v : Fibre) : step (-1) v = -spinStep true v := by
   funext a b c
   simp [step,sym,spinStep]

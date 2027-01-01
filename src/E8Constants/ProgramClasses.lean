@@ -23,7 +23,7 @@ channel labels per key. This is a finite gauge-observability screen, not a
 proof of physical persistence, full reference indistinguishability, or an
 exclusion of a neutrino mode. The typed placement and optional wall/chirality
 screen are in KA SectorPillars. Its physical viable set, reference readout,
-coherence, node-leg prices and recurring cycles still need admission.
+coherence, node-leg prices and recurring cycles are not admitted here.
 -/
 
 noncomputable section

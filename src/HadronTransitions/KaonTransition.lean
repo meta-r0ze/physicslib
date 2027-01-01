@@ -10,7 +10,7 @@ The same shape as π⁺ → e⁺ν (`PionTransition`): `before` the K⁺ composi
 binding line, HadronConstants `MesonLines.kaonPlus_binding_holds`), products the positron and the neutrino.
 `kaonPlusTransition_holds`. The failing pillar is the whole's Margin; the channel is allowed and weak
 (`HadronTransitions.ChannelClass.kaonPlus_enu_allowed`, `kaonPlus_enu_weak`). The dominant channels
-(μ⁺ν, π⁺π⁰) have products that decay in turn (TODO: decay chains).
+(μ⁺ν, π⁺π⁰) have products that decay in turn, and are not here.
 -/
 
 noncomputable section

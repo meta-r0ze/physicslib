@@ -15,8 +15,8 @@ per tick (E8Action `ModeRecord.modeUpdate_mode`). The reading returns `E` exactl
 lasts one electron time unit (`recordTick_period`). One reversal per Delta updates is then the unit
 electron rate (`recordTick_electron_rate`).
 
-Any other tick fails the reading (`mass_reading_iff`). The retired unit tick (kappa = 1, period
-43) is in git history.
+Any other tick fails the reading (`mass_reading_iff`), the unit tick
+(kappa = 1, period 43) too.
 -/
 noncomputable section
 namespace E8Substrate.ClockScale

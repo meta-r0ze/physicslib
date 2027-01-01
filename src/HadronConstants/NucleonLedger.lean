@@ -15,18 +15,17 @@ A nucleon is a `PersistenceMechanics.Execution.CompositeExecution` (`NucleonInte
 interface under Paper III's three nested rules, and the whole's own record. This module writes the
 nucleon ledger as one term per system row and proves the sum is `CompositeMasses.proton` and `neutron`.
 
-Subsystems as in ParticleConstants `RowTemplate` (A Capacity, B record, C interface; review
-2026-12-18: the reference, covering and binding were listed under Encoding and Capacity before,
-but the particle rows book the reference credit, the holonomy, Toll legs and Margin in C):
+Subsystems as in ParticleConstants `RowTemplate` (A Capacity, B record, C interface).
+As in the particle rows, the reference credit, the holonomy, the Toll legs and the Margin are booked in C:
 
 | Subsystem | Term | Pillar | Source |
 | --- | --- | --- | --- |
 | A. Capacity Partitioning | `hold = Δ²` | Capacity | `hold_eq_held` (`ClosedHold.closed_hold_card`); 3 part lines + 11 binding lines (`MesonLines.nucleon_binding_lines`) |
-| B. Reversible Encoding | colour and spin record | Map | no term yet (`SpinFlip` prices the spin pattern relative to the nucleon) |
+| B. Reversible Encoding | colour and spin record | Map | no term (`SpinFlip` prices the spin pattern relative to the nucleon) |
 | C. Impedance Matching | `reference = −1/D` | Rule-1 credit | `reference_eq_share` (`SingletReference`) |
 | C. Impedance Matching | `covering = −πD` | Protocol | `covering_eq_pair` (FC `LightPair.pairCovering`) |
 | C. Impedance Matching | `binding`: Toll legs and Margin | Toll, Margin | named; coefficients selected by data (`CompositeMassPulls`) |
-| C. Impedance Matching | `boundary`: proton `−α(D + 1/D)`, neutron `σ/2` | charge load, content | named (HadronConstants TODO §1) |
+| C. Impedance Matching | `boundary`: proton `−α(D + 1/D)`, neutron `σ/2` | charge load, content | named |
 
 `ledger_proton`, `ledger_neutron`: the four parts sum to the certified ledgers.
 `neutron_minus_proton_systems`: n − p lives only in the boundary and binding rows; the hold, the
@@ -45,8 +44,7 @@ has zero demand. HadronAction `NucleonInterface.slot_linked` induces the rest cl
 `HandoffUpdate.closed` is a split-weight identity, not the missing six-pillar instance.
 
 The boundary row's charged part is `CompositeTemplate.chargedReturns` (one electron unit per
-valid colour return of an open whole; a closed one pays it in its hold) plus the charge load. An earlier reading (n − p as one more `d`
-of `D` less a proton self-energy `(σ − χ)/χ`) was replaced by it and deleted (git history).
+valid colour return of an open whole; a closed one pays it in its hold) plus the charge load.
 -/
 
 noncomputable section

@@ -47,7 +47,7 @@ This template omits the rest; it is not a complete mass derivation. Lambda's lig
 pair has the nucleon's spin structure, so the common spin term cancels in Lambda
 minus N. That cancellation does not remove the reference, boundary or binding.
 `SpinFlip.lambda_template_rest` compares the existing nucleon-referenced account
-and retains exactly its mean nucleon rest. Deriving Lambda's own rest remains open. -/
+and retains exactly its mean nucleon rest. It does not derive Lambda's own rest. -/
 
 theorem lambda0_template :
     template lambda0 = (E8Substrate.E8Values.Delta : ℝ) ^ 2 +

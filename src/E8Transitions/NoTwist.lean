@@ -12,7 +12,7 @@ Light with a plane is the sum of a wave that turns to the left and one that turn
 * `plane_kept`: two such waves together keep their form, up to one common factor.
 * `two_waves`: **why the two planes of light have one rate at each momentum** (`corner` and `edges`). The six links are the six edges of a tetrahedron, with the corners `0, (0,1,1), (1,0,1), (1,1,0)`. A wave is a pair of numbers on the corners, `u_i k_j − u_j k_i`. Here `u` has the value `μ` under the matrix of the cosines, and `k` has the value zero. That matrix is made of two vectors only (`gram`), so there are two such `k`, and the rate `8 − 2μ` does not see which one is taken. (Codex found this by number.)
 
-**What this leaves out.** Light alone, for weak waves, with no matter in the pulse. A turn needs something that tells left from right and that changes while the light is on its way. In smooth space this is the handed phase of the mass of a charge. If that phase goes by `θ` for one charge, the plane turns by `α θ/(2π)`. Whether an operation of E8 changes such a phase is open ([PMCosmology](../PMCosmology/TODO.md)).
+**What this leaves out.** Light alone, for weak waves, with no matter in the pulse. A turn needs something that tells left from right and that changes while the light is on its way. In smooth space this is the handed phase of the mass of a charge. If that phase goes by `θ` for one charge, the plane turns by `α θ/(2π)`. No theorem here says whether an operation of E8 changes such a phase.
 -/
 
 noncomputable section

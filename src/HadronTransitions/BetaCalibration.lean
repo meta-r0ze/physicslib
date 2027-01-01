@@ -7,7 +7,7 @@ import E8Substrate.E8Values
 import Mathlib.Tactic
 import ParticleSubstrate.TypedModes
 
-/-! **Experimental/candidate module.** Not part of `certifiedMass`.
+/-! **Scope.** Not part of `certifiedMass`.
 
 # Beta hazard from the E8 weak link
 
@@ -93,7 +93,7 @@ theorem betaNeutronLifetimeE8_pos {f : ℝ} (hf : 0 < f) :
   betaLifetimeFromFraction_pos betaHazardE8_pos hf
 
 end HadronTransitions
-/-! ## Finite weak transition operator (formerly `WeakTransition`)
+/-! ## Finite weak transition operator 
 
 The interaction remainder `σ−χ = 3` supplies the three internal weak channels.
 The supplied channel identity has equal normalized trace in each canonical

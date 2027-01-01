@@ -69,7 +69,7 @@ theorem integrated_first_order (r : ℝ) :
   · ring
   all_goals apply Continuous.intervalIntegrable; unfold F0; fun_prop
 
-/-- **The truncation is second order and small** (bridge task B5): for `0 ≤ z ≤ 1/2` the squared
+/-- **The truncation is second order and small**: for `0 ≤ z ≤ 1/2` the squared
 propagator beyond its first order lies in `[0, 12 z²]`. With `z = q²/M_W² ≤ m²/M_W²` and the tree
 spectrum normalized (`F0_integral`, `F0 ≥ 0`), the integrated remainder of the rate factor is at most
 `12 (m/M_W)⁴`: about `3.5e-11` for the muon, far inside the lifetime enclosure. -/

@@ -21,10 +21,10 @@ from Closure (a node cannot price a crossing by what it carries, the reading of
 `ParticleSubstrate.HandoffAdmittance.closure_one_price` and of the in-cycle equal share
 `HalfTurnAperture.equal_share_from_closure`): an outlet amplitude that no
 relabeling of the admitted quark channels changes is one common scalar. The
-actual event operator and the undressed muon calibration remain open.
+actual event operator and the undressed muon calibration are premises.
 Neutral-current admission is also a physical input.
 
-The three numerical comparison checks formerly here are now in
+The three numerical comparison checks are in
 E8PConstants.FlavorDressingBenchmarks (tools/e8p/E8PConstants/Experimental.lean).
 No measured value is retained in this source module.
 -/

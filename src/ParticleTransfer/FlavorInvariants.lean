@@ -9,7 +9,7 @@ import ParticleTransfer.PMNS
 CKM and PMNS own the formula definitions. E8Values owns D, nu, sigma and chi.
 This module contains arithmetic identities only: no second formula ledger and
 no local constant aliases. The identities do not derive the functional forms.
-The aperture, transfer readout, atmospheric strain and CP branch still need
+The aperture, transfer readout, atmospheric strain and CP branch need
 their stated application inputs; the CKM phase is the removal corner (`CKM.δ`). The solar angle is the in-cycle share
 `π/10` over the ten type-preserving lepton channels (`ConductionRule.lepton_rule`).
 The reference outlet deficit is upstream in E8Constants.FlavorDressing;

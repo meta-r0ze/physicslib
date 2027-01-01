@@ -1,7 +1,7 @@
 import Mathlib.Analysis.SumIntegralComparisons
 
 /-!
-# A certified-quadrature kit (bridge task B6a)
+# A certified-quadrature kit
 
 The decay's remaining numbers (the electron-loop envelope `Gamma1`, the W remainder, the tau
 thresholds) are one-dimensional integrals. For a monotone piece, left and right sums on a uniform

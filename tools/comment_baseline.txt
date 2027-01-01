@@ -1,15 +1,2 @@
-E8Constants 21
-E8Substrate 5
-E8Transfer 4
-E8Transitions 5
-HadronAction 3
-HadronConstants 12
-HadronSubstrate 1
-HadronTransitions 9
 PMAtoms 32
-PMChecks 1
 PMCosmology 3
-ParticleConstants 6
-ParticleTransfer 24
-ParticleTransitions 25
-PersistenceMechanics 7

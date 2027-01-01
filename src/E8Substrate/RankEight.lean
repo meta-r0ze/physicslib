@@ -556,7 +556,7 @@ theorem rank_dvd_eight {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
   rw [hord] at this
   simpa using this
 
-/-- Postulate M with the divisibility now proved: a nonzero positive-definite even
+/-- Postulate M with the divisibility proved: a nonzero positive-definite even
 unimodular lattice of rank at most eight has rank exactly eight. -/
 theorem minimal_rank_eight_of_lattice {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
     (hpos : (A.map (Int.cast : ℤ → ℝ)).PosDef)

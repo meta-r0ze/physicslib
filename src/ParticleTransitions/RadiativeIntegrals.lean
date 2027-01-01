@@ -150,7 +150,7 @@ At every positive regulator the muon denominator is positive on the closed
 parameter interval, and the kernel is continuous and integrable. Its local
 term contributes exactly one. This does NOT establish photon-mass cancellation:
 the vertex trace, the real-photon trace and measure, their inclusive sum, the
-`lam -> 0` limit and its equality to `RadiativeFactor.F1` remain open. In
+`lam -> 0` limit and its equality to `RadiativeFactor.F1` are not proved here. In
 particular no separate limit of the divergent pieces is asserted and no
 uncertified quadrature error is promoted to a bound.
 -/

@@ -25,7 +25,7 @@ envelope at the clock period plus the four small pillar terms (`node_envelope`:
   (`0.04%`).
 * The numerator is a one-cell envelope, `env(1) = π + χ` (`vcb_eq`).
 
-**Reading (candidate, 2026-12-10).** By Ohm's law of `HalfTurnAperture` (conductance = aperture /
+**Reading (a premise).** By Ohm's law of `HalfTurnAperture` (conductance = aperture /
 length), the promotion moves a one-cell envelope (aperture `env(1)`) along one node leg whose
 closing path the reference owns (length `Z − πD`, covering saved). PM-4's transfer types fit: a
 capacity promotion moves capacity, an envelope; a coordinate jump moves a point, unit aperture, and

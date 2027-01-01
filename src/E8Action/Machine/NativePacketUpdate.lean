@@ -34,7 +34,7 @@ root-response cost operators weighted by smooth control one-forms.
 gauge-field configuration. They are not a separate input: every finite configuration of distinct
 `D₄` edges, each carrying its own ordered root word, is realized by C² controls
 (`D4EdgeSeparation.d4_configuration_realized`). The
-admission of coherent Hermitian evolution as the substrate's dynamics is no longer a separate
+admission of coherent Hermitian evolution as the substrate's dynamics is not a separate
 input under `Admission`'s rule (`native_conserving`, `native_local`). Pure root-word permutations cannot supply a
 continuous refinement on a fixed packet (`NativePacketRouting.pure_permutation_refinement_trivial`),
 so the coherent generator is necessary, not decorative. No uniqueness of the controls, gauge

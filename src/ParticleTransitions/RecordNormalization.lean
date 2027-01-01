@@ -1,7 +1,7 @@
 import E8Action.AmplitudeTrace
 
 /-!
-# The flux and the invariant measure are the records' normalization (bridge task B2)
+# The flux and the invariant measure are the records' normalization
 
 A record has unit norm (E8Action `Execution.ModeRecord`: the feedback reads the norm relative to the
 start; `AmplitudeTrace.Basis`: an orthonormal family). The amplitude of `MuonRate` is written with
@@ -17,7 +17,7 @@ external state:
 
 So the flux `1/(2m)` and the `1/(2E)` of each daughter measure are not inputs: they undo the `2E`
 normalization of the spinors, and a rate written in records has none of them. What stays is the
-counting `d³p/(2π)³` of the final momenta (`E8Action.StateCounting`, bridge task B1).
+counting `d³p/(2π)³` of the final momenta (`E8Action.StateCounting`).
 -/
 
 noncomputable section

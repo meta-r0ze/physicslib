@@ -34,7 +34,7 @@ displacements avoid the reference axis (in-cycle), every spinor-class displaceme
 node crossing). So `m_g ∝ y · κ_{label g}`, with `κ` unsuppressed for the label-`v` generation and
 node-suppressed for the two others: one heavy generation and two light ones, the heavy one being the
 generation whose two mixings both cross the node (`E8Action.GenerationSector`,
-`E8Action.LabelInsertion`). The node factor and the splitting remain open for the two light
+`E8Action.LabelInsertion`). The node factor and the splitting are not derived here for the two light
 generations, which are degenerate at this order (their insertions are the two spinor classes; the
 weak wall distinguishes them, `ParticleAction.Transfer.ExchangeChirality`).
 -/

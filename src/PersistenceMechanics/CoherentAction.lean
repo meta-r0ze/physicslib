@@ -2,9 +2,7 @@ import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Tactic
 
-/-! **Experimental/candidate module.**
-
-# Coherent phase action and incoherent cost action
+/-! # Coherent phase action and incoherent cost action
 
 The same operational action has two projections:
 

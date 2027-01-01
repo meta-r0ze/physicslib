@@ -4,7 +4,7 @@ import E8Action.Machine.WalkReferenceProtocol
 /-!
 # Exact interface between actual root carriers and the walk's spinor frame
 
-The previously constructed live/record encodings determine an explicit on-site
+The live/record encodings determine an explicit on-site
 isometry from the walk's four spinor modes to the four moving vector-class
 carrier modes. It intertwines gamma coupling with the actual root reflection.
 This is a representation theorem, not a free physical change-of-frame gate or

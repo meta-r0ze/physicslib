@@ -2,9 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic
 import PersistenceMechanics.LawSelection
 
-/-! **Experimental/candidate module.**
-
-# Finite channel measure
+/-! # Finite channel measure
 
 A channel-counting measure on an arbitrary finite label type. 
 The measure is normalized by the total weight; no

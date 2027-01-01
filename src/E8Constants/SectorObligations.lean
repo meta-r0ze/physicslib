@@ -9,9 +9,9 @@ import E8Action.Machine.ReferenceMaintenance
 /-!
 # Sector obligations from the record bound and the reference repair
 
-The reference-maintenance task model (`ReferenceMaintenanceLedger`) left open the sector-local
+The reference-maintenance task model (`ReferenceMaintenanceLedger`) does not give the sector-local
 events (weak's confinement to the reference row, and colour's separate per-channel obligation) and
-an exact refresh. Each now
+an exact refresh. Each
 follows from a proved fact plus the definition of an independently drifting resource.
 
 * `E8Action.ReferenceMaintenance.no_spare_no_ownership`: if a sector's setting is fixed uniquely by the reference repair, it
@@ -31,7 +31,7 @@ follows from a proved fact plus the definition of an independently drifting reso
 * `full_column`, `coversFull_iff`: colour's generator moves no part of the reference column
   (`colour_unbroken`), so coverage with colour's actual generator is exactly `Covers`.
   `economy_single_owner_full` and `persistent_owner` use the derived form.
-* `HomogeneousRouting.homogeneous_forever`: the translation routing is no longer assumed. Any site-homogeneous
+* `HomogeneousRouting.homogeneous_forever`: the translation routing is not assumed. Any site-homogeneous
   routing that moves records gives the same exactness.
 * `economy_single_owner`: single ownership is not a separate principle. With a positive price
   per engaged sector, the unique cheapest set covering every reference correction is `{weak}`.

@@ -7,7 +7,7 @@ import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 The ledger follows the executed root phases, from the already kicked odd bank.
 A Gaussian-integer recurrence doubles every amplitude after a pulse so the
 finite calculation is exact. Its price is the sum of the individual state
-flags. The electric exposures use the previously checked two-kick ledger.
+flags. The electric exposures use the two-kick ledger.
 Seed supply, the physical joint kicks, and export/reset remain separate.
 -/
 

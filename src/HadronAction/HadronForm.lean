@@ -19,7 +19,7 @@ import HadronSubstrate.ChannelShares
 
 The proposed general form: the supplied mass ledger is decomposed into a hold and residual
 terms switched on by catalogue facts. Colour isolation does not prove that constituent
-contributions vanish; these ledgers do not yet specify their common execution/currency.
+contributions vanish; these ledgers do not specify their common execution/currency.
 This module computes the switches from `Composite`; those computations do not derive
 physical work allocation.
 

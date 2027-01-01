@@ -9,7 +9,7 @@ import E8Action.FluctuationIdentities
 response calculations and their hypotheses are in `RunningResponseLink`.
 `FluctuationIdentities.landau_spectrum` requires a commutator, adjoints
 and an eigenstate. The physical measure and the signed loop weights
-still need matching to the charged dynamics.
+are not matched to the charged dynamics here.
 
 * `standard_coefficients_derived`: `b₃ = 7`, `b₂ = 19/6` and `b_Y = −41/6` as explicit sums of
   `spinTerm 2 = 2² − 1/3`, `spinTerm 1 = −(1² − 1/3)` and `spinTerm 0 = 0² − 1/3`.

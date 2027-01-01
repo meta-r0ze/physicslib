@@ -18,7 +18,7 @@ adds its length `π` (Barbier, `E8Substrate.Capacity.barbier`; the same boundary
 * `path_admittance`: `1/(Z + Z + π) = 1/(2Z + π)`;
 * `vub_is_path`: with `Z = α⁻¹` this is exactly `CKM.s13`.
 * `as_node_elimination`: in `NodeElimination` units (`α = 1/Z`) the same amplitude is
-  `α/(2 + πα)`: the energy denominator `e − E` left open there is the impedance of the legs and
+  `α/(2 + πα)`: the energy denominator `e − E` of that module is the impedance of the legs and
   boundary, `2 + πα` in units of `Z`, not `1`.
 
 **Why the product reading fails.** The leg product `t₁t₂ = α` with a unit denominator misses the

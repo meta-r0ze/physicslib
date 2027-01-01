@@ -4,7 +4,7 @@ import Mathlib.Tactic
 /-!
 # Wolfenstein parameters of the geometric CKM matrix
 
-**Note (2026-11-16).** `wRho`, `wEta` here are the paper's *unbarred* `ρ`, `η`
+**Note.** `wRho`, `wEta` here are the paper's *unbarred* `ρ`, `η`
 (`conj(V_ub)/(Aλ³)`), though the text below writes `ρ̄`, `η̄`. The barred pair
 (`−V_ud V_ub*/(V_cd V_cb*)`) is `WolfensteinBar.rhoBar`, `etaBar`.
 
@@ -14,7 +14,7 @@ observables" and states
     λ = |V_us|,   A = |V_cb| / λ²,   ρ̄ + iη̄ = conj(V_ub) / (A λ³)
 
 with `λ = 0.224398015`, `A = 0.820344461`, `ρ̄ = 0.140531728`,
-`η̄ = 0.361329319` (with the retired supplied phase `arctan(5/2)`). This module defines all
+`η̄ = 0.361329319` (with the phase `arctan(5/2)` of the paper, which is not used here). This module defines all
 four on the matrix — `CKM.ckm` at `s₁₂ = π/14`, `s₁₃ = 1/(2α⁻¹+π)`,
 `|V_cb| = (π+2)/(α⁻¹−4π)` and the removal-corner phase `δ = arccos(c₁₂c₂₃s₁₃/(s₁₂s₂₃))` — and proves
 their closed forms, certified intervals reaching the paper's digits, and the

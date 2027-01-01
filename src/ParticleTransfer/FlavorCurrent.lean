@@ -63,7 +63,7 @@ theorem neutral_in_mass_basis (Uu Ud : M) (hu : Uu*Uuᴴ=1) (hd : Ud*Udᴴ=1)
   have hd' : Udᴴ*Ud=1 := mul_eq_one_comm.mp hd
   simp [basis, fromBlocks_conjTranspose, fromBlocks_multiply, hu', hd']
 
-/-- The previously derived chiral charged-vertex factor is retained when
+/-- The chiral charged-vertex factor is retained when
 changing generation bases; the change supplies mixing, not a new coupling. -/
 theorem charged_coefficient (Uu Ud : M) (g : ℂ) :
     (basis Uu Ud)ᴴ * ((g/(2*Real.sqrt 2)) • raising) * basis Uu Ud =

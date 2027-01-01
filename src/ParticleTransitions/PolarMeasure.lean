@@ -7,12 +7,10 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import ParticleTransitions.PhaseSpace
 
 /-!
-# The polar-coordinate decomposition of the 3D momentum measure (Review Part A1–A3)
+# The polar-coordinate decomposition of the 3D momentum measure
 
-`PhaseSpace` derived the angular weight `4π` from an *iterated* integral over the
-`(z, φ)` coordinates and recorded the massless radial measure, but the actual
-spherical change of variables `∫_{ℝ³} d³p` was left open (Review Part A2), on the
-belief that Mathlib had no spherical-coordinate integral. It now does
+`PhaseSpace` derives the angular weight `4π` from an *iterated* integral over the
+`(z, φ)` coordinates. The spherical change of variables `∫_{ℝ³} d³p` is here. It uses Mathlib
 (`MeasureTheory.Constructions.HaarToSphere`): `Measure.integral_fun_norm_addHaar`
 gives the polar decomposition of an additive Haar measure on any finite-dimensional
 normed space.
@@ -25,7 +23,7 @@ This module uses it to **construct** the `ℝ³` momentum measure:
   (`Measure.toSphere_real_apply_univ`), matching `PhaseSpace.solidAngle_one` but now
   from the genuine `S²` measure `volume.toSphere`.
 * `integral_radial_three` — the spherical change of variables
-  `∫_{ℝ³} g(‖p‖) = 4π ∫₀^∞ r² g(r) dr`, the Part-A2 target.
+  `∫_{ℝ³} g(‖p‖) = 4π ∫₀^∞ r² g(r) dr`.
 * `MuonRate.electron_measure` — the massless radial electron measure `E/(4π²)`,
   now *derived* from `∫_{ℝ³}` rather than supplied.
 * `massless_lorentz_measure` — the Lorentz-invariant measure `d³k/((2π)³ 2E)` as a genuine
@@ -141,14 +139,14 @@ not depend on the shape: every boundary of constant width `Δ` has length `πΔ`
 | --- | --- | --- |
 | The light carrier and its spin fraction | it is confined to a persistent cube | `E8Action.ConfinedCarrier` |
 | The proton's charge potential on the cube | exact Green function of the cube | `E8Action.CubeGreen3` |
-| Hadron colour coupling | the cube scale is near the strong-coupling region | `E8Action/TODO.md` A.3 |
+| Hadron colour coupling | the cube scale is near the strong-coupling region | — |
 
 ## What is proved
 
 The continuum objects are proved in Lean: the integrals, the measures and the bounds.
 That a lattice sum approaches its integral far below the cutoff is the standard limit. The
 library checks it with numbers (the tools above). It does not prove it in general. A general
-proof for interacting fields is out of scope (see [E8Action open list](../E8Action/TODO.md), scope premises).
+proof for interacting fields is out of scope.
 -/
 
 noncomputable section
@@ -187,8 +185,8 @@ theorem sphere_area_three :
   ring
 
 /-- **The spherical change of variables for the `ℝ³` momentum integral**: for a radial
-function, `∫_{ℝ³} g(‖p‖) d³p = 4π ∫₀^∞ r² g(r) dr`. This is the Review Part-A2 target —
-the `∫_{ℝ³}` is now a genuine Lebesgue integral over the sphere measure, not a supplied
+function, `∫_{ℝ³} g(‖p‖) d³p = 4π ∫₀^∞ r² g(r) dr`.
+The `∫_{ℝ³}` is a genuine Lebesgue integral over the sphere measure, not a supplied
 convention. -/
 theorem integral_radial_three (g : ℝ → ℝ) :
     ∫ x : EuclideanSpace ℝ (Fin 3), g ‖x‖ = 4 * Real.pi * ∫ r in Ioi 0, r ^ 2 * g r := by
@@ -255,7 +253,7 @@ theorem delta_reduction (h : ℝ → ℝ) (hh : Continuous h) (M : ℝ) :
 /-- **The massless two-body phase space `Φ₂ = 1/(8π)` from the energy-shell delta.** The
 cumulative massless two-body integral is `C(M) = (2π)⁴/(4(2π)⁶) ∫_{ℝ³} 1_{2‖k‖≤M}/‖k‖² d³k
 = ∫₀^{M/2} 1/(4π) dr` (the coefficient `1/(4π)` being the `4π` angular weight over `(2π)⁴/4(2π)⁶`);
-by `delta_reduction` its `M`-derivative is the two-body factor `Φ₂ = 1/(8π)`. So `Φ₂` is no longer
+by `delta_reduction` its `M`-derivative is the two-body factor `Φ₂ = 1/(8π)`. So `Φ₂` is not
 an input factor: it is the energy-shell derivative of a genuine `∫_{ℝ³}`. -/
 theorem twoBody_from_delta (M : ℝ) :
     HasDerivAt (fun M' => ∫ _r in (0 : ℝ)..(M' / 2), (1 / (4 * Real.pi)))
@@ -264,14 +262,14 @@ theorem twoBody_from_delta (M : ℝ) :
   convert h using 1
   ring
 
-/-! ## E6: the continuum angular density is grounded, not a convention ([`ContinuumPair.average`])
+/-! ## The continuum angular density is grounded, not a convention ([`ContinuumPair.average`])
 
 `ContinuumPair` carries the reduced angular density `1/(32π²)` as a stated measure convention. With
-the genuine sphere measure now in hand it **factors** into two derived pieces: the normalized
+the sphere measure it **factors** into two derived pieces: the normalized
 uniform average over the unit sphere `1/(4π)` (`normalized_sphere_average`, from `sphere_area_three`)
-and the two-body phase-space factor `Φ₂ = 1/(8π)` (`two_body_phase_space`). So E6's "continuum
-density" sub-item is no longer an independent input, and the electron measure is
-`MuonRate.electron_measure`; what remains of E6 is the readout (which E8 modes and their
+and the two-body phase-space factor `Φ₂ = 1/(8π)` (`two_body_phase_space`). So the continuum
+density is not an independent input, and the electron measure is
+`MuonRate.electron_measure`; what is still supplied is the readout (which E8 modes and their
 `BetaLattice` Boltzmann weights) and the relativistic `2E` normalization convention. -/
 
 /-- **The continuum angular density `1/(32π²)` is the normalized sphere average times `Φ₂`.** -/

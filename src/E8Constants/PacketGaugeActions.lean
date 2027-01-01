@@ -19,7 +19,7 @@ The subgroup is the reserved axis's consequence, in `ReferenceAxis`:
   (`ReferenceAxis.axis_stabilizer`), which is what gives three colours;
 * the hypercharge direction is forced: `bl` is the only axis charge that commutes with colour, is
   traceless and reads `−1` on the reference axis (`ReferenceAxis.bl_unique`, with
-  `diagonal_commutant` supplying the equality on the three colour axes that was previously read off
+  `diagonal_commutant` supplying the equality on the three colour axes, without
   the colour interpretation);
 * the doublet is the sign pair, because the sign flip is the only move between the two carriers on
   one axis (`CarrierActions.same_axis_iff`).

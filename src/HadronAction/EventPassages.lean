@@ -27,9 +27,9 @@ composite, the level where owners exist.
   `HandoffAdmittance.direct_crossing_prob`), so the event has probability `G ^ n`.
   `coloured_event_probability`: `G²` for a coloured constituent, `colourless_event_probability`: `G`.
 
-Premises (cited): Closure's one price, and independent crossings (the survival law's form). Check
-left: t is not read by colour (FC `TopReading.top_unread`), so a top event has no owner and reads
-`n = 1` (ParticleTransfer TODO).
+Premises (cited): Closure's one price, and independent crossings (the survival law's form).
+Note: t is not read by colour (FC `TopReading.top_unread`), so a top event has no owner and reads
+`n = 1`.
 -/
 
 open HadronSubstrate

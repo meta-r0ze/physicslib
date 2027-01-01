@@ -9,8 +9,8 @@ import Mathlib.Tactic
 Upstream `E8Constants.FlavorDressing` shows the number is the reference-frame deficit carried by
 the spatial outlets: with overhead `η = 171/172` and `D = 4`, `1 − (1−η)/(D − 1) = 515/516`.
 The outlets are the three channels of the minimal dilation (`DressingChannels`), and the loss, a
-registered transfer, puts no weight on the time axis (`DressingEvent`). An earlier version used the
-uniform four-axis share `1 − (1−η)/D = 687/688`, which needs the time comparison to fire.
+registered transfer, puts no weight on the time axis (`DressingEvent`). The
+uniform four-axis share `1 − (1−η)/D = 687/688` is not used: it needs the time comparison to fire.
 
 * `q2_eq_spatial_reference`, `q2_eq_frame_deficit` — the number is `1 − (1−η)/(D − 1)`, hence
   also `1 − 1/((D − 1)·R_M)` with `R_M = D·Δ = 172`.

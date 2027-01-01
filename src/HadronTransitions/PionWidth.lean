@@ -17,10 +17,9 @@ Two-body charged-pion width:
 ```
 
 On E8, `f_π` is the composite's **emission overlap** for a single carrier -- how readily the
-persistent configuration sheds one -- not an independent scale. It is currently the assigned
-placeholder `pionDecayConstantE8 = v/(Δ²+Δ−χ)` (`M`).
-Computing the overlap from the composite configuration is the open construction
-(`TODO.md` item 2).
+persistent configuration sheds one -- not an independent scale. Here it is
+assigned: `pionDecayConstantE8 = v/(Δ²+Δ−χ)` (`M`) is a premise.
+It is not computed from the composite configuration.
 -/
 
 noncomputable section

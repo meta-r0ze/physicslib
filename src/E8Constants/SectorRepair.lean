@@ -5,7 +5,7 @@ import E8Constants.ReflectionCharge
 # Do the gauge, scalar and fermion sectors share one repair length?
 
 `CommonResponse` prices every sector by one readout (`stateFlag`, `linkFlag`) at one toll; what
-is left open is that the repair length `m` is the same in each sector. Across carrier types it is
+it does not give is that the repair length `m` is the same in each sector. Across carrier types it is
 not (`TypedRepairWork.common_repair_cannot_match`); `RootRepairRule` gives the typed lengths from
 one root event per non-abelian factor, at least one for a gauge-charged object. This module asks
 what the same rule says about the three sectors.

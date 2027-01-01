@@ -6,7 +6,7 @@ import E8Constants.Values
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Complex.ExponentialBounds
 
-/-! **Candidate module.** The short-distance running `R` of the weak contact.
+/-! The short-distance running `R` of the weak contact.
 
 E8's `G_F` is the W exchange at zero momentum transfer (`E8Action.WeakVertex.exchange_at_zero`):
 the contact at the W/Z scale. The decays happen at the hadron scale. The one-loop photon

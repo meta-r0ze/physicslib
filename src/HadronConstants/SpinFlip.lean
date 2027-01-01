@@ -24,7 +24,7 @@ its spin price. The `σᵢ·σⱼ` totals by pair type (light–light, light–s
 
 In line units the assumed pair prices give Δ − N = 9/2 and
 Σ* − Σ = Ξ* − Ξ = (9/2) r. `environment_gap` isolates what would
-break that equality. The signed baseline still needs funding.
+break that equality. What pays the signed baseline is not in this module.
 -/
 
 noncomputable section
@@ -79,7 +79,7 @@ inherits those rows. In particular, Lambda and the nucleon need not have the
 same content, electromagnetic boundary response or binding overhead.
 The short bounds below certify this first test without adding a Lambda mass
 definition or selecting a correction from measured masses. The independent
-uds reference/boundary/binding execution remains open (HadronConstants TODO).
+uds reference/boundary/binding execution is not derived here.
 -/
 
 /-- The spin-cancelled account retains the mean nucleon rest, not zero rest. -/

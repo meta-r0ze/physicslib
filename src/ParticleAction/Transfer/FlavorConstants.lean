@@ -10,7 +10,7 @@ Measured PDG/NuFIT comparisons live in `E8PConstants.FlavorPulls`, which is **no
 imported by the CKM/PMNS derivation modules.
 
 `φ` itself is derived (`GoldenGeometry.pentagon_ratio_eq_phi`, `SixHundredCell`). It enters the
-geometric Jarlskog comparison (`CKM.pm3J`); the solar angle no longer uses it (`ConductionRule`).
+geometric Jarlskog comparison (`CKM.pm3J`); the solar angle does not use it (`ConductionRule`).
 -/
 
 noncomputable section

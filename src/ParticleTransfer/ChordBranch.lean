@@ -12,7 +12,7 @@ and unitary aligned factors do not bound the physical spread or choose t.
 The Delta specialization below uses the canonical FRAME COUNT in the same
 abstract phase units. It is not a theorem that one physical tick takes 43
 electron time units. Physical time still uses E8Substrate.ClockScale.TickDuration.
-The spread bound and selected invariant wall-mode embedding remain open.
+The spread bound and selected invariant wall-mode embedding are not derived here.
 -/
 
 noncomputable section

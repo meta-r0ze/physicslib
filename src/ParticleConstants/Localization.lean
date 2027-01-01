@@ -123,7 +123,7 @@ def LocalizationByBoundary {C : Type*} (shape : Shape) (boundary : Option Closed
  ∀ c n,reg c n=geometricRegion shape boundary support c n
 
 /-- **Localization with an owned boundary is forced.** Three readings, each already in the registry:
-a coordinate not yet admitted is not regulated (`hpre`); once admitted, its region is a held cone
+a coordinate that is not admitted is not regulated (`hpre`); once admitted, its region is a held cone
 that holds its support dimension (`hrule`: held regions are the cones, `SupportRule`); and it is no
 larger than the cone of its support dimension (`hmin`: `MinimalHeld`, Economy). Then the region is
 exactly the support-dimensional cone, which is `LocalizationByBoundary` with a boundary. The case

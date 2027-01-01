@@ -8,7 +8,7 @@ import ParticleAction.Values
 import Mathlib.Tactic
 import Mathlib.Analysis.Complex.ExponentialBounds
 
-/-! **Experimental/candidate module.** Not part of `certifiedMass`.
+/-! **Scope.** Not part of `certifiedMass`.
 
 # Neutron beta prediction from the minimal E8 cube
 

@@ -75,7 +75,7 @@ theorem finite_budget_gram (M : Type*) [AddCommGroup M]
   rw [he]
   simpa using hz
 
-/-- **`ℤ^{(∞)}` is not finitely generated.** Correction (review 2026-12-21): the form `Σ xᵢ²` on the
+/-- **`ℤ^{(∞)}` is not finitely generated.** The form `Σ xᵢ²` on the
 finite-support group `ℤ^{(∞)}` (`ℕ →₀ ℤ`) does **not** have finite cost sublevels: every basis vector
 `eᵢ` costs 1. So this group is not a witness that Finiteness fails to force finite generation. A
 weighted form `Σ (i+1) xᵢ²` does have finite sublevels and is still not finitely generated, so the

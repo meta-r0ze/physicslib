@@ -5,7 +5,7 @@ import E8Action.SpinorCompleteness
 
 The spin sum is slash(p)+m, not the massless slash alone. The mass term
 vanishes because L gamma^nu L=0. This connects the massive spin-sum matrix
-to the previously proved contraction, without asserting the physical
+to the massless contraction, without asserting the physical
 squared-amplitude-to-trace bridge or the substrate's weak interaction.
 -/
 noncomputable section

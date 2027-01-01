@@ -461,7 +461,7 @@ theorem slab_gap_small (hconnG : G.Connected) (hplaqE : ∀ P ∈ plaqG, P ⊆ G
   rw [Real.sq_sqrt hq.le] at hgap
   exact ⟨Λ, hΛ, hgap, hsimple⟩
 
-/-- **The gap, from the spatial lattice alone.** The degree bound is no longer a hypothesis: with
+/-- **The gap, from the spatial lattice alone.** The degree bound is not a hypothesis: with
 `k` bounding the size of the spatial plaquettes, `m` the number through one spatial edge, and `Δ`
 the degree of `G`, take `D = max k 4 · (m + 8Δ)` (`SlabDegree.slab_degree_le`). For
 `√q ≤ 1/(16 (D+1)²)`, every flip-even eigenvalue of `T²` other than the simple top `Λ` is

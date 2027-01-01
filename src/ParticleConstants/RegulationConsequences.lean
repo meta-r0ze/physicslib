@@ -110,7 +110,7 @@ theorem colour_configuration_D {count subtractedTime : ℕ}
 
 /-- No colour direction is supplied by the parent: its reference has no colour
 response (E8Constants `ReferenceStabilizer.colour_unbroken`) and its clock is not
-usable by a colour record (`colour_cadence_not_parent`). This does not yet construct
+usable by a colour record (`colour_cadence_not_parent`). This does not construct
 the physical independent-axis readout. -/
 def UnanchoredColourFrame (parent : Finset (Fin D)) : Prop := parent=∅
 

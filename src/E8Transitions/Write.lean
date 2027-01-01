@@ -19,7 +19,7 @@ A charge that hops writes one whole unit on its link (`E8Action.LinkWorld.must_w
 
 `integral_floor`: the least field is one of real numbers, and the links hold whole ones. At the strength that is read this makes no difference that can be seen (`tools/whole_numbers.py`): the number on a link is spread over many units in the vacuum.
 
-**Open.** That a charge and its field are held together in the whole pulse. For a source that is given, and weak waves, the field is in `Following`.
+**Not shown here:** that a charge and its field are held together in the whole pulse. For a source that is given, and weak waves, the field is in `Following`.
 -/
 noncomputable section
 namespace E8Transitions.Write

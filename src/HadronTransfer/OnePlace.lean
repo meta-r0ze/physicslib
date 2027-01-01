@@ -17,7 +17,7 @@ Six quarks are at one place in one bank, two at each colour. Which joint states 
 
 `E8Action.NativeCarrierState.Config` gives one content to each place and label, and leaves open what a content is. Spin is no label of a carrier there (`ParticleSubstrate.TypedModes`).
 
-**The two open questions are one** (`content_needs_whole`). Let each carrier move by itself, by hops that turn its spin by a matrix for each of the three directions of space, as the hops of the silent roots do. If then no two carriers are ever at one label, whatever their spins, there is no state of two carriers at all. So **if each carrier has its own part of a move, spin is in the slot**. Spin can be content in the two rules that never try such a part: a root event that moves the whole bank, and a full slot that blocks (`E8Action.SameOperation`).
+**The two questions are one** (`content_needs_whole`). Let each carrier move by itself, by hops that turn its spin by a matrix for each of the three directions of space, as the hops of the silent roots do. If then no two carriers are ever at one label, whatever their spins, there is no state of two carriers at all. So **if each carrier has its own part of a move, spin is in the slot**. Spin can be content in the two rules that never try such a part: a root event that moves the whole bank, and a full slot that blocks (`E8Action.SameOperation`).
 
 `E8Action.DistinctionEvents` takes two electrons with opposite spins at one place, told apart by the spin. This is spin in the slot.
 

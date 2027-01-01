@@ -16,7 +16,7 @@ the screening with the E8 rows.
   `Δρ_t = 507/(5504 π²)`; `deltaRhoE8_bounds`: `0.00933 .. 0.00934`.
 * `custodialShift`: its share of `Δr`, `(c²/s²) Δρ_t` with `s² = clockRatio`; about `0.0325`.
 
-The hadronic `Δα` and the remainder (vertex, box, Higgs, subleading top) are open (E8Constants TODO).
+The hadronic `Δα` and the remainder (vertex, box, Higgs, subleading top) are not here.
 -/
 
 noncomputable section

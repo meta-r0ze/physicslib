@@ -105,7 +105,7 @@ Then the increments `range move` form a finite generating set of `M` as a `ℤ`-
 finite spanning set is finite generation (`Module.Finite.span_of_finite` /
 `Submodule.fg_span`).
 
-**Premise tracing before the lattice** (see `E8Substrate/TODO.md` and `S1_residual`):
+**Premise tracing before the lattice** (see `S1_residual`):
 
 * finiteness of move increments: sourced from `PersistenceMechanics.Requirements` —
   `PMRequirements.finiteness` (exactly `hfin` via `finite_generated_of_PM_local_moves`);

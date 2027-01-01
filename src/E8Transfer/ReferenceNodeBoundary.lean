@@ -18,7 +18,7 @@ A port clamped by a host instead supplies a shunt load: the off-diagonal Kron
 coupling equals the unloaded series value exactly when that load vanishes.
 Equal legs give α/2 unloaded and α/3 with one equal clamped spectator. These
 are boundary-conditioned admittances, not Hamiltonian rates or finite-frequency
-claims. Native host coupling, its boundary condition and its clock remain open.
+claims. Native host coupling, its boundary condition and its clock are not derived here.
 -/
 noncomputable section
 namespace E8Transfer.ReferenceNodeBoundary

@@ -26,8 +26,8 @@ the block loses `3ε = (D − 1) ε` in all. The reference deficit is `1 − η 
   spatial shares leave (`total_if_spatial_shares`); the temporal share stays with the reference.
 * `ε = (1 − η)/(D − 1) = 1/516`: the whole deficit leaves through the spatial channels
   (`total_if_whole`).
-So the open question is now physical: does the temporal direction's share of the reference deficit
-leave the CKM block or not. Not settled here.
+So the choice is physical: does the temporal direction's share of the reference deficit
+leave the CKM block or not. This module does not decide it.
 -/
 
 namespace ParticleTransfer.DressingChannels

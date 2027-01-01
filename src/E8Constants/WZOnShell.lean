@@ -21,7 +21,7 @@ direction that executes it; `alpha(0)` is the photon's read):
 `Delta r = Delta alpha - (c^2/s^2) Delta rho + remainder`. The leptonic `Delta alpha` from the
 lepton rows is ParticleConstants `LeptonScreening.deltaAlphaE8` (`0.0312 .. 0.0315`); the top
 `Delta rho` from the t row is ParticleConstants `TopScreening.deltaRhoE8` (`507/(5504 pi^2)`,
-`0.00933 .. 0.00934`); the hadronic `Delta alpha` and the remainder are open (TODO).
+`0.00933 .. 0.00934`); the hadronic `Delta alpha` and the remainder are not here.
 `read_scale_relation`: the same relation with the screening moved into the coupling read at the
 W's mass. `tools/wz_delta_r_check.py`.
 -/

@@ -15,7 +15,7 @@ an internal/reference carrier. It is not the spacetime coordinate zero in
 spacetime chart coordinates vanish (`internal_spacetime_zero`). This does
 not assert zero `E8Action.ClockRing.clockReading` on arbitrary lattice vectors:
 `ClockAxis.clock_is_coordinate_zero` is restricted to the aligned root walk.
-A map from a generation-changing carrier to a spacetime motion is still needed.
+No map from a generation-changing carrier to a spacetime motion is given here.
 
 There are three different operators to keep separate. The spatial Wilson
 hop is `WallHopPhase.hop`; its chiral quarter turn is already proved there.

@@ -38,7 +38,7 @@ Three checked steps.
    restored at the cycle's end - no admissible event root may touch axis `0`
    (`cycle_root_axis_zero`).
 
-Consequences, now derived rather than assumed:
+Consequences, derived and not assumed:
 
 * every admissible event preserves each class-`0` carrier's lepton-axis
   membership and its `B - L` charge, in both sectors (`event_bl_left`,

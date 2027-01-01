@@ -33,7 +33,7 @@ sector (`WeakLocality.weak_moves_left`) and fixes the other sector (`RefreshLabe
 spinor carrier, so the entries through classes `1` and `2` need the node. It does not supply the
 in-cycle entry either: a sign flip is a trivial-class glue move and keeps the label
 (`ParticleAction.Transfer.RefreshLabel.refresh_keeps_label`); it exchanges doublet partners, the protocol change.
-Whether an event makes the class-`0` change at all is a named premise (ParticleTransfer TODO, Admission). `J κ` keeps `κ 0` as a
+Whether an event makes the class-`0` change at all is a named premise. `J κ` keeps `κ 0` as a
 free entry.
 
 **Completion to a unitary transfer.** One event makes only the forward changes; the reverse entries

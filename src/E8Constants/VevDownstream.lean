@@ -11,7 +11,7 @@ the constants that depend on it:
 * `m_H² = 2λv²`
 * electron closure `y_e v/√2 = m_e`
 
-The W/Z absolute scale still needs the identification of the canonical scalar VEV
+The W/Z absolute scale needs the identification of the canonical scalar VEV
 with the substrate amplitude (`vev = canonicalVev`); the tree-level ratio is
 independent of that scale.
 -/

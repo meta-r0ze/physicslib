@@ -7,7 +7,7 @@ import Mathlib.Tactic
 # A cost that prices relative sector frames by spectral gap
 
 The five selection tests of Paper IV fail for one structural reason. Every
-readout used so far either divides the reference out completely
+readout of these tests either divides the reference out completely
 (`ReferenceSelection.invariant_cost_tie`), sees only one sector's spectrum
 (`ParticleAction.Transfer.LabelResponseSelection.uniform_tie`), or is minimized at zero throughput
 (`ParticleTransitions.Transfer.TransitionSelection.zero_flux_minimum`). None of them can price one
@@ -47,7 +47,7 @@ range and show every value up to the plane maximum `gap/6` is reached.
 `LabelOrderComparison`), so it fixes `s²` but neither its sign nor a
 conjugation branch. A required signal therefore determines a level set, not a
 point. The gap ordering selects *which pair* transfers most cheaply; the amount
-still needs the gaps, the period and the signal budget as inputs, and the plane
+needs the gaps, the period and the signal budget as inputs, and the plane
 rotations here are an orthonormal three-mode model, not the full wall. No
 measured angle is used anywhere in this file.
 -/

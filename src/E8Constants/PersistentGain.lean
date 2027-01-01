@@ -5,7 +5,7 @@ import E8Constants.SurfaceBudget
 /-!
 # What persists at the scalar interface: maximal gain that pays for its own reflection
 
-Two candidate laws were left open: maximal gain `λ = 128/989`, which exhausts the 23-label
+There are two candidate laws: maximal gain `λ = 128/989`, which exhausts the 23-label
 regulatory ledger, and exact aperture matching, which reflects nothing but leaves slack.
 Ask what persists. Under Closure there is no external reserve, so any reflected load must be
 serviced from the same ledger at some nonnegative charge rate `c` (units of ledger per unit

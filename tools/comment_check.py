@@ -32,6 +32,8 @@ STATUS = [re.compile(p, re.M) for p in (
     r"\bnow (closed|proved|derived|done|settled)\b",
     r"\bgit history\b|\(git: ",
     r"\bTODO\b",
+    r"\b[Pp]reviously (derived|proved|constructed|checked|specified)\b|\b[Ee]arlier versions?\b|\((Moved|moved) from\b",
+    r"\bno longer (an? (input|hypothesis|assumption|premise|separate)|an independent|assumed|supplied|free)\b",
 )]
 
 

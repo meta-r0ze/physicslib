@@ -26,8 +26,7 @@ The `model` premises form the decay work list (`workList`).
 | W propagator | Protocol, C (link) | `MuonDecay.wFactor`: E8 M_W; 3/5 coefficient, truncation and the true-factor enclosure derived (`w_application`) |
 | tau hadronic channel | B (colour) | parton count from E8; strong dressing supplied |
 
-The legacy lepton ledger and the decay adapters built on it were retired (git history); the
-generic machinery stays in ParticleAction-Decay with masses as parameters (`MuonRate`, `MassiveWidth`,
+The generic machinery has the masses as parameters (`MuonRate`, `MassiveWidth`,
 `MassiveDaughterSpectrum`, `ElectronMeasure`, `DecayLaw`, `RateModel`, `SectorStability`).
 -/
 namespace ParticleTransitions.DecayPremises

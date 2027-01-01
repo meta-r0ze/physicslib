@@ -27,7 +27,7 @@ half-turn.
 
 The aperture evaluations are π/14 and π/10. On the omitted chart lepton 12 is a jump
 (`LeptonRoutes.one_leg_chart`), which is not continuous, so `in_cycle_share` does not apply to it.
-π/10 there rests on the named premise whole-jump conductance (ParticleTransfer TODO).
+π/10 there rests on the named premise whole-jump conductance.
 
 The `π` in both roles is one quantity, the measure of Barbier's half-turn of directions
 (`half_turn_measure`): a boundary is that measure times a width (`boundary_is_measure_times_width`),

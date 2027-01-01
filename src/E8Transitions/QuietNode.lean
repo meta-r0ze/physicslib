@@ -20,7 +20,7 @@ Is there something on E8 that uses capacity, and so pulls, but that light does n
 | Uses capacity | One tick for each tick, as each node |
 | Light does not see it | On the premise that light is on the spacetime D₄, and that a meeting acts by the reflection in the root (`SplitRecord`) |
 | Stays, and is slow | It stands still |
-| How much of it there is | **Open** |
+| How much of it there is | Not derived here |
 | Leaves matter alone | Yes, if a meeting does not depend on the local frames (`ParticleAction.ChargeMeeting.quiet_passes`) |
 | Goes with the sky | **No.** `keeps_place`, `no_sky` |
 

@@ -65,7 +65,7 @@ carrier magnitude ratio has scalar witnesses for the same booking; both
 positive reciprocal branches remain. This does not admit those witnesses as
 physical executions.
 
-The reference booking is no longer free. Under confinement to the vector
+The reference booking is not free. Under confinement to the vector
 class, sector exchange, the axis stabilizer and D services, it is the two
 lepton-axis signs in each sector (`VectorChart.least_hop_support`), leaving 2·(6+8)
 services (`VectorChart.residual`). Why physical maintenance has those

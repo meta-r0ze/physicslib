@@ -89,7 +89,7 @@ theorem joint_trace_square (A : Matrix (Fin 2) (Fin 2) ℂ)
   ring
 
 /-- At the stated fundamental trace normalization the packet indices agree
-with the earlier symbolic count, now derived from the actual operators. -/
+with the symbolic count. Here they come from the actual operators. -/
 theorem normalized_indices (A : Matrix (Fin 2) (Fin 2) ℂ) (B : Matrix (Fin 3) (Fin 3) ℂ)
     (hA : (A*A).trace=1/2) (hB : (B*B).trace=1/2) :
     (weakGen A*weakGen A).trace=2 ∧ (colourGen B*colourGen B).trace=2 ∧

@@ -8,7 +8,7 @@ import ParticleAction.PhysicalUnits
 import ParticleAction.Values
 import Mathlib.Tactic
 
-/-! **Experimental/candidate module.** Not part of `certifiedMass`.
+/-! **Scope.** Not part of `certifiedMass`.
 
 # Finite spectral channels for the meson decays
 

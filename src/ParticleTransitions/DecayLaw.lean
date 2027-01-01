@@ -7,8 +7,8 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 /-!
 # The exponential decay law from Paper I's survival law
 
-`TODO` item 3 asks for the decay law from the dynamics, distinguishing exact finite
-updates from a continuum limit. `Rates` proves consequences of a supplied exponential law.
+The decay law from the dynamics, with exact finite
+updates kept apart from the continuum limit. `Rates` proves consequences of a supplied exponential law.
 
 **Exact on the tick lattice.** Paper I prices persistence per cycle: surviving a cycle of net cost
 `c` has probability `exp(−β c)`, and survival factorizes over pillars and cycles

@@ -16,7 +16,7 @@ value `E/(4π²)`). Here it is derived for a massive daughter.
 * `width_from_lebesgue`: so the massive width `MassiveDaughterSpectrum.width` is the Lebesgue
   integral over the daughter's momentum, with the Lorentz-invariant measure `d³p/((2π)³ 2E)`, of
   the flux-weighted pair part `ρ(E) = 1/(2m) · 64 G² ⟨pair⟩` (`pairPart`, equal to `ρ` by
-  `pair_density`) cut at the endpoint. The electron measure is no longer supplied.
+  `pair_density`) cut at the endpoint. The electron measure is not supplied.
 
 Still supplied in the width chain: the flux `1/(2m)` (the definition of a rate). The factorization
 of the three-body measure into daughter measure × pair two-body average is derived

@@ -6,11 +6,11 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 /-!
 # Hermitian link masses: θ̄ = θ, with CP violation still allowed in mixing
 
-This module is the Hermitian-link route to `θ̄` only. It is superseded for `θ̄` by
+This module is the Hermitian-link route to `θ̄` only. The rows read `θ̄` from
 `ThetaBarSelection`, and `E8Action.GenerationParity` shows the generation crossing is never
 Hermitian; `ParticleTransfer.MassMixing` still uses it, and `cp_with_hermitian`
-stands on its own. The vacuum weight `Z`, which used to live here and is the current route's
-machinery, is in `VacuumWeight`.
+stands on its own. The vacuum weight `Z` of the route of
+`ThetaBarSelection` is in `VacuumWeight`.
 
 `RealUpdate` showed that a real update forces `θ ∈ πℤ` but would also force `J = 0`, so the
 complex phases must sit in flavor mixing while the strong-CP combination

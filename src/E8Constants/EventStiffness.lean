@@ -28,7 +28,7 @@ squared-amplitude readout and common repair-length contracts
 
 What remains outside this chain: the repair length `m` as a Paper II input (only its product
 with the toll enters, and the chosen electric calibration fixes it; the squared-amplitude readout
-is now derived, `E8Action.ReadoutRule.born`),
+is derived, `E8Action.ReadoutRule.born`),
 the resource/refresh weights W, and the matching of the lattice couplings to measured ones
 at a stated scale.
 -/

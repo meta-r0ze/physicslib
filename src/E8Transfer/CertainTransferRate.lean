@@ -24,8 +24,8 @@ With a certain vector event this needs `τ ≫ π/4` in hop-time units: one carr
 hop times. With the update's tick `τ₀` small (the root tick is `exp(-iτ₀H)` only to second order,
 `RootTick.root_tick_exp`), a
 carrier event spans many ticks. The library fixes neither the tick nor an event's duration in hop
-units ("Physical refinement/clock … remain open", OVERVIEW). So `t_v` is open, and the statement to
-derive is the duration of one carrier event.
+units. So `t_v` is free here. The duration of one carrier event would
+fix it.
 
 Falsification: a derivation that a carrier event completes within one hop time (`τ ≲ 1`) gives
 `K_f ≳ 1`, which breaks the reduction and the heavy state's persistence on its walls

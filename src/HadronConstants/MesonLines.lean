@@ -699,7 +699,7 @@ theorem kaon0_persists_row (q : HadronAction.KaonExecution.KaonIndex → LightPa
 
 open E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord in
 /-- **`K⁺` as a seven-line composite with its derived binding:** the strange-exchange binding
-`strangeExchangeBinding` is coherent, so the row no longer takes a supplied binding. -/
+`strangeExchangeBinding` is coherent, so the row takes no supplied binding. -/
 theorem kaonPlus_binding_holds_derived
     (q : HadronAction.KaonExecution.KaonIndex → LightParams)
     (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)

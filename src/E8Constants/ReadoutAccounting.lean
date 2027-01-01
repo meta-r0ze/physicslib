@@ -22,15 +22,15 @@ import Mathlib.Tactic
 /-!
 # Raw and effective gauge ledgers
 
-`GaugeTraceNormalization` left an open choice. Under a uniform packet readout the trace
+`GaugeTraceNormalization` leaves a choice. Under a uniform packet readout the trace
 indices are weak `2`, colour `2`, hypercharge `10/3`. If the ledgers `43` and `129 + 5 + 16η`
 are **raw** refresh weights, the indices multiply them and the weak fraction is
 `s_raw = 5547/37777` (`raw_mixing_exact`). If they are **effective**, already index-weighted
 stiffness, the fraction is the manuscript's `1849/8295` (`effective_work_matching`).
-If raw floors and the greatest throughput decide, the raw reading wins (git: `a65eaf06`,
-`GaugePersistenceChoice`), and queue persistence alone does not decide.
+If raw floors and the greatest throughput decide, the raw reading wins,
+and queue persistence alone does not decide.
 
-Preparation alone leaves this choice open.
+Preparation alone does not decide either.
 
 * **The preparation is the selected law.** The framework's Selection Principle
   (`PersistenceMechanics.LawSelection`) keeps the uniform law among candidate preparations of the 16

@@ -15,7 +15,7 @@ The ledger weights remain supplied prices, including the fractional payload pric
 An alternative partition moves the spatial resource to weak. It restores exactly
 the same total resource set with the same minimal combined price. Thus reversible
 restoration, coverage and additive Economy alone do not force weak confinement
-to the clock. A sector-specific capability/requirement law is still needed.
+to the clock. A sector-specific capability/requirement law is needed too.
 -/
 
 noncomputable section

@@ -134,7 +134,7 @@ lemma limit_of_bound (f : ℝ → ℝ) (q C : ℝ) (hC : 0 ≤ C)
     _ < (C+1)*(ε/(C+1)) := by gcongr
     _ = ε := by field_simp
 
-/-- The previously pointwise Yang–Mills estimate is uniform over the compact
+/-- The pointwise Yang–Mills estimate is uniform over the compact
 region. A common C¹,¹ bound is retained; compactness supplies the common constant. -/
 theorem yang_mills_uniform {A : V → V →L[ℝ] Matrix (Fin N) (Fin N) ℂ}
     {DA : V → V →L[ℝ] (V →L[ℝ] Matrix (Fin N) (Fin N) ℂ)} {s : Set V}

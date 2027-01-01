@@ -12,7 +12,7 @@ cannot give E8's mixing `clockRatio`. The lengths `(Q, u, d, L, e) = (2, 1, 1, 1
 **Rule.** A gauge-active carrier needs one repair event per non-abelian factor it is charged under,
 and at least one. A sterile carrier (`ν`, no gauge charge) raises no flag and needs none.
 
-The rule was first found by asking what reproduces the witness. It is now derived from the factor
+The rule is derived from the factor
 structure, without the mixing constraint:
 
 * `weak_acts_on_sign`, `colour_acts_on_axis`: on the carriers `±2eᵢ`, read as the `(4, 2)` of

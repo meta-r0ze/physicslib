@@ -12,8 +12,8 @@ functions, and no delta-function integral is hidden in this definition.
 
 The reduced angular density 1/(32π²) is grounded in `PolarMeasure`
 (`two_body_phase_space`); the energy-shell reduction and three-body factorization are
-`PairShell.shell_integral` and `PairSphere.shell_tensor_normalized`. Deriving the density from a
-substrate state count remains open.
+`PairShell.shell_integral` and `PairSphere.shell_tensor_normalized`. The density is not derived here
+from a substrate state count.
 -/
 noncomputable section
 namespace ParticleTransitions.ContinuumPair
@@ -328,7 +328,7 @@ theorem pair_contraction {Λ : Matrix (Fin 4) (Fin 4) ℝ}
   simp [Fin.sum_univ_four, metric, MuonRate.mdot]
   ring
 
-/-- Both the massive-daughter spectrum and its previously proved width now
+/-- Both the massive-daughter spectrum and its width
 have an actual continuum pair integral behind them. Parent flux and the
 charged-daughter radial measure still retain their supplied normalizations. -/
 theorem massive_density (G m μ E : ℝ) (hμ : 0 ≤ μ) (hm : μ < m)

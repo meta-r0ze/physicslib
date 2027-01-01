@@ -71,7 +71,7 @@ theorem regimes (m : StationaryNecessity.Model) :
   · rw [h t, e]; ring
   · rw [m.reserve_step]; linarith
 
-/-- **A full store loses.** With the top `C` and the gain `g` a store that is full and one that is not yet full have the same next state. -/
+/-- **A full store loses.** With the top `C` and the gain `g` a store that is full and one that is not full have the same next state. -/
 theorem full_store_loses {C g : ℝ} (hg : 0 < g) : ¬Injective fun r : ℝ => min C (r + g) := fun h => by
   have := @h C (C - g) (by simp [hg.le])
   linarith

@@ -7,8 +7,7 @@ import ParticleTransfer.PMNS
 `ParticleTransitions.InclusiveMixing.equal_kinematics`: for unresolved, orthogonal channels with equal
 kinematics, any unitary mixing cancels from the inclusive width. Applied to the on-axis matrix e8p
 prints (`PMNS.matrix`, read out as the PMNS), the inclusive muon width is the unmixed one; only
-unitarity is used, not the angle formulas. (Moved from ParticleAction, which no longer
-imports ParticleTransfer.)
+unitarity is used, not the angle formulas.
 -/
 
 noncomputable section

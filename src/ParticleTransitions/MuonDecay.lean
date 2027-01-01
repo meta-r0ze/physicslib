@@ -16,7 +16,7 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 /-!
 # The muon decay on the Tier Ladder rows
 
-Step 1 of the decay plan (TODO). The width is assembled only from factors the decay
+The width is assembled only from factors the decay
 registry (`DecayPremises`) lists, each with its premises:
 
 * `G_F` from the reference (`DecayPremises.Factor.fermi`), in electron units;

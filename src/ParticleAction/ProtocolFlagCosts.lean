@@ -582,7 +582,7 @@ Per step, `T_e − T_u` grows by `16d(d − d₋)(d − d₊)` with `d∓ = (5 �
 whose every step has its down flag in that window gives `T_e ≤ T_u`: the electron is never
 lighter than up (`window_no_ladder`). The window's ends are exactly the flags of the vacancy
 preparation's steps `k · 6π/5`, `k = 1, …, 4` (`fifth_root_steps`), and the charged selector's
-`½` lies inside it. So no counts on the steps the library has selected so far order the charged
+`½` lies inside it. So no counts on the steps that the library selects order the charged
 labels. A ladder needs at least one step with `d < (5 − √5)/8` or `d > (5 + √5)/8`.
 -/
 

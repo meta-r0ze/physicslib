@@ -6,8 +6,8 @@ import E8Transitions.InSpace
 
 The world is that of `OutForGood`: one state with the bill `ε`, and products with any momentum, each with its own bill `E`. The state goes over to the products with the amplitude `h`, and back. A state is held if the pulse only turns its phase, so if it has one rate for the whole total.
 
-* **Closed**: if the state costs less than the least of the products, **there is a held state** (`closed_held`), for each strength of the coupling. It is the state with a little of the products around it, and its rate is not above `ε`. So the overlap with it never fades (`never_fades`).
-* **Open**: **no state is held at a rate that the products can have** (`open_none`), if the coupling is not zero at one point with this rate. The part among the products would have to be `h/(E − z)`, and its square has no finite sum.
+* **A closed way**: if the state costs less than the least of the products, **there is a held state** (`closed_held`), for each strength of the coupling. It is the state with a little of the products around it, and its rate is not above `ε`. So the overlap with it never fades (`never_fades`).
+* **An open way**: **no state is held at a rate that the products can have** (`open_none`), if the coupling is not zero at one point with this rate. The part among the products would have to be `h/(E − z)`, and its square has no finite sum.
 * `below_none`: and below the products there is none either, if the state costs more than their least by enough. What is enough is one sum over the products, and it goes as the square of the coupling.
 
 **What it says.** It is not the coupling that decides if a record can last, but the room: is there a product with its bill?

@@ -39,7 +39,7 @@ pair, exactly the zero-flux obstruction of
 `ParticleTransitions.Transfer.TransitionSelection.zero_flux_minimum`; and `weight_not_selected` shows the
 price is blind to the sign of the transfer amplitude. A positive `W` must come
 from the persistence contract `GenerationPersistence.persistence_selects_balanced`
-together with a required transfer whose physical source is still open.
+together with a required transfer whose physical source is a premise.
 `policyOf_balanced` shows why: the frame policy is balanced automatically, so
 persistence constrains the pair weights no further than symmetry does.
 `persists_and_minimizes` states what the two obligations give jointly and no

@@ -6,7 +6,7 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 /-!
 # The tau's leptonic widths on the Tier Ladder rows
 
-Step 2 of the decay plan (TODO). The same contact width as the muon (`MuonDecay`), at the
+The same contact width as the muon (`MuonDecay`), at the
 tau row: `Gamma(tau -> l nu nubar) = G_F^2 m_tau^5 f(r_l) / (192 pi^3)` with `r_l = (m_l/m_tau)^2`.
 The two daughter channels share their parent factor (`common_parent_cancels`). The comparison uses
 the loop series through three loops. The central value sets orders four to six to zero; the

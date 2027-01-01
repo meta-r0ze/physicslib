@@ -36,8 +36,8 @@ compactness for one constant on the box (`UniformGaugeAction`), and Riemann-sum 
 (`IntegratedGaugeAction.sampled_limit`).
 
 Hypotheses retained: local `C^{1,1}` regularity (the derivative bound is used only within
-distance two of the box; earlier versions demanded a global bound, which excluded every connection
-whose derivative grows, e.g. polynomial ones); cubic consistency, a theorem for parallel-transport
+distance two of the box, so connections
+whose derivative grows are allowed, e.g. polynomial ones); cubic consistency, a theorem for parallel-transport
 links (`ParallelTransport.transport_consistent`). `GaugeTransport` shows unitarity, locality and
 conservation alone do not imply it. This is a **classical** statement about smooth fields. It
 constructs no quantum measure and says nothing about a mass gap; see SCOPE, Quantum Yang–Mills.

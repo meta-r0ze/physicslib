@@ -64,7 +64,7 @@ theorem phaseI_sector (c : Fin 3) (p : ℝ) (hp : 0<p) (hp1 : p<1/2) :
       _ = Complex.I := by rw [Complex.I_mul_I]; ring
   rw [hi]
 
-/-- The previously imaginary alpha generator now has a specified native phase route. -/
+/-- The imaginary alpha generator, with a native phase route. -/
 def alpha1 (c : Fin 3) (p : ℝ) := phaseI c p * (CarrierWeyl.lookup c 4).permMatrix ℂ
 
 theorem alpha1_intertwining (c : Fin 3) (p : ℝ) (hp : 0<p) (hp1 : p<1/2) :

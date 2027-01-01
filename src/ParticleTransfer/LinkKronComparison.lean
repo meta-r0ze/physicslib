@@ -21,9 +21,9 @@ generations that contain it (`E8Constants.ExchangeAxis.one_pair_through`).
 * `symmetric_point`: at unit legs the Gram link and the reduced Laplacian are affinely related,
   `1 + J = 4 − 2 L`.
 
-The eigenvector-link picture of mixing (`BreakingLink`, `MixingMatrix`, `LinkHierarchy`) was retired
-and removed: it fixes one mixing entry at `|U|² = 1/4` for every breaking and cannot carry a
-charged-lepton hierarchy (git history).
+An eigenvector link is no picture of mixing:
+it fixes one mixing entry at `|U|² = 1/4` for every breaking and cannot carry a
+charged-lepton hierarchy.
 -/
 
 noncomputable section

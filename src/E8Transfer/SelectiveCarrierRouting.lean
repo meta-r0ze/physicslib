@@ -294,7 +294,7 @@ lemma singleSource_readout {a b : Type*} [Fintype a] [Fintype b]
   simp [ha x y _ _ hn]
 
 /-- Using extra even amplitudes does not avoid the obstruction: every ambient
-realization with this all-state readout still needs more than one spatial source. -/
+realization with this all-state readout needs more than one spatial source. -/
 theorem no_single_source_realization (c : Fin 3) (j : Fin 3) (t : ℝ)
     (hs : Real.sin t ≠ 0) (hc : Real.cos t ≠ 0)
     (A : Matrix (Fin 5 × Carrier c) (Fin 5 × Carrier c) ℂ) (f : Fin 5 → Fin 5)

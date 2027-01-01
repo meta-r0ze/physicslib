@@ -17,7 +17,7 @@ and its actual phase-space threshold. The expressions are definitions, not
 claims that the singular boundary integrals converge. `vertexDenominator_pos`
 proves interior non-singularity, and `electron_half_log` extracts the electron
 logarithm exactly. Cancellation of ALL regulator-dependent terms, existence
-of the inclusive limit and identification with F1 remain open. In particular
+of the inclusive limit and identification with F1 are not proved here. In particular
 one must not insert a compensating log by definition to claim cancellation.
 -/
 noncomputable section
@@ -64,7 +64,7 @@ def vertexKernel (y lam u v : ℝ) (a : Fin 4) : Spin :=
 /-- Regulated electron self-energy used by the tool. -/
 def electronSelfEnergy (lam : ℝ) : ℝ := Real.log (lam^2) + 1/2
 
-/-- Virtual relative correction in units alpha/(2 pi). Integrability is still open. -/
+/-- Virtual relative correction in units alpha/(2 pi). Integrability is not proved here. -/
 def virtualRate (y lam : ℝ) : ℝ :=
   ((∫ u in (0:ℝ)..1, ∫ v in (0:ℝ)..(1-u), treeTrace y (vertexKernel y lam u v)) -
     2*treeTrace y current) / treeTrace y current +

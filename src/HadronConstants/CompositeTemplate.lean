@@ -178,7 +178,7 @@ theorem pion_charged_returns :
   ring
 
 open ParticleConstants.BoundaryCredits in
-/-- **The nucleon Toll legs are configuration wires** (candidate reading, HadronConstants TODO §1).
+/-- **The nucleon Toll legs are configuration wires** (a reading, and a premise).
 The data-selected legs (`CompositeMassPulls`: proton 5, neutron 3) are the substrate's split
 σ = 3 position wires + χ boundary wires (`BoundaryCredits.coordinate_split_counts`,
 `RowTemplate.boundary_wires_are_time`): the neutral nucleon's binding uses the position wires,
@@ -186,7 +186,7 @@ the charged one also the boundary wires. Why charge adds them, from cited readin
 whole carries net compensating boundary flux (HadronAction `ElectricReader.shell_reading`), and
 a boundary-coupled protocol routes all its flux through the χ = 2 boundary
 (`BoundaryHolonomyOwnsPath`, PM-5); a neutral whole has no such flux. The Margin divisor
-(1 neutral, χ charged) is not derived here (HadronConstants TODO §1). -/
+(1 neutral, χ charged) is not derived here. -/
 theorem nucleon_binding_legs :
     (proposed Composite.proton).tollLegs = ((positionWires.card + boundaryWires.card : ℕ) : ℤ) ∧
       (proposed Composite.neutron).tollLegs = ((positionWires.card : ℕ) : ℤ) := by

@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 **By number** the two waves of light have two rates in this step at short waves in a generic direction. The part is `7 · 10⁻⁵` at a momentum of `1.26`, and it goes with the eighth power of the momentum or so. On the silent triangles alone the rates are one (`E8Transitions.NoTwist.two_waves`).
 
-**Limits.** Weak waves. For colour with a triangle read once the fluxes are not weak, and a line costs `4.7` for a link (`ColourLine`). So `price` is for light and for colour with a larger bill. (Codex, with the count of the triangles added.)
+**Limits.** Weak waves. For colour with a triangle read once the fluxes are not weak, and a line costs `4.7` for a link (`ColourLine`). So `price` is for light and for colour with a larger bill.
 -/
 
 noncomputable section

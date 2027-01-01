@@ -18,7 +18,7 @@ rays fixes all ParticleAction keys instead (TrialityWalk.reference_ray_fixes_gen
 balanced_rows_of_reference_pair additionally takes a phased column relation
 to the supplied matrix rows. On the omitted chart the exchanged rows are mu and tau
 (`LeptonRoutes.reference_exchange_mu_tau`). The per-tick neutrino link and zero-advance
-reference select the lightest neutral, ν₁ (ParticleConstants TODO, Neutrino rows).
+reference select the lightest neutral, ν₁.
 ParticleAction.Transfer.ExchangeConventions.reference_transport gives the exact key pair.
 The canonical all-time single-frequency theorem is E8Constants.OnShell.
 

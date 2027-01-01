@@ -17,7 +17,7 @@ with `H` Hermitian, continuous in `tau`.
   (`ReferenceAxis.bl_unique`, counted separately).
 * `transport_form`: so every Hermitian generator on the pair is `LinkMass.thetaY`'s form
   `(g/2) W·sigma + (g'/2) Y B`, for any nonzero normalizations. The form is not put in by hand; the
-  normalizations `g/2`, `g'/2` are the stiffness per unit charge (E8Constants TODO).
+  normalizations `g/2`, `g'/2` are the stiffness per unit charge.
 
 Reading: the two members of the pair keep independent phases (each is its own record).
 -/

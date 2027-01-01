@@ -25,7 +25,7 @@ theorem grid_reachable (a b : Grid) :
   simp [Fin.cast_val_eq_self]
 
 /-- Maximin supplies the selected grid law without assuming a direction
-symmetry. It still needs every address to be an equally exposed claim. -/
+symmetry. It needs every address to be an equally exposed claim. -/
 theorem grid_exclusion_of_maximin (μ : Mass) (h : E8Substrate.PersistenceMaximin.Maximin μ)
     (x : Grid) : excluded μ x = 171/172 := by
   rw [(E8Substrate.PersistenceMaximin.maximin_iff_selected μ).mp h]

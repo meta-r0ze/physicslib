@@ -17,7 +17,7 @@ winding sectors are nonnegative. The vacuum weight is `Z(θ) = Σₙ wₙ e^{in�
 
 So the persistent vacuum is `θ = 0`. `VacuumModulus` strengthens this to the modulus cost,
 `PersistenceClosures` reads it as a closure, `WindingWeights` and `SubstrateCharge` supply the
-weights, and `ThetaBarSelection` shifts it to `θ̄`. `HermitianMass` holds the separate, superseded
+weights, and `ThetaBarSelection` shifts it to `θ̄`. `HermitianMass` holds the separate
 Hermitian-link route to `θ̄`.
 -/
 

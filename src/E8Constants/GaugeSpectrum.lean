@@ -46,7 +46,7 @@ def zMassSquared (a me : ℝ) : ℝ :=
   (weakSquared a+hyperchargeSquared a) * (vev a me)^2 / 4
 
 /-- The phase-flat eigenmode exists for arbitrary couplings. The workload
-ratio still needs a separate substrate-to-response matching argument. -/
+ratio needs a separate substrate-to-response matching argument. -/
 theorem mass_split (a me : ℝ) :
     wMassSquared a me = (1-clockRatio)*zMassSquared a me := by
   unfold wMassSquared zMassSquared weakSquared hyperchargeSquared

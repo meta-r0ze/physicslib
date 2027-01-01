@@ -2,7 +2,7 @@ import E8Constants.CarrierRepresentation
 import E8Action.GenerationLabel
 
 /-!
-**Status (2026-11).** The axis-`0` test here is `LeptonAxisRestriction`'s channel-type rule, which
+**Scope.** The axis-`0` test here is `LeptonAxisRestriction`'s channel-type rule, which
 belongs to the protocol register (the 16-carrier packet). Applying it to generation-carrier
 displacements on the wire assumes the wire carriers' axis `0` is the protocols' lepton axis; the wire's
 axes are its spinor components and protocol identity is a separate register

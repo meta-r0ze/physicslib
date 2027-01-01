@@ -477,7 +477,7 @@ A row's mass is the row times the electron unit, and the vacuum value is a fixed
 same unit (`ElectroweakE8.vev = vevRatio * me`), so a row's mass is proportional to `v`. Its coupling
 modifier `kappa = (v/m) dm/dv` (`E8Constants.LinkGapLaw.kappa`) is then exactly `1` for every row
 (`row_kappa`). The wall-gap laws of `LinkGapLaw` (`kappa_cost`, `kappa_amp`) belong to the wall/wire
-mechanism, which no longer sets masses (the wire carries only mixing). -/
+mechanism, which sets no masses (the wire carries only mixing). -/
 
 /-- **Every row has `kappa = 1`**: mass `(r/R) v` with `r` the row and `R = vevRatio`. -/
 theorem row_kappa (r R v : ℝ) (hr : r ≠ 0) (hR : R ≠ 0) (hv : v ≠ 0) :
