@@ -19,7 +19,6 @@ import ParticleAction.DoubletSign
 import ParticleAction.ProtocolReadout
 import ParticleAction.CarrierSpecies
 import ParticleAction.SubstrateFinalStates
-import ParticleAction.ChannelParticleLedger
 import ParticleAction.TierLedger
 import ParticleAction.CarrierAmplitude
 import ParticleAction.ProtocolDynamics

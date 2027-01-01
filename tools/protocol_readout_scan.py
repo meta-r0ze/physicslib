@@ -81,7 +81,7 @@ for same, (iu, id_) in [("same root", (0, 0)), ("different roots", (0, 1))]:
 
 print("Static vector leg (g = 2), matching the uniform-offset determinant:")
 for label, s, offset in (("e", 0.087, 0.038), ("d", 0.26, 0.14), ("u", 1.14, 0.0024)):
-    # Use the frozen inputs shared with first_row_readout.py.
+    # Frozen inputs.
     epsilon = offset * (3 - 3 * offset + offset**2)
     uniform = M(-1 + offset, s, k)
     local = M(-1, s, k)
