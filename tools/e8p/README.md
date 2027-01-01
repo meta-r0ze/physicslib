@@ -159,7 +159,7 @@ names), `Experimental` (measured references), `Format` (text/JSON/LaTeX).
 |---|---|---|
 | `E8Substrate/` | `ExperimentalComparison` (α⁻¹ against CODATA/Parker/Morel/Fan) | `src/E8Substrate` |
 | `E8Constants/` | `WeakMassPulls`, `ReadoutPulls`, `ScalarAccounting`, `HyperScope` | `src/E8Constants` |
-| `ParticleAction/` | `LeptonMassPulls`, `NeutrinoInputs` | `src/ParticleAction` |
+| `ParticleAction/` | `LeptonMassPulls`, `TierLadderPredictions` | `src/ParticleAction` |
 | `ParticleTransfer/` | `FlavorPulls`, `ExperimentalPulls` (values only from `ParticleTransfer.Values`); `CandidateTests` (candidate formulas against data, not reported values) | `src/ParticleTransfer` |
 | `HadronSubstrate/` | `CompositeMassPulls` | `src/HadronSubstrate` |
 | `PMAtoms/` | `Certified` (`--masses`), `Periodic` (`--periodic-table`), `Shells` (`--shells`), `Nuclear` (`--nuclear`) | `src/PMAtoms`, `src/PMAtoms/Values.lean` |
