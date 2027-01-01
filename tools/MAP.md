@@ -2,7 +2,7 @@ This file contains a list of tasks to help keep physicslib persisting. These are
 
 Review the possible tasks in this file and any prior commits that have that task, prioritize them and do zero or one of them for a maximum reasonable amount of time (say 3 hours).
 
-When a task is done and something changes the commit message for that task should include detailed notes for future runs to utilize as input and use --author="PhysicsLib ATP <kate@meyerhome.net>" to prior runs can be easily seen.  Commit messages should use the task name to make searching for prior runs easy too.
+When a task is done and something changes the commit message for that task should include detailed notes for future runs to utilize as input and use --author="PhysicsLib DarkFactory <kate@meyerhome.net>" to prior runs can be easily seen.  Commit messages should use the task name to make searching for prior runs easy too.
 
 Like a biological systems a task can be skipped over during runs based on the change in warnings that are seen over time. This might be an exponential style back off, but it could do something else depending on the situation.  
 
