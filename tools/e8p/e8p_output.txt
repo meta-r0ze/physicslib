@@ -546,6 +546,30 @@ ParticleTransfer
     exp  = 0.973670000000 ± 0.000320000000  (pdg_2024)
     diff = -0.000115000000
     σ    = -0.36
+  vtd  —  |Vtd| = |s₁₂s₂₃ − c₁₂c₂₃s₁₃e^{iδ}|
+    value   = [0.008577000000000000, 0.008580000000000000] dimensionless
+    basis   = Quark transfer bookings, removal corner
+    Lean    = √(Complex.normSq (ParticleTransfer.CKM.ckm ParticleTransfer.CKM.c12 ParticleTransfer.CKM.s12 ParticleTransfer.CKM.c23 ParticleTransfer.CKM.s23 ParticleTransfer.CKM.c13 ParticleTransfer.CKM.s13 ParticleTransfer.QuarkPaths.phase 2 0))
+    theorem = ParticleTransfer.Values.vtd_bounds
+    exp  = 0.008600000000 ± 0.000200000000  (pdg_2024)
+    diff = -0.000021500000
+    σ    = -0.11
+  vts  —  |Vts| = |c₁₂s₂₃ + s₁₂c₂₃s₁₃e^{iδ}|
+    value   = [0.040560000000000000, 0.040580000000000000] dimensionless
+    basis   = Quark transfer bookings, removal corner
+    Lean    = √(Complex.normSq (ParticleTransfer.CKM.ckm ParticleTransfer.CKM.c12 ParticleTransfer.CKM.s12 ParticleTransfer.CKM.c23 ParticleTransfer.CKM.s23 ParticleTransfer.CKM.c13 ParticleTransfer.CKM.s13 ParticleTransfer.QuarkPaths.phase 2 1))
+    theorem = ParticleTransfer.Values.vts_bounds
+    exp  = 0.041500000000 ± 0.000900000000  (pdg_2024)
+    diff = -0.000930000000
+    σ    = -1.04
+  sin2_beta  —  sin 2β = 2η̄(1−ρ̄)/((1−ρ̄)²+η̄²)
+    value   = [0.701900000000000000, 0.702300000000000000] dimensionless
+    basis   = Quark transfer bookings, removal corner
+    Lean    = 2 * ParticleTransfer.TriangleAngles.re * ParticleTransfer.TriangleAngles.im / (ParticleTransfer.TriangleAngles.re ^ 2 + ParticleTransfer.TriangleAngles.im ^ 2)
+    theorem = ParticleTransfer.Values.sin2Beta_bounds
+    exp  = 0.709000000000 ± 0.011000000000  (pdg_2024)
+    diff = -0.006900000000
+    σ    = -0.63
 
 HadronConstants
   proton_ratio  —  mₚ/mₑ = Δ²−πD−1/D+5T−Margin/2−α(D+1/D)
@@ -616,16 +640,16 @@ HadronTransitions
     exp  = 3.640000000000 ± 0.012000000000  (pdg_2024)
     diff = -0.011900000000
     σ    = -1.00
-  g_a_nucleon  —  gA = 4x₀⟨Σz⟩(1 + cloud correction)
-    value   = [1.284200000000000000, 1.284400000000000000] dimensionless
-    basis   = uses supplied calculations · PionCloud first order, proposed Δ gap 9/2 lines (pair-flip premise)
-    inputs  = mₑ=0.51099895069 MeV (CODATA 2022, SIUnits) · Σz=0.826 (confined_carrier.py), JNN,ND,DD=(613.2,331.2,184.7) MeV² (carrier_pion_cloud.py)
-    Lean    = 4 * HadronTransitions.PionCloud.x0 * HadronTransitions.PionCloud.sigmaZ * (1 + 8 / (3 * HadronTransitions.PionCloud.fpiMeV ^ 2) / HadronTransitions.PionCloud.x0 * HadronTransitions.PionCloud.bracket)
+  g_a_nucleon  —  gA = 4x₀⟨Σz⟩ × cloud part
+    value   = [1.297900000000000000, 1.298000000000000000] dimensionless
+    basis   = uses supplied calculations · PionCloud whole cloud, proposed Δ gap 9/2 lines (pair-flip premise)
+    inputs  = mₑ=0.51099895069 MeV (CODATA 2022, SIUnits) · Σz=0.826 (confined_carrier.py), cloud=0.9428 (nucleon_cloud_exact.py)
+    Lean    = 4 * HadronTransitions.PionCloud.x0 * HadronTransitions.PionCloud.sigmaZ * HadronTransitions.PionCloud.cloudKeeps
     theorem = HadronTransitions.PionCloud.gA_bounds
-    note    = cloud calculation uses the proposed Δ gap of 9/2 lines (SpinFlip, pair-flip pricing premise); cloud integrals supplied from tools/carrier_pion_cloud.py; first order (PionCloud)
+    note    = cloud calculation uses the proposed Δ gap of 9/2 lines (SpinFlip, pair-flip pricing premise); the whole cloud, supplied from tools/nucleon_cloud_exact.py (PionCloud)
     exp  = 1.275400000000 ± 0.001300000000  (pdg_2024)
-    diff = 0.008900000000
-    σ    = +6.84
+    diff = 0.022550000000
+    σ    = +17.34
   neutron_spectral_fraction  —  open β-mode weight / total weight
     value   = [0.450000000000000000, 1.000000000000000000] 1
     basis   = derived given finite channel choice · MesonFiniteChannels / NeutronPrediction
@@ -691,6 +715,38 @@ PMCosmology
     exp  = 5.360000000000 ± 0.050000000000  (planck2018)
     diff = -0.193333333334
     σ    = -3.87
+  hubble_age  —  t·a'/a for a ∝ t
+    value   = [1.000000000000000000, 1.000000000000000000] dimensionless  (exact 1)
+    basis   = The length of the growth law is the distance of an observer
+    Lean    = 1 * deriv (PMCosmology.Quadratic.len 0 0 1) 1 / PMCosmology.Quadratic.len 0 0 1 1
+    theorem = PMCosmology.Observer.hubbleAge_eq
+    note    = growth of a length from one place at one time, with no load; a load makes it less, down to 2/3 (OneLaw.age_between; e8p --growth prints the curve); read as H0 t0 on premises that are not derived (SCOPE.md#cosmology); not scored
+    comparison = H0 t0. First: H0 = 73.04(1.04) km/s/Mpc (arXiv:2112.04510) times 13.81 ± 0.25 ± 0.23 Gyr from globular clusters (arXiv:2603.04872), errors in quadrature. Second: H0 = 67.36(54) times 13.797(23) Gyr (arXiv:1807.06209, Table 2, TT,TE,EE+lowE+lensing), both inferred with flat LCDM, relative errors added; 1 km/s/Mpc = 1/977.792 Gyr
+    exp[1]  = 1.032000000000 ± 0.029000000000  (riess_2022_h0_valcin_2026_cluster_age)
+    diff[1] = -0.032000000000
+    σ[1]    = -1.11
+    exp[2]  = 0.950500000000 ± 0.009200000000  (planck_2018_lcdm)
+    diff[2] = 0.049500000000
+    σ[2]    = +5.38
+  deceleration_q0  —  −a·a''/a'² for a ∝ t
+    value   = [0.000000000000000000, 0.000000000000000000] dimensionless  (exact 0)
+    basis   = The length of the growth law is the distance of an observer
+    Lean    = -(PMCosmology.Quadratic.len 0 0 1 1 * deriv (deriv (PMCosmology.Quadratic.len 0 0 1)) 1) / deriv (PMCosmology.Quadratic.len 0 0 1) 1 ^ 2
+    theorem = PMCosmology.Observer.deceleration_eq
+    note    = same premises, and also that light and the record have one law of long waves, which gives the clock and the brightness (Brightness.reads_zero); not scored. The value depends on the data and on the model that is fitted
+    comparison = q0. First: supernovae at 0.15 < z < 0.8 with H0 free (arXiv:2112.04510). The others are from arXiv:2607.07348, with dark energy that may change (CPL): DESI DR2 + Planck +0.10 (+0.21, -0.23); SDSS + Planck -0.22 (+0.20, -0.21); DESI DR2 + Planck + Pantheon+ -0.37(6). The larger side of the error is used. With a constant dark energy the same paper has -0.55(1) for DESI DR2 + Planck. The rows share data and are not independent
+    exp[1]  = -0.510000000000 ± 0.024000000000  (riess_2022)
+    diff[1] = 0.510000000000
+    σ[1]    = +21.25
+    exp[2]  = 0.100000000000 ± 0.230000000000  (desi_dr2_planck_cpl_2026)
+    diff[2] = -0.100000000000
+    σ[2]    = -0.44
+    exp[3]  = -0.220000000000 ± 0.210000000000  (sdss_planck_cpl_2026)
+    diff[3] = 0.220000000000
+    σ[3]    = +1.04
+    exp[4]  = -0.370000000000 ± 0.060000000000  (desi_dr2_planck_pantheon_cpl_2026)
+    diff[4] = 0.370000000000
+    σ[4]    = +6.16
 
 
 === Counts and normalized quantities ===
@@ -777,7 +833,7 @@ HadronTransitions
     decay   = inverse two-photon partial width; pi0 -> gamma gamma; leading anomaly formula; supplied triangle-loop normalization; no Dalitz or other channels in this width
     note    = gamma-gamma partial channel, not total pi0 lifetime; no Dalitz width; reference is the total-lifetime average divided by BR(gamma gamma)
 
-PMAtoms
+AtomSubstrate
   shell_capacity_n4  —  2 × 4²
     value   = [32.000000000000000000, 32.000000000000000000] states  (exact 32)
     basis   = derived
@@ -999,16 +1055,16 @@ HadronTransitions
     diff = -1.135000000000
     σ    = -3.79
   neutron_lifetime_predicted_s  —  τₙ = 2π³ tₑ/[GF(1)² × neutron normalization × axial factor × Iβ]
-    value   = [867.900000000000000000, 868.300000000000000000] s
-    basis   = uses supplied calculations · PionCloud first order, proposed Δ gap 9/2 lines (pair-flip premise)
-    inputs  = mₑ=0.51099895069 MeV (CODATA 2022, SIUnits) · ℏc=197.3269804593024659 MeV fm (SIUnits) · c=299792458 m/s (SI) · p (5,2), n (3,1) Toll legs and Margin divisor (CompositeTemplate.proposed, selected against data) · Σz=0.826 (confined_carrier.py), JNN,ND,DD=(613.2,331.2,184.7) MeV² (carrier_pion_cloud.py) · ΔRV=0.02467 (1807.10197), Iβ=1.717128983844162 (neutron_rc_certificate.py)
+    value   = [852.700000000000000000, 853.100000000000000000] s
+    basis   = uses supplied calculations · PionCloud whole cloud, proposed Δ gap 9/2 lines (pair-flip premise)
+    inputs  = mₑ=0.51099895069 MeV (CODATA 2022, SIUnits) · ℏc=197.3269804593024659 MeV fm (SIUnits) · c=299792458 m/s (SI) · p (5,2), n (3,1) Toll legs and Margin divisor (CompositeTemplate.proposed, selected against data) · Σz=0.826 (confined_carrier.py), cloud=0.9428 (nucleon_cloud_exact.py) · ΔRV=0.02467 (1807.10197), Iβ=1.717128983844162 (neutron_rc_certificate.py)
     Lean    = 2 * (ParticleAction.PhysicalUnits.electronTime * Real.pi ^ 3) / (Values.fermi 1 ^ 2 * (HadronTransitions.NeutronContinuum.neutronNorm * HadronTransitions.NeutronContinuum.axialFactor * HadronTransitions.NeutronContinuum.neutronRadiativeIntegral))
     theorem = HadronTransitions.NeutronContinuum.neutronLifetimeContinuumCompleteSeconds_bounds
-    decay   = inclusive beta-channel lifetime approximation; n -> p e nubar [gamma]; continuum; full Fermi factor and electron outer radiative correction; axial EM matching and recoil omitted; dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 1.2843 from the carrier and its pion cloud (PionCloud); full Fermi factor and electron outer radiative correction included via the interval-certified supplied integral tools/neutron_rc_certificate.py
-    note    = Continuum β decay. Iβ includes the Fermi factor and outer radiative correction. The axial calculation is first order.
+    decay   = inclusive beta-channel lifetime approximation; n -> p e nubar [gamma]; continuum; full Fermi factor and electron outer radiative correction; axial EM matching and recoil omitted; dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 1.2979 from the carrier and its pion cloud (PionCloud); full Fermi factor and electron outer radiative correction included via the interval-certified supplied integral tools/neutron_rc_certificate.py
+    note    = Continuum β decay. Iβ includes the Fermi factor and outer radiative correction. The axial calculation has the whole pion cloud.
     exp  = 878.400000000000 ± 0.500000000000  (pdg_2024)
-    diff = -10.300000000000
-    σ    = -20.60
+    diff = -25.500000000000
+    σ    = -51.00
   pion_lifetime_predicted_s  —  τπμ = τbase/[q²|Vud|²(1+δπ)]
     value   = [0.000000026159200000, 0.000000026160200000] s
     basis   = uses supplied calculations · ChargedCurrentRate, SCOPE.md#outside-comparisons
@@ -1247,6 +1303,12 @@ ParticleTransfer
       note: undressed; compare vud_dressed
   ✓ vud_dressed: model [0.973540000000000000, 0.973570000000000000] dimensionless
       exp 0.973670000000 ± 0.000320000000 (pdg_2024); diff -0.000115000000; σ -0.36
+  · vtd: model [0.008577000000000000, 0.008580000000000000] dimensionless
+      exp 0.008600000000 ± 0.000200000000 (pdg_2024); diff -0.000021500000; σ -0.11
+  · vts: model [0.040560000000000000, 0.040580000000000000] dimensionless
+      exp 0.041500000000 ± 0.000900000000 (pdg_2024); diff -0.000930000000; σ -1.04
+  · sin2_beta: model [0.701900000000000000, 0.702300000000000000] dimensionless
+      exp 0.709000000000 ± 0.011000000000 (pdg_2024); diff -0.006900000000; σ -0.63
 
 HadronConstants
   ✓ proton_ratio: model [1836.152673444000000000, 1836.152673445000000000] dimensionless
@@ -1314,19 +1376,19 @@ HadronTransitions
       decay: total lifetime; tau -> all; B_e from the inclusive hadronic width; E8 muon lifetime and tau/muon electronic-width ratio; undressed or uniformly dressed first-row CKM reading
       note: Total lifetime using dressed CKM weights.
       comparison: PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings
-  ! g_a_nucleon: model [1.284200000000000000, 1.284400000000000000] dimensionless
-      exp 1.275400000000 ± 0.001300000000 (pdg_2024); diff 0.008900000000; σ +6.84
-      note: cloud calculation uses the proposed Δ gap of 9/2 lines (SpinFlip, pair-flip pricing premise); cloud integrals supplied from tools/carrier_pion_cloud.py; first order (PionCloud)
+  ! g_a_nucleon: model [1.297900000000000000, 1.298000000000000000] dimensionless
+      exp 1.275400000000 ± 0.001300000000 (pdg_2024); diff 0.022550000000; σ +17.34
+      note: cloud calculation uses the proposed Δ gap of 9/2 lines (SpinFlip, pair-flip pricing premise); the whole cloud, supplied from tools/nucleon_cloud_exact.py (PionCloud)
   ✓ f_pi_mev: model [130.270000000000000000, 130.280000000000000000] MeV
       exp 130.200000000000 ± 0.800000000000 (flag_2024); diff 0.075000000000; σ +0.09
       note: EmissionSpace counts the cone and surviving exits.
   ! f_k_mev: model [154.560000000000000000, 154.570000000000000000] MeV
       exp 155.700000000000 ± 0.300000000000 (flag_2024); diff -1.135000000000; σ -3.79
       note: The assigned count removes ν² modes from the cone (EmissionSpace).
-  ! neutron_lifetime_predicted_s: model [867.900000000000000000, 868.300000000000000000] s
-      exp 878.400000000000 ± 0.500000000000 (pdg_2024); diff -10.300000000000; σ -20.60
-      decay: inclusive beta-channel lifetime approximation; n -> p e nubar [gamma]; continuum; full Fermi factor and electron outer radiative correction; axial EM matching and recoil omitted; dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 1.2843 from the carrier and its pion cloud (PionCloud); full Fermi factor and electron outer radiative correction included via the interval-certified supplied integral tools/neutron_rc_certificate.py
-      note: Continuum β decay. Iβ includes the Fermi factor and outer radiative correction. The axial calculation is first order.
+  ! neutron_lifetime_predicted_s: model [852.700000000000000000, 853.100000000000000000] s
+      exp 878.400000000000 ± 0.500000000000 (pdg_2024); diff -25.500000000000; σ -51.00
+      decay: inclusive beta-channel lifetime approximation; n -> p e nubar [gamma]; continuum; full Fermi factor and electron outer radiative correction; axial EM matching and recoil omitted; dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 1.2979 from the carrier and its pion cloud (PionCloud); full Fermi factor and electron outer radiative correction included via the interval-certified supplied integral tools/neutron_rc_certificate.py
+      note: Continuum β decay. Iβ includes the Fermi factor and outer radiative correction. The axial calculation has the whole pion cloud.
   ! pion_lifetime_predicted_s: model [0.000000026159200000, 0.000000026160200000] s
       exp 2.603620e-8 ± 5.001000e-12 (pdg_2024_pi_mu2_inclusive_partial); diff 1.234975e-10; σ +24.69
       decay: inverse muonic partial width; pi+ -> mu+ nu [gamma] comparison; two-body tree times the full radiative correction (supplied delta_pi = 0.0176); E8 G_F; dressed CKM q^2|V_ud|^2 (q^2 = 515/516); each factor counted once
@@ -1375,10 +1437,34 @@ PMCosmology
   · dark_raw: model [5.166666666666666666, 5.166666666666666667] dimensionless
       exp 5.360000000000 ± 0.050000000000 (planck2018); diff -0.193333333334; σ -3.87
       note: raw ratio before correction; not scored, compare omega_ratio
+  · hubble_age: model [1.000000000000000000, 1.000000000000000000] dimensionless
+      exp 1.032000000000 ± 0.029000000000 (riess_2022_h0_valcin_2026_cluster_age); diff -0.032000000000; σ -1.11
+      note: growth of a length from one place at one time, with no load; a load makes it less, down to 2/3 (OneLaw.age_between; e8p --growth prints the curve); read as H0 t0 on premises that are not derived (SCOPE.md#cosmology); not scored
+      comparison: H0 t0. First: H0 = 73.04(1.04) km/s/Mpc (arXiv:2112.04510) times 13.81 ± 0.25 ± 0.23 Gyr from globular clusters (arXiv:2603.04872), errors in quadrature. Second: H0 = 67.36(54) times 13.797(23) Gyr (arXiv:1807.06209, Table 2, TT,TE,EE+lowE+lensing), both inferred with flat LCDM, relative errors added; 1 km/s/Mpc = 1/977.792 Gyr
+  · hubble_age: model [1.000000000000000000, 1.000000000000000000] dimensionless
+      exp 0.950500000000 ± 0.009200000000 (planck_2018_lcdm); diff 0.049500000000; σ +5.38
+      note: growth of a length from one place at one time, with no load; a load makes it less, down to 2/3 (OneLaw.age_between; e8p --growth prints the curve); read as H0 t0 on premises that are not derived (SCOPE.md#cosmology); not scored
+      comparison: H0 t0. First: H0 = 73.04(1.04) km/s/Mpc (arXiv:2112.04510) times 13.81 ± 0.25 ± 0.23 Gyr from globular clusters (arXiv:2603.04872), errors in quadrature. Second: H0 = 67.36(54) times 13.797(23) Gyr (arXiv:1807.06209, Table 2, TT,TE,EE+lowE+lensing), both inferred with flat LCDM, relative errors added; 1 km/s/Mpc = 1/977.792 Gyr
+  · deceleration_q0: model [0.000000000000000000, 0.000000000000000000] dimensionless
+      exp -0.510000000000 ± 0.024000000000 (riess_2022); diff 0.510000000000; σ +21.25
+      note: same premises, and also that light and the record have one law of long waves, which gives the clock and the brightness (Brightness.reads_zero); not scored. The value depends on the data and on the model that is fitted
+      comparison: q0. First: supernovae at 0.15 < z < 0.8 with H0 free (arXiv:2112.04510). The others are from arXiv:2607.07348, with dark energy that may change (CPL): DESI DR2 + Planck +0.10 (+0.21, -0.23); SDSS + Planck -0.22 (+0.20, -0.21); DESI DR2 + Planck + Pantheon+ -0.37(6). The larger side of the error is used. With a constant dark energy the same paper has -0.55(1) for DESI DR2 + Planck. The rows share data and are not independent
+  · deceleration_q0: model [0.000000000000000000, 0.000000000000000000] dimensionless
+      exp 0.100000000000 ± 0.230000000000 (desi_dr2_planck_cpl_2026); diff -0.100000000000; σ -0.44
+      note: same premises, and also that light and the record have one law of long waves, which gives the clock and the brightness (Brightness.reads_zero); not scored. The value depends on the data and on the model that is fitted
+      comparison: q0. First: supernovae at 0.15 < z < 0.8 with H0 free (arXiv:2112.04510). The others are from arXiv:2607.07348, with dark energy that may change (CPL): DESI DR2 + Planck +0.10 (+0.21, -0.23); SDSS + Planck -0.22 (+0.20, -0.21); DESI DR2 + Planck + Pantheon+ -0.37(6). The larger side of the error is used. With a constant dark energy the same paper has -0.55(1) for DESI DR2 + Planck. The rows share data and are not independent
+  · deceleration_q0: model [0.000000000000000000, 0.000000000000000000] dimensionless
+      exp -0.220000000000 ± 0.210000000000 (sdss_planck_cpl_2026); diff 0.220000000000; σ +1.04
+      note: same premises, and also that light and the record have one law of long waves, which gives the clock and the brightness (Brightness.reads_zero); not scored. The value depends on the data and on the model that is fitted
+      comparison: q0. First: supernovae at 0.15 < z < 0.8 with H0 free (arXiv:2112.04510). The others are from arXiv:2607.07348, with dark energy that may change (CPL): DESI DR2 + Planck +0.10 (+0.21, -0.23); SDSS + Planck -0.22 (+0.20, -0.21); DESI DR2 + Planck + Pantheon+ -0.37(6). The larger side of the error is used. With a constant dark energy the same paper has -0.55(1) for DESI DR2 + Planck. The rows share data and are not independent
+  · deceleration_q0: model [0.000000000000000000, 0.000000000000000000] dimensionless
+      exp -0.370000000000 ± 0.060000000000 (desi_dr2_planck_pantheon_cpl_2026); diff 0.370000000000; σ +6.16
+      note: same premises, and also that light and the record have one law of long waves, which gives the clock and the brightness (Brightness.reads_zero); not scored. The value depends on the data and on the model that is fitted
+      comparison: q0. First: supernovae at 0.15 < z < 0.8 with H0 free (arXiv:2112.04510). The others are from arXiv:2607.07348, with dark energy that may change (CPL): DESI DR2 + Planck +0.10 (+0.21, -0.23); SDSS + Planck -0.22 (+0.20, -0.21); DESI DR2 + Planck + Pantheon+ -0.37(6). The larger side of the error is used. With a constant dark energy the same paper has -0.55(1) for DESI DR2 + Planck. The rows share data and are not independent
 
-80 comparisons over 73 values:
+80 comparisons over 78 values:
   |σ| ≤ 1: 49   |σ| ≤ 2: 68   |σ| ≤ 3: 70
-  10 context references not scored (·): uncorrected intermediates, the superseded Jarlskog proposal, the assigned `z_eq`.
+  19 context references not scored (·): uncorrected intermediates, rows that repeat scored ones, the superseded Jarlskog proposal, the assigned `z_eq`, and readings that rest on an open identification. The reasons are at `scoredRef`.
   55 values have no experimental reference (proved intervals only).
 
 χ² diagnostic by owning module (scored references only):
@@ -1390,10 +1476,11 @@ PMCosmology
   ParticleTransitions: N = 5; χ² = 9.187; reduced χ² = 1.837
   ParticleTransfer: N = 20; χ² = 53.438; reduced χ² = 2.671
   HadronConstants: N = 10; χ² = 135013.490; reduced χ² = 13501.349
-  HadronTransitions: N = 15; χ² = 1181.367; reduced χ² = 78.757
+  HadronTransitions: N = 15; χ² = 3612.026; reduced χ² = 240.801
   PMAtoms: N = 2; χ² = 3.353; reduced χ² = 1.676
   PMCosmology: N = 2; χ² = 1.388; reduced χ² = 0.694
-  All selected: N = 80; χ² = 136331.921; reduced χ² = 1704.149
+  AtomSubstrate: N = 0; χ² = 0.000; reduced χ² = n/a
+  All selected: N = 80; χ² = 138762.580; reduced χ² = 1734.532
 
 ==================== Summary (e8p --summary) ====================
 
@@ -1409,9 +1496,9 @@ Use `e8p --only=ID` for the formula, named assumptions, supplied calculations an
 
 ## Scoreboard
 
-- 128 values with proved enclosures; 73 have a measured reference.
+- 133 values with proved enclosures; 78 have a measured reference.
 - 80 scored comparisons: |σ| ≤ 1: **49**, |σ| ≤ 2: **68**, |σ| ≤ 3: **70**.
-- 10 references shown for context and not scored (see below).
+- 19 references shown for context and not scored (see below).
 - Nuclear masses (`--masses`): 31 nuclei, |z| ≤ 1: 11, ≤ 2: 23, ≤ 3: 29 in units of the ledger's stable-line scatter (5.0 m_e).
 - Nuclear shell closures (`--shells`): [2, 8, 20, 28, 50, 82, 126]; measured magic numbers [2, 8, 20, 28, 50, 82, 126].
 - Atomic ground-state multiplicity, Hund's first rule (`--periodic-table`): 50 of 54 match.
@@ -1486,7 +1573,6 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `tau_lifetime_s_dressed` | 2.9130e-13 | 2.9030e-13 ± 5.0e-16 | s | 2 | +2.00 | supplied calculation | pdg_2024 | `HadronTransitions.TauHadronic.tauLifetime_bounds` |
 | `tau_lifetime_s_dressed` | 2.9130e-13 | 2.9030e-13 ± 5.0e-16 | s | 2 | +2.00 | supplied calculation | hflav_2024 | `HadronTransitions.TauHadronic.tauLifetime_bounds` |
 | `f_k_mev` | 154.56 | 155.70 ± 0.30 | MeV | 2 | -3.79 | conditional | flag_2024 | `HadronTransitions.KaonWidth.kaonDecayConstantMeV_bounds` |
-| `g_a_nucleon` | 1.2843 | 1.2754 ± 0.0013 | dimensionless | 2 | +6.84 | supplied calculation | pdg_2024 | `HadronTransitions.PionCloud.gA_bounds` |
 | `pion_lifetime_predicted_s` | 2.6159e-8 | 2.6036e-8 ± 5.0e-12 | s | 2 | +24.69 | supplied calculation | pdg_2024_pi_mu2_inclusive_partial | `HadronTransitions.ChargedCurrentRate.pionMuLifetimeSeconds_bounds` |
 | `lambda0_mev` | 1113.4 | 1115.6 ± 0.0060 | MeV | 2 | -367.37 | conditional | pdg_2024 | `HadronConstants.HadronTemplate.lambda0_template_mev` |
 | `jarlskog_geo` | 3.084e-5 | 3.120e-5 ± 1.2e-6 | dimensionless | 1 | -0.30 | conditional | navas_review_2024 | `ParticleTransfer.Values.jarlskogGeo_bounds` |
@@ -1502,7 +1588,8 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `mu_omega_core` | -1.922 | -2.020 ± 0.050 | μ_N | 1 | +1.94 | data-selected | pdg_2024 | `HadronConstants.MagneticShare.omegaCore_bounds` |
 | `mu_lambda_core` | -0.6408 | -0.6130 ± 0.0040 | μ_N | 1 | -6.97 | data-selected | pdg_2024 | `HadronConstants.MagneticShare.lambdaCore_bounds` |
 | `kaon_pion_width_ratio` | 1.309 | 1.336 ± 0.0031 | dimensionless | 1 | -8.43 | supplied calculation | pdg_2024_inclusive_muonic_partial_ratio | `HadronTransitions.ChargedCurrentRate.kaonPionRatioRadiative_bounds` |
-| `neutron_lifetime_predicted_s` | 868.1 | 878.4 ± 0.50 | s | 1 | -20.60 | data-selected | pdg_2024 | `HadronTransitions.NeutronContinuum.neutronLifetimeContinuumCompleteSeconds_bounds` |
+| `g_a_nucleon` | 1.297 | 1.275 ± 0.0013 | dimensionless | 1 | +17.34 | supplied calculation | pdg_2024 | `HadronTransitions.PionCloud.gA_bounds` |
+| `neutron_lifetime_predicted_s` | 852.9 | 878.4 ± 0.50 | s | 1 | -51.00 | data-selected | pdg_2024 | `HadronTransitions.NeutronContinuum.neutronLifetimeContinuumCompleteSeconds_bounds` |
 | `sin2_theta23` | 0.574 | 0.470 ± 0.017 | dimensionless | 0 | +6.16 | conditional | esteban_nufit-60_2024_no_ic24_sk | `ParticleTransfer.Values.pmnsSin2_bounds` |
 
 ## Tensions (|σ| > 2)
@@ -1510,11 +1597,11 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | quantity | model midpoint | measured | unit | digits | σ | basis | reference | Lean theorem |
 |---|---:|---:|---|---:|---:|---|---|---|
 | `lambda0_mev` | 1113.4 | 1115.6 ± 0.0060 | MeV | 2 | -367.37 | conditional | pdg_2024 | `HadronConstants.HadronTemplate.lambda0_template_mev` |
+| `neutron_lifetime_predicted_s` | 852.9 | 878.4 ± 0.50 | s | 1 | -51.00 | data-selected | pdg_2024 | `HadronTransitions.NeutronContinuum.neutronLifetimeContinuumCompleteSeconds_bounds` |
 | `pion_lifetime_predicted_s` | 2.6159e-8 | 2.6036e-8 ± 5.0e-12 | s | 2 | +24.69 | supplied calculation | pdg_2024_pi_mu2_inclusive_partial | `HadronTransitions.ChargedCurrentRate.pionMuLifetimeSeconds_bounds` |
-| `neutron_lifetime_predicted_s` | 868.1 | 878.4 ± 0.50 | s | 1 | -20.60 | data-selected | pdg_2024 | `HadronTransitions.NeutronContinuum.neutronLifetimeContinuumCompleteSeconds_bounds` |
+| `g_a_nucleon` | 1.297 | 1.275 ± 0.0013 | dimensionless | 1 | +17.34 | supplied calculation | pdg_2024 | `HadronTransitions.PionCloud.gA_bounds` |
 | `kaon_pion_width_ratio` | 1.309 | 1.336 ± 0.0031 | dimensionless | 1 | -8.43 | supplied calculation | pdg_2024_inclusive_muonic_partial_ratio | `HadronTransitions.ChargedCurrentRate.kaonPionRatioRadiative_bounds` |
 | `mu_lambda_core` | -0.6408 | -0.6130 ± 0.0040 | μ_N | 1 | -6.97 | data-selected | pdg_2024 | `HadronConstants.MagneticShare.lambdaCore_bounds` |
-| `g_a_nucleon` | 1.2843 | 1.2754 ± 0.0013 | dimensionless | 2 | +6.84 | supplied calculation | pdg_2024 | `HadronTransitions.PionCloud.gA_bounds` |
 | `sin2_theta23` | 0.574 | 0.470 ± 0.017 | dimensionless | 0 | +6.16 | conditional | esteban_nufit-60_2024_no_ic24_sk | `ParticleTransfer.Values.pmnsSin2_bounds` |
 | `alpha_inv` | 137.03599921 | 137.03599904 ± 2.7e-8 | dimensionless | 8 | +6.16 | conditional | parker_measurement_2018 | `E8Substrate.geometricIndex_bounds` |
 | `f_k_mev` | 154.56 | 155.70 ± 0.30 | MeV | 2 | -3.79 | conditional | flag_2024 | `HadronTransitions.KaonWidth.kaonDecayConstantMeV_bounds` |
@@ -1537,7 +1624,7 @@ Unknown correlations and omitted physical corrections are not supplied as fitted
 | `tau_lifetime_s_undressed` | total lifetime; tau -> all | B_e from the inclusive hadronic width; E8 muon lifetime and tau/muon electronic-width ratio; undressed or uniformly dressed first-row CKM reading | PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings |
 | `tau_lifetime_s_dressed` | total lifetime; tau -> all | B_e from the inclusive hadronic width; E8 muon lifetime and tau/muon electronic-width ratio; undressed or uniformly dressed first-row CKM reading | PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings |
 | `muon_lifetime_s` | total lifetime; mu -> e nu nubar | contact width, massive electron phase factor, radiative factor through three loops (H1 proved, running from RunningCoefficients, H2 photonic part supplied, tau loop, X3 = -18.3(1.6), muon loop at third order), orders 4-6 bounded, hadronic allowance, W propagator (E8 M_W); E8 G_F and the canonical muon row; hadronic terms are a model allowance, not an E8 input | lifetime average used in arXiv:2607.02657 eq. (20), 2.1969811(22) us; MuLan 2.1969803(22) us and PDG 2024 displayed separately |
-| `neutron_lifetime_predicted_s` | inclusive beta-channel lifetime approximation; n -> p e nubar [gamma] | continuum; full Fermi factor and electron outer radiative correction; axial EM matching and recoil omitted; dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 1.2843 from the carrier and its pion cloud (PionCloud); full Fermi factor and electron outer radiative correction included via the interval-certified supplied integral tools/neutron_rc_certificate.py |  |
+| `neutron_lifetime_predicted_s` | inclusive beta-channel lifetime approximation; n -> p e nubar [gamma] | continuum; full Fermi factor and electron outer radiative correction; axial EM matching and recoil omitted; dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 1.2979 from the carrier and its pion cloud (PionCloud); full Fermi factor and electron outer radiative correction included via the interval-certified supplied integral tools/neutron_rc_certificate.py |  |
 | `pion_lifetime_predicted_s` | inverse muonic partial width; pi+ -> mu+ nu [gamma] comparison | two-body tree times the full radiative correction (supplied delta_pi = 0.0176); E8 G_F; dressed CKM q^2\|V_ud\|^2 (q^2 = 515/516); each factor counted once | partial reference = 26.033 ns / 0.9998770; uncertainty from 0.005 ns and BR error 0.0000004 in quadrature, rounded up; input correlations unavailable |
 | `kaon_muonic_partial_lifetime_s` | inverse muonic partial width; K+ -> mu+ nu [gamma] | two-body tree times the full radiative correction (supplied delta_K = 0.0107); E8 G_F; dressed CKM q^2\|V_us\|^2 (q^2 = 515/516); each factor counted once | partial reference = 12.380 ns / 0.6356; uncertainty from 0.020 ns and BR error 0.0011 in quadrature, rounded up; shares comparison inputs with the scored kaon/pion width ratio |
 | `kaon_pion_width_ratio` | ratio of muonic partial widths; K_mu2 / pi_mu2 [gamma] comparison | two-body tree ratio times (1 + delta_K)/(1 + delta_pi) (supplied); E8 V_us/V_ud; G_F and the dressing cancel; f_K/f_pi = 70/59 | ratio uses both muonic branching fractions; uncertainty propagated from frozen lifetimes/branches in quadrature, rounded up; input correlations unavailable |
@@ -1563,10 +1650,59 @@ Unknown correlations and omitted physical corrections are not supplied as fitted
 | `w_mass_uncorrected` | 78.965000 | 80.369200 ± 0.013 (pdg_2024_world) | uncorrected (tree-level); not scored, compare w_ratio |
 | `w_mass_uncorrected` | 78.965000 | 80.433500 ± 0.0094 (cdf_2022) | uncorrected (tree-level); not scored, compare w_ratio |
 | `z_mass_uncorrected` | 89.575000 | 91.187600 ± 0.0021 (pdg_2024) | uncorrected (tree-level); not scored, compare w_ratio |
+| `vtd` | 0.0085785000 | 0.0086000000 ± 2.0e-4 (pdg_2024) |  |
+| `vts` | 0.040570000 | 0.041500000 ± 9.0e-4 (pdg_2024) |  |
+| `sin2_beta` | 0.70210000 | 0.70900000 ± 0.011 (pdg_2024) |  |
 | `kaon_muonic_partial_lifetime_s` | 1.9969600e-8 | 1.9477658e-8 ± 4.6e-11 (pdg_2024_k_mu2_inclusive_partial) | Shares comparison inputs with the scored K/π width ratio. |
 | `kaon_finite_lifetime_s` | 2.0500000e-8 | 1.9477658e-8 ± 4.6e-11 (pdg_2024_k_mu2_inclusive_partial) | raw muonic partial channel, not total K lifetime; tree-level intermediate for kaon_muonic_partial_lifetime_s |
+| `hubble_age` | 1.0000000 | 1.0320000 ± 0.029 (riess_2022_h0_valcin_2026_cluster_age) | growth of a length from one place at one time, with no load; a load makes it less, down to 2/3 (OneLaw.age_between; e8p --growth prints the curve); read as H0 t0 on premises that are not derived (SCOPE.md#cosmology); not scored |
+| `hubble_age` | 1.0000000 | 0.95050000 ± 0.0092 (planck_2018_lcdm) | growth of a length from one place at one time, with no load; a load makes it less, down to 2/3 (OneLaw.age_between; e8p --growth prints the curve); read as H0 t0 on premises that are not derived (SCOPE.md#cosmology); not scored |
+| `deceleration_q0` | 0 | -0.51000000 ± 0.024 (riess_2022) | same premises, and also that light and the record have one law of long waves, which gives the clock and the brightness (Brightness.reads_zero); not scored. The value depends on the data and on the model that is fitted |
+| `deceleration_q0` | 0 | 0.10000000 ± 0.23 (desi_dr2_planck_cpl_2026) | same premises, and also that light and the record have one law of long waves, which gives the clock and the brightness (Brightness.reads_zero); not scored. The value depends on the data and on the model that is fitted |
+| `deceleration_q0` | 0 | -0.22000000 ± 0.21 (sdss_planck_cpl_2026) | same premises, and also that light and the record have one law of long waves, which gives the clock and the brightness (Brightness.reads_zero); not scored. The value depends on the data and on the model that is fitted |
+| `deceleration_q0` | 0 | -0.37000000 ± 0.060 (desi_dr2_planck_pantheon_cpl_2026) | same premises, and also that light and the record have one law of long waves, which gives the clock and the brightness (Brightness.reads_zero); not scored. The value depends on the data and on the model that is fitted |
 
 55 further values have proved enclosures and no measured reference (`e8p` lists them).
+
+==================== Growth (e8p --growth) ====================
+
+Growth on E8 (PMCosmology.LoadCurve): things part from one place, and a load slows them.
+basis = Cosmology (SCOPE.md#cosmology). The amount of matter is not an input: it drops out (one_curve).
+The curve has no free number. Shown as context and not scored.
+
+The curve (point_certified; the ends are the limits of no load and of all load, OneLaw.age_between, slowing_between)
+    slowing q₀    rate × age   curvature Ω_K
+           1/2           2/3               0
+       0.44444       0.68223         0.11111
+       0.32000       0.72400         0.36000
+       0.19753       0.78005         0.60493
+       0.11072       0.83754         0.77854
+       0.05876       0.88749         0.88246
+       0.03029       0.92611         0.93940
+       0.01538       0.95351         0.96923
+       0.00775       0.97174         0.98449
+             0             1               1
+
+Measured rate × age. The curve allows 2/3 to 1.
+  value               range         slowing it asks for     source
+  1.0320 ± 0.0290     1.1σ above    not on the curve        riess_2022_h0_valcin_2026_cluster_age
+  0.9505 ± 0.0092     inside        0.015 to 0.030          planck_2018_lcdm
+
+Measured slowing. The curve allows 0 to 1/2.
+  value               range         rate × age it asks for  source
+  -0.5100 ± 0.0240    21.2σ below   not on the curve        riess_2022
+  0.1000 ± 0.2300     inside        0.837 to 0.887          desi_dr2_planck_cpl_2026
+  -0.2200 ± 0.2100    1.0σ below    not on the curve        sdss_planck_cpl_2026
+  -0.3700 ± 0.0600    6.1σ below    not on the curve        desi_dr2_planck_pantheon_cpl_2026
+
+Measured share of curvature. The curve allows 0 to 1. A flat sky asks for the rate × age 2/3 (flat_age).
+  value               range         rate × age it asks for  source
+  0.0007 ± 0.0019     inside        0.666 to 0.682          planck_2018_bao_curved_lcdm
+  0.0023 ± 0.0011     inside        0.666 to 0.682          desi_dr2_cmb_curved_lcdm
+
+To pass, each number has to be inside, and has to be what the others ask for.
+The measured values depend on the model that is fitted, and share data (Experimental.lean has the sources).
+The test with the measured distances themselves is tools/supernova_test.py. Its result is in src/E8Transitions/TODO.md.
 
 ==================== Nuclear graph (e8p --nuclear) ====================
 
