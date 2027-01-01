@@ -81,22 +81,25 @@ theorem corner : (∀ a, Real.sin (Real.pi * cornerPhase a) = 0) ∧ ∑ a, 2 * 
     simp [Fin.sum_univ_succ, cornerPhase, six]
     norm_num
 
-/-- The sign of the wave at the corner after the link `a`. -/
-def sign (a : Fin 6) : ℤ := if cornerPhase a % 2 = 0 then 1 else -1
+/-- What a wave at the corner is multiplied by along the link `a`: `1` or `−1`. -/
+def cornerSign (a : Fin 6) : ℤ := if cornerPhase a % 2 = 0 then 1 else -1
 
 /-- The flux of a field on the links at the corner: through the triangles `0, b, b + c` and `0, c, b + c`. -/
-def flux (f : Fin 6 → ℤ) (t : Fin 4 × Bool) : ℤ :=
+def cornerFlux (f : Fin 6 → ℤ) (t : Fin 4 × Bool) : ℤ :=
   let (a, b, c) := triangle t.1
-  if t.2 then f b + sign b * f c - f a else f c + sign c * f b - f a
+  if t.2 then f b + cornerSign b * f c - f a else f c + cornerSign c * f b - f a
 
-/-- What the triangles give back to the links: the flux operator with its way back. -/
-def cost (f : Fin 6 → ℤ) (a : Fin 6) : ℤ := ∑ t, flux (Pi.single a 1) t * flux f t
+/-- What the link `a` gets from the triangles that it is in: the flux of `f` through each, times what a unit on `a` alone puts through it.
+So `cornerCost f = r • f` says that the field `f` is a wave of its own, and `r` is the square of its rate, up to the two prices of a link. -/
+def cornerCost (f : Fin 6 → ℤ) (a : Fin 6) : ℤ := ∑ t, cornerFlux (Pi.single a 1) t * cornerFlux f t
 
-/-- A field on the links at the corner. -/
+/-- A wave of light at the corner: `1` on the link `(1, 0, 1)` and `−1` on `(1, 0, −1)`. -/
 def cornerField : Fin 6 → ℤ := ![0, 1, 0, 0, -1, 0]
 
-/-- **The field costs `4` for each unit**, and a change of frame costs nothing and is at a right angle to it. -/
-theorem corner_light : cost cornerField = 4 • cornerField ∧ cornerField ≠ 0 ∧ cost (fun a => sign a - 1) = 0 ∧ ∑ a, cornerField a * (sign a - 1) = 0 := by decide +kernel
+/-- **The field costs `4` for each unit.** A change of frame (`cornerSign − 1`) costs nothing, and the field is at a right angle to it, so it is light and no change of names. -/
+theorem corner_light :
+    cornerCost cornerField = 4 • cornerField ∧ cornerField ≠ 0 ∧
+      cornerCost (fun a => cornerSign a - 1) = 0 ∧ ∑ a, cornerField a * (cornerSign a - 1) = 0 := by decide +kernel
 
 /-- **One wave of light at the corner has enough for a pair**: `m` at rest and `m + 16 w` at the corner. The rates are in units of the price of a hop, and light at the corner has the rate `16 a`. -/
 theorem corner_breaks {m w a : ℝ} (h : 2 * m + 16 * w ≤ 16 * a) : m + (m + w * ∑ b, 2 * (1 - Real.cos (Real.pi * cornerPhase b))) ≤ 16 * a := by
