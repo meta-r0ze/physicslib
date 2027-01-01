@@ -82,6 +82,7 @@ import E8Transitions.UnitPull
 import E8Transitions.Brightest
 import E8Transitions.RareBright
 import E8Transitions.Filling
+import E8Transitions.VacuumLeft
 import E8Transitions.QuietNode
 import E8Transitions.AllAxes
 import E8Transitions.RoundLight

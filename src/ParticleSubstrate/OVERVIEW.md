@@ -168,7 +168,7 @@ Two readings of the pass are in the repo, and they are two operators. Numbers fr
 
 | Result | Lean | Scope |
 | --- | --- | --- |
-| A pass is not one hop | `PassReach.no_order_one_hop`, `tick_not_one_hop` | Each order, each axis, each coin, for the argument up to `1/2`. It includes the record tick `1/43` |
+| A pass is not one hop | `PassReach.no_order_one_hop`, `tick_not_one_hop` | Each order, each axis, each coin, for the argument up to `1/2`. It includes the record tick `1/43`. The tick of E8 is a pulse with a soft edge (`E8Transitions.Reach.edge`), so this does not count the passes of a refresh |
 | Why | `PassReach.one_hop_law` | A unitary product of reach one has a fixed first change with the momentum. The root rates give less |
 | Stages | `PassReach.pair_merge`, `lines_in_order`, `stages_fit` | 20 stages are enough. Two such passes fit in a refresh and three do not |
 | Rest | `RootOrder.rest_any_order` | The rest phase and the coin without mass do not depend on the order |
@@ -211,7 +211,7 @@ The order is supplied. It is the order of the table of roots. Over 200 random or
 | Electron curvature | negative at the coin `1` | positive for `0 < μ < π/2` |
 | Mass | detuning of the coin, `1` | bridge angle `μ`, not derived. The stay tick is excluded as the bridge if the internal address is kept |
 
-The forward step does not replace the Wilson walk yet. No certified value reads it.
+**The forward step is not the electron's.** It is a step for matter with no field: with links a forced hop keeps no bill (`E8Transitions.WhichHop.no_bill`), and the tick of E8 keeps one (`E8Action.MirrorTick.one_bill`). Its speed is not that of light either. No certified value reads it.
 
 ## The parts of the light and heavy clock
 

@@ -440,7 +440,7 @@ Five questions are kept apart. **Written down:** is there such a map? **On the r
 | --- | --- | --- |
 | One pulse for a pair, an exchange that keeps a sum | Proved, on two banks with one full slot each (`RegisterExchange`) | Written down. Not chosen |
 | `Exchange`: nodes that meet | None. It is about nodes, and the machine is about carriers | **Candidate** |
-| `ForwardStep`, the walk of the six ticks | None. The certified walk of ParticleSubstrate is another one (`WilsonRoots`, `FixedWalk`), with another speed for all directions (`OneHop.diagonal_speed`). Which is the electron's is open (ParticleSubstrate TODO) | **Free matter only.** With links it keeps no bill (`E8Transitions.WhichHop.no_bill`) |
+| `ForwardStep`, the walk of the six ticks | None. The certified walk of ParticleSubstrate is another one (`WilsonRoots`, `FixedWalk`), with another speed for all directions (`OneHop.diagonal_speed`). It is not the electron's, because of the next column | **Free matter only.** With links it keeps no bill (`E8Transitions.WhichHop.no_bill`) |
 
 **The shortest way from a root to an exchange of two carriers.**
 

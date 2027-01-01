@@ -46,7 +46,7 @@ flowchart LR
 | | Claim | Status | Where |
 | --- | --- | --- | --- |
 | 7 | The clock pays for nothing. An event that gains or loses a whole turn of the bill has the amplitude zero (no Floquet heating) | Proved | [`no_whole_turn`](../E8Action/Link/OnePulse.lean#L92) [`full_turn_zero`](../E8Action/Link/OnePulse.lean#L63) |
-| 8 | The vacuum is the state with all lower waves taken (a Dirac sea). It has the least phase | On a reading: selection takes the least | [`least_filling`](Filling.lean#L39) [`only_filling`](Filling.lean#L46) |
+| 8 | The vacuum is the state with all lower waves taken (a Dirac sea). It has the least phase, and the weights of a tick leave no other | Proved, given that histories have weights | [`vacuum_left`](VacuumLeft.lean#L62) [`least_filling`](Filling.lean#L39) [`only_filling`](Filling.lean#L46) |
 | 9 | Light is a phase on the links of the twelve hops (a lattice gauge field). Of six numbers at a place three cost nothing. This gives two polarizations of light, equally fast in all directions | Proved | [`flat_iff`](SilentLight.lean#L52) [`light_mode`](SilentPair.lean#L206) [`flux_ratio`](RoundLight.lean#L388) [`no_mixing`](RoundLight.lean#L402) |
 | 10 | **Light has the speed of matter.** Slower light is given off by fast charges, and faster light breaks up into pairs | Proved | [`sheds_slow`](LightSpeed.lean#L133) [`long_breaks`](LightSpeed.lean#L86) [`equal_whole`](LightSpeed.lean#L185) [`equal_holds`](LightSpeed.lean#L117) |
 | 11 | A pair costs two masses at least | Proved | [`pair_least`](RootHop.lean#L204) |
@@ -336,7 +336,7 @@ The premise is that a meeting keeps the sum of the steps, and that a carrier act
 | --- | --- |
 | E8 geometry of ticks, steps and splits | `TickCount`, `TickRecord`, `RestTicks`, `Relative`, `Meeting`, `Space`, `StepCharge`, `TickSpeeds`, `Redshift`, `Split`, `Spread`, `Volume`, `Seed`, `Release`, `Opening`, `OwnRoute`, `AllAxes`, `QuietNode`, `PortRoots` |
 | What the clock asks of a step, light on it, and its matter | `ClockStep`, `SilentLight`, `RootHop`, `SilentPair`, `SpinWrite`, `NoTwist`, `Pace`, `HopPrice`, `Readers`, `ChannelReaders`, `ThreeStrengths`, `BothWalls`, `HeldSpin`, `JoinSlope`, `FilledHold`, `WallTurn`, `EvenFalls`, `SpinShare`, `OneWay`, `LightMatter`, `LinkLadder`, `PulseShare`, `MovingLight`, `SilentReturn`, `OpenRoom`, `MixedStep`, `WhichHop`, `OwnCount`, `EvenCount`, `Reach`, `RoundLight`, `OneWave`, `LightSpeed`, `ManyLinks`, `OutForGood`, `InSpace`, `StaysTogether`, `BoundPair`, `WidePair`, `OneNumber`, `TwoStrengths`, `SecondOrder`, `LinkPair`, `Emission`, `Write`, `Current`, `Following`, `OpenOrClosed`, `HowFast`, `PulledWave`, `SuddenLight`, `UnitPull`, `MovingLights`, `HeavyLight`, `FallInStep`, `Brightest` |
-| From one record to two | `OneToTwo`, `JointEnds`, `Filling` (which waves are taken, and the empty place) |
+| From one record to two | `OneToTwo`, `JointEnds`, `Filling` (which waves are taken, and the empty place), `VacuumLeft` (why these) |
 | Limits of the native machine | `Division`, `SplitRecord`, `Birth`, `Reproduction` (from `NativeCarrierState`, `HomogeneousRouting`, `InBandRootReadout`) |
 | What an event keeps, and what a load does | `KeptStep`, `LoadedSite`, `RestAndInertia` |
 | What does not grow, or need not | `Still` |

@@ -15,7 +15,7 @@ A pass is the ordered product of the 24 root factors and the coin. A map has **r
 **Numbers** (`tools/pass_reach.py`): the greatest reach of the pass of the repo is exactly 11 steps along `y` and `z` and 9 along `x`. So a pass needs from 11 to 20 stages. The reach adds up over passes: four passes reach 44 steps and a refresh has 43 ticks. So a refresh has at most three passes.
 
 **What the bound rests on.** PM's Causality says that each state has a history. It does not say how far one update reaches (`PersistenceMechanics` `UpdateReach.any_reach`). `E8Transitions.Space.one_hop` is about forward messages, and the twelve slice roots take no tick there.
-Paper II says the bound for the fermion amplitude itself: nearest neighbours for each clock cycle. With this reading a pass is not one tick. The exact `exp(−iτH)` is not either: it has no bound on its reach.
+Paper II says the bound for the fermion amplitude itself: nearest neighbours for each clock cycle. With this reading a pass is not one tick, and the exact `exp(−iτH)` is not either. **The tick of E8 does not have this bound.** It is a pulse of one total (`E8Action.MirrorTick.one_bill`), and its edge is soft (`E8Transitions.Reach.edge`). So the theorems here are about the reach of a pass, and they do not count the passes of a refresh.
 -/
 
 noncomputable section

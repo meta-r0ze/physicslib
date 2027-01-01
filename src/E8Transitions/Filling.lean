@@ -8,8 +8,8 @@ import Mathlib.Tactic
 
 Two carriers are never in one wave (`E8Action.CarrierStatistics.exclusion`). So a state is a set of waves that are taken. This module needs no more of the step than the phases of its waves.
 
-* `least_filling`: of all sets the one with exactly the lower waves has the least total phase. `only_filling`: if no wave has the phase zero it is the only one. So it is the state that `PersistenceMechanics.Selection.selection` leaves, and from it no event goes lower.
-* `neutral`: the waves come in opposite pairs, so this set is one half of all waves. If empty and full count as opposite charges, **the state of least phase has no charge**, as a closed lattice needs (`E8Action.ResponseLaw.response_source_neutral`).
+* `least_filling`: of all sets the one with exactly the lower waves has the least total phase. `only_filling`: if no wave has the phase zero it is the only one. From it no event goes lower. It is the one that the weights of a tick leave (`VacuumLeft.vacuum_left`).
+* `neutral`: the waves come in opposite pairs, so this set is one half of all waves. Empty and full count as opposite charges (`VacuumLeft.half`), so **the state of least phase has no charge**, as a closed lattice needs (`E8Action.ResponseLaw.response_source_neutral`).
 * `vacancy`, `vacancy_wave`: **the place that a carrier leaves turns as a record too**, with the conjugate step. A missing lower wave has the phase of an upper one.
 * `undone_tail`: if the chance to be undone at each tick falls as one over a volume, the sum of all later chances goes to zero. For a pair on open E8 this is proved in the pulse itself (`OutForGood.pair_leaves`).
 -/

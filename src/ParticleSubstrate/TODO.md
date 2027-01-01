@@ -60,15 +60,9 @@ The six pillars of the automaton and the [reference record](OVERVIEW.md#referenc
 
 ## The motion of a record
 
-- **One pass of the walk.** With one hop for each tick, a pass at each tick is excluded (`PassReach`). A refresh has at most three passes, and one if each factor is registered. Open: which count, and what argument each pass has. The readings
-  that use 43 passes (`RefreshCost`, `ReservedRecord`, ParticleConstants `RowRecord` and `ElectronBilling`) stay until then.
-- **Which walk is the electron's.** `ForwardStep` is a unitary one-hop step with no order and no Wilson term. The certified rows read the Wilson walk. Four premises are left:
-  1. the fermion's tick is one of the six forward spacetime roots. Of the 22 forward roots, one more keeps the place (`E8Transitions.RestTicks.stillTick`), and eight go half a hop on each axis with another key. What rules them out for a fermion?
-  2. the bridge between a sector and its mirror. Two candidates are closed. The wall hop takes one half of the states (`StayStep.wall_hop_half`). The tick that stays moves the internal address and does not come back (`only_hops_return`, `addressed_iff`). What is left: an exchange on
-     the place, at the same tick as the hop, that moves no address (`ForwardStep.pair`). Find it in the carrier or reference operations. Or show that the internal address is not kept, by a reference that restores it;
-  3. its angle `μ`. One radian for each refresh would be `μ = 1/43` for each tick. That is a reading and not a derivation;
-  4. the speed: `1/√3` of a hop for each tick. `FixedWalk` asks for `1`. Light goes one place for each tick (`E8Transitions.HopPrice.light_rate`), and matter has to have the same speed.
-  Then compare the gap, the light and heavy clock and the generation index. Stop before a value changes.
+- **One pass of the walk.** A refresh has one pass if each factor is registered. The reach of a pass says nothing on this, because the pulse of E8 has no strict limit of one hop (`E8Transitions.Reach.edge`). Open: how many passes a refresh has, and what argument each has.
+  The readings that use 43 passes (`RefreshCost`, `ReservedRecord`, ParticleConstants `RowRecord` and `ElectronBilling`) stay until then.
+- **Which walk is the electron's.** The certified rows read the Wilson walk, and the tick of E8 lets matter hop on the twelve silent roots. Settle the next item first. Then compare the gap, the light and heavy clock and the generation index. Stop before a value changes.
 - **The twelve silent roots alone.** On E8 forward and backward hops give matter a fourth direction (`E8Transitions.OwnCount`), and `WilsonRoots` has them. 74 declarations use `FixedWalk.fixedRates`, directly or through others, in 15 files here and 5 in ParticleConstants. None of them reaches e8p.
   * **With no coin they are not the electron** (`SilentElectron`). At the price `√2/12` the wave at rest has the bill `1` (`rest_unit`), but a wave at the momentum `π/2` along each axis costs nothing, at each price (`zero_wave`). The vacuum would fill with free pairs.
   * **They need the coin `2√2`.** It has the same bill at rest (`mirror_unit`), and the wave at rest is the lowest near it (`mirror_rises`). Derive it, or a coin that depends on the momentum. Twice the sum of the twelve is a hint: it is the same walk with the other sign of the sum.
