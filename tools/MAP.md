@@ -2,7 +2,7 @@ This file contains a list of tasks to help keep physicslib persisting. These are
 
 Review the possible tasks in this file and any prior commits that have that task, prioritize them and do zero or one of them for a maximum reasonable amount of time (say 3 hours).
 
-When a task is done and something changes the commit message should include detailed notes for future runs to utilize as input and use --author="PhysicsLib ATP <kate@meyerhome.net>" to prior runs can be easily seen.  Commit messages should use the task name to make searching for prior runs easy too.
+When a task is done and something changes the commit message for that task should include detailed notes for future runs to utilize as input and use --author="PhysicsLib ATP <kate@meyerhome.net>" to prior runs can be easily seen.  Commit messages should use the task name to make searching for prior runs easy too.
 
 Like a biological systems a task can be skipped over during runs based on the change in warnings that are seen over time. This might be an exponential style back off, but it could do something else depending on the situation.  
 
@@ -10,12 +10,12 @@ Meta: While this could be a full blown classic CI/CD with lints that are run eve
 
 
 # CAP tasks
-[Build] build the modules using 'build fast' one by one in dependency order. Fixing any build errors and warnings.
+[Build] build the modules using 'build fast' one by one in dependency order. This can result in one more more build errors and warnings that can be fixed.
 [Build e8p] build e8p and update the e8p_output.txt (the default output when no arguments are passed in) 
 
 [e8p notes cleanup] Review the e8p_output.txt TODO's for any that can be closed and see if you can write the valid lean with no premise's etc that close it.  We are not trying to close everything, but doing basic cleanup of any todo that should have been closed, but we just have not got around to it. For example we proved out a bunch of other stuff that makes this easy to also do.
 [Lean AI linter] Review the repo for anything that would be flagged by ai_lint.txt and fix that in module order.
-[Do unblocked TODOs] Review the module TODO's files that the README status line says is "done" for anything simple to do and if you find anything do them.  Leave anything that isn't obvious alone, this is just a quick cleanup pass, noticing todos that might have become easily closable by recent works for example.
+[Do unblocked TODOs] Review the module TODO's files that the README status line say[s is "done" for anything simple to do and if you find anything do them.  Leave anything that isn't obvious alone, this is just a quick cleanup pass, noticing todos that might have become easily closable by recent works for example.
 
 # MAP tasks
 [TODO cleanup] Cleanup the TODO files, removing anything that is done, move todos that are in the wrong module to the right module
